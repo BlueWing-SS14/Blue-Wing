@@ -32,6 +32,8 @@ public sealed partial class MarkingPicker : Control
 
         _markingsModel?.OrganDataChanged += UpdateMarkings;
         _markingsModel?.EnforcementsChanged += UpdateMarkings;
+
+        UpdateMarkings(); // BW: markings on open
     }
 
     protected override void ExitedTree()
