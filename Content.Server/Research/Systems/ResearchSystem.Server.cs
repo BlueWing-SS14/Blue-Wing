@@ -11,6 +11,7 @@ public sealed partial class ResearchSystem
         SubscribeLocalEvent<ResearchServerComponent, ComponentStartup>(OnServerStartup);
         SubscribeLocalEvent<ResearchServerComponent, ComponentShutdown>(OnServerShutdown);
         SubscribeLocalEvent<ResearchServerComponent, TechnologyDatabaseModifiedEvent>(OnServerDatabaseModified);
+        SubscribeLocalEvent<ResearchServerComponent, EntParentChangedMessage>(OnServerParentChanged); // BW: disconnect off-grid clients
     }
 
     private void OnServerStartup(EntityUid uid, ResearchServerComponent component, ComponentStartup args)
@@ -20,6 +21,26 @@ public sealed partial class ResearchSystem
         component.Id = unusedId;
         Dirty(uid, component);
     }
+
+    // BW start: disconnect off-grid clients
+    private void OnServerParentChanged(Entity<ResearchServerComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (ent.Comp.Clients.Count == 0)
+            return;
+
+        var grid = args.Transform.GridUid;
+        if (TryComp(args.OldParent, out TransformComponent? oldParent) && oldParent.GridUid == grid)
+            return;
+
+        foreach (var client in ent.Comp.Clients.ToArray())
+        {
+            if (grid.HasValue && TryComp(client, out TransformComponent? transform) && transform.GridUid == grid)
+                continue;
+
+            UnregisterClient(client, ent, serverComponent: ent.Comp);
+        }
+    }
+    // BW end
 
     private void OnServerShutdown(EntityUid uid, ResearchServerComponent component, ref ComponentShutdown args)
     {
