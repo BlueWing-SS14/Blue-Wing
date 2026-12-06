@@ -280,6 +280,11 @@ public abstract partial class TurbineSystem : EntitySystem
 
     public bool SetStatorLoad(Entity<TurbineComponent> ent, float load)
     {
+        // BW start: guard non-finite stator load
+        if (!float.IsFinite(load))
+            return false;
+        // BW end
+
         load = Math.Clamp(load, ent.Comp.MinStatorLoad, ent.Comp.MaxStatorLoad);
         if (ent.Comp.StatorLoad == load)
             return false;
@@ -291,6 +296,11 @@ public abstract partial class TurbineSystem : EntitySystem
 
     public bool SetFlowRate(Entity<TurbineComponent> ent, float rate)
     {
+        // BW start: guard non-finite flow rate
+        if (!float.IsFinite(rate))
+            return false;
+        // BW end
+
         rate = Math.Clamp(rate, 0, ent.Comp.FlowRateMax);
         if (ent.Comp.FlowRate == rate)
             return false;

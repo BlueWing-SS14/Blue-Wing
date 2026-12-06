@@ -34,9 +34,11 @@ public sealed partial class NuclearReactorMonitorSystem : EntitySystem
             if (now < comp.NextUpdate)
                 continue;
 
+            comp.NextUpdate = now + comp.UpdateDelay; // BW: constant monitor refresh rate
+
             _monitor.CheckRange(uid);
             if (GetReactor(uid) is { } reactor)
-                _reactor.UpdateUI(reactor);
+                _reactor.UpdateUI(reactor, uid); // BW: update the monitor, not the reactor
         }
     }
 }
