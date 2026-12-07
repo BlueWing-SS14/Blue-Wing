@@ -41,36 +41,9 @@ public sealed partial class MedigunSystem : EntitySystem
     [Dependency] private EntityQuery<BatteryComponent> _batteryQuery = default!;
     [Dependency] private EntityQuery<DamageableComponent> _damageableQuery = default!;
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        var now = _timing.CurTime;
-
-        var query = EntityQueryEnumerator<MediGunComponent>();
-        while (query.MoveNext(out var medical, out var component))
-        {
-            if (!component.IsActive)
-                continue;
-
-            if (now < component.NextTick)
-                continue;
-
-            var medGunEnt = (medical, component);
-            if (now > component.UberEndTime)
-                DisableUber(medGunEnt);
-
-            component.NextTick = now + TimeSpan.FromSeconds(component.Frequency);
-
-            // Add uber action if we can
-            if (component.UberPoints > component.PointsToUber
-                && component.ParentEntity != null
-                && !component.UberActivated)
-                _action.AddAction(component.ParentEntity.Value, ref component.UberAction, component.UberActionId, medical);
-        }
-    }
 
     [SubscribeLocalEvent]
+    // BW: update loop merged into UpdateBeams
     private void BeamCollision(Entity<MediGunComponent> ent, ref ComplexJointCollisionEvent args)
     {
         if (args.Data.Id != ent.Comp.JointKey)
@@ -82,22 +55,37 @@ public sealed partial class MedigunSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void UpdateBeams(Entity<MediGunComponent> ent, ref ComplexJointUpdateEvent args)
+    // BW: merged into UpdateBeams
     {
-        if (!args.UpdatedIds.TryGetValue(ent.Comp.JointKey, out var set))
+        // BW start
+        var comp = ent.Comp;
+        if (!comp.IsActive)
             return;
 
-        ent.Comp.HealedEntities.RemoveAll(healed =>
+        var now = _timing.CurTime;
+        var heal = now >= comp.NextTick;
+        if (heal)
         {
-            if (set.Contains(healed) && MediGunHealingTick(ent, healed))
-                return false;
+            comp.NextTick = now + TimeSpan.FromSeconds(comp.Frequency);
+            if (comp.UberActivated && now >= comp.UberEndTime)
+                DisableUber(ent);
+        }
 
-            _joint.ClearBeamJoints(ent.Owner, ent.Comp.JointKey, healed);
-            RemCompDeferred<MediGunHealedComponent>(healed);
-            return true;
-        });
+        args.UpdatedIds.TryGetValue(comp.JointKey, out var connected);
+        for (var i = comp.HealedEntities.Count - 1; i >= 0 && comp.IsActive; i--)
+        {
+            var target = comp.HealedEntities[i];
+            if (connected?.Contains(target) == true && (!heal || MediGunHealingTick(ent, target)))
+                continue;
 
-        if (ent.Comp.HealedEntities.Count == 0)
-            ClearJoints(ent);
+            if (comp.IsActive)
+                DisableConnection(ent, target);
+        }
+
+        if (heal && comp.IsActive && !comp.UberActivated && comp.UberPoints > comp.PointsToUber &&
+            comp.ParentEntity is { } user)
+            _action.AddAction(user, ref comp.UberAction, comp.UberActionId, ent.Owner);
+        // BW end
     }
 
     /// <summary>
@@ -163,7 +151,7 @@ public sealed partial class MedigunSystem : EntitySystem
             return;
 
         // Handle disabling
-        DisableAllConnections(ent);
+        DisableAllConnections(ent, deactivate: false); // BW: avoid re-entrant TryDeactivate recursion
     }
 
     [SubscribeLocalEvent]
@@ -339,24 +327,27 @@ public sealed partial class MedigunSystem : EntitySystem
     /// Handles removing all connections from medigun when it's disabling.
     /// Also does the full job with disabling medigun.
     /// </summary>
-    private void DisableAllConnections(Entity<MediGunComponent> ent)
+    private void DisableAllConnections(Entity<MediGunComponent> ent, bool deactivate = true) // BW: add deactivate flag
     {
         var comp = ent.Comp;
         foreach (var healed in comp.HealedEntities)
         {
-            if (!TryComp<MediGunHealedComponent>(healed, out var mediGunned))
-                return;
+            // BW start
+            if (!TryComp<MediGunHealedComponent>(healed, out var mediGunned) || mediGunned.Source != ent.Owner)
+                continue;
+            // BW end
 
             RemComp(healed, mediGunned);
         }
 
         comp.HealedEntities.Clear();
-        ClearJoints(ent);
+        ClearJoints(ent, deactivate); // BW: pass deactivate flag
     }
 
-    private void ClearJoints(Entity<MediGunComponent> ent)
+    private void ClearJoints(Entity<MediGunComponent> ent, bool deactivate = true) // BW: add deactivate flag
     {
-        _toggle.TryDeactivate(ent.Owner, ent.Comp.ParentEntity);
+        if (deactivate && !TerminatingOrDeleted(ent)) // BW: guarded
+            _toggle.TryDeactivate(ent.Owner, ent.Comp.ParentEntity);
 
         _joint.ClearBeamJoints(ent.Owner, ent.Comp.JointKey);
 
@@ -372,7 +363,8 @@ public sealed partial class MedigunSystem : EntitySystem
     /// </summary>
     private void DisableConnection(Entity<MediGunComponent> ent, EntityUid toRemove)
     {
-        RemCompDeferred<MediGunHealedComponent>(toRemove);
+        if (TryComp<MediGunHealedComponent>(toRemove, out var healed) && healed.Source == ent.Owner) // BW: guarded
+            RemCompDeferred<MediGunHealedComponent>(toRemove);
         ent.Comp.HealedEntities.Remove(toRemove);
         Dirty(ent);
 

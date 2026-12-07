@@ -27,6 +27,7 @@ public sealed partial class RechargeableBlockingSystem : EntitySystem
         SubscribeLocalEvent<RechargeableBlockingComponent, DamageChangedEvent>(OnDamageChanged);
         SubscribeLocalEvent<RechargeableBlockingComponent, ItemToggleActivateAttemptEvent>(AttemptToggle);
         SubscribeLocalEvent<RechargeableBlockingComponent, ChargeChangedEvent>(CheckCharge);
+        SubscribeLocalEvent<RechargeableBlockingComponent, BatteryStateChangedEvent>(CheckCharge); // BW: battery events
         SubscribeLocalEvent<RechargeableBlockingComponent, PowerCellChangedEvent>(CheckCharge);
         SubscribeLocalEvent<RechargeableBlockingComponent, EmpPulseEvent>(OnEmpPulse,
             after: [typeof(SharedBatterySystem)]); // need to override its value
@@ -96,8 +97,13 @@ public sealed partial class RechargeableBlockingSystem : EntitySystem
             return;
         }
 
-        if (MathF.Round(charge / battery.Comp.MaxCharge, 2) < ent.Comp.RechargePercentage)
+        // BW start
+        var belowThreshold = ent.Comp.RechargePercentage == 1f
+            ? charge < battery.Comp.MaxCharge
+            : MathF.Round(charge / battery.Comp.MaxCharge, 2) < ent.Comp.RechargePercentage;
+        if (belowThreshold)
             return;
+        // BW end
 
         SetDischarged(ent, user, false);
     }
@@ -125,6 +131,7 @@ public sealed partial class RechargeableBlockingSystem : EntitySystem
                 ? ent.Comp.DischargedRechargeRate
                 : ent.Comp.ChargedRechargeRate;
             Dirty(ent, recharger);
+            _battery.RefreshChargeRate(ent.Owner); // BW: refresh rate
         }
     }
 }
