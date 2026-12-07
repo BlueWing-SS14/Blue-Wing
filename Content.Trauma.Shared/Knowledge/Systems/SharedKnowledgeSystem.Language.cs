@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Medical.Common.Body;
 using Content.Shared.Body;
 using Content.Shared.Chat;
 using Content.Trauma.Common.Chat;
@@ -24,6 +25,7 @@ public abstract partial class SharedKnowledgeSystem
             after: [ typeof(InitialBodySystem) ]); // great engine
         SubscribeLocalEvent<LanguageSpeakerComponent, MapInitEvent>(OnSpeakerMapInit,
             after: [ typeof(InitialBodySystem) ]);
+        SubscribeLocalEvent<LanguageSpeakerComponent, BodyInitEvent>(OnSpeakerBodyInit); // BW: before skill chips
     }
 
     private void OnLanguageInit(Entity<LanguageKnowledgeComponent> ent, ref MapInitEvent args)
@@ -174,7 +176,18 @@ public abstract partial class SharedKnowledgeSystem
         UpdateEntityLanguages(ent);
     }
 
+    // BW start
+    private void OnSpeakerBodyInit(Entity<LanguageSpeakerComponent> ent, ref BodyInitEvent args)
+    {
+        InitSpeakerLanguages(ent);
+    }
+
     private void OnSpeakerMapInit(Entity<LanguageSpeakerComponent> ent, ref MapInitEvent args)
+    {
+        InitSpeakerLanguages(ent);
+    }
+
+    private void InitSpeakerLanguages(Entity<LanguageSpeakerComponent> ent)
     {
         // always start with spoken language regardless of knowledge
         _language.EnsureValidLanguage(ent.AsNullable());
@@ -216,6 +229,7 @@ public abstract partial class SharedKnowledgeSystem
 
         UpdateEntityLanguages(ent);
     }
+    // BW end
 
     [SubscribeLocalEvent]
     private void OnLanguageHeard(Entity<KnowledgeHolderComponent> ent, ref ChatMessageOverrideInVoiceRangeEvent args)
