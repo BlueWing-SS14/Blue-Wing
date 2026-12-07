@@ -102,19 +102,31 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             _metaData.SetEntityDescription(uid, proto.Description, meta);
         }
 
+        var visualsChanged = false; // BW: defer chameleon visual refresh
         // item sprite logic
         if (TryComp(uid, out ItemComponent? item) &&
             proto.TryComp(out ItemComponent? otherItem, Factory))
         {
-            _itemSystem.CopyVisuals(uid, otherItem, item);
+            // BW start: defer VisualsChanged until item and clothing visuals update
+            _itemSystem.CopyVisuals(uid, otherItem, item, updateVisuals: false);
+            visualsChanged = true;
+            // BW end
         }
 
         // clothing sprite logic
         if (TryComp(uid, out ClothingComponent? clothing) &&
             proto.TryComp(out ClothingComponent? otherClothing, Factory))
         {
-            _clothingSystem.CopyVisuals(uid, otherClothing, clothing);
+            // BW start: defer VisualsChanged until item and clothing visuals update
+            _clothingSystem.CopyVisuals(uid, otherClothing, clothing, updateVisuals: false);
+            visualsChanged = true;
+            // BW end
         }
+
+        // BW start: flush deferred visual refresh
+        if (visualsChanged)
+            _itemSystem.VisualsChanged(uid);
+        // BW end
 
         // appearance data logic
         if (TryComp(uid, out AppearanceComponent? appearance) &&
