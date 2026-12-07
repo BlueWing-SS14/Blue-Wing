@@ -3,6 +3,7 @@
 using Content.Medical.Common.Body;
 using Content.Server.Ghost.Roles.Components;
 using Content.Shared.Station.Systems;
+using Content.Trauma.Shared.Knowledge.Systems;
 
 namespace Content.Trauma.Server.Ghost;
 
@@ -11,7 +12,16 @@ public sealed partial class TraumaGhostRoleSystem : EntitySystem
     [Dependency] private StationSpawningSystem _stationSpawning = default!;
 
     // Use body init event so that skill chip organ special actually manages to find brain
-    [SubscribeLocalEvent]
+    // BW start: wait for language init before job specials install skill chips
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<GhostRoleComponent, BodyInitEvent>(OnInit,
+            after: [typeof(SharedKnowledgeSystem)]);
+    }
+    // BW end
+
     private void OnInit(Entity<GhostRoleComponent> ent, ref BodyInitEvent args)
     {
         if (ent.Comp.JobProto is not { } job)
