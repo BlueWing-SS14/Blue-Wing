@@ -119,7 +119,7 @@ public abstract partial class SharedItemSystem : EntitySystem
     /// <summary>
     ///     Copy all item specific visuals from another item.
     /// </summary>
-    public void CopyVisuals(EntityUid uid, ItemComponent otherItem, ItemComponent? item = null)
+    public void CopyVisuals(EntityUid uid, ItemComponent otherItem, ItemComponent? item = null, bool updateVisuals = true) // BW: add updateVisuals flag
     {
         if (!Resolve(uid, ref item))
             return;
@@ -129,7 +129,8 @@ public abstract partial class SharedItemSystem : EntitySystem
         item.HeldPrefix = otherItem.HeldPrefix;
 
         Dirty(uid, item);
-        VisualsChanged(uid);
+        if (updateVisuals) // BW: gated by updateVisuals
+            VisualsChanged(uid);
     }
 
     #endregion

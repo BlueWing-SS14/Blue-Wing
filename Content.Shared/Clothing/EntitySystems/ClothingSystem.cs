@@ -181,7 +181,7 @@ public abstract partial class ClothingSystem : EntitySystem
     /// <summary>
     ///     Copy all clothing specific visuals from another item.
     /// </summary>
-    public void CopyVisuals(EntityUid uid, ClothingComponent otherClothing, ClothingComponent? clothing = null)
+    public void CopyVisuals(EntityUid uid, ClothingComponent otherClothing, ClothingComponent? clothing = null, bool updateVisuals = true) // BW: add updateVisuals flag
     {
         if (!Resolve(uid, ref clothing))
             return;
@@ -190,7 +190,8 @@ public abstract partial class ClothingSystem : EntitySystem
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
         clothing.RsiPath = otherClothing.RsiPath;
 
-        _itemSys.VisualsChanged(uid);
+        if (updateVisuals) // BW: gated by updateVisuals
+            _itemSys.VisualsChanged(uid);
         Dirty(uid, clothing);
     }
 
