@@ -91,7 +91,10 @@ public sealed partial class CombatModeIndicatorsOverlay : Overlay // Trauma - ad
                 sight = _sprite.Frame0(sprite);
         }
         // </Trauma>
-        DrawSight(sight, args.ScreenHandle, mousePos, limitedScale * Scale);
+        // BW start: size normalization
+        var sizeNormalization = Math.Min(1f, Math.Max(_meleeSight.Width, _meleeSight.Height) / (float) Math.Max(1, Math.Max(sight.Width, sight.Height)));
+        DrawSight(sight, args.ScreenHandle, mousePos, limitedScale * Scale * sizeNormalization);
+        // BW end
     }
 
     private void DrawSight(Texture sight, DrawingHandleScreen screen, Vector2 centerPos, float scale)
