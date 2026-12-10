@@ -7,9 +7,11 @@ using Content.Trauma.Shared.Language.Components.Translators;
 using Content.Trauma.Shared.Language.Events;
 using Content.Trauma.Shared.Language.Systems;
 using Content.Shared.Interaction;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
@@ -22,6 +24,7 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private ItemToggleSystem _itemToggle = default!; // BW: translator sync
 
     public override void Initialize()
     {
@@ -32,7 +35,7 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
 
         SubscribeLocalEvent<HandheldTranslatorComponent, EntGotInsertedIntoContainerMessage>(OnTranslatorInserted);
         SubscribeLocalEvent<HandheldTranslatorComponent, EntParentChangedMessage>(OnTranslatorParentChanged);
-        SubscribeLocalEvent<HandheldTranslatorComponent, ActivateInWorldEvent>(OnTranslatorToggle);
+        SubscribeLocalEvent<HandheldTranslatorComponent, ActivateInWorldEvent>(OnTranslatorToggle, before: [typeof(ItemToggleSystem)]); // BW: before ItemToggle
         SubscribeLocalEvent<HandheldTranslatorComponent, PowerCellSlotEmptyEvent>(OnPowerCellSlotEmpty);
         SubscribeLocalEvent<HandheldTranslatorComponent, PowerCellChangedEvent>(OnPowerCellChanged);
         SubscribeLocalEvent<HandheldTranslatorComponent, ItemToggledEvent>(OnItemToggled);
@@ -56,7 +59,7 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
 
         foreach (var (translator, translatorComp) in component.Translators.ToArray())
         {
-            if (!translatorComp.Enabled || !_powerCell.HasActivatableCharge(uid))
+            if (!translatorComp.Enabled || !_powerCell.HasActivatableCharge(translator)) // BW: own cell
                 continue;
 
             if (!_containers.TryGetContainingContainer(translator, out var container) || container.Owner != uid)
@@ -100,6 +103,22 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
         if (!translatorComp.ToggleOnInteract)
             return;
 
+        // BW start
+        if (TryComp<ItemToggleComponent>(translator, out var toggle))
+        {
+            if (args.Handled || args.Complex || !toggle.OnActivate || !toggle.RequireComplexInteract
+                || !HasComp<ToggleCellDrawComponent>(translator))
+                return;
+
+            args.Handled = true;
+            if (toggle.Activated)
+                _itemToggle.TryDeactivate((translator, toggle), args.User, predicted: false, consciousAction: false);
+            else
+                _itemToggle.TryActivate((translator, toggle), args.User, predicted: false, showPopup: true, consciousAction: false);
+            return;
+        }
+        // BW end
+
         // This will show a popup if false
         var hasPower = _powerCell.HasDrawCharge(translator);
         var isEnabled = !translatorComp.Enabled && hasPower;
@@ -107,18 +126,7 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
         translatorComp.Enabled = isEnabled;
         _powerCell.SetDrawEnabled(translator, isEnabled);
 
-        if (_containers.TryGetContainingContainer(translator, out var holderCont)
-            && holderCont.Owner is var holder
-            && TryComp<LanguageSpeakerComponent>(holder, out var languageComp))
-        {
-            // The first new spoken language added by this translator, or null
-            var firstNewLanguage = translatorComp.SpokenLanguages.FirstOrDefault(it => !languageComp.Speaks.Contains(it));
-            _language.UpdateEntityLanguages(holder);
-
-            // Update the current language of the entity if necessary
-            if (isEnabled && translatorComp.SetLanguageOnInteract && firstNewLanguage is { })
-                _language.SetLanguage((holder, languageComp), firstNewLanguage);
-        }
+        RefreshHolderLanguages(translator, translatorComp, isEnabled); // BW: holder languages
 
         OnAppearanceChange(translator, translatorComp);
 
@@ -132,6 +140,9 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
 
     private void OnPowerCellSlotEmpty(EntityUid translator, HandheldTranslatorComponent component, PowerCellSlotEmptyEvent args)
     {
+        if (HasComp<ToggleCellDrawComponent>(translator)) // BW: skipped for ToggleCellDraw
+            return;
+
         component.Enabled = false;
         _powerCell.SetDrawEnabled(translator, false);
         OnAppearanceChange(translator, component);
@@ -142,6 +153,16 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
 
     private void OnPowerCellChanged(EntityUid translator, HandheldTranslatorComponent component, PowerCellChangedEvent args)
     {
+        // BW start
+        if (HasComp<ToggleCellDrawComponent>(translator))
+        {
+            _itemToggle.TrySetActive(
+                translator, !args.Ejected && _powerCell.HasDrawCharge(translator),
+                predicted: false, showPopup: false);
+            return;
+        }
+        // BW end
+
         var hasCharge = _powerCell.HasActivatableCharge(translator);
         component.Enabled = hasCharge;
         _powerCell.SetDrawEnabled(translator, hasCharge);
@@ -151,18 +172,49 @@ public sealed partial class TranslatorSystem : SharedTranslatorSystem
             _language.UpdateEntityLanguages(holderCont.Owner);
     }
 
-    private void OnItemToggled(EntityUid translator, HandheldTranslatorComponent component, ItemToggledEvent args)
+    private void OnItemToggled(EntityUid translator, HandheldTranslatorComponent component, ref ItemToggledEvent args) // BW: by-ref subscription
     {
         var hasCharge = _powerCell.HasActivatableCharge(translator);
         var shouldEnable = args.Activated && hasCharge;
 
         component.Enabled = shouldEnable;
-        _powerCell.SetDrawEnabled(translator, shouldEnable);
-        OnAppearanceChange(translator, component);
 
-        if (_containers.TryGetContainingContainer((translator, null, null), out var holderCont) && HasComp<LanguageSpeakerComponent>(holderCont.Owner))
-            _language.UpdateEntityLanguages(holderCont.Owner);
+        // BW start
+        if (!HasComp<ToggleCellDrawComponent>(translator))
+        {
+            _powerCell.SetDrawEnabled(translator, shouldEnable);
+            OnAppearanceChange(translator, component);
+        }
+        // BW end
+
+        RefreshHolderLanguages(translator, component, shouldEnable && args.User != null);
+
+        // BW start: popup on manual toggle
+        if (args.User is { } user)
+        {
+            var loc = shouldEnable ? "translator-component-turnon" : "translator-component-shutoff";
+            _popup.PopupEntity(Loc.GetString(loc, ("translator", translator)), translator, user);
+        }
+        // BW end
     }
+
+    // BW start
+    private void RefreshHolderLanguages(EntityUid translator, HandheldTranslatorComponent component, bool selectLanguage)
+    {
+        if (!_containers.TryGetContainingContainer(translator, out var holderCont)
+            || !TryComp<LanguageSpeakerComponent>(holderCont.Owner, out var speaker))
+            return;
+
+        var firstNewLanguage = selectLanguage && component.SetLanguageOnInteract
+            ? component.SpokenLanguages.FirstOrDefault(language => !speaker.Speaks.Contains(language))
+            : default;
+
+        _language.UpdateEntityLanguages(holderCont.Owner);
+
+        if (firstNewLanguage != default)
+            _language.SetLanguage((holderCont.Owner, speaker), firstNewLanguage);
+    }
+    // BW end
 
     private void CopyLanguages(BaseTranslatorComponent from, DetermineEntityLanguagesEvent to, LanguageSpeakerComponent knowledge)
     {
