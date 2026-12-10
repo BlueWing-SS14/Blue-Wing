@@ -50,6 +50,8 @@ public sealed partial class DepartmentTimeRequirement : JobRequirement
 
         var deptDiffSpan = Time - playtime;
         var deptDiff = deptDiffSpan.TotalMinutes;
+        if (Inverted && deptDiff <= 0) // BW: over-time rounded up to the minute
+            deptDiffSpan = TimeSpan.FromMinutes(Math.Floor(-deptDiff) + 1);
         var formattedDeptDiff = ContentLocalizationManager.FormatPlaytime(deptDiffSpan);
         var nameDepartment = "role-timer-department-unknown";
 
