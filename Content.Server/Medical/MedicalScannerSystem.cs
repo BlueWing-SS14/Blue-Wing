@@ -148,7 +148,14 @@ namespace Content.Server.Medical
             // <Trauma>
             if (args.Port != MedicalScannerComponent.ScannerPort)
                 return;
+            // </Trauma>
 
+            // BW start: ignore links removed from other consoles
+            if (args.RemovedPortUid is { } source && component.ConnectedConsole != source)
+                return;
+            // BW end
+
+            // <Trauma>
             if (component.ConnectedConsole is {} console)
             {
                 var ev = new ScannerDisconnectedEvent(uid);
@@ -168,6 +175,17 @@ namespace Content.Server.Medical
             {
                 var ev = new ScannerConnectedEvent(uid);
                 RaiseLocalEvent(console, ref ev);
+                // </Trauma>
+
+                // BW start: sync the console with an occupant scanned before anchoring
+                if (component.BodyContainer.ContainedEntity is { } subject)
+                {
+                    var inserted = new ScannerInsertedEvent(uid, subject);
+                    RaiseLocalEvent(console, ref inserted);
+                }
+                // BW end
+
+                // <Trauma>
             }
             else
             {

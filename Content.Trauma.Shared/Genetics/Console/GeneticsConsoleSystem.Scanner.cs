@@ -38,16 +38,31 @@ public sealed partial class GeneticsConsoleSystem
 
     private void OnScannerDisconnected(Entity<GeneticsScannerComponent> ent, ref ScannerDisconnectedEvent args)
     {
+        // BW start: ignore other scanners disconnecting
+        if (ent.Comp.Scanner != args.Scanner)
+            return;
+        // BW end
+
         SetScanner(ent.AsNullable(), null);
     }
 
     private void OnScannerInserted(Entity<GeneticsScannerComponent> ent, ref ScannerInsertedEvent args)
     {
+        // BW start: ignore other scanners inserting
+        if (ent.Comp.Scanner != args.Scanner)
+            return;
+        // BW end
+
         SetScannedMob(ent.AsNullable(), args.Target);
     }
 
     private void OnScannerEjected(Entity<GeneticsScannerComponent> ent, ref ScannerEjectedEvent args)
     {
+        // BW start: ignore other scanners ejecting
+        if (ent.Comp.Scanner != args.Scanner || ent.Comp.ScannedMob != args.Target)
+            return;
+        // BW end
+
         SetScannedMob(ent.AsNullable(), null);
     }
 
@@ -72,9 +87,10 @@ public sealed partial class GeneticsConsoleSystem
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.AsNullable(), _doAfter.TryStartDoAfter(doAfterArgs));
-
-        Speak(ent, "scanning");
+        // BW start: announce scanning only while running
+        if (SetBusy(ent.AsNullable(), doAfterArgs))
+            Speak(ent, "scanning");
+        // BW end
     }
 
     private void OnScanDoAfter(Entity<GeneticsScannerComponent> ent, ref ScanDoAfterEvent args)
@@ -131,7 +147,12 @@ public sealed partial class GeneticsConsoleSystem
 
         ent.Comp.Scanner = scanner;
         DirtyField(ent, nameof(GeneticsScannerComponent.Scanner));
-        UpdateUI(ent);
+        // BW start: clear scanned mob on scanner change
+        if (ent.Comp.ScannedMob != null)
+            SetScannedMob(ent, null);
+        else
+            UpdateUI(ent);
+        // BW end
     }
 
     private void SetScannedMob(Entity<GeneticsScannerComponent?> ent, EntityUid? mob)
@@ -155,23 +176,25 @@ public sealed partial class GeneticsConsoleSystem
         DirtyField(ent, nameof(GeneticsScannerComponent.Busy));
     }
 
-    private void SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args)
+    private bool SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args) // BW: return whether the action is running
     {
         // set it first incase an aghost is using it so it doesn't get stuck as true, the event handler would run before the SetBusy otherwise
         SetBusy(ent, true);
         if (!_doAfter.TryStartDoAfter(args))
             SetBusy(ent, false);
+
+        return _scannerQuery.TryComp(ent.Owner, out var scanner) && scanner.Busy; // BW: report active scan state
     }
 
     private void UpdateUI(Entity<GeneticsScannerComponent?> ent)
     {
-        if (!_scannerQuery.Resolve(ent, ref ent.Comp))
+        if (!_net.IsServer || !_scannerQuery.Resolve(ent, ref ent.Comp)) // BW: publish genome state only on the server
             return;
 
         _sequences.Clear();
         if (ent.Comp.ScannedMob is {} mob)
             _genome.AddSequenceStates(mob, _sequences);
-        var state = new GeneticsConsoleState(_sequences);
+        var state = new GeneticsConsoleState([.._sequences]); // BW: copy sequence list per state
         _ui.SetUiState(ent.Owner, GeneticsConsoleUiKey.Key, state);
     }
 
@@ -184,6 +207,7 @@ public sealed partial class GeneticsConsoleSystem
 
     public bool CanKeepWorkingOn(Entity<GeneticsScannerComponent?> ent, EntityUid mob)
         => _scannerQuery.Resolve(ent, ref ent.Comp) &&
+            ent.Comp.Scanner != null && // BW: require an attached scanner
             ent.Comp.ScannedMob == mob && // no bait n switch
             _mutation.CanMutate(mob) &&
             _power.IsPowered(ent.Owner);
