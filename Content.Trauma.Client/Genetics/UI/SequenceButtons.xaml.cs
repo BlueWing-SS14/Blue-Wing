@@ -24,20 +24,25 @@ public sealed partial class SequenceButtons : ScrollContainer
 
         OnSelected += sel =>
         {
+            // BW start
+            _selected = _selected == sel ? null : sel;
             for (int i = 0; i < _buttons.Count; i++)
             {
                 var index = (uint) i;
-                _buttons[i].Pressed = sel == index;
+                _buttons[i].Pressed = _selected == index;
             }
-            _selected = _selected == sel
-                ? null
-                : sel;
+            // BW end
         };
     }
 
     public void SetStates(List<SequenceState> states)
     {
+        var selectedNumber = Sequence?.Number;
         _sequences = states;
+        // BW start
+        var selectedIndex = selectedNumber is {} number ? states.FindIndex(state => state.Number == number) : -1;
+        _selected = selectedIndex >= 0 ? (uint) selectedIndex : null;
+        // BW end
     }
 
     public void UpdateSequences()

@@ -148,7 +148,12 @@ namespace Content.Server.Medical
             // <Trauma>
             if (args.Port != MedicalScannerComponent.ScannerPort)
                 return;
+            // </Trauma>
 
+            if (args.RemovedPortUid is { } source && component.ConnectedConsole != source) // BW: removed port guard
+                return;
+
+            // <Trauma>
             if (component.ConnectedConsole is {} console)
             {
                 var ev = new ScannerDisconnectedEvent(uid);
@@ -168,6 +173,17 @@ namespace Content.Server.Medical
             {
                 var ev = new ScannerConnectedEvent(uid);
                 RaiseLocalEvent(console, ref ev);
+                // </Trauma>
+
+                // BW start: inserted event
+                if (component.BodyContainer.ContainedEntity is { } subject)
+                {
+                    var inserted = new ScannerInsertedEvent(uid, subject);
+                    RaiseLocalEvent(console, ref inserted);
+                }
+                // BW end
+
+                // <Trauma>
             }
             else
             {
@@ -249,7 +265,9 @@ namespace Content.Server.Medical
             if (!HasComp<BodyComponent>(to_insert))
                 return;
 
-            _containerSystem.Insert(to_insert, scannerComponent.BodyContainer);
+            if (!_containerSystem.Insert(to_insert, scannerComponent.BodyContainer)) // BW: container insert guard
+                return;
+
             UpdateAppearance(uid, scannerComponent);
         }
 

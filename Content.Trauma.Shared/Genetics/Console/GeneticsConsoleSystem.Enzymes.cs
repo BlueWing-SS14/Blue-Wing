@@ -64,8 +64,8 @@ public sealed partial class GeneticsConsoleSystem
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.Owner, _doAfter.TryStartDoAfter(doAfterArgs));
-        Speak(ent, "applying-enzymes");
+        if (SetBusy(ent.Owner, doAfterArgs)) // BW: conditional Speak
+            Speak(ent, "applying-enzymes");
     }
 
     private void OnApplyEnzymesDoAfter(Entity<GeneticsConsoleEnzymesComponent> ent, ref ApplyEnzymesDoAfterEvent args)

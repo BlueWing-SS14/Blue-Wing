@@ -38,16 +38,25 @@ public sealed partial class GeneticsConsoleSystem
 
     private void OnScannerDisconnected(Entity<GeneticsScannerComponent> ent, ref ScannerDisconnectedEvent args)
     {
+        if (ent.Comp.Scanner != args.Scanner) // BW: guard for other scanners disconnecting
+            return;
+
         SetScanner(ent.AsNullable(), null);
     }
 
     private void OnScannerInserted(Entity<GeneticsScannerComponent> ent, ref ScannerInsertedEvent args)
     {
+        if (ent.Comp.Scanner != args.Scanner) // BW: guard for other scanners inserting
+            return;
+
         SetScannedMob(ent.AsNullable(), args.Target);
     }
 
     private void OnScannerEjected(Entity<GeneticsScannerComponent> ent, ref ScannerEjectedEvent args)
     {
+        if (ent.Comp.Scanner != args.Scanner || ent.Comp.ScannedMob != args.Target) // BW: guard for other scanners ejecting
+            return;
+
         SetScannedMob(ent.AsNullable(), null);
     }
 
@@ -72,9 +81,8 @@ public sealed partial class GeneticsConsoleSystem
             BreakOnDamage = true,
             AttemptFrequency = AttemptFrequency.EveryTick
         };
-        SetBusy(ent.AsNullable(), _doAfter.TryStartDoAfter(doAfterArgs));
-
-        Speak(ent, "scanning");
+        if (SetBusy(ent.AsNullable(), doAfterArgs)) // BW: conditional Speak
+            Speak(ent, "scanning");
     }
 
     private void OnScanDoAfter(Entity<GeneticsScannerComponent> ent, ref ScanDoAfterEvent args)
@@ -131,7 +139,10 @@ public sealed partial class GeneticsConsoleSystem
 
         ent.Comp.Scanner = scanner;
         DirtyField(ent, nameof(GeneticsScannerComponent.Scanner));
-        UpdateUI(ent);
+        if (ent.Comp.ScannedMob != null)
+            SetScannedMob(ent, null);
+        else
+            UpdateUI(ent); // BW: scan state sync
     }
 
     private void SetScannedMob(Entity<GeneticsScannerComponent?> ent, EntityUid? mob)
@@ -155,23 +166,25 @@ public sealed partial class GeneticsConsoleSystem
         DirtyField(ent, nameof(GeneticsScannerComponent.Busy));
     }
 
-    private void SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args)
+    private bool SetBusy(Entity<GeneticsScannerComponent?> ent, DoAfterArgs args) // BW: busy state
     {
         // set it first incase an aghost is using it so it doesn't get stuck as true, the event handler would run before the SetBusy otherwise
         SetBusy(ent, true);
         if (!_doAfter.TryStartDoAfter(args))
             SetBusy(ent, false);
+
+        return _scannerQuery.TryComp(ent.Owner, out var scanner) && scanner.Busy; // BW: report active scan state
     }
 
     private void UpdateUI(Entity<GeneticsScannerComponent?> ent)
     {
-        if (!_scannerQuery.Resolve(ent, ref ent.Comp))
+        if (!_net.IsServer || !_scannerQuery.Resolve(ent, ref ent.Comp)) // BW: server only
             return;
 
         _sequences.Clear();
         if (ent.Comp.ScannedMob is {} mob)
             _genome.AddSequenceStates(mob, _sequences);
-        var state = new GeneticsConsoleState(_sequences);
+        var state = new GeneticsConsoleState([.._sequences]); // BW: copy sequences
         _ui.SetUiState(ent.Owner, GeneticsConsoleUiKey.Key, state);
     }
 
@@ -184,6 +197,7 @@ public sealed partial class GeneticsConsoleSystem
 
     public bool CanKeepWorkingOn(Entity<GeneticsScannerComponent?> ent, EntityUid mob)
         => _scannerQuery.Resolve(ent, ref ent.Comp) &&
+            ent.Comp.Scanner != null && // BW: require an attached scanner
             ent.Comp.ScannedMob == mob && // no bait n switch
             _mutation.CanMutate(mob) &&
             _power.IsPowered(ent.Owner);

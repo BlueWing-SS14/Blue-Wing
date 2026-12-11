@@ -75,12 +75,7 @@ namespace Content.Server.Cloning
 
             foreach (var port in receiver.Outputs.Values.SelectMany(ports => ports))
             {
-                if (TryComp<MedicalScannerComponent>(port, out var scanner))
-                {
-                    component.GeneticScanner = port;
-                    scanner.ConnectedConsole = uid;
-                }
-
+                // BW: scanner via events
                 if (TryComp<CloningPodComponent>(port, out var pod))
                 {
                     component.CloningPod = port;
@@ -91,12 +86,7 @@ namespace Content.Server.Cloning
 
         private void OnNewLink(EntityUid uid, CloningConsoleComponent component, NewLinkEvent args)
         {
-            if (TryComp<MedicalScannerComponent>(args.Sink, out var scanner) && args.SourcePort == CloningConsoleComponent.ScannerPort)
-            {
-                component.GeneticScanner = args.Sink;
-                scanner.ConnectedConsole = uid;
-            }
-
+            // BW: scanner via events
             if (TryComp<CloningPodComponent>(args.Sink, out var pod) && args.SourcePort == CloningConsoleComponent.PodPort)
             {
                 component.CloningPod = args.Sink;
@@ -107,12 +97,12 @@ namespace Content.Server.Cloning
 
         private void OnPortDisconnected(EntityUid uid, CloningConsoleComponent component, PortDisconnectedEvent args)
         {
-            if (args.Port == CloningConsoleComponent.ScannerPort)
-                component.GeneticScanner = null;
+            // BW start
+            if (args.Port != CloningConsoleComponent.PodPort)
+                return;
 
-            if (args.Port == CloningConsoleComponent.PodPort)
-                component.CloningPod = null;
-
+            component.CloningPod = null;
+            // BW end
             UpdateUserInterface(uid, component);
         }
 
