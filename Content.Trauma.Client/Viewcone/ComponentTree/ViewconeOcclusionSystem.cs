@@ -20,6 +20,10 @@ public sealed partial class ViewconeOcclusionSystem : ComponentTreeSystem<Viewco
 
     protected override Box2 ExtractAabb(in ComponentTreeEntry<ViewconeOccludableComponent> entry, Vector2 pos, Angle rot)
     {
-        return _sprite.CalculateBounds((entry.Uid, _spriteQuery.Comp(entry.Uid)), pos, rot, default).CalcBoundingBox();
+        // BW start: safe sprite bounds
+        return _spriteQuery.TryComp(entry.Uid, out var sprite)
+            ? _sprite.CalculateBounds((entry.Uid, sprite), pos, rot, default).CalcBoundingBox()
+            : Box2.UnitCentered.Translated(pos);
+        // BW end
     }
 }

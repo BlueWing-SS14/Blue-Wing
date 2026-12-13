@@ -15,11 +15,14 @@ namespace Content.Trauma.Client.Viewcone.Overlays;
 /// Queries the bounds for each viewport for all <see cref="ViewconeOccludableComponent"/>, then
 /// sets their alpha before entities render in accordance with whether they should be in view or not
 ///
-/// This alpha pass only works because of <see cref="ViewconeResetAlphaOverlay"/>, which resets in a later stage of rendering.
+/// Alpha is applied here; it is reset via ResetIfNeeded()/ResetState() in this overlay and
+/// <see cref="ViewconeOverlaySystem.ResetOccludables"/> in <see cref="ViewconeOverlaySystem"/>
+/// when the eye is lost or the overlays are removed.
 /// </summary>
 public sealed partial class ViewconeSetAlphaOverlay : Overlay
 {
     [Dependency] private IEntityManager _ent = default!;
+    [Dependency] private IEyeManager _eye = default!; // BW: eye manager
     [Dependency] private IGameTiming _timing = default!;
     private readonly MetaDataSystem _meta;
     private readonly SharedContainerSystem _container;
@@ -39,6 +42,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
 
     // slightly sus but cached from beforedraw to use in draw.
     private Entity<EyeComponent, ViewconeComponent>? _nextEye;
+    private bool _needsReset; // BW: alpha reset flag
 
     public ViewconeSetAlphaOverlay()
     {
@@ -60,10 +64,16 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
         _nextEye = null;
+        if (args.Viewport.Eye != _eye.CurrentEye) return false; // BW: skip non-current eye
 
         // TODO: rt pr to add Entity<EyeComponent>? Entity to IEye then just use ?.Entity here
         if (args.Viewport.Eye == null)
+        // BW start: reset alpha eye lost
+        {
+            ResetIfNeeded();
             return false;
+        }
+        // BW end
 
         // This is really stupid but there isn't another way to reverse an eye entity from just an IEye afaict
         // It's not really inefficient though. theres only at most a few of these inside PVS anyway
@@ -74,19 +84,51 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
                 continue;
 
             if (!_query.TryComp(uid, out var viewcone))
+            // BW start: reset alpha no viewcone
+            {
+                ResetIfNeeded();
                 return false;
+            }
+            // BW end
 
             _nextEye = (uid, eye, viewcone);
             break;
         }
 
-        return _nextEye != null;
+        // BW start: reset alpha no eye
+        if (_nextEye == null)
+        {
+            ResetIfNeeded();
+            return false;
+        }
+
+        return true;
+        // BW end
     }
+
+    // BW start: alpha reset helpers
+    private void ResetIfNeeded()
+    {
+        if (!_needsReset)
+            return;
+
+        _needsReset = false;
+        _cone.ResetOccludables();
+    }
+
+    public void ResetState()
+    {
+        _needsReset = false;
+        _nextEye = null;
+    }
+    // BW end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
         if (_nextEye is not { } nextEye)
             return;
+
+        _needsReset = true; // BW: mark alpha applied
 
         var (ent, eye, cone) = nextEye;
 
@@ -127,7 +169,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             if (sprite.ContainerOccluded || _container.IsEntityInContainer(uid))
             {
                 if (comp.Memory is { } containedMemory)
-                    _sprite.SetVisible(containedMemory, false);
+                    _cone.SetAlpha(containedMemory, 0f); // BW: _sprite.SetVisible -> _cone.SetAlpha
                 continue; // completely ignore anything in a container since it won't be visible anyway
             }
 
@@ -141,8 +183,12 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             var targetAlpha = 1f;
             if (enabled)
             {
-                var angleAlpha = (float) Math.Clamp((angleDist - halfAngle) + (radConeFeather * 0.5f), 0f, radConeFeather) / radConeFeather;
-                var distAlpha = Math.Clamp((distLength - cone.ConeIgnoreRadius) + (cone.ConeIgnoreFeather * 0.5f), 0f, cone.ConeIgnoreFeather) / cone.ConeIgnoreFeather;
+                // BW start: guard feather division
+                var feather = MathF.Max(radConeFeather, 0.0001f);
+                var ignoreFeather = MathF.Max(cone.ConeIgnoreFeather, 0.0001f);
+                var angleAlpha = (float) Math.Clamp((angleDist - halfAngle) + (feather * 0.5f), 0f, feather) / feather;
+                var distAlpha = Math.Clamp((distLength - cone.ConeIgnoreRadius) + (ignoreFeather * 0.5f), 0f, ignoreFeather) / ignoreFeather;
+                // BW end
                 targetAlpha = 1f - Math.Min(angleAlpha, distAlpha);
             }
 
@@ -176,6 +222,10 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             }
 
             // when things go out of view, they get a memory in their place
+            // BW start: drop deleted memory
+            if (comp.Memory is { } existingMemory && _ent.Deleted(existingMemory))
+                comp.Memory = null;
+            // BW end
             comp.Memory ??= _ent.SpawnAtPosition(MemoryEntity, xform.Coordinates);
             var memory = comp.Memory.Value;
             if (!_ent.EnsureComponent<ViewconeOccludedComponent>(uid, out occluded))
@@ -190,7 +240,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
                 _cone.SetAlpha(uid, 0f);
             }
 
-            if (!_spriteQuery.TryComp(memory, out var memorySprite))
+            if (!_spriteQuery.TryComp(memory, out _)) // BW: discard memory sprite
             {
                 // try again next frame? should never happen
                 _ent.DeleteEntity(memory);
@@ -198,7 +248,7 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
                 continue;
             }
 
-            var memoryVisible = _cone.IsVisible((ent, cone), eyePos, _xform.GetWorldPosition(memory));
+            var memoryVisible = _cone.IsVisible((ent, cone), eyePos, _xform.GetWorldPosition(memory), eye); // BW: pass eye param
 
             var diff = now - comp.LastSeen;
             // FIXME: this looks awful for people because the sprite opacity is applied to each layer instead of being deferred somehow
@@ -209,9 +259,10 @@ public sealed partial class ViewconeSetAlphaOverlay : Overlay
             }
 
             // TOS reference..?
+            var safeFadeTime = Math.Max(fadeTime, 0.0001); // BW: guard fade division
             var memoryAlpha = diff < cone.FadeStart
                 ? 1f
-                : 1f - (float) Math.Min(1.0, (diff - cone.FadeStart).TotalSeconds / fadeTime);
+                : 1f - (float) Math.Min(1.0, (diff - cone.FadeStart).TotalSeconds / safeFadeTime); // BW: use safe fade time
             if (memoryVisible)
                 memoryAlpha = 0f; // if you can see where a memory was and it's not there, the memory must be wrong
             // now actually fade the memory out

@@ -55,6 +55,7 @@
                 <CheckBox Name="SkillPopupsCheckBox" Text="{Loc 'ui-options-show-skill-popups'}" />
                 <CheckBox Name="MovieCreditsCheckBox" Text="{Loc 'round-end-credits-trauma-show-credits'}" />
                 <ui:OptionSlider Name="VisionGrainScaleSlider" Title="Vision cone grainyness"/>
+                <ui:OptionSlider Name="VisionDarknessScaleSlider" Title="{Loc 'ui-options-vision-darkness-scale'}" /> <!-- BW: vision cone darkness scale -->
                 <!-- </Trauma> -->
                 <ui:OptionColorSlider Name="HighlightsColorSlider"
                     Title="{Loc 'ui-options-highlights-color'}"
