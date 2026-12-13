@@ -1,6 +1,6 @@
 <p align="center"> <img alt="Blue Wing" width="750" height="600" src="https://github.com/Trauma-Station/Trauma-Station/blob/master/Resources/Textures/Logo/logo.png" /></p>
 
-Это форк [SS14](https://github.com/space-wizards/space-station-14) и [Traums Station](https://github.com/trauma-station/trauma-station) под названием Blue Wing.
+Это форк [SS14](https://github.com/space-wizards/space-station-14) и [Trauma Station](https://github.com/trauma-station/trauma-station) под названием Blue Wing.
 
 ## Ссылки
 
@@ -14,7 +14,7 @@
 
 ## Контрибуция
 
-Мы ради приветствовать контрибуцию от всех. Если хотите помочь присоиденяйтесь к [нашему Дискорд Серверу](https://y_qwerty_mama_shalava). Не стесняйтесь обращаться за помощью!
+Мы рады приветствовать контрибуцию от всех. Если хотите помочь - присоединяйтесь к [нашему Дискорд Серверу](https://y_qwerty_mama_shalava). Не стесняйтесь обращаться за помощью!
 Перед созданием Pull Request, пожалуйста, ознакомьтесь с [Руководством по Контрибуции](/CONTRIBUTING.md).
 
 
