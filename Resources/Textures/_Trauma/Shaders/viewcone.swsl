@@ -56,3 +56,4 @@ void fragment(){
     highp vec3 blindColor = mix(color.rgb, vec3(grayscale), grayscaleFactor) * (1.0 - clamp(DarknessScale, 0.0, 1.0)); // BW
 
     COLOR = vec4(mix(color.rgb, blindColor, mask), color.a); // BW
+}
