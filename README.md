@@ -1,38 +1,37 @@
-<p align="center"> <img alt="Space Station 14" width="750" height="600" src="https://github.com/Trauma-Station/Trauma-Station/blob/master/Resources/Textures/Logo/logo.png" /></p>
+<p align="center"> <img alt="Blue Wing" width="750" height="600" src="https://github.com/Trauma-Station/Trauma-Station/blob/master/Resources/Textures/Logo/logo.png" /></p>
 
-This is a fork of [SS14](https://github.com/space-wizards/space-station-14) called Trauma Station.
+Это форк [SS14](https://github.com/space-wizards/space-station-14) и [Trauma Station](https://github.com/trauma-station/trauma-station) под названием Blue Wing.
 
-## Links
+## Ссылки
 
-[Trauma Station Discord](https://discord.traumastation.com) | [Trauma Station Wiki](https://wiki.traumastation.com/wiki/Main_Page) | [Devbus Discord Server](https://discord.gg/f3rJaCuK)
+[Discord](https://echotry_loh)
 
-## Documentation/Wiki
+## Документация/Вики
 
-Trauma itself has a non-technical wiki on its content [here](https://wiki.traumastation.com/wiki/Main_Page)
+У Blue Wing нет собственной технической документации.
 
-SS14 Docs [docs site](https://docs.spacestation14.com/) has documentation on SS14's content, engine, game design, and more. It also has lots of resources for new contributors to the project.
+Документация по СС14 вцелом [*тык*](https://docs.spacestation14.com/) описывает почти всё от контента, движка и гейм дизайна вплоть до селфхостинга. Там находится большинство ресурсов для новых контрибуторов, так что пожалуйста, потрудитесь почитать.
 
-## Contributing
+## Контрибуция
 
-We are happy to accept contributions from anybody. Get in [our Discord Server](https://discord.traumastation.com) if you want to help. Feel free to check the [list of issues](https://github.com/Trauma-Station/Trauma-Station/issues) that need to be done and anybody can pick them up. Don't be afraid to ask for help either!
-Please read the [Contribution Guidelines](/CONTRIBUTING.md) before opening a pull request.
+Мы рады приветствовать контрибуцию от всех. Если хотите помочь - присоединяйтесь к [нашему Дискорд Серверу](https://y_qwerty_mama_shalava). Не стесняйтесь обращаться за помощью!
+Перед созданием Pull Request, пожалуйста, ознакомьтесь с [Руководством по Контрибуции](/CONTRIBUTING.md).
 
-We are not accepting translations of the game on our repository.
 
-## Building
+## Сборка
 
-1. Clone this repo.
-2. Run `RUN_THIS.py` to init submodules and download the engine.
-3. Compile the solution.
+1. Клонируйте этот репозиторий.
+2. Запустите `RUN_THIS.py` чтобы инициализировать подмодули (submodules) и скачать игровой движок.
+3. Скомпилируйте сборку.
 
-[More detailed instructions on building the project.](https://docs.goobstation.com/en/general-development/setup.html)
+[Более детальная инструкция.](https://docs.goobstation.com/en/general-development/setup.html)
 
-For advanced uses bear in mind we use a custom engine, [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox).
+Для продвинутых разработчиков, учитывайте, что проект использует модифицированный игровой движок, [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox).
 
-## License
+## Лицензия (License)
 
-All code in this codebase is released under the AGPL-3.0-or-later license. Some files were taken from other repositories and sublicensed from their original licenses. You can review the complete texts of these licenses in the LICENSES/ directory.
+Весь программный код этого проекта распространяется на условиях лицензии AGPL-3.0-or-later. Некоторые файлы были заимствованы из других репозиториев и распространяются на условиях их первоначальных лицензий. Полные тексты всех лицензий можно найти в директории LICENSES/.
 
-Most media assets are licensed under [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) unless stated otherwise. Assets have their license and the copyright in the metadata file. [Example](https://github.com/space-wizards/space-station-14/blob/master/Resources/Textures/Objects/Tools/crowbar.rsi/meta.json).
+Большинство медиафайлов (графические и другие ресурсы) распространяются по лицензии [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), если не указано иное. Информация о лицензии и авторских правах на каждый ресурс содержится в его файле метаданных.
 
-Note that some assets are licensed under the non-commercial [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) or similar non-commercial licenses and will need to be removed if you wish to use this project commercially.
+Обратите внимание, что некоторые ресурсы распространяются по некоммерческой лицензии [CC-BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) или аналогичным лицензиям, запрещающим коммерческое использование. Если вы планируете использовать этот проект в коммерческих целях, такие ресурсы необходимо будет удалить.
