@@ -160,23 +160,23 @@ accent-newyork-words-replace-40 = забей на это
 
 accent-newyork-words-41 = эй
 
-accent-newyork-words-replace-41 = йо
+accent-newyork-words-replace-41 = слухайте
 
 accent-newyork-words-42 = что
 
-accent-newyork-words-replace-42 = чё
+accent-newyork-words-replace-42 = шо
 
 accent-newyork-words-43 = когда
 
-accent-newyork-words-replace-43 = кода
+accent-newyork-words-replace-43 = когда-таки
 
 accent-newyork-words-44 = как
 
-accent-newyork-words-replace-44 = как-то
+accent-newyork-words-replace-44 = как-таки
 
 accent-newyork-words-45 = где
 
-accent-newyork-words-replace-45 = гдей
+accent-newyork-words-replace-45 = де
 
 accent-newyork-words-46 = почему
 
@@ -184,27 +184,27 @@ accent-newyork-words-replace-46 = чего ради
 
 accent-newyork-words-47 = да
 
-accent-newyork-words-replace-47 = ага
+accent-newyork-words-replace-47 = таки да
 
 accent-newyork-words-48 = нет
 
-accent-newyork-words-replace-48 = не-а
+accent-newyork-words-replace-48 = таки нет
 
 accent-newyork-words-49 = окей
 
-accent-newyork-words-replace-49 = лады
+accent-newyork-words-replace-49 = хай буде
 
 accent-newyork-words-50 = идёшь
 
-accent-newyork-words-replace-50 = чапаешь
+accent-newyork-words-replace-50 = шкандыбаешь
 
 accent-newyork-words-51 = хочу
 
-accent-newyork-words-replace-51 = хочу-хочу
+accent-newyork-words-replace-51 = хочу-таки
 
 accent-newyork-words-52 = должен
 
-accent-newyork-words-replace-52 = надо
+accent-newyork-words-replace-52 = таки должен
 
 accent-newyork-words-53 = собираюсь
 
@@ -212,135 +212,135 @@ accent-newyork-words-replace-53 = щас пойду
 
 accent-newyork-words-54 = не
 
-accent-newyork-words-replace-54 = не-е
+accent-newyork-words-replace-54 = таки не
 
 accent-newyork-words-55 = ты
 
-accent-newyork-words-replace-55 = ты-то
+accent-newyork-words-replace-55 = ты-таки
 
 accent-newyork-words-56 = сам
 
 accent-newyork-words-replace-56 = сам-то
 
-accent-newyork-words-57 = я есть
+accent-newyork-words-57 = конечно
 
-accent-newyork-words-replace-57 = я
+accent-newyork-words-replace-57 = таки да, конечно
 
-accent-newyork-words-58 = мы есть
+accent-newyork-words-58 = очень
 
-accent-newyork-words-replace-58 = мы
+accent-newyork-words-replace-58 = таки очень
 
-accent-newyork-words-59 = они есть
+accent-newyork-words-59 = сейчас
 
-accent-newyork-words-replace-59 = они
+accent-newyork-words-replace-59 = таки сейчас
 
 accent-newyork-words-60 = был
 
-accent-newyork-words-replace-60 = бол
+accent-newyork-words-replace-60 = таки был
 
 accent-newyork-words-61 = есть
 
-accent-newyork-words-replace-61 = ест
+accent-newyork-words-replace-61 = таки есть
 
-accent-newyork-words-62 = есть (мн)
+accent-newyork-words-62 = суть
 
-accent-newyork-words-replace-62 = а
+accent-newyork-words-replace-62 = таки суть
 
 accent-newyork-words-63 = этот
 
-accent-newyork-words-replace-63 = дэ
+accent-newyork-words-replace-63 = энтот
 
 accent-newyork-words-64 = в
 
-accent-newyork-words-replace-64 = ва
+accent-newyork-words-replace-64 = в
 
 accent-newyork-words-65 = из
 
-accent-newyork-words-replace-65 = оф
+accent-newyork-words-replace-65 = из
 
 accent-newyork-words-66 = о
 
-accent-newyork-words-replace-66 = 'бут
+accent-newyork-words-replace-66 = о
 
 accent-newyork-words-67 = потому что
 
-accent-newyork-words-replace-67 = 'каз
+accent-newyork-words-replace-67 = шоб вы знали, потому что
 
 accent-newyork-words-68 = ничего
 
-accent-newyork-words-replace-68 = ничо
+accent-newyork-words-replace-68 = ничего-таки
 
 accent-newyork-words-69 = что-то
 
-accent-newyork-words-replace-69 = чото
+accent-newyork-words-replace-69 = шо-то
 
 accent-newyork-words-70 = всё
 
-accent-newyork-words-replace-70 = всёчо
+accent-newyork-words-replace-70 = всё-таки
 
-accent-newyork-words-71 = окей
+accent-newyork-words-71 = ок
 
-accent-newyork-words-replace-71 = лады
+accent-newyork-words-replace-71 = хай буде
 
 accent-newyork-words-72 = дай мне
 
-accent-newyork-words-replace-72 = лемми
+accent-newyork-words-replace-72 = дайте мне уже
 
-accent-newyork-words-73 = дай мне (2)
+accent-newyork-words-73 = дайка мне
 
-accent-newyork-words-replace-73 = гими
+accent-newyork-words-replace-73 = дайте-таки мне
 
 accent-newyork-words-74 = скажи мне
 
-accent-newyork-words-replace-74 = скажи ж
+accent-newyork-words-replace-74 = скажите мне
 
 accent-newyork-words-75 = покажи мне
 
-accent-newyork-words-replace-75 = лемми глянуть
+accent-newyork-words-replace-75 = покажьте мне
 
 accent-newyork-words-76 = помнить
 
-accent-newyork-words-replace-76 = помнда
+accent-newyork-words-replace-76 = помнить-таки
 
 accent-newyork-words-77 = понимать
 
-accent-newyork-words-replace-77 = андастэнд
+accent-newyork-words-replace-77 = таки понимать
 
 accent-newyork-words-78 = слушать
 
-accent-newyork-words-replace-78 = лиссен
+accent-newyork-words-replace-78 = слухать
 
 accent-newyork-words-79 = мудила
 
-accent-newyork-words-replace-79 = мудака'
+accent-newyork-words-replace-79 = шмок
 
 accent-newyork-words-80 = иди сюда
 
-accent-newyork-words-replace-80 = ка'мер
+accent-newyork-words-replace-80 = идить сюда
 
 accent-newyork-words-81 = уходи
 
-accent-newyork-words-replace-81 = сваливай
+accent-newyork-words-replace-81 = идите уже отсюда
 
-accent-newyork-words-82 = окей
+accent-newyork-words-82 = окэй
 
-accent-newyork-words-replace-82 = лады
+accent-newyork-words-replace-82 = хай буде
 
 accent-newyork-words-83 = ИПК
 
-accent-newyork-words-replace-83 = жестянка'
+accent-newyork-words-replace-83 = жестянка
 
 accent-newyork-words-84 = дурак
 
-accent-newyork-words-replace-84 = придурок
+accent-newyork-words-replace-84 = шлимазл
 
-accent-newyork-words-85 = что-то (мн)
+accent-newyork-words-85 = чтото
 
-accent-newyork-words-replace-85 = чо-то'
+accent-newyork-words-replace-85 = шо-то
 
 accent-newyork-words-86 = устал от
 
-accent-newyork-words-replace-86 = задолбал'
+accent-newyork-words-replace-86 = задолбало меня
 
 accent-newyork-words-87 = починить
 
@@ -348,244 +348,244 @@ accent-newyork-words-replace-87 = залатать
 
 accent-newyork-words-88 = сломан
 
-accent-newyork-words-replace-88 = запаришь
+accent-newyork-words-replace-88 = накрылся медным тазом
 
 accent-newyork-words-89 = не делай
 
-accent-newyork-words-replace-89 = не
+accent-newyork-words-replace-89 = не делайте мне нервы
 
 accent-newyork-words-90 = не могу
 
-accent-newyork-words-replace-90 = не
+accent-newyork-words-replace-90 = не могу-таки
 
-accent-newyork-words-91 = я есть
+accent-newyork-words-91 = правда
 
-accent-newyork-words-replace-91 = я'м
+accent-newyork-words-replace-91 = шоб я так жил
 
-accent-newyork-words-92 = ты есть
+accent-newyork-words-92 = ужас
 
-accent-newyork-words-replace-92 = ты'рэ
+accent-newyork-words-replace-92 = ой вэй
 
-accent-newyork-words-93 = мы есть
+accent-newyork-words-93 = беда
 
-accent-newyork-words-replace-93 = мы'рэ
+accent-newyork-words-replace-93 = ой вэй, цурес
 
-accent-newyork-words-94 = они есть
+accent-newyork-words-94 = проблема
 
-accent-newyork-words-replace-94 = они'рэ
+accent-newyork-words-replace-94 = цурес
 
-accent-newyork-words-95 = я буду
+accent-newyork-words-95 = проблемы
 
-accent-newyork-words-replace-95 = я'лл
+accent-newyork-words-replace-95 = цурес
 
-accent-newyork-words-96 = ты будешь
+accent-newyork-words-96 = смешно
 
-accent-newyork-words-replace-96 = ты'лл
+accent-newyork-words-replace-96 = ой, не смешите мои тапочки
 
-accent-newyork-words-97 = мы будем
+accent-newyork-words-97 = шутка
 
-accent-newyork-words-replace-97 = мы'лл
+accent-newyork-words-replace-97 = хохма
 
-accent-newyork-words-98 = они будут
+accent-newyork-words-98 = шутить
 
-accent-newyork-words-replace-98 = они'лл
+accent-newyork-words-replace-98 = хохмить
 
-accent-newyork-words-99 = бы мог
+accent-newyork-words-99 = говорить
 
-accent-newyork-words-replace-99 = бы мог'
+accent-newyork-words-replace-99 = балакать
 
-accent-newyork-words-100 = должен был
+accent-newyork-words-100 = разговор
 
-accent-newyork-words-replace-100 = должен бы
+accent-newyork-words-replace-100 = балачка
 
-accent-newyork-words-101 = мог бы
+accent-newyork-words-101 = болтать
 
-accent-newyork-words-replace-101 = мог бы'
+accent-newyork-words-replace-101 = точить лясы
 
-accent-newyork-words-102 = я бы
+accent-newyork-words-102 = кричать
 
-accent-newyork-words-replace-102 = я'д
+accent-newyork-words-replace-102 = голосить
 
-accent-newyork-words-103 = ты бы
+accent-newyork-words-103 = крик
 
-accent-newyork-words-replace-103 = ты'д
+accent-newyork-words-replace-103 = гевалт
 
-accent-newyork-words-104 = мы бы
+accent-newyork-words-104 = помощь
 
-accent-newyork-words-replace-104 = мы'д
+accent-newyork-words-replace-104 = гевалт, спасайте
 
-accent-newyork-words-105 = они бы
+accent-newyork-words-105 = помогите
 
-accent-newyork-words-replace-105 = они'д
+accent-newyork-words-replace-105 = гевалт
 
-accent-newyork-words-106 = не есть
+accent-newyork-words-106 = друзья
 
-accent-newyork-words-replace-106 = не'сь
+accent-newyork-words-replace-106 = кенты
 
-accent-newyork-words-107 = не есть (мн)
+accent-newyork-words-107 = семья
 
-accent-newyork-words-replace-107 = не'рэ
+accent-newyork-words-replace-107 = мишпуха
 
-accent-newyork-words-108 = не есть (я)
+accent-newyork-words-108 = дети
 
-accent-newyork-words-replace-108 = не'
+accent-newyork-words-replace-108 = детишки
 
-accent-newyork-words-109 = иметь
+accent-newyork-words-109 = ребёнок
 
-accent-newyork-words-replace-109 = гот
+accent-newyork-words-replace-109 = дитё
 
-accent-newyork-words-110 = есть
+accent-newyork-words-110 = старик
 
-accent-newyork-words-replace-110 = тут'с
+accent-newyork-words-replace-110 = дедуля
 
-accent-newyork-words-111 = есть (мн)
+accent-newyork-words-111 = старуха
 
-accent-newyork-words-replace-111 = тут'рэ
+accent-newyork-words-replace-111 = бабуся
 
-accent-newyork-words-112 = давай
+accent-newyork-words-112 = врач
 
-accent-newyork-words-replace-112 = давай'с
+accent-newyork-words-replace-112 = доктор-таки
 
 accent-newyork-words-113 = псионика
 
-accent-newyork-words-replace-113 = голова-фу
+accent-newyork-words-replace-113 = мозговые фокусы
 
-accent-newyork-words-114 = хочу
+accent-newyork-words-114 = хотела
 
-accent-newyork-words-replace-114 = вонна
+accent-newyork-words-replace-114 = таки хотела
 
-accent-newyork-words-115 = должен
+accent-newyork-words-115 = должны
 
-accent-newyork-words-replace-115 = готта
+accent-newyork-words-replace-115 = таки должны
 
-accent-newyork-words-116 = дай мне
+accent-newyork-words-116 = ладно
 
-accent-newyork-words-replace-116 = гими
+accent-newyork-words-replace-116 = хай буде
 
-accent-newyork-words-117 = ты
+accent-newyork-words-117 = ничё
 
-accent-newyork-words-replace-117 = д'ю
+accent-newyork-words-replace-117 = таки ничего
 
-accent-newyork-words-118 = что ты
+accent-newyork-words-118 = никогда
 
-accent-newyork-words-replace-118 = вачча
+accent-newyork-words-replace-118 = ни в жисть
 
-accent-newyork-words-119 = собираешься делать
+accent-newyork-words-119 = всегда
 
-accent-newyork-words-replace-119 = агонна'ду
+accent-newyork-words-replace-119 = завсегда
 
-accent-newyork-words-120 = у меня есть
+accent-newyork-words-120 = вообще
 
-accent-newyork-words-replace-120 = я'в
+accent-newyork-words-replace-120 = таки вообще
 
-accent-newyork-words-121 = у тебя есть
+accent-newyork-words-121 = вдруг
 
-accent-newyork-words-replace-121 = ты'в
+accent-newyork-words-replace-121 = шоб вы знали
 
-accent-newyork-words-122 = у нас есть
+accent-newyork-words-122 = опять
 
-accent-newyork-words-replace-122 = мы'в
+accent-newyork-words-replace-122 = снова-таки
 
-accent-newyork-words-123 = у них есть
+accent-newyork-words-123 = уже
 
-accent-newyork-words-replace-123 = они'в
+accent-newyork-words-replace-123 = таки уже
 
-accent-newyork-words-124 = он есть
+accent-newyork-words-124 = ещё
 
-accent-newyork-words-replace-124 = он'с
+accent-newyork-words-replace-124 = ещё и ещё
 
-accent-newyork-words-125 = она есть
+accent-newyork-words-125 = почти
 
-accent-newyork-words-replace-125 = она'с
+accent-newyork-words-replace-125 = таки почти
 
-accent-newyork-words-126 = это есть
+accent-newyork-words-126 = тоже
 
-accent-newyork-words-replace-126 = это'с
+accent-newyork-words-replace-126 = тоже мне
 
-accent-newyork-words-127 = кто есть
+accent-newyork-words-127 = просто
 
-accent-newyork-words-replace-127 = кто'с
+accent-newyork-words-replace-127 = таки просто
 
-accent-newyork-words-128 = что есть
+accent-newyork-words-128 = только
 
-accent-newyork-words-replace-128 = что'с
+accent-newyork-words-replace-128 = таки только
 
-accent-newyork-words-129 = где есть
+accent-newyork-words-129 = совсем
 
-accent-newyork-words-replace-129 = где'с
+accent-newyork-words-replace-129 = таки совсем
 
-accent-newyork-words-130 = когда есть
+accent-newyork-words-130 = наверное
 
-accent-newyork-words-replace-130 = когда'с
+accent-newyork-words-replace-130 = таки наверное
 
-accent-newyork-words-131 = почему есть
+accent-newyork-words-131 = возможно
 
-accent-newyork-words-replace-131 = почему'с
+accent-newyork-words-replace-131 = таки возможно
 
-accent-newyork-words-132 = как есть
+accent-newyork-words-132 = серьёзно
 
-accent-newyork-words-replace-132 = как'с
+accent-newyork-words-replace-132 = ой, вы серьёзно?
 
-accent-newyork-words-133 = я бы не
+accent-newyork-words-133 = действительно
 
-accent-newyork-words-replace-133 = я не'д
+accent-newyork-words-replace-133 = таки действительно
 
-accent-newyork-words-134 = ты бы не
+accent-newyork-words-134 = жаль
 
-accent-newyork-words-replace-134 = ты не'д
+accent-newyork-words-replace-134 = ой, жалость какая
 
-accent-newyork-words-135 = мы бы не
+accent-newyork-words-135 = класс
 
-accent-newyork-words-replace-135 = мы не'д
+accent-newyork-words-replace-135 = таки класс
 
-accent-newyork-words-136 = они бы не
+accent-newyork-words-136 = отлично
 
-accent-newyork-words-replace-136 = они не'д
+accent-newyork-words-replace-136 = таки отлично
 
-accent-newyork-words-137 = я не мог
+accent-newyork-words-137 = круто
 
-accent-newyork-words-replace-137 = я не могу'
+accent-newyork-words-replace-137 = таки круто
 
-accent-newyork-words-138 = ты не мог
+accent-newyork-words-138 = нормально
 
-accent-newyork-words-replace-138 = ты не могу'
+accent-newyork-words-replace-138 = таки нормально
 
-accent-newyork-words-139 = мы не могли
+accent-newyork-words-139 = плохо
 
-accent-newyork-words-replace-139 = мы не могли'
+accent-newyork-words-replace-139 = таки плохо
 
-accent-newyork-words-140 = они не могли
+accent-newyork-words-140 = хорошо
 
-accent-newyork-words-replace-140 = они не могли'
+accent-newyork-words-replace-140 = таки хорошо
 
-accent-newyork-words-141 = я не должен
+accent-newyork-words-141 = весело
 
-accent-newyork-words-replace-141 = я не'д
+accent-newyork-words-replace-141 = таки весело
 
-accent-newyork-words-142 = ты не должен
+accent-newyork-words-142 = грустно
 
-accent-newyork-words-replace-142 = ты не'д
+accent-newyork-words-replace-142 = таки грустно
 
-accent-newyork-words-143 = мы не должны
+accent-newyork-words-143 = больно
 
-accent-newyork-words-replace-143 = мы не'д
+accent-newyork-words-replace-143 = ой, как болит
 
-accent-newyork-words-144 = они не должны
+accent-newyork-words-144 = страшно
 
-accent-newyork-words-replace-144 = они не'д
+accent-newyork-words-replace-144 = ой, как страшно
 
-accent-newyork-words-145 = не бы
+accent-newyork-words-145 = смешной
 
-accent-newyork-words-replace-145 = не'д
+accent-newyork-words-replace-145 = ой, обхохочешься
 
-accent-newyork-words-146 = не мог
+accent-newyork-words-146 = странный
 
-accent-newyork-words-replace-146 = не могу'
+accent-newyork-words-replace-146 = чудной
 
-accent-newyork-words-147 = не должен
+accent-newyork-words-147 = новый
 
-accent-newyork-words-replace-147 = не'д
+accent-newyork-words-replace-147 = свеженький
 
-accent-newyork-words-148 = дай мне
+accent-newyork-words-148 = старый
 
-accent-newyork-words-replace-148 = лемми
+accent-newyork-words-replace-148 = потрёпанный

@@ -1,394 +1,394 @@
-accent-dwarf-words-1 = девушка
+accent-dwarf-words-1 = что
 
-accent-dwarf-words-replace-1 = дева
+accent-dwarf-words-replace-1 = чего, кремень
 
-accent-dwarf-words-2 = парень
+accent-dwarf-words-2 = чего
 
-accent-dwarf-words-replace-2 = паренёк
+accent-dwarf-words-replace-2 = чегось
 
-accent-dwarf-words-3 = мужик
+accent-dwarf-words-3 = ничего
 
-accent-dwarf-words-replace-3 = мужлан
+accent-dwarf-words-replace-3 = ни камня
 
-accent-dwarf-words-4 = женщина
+accent-dwarf-words-4 = это
 
-accent-dwarf-words-replace-4 = бабёнка
+accent-dwarf-words-replace-4 = энто-ж
 
-accent-dwarf-words-5 = делать
+accent-dwarf-words-5 = этот
 
-accent-dwarf-words-replace-5 = дэ
+accent-dwarf-words-replace-5 = тот самый
 
-accent-dwarf-words-6 = не делать
+accent-dwarf-words-6 = эта
 
-accent-dwarf-words-replace-6 = не дэ
+accent-dwarf-words-replace-6 = энта-ж
 
-accent-dwarf-words-7 = не
+accent-dwarf-words-7 = эти
 
-accent-dwarf-words-replace-7 = нэ
+accent-dwarf-words-replace-7 = энти-ж
 
-accent-dwarf-words-8 = я есть
+accent-dwarf-words-8 = я
 
-accent-dwarf-words-replace-8 = я
+accent-dwarf-words-replace-8 = я, гном,
 
-accent-dwarf-words-9 = я
+accent-dwarf-words-9 = меня
 
-accent-dwarf-words-replace-9 = я
+accent-dwarf-words-replace-9 = мя, гнома
 
-accent-dwarf-words-10 = иду
+accent-dwarf-words-10 = тебя
 
-accent-dwarf-words-replace-10 = иду-ю
+accent-dwarf-words-replace-10 = тя, кряж
 
-accent-dwarf-words-11 = знаю
+accent-dwarf-words-11 = тебе
 
-accent-dwarf-words-replace-11 = ведаю
+accent-dwarf-words-replace-11 = те, борода
 
-accent-dwarf-words-12 = я
+accent-dwarf-words-12 = мне
 
-accent-dwarf-words-replace-12 = Я
+accent-dwarf-words-replace-12 = мне, гному
 
-accent-dwarf-words-13 = ты есть
+accent-dwarf-words-13 = ты
 
 accent-dwarf-words-replace-13 = ты-ж
 
-accent-dwarf-words-14 = вы есть
+accent-dwarf-words-14 = вы
 
 accent-dwarf-words-replace-14 = вы-ж
 
-accent-dwarf-words-15 = ты
+accent-dwarf-words-15 = был
 
-accent-dwarf-words-replace-15 = ты-ж
+accent-dwarf-words-replace-15 = был-ж
 
-accent-dwarf-words-16 = я буду
+accent-dwarf-words-16 = была
 
-accent-dwarf-words-replace-16 = Я-буду
+accent-dwarf-words-replace-16 = была-ж
 
-accent-dwarf-words-17 = ill
+accent-dwarf-words-17 = нет
 
-accent-dwarf-words-replace-17 = все
+accent-dwarf-words-replace-17 = не-а, кремень
 
-accent-dwarf-words-18 = из
+accent-dwarf-words-18 = ещё
 
-accent-dwarf-words-replace-18 = од
+accent-dwarf-words-replace-18 = ещё-ка
 
-accent-dwarf-words-19 = был
+accent-dwarf-words-19 = уже
 
-accent-dwarf-words-replace-19 = был-ж
+accent-dwarf-words-replace-19 = уж-ж
 
-accent-dwarf-words-20 = не могу
+accent-dwarf-words-20 = туда
 
-accent-dwarf-words-replace-20 = не могу-ж
+accent-dwarf-words-replace-20 = туды-ка
 
-accent-dwarf-words-21 = не могу (2)
+accent-dwarf-words-21 = сюда
 
-accent-dwarf-words-replace-21 = не могу-ж
+accent-dwarf-words-replace-21 = сюды-ка
 
-accent-dwarf-words-22 = сам
+accent-dwarf-words-22 = куда
 
-accent-dwarf-words-replace-22 = сам-ж
+accent-dwarf-words-replace-22 = куды-ж
 
-accent-dwarf-words-23 = где
+accent-dwarf-words-23 = откуда
 
-accent-dwarf-words-replace-23 = гдэ
+accent-dwarf-words-replace-23 = откель
 
-accent-dwarf-words-24 = ох
+accent-dwarf-words-24 = здесь
 
-accent-dwarf-words-replace-24 = ох-ох
+accent-dwarf-words-replace-24 = туточки-ж
 
-accent-dwarf-words-25 = маленький
+accent-dwarf-words-25 = там
 
-accent-dwarf-words-replace-25 = мелкий-мелкий
+accent-dwarf-words-replace-25 = тамо
 
-accent-dwarf-words-26 = мелкий
+accent-dwarf-words-26 = тут
 
-accent-dwarf-words-replace-26 = мелкий
+accent-dwarf-words-replace-26 = тутось
 
-accent-dwarf-words-27 = дерьмо
+accent-dwarf-words-27 = только
 
-accent-dwarf-words-replace-27 = дрянь
+accent-dwarf-words-replace-27 = токма
 
-accent-dwarf-words-28 = да
+accent-dwarf-words-28 = тоже
 
-accent-dwarf-words-replace-28 = эй-го
+accent-dwarf-words-replace-28 = тож
 
-accent-dwarf-words-29 = да (2)
+accent-dwarf-words-29 = очень
 
-accent-dwarf-words-replace-29 = эй-го
+accent-dwarf-words-replace-29 = уж больно
 
-accent-dwarf-words-30 = да (3)
+accent-dwarf-words-30 = чуть
 
-accent-dwarf-words-replace-30 = эй-го
+accent-dwarf-words-replace-30 = чутка
 
-accent-dwarf-words-31 = слишком
+accent-dwarf-words-31 = можно
 
-accent-dwarf-words-replace-31 = тож
+accent-dwarf-words-replace-31 = можно-ж
 
-accent-dwarf-words-32 = мой
+accent-dwarf-words-32 = нельзя
 
-accent-dwarf-words-replace-32 = мой-мой
+accent-dwarf-words-replace-32 = низя, кремень
 
-accent-dwarf-words-33 = не
+accent-dwarf-words-33 = надо
 
-accent-dwarf-words-replace-33 = не-ж
+accent-dwarf-words-replace-33 = надобно
 
-accent-dwarf-words-34 = папа
+accent-dwarf-words-34 = нужно
 
-accent-dwarf-words-replace-34 = папа-гном
+accent-dwarf-words-replace-34 = нужно-ж
 
-accent-dwarf-words-35 = мама
+accent-dwarf-words-35 = сейчас
 
-accent-dwarf-words-replace-35 = мама-гном
+accent-dwarf-words-replace-35 = ща
 
-accent-dwarf-words-36 = новичок
+accent-dwarf-words-36 = сегодня
 
-accent-dwarf-words-replace-36 = зелёнобород
+accent-dwarf-words-replace-36 = седни
 
-accent-dwarf-words-37 = нуб
+accent-dwarf-words-37 = вчера
 
-accent-dwarf-words-replace-37 = зелёнобород
+accent-dwarf-words-replace-37 = вчера-ж
 
-accent-dwarf-words-38 = нубик
+accent-dwarf-words-38 = давно
 
-accent-dwarf-words-replace-38 = зелёнобород
+accent-dwarf-words-replace-38 = давно-ж
 
-accent-dwarf-words-39 = профессионал
+accent-dwarf-words-39 = недавно
 
-accent-dwarf-words-replace-39 = седобород
+accent-dwarf-words-replace-39 = намедни
 
-accent-dwarf-words-40 = ветеран
+accent-dwarf-words-40 = затем
 
-accent-dwarf-words-replace-40 = седобород
+accent-dwarf-words-replace-40 = апосля
 
-accent-dwarf-words-41 = блин
+accent-dwarf-words-41 = позже
 
-accent-dwarf-words-replace-41 = сод
+accent-dwarf-words-replace-41 = опосля
 
-accent-dwarf-words-42 = бы
+accent-dwarf-words-42 = перед
 
-accent-dwarf-words-replace-42 = бы
+accent-dwarf-words-replace-42 = пред
 
-accent-dwarf-words-43 = долж
+accent-dwarf-words-43 = если
 
-accent-dwarf-words-replace-43 = долж
+accent-dwarf-words-replace-43 = коли
 
-accent-dwarf-words-44 = мог
+accent-dwarf-words-44 = чтобы
 
-accent-dwarf-words-replace-44 = мог
+accent-dwarf-words-replace-44 = шоб
 
-accent-dwarf-words-45 = бы-бы
+accent-dwarf-words-45 = потому что
 
-accent-dwarf-words-replace-45 = бы-хае
+accent-dwarf-words-replace-45 = потому как-ж
 
-accent-dwarf-words-46 = долж-бы
+accent-dwarf-words-46 = как
 
-accent-dwarf-words-replace-46 = долж-хае
+accent-dwarf-words-replace-46 = как-ж
 
-accent-dwarf-words-47 = мог-бы
+accent-dwarf-words-47 = вообще
 
-accent-dwarf-words-replace-47 = мог-хае
+accent-dwarf-words-replace-47 = вовсе-ж
 
-accent-dwarf-words-48 = бы-бы (слитно)
+accent-dwarf-words-48 = совсем
 
-accent-dwarf-words-replace-48 = бы-хае
+accent-dwarf-words-replace-48 = совсем-ж
 
-accent-dwarf-words-49 = долж (слитно)
+accent-dwarf-words-49 = спасибо
 
-accent-dwarf-words-replace-49 = долж-хае
+accent-dwarf-words-replace-49 = благодарствую, борода
 
-accent-dwarf-words-50 = мог (слитно)
+accent-dwarf-words-50 = пожалуйста
 
-accent-dwarf-words-replace-50 = мог-хае
+accent-dwarf-words-replace-50 = не за что, кремень
 
-accent-dwarf-words-51 = бы-не
+accent-dwarf-words-51 = здравствуйте
 
-accent-dwarf-words-replace-51 = бы-нае
+accent-dwarf-words-replace-51 = здрав будь, борода
 
-accent-dwarf-words-52 = долж-не
+accent-dwarf-words-52 = привет
 
-accent-dwarf-words-replace-52 = долж-нае
+accent-dwarf-words-replace-52 = здрав будь
 
-accent-dwarf-words-53 = мог-не
+accent-dwarf-words-53 = пока
 
-accent-dwarf-words-replace-53 = мог-нае
+accent-dwarf-words-replace-53 = бывай-ка
 
-accent-dwarf-words-54 = бы-не (слитно)
+accent-dwarf-words-54 = до свидания
 
-accent-dwarf-words-replace-54 = бы-нае
+accent-dwarf-words-replace-54 = прощай, борода
 
-accent-dwarf-words-55 = долж-не (слитно)
+accent-dwarf-words-55 = хорошо
 
-accent-dwarf-words-replace-55 = долж-нае
+accent-dwarf-words-replace-55 = добро-ж
 
-accent-dwarf-words-56 = мог-не (слитно)
+accent-dwarf-words-56 = плохо
 
-accent-dwarf-words-replace-56 = мог-нае
+accent-dwarf-words-replace-56 = худо-ж
 
-accent-dwarf-words-57 = имею
+accent-dwarf-words-57 = хороший
 
-accent-dwarf-words-replace-57 = имею-ж
+accent-dwarf-words-replace-57 = добрый-ж
 
-accent-dwarf-words-58 = нет
+accent-dwarf-words-58 = плохой
 
-accent-dwarf-words-replace-58 = нае
+accent-dwarf-words-replace-58 = худой-ж
 
-accent-dwarf-words-59 = к
+accent-dwarf-words-59 = красивый
 
-accent-dwarf-words-replace-59 = к
+accent-dwarf-words-replace-59 = баский-ж
 
-accent-dwarf-words-60 = тот
+accent-dwarf-words-60 = красивая
 
-accent-dwarf-words-replace-60 = тот-ж
+accent-dwarf-words-replace-60 = баская-ж
 
-accent-dwarf-words-61 = имею
+accent-dwarf-words-61 = большой
 
-accent-dwarf-words-replace-61 = имею-ж
+accent-dwarf-words-replace-61 = кряжистый
 
-accent-dwarf-words-62 = есть
+accent-dwarf-words-62 = маленький
 
-accent-dwarf-words-replace-62 = быть
+accent-dwarf-words-replace-62 = мелкий-ж
 
-accent-dwarf-words-63 = есть
+accent-dwarf-words-63 = пацан
 
-accent-dwarf-words-replace-63 = быть
+accent-dwarf-words-replace-63 = юнец безбородый
 
-accent-dwarf-words-64 = есть (я)
+accent-dwarf-words-64 = ребёнок
 
-accent-dwarf-words-replace-64 = быть
+accent-dwarf-words-replace-64 = гномёнок
 
-accent-dwarf-words-66 = еда
+accent-dwarf-words-66 = мальчик
 
-accent-dwarf-words-replace-66 = жрачка
+accent-dwarf-words-replace-66 = юнец
 
-accent-dwarf-words-67 = имею
+accent-dwarf-words-67 = девочка
 
-accent-dwarf-words-replace-67 = имею-ж
+accent-dwarf-words-replace-67 = девица
 
-accent-dwarf-words-68 = эй
+accent-dwarf-words-68 = мужчина
 
-accent-dwarf-words-replace-68 = ой
+accent-dwarf-words-replace-68 = мужик-бородач
 
-accent-dwarf-words-69 = что
+accent-dwarf-words-69 = женщина
 
-accent-dwarf-words-replace-69 = чо
+accent-dwarf-words-replace-69 = гномиха
 
-accent-dwarf-words-70 = где
+accent-dwarf-words-70 = старик
 
-accent-dwarf-words-replace-70 = гдэ
+accent-dwarf-words-replace-70 = седобород
 
-accent-dwarf-words-71 = когда
+accent-dwarf-words-71 = старуха
 
-accent-dwarf-words-replace-71 = кода
+accent-dwarf-words-replace-71 = седая гномиха
 
-accent-dwarf-words-72 = сам
+accent-dwarf-words-72 = человек
 
-accent-dwarf-words-replace-72 = сам-себе
+accent-dwarf-words-replace-72 = долговязый
 
-accent-dwarf-words-73 = сам (2)
+accent-dwarf-words-73 = люди
 
-accent-dwarf-words-replace-73 = сам-себе
+accent-dwarf-words-replace-73 = долговязые
 
-accent-dwarf-words-74 = сама
+accent-dwarf-words-74 = друг
 
-accent-dwarf-words-replace-74 = сама-себе
+accent-dwarf-words-replace-74 = собрат
 
-accent-dwarf-words-75 = двигать
+accent-dwarf-words-75 = говорить
 
-accent-dwarf-words-replace-75 = двигаю
+accent-dwarf-words-replace-75 = бурчать
 
-accent-dwarf-words-76 = двигаясь
+accent-dwarf-words-76 = говорю
 
-accent-dwarf-words-replace-76 = двигаясь-ж
+accent-dwarf-words-replace-76 = бурчу
 
-accent-dwarf-words-77 = не был
+accent-dwarf-words-77 = говорит
 
-accent-dwarf-words-replace-77 = не было-ж
+accent-dwarf-words-replace-77 = бурчит
 
-accent-dwarf-words-78 = не был (слитно)
+accent-dwarf-words-78 = думать
 
-accent-dwarf-words-replace-78 = не было-ж
+accent-dwarf-words-replace-78 = кумекать-ж
 
-accent-dwarf-words-79 = волшебник
+accent-dwarf-words-79 = маг
 
-accent-dwarf-words-replace-79 = волшебник-гном
+accent-dwarf-words-replace-79 = колдун-долговяз
 
 accent-dwarf-words-80 = дурак
 
-accent-dwarf-words-replace-80 = дурень
+accent-dwarf-words-replace-80 = дубина-ж
 
-accent-dwarf-words-81 = имею
+accent-dwarf-words-81 = иметь
 
-accent-dwarf-words-replace-81 = имею-ж
+accent-dwarf-words-replace-81 = имать-ж
 
 accent-dwarf-words-82 = для
 
-accent-dwarf-words-replace-82 = для
+accent-dwarf-words-replace-82 = для-ради
 
-accent-dwarf-words-83 = о
+accent-dwarf-words-83 = про
 
-accent-dwarf-words-replace-83 = о
+accent-dwarf-words-replace-83 = про-ж
 
-accent-dwarf-words-84 = ох
+accent-dwarf-words-84 = ой
 
-accent-dwarf-words-replace-84 = ох
+accent-dwarf-words-replace-84 = ох-ох
 
-accent-dwarf-words-85 = мелкий
+accent-dwarf-words-85 = небольшой
 
-accent-dwarf-words-replace-85 = мелкий
+accent-dwarf-words-replace-85 = мелковат
 
-accent-dwarf-words-86 = крохотный
+accent-dwarf-words-86 = крошечный
 
-accent-dwarf-words-replace-86 = крошка
+accent-dwarf-words-replace-86 = с гномий ноготь
 
 accent-dwarf-words-87 = малыш
 
-accent-dwarf-words-replace-87 = малыш
+accent-dwarf-words-replace-87 = малой
 
 accent-dwarf-words-88 = после
 
-accent-dwarf-words-replace-88 = после
+accent-dwarf-words-replace-88 = опосля-ж
 
 accent-dwarf-words-90 = собираюсь
 
-accent-dwarf-words-replace-90 = собираюсь-ж
+accent-dwarf-words-replace-90 = собрался-ж
 
-accent-dwarf-words-91 = собираюсь делать
+accent-dwarf-words-91 = собираюсь идти
 
-accent-dwarf-words-replace-91 = собираюсь-ж
+accent-dwarf-words-replace-91 = пошёл-ка
 
 accent-dwarf-words-92 = ушёл
 
-accent-dwarf-words-replace-92 = ушёл-ж
+accent-dwarf-words-replace-92 = ушагал-ж
 
-accent-dwarf-words-93 = болтать
+accent-dwarf-words-93 = рассказывать
 
-accent-dwarf-words-replace-93 = балабонить
+accent-dwarf-words-replace-93 = бурчать-ка
 
-accent-dwarf-words-94 = болтая
+accent-dwarf-words-94 = рассказывая
 
-accent-dwarf-words-replace-94 = балабонячи
+accent-dwarf-words-replace-94 = бурча
 
-accent-dwarf-words-95 = сейчас
+accent-dwarf-words-95 = теперь
 
-accent-dwarf-words-replace-95 = щас
+accent-dwarf-words-replace-95 = ныне-ж
 
-accent-dwarf-words-96 = болтал
+accent-dwarf-words-96 = рассказал
 
-accent-dwarf-words-replace-96 = балабонил
+accent-dwarf-words-replace-96 = пробурчал
 
-accent-dwarf-words-97 = дай
+accent-dwarf-words-97 = дать
 
-accent-dwarf-words-replace-97 = гий
+accent-dwarf-words-replace-97 = подай-ка
 
-accent-dwarf-words-98 = дай-ка
+accent-dwarf-words-98 = дай мне
 
-accent-dwarf-words-replace-98 = гий-ка
+accent-dwarf-words-replace-98 = подай-ка мне
 
-accent-dwarf-words-99 = дай мне
+accent-dwarf-words-99 = дай мне-т
 
-accent-dwarf-words-replace-99 = гий-ка
+accent-dwarf-words-replace-99 = подай-ка
 
-accent-dwarf-words-100 = делаешь ли
+accent-dwarf-words-100 = тебя-то
 
-accent-dwarf-words-replace-100 = дэ-ли
+accent-dwarf-words-replace-100 = тебя-ж
 
 accent-dwarf-words-101 = с
 
@@ -396,164 +396,164 @@ accent-dwarf-words-replace-101 = с
 
 accent-dwarf-words-102 = без
 
-accent-dwarf-words-replace-102 = без
+accent-dwarf-words-replace-102 = безо-ж
 
 accent-dwarf-words-103 = ли
 
-accent-dwarf-words-replace-103 = ли
+accent-dwarf-words-replace-103 = ль-ж
 
 accent-dwarf-words-104 = когда-либо
 
-accent-dwarf-words-replace-104 = кода-либо
+accent-dwarf-words-replace-104 = когда-ж-либо
 
-accent-dwarf-words-105 = когда бы ни
+accent-dwarf-words-105 = всякий раз
 
-accent-dwarf-words-replace-105 = кода бы ни
+accent-dwarf-words-replace-105 = всякий раз-ж
 
 accent-dwarf-words-106 = что бы ни
 
-accent-dwarf-words-replace-106 = чо бы ни
+accent-dwarf-words-replace-106 = чего б ни
 
-accent-dwarf-words-107 = как
+accent-dwarf-words-107 = кто ж
 
-accent-dwarf-words-replace-107 = как-то
+accent-dwarf-words-replace-107 = кто-ж его
 
-accent-dwarf-words-108 = как бы ни
+accent-dwarf-words-108 = однако
 
-accent-dwarf-words-replace-108 = как-то бы ни
+accent-dwarf-words-replace-108 = однакось
 
-accent-dwarf-words-109 = считать
+accent-dwarf-words-109 = полагать
 
-accent-dwarf-words-replace-109 = прикидывать
+accent-dwarf-words-replace-109 = прикидываю-ж
 
 accent-dwarf-words-111 = гамлет
 
-accent-dwarf-words-replace-111 = хаммет
+accent-dwarf-words-replace-111 = хомка
 
 accent-dwarf-words-112 = хомяк
 
-accent-dwarf-words-replace-112 = хаммет
+accent-dwarf-words-replace-112 = хомка
 
 accent-dwarf-words-113 = ядерщик
 
-accent-dwarf-words-replace-113 = рыжик
+accent-dwarf-words-replace-113 = подрывник
 
-accent-dwarf-words-114 = ядерный оп
+accent-dwarf-words-114 = ядерный оператив
 
-accent-dwarf-words-replace-114 = рыжик
+accent-dwarf-words-replace-114 = подрывник
 
 accent-dwarf-words-115 = ядерный оперативник
 
-accent-dwarf-words-replace-115 = рыжик
+accent-dwarf-words-replace-115 = подрывник
 
 accent-dwarf-words-116 = ядерный агент
 
-accent-dwarf-words-replace-116 = рыжик
+accent-dwarf-words-replace-116 = подрывник
 
 accent-dwarf-words-121 = больше
 
-accent-dwarf-words-replace-121 = маер
+accent-dwarf-words-replace-121 = поболе-ж
 
-accent-dwarf-words-122 = больше того
+accent-dwarf-words-122 = более того
 
-accent-dwarf-words-replace-122 = маеро-хер
+accent-dwarf-words-replace-122 = боле того-ж
 
 accent-dwarf-words-123 = через
 
-accent-dwarf-words-replace-123 = о-ер
+accent-dwarf-words-replace-123 = чрез-ж
 
-accent-dwarf-words-125 = человек
+accent-dwarf-words-125 = люд
 
-accent-dwarf-words-replace-125 = человечек
+accent-dwarf-words-replace-125 = долговяз
 
-accent-dwarf-words-126 = гном
+accent-dwarf-words-126 = шотландец
 
-accent-dwarf-words-replace-126 = горн
+accent-dwarf-words-replace-126 = собрат-гном
 
-accent-dwarf-words-127 = слизь
+accent-dwarf-words-127 = слайм
 
-accent-dwarf-words-replace-127 = оози
+accent-dwarf-words-replace-127 = кисель
 
 accent-dwarf-words-128 = крыса
 
-accent-dwarf-words-replace-128 = раки
+accent-dwarf-words-replace-128 = крысяка
 
-accent-dwarf-words-129 = паукообразный
+accent-dwarf-words-129 = арахнид
 
-accent-dwarf-words-replace-129 = араноки
+accent-dwarf-words-replace-129 = паучина
 
 accent-dwarf-words-130 = паук
 
-accent-dwarf-words-replace-130 = пауко-шипун
+accent-dwarf-words-replace-130 = паучище
 
-accent-dwarf-words-131 = не есть
+accent-dwarf-words-131 = не является
 
-accent-dwarf-words-replace-131 = не-ж-бе
+accent-dwarf-words-replace-131 = не есть-ж
 
-accent-dwarf-words-132 = не есть (мн)
+accent-dwarf-words-132 = не являются
 
-accent-dwarf-words-replace-132 = не-ж-бе
+accent-dwarf-words-replace-132 = не суть-ж
 
-accent-dwarf-words-133 = не есть (я)
+accent-dwarf-words-133 = не есть
 
-accent-dwarf-words-replace-133 = не-ж-бе
+accent-dwarf-words-replace-133 = нетути-ж
 
-accent-dwarf-words-134 = не есть (слитно)
+accent-dwarf-words-134 = не-является
 
-accent-dwarf-words-replace-134 = бенае
+accent-dwarf-words-replace-134 = нетути-ж
 
-accent-dwarf-words-135 = не есть (слитно мн)
+accent-dwarf-words-135 = не-являются
 
-accent-dwarf-words-replace-135 = бенае
+accent-dwarf-words-replace-135 = нетути-ж
 
-accent-dwarf-words-136 = не есть (слитно я)
+accent-dwarf-words-136 = не-есть
 
-accent-dwarf-words-replace-136 = бенае
+accent-dwarf-words-replace-136 = нетути-ж
 
 accent-dwarf-words-137 = зомби
 
-accent-dwarf-words-replace-137 = гнилой
+accent-dwarf-words-replace-137 = мертвяк
 
 accent-dwarf-words-138 = зомб
 
-accent-dwarf-words-replace-138 = гнилой
+accent-dwarf-words-replace-138 = мертвяк
 
 accent-dwarf-words-139 = клоун
 
-accent-dwarf-words-replace-139 = хоник
+accent-dwarf-words-replace-139 = скоморох-ж
 
-accent-dwarf-words-140 = клоун (опеч.)
+accent-dwarf-words-140 = клувень
 
-accent-dwarf-words-replace-140 = хунки
+accent-dwarf-words-replace-140 = скоморох-горемыка
 
 accent-dwarf-words-141 = карп
 
-accent-dwarf-words-replace-141 = рыба
+accent-dwarf-words-replace-141 = карась-ж
 
-accent-dwarf-words-142 = дробитель
+accent-dwarf-words-142 = крушитель
 
-accent-dwarf-words-replace-142 = топор
+accent-dwarf-words-replace-142 = крушила-ж
 
 accent-dwarf-words-143 = трус
 
-accent-dwarf-words-replace-143 = трусишка
+accent-dwarf-words-replace-143 = трусишка-ж
 
 accent-dwarf-words-144 = идиот
 
 accent-dwarf-words-replace-144 = дубина
 
-accent-dwarf-words-145 = тупой
+accent-dwarf-words-145 = глупый
 
-accent-dwarf-words-replace-145 = тупой
+accent-dwarf-words-replace-145 = бестолковый-ж
 
 accent-dwarf-words-146 = офицер
 
-accent-dwarf-words-replace-146 = полицейский
+accent-dwarf-words-replace-146 = страж
 
-accent-dwarf-words-147 = сб
+accent-dwarf-words-147 = сотрудник безопасности
 
-accent-dwarf-words-replace-147 = полицейский
+accent-dwarf-words-replace-147 = страж
 
 accent-dwarf-words-148 = а
 
-accent-dwarf-words-replace-148 = о
+accent-dwarf-words-replace-148 = а

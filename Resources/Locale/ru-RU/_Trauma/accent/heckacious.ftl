@@ -14,9 +14,9 @@ accent-heckacious-words-4 = знать
 
 accent-heckacious-words-replace-4 = но
 
-accent-heckacious-words-5 = ing
+accent-heckacious-words-5 = ну
 
-accent-heckacious-words-replace-5 = ин
+accent-heckacious-words-replace-5 = ну-у
 
 accent-heckacious-words-6 = они есть
 
@@ -90,17 +90,17 @@ accent-heckacious-words-23 = пить
 
 accent-heckacious-words-replace-23 = лить
 
-accent-heckacious-words-24 = the
+accent-heckacious-words-24 = этот
 
-accent-heckacious-words-replace-24 = тхе
+accent-heckacious-words-replace-24 = этот самый
 
 accent-heckacious-words-25 = назад
 
 accent-heckacious-words-replace-25 = назад-пути
 
-accent-heckacious-words-26-a = god damn
+accent-heckacious-words-26-a = чёрт возьми
 
-accent-heckacious-words-26-b = god damn
+accent-heckacious-words-26-b = чёрт побери
 
 accent-heckacious-words-replace-26 = ГОСПОДИ ЧЁРТ
 

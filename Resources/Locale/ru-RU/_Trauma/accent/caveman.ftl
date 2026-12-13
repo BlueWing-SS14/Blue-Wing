@@ -802,7 +802,7 @@ accent-caveman-words-183 = шахтёр
 
 accent-caveman-words-replace-183 = охотник за камнями
 
-accent-caveman-words-184 = шахтёр (полн)
+accent-caveman-words-184 = горняк
 
 accent-caveman-words-replace-184 = глубокий охотник за камнями
 

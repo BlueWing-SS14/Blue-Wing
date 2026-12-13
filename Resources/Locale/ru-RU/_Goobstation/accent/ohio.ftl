@@ -282,7 +282,7 @@ accent-ohio-words-61 = доллар
 
 accent-ohio-words-replace-61 = рызз-бакс
 
-accent-ohio-words-62 = спесо (ед)
+accent-ohio-words-62 = спесо
 
 accent-ohio-words-replace-62 = рызз-бакс
 
@@ -418,7 +418,7 @@ accent-ohio-words-95 = я под кайфом
 
 accent-ohio-words-replace-95 = я в тряске
 
-accent-ohio-words-96 = я под кайфом (альт)
+accent-ohio-words-96 = я упорот
 
 accent-ohio-words-replace-96 = я в тряске
 
@@ -522,7 +522,7 @@ accent-ohio-words-121 = перестройка
 
 accent-ohio-words-replace-121 = гловап
 
-accent-ohio-words-122 = перестройка (сл.)
+accent-ohio-words-122 = преображение
 
 accent-ohio-words-replace-122 = гловап
 

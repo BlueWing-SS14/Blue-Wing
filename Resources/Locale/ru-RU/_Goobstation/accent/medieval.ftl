@@ -528,7 +528,7 @@ accent-medieval-words-112 = нюки
 
 accent-medieval-words-replace-112 = вестник разрушения
 
-accent-medieval-words-113 = нюки (мн)
+accent-medieval-words-113 = нюкеры
 
 accent-medieval-words-replace-113 = вестники смерти
 
@@ -604,7 +604,7 @@ accent-medieval-words-132 = одиночка
 
 accent-medieval-words-replace-132 = одинокий вестник смерти
 
-accent-medieval-words-133 = одиночка (раздельно)
+accent-medieval-words-133 = одиночный оперативник
 
 accent-medieval-words-replace-133 = одинокий вестник смерти
 
@@ -780,7 +780,7 @@ accent-medieval-words-176 = зомби
 
 accent-medieval-words-replace-176 = мертвяк
 
-accent-medieval-words-177 = зомби (мн)
+accent-medieval-words-177 = зомбаки
 
 accent-medieval-words-replace-177 = мертвяки
 
@@ -872,11 +872,11 @@ accent-medieval-words-199 = свобода
 
 accent-medieval-words-replace-199 = ясность
 
-accent-medieval-words-200 = спесо
+accent-medieval-words-200 = спесос
 
 accent-medieval-words-replace-200 = шиллинги
 
-accent-medieval-words-201 = спесо (ед)
+accent-medieval-words-201 = спесо
 
 accent-medieval-words-replace-201 = шиллинг
 
