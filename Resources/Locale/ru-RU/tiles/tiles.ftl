@@ -169,3 +169,17 @@ tiles-exo-corner-nw = экзодермический угловой пол Се�
 tiles-exo-corner-se = экзодермический угловой пол Юго-восток
 tiles-exo-corner-sw = экзодермический угловой пол Юго-запад
 tiles-exo-borg = мехадермический пол
+
+tiles-cave-drought = пещерная засуха
+
+tiles-xeno-floor = ксено-пол
+
+tiles-xeno-steel = ксено-стальная плитка
+
+tiles-xeno-steel-corner = угловая ксено-стальная плитка
+
+tiles-xeno-maint = ксено-техобслуживание
+
+tiles-xenoborg-floor = плитка ксеноборга
+
+tiles-dark-squiggly = тёмная стальная волнистая плитка

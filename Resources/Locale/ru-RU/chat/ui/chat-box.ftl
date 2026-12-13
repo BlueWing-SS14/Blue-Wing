@@ -43,3 +43,9 @@ hud-chatbox-highlights-tooltip = Каждое слово должно начин
 hud-chatbox-highlights-placeholder = @МакХэндс
                                      "Судья"
                                      Медблок
+
+# Goobstation - Starlight collective mind port
+hud-chatbox-select-channel-CollectiveMind = Коллективный разум
+
+# Goobstation - Starlight collective mind port
+hud-chatbox-channel-CollectiveMind = Коллективный разум

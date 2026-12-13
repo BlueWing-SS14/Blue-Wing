@@ -68,3 +68,5 @@ device-net-id-reserved = Резерв
 
 # Unknown
 device-address-unknown = ????-????
+
+device-frequency-prototype-name-surveillance-camera = Камеры

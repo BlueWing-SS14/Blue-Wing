@@ -246,3 +246,63 @@ accent-cowboy-replacement-82 = rustled
 
 accent-cowboy-words-83 = story
 accent-cowboy-replacement-83 = yarn
+
+accent-cowboy-words-84 = спасибо
+
+accent-cowboy-replacement-84 = much obliged
+
+accent-cowboy-words-85 = спс
+
+accent-cowboy-replacement-85 = much obliged
+
+accent-cowboy-words-86 = вор
+
+accent-cowboy-replacement-86 = rustler
+
+accent-cowboy-words-87 = воры
+
+accent-cowboy-replacement-87 = rustlers
+
+accent-cowboy-words-88 = думать
+
+accent-cowboy-replacement-88 = reckon
+
+accent-cowboy-words-89 = устал
+
+accent-cowboy-replacement-89 = dragged out
+
+accent-cowboy-words-90 = туалет
+
+accent-cowboy-replacement-90 = outhouse
+
+accent-cowboy-words-91 = совершенно
+
+accent-cowboy-replacement-91 = plumb
+
+accent-cowboy-words-92 = предатель
+
+accent-cowboy-replacement-92 = outlaw
+
+accent-cowboy-words-93 = предатели
+
+accent-cowboy-replacement-93 = outlaws
+
+accent-cowboy-words-94 = очень
+
+accent-cowboy-replacement-94 = mighty
+
+accent-cowboy-words-95 = обеспокоен
+
+accent-cowboy-replacement-95 = rattled
+
+accent-cowboy-words-97 = кричать
+
+accent-cowboy-replacement-97 = holler
+
+accent-cowboy-words-98 = кричал
+
+accent-cowboy-replacement-98 = hollered
+
+accent-cowboy-words-99 = кричит
+
+accent-cowboy-replacement-99 = hollering

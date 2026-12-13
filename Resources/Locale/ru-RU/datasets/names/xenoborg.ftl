@@ -78,3 +78,13 @@ names-xenoborg-dataset-77 = DESTRO-NIAC
 names-xenoborg-dataset-78 = Машина Индиго
 names-xenoborg-dataset-79 = MARK.ILLER-1
 names-xenoborg-dataset-80 = Battle Borg
+
+names-xenoborg-dataset-81 = Добивашка
+
+names-xenoborg-dataset-82 = Тостер судного дня
+
+names-xenoborg-dataset-83 = Ультранасильник
+
+names-xenoborg-dataset-84 = Боевой блок W.A.R.
+
+names-xenoborg-dataset-85 = Буквально убьёт вас и превратит в ксеноборга

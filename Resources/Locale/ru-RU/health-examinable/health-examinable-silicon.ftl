@@ -16,3 +16,15 @@ health-examinable-silicon-Heat-50 = [color=orange]{ CAPITALIZE(POSS-ADJ($target)
 health-examinable-silicon-Heat-75 = [color=orange]{ CAPITALIZE(POSS-ADJ($target)) } шасси частично расплавилось![/color]
 
 health-examinable-silicon-Shock-50 = [color=lightgoldenrodyellow]{ CAPITALIZE(POSS-ADJ($target)) } микросхемы, похоже, неплохо поджарились![/color]
+
+health-examinable-silicon-Blunt-25 = [color=red]На корпусе есть лёгкие вмятины.[/color]
+
+health-examinable-silicon-Blunt-75 = [color=crimson]Корпус почти полностью смят![/color]
+
+health-examinable-silicon-Slash-10 = [color=red]На корпусе есть несколько лёгких царапин.[/color]
+
+health-examinable-silicon-Slash-25 = [color=red]На корпусе заметные царапины.[/color]
+
+health-examinable-silicon-Slash-50 = [color=crimson]По обшивке тянутся глубокие порезы![/color]
+
+health-examinable-silicon-Heat-25 = [color=orange]По корпусу поверхностные ожоги.[/color]

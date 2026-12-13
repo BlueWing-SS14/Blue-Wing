@@ -1,6 +1,6 @@
 ent-BaseXenoArtifactTrigger = Неизвестно
 
-#Standard triggers
+# Standard triggers
 
 ent-TriggerMusic = Гармоничные звуковые вибрации
 ent-TriggerHeat = Газ высокой температуры
@@ -40,7 +40,7 @@ ent-TriggerAttackStaminaDamage = Органическое истощение
 ent-TriggerAttackLaser = Воздействие фотонов высокой интенсивности
 
 
-#Handheld triggers
+# Handheld triggers
 
 ent-TriggerMicrowave = Микроволновое излучение
 ent-TriggerThrow = Активное замедление

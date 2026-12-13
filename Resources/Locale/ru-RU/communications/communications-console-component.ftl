@@ -48,5 +48,8 @@ comms-console-level-Delta-flavour-label = Удачи :)
 comms-console-level-Epsilon-flavour-label = Контракты расторгнуты
 comms-console-level-Unknown-flavour-label = Сохраняйте бдительность
 
-#CorvaxFix There no Delta code in Ban-Sing-Se
+# CorvaxFix There no Delta code in Ban-Sing-Se
 comms-console-level-DeltaNuke-flavour-label = Удачи :)
+
+# Placeholder values
+comms-console-announcement-sent-by = Отправлено

@@ -104,3 +104,35 @@ marking-DionaWildflowerHead = Диона, Полевые цветы (Цветы)
 
 marking-DionaVineOverlay-overlay = Диона, Лоза тела
 marking-DionaVineOverlay = Диона, Лоза тела
+
+marking-DionaFlowersHead-flowers_head = Голова дионы (цветы)
+
+marking-DionaFlowersBody-flowers_body = Грудь дионы (цветы)
+
+marking-DionaBloomHead-bloom = Вечноцветущая диона (цветок)
+
+marking-DionaBrushHead-brush = Щётка дионы (лианы)
+
+marking-DionaCornflowerHead-cornflower = Васильки дионы (цветы)
+
+marking-DionaGarlandHead-garland = Гирлянда дионы (цветы)
+
+marking-DionaKingHead-king = Цветочный король дионы (цветок)
+
+marking-DionaLotusHead-lotus = Лотос дионы (цветок)
+
+marking-DionaRoseHead-rose = Роза дионы (цветок)
+
+marking-DionaRoseyHead-rosey = Розовая диона (цветы)
+
+marking-DionaSpinnerHeadSide-spinner = Прядильщица дионы
+
+marking-DionaSproutHeadSide-sprout = Росток дионы
+
+marking-DionaVineHeadTop-vine = Лозы дионы (лозы)
+
+marking-DionaVinelHead-vinel = Длинные лозы дионы (лозы)
+
+marking-DionaVinesHead-vines = Короткие лозы дионы (лозы)
+
+marking-DionaWildflowerHead-wildflower = Полевые цветы дионы (цветы)

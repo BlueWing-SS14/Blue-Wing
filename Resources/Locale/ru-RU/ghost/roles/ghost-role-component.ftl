@@ -355,3 +355,13 @@ ghost-role-information-emotional-support-scurret-description = Поддержи�
 
 ghost-role-information-space-changeling-name = Древний мозговой червь
 ghost-role-information-space-changeling-description = Взрослая особь мозгового червя генокрада, стремящаяся ассимилировать членов экипажа и скрываться в недрах станции. Этот мозговой червь особенно уязвим и нуждается в трупе, чтобы принять гуманоидный облик.
+
+ghost-role-information-pirate-irs-name = Космический пират
+
+ghost-role-information-pirate-irs-description = Конфискуйте ценные активы станции. Арестуйте капитана за уклонение от налогов.
+
+ghost-role-information-pirate-irs-captain-name = Капитан космических пиратов
+
+ghost-role-information-pirate-irs-captain-description = Руководите процессом грабежа. Арестуйте капитана за уклонение от налогов.
+
+ghost-role-information-pirate-irs-rules = Вы — [color=red][bold]командный антагонист[/bold][/color] вместе с другими пиратами.

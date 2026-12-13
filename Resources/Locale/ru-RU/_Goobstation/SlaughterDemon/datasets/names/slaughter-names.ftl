@@ -1,0 +1,59 @@
+names-demon-dataset-1 = Аз'горт
+
+names-demon-dataset-2 = Трексил
+
+names-demon-dataset-3 = Варгул
+
+names-demon-dataset-4 = Коргаз
+
+names-demon-dataset-5 = Мал'рот
+
+names-demon-dataset-6 = Залтур
+
+names-demon-dataset-7 = Дреккар
+
+names-demon-dataset-8 = Бэлгор
+
+names-demon-dataset-9 = Харнок
+
+names-demon-dataset-10 = Гривак
+
+names-demon-dataset-11 = Зул'рет
+
+names-demon-dataset-12 = Оззирак
+
+names-demon-dataset-13 = Рук'тал
+
+names-demon-dataset-14 = Мок'гар
+
+names-demon-dataset-15 = Вел'крис
+
+names-demon-dataset-16 = Дравнак
+
+names-demon-dataset-17 = Шазгот
+
+names-demon-dataset-18 = Крав'нул
+
+names-demon-dataset-19 = Ультрокс
+
+names-demon-dataset-20 = Горнак
+
+names-demon-dataset-21 = Тул'ваан
+
+names-demon-dataset-22 = Кар'грэш
+
+names-demon-dataset-23 = Икс'малиг
+
+names-demon-dataset-24 = Варнок
+
+names-demon-dataset-25 = Скарот
+
+names-demon-dataset-26 = Дрегзул
+
+names-demon-dataset-27 = Кровек
+
+names-demon-dataset-28 = Мальгарон
+
+names-demon-dataset-29 = Уззурак
+
+names-demon-dataset-30 = Кселькорат

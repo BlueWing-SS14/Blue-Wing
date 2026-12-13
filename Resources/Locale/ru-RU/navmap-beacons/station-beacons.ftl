@@ -99,3 +99,27 @@ station-beacon-escape-pod-W = Спасательная капсула З
 station-beacon-escape-pod-NW = Спасательная капсула СЗ
 station-beacon-vox = Вокс-комната
 
+
+station-beacon-paramedic = Фельдшеры
+
+station-beacon-gorlex = Казармы «Горлекс»
+
+station-beacon-gorlex-office = Офис «Горлекс»
+
+station-beacon-gorlex-breakroom = Комната отдыха «Горлекс»
+
+station-beacon-gorlex-hos = Командование «Горлекс»
+
+station-beacon-cybersun-legal = Юридический отдел «Киберсан»
+
+station-beacon-interdyne = Сортировка «Интердайн»
+
+station-beacon-interdyne-front = Приёмная «Интердайн»
+
+station-beacon-cybersun-rd = НИОКР «Киберсан»
+
+station-beacon-donk = Отгрузка «Донк Ко»
+
+station-beacon-donk-front = Фасад «Донк Ко»
+
+station-beacon-shipyard = Верфь

@@ -1,0 +1,3 @@
+lavaland-weather-start-message = Ветер начинает дуть сильнее...
+
+lavaland-weather-end-message = Ветер стихает.
