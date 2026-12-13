@@ -7,3 +7,5 @@ comp-gas-mixer-ui-mixer-set = Установить
 comp-gas-mixer-ui-mixer-max = Максимум
 
 comp-gas-mixer-ratio-examine = Соотношение бокового порта [color={ $statusColor }]{ $sidePortRatio }[/color].
+
+comp-gas-mixer-ui-mixer-node-primary = Основной порт:

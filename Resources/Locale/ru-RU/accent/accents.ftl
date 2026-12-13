@@ -1,10 +1,10 @@
 # Cat accent
 accent-words-cat-1 = Мяу
-accent-words-cat-2 = Mиау
+accent-words-cat-2 = Миау
 accent-words-cat-3 = Мурррр
 accent-words-cat-4 = Ххссс
 accent-words-cat-5 = Мррау
-accent-words-cat-6 = Mяф
+accent-words-cat-6 = Мяф
 
 # Dog accent
 accent-words-dog-1 = Гав
@@ -134,3 +134,13 @@ accent-words-scurret-2 = Вава
 accent-words-scurret-3 = Ва вава
 accent-words-scurret-4 = Вава ва
 accent-words-scurret-5 = Ваааааа
+
+# Goob
+# Dwarf Zombie
+accent-words-zombie-dwarf-1 = Пиииивооо...
+
+accent-words-zombie-dwarf-2 = Руммм...
+
+accent-words-zombie-dwarf-3 = Бууухххх...
+
+accent-words-zombie-dwarf-4 = Пиинцсс...

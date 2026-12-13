@@ -33,3 +33,5 @@ zombie-round-end-survivor-count = { $count ->
     *[other] Осталось всего { $count } выживших, это:
 }
 zombie-round-end-user-was-survivor = - [color=White]{ $name }[/color] ([color=gray]{ $username }[/color]) пережил заражение.
+
+zombie-start-announcement = Подтверждена вспышка биологической опасности 7-го уровня на борту станции. Служба безопасности больше не может вас защитить. Пробирайтесь в защищённые зоны и укрывайтесь до эвакуации.

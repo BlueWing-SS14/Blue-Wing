@@ -28,3 +28,5 @@ fibers-regal-blue = королевские синие
 fibers-olive = оливковые
 fibers-silver = серебряные
 fibers-gold = золотые
+
+fibers-kinetic = кинетический

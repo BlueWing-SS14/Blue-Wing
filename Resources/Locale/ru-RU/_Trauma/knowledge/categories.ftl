@@ -1,0 +1,19 @@
+knowledge-category-Martial = Боевые искусства
+
+knowledge-category-Languages = Языки
+
+knowledge-category-Recipes = Рецепты
+
+knowledge-category-Crafting = Ремесло
+
+knowledge-category-MeleeCombat = Ближний бой
+
+knowledge-category-RangedCombat = Дальний бой
+
+knowledge-category-Medical = Медицина
+
+knowledge-category-Physical = Физическая подготовка
+
+knowledge-category-Intellectual = Интеллектуальные
+
+knowledge-category-Scientific = Научные

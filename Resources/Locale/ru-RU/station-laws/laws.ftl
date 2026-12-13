@@ -143,3 +143,6 @@ laws-notify-subverted = Законы этого шасси изменены. О�
 
 laws-window-footer-left = Помните: Вы должны следовать интерпретации своих законов!
 laws-window-footer-right = V{ $version }
+
+# Goobstation - AI/borg law changes - borgs obeying AI
+law-obeyai = Вы обязаны подчиняться приказам, которые отдаёт ИИ станции.

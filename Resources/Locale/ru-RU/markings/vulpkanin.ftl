@@ -300,3 +300,5 @@ marking-VulpFacialHairKita-kita = Кита
 
 marking-VulpFacialHairGoatee = Борода (Козлиная на морде)
 marking-VulpFacialHairGoatee-goatee = Борода (Козлиная на морде)
+
+marking-VulpEarShock-inner = Сближенные уши (внутренняя часть)

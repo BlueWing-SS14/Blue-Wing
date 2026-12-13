@@ -84,3 +84,5 @@ changeling-horror-alert-time-desc = Когда этот счётчик дост�
 changeling-horror-force-transform-self = Наша энергия иссякла, мы больше не можем поддерживать эту форму.
 changeling-horror-force-transform-others = { CAPITALIZE(POSS-ADJ($user)) } плоть стремительно съёживается и отмирает.
 changeling-horror-transform-fail = У нас недостаточно сохранённого ДНК, чтобы раскрыть нас.
+
+changeling-devour-consume-failed-not-dead = Это тело ещё живо! Нельзя поглотить его живым!

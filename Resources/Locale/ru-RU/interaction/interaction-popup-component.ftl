@@ -115,3 +115,7 @@ petting-failure-tesla = Вы тянетесь погладить { $target }, н
 
 petting-success-mail-teleporter = Вы гладите { $target } по { POSS-ADJ($target) } послушной, холодной обшивке.
 petting-failure-mail-teleporter = Вы тянетесь погладить { $target }, но { SUBJECT($target) } занимается сортировкой почты!
+
+petting-success-soft-floofy-vulp = Вы гладите { THE($target) } по мягкой пушистой голове.
+
+petting-success-soft-floofy-vulp-others = { CAPITALIZE(THE($user)) } гладит {THE($target)} по мягкой пушистой голове.

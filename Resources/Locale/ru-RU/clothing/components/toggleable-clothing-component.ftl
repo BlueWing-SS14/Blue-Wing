@@ -7,3 +7,9 @@ toggle-clothing-verb-default = Переключить часть костюма
 toggle-clothing-verb-hood = Переключить капюшон
 
 toggle-clothing-verb-helmet = Переключить шлем
+
+toggleable-clothing-remove-all-attached-first = Сначала нужно снять всю переключаемую одежду.
+
+toggleable-clothing-attach-tooltip = Надеть
+
+toggleable-clothing-unattach-tooltip = Снять

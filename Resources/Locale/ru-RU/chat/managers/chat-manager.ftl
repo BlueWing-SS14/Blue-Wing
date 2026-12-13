@@ -183,3 +183,9 @@ chat-speech-verb-wawa-3 = объявляет
 chat-speech-verb-wawa-4 = размышляет
 
 chat-speech-verb-name-horror = Ужас
+
+chat-manager-follow-button = (F)
+
+chat-speech-verb-skeleton-4 = стучит
+
+chat-speech-verb-skeleton-5 = трещит

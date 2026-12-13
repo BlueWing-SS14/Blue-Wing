@@ -14,3 +14,11 @@ plant-component-missing-gas-warning = Неподходящий [color=skyblue]с
 plant-component-toxins-high-warning = Опасный [color=mediumpurple]уровень токсинов[/color] для растения.
 plant-component-weeds-high-warning = Опасный [color=lightgreen]уровень сорняков[/color] для растения.
 plant-component-pests-high-warning = Опасный [color=gray]уровень вредителей[/color] для растения.
+
+plant-component-light-improper-warning = Мигает [color=yellow]предупреждение о неподходящем уровне освещения[/color].
+
+plant-component-heat-improper-warning = Мигает [color=orange]предупреждение о неподходящей температуре[/color].
+
+plant-component-pressure-improper-warning = Мигает [color=lightblue]предупреждение о неподходящем давлении среды[/color].
+
+plant-component-gas-missing-warning = Мигает [color=cyan]предупреждение о неподходящей газовой среде[/color].

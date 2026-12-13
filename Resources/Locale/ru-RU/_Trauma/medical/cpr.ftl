@@ -1,0 +1,3 @@
+cpr-already-performing = {CAPITALIZE($entity)} уже получает СЛР!
+
+cpr-failed-lungs-damaged = Лёгкие {$target} слишком повреждены для СЛР...

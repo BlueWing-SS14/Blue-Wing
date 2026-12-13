@@ -12,3 +12,13 @@ emitter-destroyed-broadcast = Включенный эмиттер { $location } 
 emitter-unlocked-broadcast = Включенный эмиттер  { $location } разблокирован.
 emitter-unpowered-broadcast = Включенный эмиттер  { $location } потерял питание.
 emitter-turn-off-broadcast = Включенный эмиттер {$location} был выключен.
+
+# Shows when turning the emitter on/off
+comp-emitter-turned-on = {$target} включается.
+
+comp-emitter-turned-off = {$target} выключается.
+
+# Shows if the user attempts to activate the emitter while it's un-anchored.
+comp-emitter-not-anchored = {$target} не закреплён на полу!
+
+emitter-component-current-type = Текущий выбранный тип: [color=yellow]{$type}[/color].

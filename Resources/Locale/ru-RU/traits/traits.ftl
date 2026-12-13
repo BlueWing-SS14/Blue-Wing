@@ -68,3 +68,27 @@ trait-impaired-mobility-desc = Вам тяжело передвигаться б
 
 trait-blink-dyspraxia-name = Асинхронное моргание
 trait-blink-dyspraxia-desc = Вашим векам не хватает гармонии. Чтобы моргнуть, требуется сознательное усилие, а порой глаза просто отказываются действовать синхронно.
+
+trait-pirate-accent-name = Пиратский акцент
+
+trait-pirate-accent-desc = Вы не можете перестать говорить как пират!
+
+trait-cowboy-name = Ковбойский акцент
+
+trait-cowboy-desc = Вы говорите с характерным ковбойским акцентом!
+
+trait-italian-name = Итальянский акцент
+
+trait-italian-desc = Мамма миа! Похоже, вы жили в космической Италии!
+
+trait-dementia-name = Слабоумие
+
+trait-dementia-desc = Я-... э-э, а о чём это было? Ах да, точно! Вы иногда многое забываете
+
+trait-newyork-name = Нью-йоркский акцент
+
+trait-newyork-desc = Вы говорите с густым нью-йоркским акцентом. Я, блин, тут иду!
+
+trait-british-name = Британский акцент
+
+trait-british-desc = Вы говорите правильно, в отличие от этих чёртовых янки.

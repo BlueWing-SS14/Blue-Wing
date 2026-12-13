@@ -1,0 +1,29 @@
+stack-artifact-fragment-ore = руда осколков артефактов
+
+stack-unprocessed-gold-ore = необработанная золотая руда
+
+stack-unprocessed-diamond-ore = необработанная алмазная руда
+
+stack-unprocessed-steel-ore = необработанная стальная руда
+
+stack-unprocessed-plasma-ore = необработанная плазменная руда
+
+stack-unprocessed-silver-ore = необработанная серебряная руда
+
+stack-unprocessed-quartz-ore = необработанная кварцевая руда
+
+stack-unprocessed-uranium-ore = необработанная урановая руда
+
+stack-unprocessed-bananium-ore = необработанная бананиумовая руда
+
+stack-unprocessed-coal = необработанный уголь
+
+stack-unprocessed-artifact-fragment-ore = необработанная руда осколков артефактов
+
+stack-watcher-wing = крыло наблюдателя
+
+stack-magma-wing = крыло магматического наблюдателя
+
+stack-ice-wing = крыло ледяного наблюдателя
+
+stack-legion-skull = череп легиона
