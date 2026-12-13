@@ -45,11 +45,16 @@ public sealed partial class ViewconeAngleSystem : EntitySystem
         if (_disabled)
             return;
 
+        // BW start: rounded examine percent
+        // 1.25 -> 25, 0.6 -> 40
+        var percent = Math.Abs((int) MathF.Round(ent.Comp.AngleModifier * 100f) - 100);
+        if (percent == 0)
+            return;
+        // BW end
+
         var dir = ent.Comp.AngleModifier < 1f ? "decrease" : "increase";
         var loc = "viewcone-modifier-examine-" + dir;
 
-        // 1.25 -> 25, 0.6 -> 40
-        var percent = Math.Abs((int) (ent.Comp.AngleModifier * 100f) - 100);
         args.PushMarkup(Loc.GetString(loc, ("percent", percent)));
     }
 

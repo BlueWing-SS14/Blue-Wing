@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Eye;
 using Content.Shared.MouseRotator;
 using Content.Trauma.Shared.Viewcone.Components;
 using Robust.Shared.Enums;
-using Robust.Shared.Map;
 
 namespace Content.Trauma.Client.Viewcone.Overlays;
 
@@ -14,7 +14,7 @@ public sealed partial class ViewconeConeOverlay : Overlay
 {
     [Dependency] private IEntityManager _ent = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    private readonly SharedTransformSystem _xform;
+    // BW: removed _xform
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
@@ -28,12 +28,11 @@ public sealed partial class ViewconeConeOverlay : Overlay
     private float _coneIgnoreRadius;
     private float _coneIgnoreFeather;
     public float GrainScale = 1f;
+    public float DarknessScale = 0.25f; // BW: darkness scale
 
     public ViewconeConeOverlay()
     {
         IoCManager.InjectDependencies(this);
-
-        _xform = _ent.System<SharedTransformSystem>();
 
         _viewconeShader = _proto.Index(ShaderPrototype).InstanceUnique();
         ZIndex = -6;
@@ -49,11 +48,19 @@ public sealed partial class ViewconeConeOverlay : Overlay
         // TODO: engine thing
         // This is really stupid but there isn't another way to reverse an eye entity from just an IEye afaict
         // It's not really inefficient though. theres barely any of those fuckin things anyway (? verify that) (maybe this scales with players in view) (shit)
-        var enumerator = _ent.AllEntityQueryEnumerator<ViewconeComponent, EyeComponent, TransformComponent>();
-        while (enumerator.MoveNext(out var uid, out var viewcone, out var eye, out var xform))
+        // BW start: lerping eye query
+        var enumerator = _ent.AllEntityQueryEnumerator<LerpingEyeComponent, ViewconeComponent, EyeComponent, TransformComponent>();
+        while (enumerator.MoveNext(out var uid, out _, out var viewcone, out var eye, out var xform))
+        // BW end
         {
             if (args.Viewport.Eye != eye.Eye)
                 continue;
+
+            // BW start: full vision skip
+            // Don't copy screen texture when the entity has full vision
+            if (viewcone.CurrentConeAngle >= 360f)
+                return false;
+            // BW end
 
             _coneAngle = viewcone.CurrentConeAngle;
             _coneFeather = viewcone.ConeFeather;
@@ -75,7 +82,7 @@ public sealed partial class ViewconeConeOverlay : Overlay
         var worldHandle = args.WorldHandle;
         var viewport = args.WorldBounds;
 
-        var (uid, viewcone, eye, xform) = _eyeEntity.Value;
+        var (uid, viewcone, eye, _) = _eyeEntity.Value; // BW: discard xform
         var zoom = eye.Zoom.X;
         var viewAngle = (float) viewcone.ViewAngle.Theta;
 
@@ -87,6 +94,7 @@ public sealed partial class ViewconeConeOverlay : Overlay
         _viewconeShader.SetParameter("ConeIgnoreRadius", _coneIgnoreRadius);
         _viewconeShader.SetParameter("ConeIgnoreFeather", _coneIgnoreFeather);
         _viewconeShader.SetParameter("GrainScale", GrainScale);
+        _viewconeShader.SetParameter("DarknessScale", DarknessScale); // BW: darkness scale
         _viewconeShader.SetParameter("Offset", eye.Offset * EyeManager.PixelsPerMeter);
 
         worldHandle.UseShader(_viewconeShader);

@@ -19,3 +19,4 @@ ui-options-function-rotate-mod = Rotate mod key (Mouse Wheel)
 
 ui-options-disable-radiation-static = Radiation noise
 ui-options-disable-radiation-static-tooltip = Removes the camera noise caused by radiation.
+ui-options-vision-darkness-scale = Vision cone darkness

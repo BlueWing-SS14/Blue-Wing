@@ -10,6 +10,7 @@ uniform highp float ConeFeather;
 uniform highp float ConeIgnoreRadius;
 uniform highp float ConeIgnoreFeather;
 uniform highp float GrainScale;
+uniform highp float DarknessScale;
 uniform highp vec2 Offset;
 
 uniform highp float ViewAngle;
@@ -21,25 +22,27 @@ const highp float grayscaleFactor = 0.82;
 
 void fragment(){
     highp vec2 pixelSize = vec2(1.0/SCREEN_PIXEL_SIZE.x, 1.0/SCREEN_PIXEL_SIZE.y);
-    highp float aspectratio = pixelSize.x / pixelSize.y;
     highp vec4 color = zTextureSpec(SCREEN_TEXTURE, Pos);
 
     highp float mask = 1.0;
 
     // IgnoreRadius pass
     highp vec2 coords = FRAGCOORD.xy + Offset;
-    highp float radial = zCircleGradient(pixelSize, coords, 1.0, (ConeIgnoreFeather) / 1.0, (ConeIgnoreRadius / pow(ConeIgnoreFeather, 0.85)) / Zoom, 1.0);
+    // BW start
+    highp float ignoreFeather = max(ConeIgnoreFeather, 0.0001);
+    highp float radial = zCircleGradient(pixelSize, coords, 1.0, (ignoreFeather) / 1.0, (ConeIgnoreRadius / pow(ignoreFeather, 0.85)) / max(Zoom, 0.0001), 1.0);
+    // BW end
     mask -= radial;
 
     // Setup for cone pass - this makes a gradient based around the angle to the center of the screen
     highp vec2 delta = coords - (pixelSize * 0.5);
-    highp float deltaAngle = atan(delta.x, delta.y);
+    highp float deltaAngle = (delta.x == 0.0 && delta.y == 0.0) ? 0.0 : atan(delta.x, delta.y); // BW
     deltaAngle += ViewAngle;
     deltaAngle = mod(deltaAngle, radians(360.0));
     deltaAngle = abs(radians(180.0) - mod(deltaAngle, radians(360.0)));
 
     // The pass that actually renders the cone
-    highp float radFeather = ConeFeather + pow(1.0 - radial, 2.0);
+    highp float radFeather = max(ConeFeather + (1.0 - radial) * (1.0 - radial), 0.0001); // BW
     deltaAngle = 1.0 - clamp((deltaAngle - (ConeAngle * 0.5)) + (radFeather * 0.5), 0.0, radFeather) / radFeather;
     mask += clamp(deltaAngle, 0.0, 1.0);
 
@@ -50,6 +53,6 @@ void fragment(){
 
     // Lil bit of grayscale for good measure, too
     highp float grayscale = zGrayscale(color.rgb) * (grain * grainMult + grainBase);
+    highp vec3 blindColor = mix(color.rgb, vec3(grayscale), grayscaleFactor) * (1.0 - clamp(DarknessScale, 0.0, 1.0)); // BW
 
-    COLOR = vec4(mix(color.rgb, vec3(grayscale), mask * grayscaleFactor), color.a);
-}
+    COLOR = vec4(mix(color.rgb, blindColor, mask), color.a); // BW
