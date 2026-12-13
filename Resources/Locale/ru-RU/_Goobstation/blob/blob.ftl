@@ -86,7 +86,7 @@ blob-teleport-to-node-action-desc = Телепортирует вас к слу�
 
 blob-help-action-name = Помощь
 
-blob-help-action-desc = Получите базовую информацию о игре за блоба.
+blob-help-action-desc = Получите базовую информацию об игре за блоба.
 
 # Ghost role
 blob-carrier-role-name = Носитель блоба

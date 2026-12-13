@@ -7,12 +7,12 @@ roundend-prepend-heretic-ascension-fail = {$name} [color=red]не смог во�
 
 roundend-prepend-heretic-ascension-fail-owls = {$name} [color=yellow]отрёкся от вознесения![/color]
 
-roundend-prepend-heretic-knowledge-named = [color=white]{$name}[/color] изучил больше всего знаний: всего [color=purple]{$number}[/color].
+roundend-prepend-heretic-knowledge-named = [color=white]{$name}[/color] изучил больше всех знаний: [color=purple]{$number}[/color] в сумме.
 
 heretic-gamemode-title = Еретики
 
 heretic-gamemode-description =
-    На станции обнаружена измерительная аномалия. Дополнительных данных нет.
+    На станции обнаружена межпространственная аномалия. Дополнительных данных нет.
 
 heretic-role-greeting-fluff =
     Очередной день на бессмысленной работе. Вокруг вас мелькает марево, и в воздухе проступает что-то странное. Вы заглядываете внутрь себя и находите нечто, что изменит вашу жизнь.
@@ -31,7 +31,7 @@ heretic-role-greeting-short =
 heretic-ghoul-greeting =
     Вас призвал в этот мир {CAPITALIZE(THE($ent))}!
     Вы должны помогать ему на пути к вознесению и защищать его любой ценой.
-    Вы можете следовать за другими еретиками, если ваш хозяин уже не может воскреснуть.
+    Вы можете следовать за другими еретиками, если ваш хозяин погиб безвозвратно.
 
 heretic-ghoul-greeting-noname =
     Вас призвали в этот мир потусторонние силы.
@@ -50,11 +50,11 @@ heretic-ghoul-briefing-end =
 
 ghostrole-ghoul-name = Гуль
 
-ghostrole-flesh-mimic-name = Плотяной имитатор
+ghostrole-flesh-mimic-name = Имитатор плоти
 
 ghostrole-prophet-name = Сырой пророк
 
-ghostrole-stalker-name = Плотяной преследователь
+ghostrole-stalker-name = Преследователь плоти
 
 ghostrole-maid-name = Горничная из зеркала
 

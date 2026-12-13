@@ -6,9 +6,9 @@ reactor-fire-start = {$owner} начинает гореть!
 
 reactor-fire-stop = {$owner} перестаёт гореть.
 
-reactor-unanchor-melted = Нельзя открепить ядерный реактор: он расплавился в корпус!
+reactor-unanchor-melted = Нельзя открепить ядерный реактор: он вплавился в корпус!
 
-reactor-unanchor-warning = Нельзя открепить ядерный реактор, пока он не пуст или нагрет выше 80 °C!
+reactor-unanchor-warning = Нельзя открепить ядерный реактор, пока в нём что-то есть или он нагрет выше 80 °C!
 
 reactor-smoke-start-message = ТРЕВОГА: {$owner} достиг опасной температуры: {$temperature} K. Немедленно вмешайтесь, чтобы предотвратить расплавление.
 
@@ -18,19 +18,19 @@ reactor-fire-start-message = ТРЕВОГА: {$owner} достиг КРИТИЧ�
 
 reactor-fire-stop-message = {$owner} остыл ниже критической температуры. Расплавление предотвращено.
 
-reactor-temperature-dangerous-message = {$owner} имеет опасную температуру: {$temperature} K.
+reactor-temperature-dangerous-message = Температура {$owner} опасна: {$temperature} K.
 
-reactor-temperature-critical-message = {$owner} имеет критическую температуру: {$temperature} K.
+reactor-temperature-critical-message = Температура {$owner} критическая: {$temperature} K.
 
 reactor-temperature-cooling-message = {$owner} остывает: {$temperature} K.
 
 reactor-melting-announcement = На станции ядерный реактор начинает плавиться. Рекомендуется эвакуация окрестностей.
 
-reactor-melting-announcement-sender = Ядерная опасность
+reactor-melting-announcement-sender = Ядерная авария
 
 reactor-meltdown-announcement = Ядерный реактор на станции катастрофически перегрузился. Вероятны радиоактивные обломки, радиоактивные осадки и пожары охлаждающей жидкости. Настоятельно рекомендуется немедленная эвакуация окрестностей.
 
-reactor-meltdown-announcement-sender = Ядерный взрыв реактора
+reactor-meltdown-announcement-sender = Расплавление реактора
 
 comp-nuclear-reactor-ui-locked = Заблокировано
 

@@ -4,6 +4,6 @@ xenomorphs-face-hugger-equip-other = { $equipment } прыгает в лицо {
 
 xenomorphs-face-hugger-unequip = { $equipment } слишком крепко прицепился!
 
-xenomorphs-face-hugger-try-equip = { $equipment } бьётся о ваш { $equipmentBlocker }
+xenomorphs-face-hugger-try-equip = { $equipment } бьётся о { $equipmentBlocker } на вашем лице
 
-xenomorphs-face-hugger-try-equip-other = { $equipment } бьётся о { $equipmentBlocker } у { $target }
+xenomorphs-face-hugger-try-equip-other = { $equipment } бьётся о { $equipmentBlocker } на лице { $target }

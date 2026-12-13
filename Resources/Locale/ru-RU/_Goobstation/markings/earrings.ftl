@@ -134,25 +134,25 @@ marking-EarringsGemstoneDoubleRight-gemstone_double_tone_2_r = Верхнее у
 
 marking-EarringsGemstoneDoubleRight-gemstone_double_tone_3_r = Нижнее украшение
 
-marking-EarringsDangleBasicLeft = Серьги-лапки (левая)
+marking-EarringsDangleBasicLeft = Серьги-висюльки (левая)
 
 marking-EarringsDangleBasicLeft-dangle_tone_1_l = Материал
 
 marking-EarringsDangleBasicLeft-dangle_tone_2_l = Украшение
 
-marking-EarringsDangleBasicRight = Серьги-лапки (правая)
+marking-EarringsDangleBasicRight = Серьги-висюльки (правая)
 
 marking-EarringsDangleBasicRight-dangle_tone_1_r = Материал
 
 marking-EarringsDangleBasicRight-dangle_tone_2_r = Украшение
 
-marking-EarringsDangleLongLeft = Длинные серьги-лапки (левая)
+marking-EarringsDangleLongLeft = Длинные серьги-висюльки (левая)
 
 marking-EarringsDangleLongLeft-dangle_long_tone_1_l = Материал
 
 marking-EarringsDangleLongLeft-dangle_long_tone_2_l = Украшение
 
-marking-EarringsDangleLongRight = Длинные серьги-лапки (правая)
+marking-EarringsDangleLongRight = Длинные серьги-висюльки (правая)
 
 marking-EarringsDangleLongRight-dangle_long_tone_1_r = Материал
 

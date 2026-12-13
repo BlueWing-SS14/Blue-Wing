@@ -1,8 +1,8 @@
-deep-fried-examine = [color=#bf8a2e]Обжарено во фритюре до золотисто-коричневого цвета.[/color]
+deep-fried-examine = [color=#bf8a2e]Обжарено во фритюре до золотистой корочки.[/color]
 
 deep-fryer-not-enough-liquid = В фритюрнице недостаточно масла!
 
-deep-fryer-no-power = Фритюрница должна быть под питанием!
+deep-fryer-no-power = Фритюрнице нужно питание!
 
 deep-fryer-item-cooked = Фритюрница шипит, похоже, что-то готово!
 

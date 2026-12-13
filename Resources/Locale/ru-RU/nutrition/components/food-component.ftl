@@ -27,6 +27,6 @@ food-system-verb-eat = Съесть
 
 food-system-force-feed = {CAPITALIZE(THE($user))} пытается вас чем-то накормить!
 
-food-system-force-feed-success = {CAPITALIZE(THE($user))} заставил вас что-то съесть! {$flavors}
+food-system-force-feed-success = {CAPITALIZE(THE($user))} заставляет вас что-то съесть! {$flavors}
 
 food-system-force-feed-success-user = Вы успешно кормите { THE($target) }

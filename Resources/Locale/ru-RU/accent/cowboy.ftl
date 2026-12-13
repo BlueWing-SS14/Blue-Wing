@@ -31,7 +31,7 @@ accent-cowboy-replacement-10 = динамит
 accent-cowboy-words-11 = (?:борг|борга|боргов)
 accent-cowboy-replacement-11 = жестяной человек
 
-accent-cowboy-words-12 = (?:пока|покеда)
+accent-cowboy-words-12 = (?:пока(?=[.!?]|$)|покеда|бывай)
 accent-cowboy-replacement-12 = бывай
 
 accent-cowboy-words-13 = (?:камера|камеру|камеры)
@@ -172,7 +172,7 @@ accent-cowboy-replacement-57 = бандиты
 accent-cowboy-words-58 = (?:опсы|опс)
 accent-cowboy-replacement-58 = бандиты
 
-accent-cowboy-words-59 = (?:приятель|кореш|братан|кент)
+accent-cowboy-words-59 = (?:кореш|братан|кент|бро)
 accent-cowboy-replacement-59 = партнёр
 
 accent-cowboy-words-60 = (?:вечеринка|вечеринку|тусовка|тусовку)

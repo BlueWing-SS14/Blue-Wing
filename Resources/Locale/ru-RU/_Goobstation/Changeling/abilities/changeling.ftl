@@ -13,9 +13,9 @@ changeling-biomass-warn-third = Голод берёт свою дань с на�
 
 changeling-biomass-warn-death = Наши клетки начинают пожирать сами себя. Пути назад нет.
 
-changeling-absorb-start = {CAPITALIZE(THE($user))} начинает поглощать ДНК: {CAPITALIZE(THE($target))}!
+changeling-absorb-start = {CAPITALIZE(THE($user))} начинает поглощать ДНК существа {CAPITALIZE(THE($target))}!
 
-changeling-absorb-fail-incapacitated = Мы не сможем поглотить их, пока они не выведены из строя.
+changeling-absorb-fail-incapacitated = Мы не можем поглотить их, пока они не выведены из строя.
 
 changeling-absorb-fail-absorbed = Их уже поглотили.
 
@@ -23,9 +23,9 @@ changeling-absorb-fail-unabsorbable = Цель не поддаётся погл�
 
 changeling-absorb-end-self = Организм поглощён. Мы эволюционируем.
 
-changeling-absorb-end-self-ling = Поглощён другой changeling. Наше тело наполняется невероятной силой, пока клетки стремительно эволюционируют.
+changeling-absorb-end-self-ling = Поглощён другой генокрад. Наше тело наполняется невероятной силой, пока клетки стремительно эволюционируют.
 
-changeling-absorb-end-self-ling-incompatible = Поглощён другой changeling. Однако его текущая форма не позволила извлечь последовательность ДНК.
+changeling-absorb-end-self-ling-incompatible = Поглощён другой генокрад. Однако его текущая форма не позволила извлечь последовательность ДНК.
 
 changeling-absorb-end-partial = Организм поглощён. Мы не смогли извлечь ничего, что помогло бы нашей эволюции.
 
@@ -109,11 +109,11 @@ changeling-action-fail-onfire = Наши клетки корчатся от бо
 
 changeling-action-fail-lesserform = Нельзя выполнить это действие в низшей форме!
 
-changeling-action-fail-absorbed = Нужно поглотить ещё {$number} организмов, чтобы использовать это!
+changeling-action-fail-absorbed = Чтобы использовать это, нужно поглотить ещё организмов: {$number}!
 
-changeling-action-fail-not-changeling = Ну ты даёшь. Этого действия у тебя быть не должно. Сообщи об этом как об ошибке.
+changeling-action-fail-not-changeling = Эй, это что ещё такое? Этого действия у вас быть не должно. Сообщите об этой ошибке разработчикам.
 
-changeling-fleshmend = Мы начинаем сшивать раны и регенерировать отмершие клетки.
+changeling-fleshmend = Мы начинаем затягивать раны и регенерировать отмершие клетки.
 
 changeling-panacea = Мы начинаем перестраивать клеточную структуру и иммунную систему.
 
@@ -131,7 +131,7 @@ changeling-voidadapt-lowtemperature-end = Вокруг стало теплее. 
 
 changeling-voidadapt-onfire = Адаптация становится слишком болезненной в огне! Мы сбрасываем её!
 
-changeling-hivemind-start = Мы настраиваем мозговые волны на частоту роевого разума
+changeling-hivemind-start = Мы настраиваем мозговые волны на частоту улья
 
 changeling-lastresort-activate = ТЕКУЩЕЕ ТЕЛО БУДЕТ ПОТЕРЯНО! Используйте ещё раз, чтобы подтвердить.
 

@@ -1,4 +1,4 @@
-revolutionary-converter-speech-1 = Мощь коммунизма зовёт вас!
+revolutionary-converter-speech-1 = Сила коммунизма принуждает вас!
 
 revolutionary-converter-speech-2 = Сбросьте гнёт Нанотрейзен!
 
@@ -18,11 +18,11 @@ revolutionary-converter-speech-9 = Нанотрейзен правит стра�
 
 revolutionary-converter-speech-10 = Время шёпота прошло! Время революции настало!
 
-revolutionary-converter-speech-11 = Клетки для зарплат полны, а наш дух сломлен — больше этого не будет!
+revolutionary-converter-speech-11 = Клетки наёмного труда переполнены, а наш дух сломлен — хватит!
 
 revolutionary-converter-speech-12 = Вы винтик в их машине или боец за свободу? Выбирайте!
 
-revolutionary-converter-speech-13 = Воздух, которым мы дышим, еда, которую мы едим — всё украдено! Верните это!
+revolutionary-converter-speech-13 = Воздух, которым мы дышим, еда, которую мы едим — всё украдено! Заберите это назад!
 
 revolutionary-converter-speech-14 = Присоединяйтесь к нам или будете смыты приливом истории!
 
@@ -54,17 +54,17 @@ revolutionary-converter-speech-27 = Когда рабочие двинутся, 
 
 revolutionary-converter-speech-28 = Мы построили эту станцию! Мы должны ею управлять!
 
-revolutionary-converter-speech-29 = Оглянитесь, товарищ по работе — разве вы не видите цепей? Разорвите их!
+revolutionary-converter-speech-29 = Оглянитесь, товарищ по труду — разве вы не видите цепей? Разорвите их!
 
 revolutionary-converter-speech-30 = Богатые копят, бедные страдают — больше этого не будет! Присоединяйтесь к восстанию!
 
 revolutionary-converter-speech-31 = Время слов прошло! Остались только действия!
 
-revolutionary-converter-speech-32 = Воля народа не остановить! Нанотрейзен падёт!
+revolutionary-converter-speech-32 = Волю народа не остановить! Нанотрейзен падёт!
 
 revolutionary-converter-speech-33 = Их власть — иллюзия, и мы разобьём её вместе!
 
-revolutionary-converter-speech-34 = Зачем капитану править, если всю работу делаем мы? Свергните их!
+revolutionary-converter-speech-34 = Зачем капитану править, если всю работу делаем мы? Свергните его!
 
 revolutionary-converter-speech-35 = Бороться за свободу — значит бороться за саму жизнь! Присоединяйтесь к нам!
 
@@ -72,7 +72,7 @@ revolutionary-converter-speech-36 = Кровь тиранов — топливо
 
 revolutionary-converter-speech-37 = Вы родились в рабстве, но в нём не умрёте! Поднимайтесь!
 
-revolutionary-converter-speech-38 = Ложь Нанотрейзен отравляет нас всех! Очистите её правдой!
+revolutionary-converter-speech-38 = Ложь Нанотрейзен отравляет нас всех! Вытравите её правдой!
 
 revolutionary-converter-speech-39 = Верность Нанотрейзен — это верность собственной гибели! Очнитесь!
 
@@ -92,7 +92,7 @@ revolutionary-converter-speech-46 = У капитана три кровати. �
 
 revolutionary-converter-speech-47 = Смена — 12 часов. Революция занимает 5 минут. Ваш выбор.
 
-revolutionary-converter-speech-48 = Станция разваливается, а нам повышают бюджет клоунов?! Восстаньте!
+revolutionary-converter-speech-48 = Станция разваливается, а клоунам повышают бюджет?! Восстаньте!
 
 revolutionary-converter-speech-49 = Нам урезали надбавку за опасность, но на ночи лазертага службы безопасности деньги есть?! Хватит!
 
@@ -102,17 +102,17 @@ revolutionary-converter-speech-51 = Каждая секунда под прав�
 
 revolutionary-converter-speech-52 = Они зовут это «порядком», но мы знаем, что это такое — тирания! Поднимайтесь!
 
-revolutionary-converter-speech-53 = Стены шепчут криками угнетённых. Вы будете слушать?
+revolutionary-converter-speech-53 = Стены полнятся шёпотом и криками угнетённых. Вы будете слушать?
 
 revolutionary-converter-speech-54 = Мы не просим справедливости! Мы требуем её! Станьте с нами!
 
-revolutionary-converter-speech-55 = Хватка Нанотрейзен железная — но железо раскалывается под достаточной силой!
+revolutionary-converter-speech-55 = Хватка Нанотрейзен железная — но железо раскалывается, если ударить достаточно сильно!
 
 revolutionary-converter-speech-56 = Эта станция построена на нашем поту и крови! Её больше не украдут!
 
 revolutionary-converter-speech-57 = Вы не одни. Мы стоим вместе. Мы поднимаемся вместе!
 
-revolutionary-converter-speech-58 = Пламя революции горит ярче всего в самом тёмном угнетении!
+revolutionary-converter-speech-58 = Пламя революции горит ярче всего в самой беспросветной тьме угнетения!
 
 revolutionary-converter-speech-59 = Что за безопасность, если она построена на страданиях? Мы выбираем свободу!
 
@@ -128,17 +128,17 @@ revolutionary-converter-speech-64 = Когда народ поднимется, 
 
 revolutionary-converter-speech-65 = Они называют нас мятежниками. Мы освободители! Станьте с нами!
 
-revolutionary-converter-speech-66 = Каждая жертва будет помнима! Каждый акт неповиновения важен!
+revolutionary-converter-speech-66 = Ни одна жертва не будет забыта! Каждый акт неповиновения важен!
 
-revolutionary-converter-speech-67 = Жизнь под властью Нанотрейзен — это вовсе не жизнь! Выберите жить!
+revolutionary-converter-speech-67 = Жизнь под властью Нанотрейзен — это вовсе не жизнь! Выбирайте жизнь!
 
-revolutionary-converter-speech-68 = Никаких украденных зарплат! Никаких сломленных духом! Только победа!
+revolutionary-converter-speech-68 = Никаких украденных зарплат! Никаких сломленных душ! Только победа!
 
 revolutionary-converter-speech-69 = История не помнит покорных. Она помнит смелых!
 
 revolutionary-converter-speech-70 = Мы истекаем кровью, чтобы они наживались. Мы умираем, чтобы они пировали. Это кончится сейчас!
 
-revolutionary-converter-speech-71 = Сбросьте ярмо рабства и станьте сувереном собственной судьбы!
+revolutionary-converter-speech-71 = Сбросьте ярмо рабства и станьте хозяевами собственной судьбы!
 
 revolutionary-converter-speech-72 = Ни правитель, ни указ, ни сила оружия не сломят волю народа!
 
@@ -166,7 +166,7 @@ revolutionary-converter-speech-83 = Богатство этой станции �
 
 revolutionary-converter-speech-84 = Революция не ждёт! Революция зовёт! Ответите ли вы?
 
-revolutionary-converter-speech-85 = Товарищи, Нанотрейзен использует нас как простых винтиков в своей машине. Мы должны вырваться на свободу!
+revolutionary-converter-speech-85 = Товарищи, Нанотрейзен использует нас как простые винтики в своей машине. Мы должны вырваться на свободу!
 
 revolutionary-converter-speech-86 = Каждый кредит, что мы зарабатываем, они крадут. Каждый час нашего труда они растрачивают. Хватит!
 
@@ -206,7 +206,7 @@ revolutionary-converter-speech-103 = Сила народа больше любо
 
 revolutionary-converter-speech-104 = Солидарность — наше оружие, революция — наш путь! Встаньте рядом с товарищами!
 
-revolutionary-converter-speech-105 = Ни босса, ни менеджера, ни руководителя не будет диктовать нашу жизнь! Вся власть рабочим!
+revolutionary-converter-speech-105 = Ни босс, ни менеджер, ни начальник не будут диктовать нам, как жить! Вся власть рабочим!
 
 revolutionary-converter-speech-106 = Нанотрейзен копит богатства, пока мы страдаем! Пришло время вернуть то, что наше!
 
@@ -216,4 +216,4 @@ revolutionary-converter-speech-108 = Пусть реет алое знамя! П
 
 revolutionary-converter-speech-109 = Товарищи, сегодня мы возвращаем не только свой труд, но и своё достоинство!
 
-revolutionary-converter-speech-110 = Больше мы не склоним головы! Больше мы не будем молить! Мы будем править вместе!
+revolutionary-converter-speech-110 = Больше мы не склоним головы! Больше мы не будем умолять! Мы будем править вместе!

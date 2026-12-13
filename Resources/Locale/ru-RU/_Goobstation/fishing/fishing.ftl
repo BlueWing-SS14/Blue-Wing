@@ -6,4 +6,4 @@ fishing-progress-fail = Вы упустили!
 
 fishing-progress-lost-rod = Вы потеряли контроль над { $ent }!
 
-fishing-progress-start = Вы чувствуете, что на приманку что-то села!
+fishing-progress-start = Вы чувствуете, что на приманку что-то клюнуло!

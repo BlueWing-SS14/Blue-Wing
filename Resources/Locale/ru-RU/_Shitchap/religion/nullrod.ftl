@@ -12,15 +12,15 @@ nullrod-monkstaff-untrained-usage-popup = Посох выскальзывает 
 
 nullrod-pistol-untrained-usage-popup = Серебряная рукоять жжёт руки.
 
-nullrod-honkmother-untrained-usage-popup = Думаете, вы смешной, да?
+nullrod-honkmother-untrained-usage-popup = Думаете, это смешно, да?
 
 nullrod-uristhand-untrained-usage-popup = Незаконное проникновение.
 
-nullrod-chainsaw-untrained-usage-popup = Ах, и что же у нас тут — окровавленный язычник!
+nullrod-chainsaw-untrained-usage-popup = Ах, и что же у нас тут — проклятый язычник!
 
-nullrod-bulwark-untrained-usage-popup = Вы не можете выдержать тяжести собственных грехов, не говоря уже об этой стальной глыбе.
+nullrod-bulwark-untrained-usage-popup = Вы не в силах вынести бремя собственных грехов, не говоря уже об этой стальной глыбе.
 
-nullrod-spear-untrained-usage-popup = НЕИСПРАВНОСТЬ.
+nullrod-spear-untrained-usage-popup = СБОЙ.
 
 alternate-pray-prompt = Помолиться: {$item}
 

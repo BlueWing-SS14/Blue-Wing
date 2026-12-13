@@ -2,7 +2,7 @@ heretic-passive-unlock =
     {"["}bold]Открыта пассивная способность уровня {$tier}![/bold]
     {$desc}
 
-heretic-influence-start = Выкачиваем влияние...
+heretic-influence-start = Выкачивание влияния...
 
 heretic-influence-require-drainer = Чтобы выкачивать влияние, нужен кодекс.
 
@@ -28,7 +28,7 @@ disgust-effect-warning = Вас немного мутит...
 
 cosmic-field-component-bomb-defused-message = {$bomb} внезапно выключается!
 
-chat-speech-verb-name-hiss = Шипеть
+chat-speech-verb-name-hiss = Шипение
 
 void-ascend-begin = Из-за окон внезапно появляется снежная буря. Нависает гнетущее чувство ужаса...
 
@@ -36,13 +36,13 @@ void-ascend-end = Снежная буря начинает стихать...
 
 void-ascend-restart = Снежная буря внезапно появляется снова...
 
-ghoul-unghoulify-message = {CAPITALIZE($ent)} освобождён(а) от оков Мансуса!
+ghoul-unghoulify-message = {CAPITALIZE($ent)} освобождается от оков Мансуса!
 
 ghoul-weapon-comp-examine = [color=red]Это оружие выглядит крайне хрупким. Присмотревшись, видно, что оно сделано из плоти и крови. Оно принадлежит одному из созданий Мансуса и исчезнет, когда существо умрёт.[/color]
 
 injector-component-drain-mode-name = Выкачивание
 
-species-name-shattered = расколотые воскрешённые
+species-name-shattered = расколотый восставший
 
 mawed-crucible-examine-anchored = Тигель можно [bold]открепить и переместить[/bold] с помощью [bold]Кодекса Цикатрикс[/bold] или [bold]Хватки Мансуса[/bold].
 
@@ -50,7 +50,7 @@ mawed-crucible-examine-unanchored =
     Тигель можно [bold]закрепить на месте[/bold] с помощью [bold]Кодекса Цикатрикс[/bold] или [bold]Хватки Мансуса[/bold].
     Иначе он не будет работать.
 
-mawed-crucible-examine-can-refill-flask = Этим можно наполнить эльдричскую колбу.
+mawed-crucible-examine-can-refill-flask = Этим можно наполнить потустороннюю колбу.
 
 mawed-crucible-examine-full = Тигель вскипает вязкой жидкостью до краёв и готов к использованию.
 
@@ -68,7 +68,7 @@ mawed-crucible-flask-full-message = колба полна!
 
 mirror-maid-examine-message-user = {$ent} словно слегка мерцает, появляясь и исчезая.
 
-mirror-maid-examine-message-maid = Взгляд {$user} пронзает каждую вашу частицу!
+mirror-maid-examine-message-maid = Взгляд {$user} пронзает самую вашу суть!
 
 ui-options-special-volume = Особая громкость:
 
@@ -76,7 +76,7 @@ block-context-menu-message = Вы не можете взаимодействов
 
 coin-flip-examine-message = Текущая сторона: [bold]{$side}[/bold]
 
-coin-flip-popup-message = {CAPITALIZE(THE($coin))} падает на {$side}
+coin-flip-popup-message = {CAPITALIZE(THE($coin))} падает стороной: {$side}
 
 eldritch-coin-side-heretic = еретик
 
@@ -91,6 +91,6 @@ lionhunter-rifle-aim-message = прицеливание...
 
 eldritch-paper-examine-message = На карте видно изображение: [color=cyan]{THE($item)}[/color].
 
-eldritch-paper-name-empty = карта Эльдрич
+eldritch-paper-name-empty = потусторонняя карта
 
-eldritch-paper-name-full = карта Эльдрич ({$item})
+eldritch-paper-name-full = потусторонняя карта ({$item})

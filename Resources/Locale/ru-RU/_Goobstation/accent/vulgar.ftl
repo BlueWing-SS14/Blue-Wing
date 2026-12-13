@@ -15,12 +15,12 @@ accent-vulgar-words-3 = ЧЁРТ
 
 accent-vulgar-words-4 = ЧЁРТ ВОЗЬМИ
 
-accent-vulgar-words-5 = ПРОКЛЯТЫЙ
+accent-vulgar-words-5 = ПОДОНОК
 
-accent-vulgar-words-6 = СУКИН СЫН
+accent-vulgar-words-6 = СКУБЬИН СЫН
 
 accent-vulgar-words-7 = ГОВНЮК
 
-accent-vulgar-words-8 = ДУРАК
+accent-vulgar-words-8 = БОЛВАН
 
 accent-vulgar-words-9 = СКУБ

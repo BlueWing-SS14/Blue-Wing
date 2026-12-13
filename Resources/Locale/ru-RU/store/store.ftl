@@ -24,4 +24,4 @@ store-generator-examine = { CAPITALIZE(SUBJECT($entity)) } содержит [col
 store-generator-collect-empty-popup = Тут нечего собирать.
 store-generator-collect-popup = Вы собираете {$amount} {$currency} из {THE($entity)}.
 
-store-preset-name-uplink-ghost = Контрвспомогательный аплинк
+store-preset-name-uplink-ghost = Аплинк «Контравенд»

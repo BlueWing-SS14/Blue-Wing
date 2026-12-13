@@ -6,11 +6,11 @@ chat-speech-verb-gondola-2 = дышит
 
 chat-speech-verb-name-dead = Мёртвый
 
-chat-speech-verb-dead-1 = солит
+chat-speech-verb-dead-1 = бомбит
 
 chat-speech-verb-dead-2 = бесится
 
-chat-speech-verb-dead-3 = копит
+chat-speech-verb-dead-3 = самоутешается
 
 chat-speech-verb-dead-4 = кипит от злости
 
@@ -32,7 +32,7 @@ chat-speech-verb-VoiceModulator-2 = жужжит
 
 chat-speech-verb-VoiceModulator-3 = гудит
 
-chat-speech-verb-VoiceModulator-4 = гудит ровно
+chat-speech-verb-VoiceModulator-4 = урчит
 
 chat-speech-verb-VoiceModulator-5 = потрескивает
 

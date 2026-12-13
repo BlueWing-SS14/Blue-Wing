@@ -6,7 +6,7 @@ roundend-prepend-devil-contracts = Кто-то заключил [color=red]{$num
 
 roundend-prepend-devil-contracts-named = [color=white]{$name}[/color] заключил [color=red]{$number}[/color] успешных контрактов.
 
-devil-component-examined = [color=darkred]Глаза {POSS-ADJ($target)} слабо светятся красным.[/color]
+devil-component-examined = [color=darkred]{CAPITALIZE(POSS-ADJ($target))} глаза слабо светятся красным.[/color]
 
 condemned-component-examined = [color=chartreuse]Глаза {$target} пусты и безжизненны.[/color]
 
@@ -16,7 +16,7 @@ devil-role-greeting = Вы — дьявол из глубин ада,
   Выполнять задания, не связанные с вашими сделками, ниже вашего достоинства.
   Ваше истинное имя — {$trueName}. Постарайтесь держать его в секрете, хорошо?
 
-devil-true-name-heard = Когда {$speaker} произносит истинное имя {$target}, {POSS-ADJ($target)} вынужден остановиться.
+devil-true-name-heard = Когда {$speaker} произносит истинное имя {$target}, тому приходится остановиться.
 
 devil-true-name-heard-chaplain = Святые слова {$speaker}, произнёсшего истинное имя, выжигают душу {$target} изнутри.
 
@@ -34,7 +34,7 @@ hand-shake-accept-verb = Пожать руку: {$target}
 
 handshake-success = Вы чувствуете лёгкость, когда пожимаете руку {$user}.
 
-handshake-fail = Вы пожимаете руку {POSS-ADJ($user)}, но ничего не происходит!
+handshake-fail = Вы пожимаете {POSS-ADJ($user)} руку, но ничего не происходит!
 
 handshake-offer-popup = {$user} протягивает вам руку, и на {POSS-ADJ($user)} лице появляется хитрая ухмылка.
 
@@ -44,7 +44,7 @@ weaktoholy-component-bible-sizzle = Кожа {$target} обжигается от
 
 devil-banish-begin = {$user} начинает изгонять беса из {$target}!
 
-devil-exorcised = Земля трескается и крошится под {$target}, когда его насильно возвращают в ад!
+devil-exorcised = Земля трескается и крошится под {$target}, которого насильно возвращают в ад!
 
 invalid-possession-target = Вы не можете овладеть этой целью!
 

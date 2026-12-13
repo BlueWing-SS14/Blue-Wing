@@ -7,7 +7,7 @@ selectable-set-hos-smg-description =
 selectable-set-hos-shotgun-name = X-12 «Фламберг»
 
 selectable-set-hos-shotgun-description =
-    Изысканно спроектированное ружьё, стреляющее чистой плазмой.
+    Изысканно спроектированный дробовик, стреляющее чистой плазмой.
     Создано для пробивания обороны и справляется с этим отлично.
 
 selectable-set-hos-sniper-name = X-18 «Дальнобой»

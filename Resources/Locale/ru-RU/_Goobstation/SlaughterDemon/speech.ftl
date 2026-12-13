@@ -32,7 +32,7 @@ accent-demonic-words-replace-8 = дребезжащий мешок костей
 
 accent-demonic-words-9 = вокс
 
-accent-demonic-words-replace-9 = дребезжащий глупец
+accent-demonic-words-replace-9 = лязгающий железом глупец
 
 accent-demonic-words-10 = капитан
 
@@ -40,7 +40,7 @@ accent-demonic-words-replace-10 = заблудший тиран
 
 accent-demonic-words-11 = глава СБ
 
-accent-demonic-words-replace-11 = возвышенная медсестра
+accent-demonic-words-replace-11 = медсестра-переросток
 
 accent-demonic-words-12 = смотритель
 
@@ -73,7 +73,7 @@ accent-demonic-suffix-6 = {" "}ОТДАЙ СВОИ КОСТИ.
 accent-demonic-suffix-7 = {" "}КРОВЬ ТЕБЯ УТОПИТ.
 
 # speech verbs
-chat-speech-verb-name-demon = Демон-кровопийца
+chat-speech-verb-name-demon = Демон резни
 
 chat-speech-verb-demon-1 = воет
 

@@ -348,4 +348,4 @@ flavor-complex-artifact-glue = как дроблённые артефакты
 flavor-weh = как вех
 flavor-hew = как хев
 
-flavor-complex-irish-car-bomb = как колы с добавками
+flavor-complex-irish-car-bomb = как кола-флоат с добавкой спиртного

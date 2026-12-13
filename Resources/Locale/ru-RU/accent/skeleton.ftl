@@ -28,5 +28,5 @@ accent-skeleton-words-replace-7 = до костей смешно
 accent-skeleton-words-8 = быть
 accent-skeleton-words-replace-8 = скелетствовать
 
-accent-skeleton-words-9 = (?:под|ниже)
-accent-skeleton-words-replace-9 = ниже рёбер
+accent-skeleton-words-9 = (?:ниже|внизу)
+accent-skeleton-words-replace-9 = ниже локтевой

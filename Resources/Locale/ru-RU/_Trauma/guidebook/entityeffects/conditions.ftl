@@ -12,9 +12,9 @@ entity-condition-guidebook-pressure-protection = цель защищена от 
 
 entity-condition-guidebook-cosmic-cultist = цель — космический культист
 
-entity-condition-shadowling-or-thrall = цель — тенекрыл или его раб
+entity-condition-shadowling-or-thrall = цель — тенелинг или его раб
 
-entity-condition-not-shadowling-or-thrall = цель — не тенекрыл и не его раб
+entity-condition-not-shadowling-or-thrall = цель — не тенелинг и не его раб
 
 entity-condition-guidebook-is-humanoid = цель — гуманоид
 
@@ -26,9 +26,9 @@ entity-condition-guidebook-is-awake = цель бодрствует
 
 entity-condition-guidebook-use-delay = у цели нет активной задержки использования «{$id}»
 
-entity-condition-guidebook-organ-slot = у {$part} цели {$inverted ->
-    [true] нет
-    *[false] есть
-} слота «{$slot}»
+entity-condition-guidebook-organ-slot = у части тела «{$part}» цели {$inverted ->
+    [true] нет слота «{$slot}»
+    *[false] есть слот «{$slot}»
+}
 
 entity-condition-guidebook-moving = цель движется со скоростью не менее { $speed } м/с

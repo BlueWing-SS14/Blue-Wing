@@ -6,17 +6,17 @@ curse-weakness-pale-2 = У вас кружится голова.
 
 curse-weakness-pale-3 = Ваши ноги почти подкашиваются.
 
-curse-weakness-drowsy-1 = Ваша совесть ускользает.
+curse-weakness-drowsy-1 = Ваше сознание ускользает.
 
 curse-weakness-drowsy-2 = Вас ужасно клонит в сон.
 
-curse-blood-1 = {CAPITALIZE(THE($entity))} изливает много крови!
+curse-blood-1 = {CAPITALIZE(THE($entity))} изрыгает потоки крови!
 
 curse-rot-cant-eat = Вас слишком тошнит, чтобы есть...
 
 curse-blindness-1 = Тёмная пелена падает на ваше зрение.
 
-curse-blindness-2 = Вы больше не можете ясно видеть предметы.
+curse-blindness-2 = Вы больше не можете ясно различать окружающее.
 
 curse-blindness-3 = Вы моргаете и замечаете, что зрение стало мутнее, чем раньше.
 
@@ -24,9 +24,9 @@ curse-death-1 = Вы чувствуете, как потусторонние р�
 
 curse-death-2 = ОНО ИДЁТ ЗА ТОБОЙ!
 
-curse-death-3 = Плоть {CAPITALIZE(THE($entity))} рвётся прямо у вас на глазах!!
+curse-death-3 = Плоть {THE($entity)} рвётся прямо у вас на глазах!!
 
-curse-popup-weakness = Их сила рушится под вашей волей.
+curse-popup-weakness = Их сила рушится под гнётом вашей воли.
 
 curse-popup-blood = Их вены плачут по вашему приказу.
 

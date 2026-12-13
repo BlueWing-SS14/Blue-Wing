@@ -12,7 +12,7 @@ names-mouse-death-commando-dataset-6 = Оператор «Камамбер»
 
 names-mouse-death-commando-dataset-7 = Оператор «Чеддер»
 
-names-mouse-death-commando-dataset-8 = Оператор «Котихо»
+names-mouse-death-commando-dataset-8 = Оператор «Котиха»
 
 names-mouse-death-commando-dataset-9 = Оператор «Творог»
 
@@ -26,7 +26,7 @@ names-mouse-death-commando-dataset-13 = Оператор «Сливочный»
 
 names-mouse-death-commando-dataset-14 = Оператор «Швейцарский»
 
-names-mouse-death-commando-dataset-15 = Оператор «Уэнсливейл»
+names-mouse-death-commando-dataset-15 = Оператор «Уэнслидейл»
 
 names-mouse-death-commando-dataset-16 = Оператор «Рокамадур»
 
@@ -36,7 +36,7 @@ names-mouse-death-commando-dataset-18 = Оператор «Моцарелла»
 
 names-mouse-death-commando-dataset-19 = Оператор «Горгонзола»
 
-names-mouse-death-commando-dataset-20 = Оператор «Гренок с сыром»
+names-mouse-death-commando-dataset-20 = Оператор «Гренки с сыром»
 
 names-mouse-death-commando-dataset-21 = Оператор «Гауда»
 
@@ -64,9 +64,9 @@ names-mouse-death-commando-dataset-32 = Оператор «Мюнстер»
 
 names-mouse-death-commando-dataset-33 = Оператор «Пармезан»
 
-names-mouse-death-commando-dataset-34 = Оператор «Перец Джек»
+names-mouse-death-commando-dataset-34 = Оператор «Пеппер Джек»
 
-names-mouse-death-commando-dataset-35 = Оператор «Провола»
+names-mouse-death-commando-dataset-35 = Оператор «Проволоне»
 
 names-mouse-death-commando-dataset-36 = Оператор «Сырные палочки»
 
@@ -76,4 +76,4 @@ names-mouse-death-commando-dataset-38 = Оператор «Маскарпоне�
 
 names-mouse-death-commando-dataset-39 = Оператор «Рикотта»
 
-names-mouse-death-commando-dataset-40 = Оператор «Ваше́рен»
+names-mouse-death-commando-dataset-40 = Оператор «Вашерен»

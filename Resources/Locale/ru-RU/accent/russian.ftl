@@ -1,4 +1,4 @@
-accent-russian-words-1 = да
+accent-russian-words-1 = да(?=[,.!?]|$)
 accent-russian-words-replace-1 = так точно, товарищ
 
 accent-russian-words-2 = нет

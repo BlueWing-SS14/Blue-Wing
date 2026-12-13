@@ -28,7 +28,7 @@ signal-port-description-eject = Порт сигнала для выброса с
 
 signal-port-name-ready = Готово
 
-signal-port-description-ready = Порт сигнала, который подаёт импульс, когда мусороприёмник полностью запечатан под давлением.
+signal-port-description-ready = Порт сигнала, который подаёт импульс, когда мусороприёмник полностью набрал давление.
 
 signal-port-name-automation-slot-autodoc-hand = Предмет: рука автодока
 
@@ -48,8 +48,8 @@ signal-port-description-rad-empty = Порт сигнала установлен
 
 signal-port-name-rad-low = Мало
 
-signal-port-description-rad-low = Порт сигнала установлен на ВЫСОКИЙ, если баллон заполнен ниже 66 % давления, иначе НИЗКИЙ.
+signal-port-description-rad-low = Порт сигнала установлен на ВЫСОКИЙ, если давление в баллоне ниже 66 %, иначе НИЗКИЙ.
 
 signal-port-name-rad-full = Полно
 
-signal-port-description-rad-full = Порт сигнала установлен на ВЫСОКИЙ, если баллон заполнен выше 66 % давления, иначе НИЗКИЙ.
+signal-port-description-rad-full = Порт сигнала установлен на ВЫСОКИЙ, если давление в баллоне выше 66 %, иначе НИЗКИЙ.

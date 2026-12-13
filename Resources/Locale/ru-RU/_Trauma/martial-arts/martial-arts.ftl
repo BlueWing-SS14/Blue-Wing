@@ -1,4 +1,4 @@
-cqc-fail-notself = Вы не можете обучить никого с помощью {CAPITALIZE(THE($manual))}.
+cqc-fail-notself = Вы не можете никого обучить с помощью {THE($manual)}.
 
 cqc-fail-changeling = Мы выше этого.
 
@@ -6,7 +6,7 @@ cqc-fail-knowanother = Вы уже знаете другое боевое иск
 
 cqc-fail-already = Вы уже знаете боевое искусство.
 
-cqc-success-unblocked = Ваши навыки CQC больше не привязаны к кухне.
+cqc-success-unblocked = Ваши навыки CQC больше не ограничены кухней.
 
 cqc-success-learned = Вы освоили CQC. Руководство сгорает у вас в руках...
 
@@ -76,9 +76,9 @@ martial-arts-fail-target-standing = Нельзя использовать эту
 
 martial-arts-fail-target-alive = Это можно использовать только против мёртвых целей!
 
-martial-arts-fail-target-headless = Ему нечего отрывать, у него нет головы!
+martial-arts-fail-target-headless = У цели нет головы, которую можно оторвать!
 
-martial-arts-fail-target-muted = Вы уже свалили их с ног!
+martial-arts-fail-target-muted = Вы уже свалили цель с ног!
 
 capoeira-fail-low-velocity = Вы слишком медленны для этой комбинации!
 
@@ -100,7 +100,7 @@ cqc-restrain = Захват!
 
 cqc-pressure = Пощёчина!
 
-cqc-consecutive = ПОСЛЕДОВАТЕЛЬНО! К! Ю! К!
+cqc-consecutive = ПОСЛЕДОВАТЕЛЬНО! C! Q! C!
 
 cqc-leg-sweep = Хия!
 

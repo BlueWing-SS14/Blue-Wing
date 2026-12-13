@@ -17,7 +17,7 @@ turbine-damaged-3 = [color=orange]Критическое повреждение!
 turbine-ruined = [color=red]Полностью вышла из строя![/color]
 
 # Shown when an event occurs
-turbine-overheat = {$owner} срабатывает аварийный клапан сброса перегрева!
+turbine-overheat = {$owner} открывает аварийный клапан сброса перегрева!
 
 turbine-explode = {$owner} разрывает сама себя на части!
 
@@ -59,7 +59,7 @@ comp-turbine-ui-overspeed = ПЕРЕОБОРОТЫ
 
 comp-turbine-ui-overtemp = ПЕРЕГРЕВ
 
-comp-turbine-ui-stalling = ЗАГЛОХАНИЕ
+comp-turbine-ui-stalling = ОСТАНОВКА
 
 comp-turbine-ui-undertemp = НЕДОГРЕВ
 

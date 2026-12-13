@@ -2,7 +2,7 @@ wires-board-name-autodoc = Автодок Mk.XIV
 
 wires-board-name-contraband-detector = Детектор контрабанды
 
-wire-name-autodoc-safety = БЕЗ
+wire-name-autodoc-safety = БЕЗОП
 
 wire-name-contraband-detector-chance = ТОЧН
 

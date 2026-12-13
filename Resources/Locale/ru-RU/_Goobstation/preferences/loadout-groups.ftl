@@ -28,13 +28,13 @@ loadout-group-security-neck = Шея: служба безопасности
 
 loadout-group-captain-mask = Маска капитана
 
-loadout-group-salvage-specialist-neck = Шея: специалист по спасению
+loadout-group-salvage-specialist-neck = Шея: утилизатор
 
 loadout-group-chemist-head = Голова: химик
 
 loadout-group-hos-shoes = Обувь главы службы безопасности
 
-loadout-group-brigmedic-outer = Верхняя одежда бриг-медика
+loadout-group-brigmedic-outer = Верхняя одежда бригмедика
 
 loadout-group-security-melee = Холодное оружие службы безопасности
 

@@ -10,4 +10,4 @@ tracking-scent = Теперь вы выслеживаете запах: {CAPITAL
 
 no-scent = Запаха для выслеживания нет.
 
-examined-scent = [color=#ffff00]Имеет запах, за которым вы следуете.[/color]
+examined-scent = [color=#ffff00]Имеет запах, который вы выслеживаете.[/color]

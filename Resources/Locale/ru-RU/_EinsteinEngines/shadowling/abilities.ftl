@@ -42,7 +42,7 @@ shadowling-null-charge-success = Ваш удар проходит по пров�
 
 shadowling-null-charge-start = Вы начинаете заряжать кулак нуль-силой.
 
-shadowling-black-rec-lesser-already = Цель уже является низшим тенекрылом.
+shadowling-black-rec-lesser-already = Цель уже является низшим тенелингом.
 
 shadowling-black-rec-revive-done = Тьма возвращает вас с края гибели.
 

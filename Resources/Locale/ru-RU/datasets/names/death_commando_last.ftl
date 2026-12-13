@@ -26,7 +26,7 @@ names-death-commando-last-dataset-13 = Мёртвая-Тяга
 
 names-death-commando-last-dataset-14 = Пивоморский
 
-names-death-commando-last-dataset-15 = Убийцачувак
+names-death-commando-last-dataset-15 = Чувакоубийца
 
 names-death-commando-last-dataset-16 = Кулакохруст
 
@@ -46,7 +46,7 @@ names-death-commando-last-dataset-23 = Лампочелюсть
 
 names-death-commando-last-dataset-24 = Большаясвекла
 
-names-death-commando-last-dataset-25 = Убийщик-Слота
+names-death-commando-last-dataset-25 = Слотоубийца
 
 names-death-commando-last-dataset-26 = Киллингтон
 
@@ -82,7 +82,7 @@ names-death-commando-last-dataset-41 = Ударомясо
 
 names-death-commando-last-dataset-42 = Каменнаякость
 
-names-death-commando-last-dataset-43 = Каменнаяпах
+names-death-commando-last-dataset-43 = Каменныйпах
 
 names-death-commando-last-dataset-44 = Ржавыйстержень
 

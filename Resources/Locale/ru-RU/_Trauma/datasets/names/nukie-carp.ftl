@@ -1,8 +1,8 @@
 names-nukie-carp-dataset-1 = Чомпер
 
-names-nukie-carp-dataset-2 = КраснаяЧешуя
+names-nukie-carp-dataset-2 = Красный-Плавник
 
-names-nukie-carp-dataset-3 = КровавыйПлавник
+names-nukie-carp-dataset-3 = Кровавый-Плавник
 
 names-nukie-carp-dataset-4 = Риптайд
 
@@ -26,7 +26,7 @@ names-nukie-carp-dataset-13 = Мегалодон
 
 names-nukie-carp-dataset-14 = Барракуда
 
-names-nukie-carp-dataset-15 = Piranha
+names-nukie-carp-dataset-15 = Пиранья
 
 names-nukie-carp-dataset-16 = Бритвожабр
 

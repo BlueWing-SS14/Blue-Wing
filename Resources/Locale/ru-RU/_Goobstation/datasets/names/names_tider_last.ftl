@@ -14,6 +14,6 @@ names-tider-last-7 = Гаечный
 
 names-tider-last-8 = Лом
 
-names-tider-last-9 = Говноед
+names-tider-last-9 = Засранец
 
 names-tider-last-10 = Пояс

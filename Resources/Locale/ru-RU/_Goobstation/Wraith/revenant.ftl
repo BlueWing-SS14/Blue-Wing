@@ -10,6 +10,6 @@ revenant-touch-of-evil-end = Действие прикосновения про�
 
 wraith-must-be-corporeal = Чтобы использовать это действие, вы должны быть в материальной форме.
 
-collective-mind-wraith = Разум призраков
+collective-mind-wraith = Разум фантомов
 
 wraith-wp-action-needs = [color=Red]{$wp} WP[/color]

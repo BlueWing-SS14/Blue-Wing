@@ -1,4 +1,4 @@
-reagent-name-lab-grown-nutriment = лабораторный нутриент
+reagent-name-lab-grown-nutriment = лабораторные питательные вещества
 
 reagent-desc-lab-grown-nutriment = Вы не совсем уверены, откуда это взялось...
 

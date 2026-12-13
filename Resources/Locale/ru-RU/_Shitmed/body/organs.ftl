@@ -32,7 +32,7 @@ markings-organ-IPCPump = Микронасос
 # Augments
 markings-organ-AugmentCharger = Зарядное устройство аугментации
 
-markings-organ-AugmentPowerCell = Ячейка питания аугментации
+markings-organ-AugmentPowerCell = Элемент питания аугментации
 
 markings-organ-ArmAugment = Аугментация руки
 

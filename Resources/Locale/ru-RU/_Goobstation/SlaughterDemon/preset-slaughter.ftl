@@ -12,7 +12,7 @@ objective-condition-kill-everyone-else-title = УБИТЬ ВСЕХ ОСТАЛЬ�
 
 objective-condition-hug-and-tickle-title = ОБНЯТЬ ИХ ВСЕХ
 
-objective-condition-hug-and-tickle-desc = Экипажу это так нравится, что они разбрызгивают кетчуп повсюду! Хорошо, что вы любите кетчуп! Ийиппи!
+objective-condition-hug-and-tickle-desc = Экипажу это так нравится, что они разбрызгивают кетчуп повсюду! Хорошо, что вы любите кетчуп! Юхуу!
 
 objective-kill-wizard-desc =
     Тот, кто осмелился призвать вас, заплатит высшую цену.
@@ -26,7 +26,7 @@ objective-kill-everyone-desc =
 
 # true fluff
 objective-annihilate-janitors-title =
-    Уничтожьте всех уборщиков и их роботизированных заменителей.
+    Уничтожьте всех уборщиков и их роботов-преемников.
 
 objective-spare-crew-title =
     Пощадите нескольких членов экипажа, чтобы заставить их истекать кровью перед последним ударом.

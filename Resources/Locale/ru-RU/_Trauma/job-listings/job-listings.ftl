@@ -1,4 +1,4 @@
-job-listings-ui-default-title = Список заданий
+job-listings-ui-default-title = Биржа заданий
 
 job-listings-ui-reputation = Репутация: {$reputation}
 
@@ -26,7 +26,7 @@ job-listings-ui-no-available-note = Доступных заданий пока �
 
 job-listings-ui-reputation-title = Звание: {$title}
 
-job-listings-ui-reputation-level-0 = Примерный никто
+job-listings-ui-reputation-level-0 = Паинька-никто
 
 job-listings-ui-reputation-level-1 = Восходящая звезда преступного мира
 

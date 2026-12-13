@@ -14,7 +14,7 @@ names-death-commando-first-dataset-7 = Брик
 
 names-death-commando-first-dataset-8 = Бак
 
-names-death-commando-first-dataset-9 = Басс
+names-death-commando-first-dataset-9 = Бафф
 
 names-death-commando-first-dataset-10 = Бутч
 
@@ -112,7 +112,7 @@ names-death-commando-first-dataset-56 = Стамп
 
 names-death-commando-first-dataset-57 = Теодор
 
-names-death-commando-first-dataset-58 = Фат
+names-death-commando-first-dataset-58 = Толстяк
 
 names-death-commando-first-dataset-59 = Тач
 

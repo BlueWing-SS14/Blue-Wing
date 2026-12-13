@@ -1,3 +1,3 @@
 tiles-xeno-bluespace = блюспейс
 
-tiles-xeno-sepia = сепиовый
+tiles-xeno-sepia = сепиевый

@@ -16,7 +16,7 @@ cosmiccolossus-titles-dataset-2 = Возвышающийся
 
 cosmiccolossus-titles-dataset-3 = Колоссальный
 
-cosmiccolossus-titles-lone-dataset-1 = Геркулесов
+cosmiccolossus-titles-lone-dataset-1 = Геркулесовский
 
 cosmiccolossus-titles-lone-dataset-2 = Мифический
 

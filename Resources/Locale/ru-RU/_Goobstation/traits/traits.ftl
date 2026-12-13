@@ -6,7 +6,7 @@ trait-bogan-name = Акцент боганов
 
 trait-bogan-desc = Вы переняли это у мифического существа.
 
-poor-vision-trait-examined = [color=lightblue]Глаза {CAPITALIZE(POSS-ADJ($target))} расфокусированы. Похоже, без очков {SUBJECT($target)} плохо видит вас...[/color]
+poor-vision-trait-examined = [color=lightblue]{CAPITALIZE(POSS-ADJ($target))} глаза расфокусированы. Похоже, без очков {SUBJECT($target)} плохо видит вас...[/color]
 
 trait-medieval-accent-name = Средневековый акцент
 

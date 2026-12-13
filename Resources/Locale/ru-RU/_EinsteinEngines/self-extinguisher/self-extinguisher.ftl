@@ -12,11 +12,11 @@ self-extinguisher-on-cooldown = Тушитель {$item} перезаряжае�
 
 self-extinguisher-not-on-fire-self = Вы не горите!
 
-self-extinguisher-not-on-fire-other = {$target} {CONJUGATE-BE($target)} не горит!
+self-extinguisher-not-on-fire-other = {$target} не горит!
 
 self-extinguisher-not-immune-to-fire-self = Вы не защищены от огня!
 
-self-extinguisher-not-immune-to-fire-other = {$target} {CONJUGATE-BE($target)} не защищён от огня!
+self-extinguisher-not-immune-to-fire-other = {$target} не защищён от огня!
 
 self-extinguisher-extinguish-self = {$item} тушит вас!
 

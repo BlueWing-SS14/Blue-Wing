@@ -32,7 +32,7 @@ autodoc-error-reality-breaking = РЕАЛЬНОСТЬ ДАЛА ТРЕЩИНУ
 
 autodoc-error-step-invalid-None = ВЫБРАННЫЙ ШАГ НЕВОЗМОЖЕН
 
-autodoc-error-step-invalid-MissingSkills = У ЭЛЕМЕНТА НЕТ НУЖНЫХ НАВЫКОВ
+autodoc-error-step-invalid-MissingSkills = УСТРОЙСТВУ НЕ ХВАТАЕТ НАВЫКОВ
 
 autodoc-error-step-invalid-NeedsOperatingTable = ОТСУТСТВУЕТ ОПЕРАЦИОННЫЙ СТОЛ
 

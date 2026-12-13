@@ -21,22 +21,22 @@ influence-gain-message-4 =
     ПРОКЛЯТЫЙ РАЗУМ.
 
 influence-gain-message-5 =
-    ВЫСШИЕ ВЕРШИНЫ.
+    ВЕЛИЧАЙШИЕ ВЫСОТЫ.
 
 influence-gain-message-6 =
     ЗА МНОЙ НАБЛЮДАЮТ...
     ОТКУДА? ЧТО ЭТО?
 
 influence-gain-message-7 =
-    Я ОПАЗДЫВАЮ НА СВОЮ СУДЬБУ.
+    Я ОПОЗДАЛ НА ВСТРЕЧУ С СУДЬБОЙ.
 
 influence-gain-message-8 =
     ЖИЗНЬ МИМОЛЁТНА,
-    ЧТО ЖЕ ОСТАЁТСЯ?
+    НО ЧТО ЖЕ ОСТАЁТСЯ?
 
 influence-gain-message-9 =
-    ДОЖДЬ ИЗ КРОВИ.
-    ЦАРСТВО КРОВИ.
+    ДОЖДЬ КРОВИ.
+    ВЛАДЫЧЕСТВО КРОВИ.
 
 influence-gain-message-10 =
     СИЛА...
@@ -51,10 +51,10 @@ influence-gain-message-12 =
     ТЕМ БОЛЬШЕ ВИЖУ.
 
 influence-gain-message-13 =
-    ПОКРОВ РАЗОРВАН.
+    ЗАВЕСА РАЗОРВАНА.
 
 influence-gain-message-14 =
-    ИХ РУКА У МЕНЯ НА ПЛЕЧЕ.
+    ИХ РУКА РЯДОМ СО МНОЙ.
 
 influence-gain-message-15 =
     ОНИ ХОДЯТ ПО МИРУ.

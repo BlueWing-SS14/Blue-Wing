@@ -1,1 +1,1 @@
-metabolizer-type-decapoid = Декаподы
+metabolizer-type-decapoid = Декапод

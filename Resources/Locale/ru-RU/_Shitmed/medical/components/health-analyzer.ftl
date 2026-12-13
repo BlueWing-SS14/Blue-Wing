@@ -10,19 +10,19 @@ condition-body-trauma-OrganDamage = • У {$woundable} повреждены о�
 
 condition-body-trauma-VeinsDamage = • У {$woundable} повреждены вены.
 
-condition-body-trauma-Dismemberment = • {$source} отрублен!
+condition-body-trauma-Dismemberment = • {$source}: часть тела отрублена!
 
-condition-body-unrevivable = • У {$entity} особенно слабое здоровье. Они не выдержат удара дефибриллятора.
+condition-body-unrevivable = • У {$entity} особенно слабая конституция. Организм не выдержит удара дефибриллятора.
 
 condition-body-bleeding = • {$entity} истекает кровью.
 
-condition-organ-damage-Normal = • {$organ} в основном в порядке.
+condition-organ-damage-Normal = • {$organ}: орган в основном в порядке.
 
-condition-organ-damage-Damaged = • {$organ} повреждён.
+condition-organ-damage-Damaged = • {$organ}: орган повреждён.
 
-condition-organ-damage-Destroyed = • {$organ} уничтожен...
+condition-organ-damage-Destroyed = • {$organ}: орган разрушен...
 
-condition-organ-rotting = • {$organ} гниёт!
+condition-organ-rotting = • {$organ}: орган гниёт!
 
 condition-none = • Состояний не обнаружено.
 

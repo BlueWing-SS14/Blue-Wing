@@ -1,3 +1,3 @@
-wraith-title = Призрак
+wraith-title = Фантом
 
-wraith-description = Станцию преследует злой жуткий призрак.
+wraith-description = Станцию преследует злой жуткий фантом.

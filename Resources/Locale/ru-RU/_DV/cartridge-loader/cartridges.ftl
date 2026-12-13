@@ -10,7 +10,7 @@ crime-assist-crimetype-misdemeanour = Проступок
 
 crime-assist-crimetype-felony = Тяжкое преступление
 
-crime-assist-crimetype-capital = Капитальное преступление
+crime-assist-crimetype-capital = Особо тяжкое преступление
 
 crime-assist-crime-innocent = Преступление не совершено
 
@@ -32,7 +32,7 @@ crime-assist-crime-blackmarketeering = Код 203: Торговля на чёр�
 
 crime-assist-crime-sabotage = Код 204: Саботаж
 
-crime-assist-crime-mindbreaking = Код 205: Ломка разума
+crime-assist-crime-mindbreaking = Код 205: Слом разума
 
 crime-assist-crime-assault = Код 206: Нападение
 
@@ -58,7 +58,7 @@ crime-assist-crime-terrorism = Код 303: Терроризм
 
 crime-assist-crime-grandsabotage = Код 304: Крупный саботаж
 
-crime-assist-crime-decorporealisation = Код 305: Декорпорализация
+crime-assist-crime-decorporealisation = Код 305: Развоплощение
 
 crime-assist-crime-kidnapping = Код 309: Похищение
 
@@ -66,7 +66,7 @@ crime-assist-crime-sedition = Код 311: Мятеж
 
 crime-assist-crime-sexualharassment = Код 314: Сексуальные домогательства
 
-crime-assist-mainmenu = Добро пожаловать в Помощника по преступлениям!
+crime-assist-mainmenu = Добро пожаловать в «Помощник по преступлениям»!
 
 crime-assist-question-isitterrorism = Удерживал ли подозреваемый заложников, стал ли причиной множества смертей или крупных разрушений, чтобы заставить экипаж подчиниться?
 
@@ -80,7 +80,7 @@ crime-assist-question-isvictimremovedfrombody = Жив ли пострадавш
 
 crime-assist-question-wasdeathintentional = Напал ли подозреваемый на пострадавшего с намерением убить?
 
-crime-assist-question-forcedmindbreakertoxin = Был ли пострадавший принуждён принять токсин «Ломатель разума»?
+crime-assist-question-forcedmindbreakertoxin = Был ли пострадавший принуждён принять токсин майндбрейкер?
 
 crime-assist-question-hadillicititem = Имел ли подозреваемый незаконный или контролируемый предмет, вещество или сущность?
 
@@ -108,9 +108,9 @@ crime-assist-question-islargepartofstationdestroyed = Была ли уничто
 
 crime-assist-question-wascrimesexualinnature = Было ли преступление сексуального характера?
 
-crime-assist-question-wassuspectanuisance = Был ли подозреваемый помехой для других софонтов?
+crime-assist-question-wassuspectanuisance = Досаждал ли подозреваемый другим софонтам?
 
-crime-assist-question-falselyreportingtosecurity = Подавал ли подозреваемый донос службе безопасности лично или по радиоканалам, который был доказанно ложным и умышленным?
+crime-assist-question-falselyreportingtosecurity = Делал ли подозреваемый службе безопасности, лично или по радиоканалам, заявление, которое доказанно оказалось заведомо ложным?
 
 crime-assist-question-happenincourt = Мешал ли подозреваемый в суде?
 
@@ -118,11 +118,11 @@ crime-assist-question-duringactiveinvestigation = Мешал ли подозре
 
 crime-assist-question-tocommandstaff = Свергал ли подозреваемый или ставил под угрозу законно установленную цепочку командования либо пытался ли это сделать?
 
-crime-assist-question-wasitcommanditself = Злоупотреблял ли глава службы или руководитель отдела властью над другим софонтом?
+crime-assist-question-wasitcommanditself = Злоупотреблял ли властью над другим софонтом кто-то из командного состава или глав отделов?
 
 crime-assist-crimedetail-innocent = Преступление определить не удалось. Разрешите ситуацию по своему усмотрению.
 
-crime-assist-crimedetail-animalcruelty = Намеренное причинение ненужных страданий разумному существу с злым умыслом.
+crime-assist-crimedetail-animalcruelty = Намеренное причинение ненужных страданий разумному существу со злым умыслом.
 
 crime-assist-crimedetail-theft = Незаконное изъятие имущества или предметов без согласия владельца.
 
@@ -130,19 +130,19 @@ crime-assist-crimedetail-trespass = Проникновение в зону, ку
 
 crime-assist-crimedetail-vandalism = Порча или поверхностное повреждение общественного имущества либо имущества другого человека.
 
-crime-assist-crimedetail-hooliganism = Умышленное и злонамеренное поведение, нарушающее порядок, при отказе прекратить его.
+crime-assist-crimedetail-hooliganism = Умышленное и злонамеренное поведение, нарушающее порядок, с отказом прекратить его.
 
 crime-assist-crimedetail-manslaughter = Применение насилия к софонту, повлёкшее его смерть, без явного намерения убить.
 
-crime-assist-crimedetail-grandtheft = Незаконное изъятие крайне ограниченного, опасного, ценного или особо чувствительного имущества или предметов без согласия владельца.
+crime-assist-crimedetail-grandtheft = Незаконное изъятие крайне ограниченного, опасного, ценного или особо секретного имущества или предметов без согласия владельца.
 
 crime-assist-crimedetail-blackmarketeering = Продажа, распространение или иная передача ограниченных предметов или веществ неуполномоченным софонтам или сущностям.
 
 crime-assist-crimedetail-sabotage = Злонамеренные действия, прямо или косвенно препятствующие работе судна или его части, изменяющие и/или повреждающие технологии, к которым у человека нет доступа, либо подвергающие опасности нескольких софонтов.
 
-crime-assist-crimedetail-mindbreaking = Незаконное и злонамеренное лишение психически одарённого софонта его способностей.
+crime-assist-crimedetail-mindbreaking = Незаконное и злонамеренное лишение псионика его способностей.
 
-crime-assist-crimedetail-assault = Причинение физического вреда или нежелательного физического контакта с софонтом без явного намерения убить либо угроза таких действий при наличии как возможности, так и намерения.
+crime-assist-crimedetail-assault = Причинение софонту физического вреда или нежелательный физический контакт с ним без явного намерения убить либо угроза такими действиями при наличии и возможности, и намерения их совершить.
 
 crime-assist-crimedetail-abuseofpower = Умышленное неправомерное использование или ненадлежащее осуществление собственной власти, влияния или контроля, повлёкшее вред, несправедливое обращение или очевидный ущерб для другой стороны из-за нарушения этических и профессиональных стандартов.
 
@@ -154,11 +154,11 @@ crime-assist-crimedetail-breakingandentering = Взлом и проникнов�
 
 crime-assist-crimedetail-rioting = Участие в несанкционированном буйном, шумном и разрушительном публичном собрании, которое не расходится после предупреждения.
 
-crime-assist-crimedetail-contemptofcourt = Ведение себя в суде разрушительным и неуважительным образом.
+crime-assist-crimedetail-contemptofcourt = Деструктивное и неуважительное поведение в суде.
 
-crime-assist-crimedetail-perjuryfalsereport = Умышленная и злонамеренная ложь в суде или при подаче действительного донесения правоохранительным органам.
+crime-assist-crimedetail-perjuryfalsereport = Умышленная и злонамеренная ложь в суде или при подаче заявления правоохранительным органам, влекущего действия с их стороны.
 
-crime-assist-crimedetail-obstructionofjustice = Умышленное неповиновение, вмешательство или отказ выполнить решение суда, ордер или арест.
+crime-assist-crimedetail-obstructionofjustice = Умышленное неповиновение постановлению суда, ордеру или аресту, воспрепятствование им либо отказ их выполнить.
 
 crime-assist-crimedetail-murder = Убийство софонта со злым умыслом и заранее обдуманным намерением.
 
@@ -214,25 +214,25 @@ crime-assist-crimepunishment-perjuryfalsereport = Наказание: 3 мину
 
 crime-assist-crimepunishment-obstructionofjustice = Наказание: 2 минуты
 
-crime-assist-crimepunishment-murder = Наказание: Капитальное
+crime-assist-crimepunishment-murder = Наказание: высшая мера
 
-crime-assist-crimepunishment-terrorism = Наказание: Капитальное
+crime-assist-crimepunishment-terrorism = Наказание: высшая мера
 
-crime-assist-crimepunishment-grandsabotage = Наказание: Капитальное
+crime-assist-crimepunishment-grandsabotage = Наказание: высшая мера
 
-crime-assist-crimepunishment-decorporealisation = Наказание: Капитальное
+crime-assist-crimepunishment-decorporealisation = Наказание: высшая мера
 
-crime-assist-crimepunishment-kidnapping = Наказание: Капитальное
+crime-assist-crimepunishment-kidnapping = Наказание: высшая мера
 
-crime-assist-crimepunishment-sedition = Наказание: Капитальное
+crime-assist-crimepunishment-sedition = Наказание: высшая мера
 
-crime-assist-crimepunishment-sexualharassment = Наказание: Капитальное
+crime-assist-crimepunishment-sexualharassment = Наказание: высшая мера
 
 crime-assist-sophont-explanation = Софонтом называется любое существо, способное проявлять следующие признаки:
                                    • [bold]Разумность[/bold]: существо обладает базовой логикой и навыками решения задач или как минимум значительным уровнем интеллекта.
                                    • [bold]Чувствительность[/bold]: существо способно переживать эмоцию или её отсутствие либо как минимум распознавать собственную боль.
                                    • [bold]Самосознание[/bold]: существо способно разумно менять своё поведение в ответ на раздражители или как минимум осознавать собственную разумность и чувствительность.
-                                   Любой софонт считается юридическим лицом независимо от происхождения или предыдущего когнитивного статуса. Как и любой другой разумный органик, софонт может подавать заявления на членов экипажа и быть судим за преступления.
+                                   Любой софонт считается полноправной личностью перед законом независимо от происхождения или предыдущего когнитивного статуса. Как и любой другой разумный органик, софонт может подавать жалобы на членов экипажа и быть судим за преступления.
 
 mail-metrics-program-name = Почтовые метрики
 
@@ -317,7 +317,7 @@ nano-chat-cancel = Отмена
 nano-chat-create = Создать
 
 # LogProbe additions
-log-probe-scan-nanochat = Сканирование журналов НаноЧата: {$card}
+log-probe-scan-nanochat = Просканированы журналы НаноЧата карты {$card}
 
 log-probe-header-access = Сканер журнала доступа
 

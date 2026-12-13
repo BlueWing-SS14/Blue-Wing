@@ -15,9 +15,9 @@ server-currency-gift-command-error-1 = Нельзя подарить самом�
 
 server-currency-gift-command-error-2 = Вы не можете позволить себе такой подарок! Ваш баланс: {$balance}.
 
-server-currency-gift-command-giver = Вы передали {$player}: {$amount}.
+server-currency-gift-command-giver = Вы передали игроку {$player} {$amount}.
 
-server-currency-gift-command-reciever = {$player} передал вам: {$amount}.
+server-currency-gift-command-reciever = {$player} передал вам {$amount}.
 
 server-currency-balance-command = баланс
 
@@ -25,7 +25,7 @@ server-currency-balance-command-description = Показывает ваш бал
 
 server-currency-balance-command-help = Использование: баланс
 
-server-currency-balance-command-return = У вас: {$balance}.
+server-currency-balance-command-return = Ваш баланс: {$balance}.
 
 server-currency-add-command = баланс:добавить
 
@@ -59,7 +59,7 @@ server-currency-command-error-1 = Не удалось найти игрока с
 
 server-currency-command-error-2 = Сумма должна быть целым числом.
 
-server-currency-command-return = У игрока {$player}: {$balance}.
+server-currency-command-return = Баланс игрока {$player}: {$balance}.
 
 gs-balanceui-title = Магазин
 

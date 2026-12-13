@@ -22,4 +22,4 @@ surgery-error-laying = Они должны лежать!
 
 surgery-error-self-surgery = Нельзя проводить операцию над самим собой!
 
-surgery-part-damage-evaded = {$user} едва увернулся!
+surgery-part-damage-evaded = {$user} едва уворачивается!

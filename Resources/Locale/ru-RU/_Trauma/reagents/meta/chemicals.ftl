@@ -54,13 +54,13 @@ reagent-name-nanomachines = наномашины
 
 reagent-desc-nanomachines = Чёрная тёмная жидкость, которая, кажется, движется сама по себе. Превращает людей в киборгов.
 
-reagent-name-nanoprocessor = наннопроцессор
+reagent-name-nanoprocessor = нанопроцессор
 
 reagent-desc-nanoprocessor = Белая жидкость, отвечающая за вычисления на нанометровом уровне.
 
 reagent-name-calcium-carbonate = карбонат кальция
 
-reagent-desc-calcium-carbonate = Также известен как известняк; встречается в известняке и яичной скорлупе.
+reagent-desc-calcium-carbonate = Также известен как известь; обычно содержится в известняке и яичной скорлупе.
 
 reagent-name-calcium-oxide = оксид кальция
 
@@ -84,11 +84,11 @@ reagent-desc-stellarium = Искусственно синтезированны�
 
 reagent-name-hephaestium = гефестий
 
-reagent-desc-hephaestium = Гефестий назван в честь греческого бога камня Гефеста. Известно, что всё, в кого его ввели, превращается в камень.
+reagent-desc-hephaestium = Гефестий назван в честь греческого бога камня Гефеста. Известно, что любое существо, которому его ввели, превращается в камень.
 
 reagent-name-ageium = агеий
 
-reagent-desc-ageium = Агеий: если ввести более 5 единиц, субъект перестаёт стареть. Это необратимо.
+reagent-desc-ageium = Агеий: если ввести более 5 единиц, цель перестаёт стареть навсегда. Это необратимо.
 
 reagent-name-holy-chlorine-trifluoride = Святой трифторид хлора
 

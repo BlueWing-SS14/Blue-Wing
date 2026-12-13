@@ -1,3 +1,3 @@
-species-name-ipc = ИПК
+species-name-ipc = КПБ
 
 species-name-plasmaman = Плазмаман

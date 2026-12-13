@@ -10,7 +10,7 @@ abductors-weapon-restricted-4 = Вы нюхаете инопланетное о�
 
 abductors-gizmo-restricted-1 = Вы вращаете гизмо в руке.
 
-abductors-gizmo-restricted-2 = Понятия не имеете, как эта штука работает.
+abductors-gizmo-restricted-2 = Вы понятия не имеете, как работает эта штука.
 
 abductors-gizmo-mode-changed = Режим переключён на: {$mode}
 

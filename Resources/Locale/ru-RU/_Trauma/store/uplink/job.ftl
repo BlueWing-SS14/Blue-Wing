@@ -8,7 +8,7 @@ uplink-hyposhell-desc = Коробка с четырьмя гипоснаряд�
 
 uplink-appraisal-tool-gun-name = Оценочный пистолет
 
-uplink-appraisal-tool-gun-desc = Переделанный «Гадюка», замаскированный под инструмент оценки.
+uplink-appraisal-tool-gun-desc = Переделанная «Гадюка», замаскированная под инструмент оценки.
 
 uplink-medipen-mute-name = Автоинжектор токсина немоты
 
@@ -42,9 +42,9 @@ uplink-banana-esword-name = Бананиевый энергетический м
 
 uplink-banana-esword-desc = Энергетический меч, модифицированный бананием, который заставляет поскальзываться каждого, кого он рассекает.
 
-uplink-behonker-name = Телепортер оператора «Бихонкер»
+uplink-behonker-name = Телепортер оперативника-бехонкера
 
-uplink-behonker-desc = Вызывает специально обученного оператора «Бихонкер», который поможет вам.
+uplink-behonker-desc = Вызывает специально обученного оперативника-бехонкера, который поможет вам.
 
 uplink-lube-grenade-name = Смазочная граната
 
@@ -52,4 +52,4 @@ uplink-lube-grenade-desc = Сделайте пол скользким!
 
 uplink-glue-grenade-name = Клеевая граната
 
-uplink-glue-grenade-desc = Сделайте пол трудно проходимым!
+uplink-glue-grenade-desc = Сделайте так, чтобы по полу было трудно ходить!

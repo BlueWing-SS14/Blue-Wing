@@ -1,1 +1,1 @@
-battery-electrocute-charge = Батарея искрит энергией!
+battery-electrocute-charge = Батарею пронзает всплеск энергии!

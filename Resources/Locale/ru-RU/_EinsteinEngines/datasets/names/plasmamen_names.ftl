@@ -240,9 +240,9 @@ names-plasmaman-dataset-118 = Цирконий
 # Periodic table groups
 names-plasmaman-dataset-119 = Металлоид
 
-names-plasmaman-dataset-120 = Щёлочной
+names-plasmaman-dataset-120 = Щелочной
 
-names-plasmaman-dataset-121 = Щёлочноземельный
+names-plasmaman-dataset-121 = Щелочноземельный
 
 names-plasmaman-dataset-122 = Триэл
 

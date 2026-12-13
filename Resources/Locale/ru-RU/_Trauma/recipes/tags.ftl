@@ -17,7 +17,7 @@ construction-graph-tag-armorplate = бронепластина
 
 construction-graph-tag-reflectiveplate = отражающая пластина
 
-construction-graph-tag-AdvancedMagboots = магнитные ботинки старшего инженера
+construction-graph-tag-AdvancedMagboots = магнитные сапоги старшего инженера
 
 construction-graph-tag-RevID = ID-карта революционера
 
@@ -37,16 +37,16 @@ construction-graph-tag-overridekeycomponents = компоненты ключа �
 # structures
 construction-graph-tag-nail = гвоздь
 
-construction-graph-tag-remotesignaller = любой дистанционный сигнализатор
+construction-graph-tag-remotesignaller = любой передатчик сигналов
 
-construction-graph-tag-pipebomb = трубная бомба
+construction-graph-tag-pipebomb = трубчатая бомба
 
 construction-graph-tag-signaltrigger = сигнальный триггер
 
 # robots
 construction-graph-tag-butt = задница
 
-construction-graph-tag-cyber-butt = промежность ИПК
+construction-graph-tag-cyber-butt = пах КПБ
 
 construction-graph-tag-egg = любое яйцо
 
@@ -103,7 +103,7 @@ construction-graph-tag-part-capacitor = конденсатор
 construction-graph-tag-part-metal-container = любой металлический контейнер
 
 # Security
-construction-graph-tag-stun-baton = электрошокер
+construction-graph-tag-stun-baton = дубинка-шокер
 
 # Demonology
 construction-graph-tag-bloodvial = полная пробирка крови

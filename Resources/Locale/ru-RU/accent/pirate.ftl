@@ -88,7 +88,7 @@ accent-pirate-replaced-28 = (?:ассистент|ассистента|асси�
 accent-pirate-replacement-28 = салага
 
 accent-pirate-replaced-29 = (?:капитан|капитана|кэп)
-accent-pirate-replacement-29 = кэп'тан
+accent-pirate-replacement-29 = кап'тан
 
 accent-pirate-replaced-30 = (?:пистолет|пистолета|пушка)
 accent-pirate-replacement-30 = кремнёвка

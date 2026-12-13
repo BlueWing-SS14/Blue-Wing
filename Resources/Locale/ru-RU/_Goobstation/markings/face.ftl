@@ -1,18 +1,18 @@
-marking-FaceBindi = Биндия
+marking-FaceBindi = Бинди
 
-marking-FaceBindi-bindi = Биндия
+marking-FaceBindi-bindi = Бинди
 
 marking-FaceFullblush = Яркий румянец
 
 marking-FaceFullblush-fullblush = Яркий румянец
 
-marking-FaceCheekspotRight = Пятно на щеке (справа)
+marking-FaceCheekspotRight = Пятно на щёке (справа)
 
-marking-FaceCheekspotRight-cheekspot_r = Пятно на щеке (справа)
+marking-FaceCheekspotRight-cheekspot_r = Пятно на щёке (справа)
 
-marking-FaceCheekspotLeft = Пятно на щеке (слева)
+marking-FaceCheekspotLeft = Пятно на щёке (слева)
 
-marking-FaceCheekspotLeft-cheekspot_l = Пятно на щеке (слева)
+marking-FaceCheekspotLeft-cheekspot_l = Пятно на щёке (слева)
 
 marking-FaceChesireRight = Чеширская улыбка (справа)
 

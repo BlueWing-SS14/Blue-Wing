@@ -6,7 +6,7 @@ stack-unprocessed-diamond-ore = необработанная алмазная р
 
 stack-unprocessed-steel-ore = необработанная стальная руда
 
-stack-unprocessed-plasma-ore = необработанная руда плазмы
+stack-unprocessed-plasma-ore = необработанная плазменная руда
 
 stack-unprocessed-silver-ore = необработанная серебряная руда
 
@@ -14,7 +14,7 @@ stack-unprocessed-quartz-ore = необработанная кварцевая �
 
 stack-unprocessed-uranium-ore = необработанная урановая руда
 
-stack-unprocessed-bananium-ore = необработанная бананиевая руда
+stack-unprocessed-bananium-ore = необработанная бананиумовая руда
 
 stack-unprocessed-coal = необработанный уголь
 

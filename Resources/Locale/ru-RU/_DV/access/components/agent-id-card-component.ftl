@@ -1,1 +1,1 @@
-agent-id-card-current-number = Номер NanoChat
+agent-id-card-current-number = Номер НаноЧат

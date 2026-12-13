@@ -80,4 +80,4 @@ ghost-role-information-reinforcement-assistant-name = Подкрепление �
 
 ghost-role-information-reinforcement-description = Вы — подкрепление, направленное на станцию Нанотрейзен.
 
-ghost-role-information-DClass-description = Научная группа хочет использовать вас в своих экспериментах. Подчиняйтесь или рискуете погибнуть.
+ghost-role-information-DClass-description = Научная группа хочет использовать вас в своих экспериментах. Подчиняйтесь, иначе рискуете погибнуть.

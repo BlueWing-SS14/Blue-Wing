@@ -4,7 +4,7 @@ translator-component-turnon = {$translator} включается.
 
 translator-implanter-refuse = {$implanter} не действует на {$target}.
 
-translator-implanter-success = {$implanter} успешно введён в {$target}.
+translator-implanter-success = {$implanter} успешно применён на {$target}.
 
 translator-implanter-ready = Имплантер выглядит готовым к использованию.
 

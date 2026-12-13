@@ -7,4 +7,4 @@ genome-extractor-fail-full = {CAPITALIZE(THE($item))} {$item} уже запол�
 
 genome-extractor-fail-dead = {CAPITALIZE($target)} мёртв!
 
-genome-extractor-fail-genetic = Гены {CAPITALIZE(POSS-ADJ($target))} повреждены!
+genome-extractor-fail-genetic = Гены {$target} повреждены!

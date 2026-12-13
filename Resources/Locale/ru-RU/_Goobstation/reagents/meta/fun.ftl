@@ -1,8 +1,8 @@
 reagent-name-tranquility = спокойствие
 
-reagent-desc-tranquility = Вы чувствуете себя странно спокойным...
+reagent-desc-tranquility = Вы чувствуете необычное спокойствие...
 
-reagent-popup-tranquility = Вы чувствуете себя странно спокойным...
+reagent-popup-tranquility = Вы чувствуете необычное спокойствие...
 
 reagent-name-binglejuice = бинглевый сок
 
@@ -12,9 +12,9 @@ reagent-popup-binglejuice = Наверняка каждый хоть раз ду
 
 reagent-name-carpolin = карполин
 
-reagent-desc-carpolin = Превращает принявшего в существо высшей формы.
+reagent-desc-carpolin = Превращает принявшего в высшую форму жизни.
 
-reagent-popup-carpolin = Вы чувствуете... странность.
+reagent-popup-carpolin = Вам... как-то странно.
 
 # CREATED BY Goldminermac
 # https://github.com/space-wizards/space-station-14/pull/31149
@@ -28,7 +28,7 @@ reagent-name-copium = копиум
 
 reagent-desc-copium = Когда нужно поднять настроение.
 
-reagent-popup-copium-1 = Вы чувствуете себя очень крепким.
+reagent-popup-copium-1 = Вы чувствуете себя очень робастно.
 
 reagent-popup-copium-2 = Вам кажется, что скоро повысят зарплату.
 

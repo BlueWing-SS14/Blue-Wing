@@ -105,34 +105,34 @@ marking-DionaWildflowerHead = Диона, Полевые цветы (Цветы)
 marking-DionaVineOverlay-overlay = Диона, Лоза тела
 marking-DionaVineOverlay = Диона, Лоза тела
 
-marking-DionaFlowersHead-flowers_head = Голова дионы (цветы)
+marking-DionaFlowersHead-flowers_head = Диона, голова (цветы)
 
-marking-DionaFlowersBody-flowers_body = Грудь дионы (цветы)
+marking-DionaFlowersBody-flowers_body = Диона, грудь (цветы)
 
-marking-DionaBloomHead-bloom = Вечноцветущая диона (цветок)
+marking-DionaBloomHead-bloom = Диона, вечноцвет (цветок)
 
-marking-DionaBrushHead-brush = Щётка дионы (лианы)
+marking-DionaBrushHead-brush = Диона, кисти (лианы)
 
-marking-DionaCornflowerHead-cornflower = Васильки дионы (цветы)
+marking-DionaCornflowerHead-cornflower = Диона, васильки (цветы)
 
-marking-DionaGarlandHead-garland = Гирлянда дионы (цветы)
+marking-DionaGarlandHead-garland = Диона, гирлянда (цветы)
 
-marking-DionaKingHead-king = Цветочный король дионы (цветок)
+marking-DionaKingHead-king = Диона, цветочный король (цветок)
 
-marking-DionaLotusHead-lotus = Лотос дионы (цветок)
+marking-DionaLotusHead-lotus = Диона, лотос (цветок)
 
-marking-DionaRoseHead-rose = Роза дионы (цветок)
+marking-DionaRoseHead-rose = Диона, роза (цветок)
 
-marking-DionaRoseyHead-rosey = Розовая диона (цветы)
+marking-DionaRoseyHead-rosey = Диона, розочки (цветы)
 
-marking-DionaSpinnerHeadSide-spinner = Прядильщица дионы
+marking-DionaSpinnerHeadSide-spinner = Диона, вертушка
 
-marking-DionaSproutHeadSide-sprout = Росток дионы
+marking-DionaSproutHeadSide-sprout = Диона, росток
 
-marking-DionaVineHeadTop-vine = Лозы дионы (лозы)
+marking-DionaVineHeadTop-vine = Диона, лозы (лозы)
 
-marking-DionaVinelHead-vinel = Длинные лозы дионы (лозы)
+marking-DionaVinelHead-vinel = Диона, длинные лозы (лозы)
 
-marking-DionaVinesHead-vines = Короткие лозы дионы (лозы)
+marking-DionaVinesHead-vines = Диона, короткие лозы (лозы)
 
-marking-DionaWildflowerHead-wildflower = Полевые цветы дионы (цветы)
+marking-DionaWildflowerHead-wildflower = Диона, полевые цветы (цветы)

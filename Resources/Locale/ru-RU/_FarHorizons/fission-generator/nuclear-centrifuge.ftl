@@ -2,4 +2,4 @@ nuclear-centrifuge-insert-item = {CAPITALIZE(THE($user))} помещает {THE(
 
 nuclear-centrifuge-wrong-item = Сюда нельзя положить {THE($item)}: не подходит по размеру.
 
-nuclear-centrifuge-unfit-item = {THE($item)} не готов к переработке.
+nuclear-centrifuge-unfit-item = {THE($item)} пока не подлежит переработке.

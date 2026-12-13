@@ -16,7 +16,7 @@ MutationColdWeakness-mutated = Ваша кожа покалывает.
 
 MutationHeatWeakness-mutated = Ваши потовые железы закрываются.
 
-MutationThermalWeakness-mutated = Ваше тело чувствует себя особенно хворым.
+MutationThermalWeakness-mutated = Ваше тело кажется особенно хилым.
 
 MutationAntenna-mutated = Вы чувствуете, как из вашего лба вырастает антенна.
 
@@ -32,7 +32,7 @@ MutationMindReader-popup-target-dead = {CAPITALIZE($target)} мёртв!
 
 MutationMindReader-popup-mind-protected =
     Когда вы тянетесь к разуму {$target}, вас останавливает ментальный барьер.
-    Похоже, вас раскусили.
+    Похоже, ничего не вышло.
 
 MutationMindReader-popup-self = Вы погружаетесь в собственный разум... Да, это ваш разум.
 
@@ -69,7 +69,7 @@ MutationParanoia-removed = Крики в вашей голове стихают.
 
 MutationDwarfism-mutated = Всё вокруг, кажется, растёт...
 
-MutationAcromegaly-mutated = Вас слегка тянет подраться с маленькими мужчинами при помощи рогаток. Или, может, сыграть в баскетбол.
+MutationAcromegaly-mutated = Вас слегка тянет подраться с коротышками, вооружёнными пращами. Или, может, сыграть в баскетбол.
 
 MutationGigantism-mutated = Всё вокруг, кажется, уменьшается.
 
@@ -173,7 +173,7 @@ MutationTelekinesis-mutated = Вы чувствуете себя умнее.
 
 MutationTelekinesis-removed = Ваш разум становится немного туманным.
 
-MutationElasticArms-mutated = Вы чувствуете себя армстронгом!
+MutationElasticArms-mutated = Вы чувствуете себя резиновым Армстронгом!
 
 MutationElasticArms-removed = Ваши руки перестают постоянно обвисать.
 
@@ -191,7 +191,7 @@ MutationIlliterate-removed = Вы снова можете читать и пис
 
 MutationNervousness-mutated = Вы нервничаете.
 
-MutationWacky-mutated = Вы чувствуете странное ощущение в голосовых связках.
+MutationWacky-mutated = В голосовых связках появляется странное ощущение.
 
 MutationWacky-removed = Странное ощущение проходит.
 
@@ -211,7 +211,7 @@ MutationSwedish-mutated = Вы чувствуете себя шведом, хо�
 
 MutationSwedish-removed = Ощущение шведскости проходит.
 
-MutationChav-mutated = Вы чувствуете себя реальным пацаном, ну, типа того, понимаете?
+MutationChav-mutated = Вы чувствуете себя настоящим гопником, ага?
 
 MutationChav-removed = Вам больше не хочется быть грубым и дерзким.
 
@@ -269,7 +269,7 @@ MutationMendingTouch-removed = Ваша рука снова ощущает се�
 
 MutationVoidMagnet-mutated = Вы чувствуете тяжёлую, глухую силу за стенами, которая наблюдает за вами.
 
-MutationWebbingProduction-mutated = Ваша кожа ощущается паутинистой.
+MutationWebbingProduction-mutated = Ваша кожа становится липкой, словно паутина.
 
 MutationLaserEyes-mutated = Вы чувствуете давление за глазами.
 

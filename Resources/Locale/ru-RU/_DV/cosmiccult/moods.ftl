@@ -36,11 +36,11 @@ thaven-mood-cosmic-worshipoftheend-desc = Вы одержимы идеей ко�
 
 thaven-mood-cosmic-disregardoftheliving-name = Пренебрежение живыми
 
-thaven-mood-cosmic-disregardoftheliving-desc = Вам безразличны нужды живых вокруг вас, как бы ни были они тяжелы. Все они всё равно умрут.
+thaven-mood-cosmic-disregardoftheliving-desc = Вам безразличны нужды живых вокруг вас, какими бы острыми они ни были. Все они всё равно умрут.
 
 thaven-mood-cosmic-disregardoftheself-name = Пренебрежение собой
 
-thaven-mood-cosmic-disregardoftheself-desc = Вам безразличны собственные нужды, как бы ни были они тяжелы. Вы всё равно умрёте.
+thaven-mood-cosmic-disregardoftheself-desc = Вам безразличны собственные нужды, какими бы острыми они ни были. Вы всё равно умрёте.
 
 thaven-mood-cosmic-fearofbeingforgotten-name = Летофобия
 

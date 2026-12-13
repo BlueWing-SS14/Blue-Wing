@@ -1,1 +1,1 @@
-flavor-complex-plasma = как фосфор
+flavor-complex-plasma = как плазма

@@ -18,13 +18,13 @@ names-spider-operative-dataset-9 = Докугу
 
 names-spider-operative-dataset-10 = Монтировка
 
-names-spider-operative-dataset-11 = ПаутинаГолова
+names-spider-operative-dataset-11 = Паучья-Голова
 
-names-spider-operative-dataset-12 = РадиоактивныйКрасный
+names-spider-operative-dataset-12 = РадиоактивныйАлый
 
 names-spider-operative-dataset-13 = Волк
 
-names-spider-operative-dataset-14 = ВдоваМейкер
+names-spider-operative-dataset-14 = Вдовомейкер
 
 names-spider-operative-dataset-15 = ЛюкЛовушка
 
@@ -32,13 +32,13 @@ names-spider-operative-dataset-16 = Прядильщик
 
 names-spider-operative-dataset-17 = Дюрасред
 
-names-spider-operative-dataset-18 = РазделительПаутины
+names-spider-operative-dataset-18 = РубакаТкачей
 
-names-spider-operative-dataset-19 = СетьМяч
+names-spider-operative-dataset-19 = СетевойШар
 
 names-spider-operative-dataset-20 = Цучигумо
 
-names-spider-operative-dataset-21 = КрасныйБезрассудный
+names-spider-operative-dataset-21 = КрасныйБезбашенный
 
 names-spider-operative-dataset-22 = Келаг
 

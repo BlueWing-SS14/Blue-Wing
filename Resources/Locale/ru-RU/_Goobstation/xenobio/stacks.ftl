@@ -1,3 +1,3 @@
 stack-bluespace-tile = блюспейс-плитка
 
-stack-sepia-tile = сепиовая плитка
+stack-sepia-tile = сепиевая плитка

@@ -38,13 +38,13 @@ marking-LizardUpperSnout = Морда ящерицы (высокие ноздр�
 
 marking-LizardUpperSnout-upper = Морда
 
-marking-BadMoltRArm = Шрам (неудачная линька, Пр)
+marking-BadMoltRArm = Шрам (неудачная линька, правая рука)
 
-marking-BadMoltRArm-badmolt = Шрам (неудачная линька, Пр)
+marking-BadMoltRArm-badmolt = Шрам (неудачная линька, правая рука)
 
-marking-BadMoltLArm = Шрам (неудачная линька, Лв)
+marking-BadMoltLArm = Шрам (неудачная линька, левая рука)
 
-marking-BadMoltLArm-badmolt = Шрам (неудачная линька, Лв)
+marking-BadMoltLArm-badmolt = Шрам (неудачная линька, левая рука)
 
 marking-BurqaSolidLizard = Бурка
 

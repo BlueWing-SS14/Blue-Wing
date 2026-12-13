@@ -1,6 +1,6 @@
-spellbook-upgrade-mime-malaise-name = Улучшение «Мимическая тоска»
+spellbook-upgrade-mime-malaise-name = Улучшение «Мимский недуг»
 
-spellbook-upgrade-mime-malaise-desc = Улучшает «Мимическую тоску» до пятого уровня!
+spellbook-upgrade-mime-malaise-desc = Улучшает «Мимский недуг» до пятого уровня!
 
 spellbook-upgrade-cluwne-curse-name = Улучшение «Проклятие клувня»
 
@@ -22,9 +22,9 @@ spellbook-upgrade-smoke-name = Улучшение «Дым»
 
 spellbook-upgrade-smoke-desc = Улучшает «Дым» до третьего уровня!
 
-spellbook-upgrade-repulse-name = Улучшение «Отталкивание»
+spellbook-upgrade-repulse-name = Улучшение «Импульс»
 
-spellbook-upgrade-repulse-desc = Улучшает «Отталкивание» до пятого уровня!
+spellbook-upgrade-repulse-desc = Улучшает «Импульс» до пятого уровня!
 
 spellbook-upgrade-stop-time-name = Улучшение «Остановка времени»
 
@@ -38,9 +38,9 @@ spellbook-upgrade-mutate-name = Улучшение «Мутация»
 
 spellbook-upgrade-mutate-desc = Улучшает «Мутацию» до второго уровня!
 
-spellbook-upgrade-tesla-blast-name = Улучшение «Взрыв Тесла»
+spellbook-upgrade-tesla-blast-name = Улучшение «Взрыв Теслы»
 
-spellbook-upgrade-tesla-blast-desc = Улучшает «Взрыв Тесла» до пятого уровня!
+spellbook-upgrade-tesla-blast-desc = Улучшает «Взрыв Теслы» до пятого уровня!
 
 spellbook-upgrade-lightning-bolt-name = Улучшение «Молния»
 
@@ -54,9 +54,9 @@ spellbook-upgrade-arcane-barrage-name = Улучшение «Тайный зал
 
 spellbook-upgrade-arcane-barrage-desc = Улучшает «Тайный залп» до третьего уровня!
 
-spellbook-upgrade-lesser-summon-guns-name = Улучшение «Призыв малого арсенала»
+spellbook-upgrade-lesser-summon-guns-name = Улучшение «Малый призыв оружия»
 
-spellbook-upgrade-lesser-summon-guns-desc = Улучшает «Призыв малого арсенала» до третьего уровня!
+spellbook-upgrade-lesser-summon-guns-desc = Улучшает «Малый призыв оружия» до третьего уровня!
 
 spellbook-upgrade-barnyard-name = Улучшение «Проклятие скотного двора»
 
@@ -86,17 +86,17 @@ spellbook-upgrade-swap-name = Улучшение «Обмен»
 
 spellbook-upgrade-swap-desc = Улучшает «Обмен» до третьего уровня!
 
-spellbook-upgrade-blink-name = Улучшение «Мерцание»
+spellbook-upgrade-blink-name = Улучшение «Прыжок»
 
-spellbook-upgrade-blink-desc = Улучшает «Мерцание» до третьего уровня!
+spellbook-upgrade-blink-desc = Улучшает «Прыжок» до третьего уровня!
 
-spellbook-upgrade-charge-name = Улучшение «Заряд»
+spellbook-upgrade-charge-name = Улучшение «Зарядка»
 
-spellbook-upgrade-charge-desc = Улучшает «Заряд» до пятого уровня!
+spellbook-upgrade-charge-desc = Улучшает «Зарядку» до пятого уровня!
 
-spellbook-upgrade-mind-swap-name = Улучшение «Обмен разумами»
+spellbook-upgrade-mind-swap-name = Улучшение «Обмен разумом»
 
-spellbook-upgrade-mind-swap-desc = Улучшает «Обмен разумами» до третьего уровня!
+spellbook-upgrade-mind-swap-desc = Улучшает «Обмен разумом» до третьего уровня!
 
 spellbook-upgrade-smite-name = Улучшение «Кара»
 
@@ -106,17 +106,17 @@ spellbook-upgrade-knock-name = Улучшение «Стук»
 
 spellbook-upgrade-knock-desc = Улучшает «Стук» до третьего уровня!
 
-spellbook-upgrade-polymorph-rod-name = Улучшение «Форма стержня»
+spellbook-upgrade-polymorph-rod-name = Улучшение «Полиморф-жезл»
 
-spellbook-upgrade-polymorph-rod-desc = Улучшает «Форму стержня» до пятого уровня!
+spellbook-upgrade-polymorph-rod-desc = Улучшает «Полиморф-жезл» до пятого уровня!
 
 spellbook-upgrade-spell-cards-name = Улучшение «Магические карты»
 
 spellbook-upgrade-spell-cards-desc = Улучшает «Магические карты» до третьего уровня!
 
-spellbook-upgrade-force-wall-name = Улучшение «Силовая стена»
+spellbook-upgrade-force-wall-name = Улучшение «Силовой барьер»
 
-spellbook-upgrade-force-wall-desc = Улучшает «Силовую стену» до пятого уровня!
+spellbook-upgrade-force-wall-desc = Улучшает «Силовой барьер» до пятого уровня!
 
 spellbook-upgrade-simians-name = Улучшение «Призыв обезьян»
 

@@ -28,7 +28,7 @@ bounty-item-silver-extract = Серебряный экстракт слайма
 
 bounty-item-bluespace-extract = Экстракт блюспейс-слайма
 
-bounty-item-sepia-extract = Сепийный экстракт слайма
+bounty-item-sepia-extract = Сепиевый экстракт слайма
 
 bounty-item-cerulean-extract = Лазурный экстракт слайма
 
@@ -42,7 +42,7 @@ bounty-item-pink-extract = Розовый экстракт слайма
 
 bounty-item-gold-extract = Золотой экстракт слайма
 
-bounty-item-oil-extract = Масляной экстракт слайма
+bounty-item-oil-extract = Масляный экстракт слайма
 
 bounty-item-light-pink-extract = Светло-розовый экстракт слайма
 

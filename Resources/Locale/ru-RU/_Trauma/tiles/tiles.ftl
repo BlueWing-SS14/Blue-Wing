@@ -1,7 +1,7 @@
-tiles-beam = горизонтальный канальный луч
+tiles-beam = горизонтальная швеллерная балка
 
-tiles-beam-reinforced = горизонтальный укреплённый канальный луч
+tiles-beam-reinforced = горизонтальная укреплённая швеллерная балка
 
-tiles-beam-vertical = вертикальный канальный луч
+tiles-beam-vertical = вертикальная швеллерная балка
 
-tiles-beam-reinforced-vertical = вертикальный укреплённый канальный луч
+tiles-beam-reinforced-vertical = вертикальная укреплённая швеллерная балка

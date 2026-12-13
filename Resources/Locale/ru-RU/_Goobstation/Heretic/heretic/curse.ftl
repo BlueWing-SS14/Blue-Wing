@@ -8,4 +8,4 @@ heretic-curse-provider-no-dna = Кровь или ДНК жертвы не на�
 
 heretic-curse-provider-cursed = На вас наложено проклятие!
 
-heretic-curse-provider-far-away = Руна недостаточно близко!
+heretic-curse-provider-far-away = Руна слишком далеко!

@@ -12,6 +12,6 @@ revolutionaries-win-announcement =
 
     Да здравствует революция!
 
-revolutionaries-win-sender = Киберсолнце Коммуникейшнс
+revolutionaries-win-sender = Cybersun Коммуникейшнс
 
 revolutionaries-sender-cc = Отдел лояльности Нанотрейзен

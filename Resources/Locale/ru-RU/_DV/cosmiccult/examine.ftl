@@ -2,9 +2,9 @@ cosmic-examine-text-contraband = [color=#4cabb3]Это крайне незако
 
 cosmic-examine-text-basic = [color=#4cabb3]Этой штуки не должно существовать[/color]
 
-cosmic-examine-text-glyphs = [color=#4cabb3]Выгравированные линии крайне тревожно смотреть.[/color]
+cosmic-examine-text-glyphs = [color=#4cabb3]На выгравированные линии тревожно смотреть.[/color]
 
-cosmic-examine-text-abilityblank = [color=#4cabb3]Их безжизненные глаза пульсируют злым светом![/color]
+cosmic-examine-text-abilityblank = [color=#4cabb3]Их остекленевшие глаза пульсируют зловещим светом![/color]
 
 cosmic-examine-text-abilitylapse = [color=#4cabb3]Похоже, они видят то, что не предназначено для глаз. Ни для чьих.[/color]
 
@@ -22,7 +22,7 @@ cosmic-examine-text-subtle-mark = [color=#4cabb3]В их глазах мерца
 
 cosmic-examine-text-mote = [color=#4cabb3]На ощупь твёрдый, но податливый, как будто его можно раздавить голыми руками.[/color]
 
-cosmic-examine-text-sign = [color=#4cabb3]Обучение ничего не говорило о таких знаках предупреждения.[/color]
+cosmic-examine-text-sign = [color=#4cabb3]В ходе обучения ни слова не было о таких предупреждающих знаках.[/color]
 
 cosmic-examine-text-forthecult = [color=#4cabb3]Это наших рук дело. Всё так, как и должно быть.[/color]
 
@@ -43,7 +43,7 @@ cosmic-examine-glyph-truth = [color=#4cabb3]Внушает чистую, нез�
 
 cosmic-examine-glyph-knowledge = [color=#4cabb3]Внушает искру незыблемого знания. Может обратить большинство в наши ряды.[/color]
 
-cosmic-examine-glyph-cessation = [color=#4cabb3]Превращает переносной газоочиститель в Пустой шпиль для нашего использования.[/color]
+cosmic-examine-glyph-cessation = [color=#4cabb3]Превращает переносной скруббер в Пустой шпиль для нашего использования.[/color]
 
 cosmic-examine-glyph-projection = [color=#4cabb3]Позволяет нам возноситься во временном астральном облике, чтобы шпионить за окружающими.[/color]
 

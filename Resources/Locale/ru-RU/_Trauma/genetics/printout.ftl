@@ -1,8 +1,8 @@
-genetics-printout-title = СКАНЕР ГЕНЕТИКИ 4000
+genetics-printout-title = ГЕНЕТИЧЕСКИЙ СКАНЕР 4000
 
 genetics-printout-subject = ОБЪЕКТ : {$name}
 
-genetics-printout-sequences = ПРИСУТСТВУЕТ ПОСЛЕДОВАТЕЛЬНОСТЕЙ: {$count}:
+genetics-printout-sequences = ОБНАРУЖЕНО ПОСЛЕДОВАТЕЛЬНОСТЕЙ: {$count}
 
 genetics-printout-sequence = -- \[{$rarity}\] {$number}
 

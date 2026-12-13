@@ -1,1 +1,1 @@
-ipc-overheat-popup = Схемы {$name} отключились из-за перегрева!
+ipc-overheat-popup = Схемы {$name} отключаются из-за перегрева!

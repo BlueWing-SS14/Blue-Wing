@@ -22,7 +22,7 @@ cosmiccult-finale-speedup = Призыв ускоряется! Энергия п
 
 cosmiccult-finale-degen = Вы чувствуете, как распадаетесь на части!
 
-cosmiccult-finale-location = Сканеры фиксируют чудовищный ноосферный выброс {$location}! Немедленно обеспечьте сохранность ядерного делящегося взрывчатого устройства станции!
+cosmiccult-finale-location = Сканеры фиксируют чудовищный ноосферный выброс {$location}! Немедленно обеспечьте сохранность ядерной боеголовки станции!
 
 cosmiccult-finale-cancel-begin = Сила воли вашего разума начинает разрушать ритуал...
 
@@ -34,9 +34,9 @@ cosmiccult-monument-approval-added = Вы концентрируете свою 
 
 cosmiccult-monument-approval-removed = Вы больше не концентрируетесь на этом месте.
 
-cosmiccult-monument-approval-count = [color=#4cabb3]На этом месте концентрируются культистов: {$count}.[/color]
+cosmiccult-monument-approval-count = [color=#4cabb3]Культистов, концентрирующихся на этом месте: {$count}.[/color]
 
-cosmiccult-monument-approval-needed = [color=#4cabb3]Ещё {$count} культистов должны сосредоточиться, чтобы призвать Монумент.[/color]
+cosmiccult-monument-approval-needed = [color=#4cabb3]Для призыва Монумента нужно ещё культистов: {$count}.[/color]
 
 cosmiccult-monument-approval-examine-present = [color=#4cabb3]Вы уже концентрируетесь на этом месте.[/color]
 
@@ -74,9 +74,9 @@ cosmiccult-elimination-shuttle-call = По данным наших дально�
 cosmiccult-elimination-announcement = По данным наших дальнобойных сенсоров, ноосферная аномалия утихла. Благодарим за благоразумие. Аварийный шаттл уже в пути. Пожалуйста, доставьте всех заражённых сотрудников в ЦК для обработки.
 
 cosmiccult-role-roundstart-fluff =
-    Пока вы готовитесь к очередной смене на очередной станции Нанотрейзен, в ваш разум внезапно хлынуло неведомое знание!
+    Пока вы готовитесь к очередной смене на очередной станции Нанотрейзен, в ваш разум внезапно врывается неведомое знание!
     Откровение, равного которому нет. Конец цикличных, сизифовых страданий.
-    Мягкий занавес.
+    Тихий финальный занавес.
 
     Всё, что нужно, — призвать его.
 
@@ -86,9 +86,9 @@ cosmiccult-role-short-briefing =
     Подробнее о вашей роли читайте в записи справочника.
 
 cosmiccult-role-conversion-fluff =
-    Когда заклинание завершилось, в ваш разум внезапно хлынуло неведомое знание!
+    Когда обряд завершился, в ваш разум внезапно врывается неведомое знание!
     Откровение, равного которому нет. Конец цикличных, сизифовых страданий.
-    Мягкий занавес.
+    Тихий финальный занавес.
 
     Всё, что нужно, — призвать его.
 
@@ -135,7 +135,7 @@ cosmiccult-ui-deconverted-title = Обращение отменено
 
 cosmiccult-ui-converted-title = Обращён
 
-cosmiccult-ui-roundstart-title = Неизвестность
+cosmiccult-ui-roundstart-title = Неведомое
 
 cosmiccult-ui-converted-text-1 =
     Вас обратили в космического слугу.
@@ -160,7 +160,7 @@ cosmiccult-ui-deconverted-text-2 =
 
 cosmiccult-ui-popup-confirm = Подтвердить
 
-objective-issuer-cosmiccult = [bold][color=#cae8e8]Неизвестность[/color][/bold]
+objective-issuer-cosmiccult = [bold][color=#cae8e8]Неведомое[/color][/bold]
 
 objective-cosmiccult-charactermenu = Вы должны приблизить конец всего сущего. Выполняйте задачи, чтобы продвинуть прогресс культа.
 
@@ -176,7 +176,7 @@ objective-condition-culttier-desc = Соберите достаточно энт
 
 objective-condition-victory-title = ПРИБЛИЗИТЬ КОНЕЦ
 
-objective-condition-victory-desc = Призовите Неизвестность и возвестите последний занавес.
+objective-condition-victory-desc = Призовите Неведомое и возвестите последний занавес.
 
 cosmiccult-announce-tier1-warning = Сканеры фиксируют заметный рост ноосферного давления. В реальном пространстве вскоре могут появиться разломы. При обнаружении сообщите капеллану станции.
 
@@ -194,7 +194,7 @@ cosmiccult-entropy-unavailable = Сейчас вы не можете этого 
 
 cosmiccult-astral-ascendant = {$name}, Вознёсшийся
 
-cosmiccult-gear-pickup-rejection = {CAPITALIZE(THE($TARGET))} сопротивляется прикосновению: {$ITEM}!
+cosmiccult-gear-pickup-rejection = {CAPITALIZE($ITEM)} сопротивляется прикосновению {THE($TARGET)}!
 
 cosmiccult-astral-minion = {$name}, Злой
 

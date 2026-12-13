@@ -1,3 +1,3 @@
 pirates-ransom-irs-name = Налоговые обязательства
 
-pirates-ransom-irs-desc = Уплатите налогов на {$num} кредитов.
+pirates-ransom-irs-desc = Уплатите налоги в размере {$num} кредитов.

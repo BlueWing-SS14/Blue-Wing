@@ -1,4 +1,4 @@
-ghost-role-information-facehugger-name = Обнимашка-лицехват
+ghost-role-information-facehugger-name = лицехват
 
 ghost-role-information-facehugger-description = Извивающийся кошмар. Лицехват вцепляется в лицо жертвы и насильно вживляет эмбрион ксеноморфа.
 
@@ -18,7 +18,7 @@ ghost-role-information-bioweapon-rules = Следуйте самому посл�
 
 ghost-role-information-breadling-name = Хлебец
 
-ghost-role-information-breadling-desc = Вас оживил любящий пекарь. Наслаждайтесь переменчивым временем, которое у вас осталось. Вы не знаете о приближающейся смерти, пока вам не скажут.
+ghost-role-information-breadling-desc = Вас оживил любящий пекарь. Наслаждайтесь недолгим временем, что вам отведено. Вы не знаете о приближающейся смерти, пока вам не скажут.
 
 ghost-role-information-coconutcrab-name = Кокосовый краб
 
@@ -28,14 +28,14 @@ ghost-role-information-goidabot-desc = ГОЙДА
 
 ghost-role-information-cursed-name = Проклятый артефакт
 
-ghost-role-information-cursed-desc = Вы — артефакт, проклятый разумом, и вы сводите с ума своего владельца.
+ghost-role-information-cursed-desc = Вы — артефакт, проклятый разумом. Сводите с ума своего владельца.
 
 ghost-role-information-giant-spore-name = Гигантская спора
 
 ghost-role-information-giant-spore-desc = Гигантская спора, ожившая ради того, чтобы погибнуть и породить новые грибы. Проживите свою ограниченную жизнь так, чтобы как можно лучше распространить грибницу.
 
 ghost-role-information-animal-rules = Вы — [color={role-type-animal-color}][bold]{role-type-animal-name}[/bold][/color]. Ведите себя так, как ведёт себя ваш вид животного.
-                                         Это значит не бегать и не убивать людей или не доставлять неприятностей без причины.
+                                         Это значит, что нельзя без причины убивать людей и создавать проблемы.
                                          Вы не помните ничего из своей прежней жизни и ничего из того, что узнали в роли призрака.
                                          Вы можете помнить общие знания об игре, например как готовить или пользоваться предметами.
                                          Вам ни в коем случае [color=red]НЕЛЬЗЯ[/color] помнить имя, внешность и прочие сведения о своём прежнем персонаже.

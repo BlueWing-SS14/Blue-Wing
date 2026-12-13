@@ -382,17 +382,17 @@ accent-dwarf-words-98 = дай мне
 
 accent-dwarf-words-replace-98 = подай-ка мне
 
-accent-dwarf-words-99 = дай мне-т
+accent-dwarf-words-99 = (?:подай мне|подайте мне|отдай мне|отдайте мне)
 
 accent-dwarf-words-replace-99 = подай-ка
 
-accent-dwarf-words-100 = тебя-то
+accent-dwarf-words-100 = (?:а ты|а вы)
 
-accent-dwarf-words-replace-100 = тебя-ж
+accent-dwarf-words-replace-100 = а ты-ж
 
-accent-dwarf-words-101 = с
+accent-dwarf-words-101 = вместе с
 
-accent-dwarf-words-replace-101 = с
+accent-dwarf-words-replace-101 = заодно с
 
 accent-dwarf-words-102 = без
 
@@ -414,9 +414,9 @@ accent-dwarf-words-106 = что бы ни
 
 accent-dwarf-words-replace-106 = чего б ни
 
-accent-dwarf-words-107 = кто ж
+accent-dwarf-words-107 = как же
 
-accent-dwarf-words-replace-107 = кто-ж его
+accent-dwarf-words-replace-107 = как-ж, кремень
 
 accent-dwarf-words-108 = однако
 
@@ -426,9 +426,9 @@ accent-dwarf-words-109 = полагать
 
 accent-dwarf-words-replace-109 = прикидываю-ж
 
-accent-dwarf-words-111 = гамлет
+accent-dwarf-words-111 = (?:деревня|деревню|хутор)
 
-accent-dwarf-words-replace-111 = хомка
+accent-dwarf-words-replace-111 = горный посёлок
 
 accent-dwarf-words-112 = хомяк
 
@@ -494,19 +494,19 @@ accent-dwarf-words-132 = не являются
 
 accent-dwarf-words-replace-132 = не суть-ж
 
-accent-dwarf-words-133 = не есть
+accent-dwarf-words-133 = (?:нету|нема)
 
 accent-dwarf-words-replace-133 = нетути-ж
 
-accent-dwarf-words-134 = не-является
+accent-dwarf-words-134 = (?:не имеется|отсутствует)
 
 accent-dwarf-words-replace-134 = нетути-ж
 
-accent-dwarf-words-135 = не-являются
+accent-dwarf-words-135 = не существует
 
 accent-dwarf-words-replace-135 = нетути-ж
 
-accent-dwarf-words-136 = не-есть
+accent-dwarf-words-136 = (?:нигде нет|нет нигде)
 
 accent-dwarf-words-replace-136 = нетути-ж
 
@@ -554,6 +554,6 @@ accent-dwarf-words-147 = сотрудник безопасности
 
 accent-dwarf-words-replace-147 = страж
 
-accent-dwarf-words-148 = а
+accent-dwarf-words-148 = (?:ага|угу)
 
-accent-dwarf-words-replace-148 = а
+accent-dwarf-words-replace-148 = ага-ж

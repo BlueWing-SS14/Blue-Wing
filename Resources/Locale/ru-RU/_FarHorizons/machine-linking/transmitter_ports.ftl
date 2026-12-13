@@ -12,7 +12,7 @@ signal-port-description-holographic-generator-field-disconnected = Порт ср
 
 signal-port-name-nuclear-reactor-control-rods-avg = Среднее положение стержней
 
-signal-port-description-nuclear-reactor-control-rods-avg = Порт схемы с средним погружением управляющих стержней реактора в процентах (целое число).
+signal-port-description-nuclear-reactor-control-rods-avg = Порт схемы со средним погружением управляющих стержней реактора в процентах (целое число).
 
 signal-port-name-nuclear-reactor-casing-temp = Температура корпуса
 

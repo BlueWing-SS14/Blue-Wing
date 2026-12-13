@@ -1,6 +1,6 @@
 materials-entropy = энтропия
 
-stack-malign-tile = злокачественная плитка
+stack-malign-tile = злая плитка
 
 cosmic-entropy-interact-noncultist = Этим может пользоваться только космический культист!
 

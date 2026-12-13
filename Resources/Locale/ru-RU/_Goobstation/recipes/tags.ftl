@@ -1,10 +1,10 @@
 construction-graph-tag-beaker = мензурка
 
-construction-graph-tag-meddiag-hud = медицинский диагностический ГУД
+construction-graph-tag-meddiag-hud = мед-диагностический визор
 
-construction-graph-tag-medsec-hud = ГУД медика и службы безопасности
+construction-graph-tag-medsec-hud = мед-охранный визор
 
-construction-graph-tag-diagnostic-hud = диагностический ГУД
+construction-graph-tag-diagnostic-hud = диагностический визор
 
 construction-graph-tag-mod-core = ядро модкостюма
 
@@ -26,7 +26,7 @@ construction-graph-tag-templar-helmet = шлем тамплиера
 
 construction-graph-tag-blue = самодельный щит
 
-construction-graph-tag-budget-insuls = бюджетные изолированные перчатки
+construction-graph-tag-budget-insuls = дешёвые изолированные перчатки
 
 construction-graph-tag-nun-hood = капюшон монахини
 
@@ -38,25 +38,25 @@ construction-graph-tag-clarke-central-control-module = центральный у
 
 construction-graph-tag-clarke-peripherals-control-module = модуль управления периферией «Кларк»
 
-construction-graph-tag-durand-peripherals-control-module = модуль управления периферией «Дюрэнд»
+construction-graph-tag-durand-peripherals-control-module = модуль управления периферией «Дюранд»
 
-construction-graph-tag-durand-targeting-control-module = модуль наведения «Дюрэнд»
+construction-graph-tag-durand-targeting-control-module = модуль наведения «Дюранд»
 
-construction-graph-tag-durand-central-control-module = центральный управляющий модуль «Дюрэнд»
+construction-graph-tag-durand-central-control-module = центральный управляющий модуль «Дюранд»
 
 construction-graph-tag-exosuit-air-tank = воздушный баллон экзокостюма
 
 construction-graph-tag-exosuit-thruster = маневровый двигатель экзокостюма
 
-construction-graph-tag-durand-armor = броня «Дюрэнд»
+construction-graph-tag-durand-armor = броня «Дюранд»
 
-construction-graph-tag-gygax-central-control-module = центральный управляющий модуль «Гиганкс»
+construction-graph-tag-gygax-central-control-module = центральный управляющий модуль «Гайгэкс»
 
-construction-graph-tag-gygax-peripherals-control-module = модуль управления периферией «Гиганкс»
+construction-graph-tag-gygax-peripherals-control-module = модуль управления периферией «Гайгэкс»
 
-construction-graph-tag-gygax-targeting-control-module = модуль наведения «Гиганкс»
+construction-graph-tag-gygax-targeting-control-module = модуль наведения «Гайгэкс»
 
-construction-graph-tag-gygax-armor = броня «Гиганкс»
+construction-graph-tag-gygax-armor = броня «Гайгэкс»
 
 construction-graph-tag-energy-sword = энергетический меч
 
@@ -92,7 +92,7 @@ construction-graph-tag-green-crayon = зелёный мелок
 
 construction-graph-tag-green-gloves = зелёные перчатки
 
-construction-graph-tag-shiv = самодельный нож
+construction-graph-tag-shiv = заточка
 
 construction-graph-tag-ash = пепел
 

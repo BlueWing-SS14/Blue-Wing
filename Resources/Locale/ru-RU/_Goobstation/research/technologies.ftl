@@ -8,13 +8,13 @@ research-technology-clarke = Кларк
 
 research-technology-plumbing = Сантехнические технологии
 
-research-technology-gygax = Гиганкс
+research-technology-gygax = Гайгэкс
 
-research-technology-durand = Дюрэнд
+research-technology-durand = Дюранд
 
 research-technology-explosive-mech-ammunition = Взрывчатые боеприпасы для мехов
 
-research-technology-honk-weapons = Банановое оружие
+research-technology-honk-weapons = Оружие из бананиума
 
 research-technology-modsuits = Модульные технологии
 
@@ -22,7 +22,7 @@ research-technology-smart-weaponry = Умное вооружение
 
 research-technology-accessibility = Технологии помощи экипажу
 
-research-technology-bluespace-theory = Теория блюспейс
+research-technology-bluespace-theory = Блюспейс-теория
 
 research-technology-experimental-science = Экспериментальная наука
 

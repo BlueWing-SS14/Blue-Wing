@@ -1,1 +1,1 @@
-shop-listing-deathrattle-implant-lavaland = лавлендский имплантер предсмертного сигнала
+shop-listing-deathrattle-implant-lavaland = имплантер «Предсмертный хрип» для Лаваленда

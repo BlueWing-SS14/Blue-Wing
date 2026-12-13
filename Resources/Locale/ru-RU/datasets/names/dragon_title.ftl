@@ -45,7 +45,7 @@ names-dragon-title-dataset-37 = Ненасытный
 
 names-dragon-title-dataset-38 = Неразумный
 
-names-dragon-title-dataset-39 = Незаметный
+names-dragon-title-dataset-39 = Заурядный
 
 names-dragon-title-dataset-40 = Неостановимый
 

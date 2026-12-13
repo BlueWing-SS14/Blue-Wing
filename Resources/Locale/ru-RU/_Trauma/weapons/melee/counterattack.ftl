@@ -16,4 +16,4 @@ alerts-counter-attacking-blocked-desc = Некоторое время вы не 
 
 alerts-parry-exhaustion-name = Истощение парирования
 
-alerts-parry-exhaustion-desc = Чем вы более измотаны, тем меньше атак сможете парировать.
+alerts-parry-exhaustion-desc = Чем сильнее вы измотаны, тем меньше атак можете парировать.

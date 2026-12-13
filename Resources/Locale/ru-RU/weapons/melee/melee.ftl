@@ -13,4 +13,4 @@ examine-battery-hits-left = Заряда хватит на [color={ $color }]{ $
 }.
 
 # Goobstation - Armor resisting syringe gun
-melee-inject-failed-armor = Ваш(а) {$weapon} не может проколоть броню!
+melee-inject-failed-armor = Ваше оружие ({$weapon}) не может проколоть броню и ввести содержимое!

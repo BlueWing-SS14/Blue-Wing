@@ -110,13 +110,13 @@ station-beacon-gorlex-breakroom = Комната отдыха «Горлекс»
 
 station-beacon-gorlex-hos = Командование «Горлекс»
 
-station-beacon-cybersun-legal = Юридический отдел «Киберсан»
+station-beacon-cybersun-legal = Юридический отдел «Cybersun»
 
 station-beacon-interdyne = Сортировка «Интердайн»
 
 station-beacon-interdyne-front = Приёмная «Интердайн»
 
-station-beacon-cybersun-rd = НИОКР «Киберсан»
+station-beacon-cybersun-rd = НИОКР «Cybersun»
 
 station-beacon-donk = Отгрузка «Донк Ко»
 

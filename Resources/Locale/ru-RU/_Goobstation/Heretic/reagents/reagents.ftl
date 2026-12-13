@@ -1,4 +1,4 @@
-reagent-name-eldritch = эльдричская эссенция
+reagent-name-eldritch = потусторонняя эссенция
 
 reagent-desc-eldritch = Странная жидкость, которая попирает законы физики. Она заряжает энергией и исцеляет тех, кто способен видеть дальше этой хрупкой реальности, но крайне вредна для ограниченных умов.
 
@@ -12,13 +12,13 @@ reagent-desc-clarity = Тусклая жёлтая жидкость. Кажет�
 
 reagent-name-marshal = раненый солдат
 
-reagent-desc-marshal = Бесцветная тёмная жидкость. Усиливает физическую силу, делая атаки яростнее, а получаемый урон меньше — чем вы сильнее ранены. Ближние атаки восстанавливают здоровье и выносливость, но со временем вы получаете урон, и чем вы здоровее, тем больше такого урона.
+reagent-desc-marshal = Бесцветная тёмная жидкость. Повышает вашу физическую силу: чем сильнее вы ранены, тем яростнее ваши атаки и тем меньше урона вы получаете. Ваши ближние атаки восстанавливают здоровье и выносливость, но со временем вы получаете урон: чем вы здоровее, тем больше этого урона.
 
 reagent-name-ether = эфир новорождённого
 
 reagent-desc-ether = Густая зелёная жидкость, вызывающая тошноту. Полностью восстанавливает тело, а затем погружает вас в усиленный сон на целую минуту.
 
-reagent-name-eldritch-rust = эльдричская ржавчина
+reagent-name-eldritch-rust = потусторонняя ржавчина
 
 reagent-desc-eldritch-rust = Вязкая бурая жижа с комками.
 
@@ -46,35 +46,35 @@ entity-condition-guidebook-on-fire = цель
 
 reagent-effect-guidebook-has-status-effect =
     { $invert ->
-        [true] нет
-        *[false] есть
-    } статус-эффект «{$effect}»
+        [true] нет статус-эффекта
+        *[false] есть статус-эффект
+    } «{$effect}»
 
 entity-condition-guidebook-nullrod-protected = цель защищена нуллродом
 
 entity-condition-guidebook-nullrod-not-protected = цель не защищена нуллродом
 
-reagent-effect-guidebook-deconvert-ghoul = выводит из-под влияния гуля
+reagent-effect-guidebook-deconvert-ghoul = освобождает существо от превращения в гуля
 
-reagent-physical-desc-eldritch = эльдричская
+reagent-physical-desc-eldritch = потусторонняя
 
-reagent-physical-desc-crucible-soul = потусторонняя
+reagent-physical-desc-crucible-soul = неземная
 
 reagent-physical-desc-clarity = прозрачная
 
 reagent-physical-desc-marshal = мучительная
 
-reagent-physical-desc-ether = онемляющая
+reagent-physical-desc-ether = притупляющая
 
 reagent-physical-desc-rusty = ржавая
 
 flavor-complex-eldritch = Аг'хсж'сажэ'ш
 
-flavor-complex-crucible-soul = что-то среднее между равнинами и ветром
+flavor-complex-crucible-soul = будто что-то между мирами
 
 flavor-complex-clarity = как глаза
 
-flavor-complex-marshal = мучительный
+flavor-complex-marshal = болезненный
 
 flavor-complex-ether = освежающий
 
@@ -83,4 +83,4 @@ flavor-complex-rust = как гнилая медь
 crucible-soul-effect-examine-message =
     {"["}color=#fb793a]{ CAPITALIZE(SUBJECT($ent)) } кажется не в себе.[/color]
 
-wounded-solider-effect-examine-message = [color=#5e718e]{ CAPITALIZE(SUBJECT($ent)) } { CONJUGATE-BE($ent) } в состоянии неумирающего безумия.[/color]
+wounded-solider-effect-examine-message = [color=#5e718e]{ CAPITALIZE(SUBJECT($ent)) } пребывает в состоянии неумирающего безумия.[/color]

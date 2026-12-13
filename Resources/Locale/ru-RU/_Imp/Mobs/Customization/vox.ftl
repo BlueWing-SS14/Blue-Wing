@@ -88,9 +88,9 @@ marking-VoxNeckband = Ошейник
 
 marking-VoxNeckband-neckband = Ошейник
 
-marking-VoxScarBlasted = Шрам (взрывной)
+marking-VoxScarBlasted = Шрам (от взрыва)
 
-marking-VoxScarBlasted-scarheadblasted = Шрам (взрывной)
+marking-VoxScarBlasted-scarheadblasted = Шрам (от взрыва)
 
 marking-VoxBeakColor = Окрашиваемый клюв
 
@@ -254,11 +254,11 @@ marking-SideQuills-quills2 = Средние верхние
 
 marking-SideQuills-quills3 = Средние нижние
 
-marking-VoxStreamers = Стримеры
+marking-VoxStreamers = Ленты
 
 marking-VoxStreamers-streamers1 = Игла
 
-marking-VoxStreamers-streamers2 = Флейта
+marking-VoxStreamers-streamers2 = Пух
 
 marking-VoxStreamers-streamers3 = Глаз
 
@@ -334,9 +334,9 @@ marking-VoxTailShort2 = Короткий вверх
 
 marking-VoxTailShort2-short2 = Хвост
 
-marking-VoxTailSmallPlume = Маленькое опахало
+marking-VoxTailSmallPlume = Маленький плюмаж
 
-marking-VoxTailSmallPlume-smallplume = Маленькое опахало
+marking-VoxTailSmallPlume-smallplume = Маленький плюмаж
 
 marking-VoxTailSpines = Шипы на хвосте
 

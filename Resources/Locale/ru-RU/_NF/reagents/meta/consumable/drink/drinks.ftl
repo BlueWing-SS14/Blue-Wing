@@ -1,6 +1,6 @@
 reagent-name-gin-and-sonic = джин с соником
 
-reagent-desc-gin-and-sonic = Почему ёжик полетел на Сатурн? Чтобы собрать его кольца!
+reagent-desc-gin-and-sonic = Почему ёжик полетел на Сатурн? Собирать кольца!
 
 reagent-name-golden-cat = золотой кот
 
@@ -16,4 +16,4 @@ reagent-desc-torpedo-juice = Радости выпивки и неогранич
 
 reagent-name-bees-knees = пчелиные коленки
 
-reagent-desc-bees-knees = ПЧЁЛЫЫЫЫЫЫ!!! Пахнет жалящим.
+reagent-desc-bees-knees = ПЧЁЛЫЫЫЫЫЫ!!! Резкий, жгучий запах.

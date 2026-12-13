@@ -4,23 +4,23 @@ cosmicability-glare-confirm = Нажмите ещё раз, чтобы акти�
 
 cosmicability-hibernate-confirm = Нажмите ещё раз, чтобы активировать Скорлупу сна.
 
-cosmicability-siphon-cultist-success = Ваши попытки выкачать энтропию охлаждают {CAPITALIZE(THE($target))}
+cosmicability-siphon-cultist-success = Ваши попытки выкачать энтропию охлаждают {THE($target)}
 
-cosmicability-siphon-success = Вы беззвучно выкачиваете энтропию из {CAPITALIZE(THE($target))}.
+cosmicability-siphon-success = Вы беззвучно выкачиваете энтропию из {THE($target)}.
 
-cosmicability-siphon-fail = Не похоже, что вам удаётся выкачать энтропию из {CAPITALIZE(THE($target))}.
+cosmicability-siphon-fail = Не похоже, что вам удаётся выкачать энтропию из {THE($target)}.
 
 cosmicability-siphon-full = Вы не можете вместить больше энтропии!
 
 cosmicability-blank-begin = {CAPITALIZE(THE($target))} пытается схватить вас!
 
-cosmicability-blank-success = Вы сбрасываете разум {CAPITALIZE(THE($target))} в космическую тьму.
+cosmicability-blank-success = Вы сбрасываете разум {THE($target)} в космическую тьму.
 
 cosmicability-blank-transfer = Космическая сила выталкивает ваш разум из тела!
 
 cosmicability-blank-return = Ваш разум возвращается в тело.
 
-cosmicability-lapse-success = Вы делаете телесную форму {CAPITALIZE(THE($target))} неощутимой.
+cosmicability-lapse-success = Вы делаете телесную форму {THE($target)} неощутимой.
 
 cosmicability-monument-move-confirm = ЭТО ДЕЙСТВИЕ МОЖНО ИСПОЛЬЗОВАТЬ ТОЛЬКО РАЗ В 10 МИНУТ! Используйте ещё раз, чтобы подтвердить.
 
@@ -30,7 +30,7 @@ cosmicability-monument-spawn-error-grid = Недопустимое место! �
 
 cosmicability-monument-spawn-error-station = Недопустимое место! Монумент можно призвать только на станции.
 
-cosmicability-monument-spawn-error-intersection = Слишком людно! Для призыва Монумента нужна свободная область 3 на 1.
+cosmicability-monument-spawn-error-intersection = Слишком тесно! Для призыва Монумента нужна свободная область 3 на 1.
 
 cosmicability-monument-spawn-error-space = Слишком близко к космосу! Монумент должен находиться не ближе {$DISTANCE} м.
 

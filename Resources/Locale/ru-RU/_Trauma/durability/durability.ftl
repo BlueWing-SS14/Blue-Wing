@@ -8,16 +8,16 @@ durability-examine-gun =
     {"[color=#815dc9]"}К характеристикам оружия применён модификатор [color={$color}]{$mod}x[/color].[/color]
 
 durability-attempt-melee-destroyed =
-    {$weapon} слишком сломан, чтобы им пользоваться!
+    Использовать {$weapon} невозможно: слишком сильные повреждения!
 
 durability-repair-popup =
-    {$weapon} отремонтирован на {$amount}.
+    Прочность {$weapon} восстановлена на {$amount}.
 
 durability-reinforce-popup =
-    {$weapon} укреплён на {$amount}.
+    Прочность {$weapon} повышена на {$amount}.
 
 durability-repair-max =
-    {$weapon} уже полностью отремонтирован.
+    Прочность {$weapon} уже полностью восстановлена.
 
 durability-repair-irreparable =
     {"[color=#8f4f57]"}Этот предмет нельзя отремонтировать.[/color]
@@ -45,4 +45,4 @@ durability-tool-screwing =
     Любая отвёртка
 
 durability-tool-prying =
-    Любой инструмент для рычага
+    Любой инструмент для вскрытия

@@ -32,9 +32,9 @@ inspect-wound-Pierce-moderate = пронзён
 
 inspect-wound-Pierce-severe = тяжело насажен на предмет
 
-inspect-wound-Ballistic-minor = ранен пулей
+inspect-wound-Ballistic-minor = прострелен
 
-inspect-wound-Ballistic-moderate = взорван
+inspect-wound-Ballistic-moderate = разворочен
 
 inspect-wound-Ballistic-severe = весь в пулевых отверстиях
 

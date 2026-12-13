@@ -4,4 +4,4 @@ slaughter-devour-robot = Вы кого-то пожрали... Вы чувств�
 
 slaughter-devour-other = Вы что-то пожрали... Это отвратительно!
 
-slaughter-blood-jaunt-fail = Нужно стоять в крови
+slaughter-blood-jaunt-fail = Вы должны стоять в крови

@@ -21,7 +21,7 @@ accent-words-alt-frog-5 = УБЕРИ ОТ МЕНЯ ЭТОГО ПАРНЯ!!
 
 accent-words-alt-frog-6 = КТО-НИБУДЬ ОСТАНОВИТЕ МЕНЯ!!
 
-accent-words-alt-frog-7 = ОБЫЧНЫЕ, ВАЛИТЕ ОТСЮДА!!
+accent-words-alt-frog-7 = НОРМИСЫ, ВАЛИТЕ ОТСЮДА!!
 
 # Cow
 accent-words-cow-1 = Муууууууу!
@@ -87,7 +87,7 @@ accent-words-raven-3 = Карк!
 accent-words-alt-raven-1 = Никогда больше...
 
 # Jackal
-accent-words-jackal-1 = ЯП!
+accent-words-jackal-1 = ТЯФ!
 
 accent-words-jackal-2 = Гав!
 

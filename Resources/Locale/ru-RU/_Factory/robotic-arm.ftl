@@ -4,4 +4,4 @@ robotic-arm-examine-filter = Установлен [color=white]{$filter}[/color]
 
 robotic-arm-examine-no-item = Ничего не удерживается.
 
-robotic-arm-examine-item = Удерживает {INDEFINITE($item)} [color=white]{$item}[/color].
+robotic-arm-examine-item = Удерживает: [color=white]{$item}[/color].

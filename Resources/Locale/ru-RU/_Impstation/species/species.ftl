@@ -1,1 +1,1 @@
-species-name-decapoid = Декаподы
+species-name-decapoid = Декапод

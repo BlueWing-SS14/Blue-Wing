@@ -112,7 +112,7 @@ heretic-ritual-ingredient-sunglasses = солнцезащитные очки
 
 heretic-ritual-ingredient-lantern-flashlight = фонарь или фонарик
 
-heretic-ritual-ingredient-utility-belt = универсальный пояс
+heretic-ritual-ingredient-utility-belt = пояс для инструментов
 
 heretic-ritual-ingredient-cartridge-ammo = патроны в картридже
 
@@ -124,7 +124,7 @@ heretic-ritual-ingredient-screwdriver = отвёртка
 
 heretic-ritual-ingredient-wirecutter = кусачки
 
-heretic-ritual-ingredient-hand = рука
+heretic-ritual-ingredient-hand = кисть
 
 heretic-ritual-ingredient-bonfire = костёр
 

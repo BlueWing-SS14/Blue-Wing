@@ -1,18 +1,18 @@
-upgradeable-gun-slot-name = Слот для модуля {$value}
+upgradeable-gun-slot-name = Слот улучшения {$value}
 
 upgradeable-gun-total-remaining-capacity = Общая оставшаяся ёмкость: {$value}
 
 gun-upgrade-capacity-cost = Требуется ёмкость: {$value}.
 
 # Text that is shown when examining a gun with inserted upgrades
-gun-upgrade-inserted-examine-type-contains = Содержит модуль «{$name}».
+gun-upgrade-inserted-examine-type-contains = Содержит улучшение «{$name}».
 
-gun-upgrade-inserted-examine-type-attached = На боку закреплён модуль «{$name}».
+gun-upgrade-inserted-examine-type-attached = На боку закреплено улучшение «{$name}».
 
 # Text that is shown when examining an upgrade
-gun-upgrade-examine-type-upgrade = Это модуль «{$name}».
+gun-upgrade-examine-type-upgrade = Это улучшение «{$name}».
 
-gun-upgrade-examine-type-can-use = Может использоваться как модуль «{$name}».
+gun-upgrade-examine-type-can-use = Может использоваться как улучшение «{$name}».
 
 gun-upgrade-damage-name = [color=#ec9b2d][bold]урон[/bold][/color]
 
@@ -34,16 +34,16 @@ gun-upgrade-flashlight-name = [bold]фонарик[/bold]
 
 gun-upgrade-crusher-kinetic-marker-name = [color=#4269eb][bold]кинетический маркер[/bold][/color]
 
-gun-upgrade-crusher-rude-buster-name = [color=#ae00ff][bold]грубый разрушитель[/bold][/color]
+gun-upgrade-crusher-rude-buster-name = [color=#ae00ff][bold]грубый бастер[/bold][/color]
 
 gun-upgrade-crusher-lava-aspect = клинок с [bold]лавовым аспектом[/bold]
 
 gun-upgrade-crusher-ice-frost = клинок с [bold]ледяным инеем[/bold]
 
-gun-upgrade-crusher-sharpness = клинок с [bold]остротой[/bold]
+gun-upgrade-crusher-sharpness = [bold]заострённый[/bold] клинок
 
-gun-upgrade-crusher-weights = рукоять с [bold]утяжелением[/bold]
+gun-upgrade-crusher-weights = [bold]утяжелённая[/bold] рукоять
 
-gun-upgrade-crusher-lightweight = облегчённая [bold]рукоять[/bold]
+gun-upgrade-crusher-lightweight = [bold]облегчённая[/bold] рукоять
 
 gun-upgrade-crusher-range = [bold]длинная[/bold] рукоять

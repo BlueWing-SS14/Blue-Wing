@@ -2,7 +2,7 @@ ptl-examine-enabled = Лазер [color=red]{$enabled}[/color].
 
 ptl-interact-enabled = Лазер теперь {$enabled}.
 
-ptl-examine-screwdriver = Отвёрткой можно изменить [color=green]частоту выстрелов[/color].
+ptl-examine-screwdriver = [color=green]Отвёрткой[/color] можно изменить [color=green]частоту выстрелов[/color].
 
 ptl-interact-screwdriver = Частота выстрелов установлена на {$delay} сек.
 

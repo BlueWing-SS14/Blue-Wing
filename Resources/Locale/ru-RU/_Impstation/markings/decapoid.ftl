@@ -88,7 +88,7 @@ marking-DecapoidHeadSpike = Шипастая голова
 
 marking-DecapoidHeadAnvil = Голова-наковальня
 
-marking-DecapoidHeadAbnormal = Ненормальная голова
+marking-DecapoidHeadAbnormal = Аномальная голова
 
 marking-DecapoidEyesWide = Широко открытые глаза
 

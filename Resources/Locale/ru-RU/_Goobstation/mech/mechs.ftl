@@ -10,6 +10,6 @@ goobstation-ripley-bounty-desc = «Гефест Индастриз» ищет з
 
 goobstation-ripley-bounty-name = Рипли MkII
 
-goobstation-gygax-bounty-desc = Силам обеспечения спокойствия нужно усилить отряды миротворцев. Запрашиваем Гигакса.
+goobstation-gygax-bounty-desc = Силам обеспечения спокойствия нужно усилить отряды миротворцев. Запрашиваем Гайгэкса.
 
-goobstation-gygax-bounty-name = Гигакс
+goobstation-gygax-bounty-name = Гайгэкс

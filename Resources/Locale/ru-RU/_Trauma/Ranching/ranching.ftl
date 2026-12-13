@@ -21,6 +21,6 @@ cluwne-egg-popup = Вы чувствуете себя опасно неуклю�
 medusa-popup = Вы превращаетесь в каменную статую!
 
 # Bizarre....
-action-speech-spell-fireball-phoenix = КРАСНОЕ ВЕЛИЧИЕ МАГА!!!!
+action-speech-spell-fireball-phoenix = КРАСНЫЙ ВОЛШЕБНИК!!!!
 
 entity-effect-popup-fear-affected = Тело отключается, страх берёт над вами власть!!

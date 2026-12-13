@@ -22,7 +22,7 @@ cosmic-shop-interface-influences-unlocked = Открыто
 
 cosmic-shop-interface-influences-locked = Заблокировано
 
-cosmic-shop-interface-influences-owned = Получено
+cosmic-shop-interface-influences-owned = Имеется
 
 cosmic-shop-interface-influences-cost = Стоимость:
 

@@ -24,7 +24,7 @@ comp-stack-split-halve = Разделить пополам
 comp-stack-split-too-small = Стопка слишком мала для разделения.
 
 # Goobstation - Custom stack splitting dialog
-comp-stack-split-custom = Разделить на количество...
+comp-stack-split-custom = Разделить указанное количество...
 
 # Goobstation - Custom stack splitting dialog
 comp-stack-split-size = Максимум: {$size}

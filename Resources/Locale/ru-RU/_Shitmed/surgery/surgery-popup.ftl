@@ -48,7 +48,7 @@ surgery-popup-step-SurgeryStepSealWounds = {$user} зашивает раны н�
 
 surgery-popup-step-SurgeryStepSawFeature = {$user} пилит кости на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepClampInternalBleeders = {$user} зажимает внутреннее кровотечение на {$part} у {$target}.
+surgery-popup-step-SurgeryStepClampInternalBleeders = {$user} зажимает внутренние кровоточащие сосуды на {$part} у {$target}.
 
 surgery-popup-step-SurgeryStepRemoveFeature = {$user} ампутирует {$part} у {$target}!
 
@@ -112,7 +112,7 @@ surgery-popup-step-SurgeryStepInsertStomach = {$user} вставляет жел�
 
 surgery-popup-step-SurgeryStepSealOrganWound = {$user} зашивает раны на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepLobotomize = {$user} проводит лоботомию {$target}!
+surgery-popup-step-SurgeryStepLobotomize = {$user} проводит лоботомию у {$target}!
 
 surgery-popup-step-SurgeryStepMendBrainTissue = {$user} восстанавливает ткани мозга на {$part} у {$target}.
 
@@ -132,7 +132,7 @@ surgery-popup-step-SurgeryStepXenoRetractExoskeleton = {$user} оттягива�
 
 surgery-popup-step-SurgeryStepXenoSawExoskeleton = {$user} пилит экзоскелет на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepXenoMendExoskeleton = {$user} срастает экзоскелет на {$part} у {$target}.
+surgery-popup-step-SurgeryStepXenoMendExoskeleton = {$user} сращивает экзоскелет на {$part} у {$target}.
 
 surgery-popup-step-SurgeryStepXenoCloseExoskeleton = {$user} смыкает экзоскелет на {$part} у {$target}.
 
@@ -140,7 +140,7 @@ surgery-popup-step-SurgeryStepXenoRetractEndoskeleton = {$user} оттягива
 
 surgery-popup-step-SurgeryStepXenoSawEndoskeleton = {$user} пилит эндоскелет на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepXenoMendEndoskeleton = {$user} срастает эндоскелет на {$part} у {$target}.
+surgery-popup-step-SurgeryStepXenoMendEndoskeleton = {$user} сращивает эндоскелет на {$part} у {$target}.
 
 surgery-popup-step-SurgeryStepXenoCloseEndoskeleton = {$user} смыкает эндоскелет на {$part} у {$target}.
 

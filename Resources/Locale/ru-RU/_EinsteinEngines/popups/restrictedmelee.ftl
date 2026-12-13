@@ -1,1 +1,1 @@
-restricted-melee-component-attack-fail-too-large = Вы никак не можете удержать { CAPITALIZE(THE($item))}: похоже, он создан для другого вида.
+restricted-melee-component-attack-fail-too-large = Вам никак не удаётся ухватиться за { THE($item) }: похоже, это создано для другого вида.

@@ -96,7 +96,7 @@ wizard-first-dataset-48 = Лей
 
 wizard-first-dataset-49 = Лина
 
-wizard-first-dataset-50 = Магир
+wizard-first-dataset-50 = Магиер
 
 wizard-first-dataset-51 = Мерлин
 
@@ -168,7 +168,7 @@ wizard-first-dataset-84 = Тим
 
 wizard-first-dataset-85 = Том
 
-wizard-first-dataset-86 = Цэнтч
+wizard-first-dataset-86 = Тзинч
 
 wizard-first-dataset-87 = Улисс
 

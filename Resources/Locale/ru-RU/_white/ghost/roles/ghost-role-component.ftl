@@ -4,7 +4,7 @@ ghost-role-information-xenomorph-drone-description = Вы — ксеноморф
 
 ghost-role-information-xenomorph-hunter-name = ксеноморф-охотник
 
-ghost-role-information-xenomorph-hunter-description = Вы — ксеноморф-охотник. Охотьтесь на гуманоидов и заражайте их обнимашками-лицехватами.
+ghost-role-information-xenomorph-hunter-description = Вы — ксеноморф-охотник. Охотьтесь на гуманоидов и заражайте их с помощью лицехватов.
 
 ghost-role-information-xenomorph-larva-name = личинка ксеноморфа
 

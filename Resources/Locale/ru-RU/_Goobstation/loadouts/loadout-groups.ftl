@@ -36,18 +36,18 @@ loadout-group-medical-doctor-envirosuit = Защитный костюм врач
 loadout-group-medical-doctor-envirogloves = Защитные перчатки врача
 
 # Medical Intern
-loadout-group-medical-intern-envirohelm = Защитный шлем медицинского стажёра
+loadout-group-medical-intern-envirohelm = Защитный шлем интерна
 
-loadout-group-medical-intern-envirosuit = Защитный костюм медицинского стажёра
+loadout-group-medical-intern-envirosuit = Защитный костюм интерна
 
-loadout-group-medical-intern-envirogloves = Защитные перчатки медицинского стажёра
+loadout-group-medical-intern-envirogloves = Защитные перчатки интерна
 
 # Paramedic
-loadout-group-paramedic-envirohelm = Защитный шлем фельдшера
+loadout-group-paramedic-envirohelm = Защитный шлем парамедика
 
-loadout-group-paramedic-envirosuit = Защитный костюм фельдшера
+loadout-group-paramedic-envirosuit = Защитный костюм парамедика
 
-loadout-group-paramedic-envirogloves = Защитные перчатки фельдшера
+loadout-group-paramedic-envirogloves = Защитные перчатки парамедика
 
 # Psychologist
 loadout-group-psychologist-envirohelm = Защитный шлем психолога
@@ -145,11 +145,11 @@ loadout-group-hop-envirogloves = Защитные перчатки главы п
 loadout-group-hop-gloves = Перчатки главы персонала
 
 # CentCom Officer
-loadout-group-centcom-officer-envirohelm = Защитный шлем офицера ЦК
+loadout-group-centcom-officer-envirohelm = Защитный шлем представителя ЦК
 
-loadout-group-centcom-officer-envirosuit = Защитный костюм офицера ЦК
+loadout-group-centcom-officer-envirosuit = Защитный костюм представителя ЦК
 
-loadout-group-centcom-officer-envirogloves = Защитные перчатки офицера ЦК
+loadout-group-centcom-officer-envirogloves = Защитные перчатки представителя ЦК
 
 # Botanist
 loadout-group-botanist-envirohelm = Защитный шлем ботаника
@@ -159,11 +159,11 @@ loadout-group-botanist-envirosuit = Защитный костюм ботаник
 loadout-group-botanist-envirogloves = Защитные перчатки ботаника
 
 # Chaplain
-loadout-group-chaplain-envirohelm = Защитный шлем капеллана
+loadout-group-chaplain-envirohelm = Защитный шлем священника
 
-loadout-group-chaplain-envirosuit = Защитный костюм капеллана
+loadout-group-chaplain-envirosuit = Защитный костюм священника
 
-loadout-group-chaplain-envirogloves = Защитные перчатки капеллана
+loadout-group-chaplain-envirogloves = Защитные перчатки священника
 
 # Clown
 loadout-group-clown-envirohelm = Защитный шлем клоуна
@@ -217,11 +217,11 @@ loadout-group-musician-envirosuit = Защитный костюм музыкан
 loadout-group-musician-envirogloves = Защитные перчатки музыканта
 
 # Service Worker
-loadout-group-service-worker-envirohelm = Защитный шлем работника сервиса
+loadout-group-service-worker-envirohelm = Защитный шлем сервисного работника
 
-loadout-group-service-worker-envirosuit = Защитный костюм работника сервиса
+loadout-group-service-worker-envirosuit = Защитный костюм сервисного работника
 
-loadout-group-service-worker-envirogloves = Защитные перчатки работника сервиса
+loadout-group-service-worker-envirogloves = Защитные перчатки сервисного работника
 
 # Bartender
 loadout-group-bartender-envirohelm = Защитный шлем бармена
@@ -261,11 +261,11 @@ loadout-group-captain-envirogloves = Защитные перчатки капи�
 loadout-group-captain-gloves = Перчатки капитана
 
 # Salvage Specialist
-loadout-group-salvage-envirohelm = Защитный шлем специалиста по спасению
+loadout-group-salvage-envirohelm = Защитный шлем утилизатора
 
-loadout-group-salvage-envirosuit = Защитный костюм специалиста по спасению
+loadout-group-salvage-envirosuit = Защитный костюм утилизатора
 
-loadout-group-salvage-envirogloves = Защитные перчатки специалиста по спасению
+loadout-group-salvage-envirogloves = Защитные перчатки утилизатора
 
 # Chemist
 loadout-group-chemist-envirohelm = Защитный шлем химика
@@ -282,22 +282,22 @@ loadout-group-head-of-security-envirosuit = Защитный костюм гла
 loadout-group-head-of-security-envirogloves = Защитные перчатки главы СБ
 
 # Brigmedic
-loadout-group-brigmedic-envirohelm = Защитный шлем бриг-медика
+loadout-group-brigmedic-envirohelm = Защитный шлем бригмедика
 
-loadout-group-brigmedic-envirosuit = Защитный костюм бриг-медика
+loadout-group-brigmedic-envirosuit = Защитный костюм бригмедика
 
-loadout-group-brigmedic-envirogloves = Защитные перчатки бриг-медика
+loadout-group-brigmedic-envirogloves = Защитные перчатки бригмедика
 
 # Zookeeper
-loadout-group-zookeeper-envirohelm = Защитный шлем смотрителя зоопарка
+loadout-group-zookeeper-envirohelm = Защитный шлем зоотехника
 
-loadout-group-zookeeper-envirosuit = Защитный костюм смотрителя зоопарка
+loadout-group-zookeeper-envirosuit = Защитный костюм зоотехника
 
-loadout-group-zookeeper-envirogloves = Защитные перчатки смотрителя зоопарка
+loadout-group-zookeeper-envirogloves = Защитные перчатки зоотехника
 
-loadout-group-zookeeper-jumpsuit = Комбинезон смотрителя зоопарка
+loadout-group-zookeeper-jumpsuit = Комбинезон зоотехника
 
-loadout-group-zookeeper-head = Шапка смотрителя зоопарка
+loadout-group-zookeeper-head = Шапка зоотехника
 
 # Boxer
 loadout-group-boxer-envirohelm = Защитный шлем боксёра

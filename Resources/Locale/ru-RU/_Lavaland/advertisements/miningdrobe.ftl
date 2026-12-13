@@ -2,4 +2,4 @@ advertisement-miningdrobe-1 = Защищает от любой мегафаун�
 
 advertisement-miningdrobe-2 = Комфорт в каждом взмахе кирки!
 
-advertisement-miningdrobe-3 = Одежда, которая не даст вам заплакать, прямо здесь!!!
+advertisement-miningdrobe-3 = Одежда, которая не порвётся, прямо здесь!!!

@@ -20,7 +20,7 @@ plant-analyzer-window-mode-mutation = Мутации
 
 plant-analyzer-window-mode-scan = Скан
 
-plant-analyzer-window-mode-implant = Имплант
+plant-analyzer-window-mode-implant = Внедрение
 
 plant-analyzer-window-mode-extract = Извлечение
 

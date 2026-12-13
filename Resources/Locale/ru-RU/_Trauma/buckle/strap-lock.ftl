@@ -12,4 +12,4 @@ strap-lock-dropped-you = Вы отпускаете {$buckled}, и {SUBJECT($buck
 
 strap-lock-dropped-others = {CAPITALIZE($user)} отпускает {$buckled}, и {SUBJECT($buckled)} падает!
 
-strap-lock-need-hands = Нужно свободных рук: {$hands}, чтобы поднять кого-то на {THE($strap)}.
+strap-lock-need-hands = Чтобы поднять кого-то на {THE($strap)}, нужно свободных рук: {$hands}.

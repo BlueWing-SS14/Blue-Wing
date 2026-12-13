@@ -1,6 +1,6 @@
 chat-language-Universal-name = Универсальный
 
-chat-language-Psychomantic-name = Психоманический
+chat-language-Psychomantic-name = Психомантический
 
 chat-language-Bubblish-name = Оуб'Мола'Р-иен.
 
@@ -18,9 +18,9 @@ chat-language-TauCetiBasic-name = Корпоративный стандарт
 
 chat-language-Tradeband-name = Трейдбэнд
 
-chat-language-Freespeak-name = Окраинная помойка
+chat-language-Freespeak-name = Окраинный жаргон
 
-chat-language-Elyran-name = Элиранский стандарт
+chat-language-Elyran-name = Сунна-арабский
 
 chat-language-Moffic-name = Объединённый гудфик
 
@@ -46,7 +46,7 @@ chat-language-Dog-name = Собачий
 
 chat-language-Duck-name = Утиный
 
-chat-language-Eldritch-name = Эльдричский
+chat-language-Eldritch-name = Потусторонний
 
 chat-language-Fox-name = Лисий
 
@@ -54,7 +54,7 @@ chat-language-Hissing-name = Шипящий
 
 chat-language-Kangaroo-name = Кенгуриный
 
-chat-language-Kobold-name = Кобольдий
+chat-language-Kobold-name = Кобольдский
 
 chat-language-Monkey-name = Обезьяний
 

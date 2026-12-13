@@ -14,7 +14,7 @@ takes-off-a-tourniquet = { CAPITALIZE($user) } снимает жгут с { $par
 
 take-off-tourniquet = Снять жгут с { $part }
 
-already-tourniqueted = Наложение ещё одного жгута будет смертельно.
+already-tourniqueted = Наложение ещё одного жгута было бы смертельно.
 
 cant-tourniquet = Здесь невозможно наложить жгут...
 

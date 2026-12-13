@@ -1,6 +1,6 @@
-clothing-coating-success = {$target} покрыт(а): {$source}!
+clothing-coating-success = {$target} покрыто составом: {$source}!
 
-clothing-coating-inspect = Покрыт: {$coatings}.
+clothing-coating-inspect = Покрыто составом: {$coatings}.
 
 clothing-coating-xenobio-volatile = [color=#ff3333]взрывоопасный красный слаймовый студень[/color]
 

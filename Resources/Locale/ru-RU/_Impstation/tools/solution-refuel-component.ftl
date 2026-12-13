@@ -1,5 +1,5 @@
 solution-refuel-component-on-examine-detailed-message = Топливо: [color={$colorName}]{$fuelLeft}/{$fuelCapacity}[/color]
 
-solution-refuel-component-already-full = {CAPITALIZE(THE($name))} уже полон.
+solution-refuel-component-already-full = {CAPITALIZE(THE($name))} уже заполнен.
 
-solution-refuel-component-no-fuel-in-tank = В {CAPITALIZE(THE($target))} нет подходящего топлива.
+solution-refuel-component-no-fuel-in-tank = В {THE($target)} нет подходящего топлива.

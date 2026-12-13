@@ -1,4 +1,4 @@
-job-name-spacepol = Офицер СпейсПол
+job-name-spacepol = Офицер СпейсПола
 
 job-name-rancher = Ранчеро
 

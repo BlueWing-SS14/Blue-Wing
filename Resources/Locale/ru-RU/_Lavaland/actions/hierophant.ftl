@@ -1,1 +1,1 @@
-action-hierophant-tile-movement-cast = КАК'ЧЕЛЛА!
+action-hierophant-tile-movement-cast = АС'ЧЕЛЛА!

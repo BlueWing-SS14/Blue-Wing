@@ -16,7 +16,7 @@ spellblade-enchantment-bluespace-desc = Блюспейс. Этот клинок 
 
 spellblade-enchantment-spacetime-name = [color=pink]пространство-время[/color]
 
-spellblade-enchantment-spacetime-desc = Пространство-время. Этот клинок рубит быстрее, но слабее и проклинает цель: за каждое попадание через несколько секунд после того, как по ней перестали бить, она получает порез.
+spellblade-enchantment-spacetime-desc = Пространство-время. Этот клинок рубит быстрее, но слабее и проклинает цель: через несколько секунд после того, как по ней перестали бить, она получает порезы за каждое попавшее в неё попадание.
 
 spellblade-enchantment-forceshield-name = [color=cyan]силовой щит[/color]
 

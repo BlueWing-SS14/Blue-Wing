@@ -4,7 +4,7 @@ heretic-ability-fail-magicitem = Нельзя применить без фоку
 
 heretic-ability-fail-notarget = Не удалось найти подходящую цель!
 
-heretic-ability-fail-lowhealth = Это заклинание наносит {$damage} урона и поставит вас в критическое состояние, если вы его применить!
+heretic-ability-fail-lowhealth = Это заклинание наносит {$damage} урона и поставит вас в критическое состояние, если вы его примените!
 
 heretic-ability-fail-tile-not-rusted = Для использования этой способности целевая плитка должна быть проржавевшей!
 
@@ -12,7 +12,7 @@ heretic-ability-fail-tile-underneath-not-rusted = Для использован�
 
 heretic-ability-fail-tile-occupied = Целевая плитка занята!
 
-heretic-ability-fail-rust-stage-low = Вы недостаточно сильны, чтобы заржавить эту поверхность!
+heretic-ability-fail-rust-stage-low = Вы недостаточно сильны, чтобы проржавить эту поверхность!
 
 heretic-ability-fail-target-ghoul = Цель уже гуль!
 
@@ -54,7 +54,7 @@ heretic-blade-break-fail-message = Вы больше не можете лома�
 
 heretic-blade-break-spell-recharge-message = Вы успешно перезарядили способность «{$spell}»!
 
-heretic-blade-break-ability-lost-message = Вы обрели огромную силу, и мансус больше не позволит вам ломать клинки.
+heretic-blade-break-ability-lost-message = Вы обрели огромную силу, и Мансус больше не позволит вам ломать клинки.
 
 heretic-blade-use = Клинок разлетается на куски, и вы чувствуете, как голоса тянут вас прочь.
 
@@ -84,23 +84,23 @@ heretic-manselink-start-target = Вы чувствуете, что ваш раз
 
 heretic-livingheart-notargets = Доступных целей нет, посетите руну.
 
-heretic-livingheart-offstation = Это {$state}, за пределами станции, {$direction}!
+heretic-livingheart-offstation = Цель: {$state}, за пределами станции, {$direction}!
 
-heretic-livingheart-onstation = Это {$state}, {$direction}!
+heretic-livingheart-onstation = Цель: {$state}, {$direction}!
 
 heretic-livingheart-unknown = Это... не в этой плоскости реальности.
 
-heretic-livingheart-faraway = Это {$state}, невероятно далеко!
+heretic-livingheart-faraway = Цель: {$state}, невероятно далеко!
 
-heretic-stargaze-obliterate-other = Вы видите, как {$uid} охвачен(а) испепеляющим гневом космоса. На мгновение вы видите, как его силуэт бьётся в агонии, прежде чем раствориться в простых атомах.
+heretic-stargaze-obliterate-other = Вы видите, как {$uid} охвачен(а) испепеляющим гневом космоса. На мгновение вы видите, как силуэт бьётся в агонии, прежде чем распасться на атомы.
 
 heretic-stargaze-obliterate-user = МОЩЬ САМОГО КОСМОСА ОБРУШИВАЕТСЯ НА ВАШЕ ТЕЛО. ВОЛНЫ ЖАРА ВЦЕПЛЯЮТСЯ В ВАШЕ ТЕЛО И РАЗРЫВАЮТ ЕГО ПО ШВАМ. ВАШЕ ПОЛНОЕ УНИЧТОЖЕНИЕ ЗАНИМАЕТ ВСЕГО МГНОВЕНИЕ, ПРЕЖДЕ ЧЕМ ВЫ ВОЗВРАЩАЕТЕСЬ К ТОМУ, ЧЕМ ВСЕГДА БЫЛИ. ПЫЛЬ, ЛИШЬ ПЫЛЬ...
 
 heretic-stargazer-reset-consciousness = ЭТО ДЕЙСТВИЕ НЕОБРАТИМО ИЗМЕНИТ ВАШ РАЗУМ ЗВЁЗДНОГО НАБЛЮДАТЕЛЯ! Используйте ещё раз, чтобы подтвердить.
 
-heretic-stargazer-consciousness-reset-fail = Ваш запрос на смену личности звёздного наблюдателя, похоже, отклонён... Похоже, пока придётся с ней смириться.
+heretic-stargazer-consciousness-reset-fail = Ваш запрос на смену личности звёздного наблюдателя, похоже, отклонён... Пока вы с ней застряли.
 
-heretic-stargazer-consciousness-reset-target = Ваш призыватель сбросил вас, и ваше тело захватил призрак. Похоже, им не понравилась ваша работа.
+heretic-stargazer-consciousness-reset-target = Ваш призыватель сбросил вас, и ваше тело захватил призрак. Похоже, ему не понравилась ваша работа.
 
 heretic-stargazer-consciousness-reset-user = Разум звёздного наблюдателя изменил себя, чтобы лучше подходить вам.
 
@@ -124,7 +124,7 @@ heretic-speech-blade-domain-expansion = Д'М'Н ХП'НС'Н!
 
 heretic-speech-flesh-surgery = КЛ'М М'Н!
 
-heretic-speech-flesh-worm = РЕАЛЬНОСТЬ РАСКРУТИСЬ!!
+heretic-speech-flesh-worm = РАЗВЕРНИСЬ, РЕАЛЬНОСТЬ!!
 
 heretic-speech-rust-spread = А'ГРСВ СПР'Д!
 

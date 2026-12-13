@@ -8,4 +8,4 @@ goob-generators-names-supermatter-last-dataset-4 = Станционный-под
 
 goob-generators-names-supermatter-last-dataset-5 = Сигмаматерия
 
-goob-generators-names-supermatter-last-dataset-6 = Турецкаяматерия
+goob-generators-names-supermatter-last-dataset-6 = Туркматерия

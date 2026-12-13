@@ -1,1 +1,1 @@
-mob-caller-occluded = [color=red]Не работает, так как не подвергается воздействию космоса.[/color]
+mob-caller-occluded = [color=red]Не работает: нет прямого доступа к открытому космосу.[/color]

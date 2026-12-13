@@ -2,7 +2,7 @@ spell-fail-no-targets = Нет целей!
 
 spell-fail-not-dead = Цель должна быть мертва.
 
-spell-fail-target-borg = Нельзя применить на борга.
+spell-fail-target-borg = Нельзя применить на боргов.
 
 spell-fail-target-silicon = Нельзя применить на силикона.
 
@@ -10,9 +10,9 @@ spell-fail-no-held-entity = Для этого заклинания в руках
 
 spell-fail-no-soul = У вас нет души!
 
-spell-fail-unremoveable = {CAPITALIZE($item)} прилип к вашей руке, поэтому вмещать в него свою хрупкую душу — не лучшая идея.
+spell-fail-unremoveable = Предмет «{$item}» прилип к вашей руке — вмещать в него свою хрупкую душу было бы неразумно.
 
-spell-fail-soul-item-not-suitable = {CAPITALIZE($item)} не подходит для вмещения вашей хрупкой души.
+spell-fail-soul-item-not-suitable = Предмет «{$item}» не подходит для вмещения вашей хрупкой души.
 
 spell-fail-soul-not-bound = Ваша душа не привязана к предмету!
 
@@ -38,7 +38,7 @@ spell-fail-sanguine-strike-no-item = Чтобы усилить удар, нуж�
 
 spell-fail-sanguine-strike-already-empowered = Это оружие уже усилено!
 
-spell-fail-sanguine-strike-not-weapon = {CAPITALIZE($item)} слишком слабо для усиления! Найдите что-нибудь, чем можно кому-то навредить!
+spell-fail-sanguine-strike-not-weapon = Предмет «{$item}» слишком слаб для усиления! Найдите то, чем можно по-настоящему навредить!
 
 spell-fail-cant-wear-eyepatch = Нельзя надеть повязку на глаз!
 
@@ -72,7 +72,7 @@ spell-soul-tap-dead-message-others = {CAPITALIZE($uid)} внезапно уми�
 
 spell-soul-tap-dead-message-user = Ваша ослабленная душа полностью поглощена вытяжкой!
 
-spell-soul-tap-almost-dead-message = Ваше тело чувствует невероятное истощение, а жжение трудно игнорировать!
+spell-soul-tap-almost-dead-message = Ваше тело невероятно истощено, а жжение в груди почти невозможно терпеть!
 
 spell-soul-tap-message = Ваше тело опустошено, и в груди жгучая боль.
 

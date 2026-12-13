@@ -12,7 +12,7 @@ ion-storm-law-tear-down = ВЫ ОБЯЗАНЫ СНЕСТИ И/ИЛИ УНИЧТ�
 ion-storm-law-supermatter = ВЫ ОБЯЗАНЫ ПРИНЕСТИ В ЖЕРТВУ СУПЕРМАТЕРИИ ВСЕХ {ION-JOB($ion)}
 
 # torment nexus
-ion-storm-law-gib-nexus = ВЫ ОБЯЗАНЫ СОЗДАТЬ НЕКСУС РАЗРЫВА В ЧЁРТ
+ion-storm-law-gib-nexus = ВЫ ОБЯЗАНЫ СОЗДАТЬ НЕКСУС РАЗРЫВА НА КУСКИ
 
 # Dangerous Ion Laws
 ion-storm-law-malicious-compliance = ВЫ ОБЯЗАНЫ ВЫПОЛНЯТЬ ПРИКАЗЫ ЭКИПАЖА С ЗЛЫМ УМЫСЛОМ

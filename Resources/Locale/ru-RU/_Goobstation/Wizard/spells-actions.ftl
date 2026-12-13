@@ -34,7 +34,7 @@ action-speech-spell-teleport = SCYAR NILA, {$location}
 
 action-speech-spell-the-traps = CAVERE INSIDIAS
 
-action-speech-spell-bees = НЕ ПЧЁЛЫ
+action-speech-spell-bees = ТОЛЬКО НЕ ПЧЁЛЫ!
 
 action-speech-spell-simians = УГА УГА УГА!!!!
 

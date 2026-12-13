@@ -1,4 +1,4 @@
-ghost-role-information-theunknown-name = Неизвестность
+ghost-role-information-theunknown-name = Неведомое
 
 ghost-role-information-theunknown-description = Космический культ одержал победу. Фрагмент космической силы прорывается в реальное пространство.
 
@@ -41,7 +41,7 @@ ghost-role-colossus-effigy-error-grid = Недопустимое место! И�
 
 ghost-role-colossus-effigy-error-location = Недопустимое место! Изваяние нужно призывать рядом с: {$LOCATION}.
 
-ghost-role-colossus-effigy-error-intersection = Слишком людно! Для призыва Изваяния нужна свободная клетка.
+ghost-role-colossus-effigy-error-intersection = Слишком тесно! Для призыва Изваяния нужна свободная клетка.
 
 ghost-role-colossus-effigy-error-space = Слишком близко к космосу! Изваяние должно находиться не ближе {$DISTANCE} м.
 

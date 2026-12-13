@@ -22,7 +22,7 @@ guide-entry-ranching = Животноводство
 
 guide-entry-bingle = Бингл
 
-guide-entry-changeling-abilities = Способности перевёртышей
+guide-entry-changeling-abilities = Способности генокрадов
 
 guide-entry-corporate-agents = Корпоративные агенты
 

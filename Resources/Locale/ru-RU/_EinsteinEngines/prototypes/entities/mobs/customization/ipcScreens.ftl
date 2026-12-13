@@ -54,7 +54,7 @@ marking-ScreenEyesangry = Злые глаза
 
 marking-ScreenLoading = Загрузка...
 
-marking-ScreenWindowsxp = Опыт
+marking-ScreenWindowsxp = Экспириенс
 
 marking-ScreenTetris = Блочная игра НТ
 

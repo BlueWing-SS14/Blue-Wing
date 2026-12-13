@@ -4,7 +4,7 @@ automation-filter-examine-string = Этот фильтр настроен на �
 
 stack-filter-examine = Этот фильтр настроен на минимум [color=green]{$size}[/color] предметов в стопке.
 
-combined-filter-examine = Этот фильтр настроен на сравнение {$gate} [color=green]{$gate}[/color] с входными данными.
+combined-filter-examine = Этот фильтр настроен на логическую операцию [color=green]{$gate}[/color] над своими входами.
 
 pressure-filter-examine = Этот фильтр настроен на диапазон от [color=green]{$min}[/color] кПа до [color=green]{$max}[/color] кПа.
 
@@ -34,9 +34,9 @@ pressure-filter-min-pressure = Мин. давление
 
 pressure-filter-max-pressure = Макс. давление
 
-anchor-filter-examine-enabled = Настроен пропускать только закреплённые объекты, которые можно закрепить.
+anchor-filter-examine-enabled = Настроен пропускать только закреплённые объекты, допускающие крепление.
 
-anchor-filter-examine-disabled = Настроен пропускать только незакреплённые объекты, которые можно закрепить.
+anchor-filter-examine-disabled = Настроен пропускать только незакреплённые объекты, допускающие крепление.
 
 mob-filter-window-title = Изменить фильтр существ
 

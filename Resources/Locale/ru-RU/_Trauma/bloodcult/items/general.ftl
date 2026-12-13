@@ -20,7 +20,7 @@ ghost-role-information-purified-soul-shard-description = Помогите эки
 
 ghost-role-information-purified-soul-shard-rules = Примите облик очищенного конструкта и помогите экипажу победить ваших потусторонних создателей!
 
-shuttle-curse-cant-activate = Сила Нар'Сиен, похоже, не работает.
+shuttle-curse-cant-activate = Сила Нар'Си, похоже, не действует.
 
 shuttle-curse-max-charges = Вы пытаетесь разбить сферу, но она твёрдая, как камень!
 

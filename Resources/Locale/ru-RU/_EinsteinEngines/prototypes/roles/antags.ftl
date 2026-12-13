@@ -1,6 +1,6 @@
 roles-antag-shadowling-name = Тенелинг
 
-roles-antag-shadowling-description = Подчините себе экипаж, вознеситесь и станьте подобными богу.
+roles-antag-shadowling-description = Подчините себе экипаж, вознеситесь и станьте равными богу.
 
 roles-antag-shadowling-objective = Вознестись.
 

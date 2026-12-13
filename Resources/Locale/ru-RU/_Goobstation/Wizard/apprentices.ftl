@@ -6,7 +6,7 @@ ghost-role-information-apprentice-destruction-desc = Вы — ученик, вл
 
 ghost-role-information-apprentice-ethereal-name = Ученик (эфирный)
 
-ghost-role-information-apprentice-ethereal-desc = Вы — ученик, владеющий заклинаниями «Эфирный рывок» и «Телепорт». Защищайте мага, который вас призвал, любой ценой.
+ghost-role-information-apprentice-ethereal-desc = Вы — ученик, владеющий заклинаниями «Эфирная прогулка» и «Телепорт». Защищайте мага, который вас призвал, любой ценой.
 
 ghost-role-information-apprentice-summon-name = Ученик (призыв)
 
@@ -14,11 +14,11 @@ ghost-role-information-apprentice-summon-desc = Вы — ученик, влад�
 
 ghost-role-information-apprentice-gun-name = Ученик (стрелок)
 
-ghost-role-information-apprentice-gun-desc = Вы — ученик, владеющий заклинаниями «Малый призыв оружия», «Дым» и «Мерцание». Защищайте мага, который вас призвал, любой ценой.
+ghost-role-information-apprentice-gun-desc = Вы — ученик, владеющий заклинаниями «Малый призыв оружия», «Дым» и «Прыжок». Защищайте мага, который вас призвал, любой ценой.
 
 ghost-role-information-apprentice-arcane-name = Ученик (тайный)
 
-ghost-role-information-apprentice-arcane-desc = Вы — ученик, владеющий заклинаниями «Тайный залп», «Заряд» и «Мгновенный призыв». Защищайте мага, который вас призвал, любой ценой.
+ghost-role-information-apprentice-arcane-desc = Вы — ученик, владеющий заклинаниями «Тайный залп», «Зарядка» и «Мгновенный призыв». Защищайте мага, который вас призвал, любой ценой.
 
 ghost-role-information-apprentice-sanguine-name = Ученик (кровавый)
 
@@ -26,7 +26,7 @@ ghost-role-information-apprentice-sanguine-desc = Вы — ученик, вла�
 
 ghost-role-information-apprentice-robeless-name = Ученик (без мантии)
 
-ghost-role-information-apprentice-robeless-desc = Вы — ученик, владеющий заклинаниями «Обмен разумами», «Силовая стена» и «Стук». Защищайте мага, который вас призвал, любой ценой.
+ghost-role-information-apprentice-robeless-desc = Вы — ученик, владеющий заклинаниями «Обмен разумом», «Силовой барьер» и «Стук». Защищайте мага, который вас призвал, любой ценой.
 
 ghost-role-information-apprentice-chaos-name = Ученик (хаос)
 

@@ -9,7 +9,7 @@ role-subtype-heretic = Еретик
 
 role-subtype-arena-participant = Участник арены
 
-role-subtype-ghoul = Упырь
+role-subtype-ghoul = Гуль
 
 role-subtype-pirate = Пират
 

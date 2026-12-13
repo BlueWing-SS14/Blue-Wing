@@ -1,6 +1,6 @@
 alerts-on-holy-fire-name = [color=cyan]В святом огне[/color]
 
-alerts-on-holy-fire-desc = Вы [color=cyan]в святом огне[/color]. Нажмите на оповещение, чтобы упасть и откатиться и погасить пламя, или умрёте в муках.
+alerts-on-holy-fire-desc = Вы [color=cyan]в святом огне[/color]. Нажмите на оповещение, чтобы остановиться, упасть и кататься по полу, сбивая пламя, иначе вы умрёте в муках.
 
 alerts-morph-biomass-name = Биомасса
 

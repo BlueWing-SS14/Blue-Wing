@@ -6,7 +6,7 @@ reactor-part-nrad-2 = Светится синим.
 
 reactor-part-nrad-3 = Ярко светится синим.
 
-reactor-part-nrad-4 = Великолепно светится синим.
+reactor-part-nrad-4 = Невероятно ярко светится синим.
 
 reactor-part-nrad-5 = Слепяще светится синим.
 

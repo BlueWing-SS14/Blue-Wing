@@ -6,7 +6,7 @@ fugitive-report-title = РАЗЫСКИВАЕТСЯ БЕГЛЕЦ!
 
 fugitive-report-first-line = В секторе замечен сбежавший беглец, который скрыл свою личность. Он может быть безбилетником на какой-нибудь станции.
 
-fugitive-report-inhuman = {CAPITALIZE(THE($name))} {CONJUGATE-BE($name)} нечеловеком. Дополнительных данных нет.
+fugitive-report-inhuman = {CAPITALIZE(THE($name))} — не человек. Дополнительных данных нет.
 
 fugitive-report-species = ВИД: {$species}
 
@@ -36,7 +36,7 @@ fugitive-report-last-line = СпейсПол хочет вернуть бегл�
 
 fugitive-crime-1 = Незаконное владение мелкой контрабандой
 
-fugitive-crime-2 = Мусорничество
+fugitive-crime-2 = Засорение территории
 
 fugitive-crime-3 = Общественное нарушение порядка
 
@@ -74,7 +74,7 @@ fugitive-crime-19 = Получение и сбыт краденого
 
 fugitive-crime-20 = Взлом и проникновение
 
-fugitive-crime-21 = Подделка
+fugitive-crime-21 = Несанкционированное вмешательство
 
 fugitive-crime-22 = Подкуп
 
@@ -104,9 +104,9 @@ fugitive-crime-34 = Мародёрство
 
 fugitive-crime-35 = Проникновение в охраняемую зону
 
-fugitive-crime-36 = Отягчающие побои
+fugitive-crime-36 = Побои при отягчающих обстоятельствах
 
-fugitive-crime-37 = Отягчающее нападение
+fugitive-crime-37 = Нападение при отягчающих обстоятельствах
 
 fugitive-crime-38 = Крупная кража
 
@@ -114,9 +114,9 @@ fugitive-crime-39 = Крупное хищение
 
 fugitive-crime-40 = Порча имущества
 
-fugitive-crime-41 = Крупное нападение
+fugitive-crime-41 = Тяжкое нападение
 
-fugitive-crime-42 = Крупные побои
+fugitive-crime-42 = Тяжкие побои
 
 fugitive-crime-43 = Незаконное лишение свободы
 
@@ -134,7 +134,7 @@ fugitive-crime-49 = Самосуд
 
 fugitive-crime-50 = Непредумышленное убийство
 
-fugitive-crime-51 = Осквернение могил
+fugitive-crime-51 = Ограбление могил
 
 fugitive-crime-52 = Убийство
 
@@ -142,7 +142,7 @@ fugitive-crime-53 = Покушение на убийство
 
 fugitive-crime-54 = Воспрепятствование воскрешению
 
-fugitive-crime-55 = Нарушение содержания под стражей
+fugitive-crime-55 = Нарушение режима содержания под стражей
 
 fugitive-crime-56 = Растрата
 

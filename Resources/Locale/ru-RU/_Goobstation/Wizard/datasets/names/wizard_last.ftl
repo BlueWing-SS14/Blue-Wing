@@ -1,6 +1,6 @@
 wizard-last-dataset-1 = Всемногий
 
-wizard-last-dataset-2 = Лазурноскальный
+wizard-last-dataset-2 = Лазурношкурый
 
 wizard-last-dataset-3 = Бореалис
 
@@ -24,7 +24,7 @@ wizard-last-dataset-12 = Серый
 
 wizard-last-dataset-13 = Хонко
 
-wizard-last-dataset-14 = Бесконечумский
+wizard-last-dataset-14 = Инфинитум
 
 wizard-last-dataset-15 = Обратный
 
@@ -70,7 +70,7 @@ wizard-last-dataset-35 = Призыватель бурь
 
 wizard-last-dataset-36 = Пожиратель солнца
 
-wizard-last-dataset-37 = Истинный называтель
+wizard-last-dataset-37 = Знающий истинные имена
 
 wizard-last-dataset-38 = Невидимый
 

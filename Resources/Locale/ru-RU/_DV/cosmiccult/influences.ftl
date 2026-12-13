@@ -26,13 +26,13 @@ influence-name-nova = Астральная нова
 
 influence-description-nova = Выпускает мощный разрушительный взрыв астральной энергии, который наносит урон, парализует и втягивает всё на своём пути.
 
-influence-name-imposition = Пустотное навязывание
+influence-name-imposition = Пустое навязывание
 
 influence-description-imposition = На короткое время ваша телесная форма становится проводником космической силы, нейтрализуя любой входящий урон.
 
 influence-description-imposition-upgrade = Если усилить, космическая сила продержится в вашем теле немного дольше.
 
-influence-name-conversion = Разрушение познания
+influence-name-conversion = Раскол сознания
 
 influence-description-conversion = Вливает истинное, незыблемое знание в заблудшего человека, не оставляя ему выбора, кроме как присоединиться к вашему делу. Одноразовое.
 
@@ -48,6 +48,6 @@ influence-description-stride = Астральная энергия придаё�
 
 influence-description-stride-upgrade = Если усилить, космическая сила продержится в вашем теле немного дольше.
 
-influence-name-step = Несвязанный шаг
+influence-name-step = Свободный шаг
 
 influence-description-step = Вы движетесь относительно только беззвёздной черноты: ваше движение больше не подвержено гравитации.

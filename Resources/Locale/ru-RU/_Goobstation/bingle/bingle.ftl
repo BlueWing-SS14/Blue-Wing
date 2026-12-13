@@ -1,7 +1,7 @@
 language-Bingle-name = Бингл
 
 language-Bingle-description =
-    Бингл бонгл динглл дэнгл ёкити до ёкити да пинг понг липпи таппи ту та
+    Бингл бонгл дингл дэнгл ёкити до ёкити да пинг понг липпи таппи ту та
 
 chat-language-Bingle-name = Бингл
 

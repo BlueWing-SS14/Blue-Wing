@@ -216,7 +216,7 @@ marking-AntennaShort = Усики (саранча)
 
 marking-AntennaShort-nub = Усики
 
-marking-LunaWings = Крылья (луновидка, без открытых крыльев)
+marking-LunaWings = Крылья (лунная павлиноглазка, без открытых крыльев)
 
 marking-LunaWings-luna1 = Крылья
 
@@ -254,7 +254,7 @@ marking-MothGlasswing-glasswing2 = Внутренние
 
 marking-MothGlasswing-glasswing3 = Полоса
 
-marking-MothRhinoBeetle = Крылья (носорог-жук, без открытых крыльев)
+marking-MothRhinoBeetle = Крылья (жук-носорог, без открытых крыльев)
 
 marking-MothRhinoBeetle-rhinobeetle1 = Контур
 

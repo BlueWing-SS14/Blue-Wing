@@ -1,1 +1,1 @@
-objective-condition-traitor-target-alive-title = Обеспечьте, чтобы {$targetName}, {CAPITALIZE($job)} остался в безопасности от других агентов.
+objective-condition-traitor-target-alive-title = Позаботьтесь, чтобы {$targetName}, {CAPITALIZE($job)} оставался в безопасности от других агентов.

@@ -2,7 +2,7 @@ advertisement-mimic-1 = Я так голоден.
 
 advertisement-mimic-2 = Купите у меня.
 
-advertisement-mimic-3 = Съешьте моей плоти.
+advertisement-mimic-3 = Вкусите моей плоти.
 
 advertisement-mimic-4 = Мне можно доверять.
 
@@ -12,7 +12,7 @@ advertisement-mimic-6 = Я ТЕБЯ ЛЮБЛЮ.
 
 advertisement-mimic-7 = Я ТЕБЯ ЛЮБЛЮ!!!
 
-advertisement-mimic-8 = Так давно я не ел.
+advertisement-mimic-8 = Так давно я не ел...
 
 advertisement-mimic-9 = Отведите меня в службу безопасности.
 

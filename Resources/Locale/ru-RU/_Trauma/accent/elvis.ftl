@@ -1,36 +1,36 @@
 accent-elvis-words-1 = я не
 
-accent-elvis-words-replace-1 = я ни-ни
+accent-elvis-words-replace-1 = я не-не-не
 
-accent-elvis-words-2 = девушка
+accent-elvis-words-2 = (?:девушка|девочка|девчонка)
 
 accent-elvis-words-replace-2 = детка
 
-accent-elvis-words-3 = мужчина
+accent-elvis-words-3 = (?:мужчина|парень|мужик)
 
 accent-elvis-words-replace-3 = дружок
 
-accent-elvis-words-4 = из
+accent-elvis-words-4 = вон из
 
-accent-elvis-words-replace-4 = из-за
+accent-elvis-words-replace-4 = вон из-под
 
-accent-elvis-words-5-a = спасибо
+accent-elvis-words-5-a = (?:спасибо тебе|спасибо вам|спасибо большое|большое спасибо)
 
-accent-elvis-words-5-b = спс
+accent-elvis-words-5-b = (?:спасибо|спс)
 
 accent-elvis-words-replace-5 = спасибо, спасибо огромное
 
-accent-elvis-words-6 = что ты
+accent-elvis-words-6 = (?:что ты|что вы)
 
 accent-elvis-words-replace-6 = чё ты
 
-accent-elvis-words-7 = да
+accent-elvis-words-7 = (?:да|ага)(?=[,.!?]|$)
 
-accent-elvis-words-replace-7 = йеа
+accent-elvis-words-replace-7 = йе-е
 
-accent-elvis-words-8 = мои ботинки
+accent-elvis-words-8 = (?:мои ботинки|мои кроссовки)
 
-accent-elvis-words-replace-8 = мои кеды
+accent-elvis-words-replace-8 = мои синие замшевые туфли
 
 MutationElvis-popup-dance-1 = {$entity} выдаёт несколько качающих движений!
 

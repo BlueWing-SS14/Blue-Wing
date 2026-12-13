@@ -1,4 +1,4 @@
-knowledge-level-up-popup = Вы получили {$mastery} мастерства в {$knowledge}!
+knowledge-level-up-popup = Ваше мастерство повышено до уровня «{$mastery}»: {$knowledge}!
 
 knowledge-unit-learned-popup = Вы изучили {$knowledge}!
 

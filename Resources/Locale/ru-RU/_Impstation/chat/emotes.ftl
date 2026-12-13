@@ -12,4 +12,4 @@ chat-emote-msg-bubble = пускает пузыри.
 
 chat-emote-msg-pop = хлопает!
 
-chat-emote-msg-crack = хрустит {POSS-ADJ($entity)} пальцами.
+chat-emote-msg-crack = хрустит пальцами.

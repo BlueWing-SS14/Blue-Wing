@@ -1,4 +1,4 @@
-spy-stealables-1 = приборы
+spy-stealables-1 = бытовая техника
 
 spy-stealables-2 = заказы снабжения
 
@@ -6,7 +6,7 @@ spy-stealables-3 = критически важные элементы инфра
 
 spy-stealables-4 = украшения
 
-spy-stealables-5 = напольные плитки
+spy-stealables-5 = напольная плитка
 
 spy-stealables-6 = еда
 
@@ -28,7 +28,7 @@ spy-stealables-14 = вещи
 
 spy-stealables-15 = инструменты
 
-spy-stealables-16 = торгоматы
+spy-stealables-16 = торговые автоматы
 
 spy-stealables-17 = оружие
 
@@ -50,7 +50,7 @@ spy-affected-1 = катастрофой
 
 spy-affected-2 = в огне
 
-spy-affected-3 = живой
+spy-affected-3 = живым
 
 spy-affected-4 = провалом
 
@@ -82,7 +82,7 @@ spy-affected-17 = мёртвым
 
 spy-affected-18 = грязным
 
-spy-affected-19 = разрушенным
+spy-affected-19 = нарушенным
 
 spy-affected-20 = выведенным из строя
 
@@ -144,7 +144,7 @@ spy-affected-48 = безопасным
 
 spy-affected-49 = жутким
 
-spy-affected-50 = скандализованным
+spy-affected-50 = возмущённым
 
 spy-affected-51 = безмятежным
 
@@ -182,7 +182,7 @@ spy-location-10 = бриг
 
 spy-location-11 = грузовой отсек
 
-spy-location-12 = главный коридор центра
+spy-location-12 = центральный главный коридор
 
 spy-location-13 = зал суда
 
@@ -204,17 +204,17 @@ spy-location-21 = вирусология
 
 spy-location-22 = ксенобиология
 
-spy-escape-1 = скрыться от
+spy-escape-1 = тайно скрыться со станции
 
-spy-escape-2 = отбыть
+spy-escape-2 = отбыть со станции
 
-spy-escape-3 = сбежать
+spy-escape-3 = сбежать со станции
 
-spy-escape-4 = эвакуироваться
+spy-escape-4 = эвакуироваться со станции
 
-spy-escape-5 = бежать
+spy-escape-5 = бежать со станции
 
-spy-escape-6 = покинуть
+spy-escape-6 = покинуть станцию
 
 spy-rivals-1 = агенты
 
@@ -234,7 +234,7 @@ spy-rivals-8 = иностранцы
 
 spy-rivals-9 = хулиганы
 
-spy-rivals-10 = мусорщики
+spy-rivals-10 = сорящие где попало
 
 spy-rivals-11 = маги
 
@@ -248,7 +248,7 @@ spy-rivals-15 = разумные нечеловекоподобные
 
 spy-rivals-16 = шпионы
 
-spy-rivals-17 = диверсанты
+spy-rivals-17 = подрывные элементы
 
 spy-rivals-18 = воры
 

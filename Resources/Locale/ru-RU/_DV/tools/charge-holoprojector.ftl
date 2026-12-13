@@ -1,7 +1,7 @@
-charge-holoprojector-no-charges = {CAPITALIZE(THE($item))} пуст, сначала верните старую голоподпись!
+charge-holoprojector-no-charges = {CAPITALIZE(THE($item))}: нет зарядов, сначала уберите старый голознак!
 
-charge-holoprojector-charges-full = {CAPITALIZE(THE($item))} заполнен, больше зарядов вернуть нельзя!
+charge-holoprojector-charges-full = {CAPITALIZE(THE($item))}: заряды полны, вернуть больше нельзя!
 
-charge-holoprojector-reclaim = Вы прекращаете проецировать {THE($sign)}.
+charge-holoprojector-reclaim = Вы убираете {THE($sign)}.
 
-charge-holoprojector-reclaim-others = {CAPITALIZE($user)} прекращает проецировать {THE($sign)}.
+charge-holoprojector-reclaim-others = {CAPITALIZE($user)} убирает {THE($sign)}.

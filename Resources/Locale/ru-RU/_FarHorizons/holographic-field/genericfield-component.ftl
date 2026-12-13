@@ -2,9 +2,9 @@ comp-genericfield-turned-on = Голографический генератор 
 
 comp-genericfield-turned-off = Голографический генератор выключается.
 
-comp-genericfield-on = Включён: [color=green]да[/color].
+comp-genericfield-on = Он [color=green]включён[/color].
 
-comp-genericfield-off = Включён: [color=red]нет[/color].
+comp-genericfield-off = Он [color=red]выключен[/color].
 
 comp-genericfield-connected = Голографический генератор устанавливает связь!
 

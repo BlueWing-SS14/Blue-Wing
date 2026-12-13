@@ -4,7 +4,7 @@ mining-voucher-unpowered = {CAPITALIZE(THE($vendor))} не запитан!
 
 mining-voucher-selected = Выбран: {$kit}!
 
-mining-voucher-extraction-name = Набор «Добыча и спасение»
+mining-voucher-extraction-name = Набор «Эвакуация и спасение»
 
 mining-voucher-extraction-description =
     В комплекте маяк фултона и 20 фултонов: они позволяют отправлять минералы,
@@ -23,7 +23,7 @@ mining-voucher-resonator-description =
 mining-voucher-survival-name = Набор «Выживание»
 
 mining-voucher-survival-description =
-    В комплекте имплантер лаваландской «предсмертной хрипоты» и запасная капсула-укрытие
+    В комплекте имплантер «Предсмертный хрип» для Лаваленда и запасная капсула-укрытие
     к нему. Сегодня вы точно не умрёте!
 
 mining-voucher-minebot-name = Набор «Минибот»
@@ -41,4 +41,4 @@ mining-voucher-combat-description =
 mining-voucher-medical-name = Набор «Медицина»
 
 mining-voucher-medical-description =
-    В комплекте 1 медицинский набор для ушибов и ожогов соответственно и медипен выживания к нему.
+    В комплекте 1 медицинский набор для механических повреждений и ожогов соответственно и медипен выживания к нему.

@@ -29,25 +29,25 @@ lavaland-ruin-station = Разрушенная исследовательска�
 
 lavaland-ruin-big-shuttle = Огромный разрушенный шаттл
 
-lavaland-ruin-biodome = Биокупол
+lavaland-ruin-biodome = Биодом
 
 lavaland-ruin-syndicate = База Синдиката
 
-lavaland-ruin-hierophant = Межмерный сигнал
+lavaland-ruin-hierophant = Межпространственный сигнал
 
 lavaland-ruin-abductor = Инопланетный сигнал
 
 lavaland-ruin-cult = Космический сигнал
 
-lavaland-ruin-flesh = Плотяная пещера
+lavaland-ruin-flesh = Мясная пещера
 
-lavaland-ruin-flora = Флористическая пещера
+lavaland-ruin-flora = Растительная пещера
 
 lavaland-ruin-ice = Ледяная пещера
 
 lavaland-ruin-rock = Каменная пещера
 
-lavaland-ruin-slime = Слаймовая пещера
+lavaland-ruin-slime = Слизевая пещера
 
 lavaland-ruin-hunt = Дом охотника
 
@@ -55,7 +55,7 @@ lavaland-ruin-stash = Тайник
 
 lavaland-ruin-cargo2 = Обломки грузового отсека
 
-lavaland-ruin-murder = Пещера убийцы
+lavaland-ruin-murder = Пещера убийств
 
 lavaland-ruin-crash = Крушение спасательной капсулы
 

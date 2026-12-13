@@ -2,7 +2,7 @@ entity-effect-popup-crucified = {CAPITALIZE($entity)} распят!
 
 entity-effect-popup-mothmaggot-matured = {CAPITALIZE(THE($entity))} резко меняется и преображается!
 
-entity-effect-popup-mothmaggot-maturing = Через {$delay} секунд вы превратитесь в мотылькового таракана...
+entity-effect-popup-mothmaggot-maturing = Через {$delay} секунд вы превратитесь в таракамоль...
 
 entity-effect-popup-make-felinid = {CAPITALIZE($entity)} превращается в отвратительного фелинида!
 

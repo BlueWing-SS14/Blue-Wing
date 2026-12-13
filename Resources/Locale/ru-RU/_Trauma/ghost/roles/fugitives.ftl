@@ -18,6 +18,6 @@ ghost-role-information-bounty-hunter-rules = Вы — [color={role-type-team-ant
 
 ghost-role-information-fugitive-name = Беглец
 
-ghost-role-information-fugitive-description = Вы — сбежавший каторжник. Ваше прошлое наконец догнало вас, но вы не позволите себя поймать. Не сегодня.
+ghost-role-information-fugitive-description = Вы — беглый заключённый. Ваше прошлое наконец догнало вас, но вы не позволите себя поймать. Не сегодня.
 
 ghost-role-information-fugitive-rules = Вы — [color={role-type-team-antagonist-color}][bold]{role-type-solo-antagonist-name}[/bold][/color]. Старайтесь затаиться, а не вступать в прямое столкновение с охотниками или службой безопасности.

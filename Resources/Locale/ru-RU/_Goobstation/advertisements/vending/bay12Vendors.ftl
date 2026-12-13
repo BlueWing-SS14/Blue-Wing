@@ -10,7 +10,7 @@ advertisement-weebvend-1 = Конничива, гайдзин-сэмпай!
 
 advertisement-weebvend-2 = Заметь меня, сэмпай!
 
-advertisement-weebvend-3 = Какавай-дэс!
+advertisement-weebvend-3 = Кавайи-дэсу!
 
 advertisement-hotfood-1 = Берите свою чёрствую, крошащуюся еду здесь! Национальное блюдо Солнечной системы никогда не было таким вкусным!
 

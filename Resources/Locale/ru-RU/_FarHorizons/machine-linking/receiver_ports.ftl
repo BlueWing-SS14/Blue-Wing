@@ -2,9 +2,9 @@ signal-port-name-nuclear-reactor-data-receiver = Монитор реактора
 
 signal-port-description-nuclear-reactor-data-receiver = Получает данные о ядерном реакторе.
 
-signal-port-name-nuclear-reactor-control-rods = Введение управляющих стержней
+signal-port-name-nuclear-reactor-control-rods = Погружение управляющих стержней
 
-signal-port-description-nuclear-reactor-control-rods = Порт схемы, задающий целевое введение управляющих стержней в процентах (целое число).
+signal-port-description-nuclear-reactor-control-rods = Порт схемы, задающий целевую глубину погружения управляющих стержней в процентах (целое число).
 
 signal-port-name-gas-turbine-stator-load = Нагрузка статора
 

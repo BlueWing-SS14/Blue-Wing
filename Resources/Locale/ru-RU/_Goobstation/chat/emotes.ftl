@@ -12,7 +12,7 @@ emote-fart-ass-off = Вам нечем пукнуть!
 
 emote-fart-out-of-farts = У вас кончились пуки!
 
-emote-fart-super-fart = Вы (буквально) пукаете так, что поднимаете всё вокруг!
+emote-fart-super-fart = Вы (буквально) выпукиваете свою задницу!
 
 emote-fart-inhale-notice = Вы вдыхаете, заряжая супер-пук.
 

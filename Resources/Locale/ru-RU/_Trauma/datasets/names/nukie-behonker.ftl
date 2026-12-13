@@ -2,7 +2,7 @@ names-nukie-behonker-dataset-1 = Матерь-Хонка
 
 names-nukie-behonker-dataset-2 = Бозо
 
-names-nukie-behonker-dataset-3 = Пенниваз
+names-nukie-behonker-dataset-3 = Пеннивайз
 
 names-nukie-behonker-dataset-4 = Клувень
 

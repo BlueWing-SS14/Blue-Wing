@@ -2,7 +2,7 @@ cassette-repair-start = Вы начинаете наматывать плёнк�
 
 cassette-repair-finish = Вам удаётся намотать плёнку обратно в {THE($item)}.
 
-tape-cassette-position = Кассета примерно на [color=green]{$position}%[/color] пути.
+tape-cassette-position = Кассета прокручена примерно на [color=green]{$position}%[/color].
 
 tape-cassette-damaged = Кассета размоталась: почините её ручкой или отвёрткой.
 

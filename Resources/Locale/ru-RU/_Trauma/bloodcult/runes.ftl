@@ -1,4 +1,4 @@
-cult-rune-cant-draw = Нужен пол, на котором можно начертить!
+cult-rune-cant-draw = Рисовать можно только на полу!
 
 cult-rune-erased = Руна стёрта.
 
@@ -16,6 +16,6 @@ cult-rending-drawing-finished = Геометр Крови завершил на�
 
 cult-rending-already-summoning = Нельзя начать ритуал: он уже проводится.
 
-cult-rending-started = Геометр Крови начал ритуал измерного разрыва!
+cult-rending-started = Геометр Крови начал ритуал разрыва измерений!
 
 cult-rending-prevented = Кто-то остановил ритуал.

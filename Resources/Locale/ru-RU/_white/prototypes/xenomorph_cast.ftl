@@ -1,6 +1,6 @@
 xenomorph-caste-larva = Личинка
 
-xenomorph-caste-drone = Рабочий
+xenomorph-caste-drone = Дрон
 
 xenomorph-caste-hunter = Охотник
 

@@ -9,7 +9,7 @@ trauma-bag-access-slot = { $slot ->
 
 trauma-bag-access-popup = { $user } пытается открыть ваш слот «{ $slot }»!
 
-trauma-strip-jumpsuit-blocked = Сначала снимите с них верхнюю одежду!
+trauma-strip-jumpsuit-blocked = Сначала снимите верхнюю одежду!
 
 trauma-quickdraw-verb = Достать оружие
 

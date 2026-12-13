@@ -4,7 +4,7 @@ examine-name-selfaware = Это вы!
 
 examine-can-see = Глядя на {OBJECT($ent)}, вы видите:
 
-examine-can-see-nothing = {CAPITALIZE(SUBJECT($ent))} совершенно голый!
+examine-can-see-nothing = {CAPITALIZE(SUBJECT($ent))} совсем без одежды!
 
 examine-border-line = ═════════════════════
 
@@ -48,7 +48,7 @@ ears-examine = • {CAPITALIZE(POSS-ADJ($ent))} { $id ->
 jumpsuit-examine = • {CAPITALIZE(POSS-ADJ($ent))} { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} — {SUBJECT($ent)} в этом.
+} — одежда, которую носит {SUBJECT($ent)}.
 
 outer-examine = • {CAPITALIZE(POSS-ADJ($ent))} { $id ->
      [empty] [bold]{$item}[/bold]
@@ -84,39 +84,39 @@ id-card-examine-full = • ID {POSS-ADJ($wearer)}: [bold]{$nameAndJob}[/bold].
 
 examine-can-see-selfaware = Глядя на себя, вы видите:
 
-examine-can-see-nothing-selfaware = Вы совершенно голый!
+examine-can-see-nothing-selfaware = Вы совсем без одежды!
 
-id-examine-selfaware = • Ваш { $id ->
+id-examine-selfaware = • На поясе: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на поясе.
+    }.
 
-head-examine-selfaware = • Ваш { $id ->
+head-examine-selfaware = • На голове: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на голове.
+    }.
 
-eyes-examine-selfaware = • Ваши { $id ->
+eyes-examine-selfaware = • На глазах: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на глазах.
+    }.
 
-mask-examine-selfaware = • Ваш { $id ->
+mask-examine-selfaware = • На лице: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на лице.
+    }.
 
-neck-examine-selfaware = • Ваш { $id ->
+neck-examine-selfaware = • На шее: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на шее.
+    }.
 
-ears-examine-selfaware = • Ваши { $id ->
+ears-examine-selfaware = • На ушах: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на ушах.
+    }.
 
-jumpsuit-examine-selfaware = • Ваш { $id ->
+jumpsuit-examine-selfaware = • На теле: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
 }, который на вас надет.
@@ -124,32 +124,32 @@ jumpsuit-examine-selfaware = • Ваш { $id ->
 outer-examine-selfaware = • Ваша { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на теле.
+    }.
 
-suitstorage-examine-selfaware = • Ваш { $id ->
+suitstorage-examine-selfaware = • На плече: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на плече.
+    }.
 
-back-examine-selfaware = • Ваш { $id ->
+back-examine-selfaware = • На спине: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на спине.
+    }.
 
-gloves-examine-selfaware = • Ваши { $id ->
+gloves-examine-selfaware = • На руках: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на руках.
+    }.
 
-belt-examine-selfaware = • Ваш { $id ->
+belt-examine-selfaware = • На поясе: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на поясе.
+    }.
 
-shoes-examine-selfaware = • Ваша { $id ->
+shoes-examine-selfaware = • На ногах: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-} на ногах.
+    }.
 
 comp-hands-examine-empty-selfaware = Вы ничего не держите.
 

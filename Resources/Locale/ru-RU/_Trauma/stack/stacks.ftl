@@ -1,4 +1,4 @@
-stack-bracing = подпорки
+stack-bracing = распорки
 
 stack-brick = кирпич
 

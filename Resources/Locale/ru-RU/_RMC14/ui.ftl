@@ -24,7 +24,7 @@ rmc-ui-shoutout = Благодарность в конце раунда
 
 rmc-ui-shoutout-nt-title = Имя для благодарности Нанотрейзен в конце раунда.
 
-rmc-ui-shoutout-nt-description = Показывается в конце раунда в виде «Нанотрейзен финансируется: » и далее ваше имя.
+rmc-ui-shoutout-nt-description = Показывается в конце раунда в виде «Нанотрейзен финансируют: » и далее ваше имя.
 
 rmc-ui-shoutout-example = Пример:
 
@@ -38,7 +38,7 @@ rmc-ui-ghost-color = Цвет призрака
 
 rmc-ui-ghost-color-clear = Сбросить
 
-rmc-ui-shoutout-nt = [bold]Нанотрейзен финансируется: [color=green]{$name}[/color]![/bold]
+rmc-ui-shoutout-nt = [bold]Нанотрейзен финансируют: [color=green]{$name}[/color]![/bold]
 
 rmc-ui-discord = Discord
 
