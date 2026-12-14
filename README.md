@@ -1,4 +1,4 @@
-<p align="center"> <img alt="Blue Wing" width="750" height="600" src="https://github.com/BlueWing-SS14/Blue-Wing/blob/master/Resources/Textures/Logo/logo.png" /></p>
+<p align="center"> <img alt="Blue Wing" width="250" height="200" src="https://github.com/BlueWing-SS14/Blue-Wing/blob/master/Resources/Textures/Logo/logo.png" /></p>
 
 Это форк [SS14](https://github.com/space-wizards/space-station-14) и [Trauma Station](https://github.com/trauma-station/trauma-station) под названием Blue Wing.
 
