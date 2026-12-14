@@ -17,7 +17,6 @@ using Robust.Client.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
-using Robust.Shared.Timing;
 
 namespace Content.Trauma.Client.Viewcone;
 
@@ -29,13 +28,14 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEyeManager _eye = default!;
-    [Dependency] private IGameTiming _timing = default!;
+    // BW commented: [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IInputManager _input = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private ViewconeAngleSystem _angle = default!;
     [Dependency] private SpriteVisibilitySystem _spriteVis = default!;
+    [Dependency] private EntityQuery<EyeComponent> _eyeQuery = default!; // BW: eye query
     [Dependency] private EntityQuery<MouseRotatorComponent> _rotatorQuery = default!;
 
     private ViewconeConeOverlay _coneOverlay = default!;
@@ -50,6 +50,8 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     private bool _active;
     private bool _disabled;
 
+    public bool Active => _active && !_disabled; // BW: active state
+
     public override void Initialize()
     {
         base.Initialize();
@@ -58,13 +60,28 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
         _setAlphaOverlay = new();
 
         Subs.CVar(_cfg, TraumaCVars.VisionGrainScale, SetGrainScale, true);
+        Subs.CVar(_cfg, BWCVars.VisionDarknessScale, SetDarknessScale, true); // BW: darkness scale cvar
         Subs.CVar(_cfg, TraumaCVars.DisableVisionCones, SetConesDisabled, true);
         Subs.CVar(_cfg, CCVars.ReducedMotion, SetReducedMotion, true);
     }
 
+    // BW start: remove overlays on shutdown
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _overlay.RemoveOverlay<ViewconeConeOverlay>();
+        _overlay.RemoveOverlay<ViewconeSetAlphaOverlay>();
+    }
+    // BW end
+
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+
+        // BW start: inactive frame update
+        if (!Active)
+            return;
+        // BW end
 
         // the reason we use lerpingeye here in the query first is to
         // specifically check for eyes that we are actually rendering (lerpingeye already handles this sort of
@@ -132,6 +149,13 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
             _coneOverlay.GrainScale = scale;
     }
 
+    // BW start: darkness scale setter
+    private void SetDarknessScale(float scale)
+    {
+        _coneOverlay.DarknessScale = Math.Clamp(scale, 0f, 1f);
+    }
+    // BW end
+
     private void SetConesDisabled(bool disabled)
     {
         _disabled = disabled;
@@ -155,8 +179,13 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     /// <summary>
     /// Returns true if a point is inside the vision cone, using world positions.
     /// </summary>
-    public bool IsVisible(Entity<ViewconeComponent> ent, Vector2 eyePos, Vector2 pos)
+    public bool IsVisible(Entity<ViewconeComponent> ent, Vector2 eyePos, Vector2 pos, EyeComponent? eye = null) // BW: eye param
     {
+        // BW start: full vision shortcut
+        if (ent.Comp.CurrentConeAngle >= 360f)
+            return true;
+        // BW end
+
         var dist = pos - eyePos;
         var r = ent.Comp.ConeIgnoreRadius;
         var r2 = r * r;
@@ -164,6 +193,11 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
             return true; // within cone ignore radius so always visible regardless of angle
 
         var eyeRot = ent.Comp.ViewAngle;
+        // BW start: adjust eye rotation
+        if (_eyeQuery.Resolve(ent, ref eye, false))
+            eyeRot -= eye.Rotation;
+        // BW end
+
         var angleDist = Math.Abs(Angle.ShortestDistance(dist.ToWorldAngle(), eyeRot).Theta);
         return angleDist < MathHelper.DegreesToRadians(ent.Comp.CurrentConeAngle) * 0.5f;
     }
@@ -208,6 +242,11 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnShowPopupAttempt(Entity<ViewconeComponent> ent, ref ShowPopupAttemptEvent args)
     {
+        // BW start: skip popup inactive
+        if (!Active)
+            return;
+        // BW end
+
         args.Cancelled |= !IsVisible(ent, args.ViewerPos, args.WorldPos);
     }
 
@@ -220,10 +259,10 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 
     private void AddOverlays()
     {
+        _active = true; // BW: set active earlier
+
         if (_disabled)
             return;
-
-        _active = true;
 
         _overlay.AddOverlay(_coneOverlay);
         _overlay.AddOverlay(_setAlphaOverlay);
@@ -237,6 +276,14 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
         _overlay.RemoveOverlay(_coneOverlay);
         _overlay.RemoveOverlay(_setAlphaOverlay);
 
+        // BW start: extract reset occludables
+        _setAlphaOverlay.ResetState();
+        ResetOccludables();
+    }
+
+    public void ResetOccludables()
+    {
+        // BW end
         // hide memories and reset everythings opacity
         var query = EntityQueryEnumerator<ViewconeOccludableComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -244,7 +291,7 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
             if (comp.Memory is { } memory && !TerminatingOrDeleted(memory))
                 SetAlpha(memory, 0f);
 
-            SetAlpha(uid, 1f);
+            SetAlpha(uid, comp.Inverted ? 0f : 1f); // BW: respect inverted alpha
             RemCompDeferred<ViewconeOccludedComponent>(uid);
         }
     }

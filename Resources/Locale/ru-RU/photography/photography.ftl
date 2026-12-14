@@ -1,6 +1,6 @@
 # TODO: Make this a fluent function in RT
 photograph-name-text = Это фотография { PROPER($entity) ->
-    *[false] { INDEFINITE($entity) } { $entity }
+    *[false] { $entity }
     [true] { $entity }
 }.
 photograph-name-text-empty = Это фотография.

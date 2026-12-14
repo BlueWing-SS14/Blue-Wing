@@ -21,8 +21,8 @@ entity-effect-guidebook-spawn-entity =
         [1] Создаёт
         *[other] создать
     } { $amount ->
-        [1] { INDEFINITE($entname) } { $entname }
-        *[other] { $amount } { MAKEPLURAL($entname) }
+        [1] { $entname }
+        *[other] { $entname } ({ $amount } шт.)
     }
 
 entity-effect-guidebook-spawn-entity-table = { $chance ->
@@ -514,7 +514,7 @@ entity-effect-guidebook-area-reaction =
     { $chance ->
         [1] Вызывает
         *[other] вызвать
-    } реакцию дыма или пены на { NATURALFIXED($duration, 3) } { MANY("секунд", $duration) }
+    } реакцию дыма или пены на { NATURALFIXED($duration, 3) } сек.
 
 entity-effect-guidebook-add-to-solution-reaction =
     { $chance ->
