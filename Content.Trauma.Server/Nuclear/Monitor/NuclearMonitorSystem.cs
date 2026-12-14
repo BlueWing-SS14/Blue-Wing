@@ -43,6 +43,11 @@ public sealed partial class NuclearMonitorSystem : EntitySystem
         if (ent.Comp.Linked == null || args.Port != ent.Comp.LinkingPort)
             return;
 
+        // BW start
+        if (args.RemovedPortUid is { } source && ent.Comp.Linked != source)
+            return;
+        // BW end
+
         SetLinked(ent, null); // BW: reset monitor UI on disconnect
     }
 

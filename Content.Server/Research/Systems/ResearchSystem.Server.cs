@@ -29,7 +29,7 @@ public sealed partial class ResearchSystem
             return;
 
         var grid = args.Transform.GridUid;
-        if (TryComp(args.OldParent, out TransformComponent? oldParent) && oldParent.GridUid == grid)
+        if (grid.HasValue && TryComp(args.OldParent, out TransformComponent? oldParent) && oldParent.GridUid == grid)
             return;
 
         foreach (var client in ent.Comp.Clients.ToArray())

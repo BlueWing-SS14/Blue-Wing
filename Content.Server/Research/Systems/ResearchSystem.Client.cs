@@ -15,6 +15,7 @@ public sealed partial class ResearchSystem
         SubscribeLocalEvent<ResearchClientComponent, BoundUIOpenedEvent>(OnClientUIOpen);
         SubscribeLocalEvent<ResearchClientComponent, ConsoleServerSelectionMessage>(OnConsoleSelect);
         SubscribeLocalEvent<ResearchClientComponent, AnchorStateChangedEvent>(OnClientAnchorStateChanged);
+        SubscribeLocalEvent<ResearchClientComponent, EntParentChangedMessage>(OnClientParentChanged); // BW
 
         SubscribeLocalEvent<ResearchClientComponent, ResearchClientSyncMessage>(OnClientSyncMessage);
         SubscribeLocalEvent<ResearchClientComponent, ResearchClientServerSelectedMessage>(OnClientSelected);
@@ -92,6 +93,20 @@ public sealed partial class ResearchSystem
             UnregisterClient(ent, ent.Comp);
         }
     }
+
+    // BW start
+    private void OnClientParentChanged(Entity<ResearchClientComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (TerminatingOrDeleted(ent) || ent.Comp.Server is not { } server)
+            return;
+
+        var grid = args.Transform.GridUid;
+        if (grid.HasValue && TryComp(server, out TransformComponent? serverTransform) && serverTransform.GridUid == grid)
+            return;
+
+        UnregisterClient(ent, server, ent.Comp);
+    }
+    // BW end
 
     private void UpdateClientInterface(EntityUid uid, ResearchClientComponent? component = null)
     {
