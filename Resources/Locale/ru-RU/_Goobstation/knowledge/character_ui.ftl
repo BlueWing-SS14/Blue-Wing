@@ -6,8 +6,8 @@ ui-character-tab-knowledge = Знания
 
 ui-character-info-placeholder-text = У вас нет особых ролей
 
-ui-character-info-objectives-label = Задачи
+ui-character-info-objectives-label = Цели
 
-ui-character-info-no-profession = Без профессии
+ui-character-info-no-profession = Нет должности
 
 ui-character-knowledge-placeholder-text = У вас нет особых знаний

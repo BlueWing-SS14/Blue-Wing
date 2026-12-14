@@ -1,4 +1,4 @@
-ent-MobHumanGreyTide = Серый прилив
+ent-MobHumanGreyTide = Грейтайдер
     .desc = { ent-MobHuman.desc }
 ent-MobHumanTunnelClown = Туннельный клоун
     .desc = { ent-MobHuman.desc }

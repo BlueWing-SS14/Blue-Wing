@@ -542,7 +542,7 @@ accent-ohio-words-126 = (?:пун пун|пунпун|пун-пун)
 
 accent-ohio-words-replace-126 = обезьяна, зависимая от айпада
 
-accent-ohio-words-127 = (?:безопасность|охрана)
+accent-ohio-words-127 = (?:служба безопасности|охрана|сб)
 
 accent-ohio-words-replace-127 = отдел Карен
 

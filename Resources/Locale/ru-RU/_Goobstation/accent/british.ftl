@@ -20,7 +20,7 @@ accent-british-suffix-5 = , ты наглый прохвост
 
 accent-british-suffix-6 = , старина
 
-accent-british-words-1 = (?:охрана|безопасность|служба безопасности)
+accent-british-words-1 = (?:служба безопасности|охрана|сб)
 
 accent-british-words-replace-1 = бобби
 
@@ -208,7 +208,7 @@ accent-british-words-47 = инженер
 
 accent-british-words-replace-47 = прораб
 
-accent-british-words-48 = (?:главный инженер|главинж)
+accent-british-words-48 = (?:си|старший инженер|главный инженер|главинж)
 
 accent-british-words-replace-48 = главный прораб
 
@@ -264,7 +264,7 @@ accent-british-words-61 = (?:пнт|представитель нанотрей�
 
 accent-british-words-replace-61 = личный лакей Нанотрейзен
 
-accent-british-words-62 = (?:смотритель|надзиратель)
+accent-british-words-62 = (?:смотритель|варден|надзиратель)
 
 accent-british-words-replace-62 = тюремщик
 

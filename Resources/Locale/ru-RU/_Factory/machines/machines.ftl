@@ -22,7 +22,7 @@ signal-port-name-flush = Слив
 
 signal-port-description-flush = Порт сигнала, который переключает механизм слива мусороприёмника.
 
-signal-port-name-eject = Выброс
+signal-port-name-eject = Извлечь
 
 signal-port-description-eject = Порт сигнала для выброса содержимого мусороприёмника.
 

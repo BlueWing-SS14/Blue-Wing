@@ -98,7 +98,7 @@ accent-italian-words-25 = (?:сб|сек)
 
 accent-italian-words-replace-25 = полиция
 
-accent-italian-words-26 = (?:безопасность|охрана)
+accent-italian-words-26 = (?:служба безопасности|охрана|сб)
 
 accent-italian-words-replace-26 = полиция
 

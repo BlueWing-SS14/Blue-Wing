@@ -456,7 +456,7 @@ accent-medieval-words-94 = (?:км|квм)
 
 accent-medieval-words-replace-94 = гильдмейстер
 
-accent-medieval-words-95 = (?:квартирмейстер|квартмастер|завхоз)
+accent-medieval-words-95 = (?:км|кма|квартирмейстер|квартмастер|завхоз)
 
 accent-medieval-words-replace-95 = гильдмейстер
 
@@ -468,7 +468,7 @@ accent-medieval-words-97 = атс
 
 accent-medieval-words-replace-97 = торжище
 
-accent-medieval-words-98 = (?:служба безопасности|безопасность|охрана)
+accent-medieval-words-98 = (?:служба безопасности|охрана|сб)
 
 accent-medieval-words-replace-98 = стражники
 
@@ -728,7 +728,7 @@ accent-medieval-words-163 = (?:главинж|гл\. инженер)
 
 accent-medieval-words-replace-163 = Верховный чародей
 
-accent-medieval-words-164 = (?:главный инженер|старший инженер)
+accent-medieval-words-164 = (?:си|старший инженер|главный инженер)
 
 accent-medieval-words-replace-164 = Верховный чародей
 

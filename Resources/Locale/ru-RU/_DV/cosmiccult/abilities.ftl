@@ -40,7 +40,7 @@ cosmicability-chantry-spawn-error-station = Недопустимое место!
 
 cosmicability-chantry-active = Нельзя начать ритуал часовни, пока другой уже активен!
 
-cosmicability-ingress-bolted = Засовы шлюза не дают взломать его силой!
+cosmicability-ingress-bolted = Шлюз на болтах. Силой его не открыть!
 
 cosmicability-ingress-not-empowered-door = Чтобы открыть запертые двери, нужно быть усиленным!
 

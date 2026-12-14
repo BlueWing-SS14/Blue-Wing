@@ -166,7 +166,7 @@ accent-caveman-words-24 = (?:наука|науки|науку|науке)
 
 accent-caveman-words-replace-24 = думающее племя
 
-accent-caveman-words-25 = (?:безопасность|безопасности|охрана|охраны)
+accent-caveman-words-25 = (?:служба безопасности|службы безопасности|охрана|охраны|сб)
 
 accent-caveman-words-replace-25 = племя охотников
 
@@ -270,7 +270,7 @@ accent-caveman-words-50 = (?:капитан|капитана)
 
 accent-caveman-words-replace-50 = вождь пещеры
 
-accent-caveman-words-51 = (?:старший инженер|главный инженер|главинж)
+accent-caveman-words-51 = (?:си|старший инженер|главный инженер|главинж)
 
 accent-caveman-words-replace-51 = вождь племени делателей пещер
 
@@ -278,7 +278,7 @@ accent-caveman-words-52 = (?:главный революционер|хедре�
 
 accent-caveman-words-replace-52 = вождь красного племени
 
-accent-caveman-words-53 = (?:гмв|смо|главврач|главный врач)
+accent-caveman-words-53 = (?:гв|гмв|смо|главврач|главный врач)
 
 accent-caveman-words-replace-53 = вождь племени шаманов
 
@@ -334,7 +334,7 @@ accent-caveman-words-66 = (?:гсб|нсб|глава сб)
 
 accent-caveman-words-replace-66 = большой злюка
 
-accent-caveman-words-67 = (?:начальник службы безопасности|глава службы безопасности|глава охраны)
+accent-caveman-words-67 = (?:гсб|глава службы безопасности|глава охраны)
 
 accent-caveman-words-replace-67 = большой охотник
 
@@ -778,7 +778,7 @@ accent-caveman-words-177 = (?:офицер|офицера|офицеры)
 
 accent-caveman-words-replace-177 = охотник
 
-accent-caveman-words-178 = (?:смотритель|смотрителя)
+accent-caveman-words-178 = (?:смотритель|смотрителя|варден|вардена)
 
 accent-caveman-words-replace-178 = начальник клетки
 
@@ -794,7 +794,7 @@ accent-caveman-words-181 = (?:км|квм|квартмастер)
 
 accent-caveman-words-replace-181 = вождь торговли
 
-accent-caveman-words-182 = (?:квартирмейстер|квартирмейстера|завхоз)
+accent-caveman-words-182 = (?:км|кма|квартирмейстер|квартирмейстера|завхоз)
 
 accent-caveman-words-replace-182 = вождь торговли
 
@@ -850,7 +850,7 @@ accent-caveman-words-195 = (?:шкаф|шкафа|шкафы|локер)
 
 accent-caveman-words-replace-195 = коробка
 
-accent-caveman-words-196 = (?:апц|апс)
+accent-caveman-words-196 = (?:лкп|апц|апс)
 
 accent-caveman-words-replace-196 = коробка искр
 

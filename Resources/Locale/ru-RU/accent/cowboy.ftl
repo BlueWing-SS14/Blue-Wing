@@ -19,10 +19,10 @@ accent-cowboy-replacement-6 = тварь божья
 accent-cowboy-words-7 = (?:животные|звери)
 accent-cowboy-replacement-7 = твари божьи
 
-accent-cowboy-words-8 = (?:арестовать|арестуй|арестую|задержать)
+accent-cowboy-words-8 = (?:арестовать|задержать)
 accent-cowboy-replacement-8 = заарканить
 
-accent-cowboy-words-9 = (?:арестован|арестована|арестованы|задержан|задержана)
+accent-cowboy-words-9 = (?:арестован|задержан)
 accent-cowboy-replacement-9 = заарканен
 
 accent-cowboy-words-10 = (?:бомба|бомбу|бомбы)
@@ -31,7 +31,7 @@ accent-cowboy-replacement-10 = динамит
 accent-cowboy-words-11 = (?:борг|борга|боргов)
 accent-cowboy-replacement-11 = жестяной человек
 
-accent-cowboy-words-12 = (?:пока(?=[.!?]|$)|покеда|бывай)
+accent-cowboy-words-12 = (?:пока(?=[,.!?]|$)|покеда|бывай)
 accent-cowboy-replacement-12 = бывай
 
 accent-cowboy-words-13 = (?:камера|камеру|камеры)
@@ -43,8 +43,8 @@ accent-cowboy-replacement-14 = кок
 accent-cowboy-words-15 = (?:кофе)
 accent-cowboy-replacement-15 = чёрная водица
 
-accent-cowboy-words-16 = (?:растерян|растеряна|растеряны|запутался|запуталась)
-accent-cowboy-replacement-16 = в тупик встал
+accent-cowboy-words-16 = (?:растерялся|растерялась|растерялись|запутался|запуталась|запутались)
+accent-cowboy-replacement-16 = хоть стой, хоть падай
 
 accent-cowboy-words-17 = (?:круто|классно|здорово)
 accent-cowboy-replacement-17 = лихо
@@ -52,10 +52,10 @@ accent-cowboy-replacement-17 = лихо
 accent-cowboy-words-18 = (?:труп|трупы)
 accent-cowboy-replacement-18 = падаль
 
-accent-cowboy-words-19 = (?:корова|коровы)
+accent-cowboy-words-19 = корова
 accent-cowboy-replacement-19 = бурёнка
 
-accent-cowboy-words-20 = (?:коров|коровам)
+accent-cowboy-words-20 = коровы
 accent-cowboy-replacement-20 = бурёнки
 
 accent-cowboy-words-21 = (?:псих|безумный|безумная|сумасшедший|сумасшедшая)
@@ -88,7 +88,7 @@ accent-cowboy-replacement-29 = партнёр
 accent-cowboy-words-30 = (?:до свидания|прощай|прощайте)
 accent-cowboy-replacement-30 = бывайте, ковбои
 
-accent-cowboy-words-31 = (?:грейтайд|серый прилив)
+accent-cowboy-words-31 = (?:грейтайд|тайд)
 accent-cowboy-replacement-31 = шушера
 
 accent-cowboy-words-32 = (?:грейтайдер|тайдер|ассистент)
@@ -223,7 +223,7 @@ accent-cowboy-replacement-74 = закон
 accent-cowboy-words-75 = (?:сб-шник|офицер|офицера)
 accent-cowboy-replacement-75 = шериф
 
-accent-cowboy-words-76 = (?:охрана|охраны|секьюрити|безопасность)
+accent-cowboy-words-76 = (?:служба безопасности|охрана|охраны|секьюрити|сб)
 accent-cowboy-replacement-76 = закон
 
 accent-cowboy-words-77 = (?:шитсек|мусора|мусор|менты|мент)

@@ -26,7 +26,7 @@ construction-graph-tag-templar-helmet = шлем тамплиера
 
 construction-graph-tag-blue = самодельный щит
 
-construction-graph-tag-budget-insuls = дешёвые изолированные перчатки
+construction-graph-tag-budget-insuls = бюджетные изольки
 
 construction-graph-tag-nun-hood = капюшон монахини
 

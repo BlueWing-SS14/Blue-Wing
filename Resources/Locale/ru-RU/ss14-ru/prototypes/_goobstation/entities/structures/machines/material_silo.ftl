@@ -1,2 +1,2 @@
-ent-MachineMasterMaterialSilo = главный материальный бункер
+ent-MachineMasterMaterialSilo = главный бункер материалов
     .desc = Главный бункер, распределяющий загруженные материалы по всем бункерам станции.

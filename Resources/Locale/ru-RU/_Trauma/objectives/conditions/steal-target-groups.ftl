@@ -3,7 +3,7 @@
 # Thief structures
 steal-target-groups-soda-dispenser = диспенсер газировки
 
-steal-target-groups-swat-gas-mask = противогаз SWAT
+steal-target-groups-swat-gas-mask = противогаз спецназа
 
 steal-target-groups-gorilla-gloves = перчатки гориллы
 

@@ -4,7 +4,7 @@ entity-condition-guidebook-inventory-nested = цель одета в предм�
 
 entity-condition-guidebook-inside-area = цель находится внутри зоны
 
-entity-condition-guidebook-has-marking = у цели есть маркинг «{$marking}»
+entity-condition-guidebook-has-marking = у цели есть отметина «{$marking}»
 
 entity-condition-guidebook-is-species = цель — {$species}
 
@@ -18,7 +18,7 @@ entity-condition-not-shadowling-or-thrall = цель — не тенелинг �
 
 entity-condition-guidebook-is-humanoid = цель — гуманоид
 
-entity-condition-guidebook-hypoport-target = цели можно передать гипопорт
+entity-condition-guidebook-hypoport-target = цели можно установить гипопорт
 
 entity-condition-guidebook-cybernetics-blacklist = не является кибернетической конечностью
 

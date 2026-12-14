@@ -125,9 +125,9 @@ ntr-executive-monitoring-name = Плата сервера мониторинга
 
 ntr-executive-monitoring-desc = Плата для систем мониторинга экипажа. Обращайтесь аккуратно: замена обходится дорого.
 
-ntr-executive-rnd-name = Плата сервера НИОКР
+ntr-executive-rnd-name = Плата сервера РнД
 
-ntr-executive-rnd-desc = После установки создаёт сервер НИОКР.
+ntr-executive-rnd-desc = Машинная плата для сборки сервера РнД.
 
 ntr-executive-comms-name = Плата консоли связи
 

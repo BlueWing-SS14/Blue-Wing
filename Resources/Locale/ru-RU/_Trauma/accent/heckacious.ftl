@@ -68,7 +68,7 @@ accent-heckacious-words-replace-17 = подымить
 
 accent-heckacious-words-18 = (?:врать|лгать|вру|врёшь)
 
-accent-heckacious-words-replace-18 = лежать
+accent-heckacious-words-replace-18 = брехать
 
 accent-heckacious-words-19 = ах
 

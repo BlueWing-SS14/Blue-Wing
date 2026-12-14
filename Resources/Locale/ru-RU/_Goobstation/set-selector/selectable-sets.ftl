@@ -1,11 +1,11 @@
-selectable-set-thief-anatomy-name = Набор «Анатомия»
+selectable-set-thief-anatomy-name = Набор анатома
 
 selectable-set-thief-anatomy-description =
     Вы достигли пика физической формы... с небольшой помощью.
     В комплекте: имплантер хранилища, имплантер ДНК-перемешивателя, леденец,
     флакон эфедрина, шприц, пустой шейкер и омега-мыло.
 
-selectable-set-thief-breacher-name = Набор «Взломщик»
+selectable-set-thief-breacher-name = Набор взломщика
 
 selectable-set-thief-breacher-description =
     Что за звук? Это парочка С-4 стучится к ним в дверь.
@@ -21,7 +21,7 @@ selectable-set-thief-chameleon-description =
     проектор хамелеона и ID агента.
     Маскируйтесь под кого угодно и что угодно.
 
-selectable-set-thief-syndie-name = Набор «Синди»
+selectable-set-thief-syndie-name = Набор Синдиката
 
 selectable-set-thief-syndie-description =
     Безделушки из отвергнутого прошлого или украденные у небрежного агента?
@@ -37,7 +37,7 @@ selectable-set-thief-sleeper-description =
     В комплекте: баллон усыпляющего оксида азота, две бутылки ноктюрина,
     шприцемёт, пустой шприц и гипоручка.
 
-selectable-set-thief-communicator-name = Набор «Коммуникатор»
+selectable-set-thief-communicator-name = Набор переговорщика
 
 selectable-set-thief-communicator-description =
     Деньги — это власть, а секреты — это деньги. Используйте свой язык
@@ -46,7 +46,7 @@ selectable-set-thief-communicator-description =
     маска голосового хамелеона, бинарный имплантер
     и 20 тысяч спесо в портфеле.
 
-selectable-set-thief-smuggler-name = Набор «Контрабандист»
+selectable-set-thief-smuggler-name = Набор контрабандиста
 
 selectable-set-thief-smuggler-description =
     Всем ворам нужно место, где в темноте прятать добычу.
@@ -143,7 +143,7 @@ selectable-set-syndicate-builder-name = Набор «Строитель»
 
 selectable-set-syndicate-builder-description =
     Ломать забавнее, чем строить. Но строить эффективнее.
-    В комплекте: 2 одноразовые баллистические турели, флатпак добытчика телекристаллов,
+    В комплекте: 2 одноразовые баллистические турели, упаковка добытчика телекристаллов,
     инструменты и материалы для начала, а также шифровальный ключ Синдиката.
 
 selectable-set-ert-ballistic-name = Баллистический набор
