@@ -1,0 +1,9 @@
+ent-DoorElectronicsRevolutionary = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Революционер, заблокирован
+ent-DoorElectronicsGenetics = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Генетика, заблокирован
+ent-DoorElectronicsLibrary = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Библиотека, заблокирован

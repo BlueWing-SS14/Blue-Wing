@@ -1,5 +1,7 @@
-ent-JawsOfLife = челюсти жизни
-    .desc = Набор челюстей жизни, скомпонованных при помощи магии науки.
+ent-JawsOfLifeBase = челюсти жизни
+    .desc = Набор челюстей жизни, сжатый магией науки.
+ent-JawsOfLife = { ent-JawsOfLifeBase }
+    .desc = { ent-JawsOfLifeBase.desc }
 ent-SyndicateJawsOfLife = челюсти смерти синдиката
     .desc = Используется для проникновения в охраняемые зоны и других противоправных действий.
 ent-XenoborgJawsOfLife = челюсти смерти ксеноборга

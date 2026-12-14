@@ -1,0 +1,16 @@
+ent-BaseModsuitPieceERTChaplain = { "" }
+    .desc = { "" }
+ent-ClothingModsuitInquisitory = блок управления инквизиторским модсьютом
+    .desc = Главный контроллер инквизиторского модсьюта.
+    .suffix = { ent-BaseModsuitERT.suffix }
+ent-ClothingModsuitGauntletsInquisitory = перчатки инквизиторского модсьюта
+    .desc = Пара перчаток для инквизиторского модсьюта.
+ent-ClothingModsuitHelmetInquisitory = шлем инквизиторского модсьюта
+    .desc = Современный шлем, разработанный Нанотрейзен для инквизиторского модсьюта. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateInquisitory = нагрудник инквизиторского модсьюта
+    .desc = Современный нагрудник, разработанный Нанотрейзен для инквизиторского модсьюта. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsInquisitory = ботинки инквизиторского модсьюта
+    .desc = Современные магнитные ботинки для инквизиторского модсьюта.
+ent-SuitStorageInquisitory = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Инквизиторский модсьют

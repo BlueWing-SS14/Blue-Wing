@@ -6,13 +6,13 @@ lathe-category-mechs-hamptr = H.A.M.P.T.R.
 
 lathe-category-mechs-ripley = Ripley
 
-lathe-category-mechs-ripleymkii = Ripley MK-II
+lathe-category-mechs-ripleymkii = Рипли МК-II
 
-lathe-category-mechs-clarke = Clarke
+lathe-category-mechs-clarke = «Кларк»
 
-lathe-category-mechs-gygax = Gygax
+lathe-category-mechs-gygax = «Гигакс»
 
-lathe-category-mechs-durand = Durand
+lathe-category-mechs-durand = «Дюранд»
 
 lathe-category-mechs-equipment = Оборудование для мехов
 

@@ -1,0 +1,9 @@
+ent-MaterialCosmicCultEntropy = частица энтропии
+    .desc = Затвердевшая частица энтропийной сущности. Онемляет на ощупь.
+    .suffix = 20
+ent-MaterialCosmicCultEntropy1 = { ent-MaterialCosmicCultEntropy }
+    .desc = { ent-MaterialCosmicCultEntropy.desc }
+    .suffix = 1
+ent-MaterialCosmicCultEntropy10 = { ent-MaterialCosmicCultEntropy }
+    .desc = { ent-MaterialCosmicCultEntropy.desc }
+    .suffix = 10

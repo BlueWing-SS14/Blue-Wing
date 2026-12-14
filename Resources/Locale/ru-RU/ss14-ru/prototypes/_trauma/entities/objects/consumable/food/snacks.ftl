@@ -1,0 +1,8 @@
+ent-FoodSnackBase = { ent-FoodSnackHealthyBase }
+    .desc = { ent-FoodSnackHealthyBase.desc }
+ent-FoodSnackChocolateOrganic = органический шоколадный батончик
+    .desc = В Европе вкуснее, но для вас сойдёт.
+ent-FoodSnackChocolateBarOrganic = органический шоколадный батончик
+    .desc = В Европе вкуснее, но для вас сойдёт.
+ent-FoodSnackPopcornOrganic = органический попкорн
+    .desc = Выращен каким-то придурком на космической станции, лопнут каким-то придурком на космической станции.

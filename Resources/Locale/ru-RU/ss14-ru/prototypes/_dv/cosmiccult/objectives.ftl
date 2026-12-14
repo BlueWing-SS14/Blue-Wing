@@ -1,0 +1,16 @@
+ent-BaseCosmicCultObjective = { ent-BaseObjective }
+    .desc = { ent-BaseObjective.desc }
+ent-BaseCosmicColossusObjective = { ent-BaseObjective }
+    .desc = { ent-BaseObjective.desc }
+ent-CosmicEntropyObjective = { ent-BaseCosmicCultObjective }
+    .desc = { ent-BaseCosmicCultObjective.desc }
+ent-CosmicMonumentObjective = { ent-BaseCosmicCultObjective }
+    .desc = { ent-BaseCosmicCultObjective.desc }
+ent-CosmicFinalityObjective = { ent-BaseCosmicCultObjective }
+    .desc = { ent-BaseCosmicCultObjective.desc }
+ent-ColossusSurviveObjective = ПРЕБУДЬ
+    .desc = Пребудь до конца всех вещей.
+ent-ColossusEffigyObjective = ПРИЗОВИ
+    .desc = Призови Истукана Энтропии.
+ent-ColossusFinalityObjective = { ent-BaseCosmicColossusObjective }
+    .desc = { ent-BaseCosmicColossusObjective.desc }

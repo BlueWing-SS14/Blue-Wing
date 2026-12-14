@@ -1,0 +1,15 @@
+ent-CrateUraniumFuelRod = ящик с урановыми топливными стержнями
+    .desc = 4 урановых топливных стержня для заправки ядерного реактора и производства плутония.
+    .suffix = { ent-CrateEngineeringSecure.suffix }
+ent-CrateCerenkiteFuelRod = ящик с церенкитовыми топливными стержнями
+    .desc = 4 церенкитовых топливных стержня для заправки ядерного реактора.
+    .suffix = { ent-CrateEngineeringSecure.suffix }
+ent-CrateBohrumReflector = ящик со стержнями-отражателями нейтронов
+    .desc = 4 борумовых отражателя нейтронов для ядерного реактора.
+    .suffix = { ent-CrateEngineeringSecure.suffix }
+ent-CrateSteelGasChannel = ящик со стержнями газовых каналов
+    .desc = 4 стальных стержня газовых каналов для ядерного реактора.
+    .suffix = { ent-CrateEngineeringSecure.suffix }
+ent-CrateSteelHeatExhanger = ящик с теплообменными стержнями
+    .desc = 4 стальных теплообменных стержня для ядерного реактора.
+    .suffix = { ent-CrateEngineeringSecure.suffix }

@@ -1,5 +1,3 @@
-ent-ClothingEyesGlassesBase = { ent-BaseScrewingRefinable }
-    .desc = { ent-BaseScrewingRefinable.desc }
 ent-ClothingEyesGlassesGar = мужицкие очки
     .desc = Совершать невозможное и раздавать пинки здравому смыслу!
 ent-ClothingEyesGlassesGarOrange = оранжевые мужицкие очки
@@ -34,3 +32,5 @@ ent-ClothingEyesVisorNinja = очки ниндзя
     .desc = Усовершенствованные очки, защищающие глаза ниндзя от вспышек света.
 ent-ClothingEyesGlassesNoir = нуар-тек очки
     .desc = Пара очков, имитирующий восприятие мира до изобретения цветов.
+ent-ClothingEyesGlassesBase = { ent-BaseScrewingRefinable }
+    .desc = { ent-BaseScrewingRefinable.desc }

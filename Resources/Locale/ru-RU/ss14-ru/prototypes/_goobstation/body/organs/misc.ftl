@@ -1,0 +1,12 @@
+ent-OrganSyndicateHeart = { ent-OrganHumanHeart }
+    .desc = { ent-OrganHumanHeart.desc }
+    .suffix = { ent-OrganHumanHeart.suffix }
+ent-OrganHeartSandevistan = Сандевистан
+    .desc = Нелегальная киберимпланта, заменяющая сердце владельца и позволяющая сильно повысить скорость ценой выносливости.
+    .suffix = { ent-OrganSyndicateHeart.suffix }
+ent-SyndicateBerserkerHeart = сердце берсерка
+    .desc = Боевое циркуляторное ядро нового поколения, позволяющее войти в состояние берсерка, на короткое время сильно повышая скорость и рефлексы ценой выносливости и части болевого порога. Крайне нелегально.
+    .suffix = { ent-OrganSyndicateHeart.suffix }
+ent-SyndicateJumpstarterHeart = сердце-стартер
+    .desc = Боевое циркуляторное ядро нового поколения, вводящее в кровь владельца большую дозу омнизина при критических ранах и спасающее от смерти. Крайне нелегально.
+    .suffix = { ent-OrganSyndicateHeart.suffix }

@@ -1,0 +1,10 @@
+ent-BaseMindRoleBloodCult = { ent-BaseMindRoleAntag }
+    .desc = { ent-BaseMindRoleAntag.desc }
+ent-MindRoleBloodCultist = Роль кровавого культиста
+    .desc = { ent-BaseMindRoleBloodCult.desc }
+ent-MindRoleBloodCultLeader = Роль лидера кровавого культа
+    .desc = { ent-MindRoleBloodCultist.desc }
+ent-MindRoleBloodCultConstruct = Роль конструкта кровавого культа
+    .desc = { ent-BaseMindRoleBloodCult.desc }
+ent-MindRolePurifiedConstruct = Роль очищенного конструкта
+    .desc = { ent-BaseMindRole.desc }

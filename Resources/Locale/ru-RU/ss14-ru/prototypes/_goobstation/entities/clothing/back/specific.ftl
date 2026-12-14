@@ -1,0 +1,14 @@
+ent-ClothingBackpackStasisBattery = стазисное хранилище
+    .desc = Накапливает энергию, чтобы заморозить поток времени и исказить пространство внутри для большей вместимости.
+ent-ClothingBackpackStasisBatteryUnremoveable = { ent-ClothingBackpackStasisBattery }
+    .desc = { ent-ClothingBackpackStasisBattery.desc }
+    .suffix = Несъёмный
+ent-ClothingBackpackStasisBatteryUnremoveableFilled = { ent-ClothingBackpackStasisBatteryUnremoveable }
+    .desc = { ent-ClothingBackpackStasisBatteryUnremoveable.desc }
+    .suffix = Заполнен, несъёмный
+ent-ClothingBackpackDuffelGman = странный вещмешок
+    .desc = Странная несъёмная сумка, способная вместить абсурдное количество предметов. Кажется, невидима невооружённым глазом.
+ent-ClothingBackpackLMGBattery = блок питания энергетического ЛПК
+    .desc = Принимает специализированные автомобильные аккумуляторы для питания энергетического ЛПК.
+ent-ClothingBackpackFirefighterTank = водяной ранец пожарного
+    .desc = Охлаждаемый водяной ранец, переключающийся между запуском АТМОС-смолы и работой в качестве огнетушителя высокого давления.

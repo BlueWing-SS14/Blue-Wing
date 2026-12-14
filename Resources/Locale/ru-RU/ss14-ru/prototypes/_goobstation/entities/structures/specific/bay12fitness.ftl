@@ -1,0 +1,17 @@
+ent-FitnessWeightsBench1 = скамья для жима
+    .desc = { ent-SeatBase.desc }
+ent-FitnessWeightLifter = штанга
+    .desc = { ent-FitnessWeightsBench1.desc }
+ent-FitnessPunchingBagBopClown = боксёрская груша-клоун
+    .desc = Тренировочная груша с нарисованным клоуном.
+ent-FitnessPunchingBag = боксёрская груша
+    .desc = Тренировочная груша.
+ent-FitnessPunchingBagCaptain = { ent-FitnessPunchingBag }
+    .desc = Тренировочная груша с нарисованным капитаном.
+    .suffix = капитан
+ent-FitnessPunchingBagSyndicate = { ent-FitnessPunchingBag }
+    .desc = Тренировочная груша с нарисованным агентом Синдиката.
+    .suffix = синдикат
+ent-FitnessPunchingBagWizard = { ent-FitnessPunchingBag }
+    .desc = Тренировочная груша с нарисованным волшебником.
+    .suffix = волшебник

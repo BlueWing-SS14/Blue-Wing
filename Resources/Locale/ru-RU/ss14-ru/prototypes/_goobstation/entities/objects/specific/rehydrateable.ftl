@@ -1,0 +1,16 @@
+ent-HumanCube = куб человека
+    .desc = { ent-MonkeyCube.desc }
+ent-DionaCube = куб дионы
+    .desc = { ent-MonkeyCube.desc }
+ent-GingerbreadCube = куб пряничного человечка
+    .desc = { ent-MonkeyCube.desc }
+ent-MothCube = куб мотылька
+    .desc = { ent-MonkeyCube.desc }
+ent-DwarfCube = куб гнома
+    .desc = { ent-MonkeyCube.desc }
+ent-ReptilianCube = куб рептилоида
+    .desc = { ent-MonkeyCube.desc }
+ent-SlimePersonCube = куб слаймолюда
+    .desc = { ent-MonkeyCube.desc }
+ent-VoxCube = куб вокса
+    .desc = { ent-MonkeyCube.desc }

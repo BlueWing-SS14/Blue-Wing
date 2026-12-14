@@ -1,0 +1,11 @@
+ent-BaseMagazineGaussgun = гауссовый магазин
+    .desc = 15-зарядный магазин для гауссовых пушек, может содержать разные типы боеприпасов.
+    .suffix = Полный
+ent-MagazineGaussgun = { ent-BaseMagazineGaussgun }
+    .desc = { ent-BaseMagazineGaussgun.desc }
+    .suffix = Пустой
+ent-MagazineGaussgunImprov = самодельный гауссовый магазин
+    .desc = Низкокачественный магазин для гауссовых пушек, в крайнем случае сработает.
+    .suffix = Пустой
+ent-CraftingGaussMagazineImprov = недоделанный самодельный магазин
+    .desc = Недоделанный магазин для гауссового оружия.

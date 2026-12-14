@@ -1,0 +1,9 @@
+ent-MobNanites = нанитный рой
+    .desc = Рой злых нанитов.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
+ent-MobGunbotBase = ганбот
+    .desc = Охранный робот, что-то в нём не так.
+ent-GunBot = ганбот
+    .desc = { ent-MobGunbotBase.desc }
+ent-NukeBot = ганбот Синдиката
+    .desc = Старая модель штурмового борга Синдиката, специализирующаяся на ближнем бою.

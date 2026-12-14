@@ -1,0 +1,17 @@
+ent-AppearanceGoliath = внешность голиафа
+    .desc = { ent-BaseMobBody.desc }
+ent-OrganGoliath = { ent-OrganBaseFleshy }
+    .desc = { ent-OrganBaseFleshy.desc }
+    .suffix = голиаф
+ent-OrganGoliathExternal = { ent-OrganGoliath }
+    .desc = { ent-OrganGoliath.desc }
+    .suffix = { ent-OrganGoliath.suffix }
+ent-OrganGoliathInternal = { ent-OrganGoliath }
+    .desc = { ent-OrganGoliath.desc }
+    .suffix = { ent-OrganGoliath.suffix }
+ent-OrganGoliathTorso = { ent-OrganBaseTorso }
+    .desc = { ent-OrganBaseTorso.desc }
+    .suffix = { ent-OrganGoliathExternal.suffix }
+ent-OrganGoliathHeart = сердце голиафа
+    .desc = { ent-OrganAnimalHeart.desc }
+    .suffix = { ent-OrganAnimalHeart.suffix }

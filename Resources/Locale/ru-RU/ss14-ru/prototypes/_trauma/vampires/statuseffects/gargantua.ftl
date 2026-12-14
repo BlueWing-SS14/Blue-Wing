@@ -1,0 +1,10 @@
+ent-BloodSwellStatusEffect = кровавое набухание
+    .desc = { ent-StaminaModifierStatusEffect.desc }
+ent-BloodSwellStatusEffectII = кровавое набухание II
+    .desc = { ent-BloodSwellStatusEffect.desc }
+ent-StatusEffectBloodRush = кровавый рывок
+    .desc = { ent-StatusEffectSpeed.desc }
+ent-StatusEffectOverwhelmingForce = подавляющая сила
+    .desc = { ent-MobStatusEffectBase.desc }
+ent-StatusEffectVampireGladiator = вампир-гладиатор
+    .desc = { ent-MobStatusEffectBase.desc }

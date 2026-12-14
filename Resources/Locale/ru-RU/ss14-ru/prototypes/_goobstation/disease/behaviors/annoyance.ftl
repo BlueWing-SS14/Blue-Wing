@@ -1,0 +1,16 @@
+ent-DiseaseBehaviorVomit = { ent-DiseaseBehaviorVomitNoSpread }
+    .desc = { ent-DiseaseBehaviorVomitNoSpread.desc }
+ent-DiseaseBehaviorVomitNoSpread = Рвота
+    .desc = Вызывает периодическую рвоту.
+ent-DiseaseBehaviorFeelUnwell = Недомогание
+    .desc = Вызывает чувство недомогания.
+ent-DiseaseBehaviorHeadache = Головная боль
+    .desc = Вызывает головные боли, которые могут затруднять работу.
+ent-DiseaseBehaviorGravitosisA = Гравитоз А
+    .desc = Редкий и экзотический симптом болезни, из-за которого предметы кружатся вокруг вас.
+ent-DiseaseBehaviorGravitosisB = Гравитоз Б
+    .desc = Редкий и экзотический симптом болезни, из-за которого предметы притягиваются к вам.
+ent-DiseaseBehaviorGravitosisC = Гравитоз В
+    .desc = Редкий и экзотический симптом болезни, из-за которого предметы отталкиваются от вас.
+ent-DiseaseBehaviorOwO = УвУфикация
+    .desc = Редкий и экзотический симптом болезни, из-за которого вы начинаете издавать звуки, как кошка.

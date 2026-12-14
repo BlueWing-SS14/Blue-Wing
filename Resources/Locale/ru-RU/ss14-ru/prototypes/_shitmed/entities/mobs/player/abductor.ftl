@@ -1,0 +1,16 @@
+ent-MobAbductorAntag = { ent-MobAbductor }
+    .desc = { ent-MobAbductor.desc }
+ent-MobLoneAbductor = одинокий похититель
+    .desc = { ent-MobAbductorAntag.desc }
+ent-MobAbductorScientist = учёный-похититель
+    .desc = { ent-MobAbductorAntag.desc }
+ent-MobAbductorAgent = агент-похититель
+    .desc = { ent-MobAbductorAntag.desc }
+ent-SpawnPointAbductor = точка появления похитителя
+    .desc = { ent-MarkerBase.desc }
+ent-LoneAbductorSpawner = { ent-BaseAntagSpawner }
+    .desc = { ent-BaseAntagSpawner.desc }
+ent-AbductorAgentSpawner = { ent-BaseAntagSpawner }
+    .desc = { ent-BaseAntagSpawner.desc }
+ent-AbductorScientistSpawner = { ent-BaseAntagSpawner }
+    .desc = { ent-BaseAntagSpawner.desc }

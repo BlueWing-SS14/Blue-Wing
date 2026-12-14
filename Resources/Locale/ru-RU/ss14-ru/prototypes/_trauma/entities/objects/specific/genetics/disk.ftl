@@ -1,0 +1,9 @@
+ent-GeneticsDisk = генетический диск
+    .desc = Накопительный диск, способный кодировать одну мутацию для использования в консоли генетики. Не подвергать микроволновому излучению.
+    .suffix = Пустой
+ent-GeneticsDiskUnstableDna = { ent-GeneticsDisk }
+    .desc = { ent-GeneticsDisk.desc }
+    .suffix = Нестабильная ДНК
+ent-GeneticsDiskMouse = { ent-GeneticsDisk }
+    .desc = { ent-GeneticsDisk.desc }
+    .suffix = Мышь

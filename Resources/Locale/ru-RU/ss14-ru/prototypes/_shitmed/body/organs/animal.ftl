@@ -1,0 +1,15 @@
+ent-OrganAnimalBrain = { ent-OrganBaseBrain }
+    .desc = { ent-OrganBaseBrain.desc }
+    .suffix = { ent-OrganAnimalInternal.suffix }
+ent-OrganAnimalEyes = { ent-OrganBaseEyes }
+    .desc = { ent-OrganBaseEyes.desc }
+    .suffix = { ent-OrganAnimalInternal.suffix }
+ent-OrganAnimalTongue = { ent-OrganBaseTongue }
+    .desc = { ent-OrganBaseTongue.desc }
+    .suffix = { ent-OrganAnimalInternal.suffix }
+ent-OrganAnimalEars = { ent-OrganBaseEars }
+    .desc = { ent-OrganBaseEars.desc }
+    .suffix = { ent-OrganAnimalInternal.suffix }
+ent-OrganAnimalAppendix = { ent-OrganBaseAppendix }
+    .desc = { ent-OrganBaseAppendix.desc }
+    .suffix = { ent-OrganAnimalInternal.suffix }

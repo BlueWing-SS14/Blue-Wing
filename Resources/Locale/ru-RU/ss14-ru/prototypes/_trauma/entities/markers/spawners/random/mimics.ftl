@@ -1,0 +1,15 @@
+ent-SpawnLootToolboxMimic = спавнер добычи мимика-ящика с инструментами
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnLootVendorMimic = спавнер добычи мимика-торгового автомата
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnLootLockerMimic = спавнер добычи мимика-шкафчика
+    .desc = { ent-MarkerBase.desc }
+ent-RandomVendingDrinksMimic = спавнер случайного торгового автомата
+    .desc = { ent-MarkerBase.desc }
+    .suffix = Напитки_Мимик
+ent-RandomVendingSnacksMimic = спавнер случайного торгового автомата
+    .desc = { ent-MarkerBase.desc }
+    .suffix = Закуски_Мимик
+ent-RandomVendingAnyMimic = спавнер случайного торгового автомата
+    .desc = { ent-MarkerBase.desc }
+    .suffix = Любой_Мимик

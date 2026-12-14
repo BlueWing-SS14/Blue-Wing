@@ -1,0 +1,9 @@
+ent-AreaAi = AI
+    .desc = { ent-BaseAreaStation.desc }
+    .suffix = { ent-BaseAreaStation.suffix }
+ent-AreaAiCore = ядро ИИ
+    .desc = { ent-AreaAi.desc }
+    .suffix = { ent-AreaAi.suffix }
+ent-AreaAiUpload = загрузка ИИ
+    .desc = { ent-AreaAi.desc }
+    .suffix = { ent-AreaAi.suffix }

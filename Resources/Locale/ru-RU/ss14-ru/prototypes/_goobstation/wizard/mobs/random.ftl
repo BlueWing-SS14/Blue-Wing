@@ -1,0 +1,9 @@
+ent-MobArachnidRandom = Урист Мак-Паутина
+    .desc = { ent-MobArachnid.desc }
+    .suffix = Случайная внешность
+ent-MobIPCRandom = Урист Мак-Позитронный
+    .desc = { ent-MobIPC.desc }
+    .suffix = Случайная внешность
+ent-MobCluwneRandom = { ent-MobCluwne }
+    .desc = { ent-MobCluwne.desc }
+    .suffix = Случайная внешность

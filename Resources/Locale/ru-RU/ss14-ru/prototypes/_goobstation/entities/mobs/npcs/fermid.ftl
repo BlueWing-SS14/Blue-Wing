@@ -1,0 +1,15 @@
+ent-MobFermidBase = фермид
+    .desc = Крайне враждебные насекомые, обитающие на астероидах. Лучше избегать их всеми способами.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
+ent-MobFermidSmall = фермид
+    .desc = { ent-MobFermidBase.desc }
+    .suffix = { ent-MobFermidBase.suffix }
+ent-MobFermidLarge = фермид
+    .desc = { ent-MobFermidBase.desc }
+    .suffix = { ent-MobFermidBase.suffix }
+ent-MobFermidWarrior = фермид-воин
+    .desc = { ent-MobFermidBase.desc }
+    .suffix = { ent-MobFermidBase.suffix }
+ent-MobFermidQueen = королева фермидов
+    .desc = Кто-нибудь захватил средство от насекомых?
+    .suffix = { ent-MobFermidBase.suffix }

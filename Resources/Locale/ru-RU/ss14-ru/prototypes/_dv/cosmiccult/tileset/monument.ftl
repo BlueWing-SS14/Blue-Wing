@@ -1,0 +1,11 @@
+ent-MonumentCosmicCult = Монумент
+    .desc = Огромная плита незнания, построенная из тысячи маленьких ничто, её поверхность отражает беззвёздную пустоту...
+    .suffix = НЕ МАППИТЬ
+ent-MonumentCosmicCultDestruction = Монумент
+    .desc = { ent-BaseStructure.desc }
+    .suffix = Разрушение, НЕ МАППИТЬ
+ent-MonumentCosmicCultSpawn = Монумент
+    .desc = { ent-BaseStructure.desc }
+    .suffix = Появление, НЕ МАППИТЬ
+ent-MonumentCosmicCultSpawnMark = Монумент
+    .desc = Ещё не ставший Монумент: ему нужно больше культистов, чтобы проявиться в реальности. Виден только тем, кто о нём знает.

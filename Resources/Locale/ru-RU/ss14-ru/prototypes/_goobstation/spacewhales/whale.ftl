@@ -1,0 +1,12 @@
+ent-MobSpaceLeviathanSegmentBase = { "" }
+    .desc = { "" }
+ent-SpaceLeviathan = космический кит
+    .desc = Когда космос становится слишком тихим, надежды нет, спасения нет, но есть это.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
+ent-SpaceWhaleSegment = { ent-MobSpaceLeviathanSegmentBase }
+    .desc = { ent-MobSpaceLeviathanSegmentBase.desc }
+ent-SpaceLeviathanDespawn = { ent-SpaceLeviathan }
+    .desc = { ent-SpaceLeviathan.desc }
+    .suffix = исчезает
+ent-SpaceLeviathanMobCaller = призыватель мобов (космический левиафан)
+    .desc = { "" }

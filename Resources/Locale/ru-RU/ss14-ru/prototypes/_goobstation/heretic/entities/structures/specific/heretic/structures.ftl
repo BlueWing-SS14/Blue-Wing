@@ -1,0 +1,14 @@
+ent-BaseWallHereticArena = { ent-BaseStructureWall }
+    .desc = { ent-BaseStructureWall.desc }
+    .suffix = неразрушимый
+ent-WallHereticArena = стена из розового камня
+    .desc = { ent-BaseWallHereticArena.desc }
+    .suffix = { ent-BaseWallHereticArena.suffix }
+ent-WallHereticArenaOuter = потусторонняя стена
+    .desc = Стена, загоняющая овец среди волков. Она светится злобной энергией — тыкать в неё, скорее всего, неразумно.
+    .suffix = { ent-BaseWallHereticArena.suffix }
+ent-WindowHereticArena = каменное окно
+    .desc = { ent-PlastitaniumWindowBase.desc }
+    .suffix = неразрушимый
+ent-HereticArena = арена
+    .desc = { "" }

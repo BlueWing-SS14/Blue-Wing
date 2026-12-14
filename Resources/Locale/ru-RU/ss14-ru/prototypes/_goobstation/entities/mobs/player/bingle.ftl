@@ -1,0 +1,15 @@
+ent-MobBingle = бингл
+    .desc = бингл
+    .suffix = { ent-MobSpaceBasic.suffix }
+ent-MobBinglePrime = { ent-MobBingle }
+    .desc = { ent-MobBingle.desc }
+    .suffix = Главный
+ent-MobBingleUpgraded = { ent-MobBingle }
+    .desc = { ent-MobBingle.desc }
+    .suffix = Улучшенный
+ent-MobTurkle = таркл
+    .desc = Бингл из чужих земель, затерянных во времени. Кажется, очень гордится своей родиной.
+    .suffix = { ent-MobBingle.suffix }
+ent-MobTurkleUpgraded = { ent-MobBingleUpgraded }
+    .desc = { ent-MobBingleUpgraded.desc }
+    .suffix = Улучшенный

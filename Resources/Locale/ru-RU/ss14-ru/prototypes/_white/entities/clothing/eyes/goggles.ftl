@@ -1,0 +1,16 @@
+ent-BaseNightVisionGoggles = { "" }
+    .desc = { "" }
+ent-ClothingEyesNightVisionGoggles = очки ночного видения
+    .desc = Теперь вы можете видеть в темноте!
+ent-ClothingEyesNightVisionGogglesSyndie = очки ночного видения Синдиката
+    .desc = Высокотехнологичная пара очков ночного видения. Имеет технологию медицинского анализа.
+ent-ClothingEyesNightVisionGogglesNukie = { ent-ClothingEyesNightVisionGogglesSyndie }
+    .desc = { ent-ClothingEyesNightVisionGogglesSyndie.desc }
+    .suffix = ЯдОп
+ent-ClothingEyesThermalVisionGoggles = очки теплового видения
+    .desc = Теперь вы видите всех!
+ent-ClothingEyesThermalVisionGogglesSyndie = очки теплового видения
+    .desc = Высокотехнологичная пара тепловизионных очков.
+ent-ClothingEyesThermalVisionGogglesNukie = { ent-ClothingEyesThermalVisionGogglesSyndie }
+    .desc = { ent-ClothingEyesThermalVisionGogglesSyndie.desc }
+    .suffix = ЯдОп

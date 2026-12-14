@@ -1,11 +1,13 @@
-ent-BaseStatue = { ent-BaseStructure }
-    .desc = { ent-BaseStructure.des }
 ent-StatueVenusRed = статуя непорочной девы
     .desc = Древняя мраморная статуя. Она изображена с косой до пола и с красным ящиком для инструментов.
     .suffix = Красный
 ent-StatueVenusBlue = статуя непорочной девы
     .desc = Древняя мраморная статуя. Она изображена с косой до пола и с синим ящиком для инструментов.
     .suffix = Синий
+ent-StatueBananiumClown = статуя спасителя из бананиума
+    .desc = Бананиумовая статуя. Изображает возвращение спасителя, который восстанет и поведёт клоунов к великому хонку.
+ent-BaseStatue = { ent-BaseStructure }
+    .desc = { ent-BaseStructure.desc }
 ent-StatueOrnateClown = богато украшенная статуя спасителя
     .desc = Позолоченная статуя. Она символизирует пришествие спасителя, который восстанет и поведёт клоунов к великому хонку.
 ent-BaseIronsandStatue = { ent-BaseStatue }

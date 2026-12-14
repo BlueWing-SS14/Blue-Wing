@@ -1,0 +1,16 @@
+ent-BaseModsuitPieceCorporate = { "" }
+    .desc = { "" }
+ent-ClothingModsuitCorporate = блок управления корпоративным модсьютом
+    .desc = Главный контроллер корпоративного модсьюта.
+    .suffix = { ent-ClothingModsuitApocryphal.suffix }
+ent-ClothingModsuitGauntletsCorporate = перчатки корпоративного модсьюта
+    .desc = Пара перчаток для корпоративного модсьюта.
+ent-ClothingModsuitHelmetCorporate = шлем корпоративного модсьюта
+    .desc = Современный шлем, разработанный Нанотрейзен для корпоративного модсьюта. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateCorporate = нагрудник корпоративного модсьюта
+    .desc = Современный нагрудник, разработанный Нанотрейзен для корпоративного модсьюта. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsCorporate = ботинки корпоративного модсьюта
+    .desc = Современные магнитные ботинки для корпоративного модсьюта. Пока костюм запитан, они не замедляют владельца.
+ent-SuitStorageCorporate = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Корпоративный модсьют

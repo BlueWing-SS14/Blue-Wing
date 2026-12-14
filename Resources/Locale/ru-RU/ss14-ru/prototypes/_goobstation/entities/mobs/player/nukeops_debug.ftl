@@ -1,0 +1,14 @@
+ent-MobHumanLoneNuclearOperativeSuitDebug = Отладочный костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitEliteDebug = Отладочный элитный костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitJuggDebug = Отладочный костюм одинокого оперативника-джаггернаута
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitCommanderDebug = Отладочный костюм одинокого оперативника-командира
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitStealthDebug = Отладочный стелс-костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitMedicDebug = Отладочный костюм одинокого оперативника-медика
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitDreadDebug = Отладочный костюм одинокого оперативника-дредноута
+    .desc = { ent-MobHuman.desc }

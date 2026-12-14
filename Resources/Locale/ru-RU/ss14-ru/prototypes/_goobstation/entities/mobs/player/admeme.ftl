@@ -1,0 +1,11 @@
+ent-RandomHumanoidSpawnerChronolegioneer = хронолегионер
+    .desc = { "" }
+ent-RandomHumanoidHECUSpawner = Оперативник ХЕКУ
+    .desc = { "" }
+    .suffix = Роль ОБР
+ent-TheGmanSpawer = Джи-Мен
+    .desc = { "" }
+    .suffix = Админабуз
+ent-ConquestSpawner = Завоевание
+    .desc = { "" }
+    .suffix = Админабуз

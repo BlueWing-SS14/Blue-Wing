@@ -1,0 +1,9 @@
+ent-CrateArmoryCombatHardsuit = Ящик с боевым скафандром
+    .desc = Содержит продвинутый скафандр СБ. Для открытия требуется доступ в оружейную.
+    .suffix = { ent-CrateWeaponSecure.suffix }
+ent-CrateArmoryCombatMedicalHardsuit = Ящик с боевым скафандром медика
+    .desc = Содержит продвинутый медицинский скафандр СБ: защита ниже, но куда меньше неудобств. Для открытия требуется доступ в оружейную.
+    .suffix = { ent-CrateWeaponSecure.suffix }
+ent-CrateArmoryCombatRiotHardsuit = Ящик с антибунтовым скафандром
+    .desc = Содержит продвинутый антибунтовый скафандр СБ: очень высокая защита, но и очень неудобный. Для открытия требуется доступ в оружейную.
+    .suffix = { ent-CrateWeaponSecure.suffix }

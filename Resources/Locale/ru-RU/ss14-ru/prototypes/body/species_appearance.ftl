@@ -1,4 +1,4 @@
 ent-BaseSpeciesLayers = { "" }
     .desc = { "" }
-ent-BaseSpeciesAppearance = { ent-InventoryBase }
+ent-BaseSpeciesAppearanceOrganless = { ent-InventoryBase }
     .desc = { ent-InventoryBase.desc }

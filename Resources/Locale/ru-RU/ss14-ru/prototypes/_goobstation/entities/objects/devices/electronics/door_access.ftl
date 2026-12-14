@@ -1,0 +1,15 @@
+ent-DoorElectronicsCentralCommandCaptain = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Капитан ЦентКома, заблокирован
+ent-DoorElectronicsNTR = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Представитель Нанотрейзен, заблокирован
+ent-DoorElectronicsRobotics = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Робототехника, заблокирован
+ent-DoorElectronicsAllService = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Весь сервис, заблокирован
+ent-DoorElectronicsJournalism = { ent-DoorElectronics }
+    .desc = { ent-DoorElectronics.desc }
+    .suffix = Журналистика, заблокирован

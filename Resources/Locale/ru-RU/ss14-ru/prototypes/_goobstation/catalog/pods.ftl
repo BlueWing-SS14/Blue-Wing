@@ -1,0 +1,16 @@
+ent-SpawnArmamentsCursader = доспех крестоносца
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsStudent = мантия ученика
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsAncient = древний доспех
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsWitchhunter = одеяние охотника на ведьм
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsAdept = одеяния адепта
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsClock = забытый доспех
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsMonk = монашеская ряса
+    .desc = { ent-SpawnSupplyEmpty.desc }
+ent-SpawnArmamentsBishop = одеяния епископа
+    .desc = { ent-SpawnSupplyEmpty.desc }

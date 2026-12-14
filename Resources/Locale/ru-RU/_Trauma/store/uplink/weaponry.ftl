@@ -1,4 +1,4 @@
-uplink-rifle-FAL-name = Saive Automatique
+uplink-rifle-FAL-name = Сэв Отоматик
 
 uplink-rifle-FAL-description = Saive Automatique — старая полуавтоматическая боевая винтовка родом с Терры. Её прозвали «правой рукой свободного мира» за использование в конфликтах холодной войны. Питается из прямых винтовочных магазинов .30.
 

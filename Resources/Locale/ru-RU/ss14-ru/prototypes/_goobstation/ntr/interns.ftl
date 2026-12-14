@@ -1,0 +1,15 @@
+ent-RadioLeadIntern = радио призыва старшего стажёра
+    .desc = Одобренное НТ радио, способное призвать старшего стажёра с помощью особых монет.
+ent-LeadIntern = Старший стажёр
+    .desc = { ent-MobHuman.desc }
+    .suffix = Человек
+ent-InternCoin = монета призыва стажёра
+    .desc = Подбросьте, чтобы призвать стажёра.
+ent-NerdInternCoin = монета призыва ботаника-стажёра
+    .desc = Подбросьте, чтобы призвать ботаника-стажёра.
+ent-NTIntern = Стажёр НТ
+    .desc = { ent-MobHuman.desc }
+    .suffix = Человек
+ent-NTNerdIntern = Стажёр-ботаник НТ
+    .desc = { ent-MobHuman.desc }
+    .suffix = Человек

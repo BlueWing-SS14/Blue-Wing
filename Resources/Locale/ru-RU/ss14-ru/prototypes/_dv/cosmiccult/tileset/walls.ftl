@@ -1,0 +1,16 @@
+ent-WallCosmicCult = зловещая стена
+    .desc = Странно выглядящая стена. Если смотреть на неё слишком долго, становится не по себе.
+ent-WallCosmicCultTrimmed = зловещая стена
+    .desc = { ent-WallCosmicCult.desc }
+    .suffix = Отделанный
+ent-WindowCosmicCult = зловещее окно
+    .desc = Странно выглядящее окно. Что-то в нём вас тревожит.
+ent-WindowCosmicCultDark = зловещее окно
+    .desc = { ent-WindowCosmicCult.desc }
+    .suffix = Тонированный
+ent-WindowCosmicCultDiagonal = зловещее окно
+    .desc = Странно выглядящее окно. Что-то в нём вас тревожит.
+    .suffix = Диагональный
+ent-WindowCosmicCultDiagonalDark = зловещее окно
+    .desc = { ent-WindowCosmicCultDiagonal.desc }
+    .suffix = Диагональный, тонированный

@@ -1,5 +1,3 @@
-ent-BaseFloorDecoration = { "" }
-    .desc = { "" }
 ent-Stairs = ступеньки
     .desc = Величайшее изобретение после гранатомётов.
     .suffix = Стальной
@@ -24,3 +22,5 @@ ent-StairWood = { ent-Stairs }
 ent-StairStageWood = { ent-Stairs }
     .desc = { ent-Stairs.desc }
     .suffix = Деревянный, Одна ступень
+ent-BaseFloorDecoration = { "" }
+    .desc = { "" }

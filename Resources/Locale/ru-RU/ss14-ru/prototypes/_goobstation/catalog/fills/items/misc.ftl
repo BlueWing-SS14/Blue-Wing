@@ -1,0 +1,9 @@
+ent-CandyBowlFilledLollypopsMystery = { ent-CandyBowl }
+    .desc = { ent-CandyBowl.desc }
+    .suffix = загадка, хорошая
+ent-DeterrentCaseFilled = { ent-DeterrentCase }
+    .desc = { ent-DeterrentCase.desc }
+    .suffix = Заполнен, ЦентКом
+ent-ClothingShoesBootsJackAdvancedFilled = { ent-ClothingShoesBootsJackAdvanced }
+    .desc = { ent-ClothingShoesBootsJackAdvanced.desc }
+    .suffix = { ent-ClothingShoesBootsSecFilled.suffix }

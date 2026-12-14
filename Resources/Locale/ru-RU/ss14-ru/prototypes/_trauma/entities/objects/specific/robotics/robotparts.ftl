@@ -1,0 +1,17 @@
+ent-EDShell = часть корпуса ЭД-209
+    .desc = { ent-BaseItem.desc }
+ent-EDLegR = часть левой ноги ЭД-209
+    .desc = { ent-BaseItem.desc }
+ent-EDLegL = часть правой ноги ЭД-209
+    .desc = { ent-BaseItem.desc }
+ent-EDHead = часть головы ЭД-209
+    .desc = { ent-BaseItem.desc }
+ent-EDAiCoreElectronics = модуль ИИ-ядра ЭД-209
+    .desc = Центр управления ИИ для ЭД-209.
+    .suffix = { ent-BaseElectronics.suffix }
+ent-EDIFFElectronics = модуль ОПЗ ЭД-209
+    .desc = Электрический модуль ОПЗ для ЭД-209.
+    .suffix = { ent-BaseElectronics.suffix }
+ent-EDWeaponControlsElectronics = модуль управления оружием и наведением ЭД-209
+    .desc = Электрическое управление наведением для ЭД-209.
+    .suffix = { ent-BaseElectronics.suffix }

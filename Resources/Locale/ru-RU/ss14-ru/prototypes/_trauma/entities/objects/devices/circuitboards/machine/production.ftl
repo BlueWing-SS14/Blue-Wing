@@ -1,0 +1,9 @@
+ent-DeepFryerCircuitboard = плата фритюрницы
+    .desc = Машинная печатная плата для фритюрницы.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-ChemiCompilerMachineCircuitboard = плата ХимиКомпилятора M7
+    .desc = Машинная печатная плата для ХимиКомпилятора M7.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-AbductorBiofabMachineBoard = плата биофаба похитителя
+    .desc = Машинная печатная плата для биофаба похитителя.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }

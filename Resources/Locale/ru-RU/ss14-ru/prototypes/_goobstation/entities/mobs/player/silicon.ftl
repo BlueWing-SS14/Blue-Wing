@@ -1,0 +1,9 @@
+ent-HelpimovCircuitBoard = плата законов (Помогимов)
+    .desc = Электронная плата с набором законов «Помогимов».
+    .suffix = { ent-BaseSiliconLawboard.suffix }
+ent-PlayerBorgDerelictSyndicateAssaultBattery = { ent-BorgChassisDerelictSyndicateAssault }
+    .desc = { ent-BorgChassisDerelictSyndicateAssault.desc }
+    .suffix = Батарея, модуль, оперативник, заброшенный
+ent-PlayerBorgDerelictSyndicateAssaultGhostRole = { ent-PlayerBorgDerelictSyndicateAssaultBattery }
+    .desc = { ent-PlayerBorgDerelictSyndicateAssaultBattery.desc }
+    .suffix = Роль призрака, заброшенный

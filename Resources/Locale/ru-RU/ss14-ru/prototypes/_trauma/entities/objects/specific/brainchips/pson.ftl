@@ -1,0 +1,10 @@
+ent-BaseSkillChipPSONRemovable = ПСОН-чип, извлекаемый
+    .desc = { ent-BaseSkillChipPSON.desc }
+ent-SkillChipMagicalDampener = ПСОН-чип (удаление магического таланта)
+    .desc = Стерилизованная микрочип-сборка, способная напрямую взаимодействовать с мозгом. Этот перепрограммирует мозг, удаляя запретное магическое умение.
+ent-SkillChipCombatDampener = ПСОН-чип (удаление боевого таланта)
+    .desc = Стерилизованная микрочип-сборка, способная напрямую взаимодействовать с мозгом. Этот перепрограммирует мозг, удаляя все боевые и воинские навыки.
+ent-SkillChipMindPurge = ПСОН-чип (очистка разума)
+    .desc = { ent-SkillChipCombatDampener.desc }
+ent-SkillChipTiderDampener = ПСОН-чип (нейронный подавитель)
+    .desc = { ent-BaseSkillChipPSONRemovable.desc }

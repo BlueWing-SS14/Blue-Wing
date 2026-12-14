@@ -1,5 +1,5 @@
-ent-SpaceCash = кредиты
-    .desc = Нужно иметь деньги.
+ent-BaseSpaceCash = спесо
+    .desc = Деньги ведь нужны.
 ent-SpaceCash10 = { ent-SpaceCash }
     .desc = { ent-SpaceCash.desc }
     .suffix = 10

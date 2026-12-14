@@ -1,0 +1,16 @@
+ent-BoxSoapsAssorted = набор образцов ароматного мыла
+    .desc = Коробка с разными ароматными мылами. О, лаванда.
+ent-BoxSoapsAssortedOmega = { ent-BoxSoapsAssorted }
+    .desc = Коробка с разными ароматными мылами. О, блюспейс.
+ent-BoxBuildABuddyHuman = набор «Собери друга»
+    .desc = Набор «Собери друга» «Генри Человек». Требуется сборка.
+    .suffix = Человек
+ent-BoxBuildABuddyReptilian = { ent-BoxBuildABuddyHuman }
+    .desc = Набор «Собери друга» «Рэнди Рептилия». Требуется сборка.
+    .suffix = Рептилоид
+ent-BoxBuildABuddySlime = { ent-BoxBuildABuddyHuman }
+    .desc = Набор «Собери друга» «Стивен Слайм». Требуется сборка.
+    .suffix = Слайм
+ent-BoxBuildABuddyVox = { ent-BoxBuildABuddyHuman }
+    .desc = Набор «Собери друга» «Витикики Вокс». Требуется сборка.
+    .suffix = Вокс

@@ -1,0 +1,12 @@
+ent-SpawnMobDartFrog1 = Спавнер земляничной ядовитой лягушки
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobDartFrog3 = Спавнер лазурной ядовитой лягушки
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobDartFrog6 = Спавнер розовой ядовитой лягушки
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobBunny = Спавнер кролика
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobBunnySea = Спавнер морского зайца
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobSnakeGrass = Спавнер ужа
+    .desc = { ent-MarkerBase.desc }

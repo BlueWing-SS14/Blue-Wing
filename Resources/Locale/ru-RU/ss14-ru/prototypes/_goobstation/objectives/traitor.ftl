@@ -1,0 +1,14 @@
+ent-PermaKillRandomPersonObjective = { ent-BaseTraitorObjective }
+    .desc = Делайте как хотите, главное, чтобы они больше не дышали.
+ent-RandomTraitorTargetAliveObjective = { ent-BaseTraitorSocialObjective }
+    .desc = Конкурирующие агенты намерены убить эту цель. Раскрывайтесь на свой страх и риск.
+ent-StealSupermatterSliverObjective = { ent-BaseTraitorStealObjective }
+    .desc = { ent-BaseTraitorStealObjective.desc }
+ent-LawbringerStealObjective = { ent-BaseTraitorStealObjective }
+    .desc = { ent-BaseTraitorStealObjective.desc }
+ent-JusticeStealObjective = { ent-BaseTraitorStealObjective }
+    .desc = { ent-BaseTraitorStealObjective.desc }
+ent-CMORapidSyringeGunStealObjective = { ent-BaseCMOStealObjective }
+    .desc = { ent-BaseCMOStealObjective.desc }
+ent-ExecutiveBriefcaseStealObjective = { ent-BaseTraitorStealObjective }
+    .desc = { ent-BaseTraitorStealObjective.desc }

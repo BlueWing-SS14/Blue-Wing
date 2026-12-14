@@ -1,0 +1,9 @@
+ent-MobPlasmamanRandom = { ent-MobPlasmaman }
+    .desc = { ent-MobPlasmaman.desc }
+    .suffix = Случайная внешность
+ent-MobPlasmamanFishing = { ent-MobPlasmamanRandom }
+    .desc = { ent-MobPlasmamanRandom.desc }
+    .suffix = { ent-MobPlasmamanRandom.suffix }
+ent-MobDecapoidRandom = { ent-MobDecapoid }
+    .desc = { ent-MobDecapoid.desc }
+    .suffix = Случайная внешность

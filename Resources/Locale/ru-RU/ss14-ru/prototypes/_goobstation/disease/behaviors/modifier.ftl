@@ -1,0 +1,10 @@
+ent-DiseaseBehaviorFightImmunity = Иммунная устойчивость
+    .desc = Заставляет болезнь сопротивляться иммунитету после развития.
+ent-DiseaseBehaviorSluggish = Вялость
+    .desc = Вызывает чувство вялости.
+ent-DiseaseBehaviorTemperature = Температура
+    .desc = Повышает температуру тела до вредных значений.
+ent-DiseaseBehaviorCold = Термофагия
+    .desc = Поглощает тепло тела, снижая температуру тела до вредных значений.
+ent-DiseaseBehaviorRapidMutation = Быстрая мутация
+    .desc = Эта болезнь быстро мутирует сама и мутирует другие болезни, даже находясь в носителе.

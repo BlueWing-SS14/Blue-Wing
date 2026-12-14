@@ -59,7 +59,7 @@ cmd-list-desc = Выводит список доступных команд с �
 cmd-list-help = Использование: { $command } [фильтр]
     Выводит список всех доступных команд. Если был предоставлен аргумент, он будет использоваться для фильтрации команд по имени.
 
-cmd-list-heading = SIDE NAME            DESC{ "\u000A" }-------------------------{ "\u000A" }
+cmd-list-heading = СТОРОНА ИМЯ            ОПИСАНИЕ{ "\u000A" }-------------------------{ "\u000A" }
 
 cmd-list-arg-filter = [фильтр]
 
@@ -164,7 +164,7 @@ cmd-hint-savemap-id = <MapID>
 cmd-hint-savemap-path = <Путь>
 cmd-hint-savemap-force = [bool]
 
-cmd-loadmap-desc = Loads a map from disk into the game.
+cmd-loadmap-desc = Загружает карту с диска в игру.
 cmd-loadmap-help = Использование: { $command } <MapID> <Путь> [x] [y] [вращение] [consistentUids]
 cmd-loadmap-nullspace = Вы не можеге загрузить в карту 0.
 cmd-loadmap-exists = Карта { $mapId } уже существует.

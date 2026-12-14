@@ -4,8 +4,8 @@ cmd-setsatiation-desc = Устанавливает вашу потребност
 cmd-setsatiation-help = Устанавливает вашу потребность в насыщении в указанное значение.
 
 cmd-nutrition-setsatiation-prototype-error = Invalid satiation \"{$satiation-proto-id}\"
-cmd-nutrition-setsatiation-no-matching-key-error = Unrecognized key \"{$key}\" for satiation \"{$satiation-proto-id}\"
-cmd-nutrition-setsatiation-hint-key = Satiation Value Key
+cmd-nutrition-setsatiation-no-matching-key-error = Нераспознанный ключ «{$key}» для сытости «{$satiation-proto-id}»
+cmd-nutrition-setsatiation-hint-key = Ключ значения сытости
 cmd-nutrition-setsatiation-hint-max-value = Максимальное значение
 
 cmd-unsatiate-desc = Устанавливает ваше значение насыщения на отчаянный.

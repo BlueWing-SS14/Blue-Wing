@@ -1,2 +1,2 @@
-cmd-showhtn-desc = Shows the current status for HTN NPCs.
+cmd-showhtn-desc = Показывает текущее состояние HTN-NPC.
 cmd-showhtn-help = Usage: showhtn

@@ -1,0 +1,14 @@
+ent-ClothingHeadHatHoodZeusHood = капюшон Зевса
+    .desc = Гарантированно не слетит при прыжках с небоскрёба на небоскрёб.
+ent-ClothingHeadHatHoodWinterCapFancy = капюшон модного зимнего пальто капитана
+    .desc = { ent-ClothingHeadHatHoodWinterBase.desc }
+ent-ClothingHeadHatHoodHereticCostume = оккультный капюшон
+    .desc = Рваный, покрытый пылью капюшон. Внутри — размытые глаза.
+ent-ClothingHeadHatHoodHereticVoidCostume = { ent-ClothingHeadHatHoodHereticCostume }
+    .desc = { ent-ClothingHeadHatHoodHereticCostume.desc }
+ent-ClothingHeadHatHoodHereticAshCostume = { ent-ClothingHeadHatHoodHereticCostume }
+    .desc = { ent-ClothingHeadHatHoodHereticCostume.desc }
+ent-ClothingHeadHatHoodHereticFleshCostume = { ent-ClothingHeadHatHoodHereticCostume }
+    .desc = { ent-ClothingHeadHatHoodHereticCostume.desc }
+ent-ClothingHeadHatHoodHereticBladeCostume = { ent-ClothingHeadHatHoodHereticCostume }
+    .desc = { ent-ClothingHeadHatHoodHereticCostume.desc }

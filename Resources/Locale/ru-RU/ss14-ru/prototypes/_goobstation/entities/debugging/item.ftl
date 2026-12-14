@@ -1,0 +1,12 @@
+ent-PonderingOrbRadioactive = размышляющий шар (700 рад)
+    .desc = Если вы это читаете, вы мертвы.. и кто-то ещё тюркает
+    .suffix = ОТЛАДКА
+ent-PonderingOrbRadioactiveM = размышляющий шар (100 рад)
+    .desc = Во славу Ричарда Тюрка
+    .suffix = ОТЛАДКА
+ent-PonderingOrbRadioactiveS = размышляющий шар (7 рад)
+    .desc = Местный артефакт стал эмиссионным
+    .suffix = ОТЛАДКА
+ent-GasMinerNitrogenSM = добытчик азота
+    .desc = { ent-GasMinerNitrogen.desc }
+    .suffix = ОТЛАДКА СМ, 4500 кПа

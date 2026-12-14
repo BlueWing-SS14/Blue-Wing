@@ -1,0 +1,16 @@
+ent-MobHumanGreyTide = Серый прилив
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanTunnelClown = Туннельный клоун
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanSingulothKnight = Рыцарь Сингулота
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanDarkLord = Тёмный лорд
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanChosenOne = Избранный
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanMimeAssassin = Мим-убийца
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanDarkPriest = Тёмный жрец
+    .desc = { ent-MobHuman.desc }
+ent-MobVoxRaider = Налётчик-вокс
+    .desc = { ent-MobVox.desc }

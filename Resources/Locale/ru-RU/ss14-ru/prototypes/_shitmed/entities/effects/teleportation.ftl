@@ -1,0 +1,13 @@
+ent-BaseEffectTeleportation = телепортация
+    .desc = Розовая дымка кружится вокруг, не похожая ни на что виденное вами...
+ent-EffectTeleportation = { ent-BaseEffectTeleportation }
+    .desc = { ent-BaseEffectTeleportation.desc }
+ent-EffectTeleportationEntity = { ent-BaseEffectTeleportation }
+    .desc = { ent-BaseEffectTeleportation.desc }
+    .suffix = Сущность
+ent-EffectTeleportationShort = { ent-EffectTeleportation }
+    .desc = { ent-EffectTeleportation.desc }
+    .suffix = Короткий
+ent-EffectTeleportationEntityShort = { ent-EffectTeleportationEntity }
+    .desc = { ent-EffectTeleportationEntity.desc }
+    .suffix = Сущность, короткий

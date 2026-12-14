@@ -1,0 +1,12 @@
+ent-GunneryServerBase = сервер управления артиллерией
+    .desc = Управляет дистанционной работой корабельного оружия.
+ent-GunneryServerLow = маломощный сервер управления артиллерией
+    .desc = { ent-GunneryServerBase.desc }
+ent-GunneryServerMedium = сервер управления артиллерией средней мощности
+    .desc = { ent-GunneryServerBase.desc }
+ent-GunneryServerHigh = мощный сервер управления артиллерией
+    .desc = { ent-GunneryServerBase.desc }
+ent-GunneryServerUltra = сверхмощный сервер управления артиллерией
+    .desc = { ent-GunneryServerBase.desc }
+ent-ComputerGunneryConsole = консоль управления артиллерией
+    .desc = Взаимодействует с сервером управления артиллерией для управления корабельным оружием.

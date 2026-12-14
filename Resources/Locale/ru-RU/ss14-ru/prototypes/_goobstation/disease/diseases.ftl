@@ -1,0 +1,12 @@
+ent-DiseaseBase = { "" }
+    .desc = { "" }
+ent-DiseaseBaseMouse = { ent-DiseaseBase }
+    .desc = { ent-DiseaseBase.desc }
+ent-DiseaseFlu = грипп
+    .desc = Очень раздражает и слегка опасна.
+ent-DiseaseCancer = рак
+    .desc = Наносит зараженному генетический урон. Сам не проходит.
+ent-DiseaseGravitosisA = гравитоз А
+    .desc = Странная болезнь.
+ent-DiseaseGunemia = пулемия
+    .desc = Странная болезнь.

@@ -1,0 +1,12 @@
+ent-MaterialHexNut = стальная шестигранная гайка
+    .desc = Грубо загнутая гайка из стали.
+    .suffix = Полный
+ent-MaterialHexNutSingle = { ent-MaterialHexNut }
+    .desc = { ent-MaterialHexNut.desc }
+    .suffix = Одиночный
+ent-MaterialScrew = стальной винт
+    .desc = Этот винт очень ржавый, не хотелось бы пораниться им...
+    .suffix = Полный
+ent-MaterialScrewSingle = { ent-MaterialScrew }
+    .desc = { ent-MaterialScrew.desc }
+    .suffix = Одиночный

@@ -1,0 +1,14 @@
+ent-Killdozer = килдозер
+    .desc = Oh no
+ent-UnfinishedKilldozer = куча металлических деталей
+    .desc = Это предвещает беду
+ent-WeaponMechMosinPorts = бойницы-мосинки
+    .desc = Несколько винтовок Мосина, модифицированных для установки в бойницы килдозера.
+    .suffix = Оружие меха, полное
+ent-WeaponMechMosinPortsEmpty = { ent-WeaponMechMosinPorts }
+    .desc = { ent-WeaponMechMosinPorts.desc }
+    .suffix = Оружие меха, пустое
+ent-PowerArmorFrame = каркас брони П.О.В.А.Р.
+    .desc = Точная Орбитальная ВОЙНА, броня
+ent-T45PowerArmor = броня Т-45 П.О.В.А.Р.
+    .desc = Точная Орбитальная Носимая броня (для) Революционеров

@@ -1,0 +1,17 @@
+ent-WhetstoneBase = { ent-MaterialBase }
+    .desc = { ent-MaterialBase.desc }
+ent-Whetstone = точильный камень
+    .desc = Точильный камень для ухода за клинковым оружием.
+    .suffix = полный
+ent-Whetstone1 = { ent-Whetstone }
+    .desc = { ent-Whetstone.desc }
+    .suffix = Одиночный
+ent-WeaponBracing = крепление оружия
+    .desc = Крепёжные материалы для ремонта многих видов оружия.
+    .suffix = полный
+ent-WeaponBracing1 = { ent-WeaponBracing }
+    .desc = { ent-WeaponBracing.desc }
+    .suffix = Одиночный
+ent-DrillHead = головка дрели
+    .desc = Сменная головка для ручных дрелей.
+    .suffix = полный

@@ -1,6 +1,12 @@
 ent-Grille = решётка
     .desc = Хлипкий каркас из металлических прутьев.
-ent-GrilleDiagonal = диагональная решётка
-    .desc = { ent-Grille.desc }
+ent-ClockworkGrille = часовая решётка
+    .desc = Хлипкий каркас из железных прутьев, собранный по традиционному ратварскому способу.
 ent-GrilleBroken = решётка
     .desc = Хлипкий каркас из металлических прутьев. Он пережил лучшие времена.
+ent-ClockworkGrilleBroken = часовая решётка
+    .desc = Хлипкий каркас из железных прутьев, собранный по традиционному ратварскому способу. Знавал лучшие дни.
+ent-GrilleDiagonal = диагональная решётка
+    .desc = { ent-Grille.desc }
+ent-ClockworkGrilleDiagonal = диагональная часовая решётка
+    .desc = { ent-ClockworkGrille.desc }

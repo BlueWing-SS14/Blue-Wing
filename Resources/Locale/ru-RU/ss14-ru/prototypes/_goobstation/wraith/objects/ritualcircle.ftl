@@ -1,0 +1,12 @@
+ent-RitualCircleInact = Призывной портал
+    .desc = Он гудит и вибрирует, пока вы на него смотрите. Тёмные тени мелькают внутри.
+ent-RitualCircle1 = { ent-RitualCircleInact }
+    .desc = { ent-RitualCircleInact.desc }
+ent-RitualCircle2 = { ent-RitualCircleInact }
+    .desc = { ent-RitualCircleInact.desc }
+ent-RitualCircle3 = { ent-RitualCircleInact }
+    .desc = { ent-RitualCircleInact.desc }
+ent-RitualCircle4 = { ent-RitualCircleInact }
+    .desc = { ent-RitualCircleInact.desc }
+ent-RitualCircle5 = { ent-RitualCircleInact }
+    .desc = { ent-RitualCircleInact.desc }

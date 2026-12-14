@@ -1,0 +1,10 @@
+ent-ContrabandDetector = детектор контрабанды
+    .desc = Заходите с уверенностью, выходите с СБ на хвосте.
+ent-ContrabandDetectorSecure = { ent-ContrabandDetector }
+    .desc = { ent-ContrabandDetector.desc }
+    .suffix = Защищённый
+ent-ContrabandDetectorFrame = каркас детектора контрабанды
+    .desc = { "" }
+ent-ContrabandDetectorCircuitboard = электроника детектора контрабанды
+    .desc = Электронная плата, используемая в детекторе контрабанды.
+    .suffix = { ent-BaseElectronics.suffix }

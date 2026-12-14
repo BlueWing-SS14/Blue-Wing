@@ -1,0 +1,16 @@
+ent-BaseModsuitPieceERTEngi = { "" }
+    .desc = { "" }
+ent-ClothingModsuitResponsoryEngineering = блок управления модсьютом инженерного отряда быстрого реагирования
+    .desc = Главный контроллер модсьюта инженерного отряда быстрого реагирования.
+    .suffix = { ent-BaseModsuitERT.suffix }
+ent-ClothingModsuitGauntletsResponsoryEngineering = перчатки модсьюта инженерного отряда быстрого реагирования
+    .desc = Пара перчаток для модсьюта инженерного отряда быстрого реагирования.
+ent-ClothingModsuitHelmetResponsoryEngineering = шлем модсьюта инженерного отряда быстрого реагирования
+    .desc = Современный шлем, разработанный Нанотрейзен для модсьюта инженерного отряда быстрого реагирования. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateResponsoryEngineering = нагрудник модсьюта инженерного отряда быстрого реагирования
+    .desc = Современный нагрудник, разработанный Нанотрейзен для модсьюта инженерного отряда быстрого реагирования. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsResponsoryEngineering = ботинки модсьюта инженерного отряда быстрого реагирования
+    .desc = Современные магнитные ботинки для модсьюта инженерного отряда быстрого реагирования. Пока костюм запитан, они не замедляют владельца.
+ent-SuitStorageResponsoryEngineering = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Модсьют инженерного отряда быстрого реагирования

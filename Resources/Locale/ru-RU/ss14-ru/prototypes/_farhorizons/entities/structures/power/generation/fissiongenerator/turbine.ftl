@@ -1,0 +1,10 @@
+ent-Turbine = газовая турбина
+    .desc = Большая турбина для выработки энергии с помощью горячего газа.
+ent-TurbineSmall = малая газовая турбина
+    .desc = Малая турбина для выработки энергии с помощью горячего газа.
+ent-TurbineFlowArrow = { "" }
+    .desc = { "" }
+ent-TurbineSmallFlowArrow = { ent-TurbineFlowArrow }
+    .desc = { ent-TurbineFlowArrow.desc }
+ent-GasTurbineAlarmEntity = { "" }
+    .desc = { "" }

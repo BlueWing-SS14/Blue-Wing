@@ -1,0 +1,12 @@
+ent-RoboticArmCircuitboard = плата роботизированной руки
+    .desc = Машинная печатная плата для роботизированной руки.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-ConstructorCircuitboard = плата конструктора
+    .desc = Машинная печатная плата для конструктора.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-StorageBinCircuitboard = плата складского бункера
+    .desc = Машинная печатная плата для складского бункера.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-InteractorCircuitboard = плата интерактора
+    .desc = Машинная печатная плата для интерактора.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }

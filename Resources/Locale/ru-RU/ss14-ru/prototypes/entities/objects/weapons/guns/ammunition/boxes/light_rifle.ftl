@@ -2,7 +2,6 @@ ent-BaseMagazineBoxLightRifle = коробка патронов (.30 винто�
     .desc = { ent-BaseItem.desc }
 ent-MagazineBoxLightRifleBig = ящик патронов (.30 винтовочные)
     .desc = { ent-BaseMagazineBoxLightRifle.desc }
-    .suffix = Большой
 ent-MagazineBoxLightRifle = коробка патронов (.30 винтовочные)
     .desc = Картонная коробка с винтовочными патронами .30 калибра. Предназначен для хранения универсальных кинетических боеприпасов.
 ent-MagazineBoxLightRiflePractice = коробка патронов (.30 винтовочные учебные)

@@ -1,0 +1,9 @@
+ent-OrganMothWings = { ent-OrganBaseWings }
+    .desc = { ent-OrganBaseWings.desc }
+    .suffix = { ent-OrganMothExternal.suffix }
+ent-OrganMothWingsBurntOff = обожжённые крылья
+    .desc = { ent-OrganBaseWings.desc }
+    .suffix = { ent-OrganMothExternal.suffix }
+ent-OrganMothWingsDefault = { ent-OrganMothWings }
+    .desc = { ent-OrganMothWings.desc }
+    .suffix = Мотылёк, по умолчанию

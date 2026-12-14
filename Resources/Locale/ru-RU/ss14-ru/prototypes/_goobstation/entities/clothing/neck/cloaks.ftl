@@ -1,0 +1,12 @@
+ent-ClothingNeckCloakHelldiver = плащ чистой лояльности утилизатора
+    .desc = Знак благодарности тех бесчисленных членов экипажа, чьё богатое существование мы стремимся обеспечить.
+ent-ClothingNeckCloakResonant = резонансный плащ
+    .desc = Сцена зовёт нас. Мы с радостью подыграем.
+ent-ClothingNeckCloakCarp = карповый плащ
+    .desc = Замышляем что-то рыбное, да?
+ent-ClothingNeckCloakCarpAlt = карповый плащ
+    .desc = Только для внеземных существ. Это значит НЕ вам.
+ent-ClothingNeckCloakSanabi = плащ бригадного генерала
+    .desc = Потрёпанный, но внушительный плащ, который носят элитные воины.
+ent-ClothingNeckCloakVetCap = плащ капитана-ветерана
+    .desc = Плащ ауры капитана

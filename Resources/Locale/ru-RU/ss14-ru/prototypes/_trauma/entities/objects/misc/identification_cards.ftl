@@ -1,0 +1,11 @@
+ent-GeneticistIDCard = ID-карта генетика
+    .desc = { ent-IDCardStandard.desc }
+ent-PhoneMerchantIDCard = ID-карта торговца телефонами
+    .desc = { ent-IDCardStandard.desc }
+ent-DClassIDCard = ID-карта Д-класса
+    .desc = Дёшево напечатанная ID-карта для самых низов.
+ent-SpacePolIDCardChameleon = ID-карта СпейсПола
+    .desc = { ent-AgentIDCard.desc }
+    .suffix = Агент
+ent-RancherIDCard = ID-карта фермера
+    .desc = { ent-IDCardStandard.desc }

@@ -54,7 +54,7 @@ uplink-bulldog-bundle-desc = Компактный и мощный, содерж�
 uplink-estoc-bundle-name = Набор "Марксманская винтовка Эсток"
 uplink-estoc-bundle-desc = Марксманская винтовка Эсток, оснащённая оптическим прицелом среднего приближения, для ведения боя на дальних дистанциях. В комплекте с тремя магазинами патронов калибра .20 винтовочные.
 
-uplink-grenade-launcher-name = China Lake
+uplink-grenade-launcher-name = Чайна-Лейк
 uplink-grenade-launcher-desc = Старый гранатомёт China Lake снабжённый 5 осколочными снарядами.
 
 uplink-grenade-launcher-bundle-name = Набор "China Lake"

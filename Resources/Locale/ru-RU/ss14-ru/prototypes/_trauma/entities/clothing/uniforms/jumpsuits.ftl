@@ -1,0 +1,16 @@
+ent-ClothingUniformJumpsuitMilitaryTurtleneckRev = военный комбинезон
+    .desc = Прочный и защитный комбинезон.
+ent-ClothingUniformJumpsuitOliveDrabs = оливковая форма
+    .desc = Стандартная военная форма в простом оливковом цвете. Маскировочный показатель невысок.
+ent-ClothingUniformJumpsuitTigerStripes = тигровый камуфляж
+    .desc = Военная форма для специальных скрытных операций. Даёт хороший маскировочный показатель.
+ent-ClothingUniformJumpsuitDisgusting = отвратительная одежда
+    .desc = Пахнет почти так же плохо, как носящий её человек.
+ent-ClothingUniformJumpsuitWaiter = наряд официанта
+    .desc = Обычное дело в сфере общественного питания.
+ent-ClothingUniformSergeantUniform = форма сержанта
+    .desc = Форма высококвалифицированного сотрудника СБ. Путеводный свет безопасности этой станции.
+ent-ClothingUniformSergeantSkirt = юбка-комбинезон сержанта
+    .desc = Форма с юбкой высококвалифицированного сотрудника СБ. Путеводный свет безопасности этой станции.
+ent-ClothingUniformJumpsuitRancher = комбинезон фермера
+    .desc = Стандартная форма, которую носит любой фермер, достойный своих кур.

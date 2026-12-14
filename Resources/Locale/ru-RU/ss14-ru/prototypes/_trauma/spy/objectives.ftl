@@ -1,0 +1,12 @@
+ent-BaseSpyObjective = { ent-BaseObjective }
+    .desc = { ent-BaseObjective.desc }
+ent-SpyRandomObjective = Сделать что-нибудь
+    .desc = Не провали.
+ent-SpySurviveObjective = Выжить
+    .desc = Оставайтесь живы. Вам не обязательно ехать в ЦентКом.
+ent-SpyEscapeShuttleObjective = { ent-EscapeShuttleObjective }
+    .desc = { ent-EscapeShuttleObjective.desc }
+ent-SpyDieObjective = Умереть славной смертью
+    .desc = Умереть.
+ent-SpyHijackShuttleObjective = Угнать аварийный шаттл
+    .desc = Покиньте станцию на шаттле, свободный и чистый от лояльного экипажа Нанотрейзен на борту. Используйте ЛЮБЫЕ доступные методы. Агенты Синдиката, враги Нанотрейзен и закованные в наручники заложники могут оставаться живыми на шаттле. Игнорируйте помощь кого-либо, кроме агента поддержки.

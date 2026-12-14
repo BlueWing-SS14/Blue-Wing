@@ -42,9 +42,9 @@ comp-light-bulb-red = красная
 comp-light-bulb-green = зелёная
 
 # Radial Menu messages
-comp-light-replacer-eject-specified-lights = Извлечь все: {$light}.
+comp-light-replacer-eject-specified-lights = Извлечь все: {MAKEPLURAL($light)}.
 
-comp-light-replacer-select-lights = Выбрать: {$light}.
+comp-light-replacer-select-lights = Выбрать: {MAKEPLURAL($light)}.
 
 comp-light-replacer-no-lights = Он пуст.
 
@@ -52,5 +52,5 @@ comp-light-replacer-has-lights = Внутри находится следующ�
 
 comp-light-replacer-light-listing = {$amount ->
     [one] [color=yellow]{$amount}[/color] [color=gray]{$name}[/color]
-    *[other] [color=yellow]{$amount}[/color] [color=gray]{$name}[/color]
+    *[other] [color=yellow]{$amount}[/color] [color=gray]{MAKEPLURAL($name)}[/color]
 }

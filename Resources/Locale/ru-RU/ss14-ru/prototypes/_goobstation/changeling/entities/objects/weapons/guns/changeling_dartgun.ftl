@@ -1,0 +1,17 @@
+ent-DartGunChangeling = дальнобойное жало
+    .desc = Реагентное жало, способное стрелять органическими дротиками по целям.
+    .suffix = Несъёмный
+ent-ChangelingDart = органический дротик
+    .desc = Тонкий, как игла, дротик из кости.
+ent-ChangelingDartMute = немой органический дротик
+    .desc = { ent-ChangelingDart.desc }
+    .suffix = Немой
+ent-ChangelingDartBlind = слепящий органический дротик
+    .desc = { ent-ChangelingDart.desc }
+    .suffix = Ослепление
+ent-ChangelingDartCryo = криогенный органический дротик
+    .desc = { ent-ChangelingDart.desc }
+    .suffix = Крио
+ent-ChangelingDartLethargic = летаргический органический дротик
+    .desc = { ent-ChangelingDart.desc }
+    .suffix = Летаргический

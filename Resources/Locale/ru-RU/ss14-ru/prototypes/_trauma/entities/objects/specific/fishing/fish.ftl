@@ -1,0 +1,12 @@
+ent-BaseFishTrauma = { ent-BaseFish }
+    .desc = { ent-BaseFish.desc }
+ent-FishAbductor = рыба-похититель
+    .desc = Жутко..
+ent-FishDumb = тупая рыба
+    .desc = У неё даже трёх измерений нет! Какой болван.
+ent-FishFatFuckingCunt = жирная чёртова рыба
+    .desc = Убейте её из милосердия.
+ent-FishNeedle = рыба-игла
+    .desc = Её плоть когда-то была человеческой.
+ent-FishSquid = кальмар
+    .desc = Полон чернил!

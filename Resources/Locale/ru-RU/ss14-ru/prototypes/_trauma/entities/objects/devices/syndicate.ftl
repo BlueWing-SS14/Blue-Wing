@@ -1,0 +1,10 @@
+ent-AppraisalToolRadioJammer = { ent-AppraisalTool }
+    .desc = { ent-AppraisalTool.desc }
+    .suffix = Глушитель
+ent-DoorRemoteSyndicate = пульт дверей Синдиката
+    .desc = Устройство, способное удалённо открывать и блокировать двери. Этот работает для агентов Синдиката.
+ent-BorgRadioJammer = радиоглушитель
+    .desc = { ent-BaseJammer.desc }
+ent-HandheldStationMapRecordsTablet = карта станции
+    .desc = Отображает схему текущей станции.
+    .suffix = Планшет записей

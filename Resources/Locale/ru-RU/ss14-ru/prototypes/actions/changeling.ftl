@@ -6,8 +6,6 @@ ent-ActionChangelingBiodegrade = Биоразложение
         Требуется 20 химикатов.
 ent-ActionChangelingDevour = [color=red]Поглотить[/color]
     .desc = Поглощайте сущность ваших жертв и впитывайте их личности и разум в себя.
-ent-ActionChangelingTransform = [color=red]Трансформация[/color]
-    .desc = Трансформируйтесь и обретайте личности тех, кого вы поглотили.
 ent-ActionChangelingStasis = "[color=red]Впасть в стазис[/color]"
     .desc = Впасть в состояние регенеративного стазиса, имитируя смерть.
 ent-ActionChangelingStasisWeak = { ent-ActionChangelingStasis }

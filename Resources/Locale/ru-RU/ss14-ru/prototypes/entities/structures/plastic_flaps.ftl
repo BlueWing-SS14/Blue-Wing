@@ -1,5 +1,5 @@
-ent-PlasticFlapsBase = { ent-BaseStructureDynamic }
-    .desc = { ent-BaseStructureDynamic.desc }
+ent-PlasticFlapsBase = { ent-BaseStructure }
+    .desc = { ent-BaseStructure.desc }
 ent-PlasticFlapsClear = пластиковые шторки
     .desc = Тяжёлые пластиковые шторки. Сквозь них не пройти. Ни за что.
     .suffix = Прозрачные
