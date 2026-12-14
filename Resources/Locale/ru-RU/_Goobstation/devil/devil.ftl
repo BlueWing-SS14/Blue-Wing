@@ -2,13 +2,13 @@ devil-roundend-name = Дьявол
 
 objective-issuer-devil = Дьявол
 
-roundend-prepend-devil-contracts = Кто-то заключил [color=red]{$number}[/color] успешных контрактов.
+roundend-prepend-devil-contracts = Кто-то заключил успешных контрактов: [color=red]{$number}[/color].
 
-roundend-prepend-devil-contracts-named = [color=white]{$name}[/color] заключил [color=red]{$number}[/color] успешных контрактов.
+roundend-prepend-devil-contracts-named = [color=white]{$name}[/color] — заключено успешных контрактов: [color=red]{$number}[/color].
 
 devil-component-examined = [color=darkred]{CAPITALIZE(POSS-ADJ($target))} глаза слабо светятся красным.[/color]
 
-condemned-component-examined = [color=chartreuse]Глаза {$target} пусты и безжизненны.[/color]
+condemned-component-examined = [color=chartreuse]Глаза {$target} пусты и бездушны.[/color]
 
 devil-role-greeting = Вы — дьявол из глубин ада,
   который овладел телом {$playerName}.

@@ -15,7 +15,7 @@ lavaland-ruin-arrivals-shuttle = Обломки шаттла прибытия
 
 lavaland-ruin-wooden = Деревянное строение
 
-lavaland-ruin-seed-graveyard = Кладбище семян
+lavaland-ruin-seed-graveyard = Кладбище
 
 lavaland-ruin-seed-vault = Хранилище семян
 
@@ -39,7 +39,7 @@ lavaland-ruin-abductor = Инопланетный сигнал
 
 lavaland-ruin-cult = Космический сигнал
 
-lavaland-ruin-flesh = Мясная пещера
+lavaland-ruin-flesh = Пещера из плоти
 
 lavaland-ruin-flora = Растительная пещера
 
@@ -47,7 +47,7 @@ lavaland-ruin-ice = Ледяная пещера
 
 lavaland-ruin-rock = Каменная пещера
 
-lavaland-ruin-slime = Слизевая пещера
+lavaland-ruin-slime = Пещера слизи
 
 lavaland-ruin-hunt = Дом охотника
 

@@ -1,6 +1,6 @@
 cmd-nodevis-desc = Переключает визуализацию групп узлов.
-cmd-nodevis-help = Usage: nodevis
+cmd-nodevis-help = Использование: nodevis
 
 cmd-nodevisfilter-desc = Переключает показ конкретной группы в nodevis.
-cmd-nodevisfilter-help = Usage: nodevisfilter [filter]
-                         Omit filter to list currently masked-off
+cmd-nodevisfilter-help = Использование: nodevisfilter [filter]
+                         Не указывайте фильтр, чтобы вывести список скрытых групп

@@ -1,5 +1,5 @@
 cmd-substepatmos-desc = Делает один под-шаг атмосферной симуляции (атмотик) для указанной сущности грида. Неявно ставит атмосферную симуляцию на паузу.
-cmd-substepatmos-help = Usage: { $command } <EntityUid>
+cmd-substepatmos-help = Использование: { $command } <EntityUid>
 
 cmd-error-no-grid-provided-or-invalid-grid = Необходимо указать сущность грида или стоять на гриде для под-шага.
 cmd-error-couldnt-parse-entity = Указанную сущность не удалось распознать или она не существует. Попробуйте встать на нужный грид.

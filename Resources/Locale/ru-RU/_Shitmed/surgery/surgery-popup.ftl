@@ -66,13 +66,13 @@ surgery-popup-step-SurgeryStepRemoveItem = {$user} извлекает что-т�
 
 surgery-popup-step-SurgeryStepSealDismembermentWound = {$user} зашивает место отрыва на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepCloseBloodOutputs = {$user} зашивает выход крови на {$part} у {$target}.
+surgery-popup-step-SurgeryStepCloseBloodOutputs = {$user} зашивает кровоточащие сосуды на {$part} у {$target}.
 
 surgery-popup-step-SurgeryStepRemoveSeveredSkin = {$user} удаляет мёртвую кожу с {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepRemoveLeftoverBones = {$user} удаляет оставшиеся кости отрыва на {$part} у {$target}.
+surgery-popup-step-SurgeryStepRemoveLeftoverBones = {$user} удаляет костные осколки на месте отрыва на {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepHealOrgans = {$user} исправляет ткани органов внутри {$part} у {$target}.
+surgery-popup-step-SurgeryStepHealOrgans = {$user} восстанавливает ткани органов внутри {$part} у {$target}.
 
 surgery-popup-step-SurgeryStepMendBones = {$user} восстанавливает костные ткани внутри {$part} у {$target}.
 
@@ -158,7 +158,7 @@ surgery-popup-step-SurgeryStepInsertHiveNode = {$user} вставляет узе
 
 surgery-popup-step-SurgeryStepInsertResinSpinner = {$user} вставляет смоляной прядильщик в {$part} у {$target}!
 
-surgery-popup-step-SurgeryStepInsertNeurotoxinGland = {$user} вставляет железу нейротоксина в {$part} у {$target}!
+surgery-popup-step-SurgeryStepInsertNeurotoxinGland = {$user} вставляет нейротоксиновую железу в {$part} у {$target}!
 
 surgery-popup-step-SurgeryStepInsertAcidGland = {$user} вставляет кислотную железу в {$part} у {$target}!
 
@@ -168,4 +168,4 @@ surgery-popup-step-SurgeryStepInsertEggSack = {$user} вставляет яйц�
 
 surgery-popup-step-SurgeryStepXenoTakeSample = {$user} аккуратно извлекает кусочек {$part} у {$target}.
 
-surgery-popup-step-SurgeryStepGraftXenoSample = {$user} пересаживает ксенотканы на {$part} у {$target}!
+surgery-popup-step-SurgeryStepGraftXenoSample = {$user} пересаживает ксеноткань на {$part} у {$target}!

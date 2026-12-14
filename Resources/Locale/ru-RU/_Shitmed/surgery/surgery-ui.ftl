@@ -14,11 +14,11 @@ surgery-ui-window-steps-error-skills = У вас нет хирургически
 
 surgery-ui-window-steps-error-table = Для этого нужен операционный стол.
 
-surgery-ui-window-steps-error-armor = Нужно снять с них броню!
+surgery-ui-window-steps-error-armor = Сначала снимите с пациента броню!
 
 surgery-ui-window-steps-error-tools = Не хватает инструментов.
 
-surgery-error-laying = Они должны лежать!
+surgery-error-laying = Пациент должен лежать!
 
 surgery-error-self-surgery = Нельзя проводить операцию над самим собой!
 

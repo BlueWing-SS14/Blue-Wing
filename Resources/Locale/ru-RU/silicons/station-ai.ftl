@@ -1,17 +1,17 @@
 # General
-ai-wire-snipped = Один из ваших системных проводов был перерезан в { $source }.
+ai-wire-snipped = Перерезан один из ваших системных проводов: { $source }.
 wire-name-ai-vision-light = ИИЗ
 wire-name-ai-act-light = ИИД
-station-ai-takeover = ИИ захват
+station-ai-takeover = Захват ИИ
 station-ai-eye-name = око ИИ — { $name }
 station-ai-has-no-power-for-upload = Загрузка не удалась — ядро ИИ обесточено.
 station-ai-is-too-damaged-for-upload = Загрузка не удалась — ядро ИИ нужно отремонтировать.
 station-ai-core-losing-power = Ваше ядро ИИ питается от резервной батареи.
-station-ai-core-critical-power = Ваше ядро ИИ имеет критически низкий уровень энергии. Возобновите внешнее питание, иначе может произойти серьёзное повреждение данных!
+station-ai-core-critical-power = Заряд вашего ядра ИИ критически низок. Восстановите внешнее питание, иначе возможно серьёзное повреждение данных!
 station-ai-core-taking-damage = Ваше ядро ИИ получает физические повреждения.
 
 # Ghost role
-station-ai-ghost-role-name = Station AI
+station-ai-ghost-role-name = ИИ станции
 station-ai-ghost-role-description = Служите экипажу станции как её вечно бдительный ИИ.
 
 # Radial actions
@@ -32,7 +32,7 @@ toggle-light = Переключить свет
 ai-device-not-responding = Устройство не отвечает
 ai-device-no-access = У вас нет доступа к этому устройству
 
-ai-consciousness-download-warning = Ваше сознание начали загружать.
+ai-consciousness-download-warning = Ваше сознание загружается.
 
 # UI
 station-ai-customization-menu = Настройка ИИ
@@ -53,5 +53,5 @@ station-ai-icon-smiley = Улыбка
 station-ai-hologram-female = Женский образ
 station-ai-hologram-male = Мужской образ
 station-ai-hologram-face = Бестелесная голова
-station-ai-hologram-cat = Форма кота
-station-ai-hologram-dog = Форма корги
+station-ai-hologram-cat = Облик кота
+station-ai-hologram-dog = Облик корги

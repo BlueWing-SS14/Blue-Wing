@@ -61,6 +61,6 @@ ent-BoxHugSlotsPlasma = { ent-BoxHugSlots }
 ent-BoxSurvivalSlotsSyndicatePlasma = { ent-BoxSurvivalSlotsSyndicate }
     .desc = { ent-BoxSurvivalSlotsSyndicate.desc }
     .suffix = Синдикат плазма
-ent-BoxSurvivalSlotsSilicon = коробка выживания для кремниевых
+ent-BoxSurvivalSlotsSilicon = коробка выживания для синтетиков
     .desc = Коробка с базовыми инструментами для самостоятельного ремонта.
     .suffix = { ent-BoxSurvivalSlots.suffix }

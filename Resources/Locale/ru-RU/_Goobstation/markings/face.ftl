@@ -30,13 +30,13 @@ marking-FaceCrowLeft = Морщинки у глаза (слева)
 
 marking-FaceCrowLeft-crow_l = Морщинки у глаза (слева)
 
-marking-FaceEarRight = Закрытое ухо (справа)
+marking-FaceEarRight = Покрытие уха (справа)
 
-marking-FaceEarRight-ear_r = Закрытое ухо (справа)
+marking-FaceEarRight-ear_r = Покрытие уха (справа)
 
-marking-FaceEarLeft = Закрытое ухо (слева)
+marking-FaceEarLeft = Покрытие уха (слева)
 
-marking-FaceEarLeft-ear_l = Закрытое ухо (слева)
+marking-FaceEarLeft-ear_l = Покрытие уха (слева)
 
 marking-FaceEyebrowRight = Бровь (справа)
 

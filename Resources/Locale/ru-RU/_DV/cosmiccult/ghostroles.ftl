@@ -14,13 +14,13 @@ ghost-role-information-chantry-victim-name = Узник Пустой часов�
 
 ghost-role-information-chantry-victim-description = Киборг, запертый в Пустой часовне. Если ритуал завершится, вы превратитесь в Энтропийного Колосса.
 
-ghost-role-information-custodian-name = Злой страж
+ghost-role-information-custodian-name = Зловещий страж
 
-ghost-role-information-lodestar-name = Злая путеводная звезда
+ghost-role-information-lodestar-name = Зловещая путеводная звезда
 
 ghost-role-information-colossus-summon-description = Помогите Колоссу защитить его Изваяние.
 
-terror-colossus = Внимание, экипаж! Похоже, кто-то на вашей станции привлёк внимание огромной злой аномалии.
+terror-colossus = Внимание, экипаж! Похоже, кто-то на вашей станции привлёк внимание огромной зловещей аномалии.
 
 ghost-role-colossus-charactermenu = Вы должны приблизить конец всего сущего. Сейте неисчислимый хаос среди всех, кто встанет на вашем пути.
 
@@ -57,7 +57,7 @@ ghost-role-mindsink-still-searching = Он черпает силу из ноос
 
 ghost-role-mindsink-searching = Он начал черпать силу из ноосферы...
 
-ghost-role-mindsink-role-name = Злой поглотитель разума
+ghost-role-mindsink-role-name = Зловещий поглотитель разума
 
 ghost-role-mindsink-role-description = Служите экипажу станции, несмотря на ваше необычное происхождение.
 

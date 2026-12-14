@@ -1,5 +1,5 @@
-changecvar-simple-debug_test_cvar = Does nothing.
-changecvar-full-debug_test_cvar = Просто простой тестовый cvar. Ничего не делает.
+changecvar-simple-debug_test_cvar = Ничего не делает.
+changecvar-full-debug_test_cvar = Простой тестовый cvar. Ничего не делает.
 
 changecvar-simple-events_enabled = Определяет, должна ли игра запускать станционные события.
 changecvar-full-events_enabled = Определяет, должна ли игра запускать станционные события.

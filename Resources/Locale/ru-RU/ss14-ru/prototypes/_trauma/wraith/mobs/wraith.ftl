@@ -1,2 +1,2 @@
-ent-MobWraithMidround = Призрак
+ent-MobWraithMidround = Фантом
     .desc = ПОЧТИ жуткий призрачок.

@@ -1,3 +1,3 @@
 ent-MobHeadcrab = головной слизень
-    .desc = Вы не хотите это трогать.
+    .desc = Лучше это не трогать.
     .suffix = { ent-SimpleSpaceMobBase.suffix }

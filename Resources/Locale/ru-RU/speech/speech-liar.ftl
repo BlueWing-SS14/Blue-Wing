@@ -10,11 +10,11 @@ liar-word-replacement-3 = неа
 liar-word-4 = неа
 liar-word-replacement-4 = ага
 
-liar-word-5 = угу
-liar-word-replacement-5 = не угу
+liar-word-5 = точно
+liar-word-replacement-5 = вряд ли
 
-liar-word-6 = не угу
-liar-word-replacement-6 = угу
+liar-word-6 = вряд ли
+liar-word-replacement-6 = точно
 
 liar-word-7 = конечно
 liar-word-replacement-7 = ни за что
@@ -53,13 +53,13 @@ liar-word-18 = ничто
 liar-word-replacement-18 = что-то
 
 liar-word-19 = тут
-liar-word-replacement-19 = ""
+liar-word-replacement-19 = не тут
 
 liar-word-20 = не тут
 liar-word-replacement-20 = тут
 
 liar-word-21 = здесь
-liar-word-replacement-21 = ""
+liar-word-replacement-21 = не здесь
 
 liar-word-22 = не здесь
 liar-word-replacement-22 = здесь

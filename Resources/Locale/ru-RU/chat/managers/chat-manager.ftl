@@ -17,8 +17,8 @@ chat-manager-dead-chat-disabled-message = Чат мёртвых был выкл�
 chat-manager-max-message-length-exceeded-message = Ваше сообщение превышает лимит в { $limit } символов
 chat-manager-no-headset-on-message = У вас нет гарнитуры!
 chat-manager-no-radio-key = Не задан ключ канала!
-chat-manager-no-such-channel = Нет канала с ключём '{ $key }'!
-chat-manager-whisper-headset-on-message = Вы не можете шептать в радио!
+chat-manager-no-such-channel = Нет канала с ключом «{ $key }»!
+chat-manager-whisper-headset-on-message = Нельзя шептать в рацию!
 
 # Unicode U+201C and U+201D Double quotes.
 chat-manager-speech-double-quote-begin = "
@@ -31,11 +31,11 @@ chat-manager-sender-announcement-wrap-message = [font size=14][bold]Объявл
 chat-manager-sender-announcement-wrap-message-signed = [font size=14][bold]Объявление {$sender}:[/bold][/font][font size=12]
                                                        {$message}[bold]
                                                        Отправитель: {$signature}[/bold][/font]
-chat-manager-entity-say-wrap-message = [BubbleHeader][bold][Name]{ $entityName }[/Name][/bold][/BubbleHeader] { $verb }, [font={ $fontType } size={ $fontSize } ]{ chat-manager-speech-double-quote-begin }[BubbleContent]{ $message }[/BubbleContent]{ chat-manager-speech-double-quote-end }[/font]
-chat-manager-entity-say-bold-wrap-message = [BubbleHeader][bold][Name]{ $entityName }[/Name][/bold][/BubbleHeader] { $verb }, [font={ $fontType } size={ $fontSize }]{ chat-manager-speech-double-quote-begin }[BubbleContent][bold]{ $message }[/bold][/BubbleContent]{ chat-manager-speech-double-quote-end }[/font]
+chat-manager-entity-say-wrap-message = [BubbleHeader][bold][Name]{ $entityName }[/Name][/bold][/BubbleHeader] { $verb }, [font={ $fontType } size={ $fontSize }]{ chat-manager-speech-double-quote-begin }[BubbleContent][font="{ $fontType }" size={ $fontSize }][color={ $color }]{ $message }[/color][/font][/BubbleContent]{ chat-manager-speech-double-quote-end }[/font]
+chat-manager-entity-say-bold-wrap-message = [BubbleHeader][bold][Name]{ $entityName }[/Name][/bold][/BubbleHeader] { $verb }, [font={ $fontType } size={ $fontSize }]{ chat-manager-speech-double-quote-begin }[BubbleContent][font="{ $fontType }" size={ $fontSize }][bold][color={ $color }]{ $message }[/color][/bold][/font][/BubbleContent]{ chat-manager-speech-double-quote-end }[/font]
 
-chat-manager-entity-whisper-wrap-message = [font size=11][italic][BubbleHeader][Name]{ $entityName }[/Name][/BubbleHeader] шепчет,{ chat-manager-speech-double-quote-begin }[BubbleContent]{ $message }[/BubbleContent]{ chat-manager-speech-double-quote-end }[/italic][/font]
-chat-manager-entity-whisper-unknown-wrap-message = [font size=11][italic][BubbleHeader]Кто-то[/BubbleHeader] шепчет, { chat-manager-speech-double-quote-begin }[BubbleContent]{ $message }[/BubbleContent]{ chat-manager-speech-double-quote-end }[/italic][/font]
+chat-manager-entity-whisper-wrap-message = [font size=11][italic][BubbleHeader][Name]{ $entityName }[/Name][/BubbleHeader] шепчет, { chat-manager-speech-double-quote-begin }[BubbleContent][color={ $color }][font="{ $fontType }"]{ $message }[/font][/color][/BubbleContent][font size=11]{ chat-manager-speech-double-quote-end }[/italic][/font]
+chat-manager-entity-whisper-unknown-wrap-message = [font size=11][italic][BubbleHeader]Кто-то[/BubbleHeader] шепчет, { chat-manager-speech-double-quote-begin }[BubbleContent][color={ $color }][font="{ $fontType }"]{ $message }[/color][/font][/BubbleContent][font size=11]{ chat-manager-speech-double-quote-end }[/italic][/font]
 
 # THE() is not used here because the entity and its name can technically be disconnected if a nameOverride is passed...
 chat-manager-entity-me-wrap-message = [italic]{ PROPER($entity) ->
@@ -58,7 +58,7 @@ chat-manager-dead-channel-name = МЁРТВЫЕ
 chat-manager-admin-channel-name = АДМИН
 
 chat-manager-rate-limited = Вы отправляете сообщения слишком быстро!
-chat-manager-rate-limit-admin-announcement = Предупреждение о превышении ограничения скорости: { $player }
+chat-manager-rate-limit-admin-announcement = Превышение лимита частоты сообщений: { $player }
 
 ## Speech verbs for chat
 

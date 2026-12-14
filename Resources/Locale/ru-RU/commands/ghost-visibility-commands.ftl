@@ -1,5 +1,5 @@
 cmd-toggleghostvisibility-desc = Переключает видимость призраков на клиенте.
-cmd-toggleghostvisibility-help = Использование: toggleghostvisibility
+cmd-toggleghostvisibility-help = Использование: toggleghostvisibility [bool]
 
 cmd-toggleselfghost-desc = Переключает возможность видеть собственного призрака.
 

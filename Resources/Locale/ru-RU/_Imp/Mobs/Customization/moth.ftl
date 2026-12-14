@@ -176,7 +176,7 @@ marking-HandTwistingRightMoth = Шрам (витой, правая кисть)
 
 marking-HandTwistingRightMoth-twisting = Витой шрам (правая кисть)
 
-marking-PlateBlunt = Голова (тупая)
+marking-PlateBlunt = Голова (скруглённая)
 
 marking-PlateHeart = Голова (сердце)
 

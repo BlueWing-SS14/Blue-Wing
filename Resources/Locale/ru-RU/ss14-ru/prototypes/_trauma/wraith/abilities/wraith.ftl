@@ -1,2 +1,2 @@
-ent-MidroundWraithAbilities = Способности призрака посреди раунда
+ent-MidroundWraithAbilities = Способности фантома посреди раунда
     .desc = { "" }

@@ -1,5 +1,5 @@
 ent-MaterialCosmicCultEntropy = частица энтропии
-    .desc = Затвердевшая частица энтропийной сущности. Онемляет на ощупь.
+    .desc = Затвердевшая частица энтропийной сущности. От прикосновения немеют пальцы.
     .suffix = 20
 ent-MaterialCosmicCultEntropy1 = { ent-MaterialCosmicCultEntropy }
     .desc = { ent-MaterialCosmicCultEntropy.desc }

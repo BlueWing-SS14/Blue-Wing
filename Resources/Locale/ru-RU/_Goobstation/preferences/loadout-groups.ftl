@@ -1,50 +1,50 @@
-loadout-group-ntr-head = Голова: представитель Нанотрейзен
+loadout-group-ntr-head = Представитель Нанотрейзен, голова
 
-loadout-group-ntr-backpack = Рюкзак представителя Нанотрейзен
+loadout-group-ntr-backpack = Представитель Нанотрейзен, рюкзак
 
-loadout-group-ntr-neck = Шея: представитель Нанотрейзен
+loadout-group-ntr-neck = Представитель Нанотрейзен, шея
 
-loadout-group-ntr-jumpsuit = Комбинезон представителя Нанотрейзен
+loadout-group-ntr-jumpsuit = Представитель Нанотрейзен, комбинезон
 
-loadout-group-ntr-belt = Пояс представителя Нанотрейзен
+loadout-group-ntr-belt = Представитель Нанотрейзен, пояс
 
-loadout-group-ntr-shoes = Обувь представителя Нанотрейзен
+loadout-group-ntr-shoes = Представитель Нанотрейзен, обувь
 
-loadout-group-roboticist-head = Голова: робототехник
+loadout-group-roboticist-head = Робототехник, голова
 
-loadout-group-roboticist-jumpsuit = Комбинезон робототехника
+loadout-group-roboticist-jumpsuit = Робототехник, комбинезон
 
-loadout-group-roboticist-backpack = Рюкзак робототехника
+loadout-group-roboticist-backpack = Робототехник, рюкзак
 
-loadout-group-roboticist-outerclothing = Верхняя одежда робототехника
+loadout-group-roboticist-outerclothing = Робототехник, верхняя одежда
 
-loadout-group-roboticist-gloves = Перчатки робототехника
+loadout-group-roboticist-gloves = Робототехник, перчатки
 
-loadout-group-roboticist-shoes = Обувь робототехника
+loadout-group-roboticist-shoes = Робототехник, обувь
 
-loadout-group-roboticist-id = ID робототехника
+loadout-group-roboticist-id = Робототехник, ID-карта
 
-loadout-group-security-neck = Шея: служба безопасности
+loadout-group-security-neck = Служба безопасности, шея
 
-loadout-group-captain-mask = Маска капитана
+loadout-group-captain-mask = Капитан, маска
 
-loadout-group-salvage-specialist-neck = Шея: утилизатор
+loadout-group-salvage-specialist-neck = Утилизатор, шея
 
-loadout-group-chemist-head = Голова: химик
+loadout-group-chemist-head = Химик, голова
 
-loadout-group-hos-shoes = Обувь главы службы безопасности
+loadout-group-hos-shoes = Глава службы безопасности, обувь
 
-loadout-group-brigmedic-outer = Верхняя одежда бригмедика
+loadout-group-brigmedic-outer = Бригмедик, верхняя одежда
 
-loadout-group-security-melee = Холодное оружие службы безопасности
+loadout-group-security-melee = Служба безопасности, холодное оружие
 
 # Virology
-loadout-group-virologist-jumpsuit = Комбинезон вирусолога
+loadout-group-virologist-jumpsuit = Вирусолог, комбинезон
 
-loadout-group-virologist-backpack = Рюкзак вирусолога
+loadout-group-virologist-backpack = Вирусолог, рюкзак
 
-loadout-group-virologist-outerclothing = Верхняя одежда вирусолога
+loadout-group-virologist-outerclothing = Вирусолог, верхняя одежда
 
-loadout-group-virologist-id = ID вирусолога
+loadout-group-virologist-id = Вирусолог, ID-карта
 
 loadout-group-radiohost-jumpsuit = Рубашка

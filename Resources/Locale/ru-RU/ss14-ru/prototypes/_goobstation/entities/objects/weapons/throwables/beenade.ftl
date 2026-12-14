@@ -1,2 +1,2 @@
-ent-BeeGrenade = Бинада
+ent-BeeGrenade = пчелограната
     .desc = Только не пчёлы!!!

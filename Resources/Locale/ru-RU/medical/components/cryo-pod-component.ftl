@@ -17,7 +17,7 @@ cryo-pod-window-status-ready-to-inject = Готов к инъекции
 cryo-pod-window-status-injecting = Инъекция реагентов...
 cryo-pod-window-status-not-ready = НЕ ГОТОВО
 cryo-pod-window-status-cooling = Охлаждение пациента...
-cryo-pod-window-checklist-pressure = Герметезировано
+cryo-pod-window-checklist-pressure = Герметизировано
 cryo-pod-window-checklist-chemicals = Доступные реагенты
 cryo-pod-window-checklist-temperature = Криогенная температура
 cryo-pod-window-checklist-fail = { $item } — НЕТ
@@ -32,11 +32,11 @@ cryo-pod-window-eject-error = Сбой механизма извлечения. 
 
 cryo-pod-window-chems-no-beaker = Ёмкость не вставлена
 cryo-pod-window-chems-empty-beaker = Ёмкость пуста
-cryo-pod-window-chems-injecting-tooltip = Ввод { $quantity }u
-cryo-pod-window-inject-1u = 1u
-cryo-pod-window-inject-5u = 5u
-cryo-pod-window-inject-10u = 10u
-cryo-pod-window-inject-20u = 20u
+cryo-pod-window-chems-injecting-tooltip = Ввод { $quantity } ед.
+cryo-pod-window-inject-1u = 1 ед.
+cryo-pod-window-inject-5u = 5 ед.
+cryo-pod-window-inject-10u = 10 ед.
+cryo-pod-window-inject-20u = 20 ед.
 # The eject beaker button has very little horizontal space, which is why it only says "eject"
 cryo-pod-window-eject-beaker = Извлечь
 cryo-pod-window-eject-patient = Извлечь пациента

@@ -4,7 +4,7 @@ ui-options-streamer-mode = Режим стримера
 
 ui-options-hear-self = Слышать себя
 
-ui-options-function-tackle = Таклинг
+ui-options-function-tackle = Бросок на цель
 
 ui-options-function-strafe = Боковой шаг (лицом к курсору)
 
@@ -27,3 +27,5 @@ ui-options-function-rotate-mod = Модификатор поворота (кол
 ui-options-disable-radiation-static = Радиационные помехи
 
 ui-options-disable-radiation-static-tooltip = Убирает помехи на камере, вызванные радиацией.
+
+ui-options-vision-darkness-scale = Затемнение вне поля зрения

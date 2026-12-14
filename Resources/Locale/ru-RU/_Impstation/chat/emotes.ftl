@@ -1,11 +1,11 @@
 # Names
 
 # Names
-chat-emote-name-bubble = Пузырьки
+chat-emote-name-bubble = Пускать пузыри
 
-chat-emote-name-pop = Хлоп
+chat-emote-name-pop = Хлопать
 
-chat-emote-name-crack = Хруст пальцев
+chat-emote-name-crack = Хрустеть пальцами
 
 # Message
 chat-emote-msg-bubble = пускает пузыри.

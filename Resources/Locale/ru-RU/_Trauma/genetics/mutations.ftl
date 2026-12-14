@@ -8,11 +8,11 @@ MutationColdAdaptation-mutated = Ваше тело приятно охлажда
 
 MutationHeatAdaptation-mutated = Ваше тело приятно согревается.
 
-MutationThermalAdaptation-mutated = Ваше тело ощущает приятную комнатную температуру.
+MutationThermalAdaptation-mutated = Вашему телу приятно, как при комнатной температуре.
 
 MutationPressureAdaptation-mutated = Ваше тело немеет.
 
-MutationColdWeakness-mutated = Ваша кожа покалывает.
+MutationColdWeakness-mutated = Кожу покалывает.
 
 MutationHeatWeakness-mutated = Ваши потовые железы закрываются.
 
@@ -46,16 +46,16 @@ MutationMindReader-popup-plunge = Вы погружаетесь в разум {$
 
 MutationMindReader-popup-alert = Вы чувствуете, как в ваш разум проникает что-то чужое.
 
-MutationMindReader-popup-messages = Вы ловите обрывки воспоминаний о прошлых разговорах {POSS-ADJ($target)}...
+MutationMindReader-popup-messages = Вы ловите обрывки воспоминаний о {POSS-ADJ($target)} прошлых разговорах...
 
-MutationMindReader-popup-message-format = "{$message}"
+MutationMindReader-popup-message-format = «{$message}»
 
-MutationMindReader-popup-combat-mode = Вы выясняете, что намерение {POSS-ADJ($target)} — {$combat ->
+MutationMindReader-popup-combat-mode = Вы выясняете, что {POSS-ADJ($target)} намерение — {$combat ->
     [true] навредить
     *[false] помочь
 }...
 
-MutationMindReader-popup-true-identity = Вы выясняете, что настоящая личность {POSS-ADJ($target)} — {$name}!
+MutationMindReader-popup-true-identity = Вы выясняете, что {POSS-ADJ($target)} настоящее имя — {$name}!
 
 MutationAutotomy-mutated = Ваши суставы кажутся расшатанными.
 
@@ -89,7 +89,7 @@ MutationAntiGlow-mutated = Свет вокруг вас, кажется, исч�
 
 MutationStrength-mutated = Вы чувствуете себя сильнее.
 
-MutationStimmed-mutated = Вы чувствуете прилив стимуляторов.
+MutationStimmed-mutated = Вас переполняет энергия стимуляторов.
 
 MutationInsulated-mutated = Кончики ваших пальцев немеют.
 
@@ -133,11 +133,11 @@ MutationRockAbsorber-mutated = Вас невероятно тянет на ка�
 
 MutationRockAbsorber-removed = Вас снова тянет на обычную еду.
 
-MutationInexorable-mutated = Вы чувствуете неумолимость.
+MutationInexorable-mutated = Вы чувствуете себя неудержимым.
 
 MutationInexorable-removed = Вы вдруг чувствуете себя более человечным.
 
-MutationChameleon-mutated = Вы чувствуете единство с окружением.
+MutationChameleon-mutated = Вы сливаетесь с окружением.
 
 MutationChameleon-removed = Вы чувствуете себя странно беззащитным.
 
@@ -199,11 +199,11 @@ MutationHeckaciousLarincks-mutated = дуге что ВИШ твои слова 
 
 MutationHeckaciousLarincks-removed = Демоническая сущность, владевшая вашей гортанью, наконец отпустила её.
 
-MutationMute-mutated = Вы совершенно не можете выразить себя.
+MutationMute-mutated = Вы совершенно не способны изъясниться.
 
 MutationMute-removed = Вы снова можете свободно говорить.
 
-MutationUnintelligible-mutated = Вы не можете сформировать связные мысли!
+MutationUnintelligible-mutated = Вы не можете связать и двух мыслей!
 
 MutationUnintelligible-removed = Ваш разум становится яснее.
 
@@ -217,7 +217,7 @@ MutationChav-removed = Вам больше не хочется быть груб
 
 MutationElvis-mutated = Вы чувствуете себя очень неплохо, милашка.
 
-MutationElvis-removed = Вам кажется, что сейчас было бы неплохо немного меньше разговоров.
+MutationElvis-removed = Вам кажется, что сейчас не помешало бы поменьше разговоров.
 
 MutationStoner-mutated = Вы чувствуете... абсолютное спокойствие, чувак!
 
@@ -263,9 +263,9 @@ MutationShockTouch-mutated = Вы чувствуете, как по вашим �
 
 MutationShockTouch-removed = Энергия в ваших руках утихает.
 
-MutationMendingTouch-mutated = Ваша рука ощущает благословение!
+MutationMendingTouch-mutated = Ваша рука благословлена!
 
-MutationMendingTouch-removed = Ваша рука снова ощущает себя светской.
+MutationMendingTouch-removed = Благодать покидает вашу руку.
 
 MutationVoidMagnet-mutated = Вы чувствуете тяжёлую, глухую силу за стенами, которая наблюдает за вами.
 

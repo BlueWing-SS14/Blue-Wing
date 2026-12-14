@@ -14,6 +14,6 @@ knowledge-category-Medical = Медицина
 
 knowledge-category-Physical = Физическая подготовка
 
-knowledge-category-Intellectual = Интеллектуальные
+knowledge-category-Intellectual = Интеллект
 
-knowledge-category-Scientific = Научные
+knowledge-category-Scientific = Наука

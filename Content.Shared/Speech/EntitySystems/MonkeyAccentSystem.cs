@@ -23,6 +23,7 @@ public sealed partial class MonkeyAccentSystem : RelayAccentSystem<MonkeyAccentC
         for (var i = 0; i < words.Length; i++)
         {
             var word = words[i];
+            var ru = CyrillicText.ContainsCyrillic(word); // ru-RU: УУК ААХ
 
             if (random.NextDouble() >= 0.5)
             {
@@ -30,23 +31,23 @@ public sealed partial class MonkeyAccentSystem : RelayAccentSystem<MonkeyAccentC
                 {
                     foreach (var __ in word)
                     {
-                        accentedMessage.Append('O');
+                        accentedMessage.Append(ru ? 'У' : 'O');
                     }
 
                     if (random.NextDouble() >= 0.3)
-                        accentedMessage.Append('K');
+                        accentedMessage.Append(ru ? 'К' : 'K');
                 }
                 else
-                    accentedMessage.Append('O');
+                    accentedMessage.Append(ru ? 'У' : 'O');
             }
             else
             {
                 foreach (var __ in word)
                 {
                     if (random.NextDouble() >= 0.8)
-                        accentedMessage.Append('H');
+                        accentedMessage.Append(ru ? 'Х' : 'H');
                     else
-                        accentedMessage.Append('A');
+                        accentedMessage.Append(ru ? 'А' : 'A');
                 }
 
             }

@@ -6,7 +6,7 @@ advertisement-cigs-deluxe-3 = УДОВОЛЬСТВИЕ ОТ НАНОТРЕЙЗЕ
 
 advertisement-cigs-deluxe-4 = УДОВОЛЬСТВИЕ «ПОЛ-МОЛЛ»!!
 
-advertisement-cigs-deluxe-5 = ПОЛУЧИ СВОЙ НАНОЛБОРО-БЛЮЗ!!
+advertisement-cigs-deluxe-5 = КУРИ «НАНОЛБОРО БЛЮ»!!
 
 advertisement-cigs-deluxe-6 = ФИЛЬТРЫ «КОСМИЧЕСКИЙ ВЕРБЛЮД» УЖЕ ЗДЕСЬ!!
 
@@ -16,7 +16,7 @@ advertisement-cigs-deluxe-8 = ПОПРОБУЙ ИЗЫСКАННОСТЬ ДЛЯ �
 
 advertisement-cigs-deluxe-9 = КАЧЕСТВО «ЧЕСТЕРФИЛД»!!
 
-advertisement-cigs-deluxe-10 = ГЛАДКОСТЬ «ОЛД ГОЛД»!!
+advertisement-cigs-deluxe-10 = МЯГКОСТЬ «ОЛД ГОЛД»!!
 
 advertisement-cigs-deluxe-11 = СВЕЖЕСТЬ «Н&Т»!!
 

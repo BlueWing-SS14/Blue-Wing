@@ -41,17 +41,17 @@ marking-DionaGarlandHead = Диона, Гирлянда (Цветы)
 
 marking-DionaKingHead-king_flower = Цветы
 marking-DionaKingHead-king_leaves = Листья
-marking-DionaKingHead = Диона, Флауэркинг (Цветы)
+marking-DionaKingHead = Диона, Цветочный король (Цветы)
 
-marking-DionaLaurelHead-laurel = Диона, Кальмия (Листья)
-marking-DionaLaurelHead = Диона, Кальмия (Листья)
+marking-DionaLaurelHead-laurel = Диона, Лавр (Листья)
+marking-DionaLaurelHead = Диона, Лавр (Листья)
 
 marking-DionaLeafyHeadTop-leafy = Диона, Листья (Листья)
 marking-DionaLeafyHeadTop = Диона, Листья (Листья)
 
 marking-DionaLotusHead-lotus_flower = Цветок
 marking-DionaLotusHead-lotus_leaves = Листья
-marking-DionaLotusHead = Диона, Лотус (Цветы)
+marking-DionaLotusHead = Диона, Лотос (Цветы)
 
 marking-DionaMeadowHeadTop-meadow = Диона, Луг
 marking-DionaMeadowHeadTop = Диона, Луг
@@ -79,7 +79,7 @@ marking-DionaShrubHeadTop = Диона, Кустарник (Колючки)
 marking-DionaSpinnerHeadSide-spinner_branches = Ветки
 marking-DionaSpinnerHeadSide-spinner_leaves = Листья
 marking-DionaSpinnerHeadSide-spinner_eyes = Глаза
-marking-DionaSpinnerHeadSide = Диона, Спиннер
+marking-DionaSpinnerHeadSide = Диона, Вертушка
 
 marking-DionaSproutHeadSide-sprout_leaf = Листок
 marking-DionaSproutHeadSide-sprout_eyes = Глаза

@@ -24,7 +24,7 @@ carp-scroll-complete = Теперь вы мастер Пути Спящего К
 
 carp-saying-huah = ХУА!
 
-carp-saying-hya = ХЪЯ!
+carp-saying-hya = ХЬЯ!
 
 carp-saying-choo = ЧУ!
 
@@ -46,7 +46,7 @@ carp-saying-kiya = КИЯААА!
 
 carp-saying-omae = ОМАЭ ВА МОУ СИНДЭЙРУ!
 
-carp-saying-see = ТЕБЯ НЕ ВИДНО!
+carp-saying-see = ТЫ МЕНЯ НЕ ВИДИШЬ!
 
 carp-saying-time = МОЁ ВРЕМЯ НАСТАЛО!!
 
@@ -80,7 +80,7 @@ martial-arts-fail-target-headless = У цели нет головы, котор�
 
 martial-arts-fail-target-muted = Вы уже свалили цель с ног!
 
-capoeira-fail-low-velocity = Вы слишком медленны для этой комбинации!
+capoeira-fail-low-velocity = Вы двигаетесь слишком медленно для этой комбинации!
 
 ninjutsu-fail-loss-of-surprise = Ваши намерения раскрыты! Этот приём невозможен!
 
@@ -100,7 +100,7 @@ cqc-restrain = Захват!
 
 cqc-pressure = Пощёчина!
 
-cqc-consecutive = ПОСЛЕДОВАТЕЛЬНО! C! Q! C!
+cqc-consecutive = КОМБО! C! Q! C!
 
 cqc-leg-sweep = Хия!
 
@@ -110,7 +110,7 @@ spacebear-pawslam = УДАР ЛАПОЙ!
 
 spacebear-smokey = СМОКИ!
 
-judo-discombobulate = СБИВАЕМ С ТОЛКУ!
+judo-discombobulate = ДЕЗОРИЕНТАЦИЯ!
 
 judo-eyepoke = ТЫЧОК В ГЛАЗ!
 

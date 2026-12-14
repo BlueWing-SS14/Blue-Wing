@@ -1,4 +1,4 @@
-ent-MobWraith = Призрак
+ent-MobWraith = Фантом
     .desc = ОЧЕНЬ жуткий призрачок.
 ent-MobWraithPlague = Чумоносец
     .desc = { ent-MobWraith.desc }

@@ -3,7 +3,7 @@ ghost-role-component-default-rules = Все стандартные правил�
                                      Вы не помните ничего из своей предыдущей жизни и не помните ничего из того, что узнали, будучи призраком.
                                      Вам разрешается помнить знания об игре в целом, например, как готовить, как использовать предметы и т.д.
                                      Вам [color=red]НЕ[/color] разрешается помнить или говорить имя, внешность и т.д. вашего предыдущего персонажа.
-ghost-role-information-nonantagonist-rules = Вы — [color={ role-type-crew-aligned-alternate-color }][bold]{ role-type-crew-aligned-name }[/bold][/color]. Поэтому вы не должны стремиться причинить вред станции и её экипажу.
+ghost-role-information-nonantagonist-rules = Вы — [color={ role-type-crew-aligned-alternate-color }][bold]{ role-type-crew-aligned-name }[/bold][/color]. Как правило, вы не должны стремиться причинить вред станции и её экипажу.
                                              Вы не помните ничего из своей предыдущей жизни и не помните ничего из того, что узнали, будучи призраком.
                                              Вам разрешено помнить знания об игре в целом, например, как готовить, как использовать предметы и т.д.
                                              Вам [color=red]НЕ[/color] разрешается помнить или говорить имя, внешность и т.д. вашего предыдущего персонажа.
@@ -30,7 +30,7 @@ ghost-role-information-silicon-rules = Вы — [color={ role-type-silicon-color
                                        Вам [color=red]НЕ[/color] разрешается помнить или говорить имя, внешность и т.д. вашего предыдущего персонажа.
 
 ghost-role-information-mouse-name = Мышь
-ghost-role-information-mouse-description = Голодная и озорная мышь.
+ghost-role-information-mouse-description = Голодная и озорная мышь. Используйте +p, чтобы общаться с другими мышами.
 
 ghost-role-information-cancer-mouse-name = Раковая мышь
 ghost-role-information-cancer-mouse-description = Облучённая мышь. Распространяйте свой недуг и ищите еду.
@@ -42,13 +42,13 @@ ghost-role-information-moproach-name = Швабракан
 ghost-role-information-moproach-description = Милый швабракан с ещё более милыми тапочками-швабрами на лапках.
 
 ghost-role-information-snail-name = Улитка
-ghost-role-information-snail-description = Маленькая улитка, которая не против немного побыть на свободе. Только не убегай за пределы клетки!
+ghost-role-information-snail-description = Маленькая улитка, которая не прочь прогуляться по космосу. Только не отрывайтесь от станции!
 
 ghost-role-information-snailspeed-name = Улитка
 ghost-role-information-snailspeed-description = Маленькая улитка с турбоулиточными ускорителями.
 
 ghost-role-information-snoth-name = Молитка
-ghost-role-information-snoth-description = Маленькая молитка, которая не против немного побыть на свободе. Только не убегай за пределы клетки!
+ghost-role-information-snoth-description = Маленькая молитка, которая не прочь прогуляться по космосу. Только не отрывайтесь от станции!
 
 ghost-role-information-giant-spider-name = Гигантский паук
 ghost-role-information-giant-spider-description = Обитатели этой станции выглядят очень аппетитно, а ваша липкая паутина идеально подходит для их ловли!
@@ -66,7 +66,7 @@ ghost-role-information-slimes-name = Слайм
 ghost-role-information-slimes-description = Обычный слайм, без особых нужд и интересов. Вы дружелюбны к окружающим.
 
 ghost-role-information-angry-slimes-name = Слайм
-ghost-role-information-angry-slimes-description = Всё вокруг раздражает ваши чувства, начинайте крушить!
+ghost-role-information-angry-slimes-description = Всё вокруг раздражает ваши инстинкты — уничтожьте их!
 ghost-role-information-angry-slimes-rules = Вы [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде с другими злыми слаймами.
 
 ghost-role-information-smile-name = Слайм Смайл
@@ -80,7 +80,7 @@ ghost-role-information-xeno-description = Вы ксено. Скоопериру�
 ghost-role-information-xeno-rules = Вы [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде с другими ксено.
 
 ghost-role-information-revenant-name = Ревенант
-ghost-role-information-revenant-description = Вы Ревенант. Используйте свои силы, чтобы собирать души и наводить страх на команду. С помощью собранной эссенции открывайте новые способности.
+ghost-role-information-revenant-description = Вы Ревенант. Используйте свои силы, чтобы собирать души и сеять хаос среди экипажа. С помощью собранной эссенции открывайте новые способности.
 
 ghost-role-information-kangaroo-name = Кенгуру
 ghost-role-information-kangaroo-description = Вы кенгуру! Делайте всё, что делают кенгуру.
@@ -185,7 +185,7 @@ ghost-role-information-ert-medical-name = ОБР Медик
 ghost-role-information-ert-medical-description = Оказывайте содействие в медицинской помощи для решения проблем станции.
 
 ghost-role-information-cburn-agent-name = РХБЗЗ Оперативник
-ghost-role-information-cburn-agent-description = Высококвалифицированный специалист, способный справиться с любыми угрозами.
+ghost-role-information-cburn-agent-description = Высококвалифицированный агент Центкома, специализирующийся на биологических угрозах.
 
 ghost-role-information-centcom-official-name = Представитель ЦК
 ghost-role-information-centcom-official-description = Выполняйте обязанности, связанные с работой Центрального командования, такие как инспекция станции, составление служебных характеристик на руководителей и работа с факсом.
@@ -203,8 +203,8 @@ ghost-role-information-hellspawn-name = Адское отродье
 ghost-role-information-hellspawn-description = Несите смерть всем, кто не повинуется великой богине Нар'Си.
 
 ghost-role-information-Death-Squad-name = Оперативник Эскадрона смерти
-ghost-role-information-Death-Squad-description = Один из лучших агентов Nanotrasen. Выполните поставленную задачу любой (почти) ценой!
-ghost-role-information-Death-Squad-rules = Вы обязаны подчиняться приказам своего командира, вы фактически его [color={ role-type-familiar-color }][bold]{ role-type-familiar-name }[/bold][/color].
+ghost-role-information-Death-Squad-description = Нам нужен живой представитель Нанотрейзен, чтобы узнать, что произошло. А остальные? Ну... они свидетели.
+ghost-role-information-Death-Squad-rules = Ваши задачи просты: [color=red][bold]ликвидировать[/bold][/color] всех, кто не входит в штат Центрального командования. Распоряжения руководства могут это изменить.
 
 ghost-role-information-SyndiCat-name = СиндиКот
 ghost-role-information-SyndiCat-description = Вы — верный дрессированный питомец ядерных оперативников с микробомбой. Служите своему хозяину до самой смерти!
@@ -230,14 +230,14 @@ ghost-role-information-syndicate-reinforcement-medic-name = Боевой мед�
 ghost-role-information-syndicate-reinforcement-medic-description = Кому-то нужно подкрепление. Ваша задача — сохранить жизнь вызвавшему вас агенту.
 
 ghost-role-information-syndicate-reinforcement-spy-name = Шпион Синдиката
-ghost-role-information-syndicate-reinforcement-spy-description = Кому-то нужно подкрепление. Ваша специализация — шпионаж, постарайтесь не быть обнаруженными.
+ghost-role-information-syndicate-reinforcement-spy-description = Кому-то нужно подкрепление. Ваша специализация — шпионаж, постарайтесь не попасться.
 
 ghost-role-information-syndicate-reinforcement-thief-name = Вор Синдиката
 ghost-role-information-syndicate-reinforcement-thief-description = Кому-то нужно подкрепление. Ваша задача — проникнуть и забрать что-то ценное для своего агента.
 
 ghost-role-information-nukeop-reinforcement-name = Ядерный оперативник
 ghost-role-information-nukeop-reinforcement-description = Ядерным оперативникам нужно подкрепление. Вы, резервный агент, поможете им.
-ghost-role-information-nukeop-reinforcement-rules = Вы [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде с ядернымы оперативниками, которые призвали вас.
+ghost-role-information-nukeop-reinforcement-rules = Вы [color={ role-type-team-antagonist-color }][bold]{ role-type-team-antagonist-name }[/bold][/color], в команде с ядерными оперативниками, которые призвали вас.
 
 ghost-role-information-syndicate-monkey-reinforcement-name = Агент Синдиката-обезьяна
 ghost-role-information-syndicate-monkey-reinforcement-description = Кому-то нужно подкрепление. Вы, специально обученная обезьяна, поможете им.
@@ -265,7 +265,7 @@ ghost-role-information-derelict-mining-cyborg-name = Брошенный кибо
 ghost-role-information-derelict-mining-cyborg-description = Вы — киборг-шахтёр, который заблудился в космосе. После долгих лет воздействия ионных бурь вы оказываетесь рядом с космической станцией.
 
 ghost-role-information-derelict-syndicate-assault-cyborg-name = Брошенный штурмовой киборг Синдиката
-ghost-role-information-derelict-syndicate-assault-cyborg-description = Вы — раняя модель штурмового киборга Синдиката, которая заблудилась в космосе. После долгих лет воздействия ионных бурь вы оказываетесь рядом с космической станцией.
+ghost-role-information-derelict-syndicate-assault-cyborg-description = Вы — ранняя модель штурмового киборга Синдиката, которая заблудилась в космосе. После долгих лет воздействия ионных бурь вы оказываетесь рядом с космической станцией.
 
 ghost-role-information-security-name = Служба безопасности
 ghost-role-information-security-description = Вы входите в состав оперативной группы службы безопасности, но, похоже, попали в странную ситуацию...
@@ -277,59 +277,59 @@ ghost-role-information-medical-dentist-name = Стоматолог
 ghost-role-information-medical-description = Вы медицинский работник, но, похоже, попали в странную ситуацию...
 
 ghost-role-information-cargo-name = Снабжение
-ghost-role-information-cargo-description = Вы являетесь частью логистической миссии, но, похоже, попали в странную ситуацию...
+ghost-role-information-cargo-description = Вы участвуете в логистической миссии, но, похоже, попали в странную ситуацию...
 
 ghost-role-information-engineering-name = Инженерный
 ghost-role-information-engineering-description = Вы работаете инженером, но, похоже, попали в странную ситуацию...
 
 ghost-role-information-science-name = Научный
-ghost-role-information-science-description = Вы являетесь частью научной команды, но, похоже, попали в странную ситуацию...
+ghost-role-information-science-description = Вы входите в научную команду, но, похоже, попали в странную ситуацию...
 
 ghost-role-information-civilian-name = Гражданский
 ghost-role-information-civilian-description = Вы просто гуляли, но, похоже, попали в странную ситуацию...
 ghost-role-information-civilian-centcom-lawyer-name = Адвокат ЦК
 ghost-role-information-civilian-centcom-lawyer-description = Адвокат, прямо из Юридического отдела Центрального командования.
 
-ghost-role-information-command-name = Коммандир
-ghost-role-information-command-description = Вы являетесь членом командования, но, похоже, попали в странную ситуацию...
+ghost-role-information-command-name = Командир
+ghost-role-information-command-description = Вы — член командования, но, похоже, попали в странную ситуацию...
 
 ghost-role-information-lost-challenge-commander-name = Командир в отпуске
-ghost-role-information-lost-challenge-commander-description = Вы — член команды с другого корабля, которому предоставили отпуск вместе с одним из ваших грузовых техников.
+ghost-role-information-lost-challenge-commander-description = Вы — член командования с другого корабля, получивший увольнительную вместе с одним из своих грузовых техников.
 ghost-role-information-lost-challenge-commander-rules = Вы не враждебны к станции и делаете то, что должны, чтобы обеспечить собственное выживание.
                                      Вы не помните ничего из своей предыдущей жизни и не помните ничего из того, что узнали, будучи призраком.
                                      Вам разрешается помнить знания об игре в целом, например, как готовить, как использовать предметы и т.д.
-                                     Вам [color=red]НЕ[/color] разрешается помнить, имя, внешность и т.д. вашего предыдущего персонажа.
+                                     Вам [color=red]НЕ[/color] разрешается помнить или говорить имя, внешность и т.д. вашего предыдущего персонажа.
 
 ghost-role-information-lost-challenge-cargo-technican-name = Грузовой шофёр
-ghost-role-information-lost-challenge-cargo-technican-description = Вы — грузовой техник, получивший отпуск на берег вместе с одним из своих командиров.
+ghost-role-information-lost-challenge-cargo-technican-description = Вы — грузовой техник, получивший увольнительную вместе с одним из своих командиров.
 ghost-role-information-lost-challenge-cargo-technican-rules = Вы не враждебны станции и делаете то, что должны, чтобы обеспечить собственное выживание.
                                      Вы не помните ничего из своей предыдущей жизни и не помните ничего из того, что узнали, будучи призраком.
                                      Вам разрешается помнить знания об игре в целом, например, как готовить, как использовать предметы и т.д.
-                                     Вам [color=red]НЕ[/color] разрешается помнить, имя, внешность и т.д. вашего предыдущего персонажа.
+                                     Вам [color=red]НЕ[/color] разрешается помнить или говорить имя, внешность и т.д. вашего предыдущего персонажа.
 
 ghost-role-information-disaster-victim-name = Жертва катастрофы
 ghost-role-information-disaster-victim-description = Вы спаслись на спасательной капсуле с другой станции, которую постигла ужасная участь. Возможно, вас найдут и спасут.
 
 ghost-role-information-syndie-disaster-victim-name = Жертва катастрофы из Синдиката
-ghost-role-information-syndie-disaster-victim-description = Вы — обычный пассажир со станции Синдиката. К несчастью, спасательная капсула закинула вас во вражеский сектор...
+ghost-role-information-syndie-disaster-victim-description = Вы — обычный пассажир со станции Синдиката. Вы сбежали со своей родной станции и оказались на незнакомой территории...
 
 ghost-role-information-syndie-soldier-name = Солдат Синдиката
-ghost-role-information-syndie-soldier-description = Вы солдат Синдиката
+ghost-role-information-syndie-soldier-description = Вы — солдат Синдиката.
 
 ghost-role-information-syndie-soldier-teamlead-name = Командир команды Синдиката
 ghost-role-information-syndie-soldier-teamlead-description = Вы — командир огневой группы в оперативном отряде Синдиката.
 
 ghost-role-information-blackmarketeer-name = Торговец чёрного рынка
-ghost-role-information-blackmarketeer-description = Заключайте сделки или беритесь за непосильную работу, чтобы к концу смены собрать самые интересные предметы.
+ghost-role-information-blackmarketeer-description = Заключайте сделки или беритесь за подработки, чтобы к концу смены собрать самые интересные предметы.
 
 ghost-role-information-cossack-name = Древний путешественник
 ghost-role-information-cossack-description = Из истории, потерянной во времени, вы попадаете в наш век.
 
 ghost-role-information-pirate-name = Космический пират
-ghost-role-information-pirate-description = Агх, дружище! Собирайте крутые трофеи, но старайтесь избегать службы безопасности и утилизаторов!
+ghost-role-information-pirate-description = Выполняйте приказы своего капитана. Грабьте, мародёрствуйте, убивайте.
 
 ghost-role-information-pirate-captain-name = Капитан космических пиратов
-ghost-role-information-pirate-captain-description = Агх, дружище! Ты здесь главный, и тебе нужно разработать план, как заполучить эту сочную добычу с помощью крючка или мошенничества. Только постарайтесь избегать службы безопасности и утилизаторов!
+ghost-role-information-pirate-captain-description = Командуйте своей командой. Разбогатейте.
 
 ghost-role-information-artifact-name = Разумный артефакт
 ghost-role-information-artifact-description = Осуществляйте свои инопланетные прихоти. Принудительно активируйте свои узлы во благо или во зло.
@@ -342,16 +342,16 @@ ghost-role-information-gingerbread-description = Существо чистого
                                      Распространяйте паточную вкуснятину и хорошее настроение.
 
 ghost-role-information-mothership-core-name = Ядро материнского корабля
-ghost-role-information-mothership-core-desc = Вы — ядро матринского корабля ксеноборгов, помогите им размножиться, боргируя мозги, которые они вам приносят.
+ghost-role-information-mothership-core-desc = Вы — ядро материнского корабля ксеноборгов. Помогите им размножиться, боргируя мозги, которые они вам приносят.
 
 ghost-role-information-xenoborg-name = Ксеноборг
 ghost-role-information-xenoborg-desc = Странный киборг, сделанный, чтобы воспроизводить себя и захватывать станцию, превращая любое разумное существо в ксеноборга.
 
 ghost-role-information-wizard-name = Волшебник
-ghost-role-information-wizard-desc = Вы член Федерации космических волшебников, отправленный сюда, чтобы заставить станцию ​​содрогнуться перед вашей магической мощью.
+ghost-role-information-wizard-desc = ТЫ ВОЛШЕБНИК! Покажи станции, на что способна твоя магия.
 
 ghost-role-information-emotional-support-scurret-name = Слизенёк эмоциональной поддержки
-ghost-role-information-emotional-support-scurret-description = Поддерживайте экипаж, будьте очаровательными, часто говорите "ва".
+ghost-role-information-emotional-support-scurret-description = Поддерживайте экипаж, будьте очаровательными, почаще говорите «ва».
 
 ghost-role-information-space-changeling-name = Древний мозговой червь
 ghost-role-information-space-changeling-description = Взрослая особь мозгового червя генокрада, стремящаяся ассимилировать членов экипажа и скрываться в недрах станции. Этот мозговой червь особенно уязвим и нуждается в трупе, чтобы принять гуманоидный облик.

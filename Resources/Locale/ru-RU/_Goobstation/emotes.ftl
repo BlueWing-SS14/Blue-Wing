@@ -12,7 +12,7 @@ chat-emote-name-gulp = Сглотнуть
 
 chat-emote-name-surprised = Выглядеть удивлённым
 
-chat-emote-name-bagawk = Багаук
+chat-emote-name-bagawk = Кудахтать
 
 chat-emote-msg-flip = делает сальто!
 

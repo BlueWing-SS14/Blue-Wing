@@ -18,7 +18,7 @@ entity-condition-not-shadowling-or-thrall = цель — не тенелинг �
 
 entity-condition-guidebook-is-humanoid = цель — гуманоид
 
-entity-condition-guidebook-hypoport-target = цели можно передать гипопорт
+entity-condition-guidebook-hypoport-target = цели можно установить гипопорт
 
 entity-condition-guidebook-cybernetics-blacklist = не является кибернетической конечностью
 

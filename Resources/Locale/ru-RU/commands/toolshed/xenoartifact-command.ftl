@@ -1,5 +1,5 @@
 command-description-xenoartifact-list =
-    Выводит Uid список всех существующих ксеноартефактов.
+    Выводит список EntityUid всех существующих ксеноартефактов.
 command-description-xenoartifact-printmatrix =
     Выводит матрицу, отображающую все ребра между узлами.
 command-description-xenoartifact-totalresearch =
@@ -26,7 +26,7 @@ command-spawnartifactwithnode-spawn-artifact-item-hint = использоват�
 command-spawnartifactwithnode-spawn-artifact-structure-hint = использовать полноразмерный артефакт
 command-spawnartifactwithnode-spawn-artifact-type-hint = <artifact entity proto id>
 
-command-xenoartifact-common-node-hint = глубина {$depth} узел {$nodeId} стимулятор: '{$trigger}', 'эффект': '{$effect}'
+command-xenoartifact-common-node-hint = глубина { $depth }, узел { $nodeId }, стимулятор: «{ $trigger }», эффект: «{ $effect }»
 
 command-description-xenoartifact-unlockallnodes =
     Разблокирует все узлы артефакта.

@@ -1,4 +1,4 @@
-chat-radio-revolutionary = Революционный
+chat-radio-revolutionary = Революционеры
 
 chat-radio-head-revolutionary = Глава революции
 

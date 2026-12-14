@@ -114,7 +114,7 @@ entity-effect-guidebook-status-effect-old =
         [update]{ $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -220,7 +220,7 @@ entity-effect-guidebook-knockdown =
         [update]{ $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -228,7 +228,7 @@ entity-effect-guidebook-knockdown =
         [add]   { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } нокаут миниум { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -236,7 +236,7 @@ entity-effect-guidebook-knockdown =
         *[set]  { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } нокаут миниум { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -248,7 +248,7 @@ entity-effect-guidebook-knockdown =
                 [one] секунду
                 [few] секунды
                 *[other] секунд
-            } нокаута
+            } сбивания с ног
     }
 
 entity-effect-guidebook-set-solution-temperature-effect =

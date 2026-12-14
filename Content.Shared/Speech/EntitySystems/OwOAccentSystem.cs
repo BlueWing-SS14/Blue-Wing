@@ -37,6 +37,11 @@ public sealed partial class OwOAccentSystem : RelayAccentSystem<OwOAccentCompone
             .Replace("r", "w")
             .Replace("R", "W")
             .Replace("l", "w")
-            .Replace("L", "W");
+            .Replace("L", "W")
+            // ru-RU
+            .Replace("р", "в")
+            .Replace("Р", "В")
+            .Replace("л", "в")
+            .Replace("Л", "В");
     }
 }

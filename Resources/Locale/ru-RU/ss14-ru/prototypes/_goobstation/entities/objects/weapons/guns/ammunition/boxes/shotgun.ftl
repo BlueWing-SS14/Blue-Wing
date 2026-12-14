@@ -1,6 +1,6 @@
 ent-BaseMagazineBoxShotgunHighCaliber = { ent-AmmoProviderShotgunShell }
     .desc = { ent-AmmoProviderShotgunShell.desc }
-ent-MagazineBoxShotgunHighCaliber = коробка патронов (8 калибр, карпоробь)
+ent-MagazineBoxShotgunHighCaliber = коробка патронов (8 калибр, карпечь)
     .desc = { ent-BaseMagazineBoxShotgunHighCaliber.desc }
 ent-MagazineBoxShotgunSlugHighCaliber = коробка патронов (8 калибр, пуля)
     .desc = { ent-BaseMagazineBoxShotgunHighCaliber.desc }

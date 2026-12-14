@@ -1,6 +1,6 @@
 steal-target-groups-cargo-supermatter-sliver = осколок суперматерии
 
-steal-target-groups-weapon-lawbringer = Закононосец
+steal-target-groups-weapon-lawbringer = Законник
 
 steal-target-groups-rapid-syringe-gun = скорострельный шприцемёт
 

@@ -1,12 +1,12 @@
 ent-MobPlagueRatSmall = чумная крыса
     .desc = Больная на вид крыса.
-    .suffix = Призрак
+    .suffix = Фантом
 ent-MobPlagueRatMedium = крыса, поражённая чумой
     .desc = Жалкая, отвратительная крыса.
-    .suffix = Призрак
+    .suffix = Фантом
 ent-MobPlagueRatLarge = Раздутая крысиная масса
     .desc = Ужасная масса гноя и бородавок, которая когда-то выглядела как крыса.
-    .suffix = Призрак
+    .suffix = Фантом
 ent-MobMadRat = бешеная крыса
     .desc = Очень слабая крыса, порождённая логовом.
-    .suffix = Призрак
+    .suffix = Фантом

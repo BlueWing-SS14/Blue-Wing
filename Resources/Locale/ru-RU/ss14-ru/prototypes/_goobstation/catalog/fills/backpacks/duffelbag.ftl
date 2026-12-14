@@ -1,5 +1,5 @@
 ent-ClothingBackpackDuffelSyndicateMedicHardsuitBundle = набор скафандра медика Синдиката
-    .desc = Излишки боевого скафандра медика, упакованные для вашей ролевой игры.
+    .desc = Списанный боевой скафандр медика, упакованный для ваших ролевых игр.
 ent-ClothingBackpackDuffelSyndicateStealthHardsuitBundle = набор стелс-скафандра Киберсан
     .desc = Набор продвинутого стелс-скафандра Киберсан.
 ent-ClothingBackpackDuffelSyndicateBurner = Набор «Горелка»
@@ -9,6 +9,6 @@ ent-ClothingBackpackDuffelSyndicateM90Bundle = набор М-90
 ent-ClothingBackpackDuffelSyndicateFilledWhimsy = набор Синдиката «Радость и причуды»
     .desc = Набор со всем, что нужно синдикатовцу, чтобы хорошенько повеселиться.
 ent-ClothingBackpackDuffelSyndicateFilledCandy = набор конфет
-    .desc = Набор, битком набитый конфетами. У кого-то сладкоежка!
+    .desc = Набор, битком набитый конфетами. Кто-то тут сладкоежка!
 ent-ClothingBackpackDuffelSyndicateFilledHE1SG8 = набор HE1S-G8
     .desc = В этом наборе винтовка HE1S-G8 и 19 патронов для дополнительного веселья.

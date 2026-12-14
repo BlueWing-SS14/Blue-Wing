@@ -1,5 +1,5 @@
 ent-BulletPlasmaCutter = заряд резака
-    .desc = Неплохо, но получать от него попадание всё равно не хочется.
+    .desc = Не так уж страшно, но попадать под него всё равно не хочется.
 ent-BulletPlasmaCutterStrong = { ent-BulletPlasmaCutter }
     .desc = { ent-BulletPlasmaCutter.desc }
 ent-BulletHighCaliber = пуля (.50 противотехническая)

@@ -46,9 +46,9 @@ marking-BadMoltLArm = Шрам (неудачная линька, левая ру
 
 marking-BadMoltLArm-badmolt = Шрам (неудачная линька, левая рука)
 
-marking-BurqaSolidLizard = Бурка
+marking-BurqaSolidLizard = Паранджа
 
-marking-BurqaSolidLizard-burqasolidlizard = Бурка
+marking-BurqaSolidLizard-burqasolidlizard = Паранджа
 
 marking-HijabFashionableLizard = Хиджаб (модный)
 
@@ -110,9 +110,9 @@ marking-TailGecko-gecko1 = Хвост геккона
 
 marking-TailGecko-gecko2 = Пятна
 
-marking-TailSnailLizard = Ракушка улитки
+marking-TailSnailLizard = Раковина улитки
 
-marking-TailSnailLizard-snizard1 = Ракушка
+marking-TailSnailLizard-snizard1 = Раковина
 
 marking-TailSnailLizard-snizard2 = Хвост
 

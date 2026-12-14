@@ -1,3 +1,3 @@
-materials-unit-use = использование
+materials-unit-use = использования
 
-materials-unit-ingot = слиток
+materials-unit-ingot = слитки

@@ -1,4 +1,4 @@
-ent-HighCaliberPelletShotgun = дробина (8 калибр, карпоробь)
+ent-HighCaliberPelletShotgun = дробина (8 калибр, карпечь)
     .desc = { ent-BaseBullet.desc }
 ent-HighCaliberPelletShotgunSpread = { ent-HighCaliberPelletShotgun }
     .desc = { ent-HighCaliberPelletShotgun.desc }

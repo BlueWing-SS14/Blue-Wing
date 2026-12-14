@@ -48,7 +48,7 @@ autodoc-error-step-invalid-StepCompleted = ШАГ УЖЕ ВЫПОЛНЕН
 
 autodoc-error-step-invalid-MissingTool = НЕТ НУЖНОГО ИНСТРУМЕНТА
 
-autodoc-error-step-invalid-DoAfterFailed = НЕЛЬЗЯ СДЕЛАТЬ ДО ЭТОГО
+autodoc-error-step-invalid-DoAfterFailed = ДЕЙСТВИЕ ПРЕРВАНО
 
 autodoc-error-item-unavailable = ПРЕДМЕТ НЕДОСТУПЕН
 
@@ -63,13 +63,13 @@ autodoc-error-patient-unsedated = ПАЦИЕНТУ НУЖНА СЕДАЦИЯ
 # Русская стилизация интерфейса: надписи сделаны в духе «Ostranauts» — английский заголовок и русский подзаголовок.
 autodoc-title = АВТОДОК MK.XIV
 
-autodoc-create-program = НОВОЕ РАСПИСАНИЕ
+autodoc-create-program = НОВАЯ ПРОГРАММА
 
-autodoc-program-title = НАЗВАНИЕ РАСПИСАНИЯ
+autodoc-program-title = НАЗВАНИЕ ПРОГРАММЫ
 
-autodoc-program-title-placeholder = Расписание {$number}
+autodoc-program-title-placeholder = Программа {$number}
 
-autodoc-abort-program = ПРЕРВАТЬ РАСПИСАНИЕ
+autodoc-abort-program = ПРЕРВАТЬ ПРОГРАММУ
 
 autodoc-view-program-title = ПРОСМОТР
 
@@ -77,17 +77,17 @@ autodoc-safety-enabled = БЕЗОПАСНОСТЬ ВКЛ
 
 autodoc-safety-disabled = БЕЗОПАСНОСТЬ ВЫКЛ
 
-autodoc-remove-program = УДАЛИТЬ РАСПИСАНИЕ
+autodoc-remove-program = УДАЛИТЬ ПРОГРАММУ
 
 autodoc-add-step = ДОБАВИТЬ ШАГ
 
 autodoc-remove-step = УДАЛИТЬ ШАГ
 
-autodoc-start-program = ЗАПУСТИТЬ РАСПИСАНИЕ
+autodoc-start-program = ЗАПУСТИТЬ ПРОГРАММУ
 
-autodoc-import-program = ИМПОРТ РАСПИСАНИЯ
+autodoc-import-program = ИМПОРТ ПРОГРАММЫ
 
-autodoc-export-program = ЭКСПОРТ РАСПИСАНИЯ
+autodoc-export-program = ЭКСПОРТ ПРОГРАММЫ
 
 autodoc-add-step-surgery = ПРОВЕСТИ ОПЕРАЦИЮ
 

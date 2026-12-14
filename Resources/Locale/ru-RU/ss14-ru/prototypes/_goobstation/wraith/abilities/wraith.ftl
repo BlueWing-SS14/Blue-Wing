@@ -1,4 +1,4 @@
-ent-WraithAbilities = Способности призрака
+ent-WraithAbilities = Способности фантома
     .desc = { "" }
 ent-HarbingerAbilities = Способности предвестника
     .desc = { ent-WraithAbilities.desc }

@@ -4,7 +4,7 @@ spell-fail-not-dead = Цель должна быть мертва.
 
 spell-fail-target-borg = Нельзя применить на боргов.
 
-spell-fail-target-silicon = Нельзя применить на силикона.
+spell-fail-target-silicon = Нельзя применить на синтетика.
 
 spell-fail-no-held-entity = Для этого заклинания в руках должен быть предмет.
 
@@ -20,9 +20,9 @@ spell-fail-item-destroyed = Ваша филактерия пропала!
 
 spell-fail-item-on-another-plane = Воскресить нельзя! Ваша филактерия находится на другом плане.
 
-spell-fail-bind-soul-silicon = Нельзя привязать душу в силиконовой форме!
+spell-fail-bind-soul-silicon = Нельзя привязать душу в форме синтетика!
 
-spell-fail-mutate-silicon = Нельзя мутировать в силиконовой форме!
+spell-fail-mutate-silicon = Нельзя мутировать в форме синтетика!
 
 spell-fail-tesla-blast = Вы теряете контроль над молнией!
 

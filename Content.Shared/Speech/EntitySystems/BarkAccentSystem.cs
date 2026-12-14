@@ -16,6 +16,12 @@ public sealed partial class BarkAccentSystem : RelayAccentSystem<BarkAccentCompo
         " Woof!", " WOOF", " wof-wof",
     ];
 
+    // ru-RU
+    private static readonly IReadOnlyList<string> BarksRu =
+    [
+        " Гав!", " ГАВ", " гав-гав",
+    ];
+
     private static readonly FrozenDictionary<string, string> SpecialWords =
         new Dictionary<string, string>
         {
@@ -36,8 +42,11 @@ public sealed partial class BarkAccentSystem : RelayAccentSystem<BarkAccentCompo
             message = message.Replace(word, repl);
         }
 
-        return message.Replace("!", random.Pick(Barks))
+        var barks = CyrillicText.ContainsCyrillic(message) ? BarksRu : Barks; // ru-RU
+        return message.Replace("!", random.Pick(barks))
             .Replace("l", "r")
-            .Replace("L", "R");
+            .Replace("L", "R")
+            .Replace("л", "р") // ru-RU
+            .Replace("Л", "Р");
     }
 }

@@ -4,7 +4,7 @@ fugitive-spawn = Вы падаете с потолка!
 
 fugitive-report-title = РАЗЫСКИВАЕТСЯ БЕГЛЕЦ!
 
-fugitive-report-first-line = В секторе замечен сбежавший беглец, который скрыл свою личность. Он может быть безбилетником на какой-нибудь станции.
+fugitive-report-first-line = В секторе замечен беглый преступник, скрывший свою личность. Он может быть безбилетником на какой-нибудь станции.
 
 fugitive-report-inhuman = {CAPITALIZE(THE($name))} — не человек. Дополнительных данных нет.
 
@@ -98,7 +98,7 @@ fugitive-crime-31 = Препятствование работе
 
 fugitive-crime-32 = Порча имущества
 
-fugitive-crime-33 = Неподача сообщения
+fugitive-crime-33 = Недонесение
 
 fugitive-crime-34 = Мародёрство
 
@@ -220,7 +220,7 @@ fugitive-crime-92 = Руководство преступной группиро
 
 fugitive-crime-93 = Подкуп руководящего лица
 
-fugitive-crime-94 = Братание
+fugitive-crime-94 = Неуставные отношения
 
 fugitive-crime-95 = Корпоративный шпионаж
 

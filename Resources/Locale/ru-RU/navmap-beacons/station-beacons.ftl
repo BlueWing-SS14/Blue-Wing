@@ -68,7 +68,7 @@ station-beacon-service = Сервисные помещения
 station-beacon-kitchen = Кухня
 station-beacon-bar = Бар
 station-beacon-botany = Гидропоника
-station-beacon-janitor = Коморка уборщика
+station-beacon-janitor = Каморка уборщика
 
 station-beacon-ai = ИИ
 station-beacon-ai-sat = ИИ Спутник

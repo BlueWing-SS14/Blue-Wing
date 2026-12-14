@@ -1,4 +1,4 @@
-health-analyzer-window-diseases = [color=red]Обнаружено присутствие болезни![/color]
+health-analyzer-window-diseases = [color=red]Обнаружена болезнь![/color]
 
 health-analyzer-window-disease-type-text = Генотип {$type}:
 

@@ -1,4 +1,4 @@
-admin-smite-hell-teleport-name = Отправиться в ад
+admin-smite-hell-teleport-name = Отправить в ад
 
 admin-smite-thunderstrike-name = Удар грома
 

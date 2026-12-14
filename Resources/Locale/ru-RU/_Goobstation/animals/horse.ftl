@@ -4,9 +4,9 @@ accent-words-horsemob-2 = Иии-го!
 
 accent-words-horsemob-3 = Иииигооо!
 
-accent-words-horsemob-4 = Гыр!
+accent-words-horsemob-4 = Фрр!
 
-accent-words-horsemob-5 = Гыыыр!
+accent-words-horsemob-5 = Фрррр!
 
 chat-speech-verb-name-horse = Лошадь
 

@@ -1,19 +1,19 @@
-flavor-base-futuristic = футуристичный
+flavor-base-futuristic = футуристично
 
-flavor-base-offensive = оскорбительный
+flavor-base-offensive = оскорбительно
 
 flavor-base-sigma = сигма
 
-flavor-complex-fentanyl = горящий деготь
+flavor-complex-fentanyl = как горящий дёготь
 
-flavor-base-tears = солёные слёзы
+flavor-base-tears = как солёные слёзы
 
-flavor-base-alienblood = инопланетный
+flavor-base-alienblood = инопланетно
 
-flavor-base-old = старый
+flavor-base-old = старо
 
-flavor-base-robust = крепкий
+flavor-base-robust = крепко
 
 flavor-complex-unicorntears = как слёзы единорога
 
-flavor-base-chuddy = чадовый
+flavor-base-chuddy = чадово

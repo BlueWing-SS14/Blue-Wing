@@ -1,75 +1,75 @@
-inspect-wound-minor = ранен
+inspect-wound-minor = лёгкие ранения
 
-inspect-wound-moderate = изранен
+inspect-wound-moderate = ранения
 
-inspect-wound-severe = сильно повреждён
+inspect-wound-severe = серьёзные повреждения
 
-inspect-wound-critical = изувечен
+inspect-wound-critical = тяжёлые увечья
 
-inspect-wound-loss = полностью изувечен
+inspect-wound-loss = страшные увечья
 
-inspect-wound-Bleeding-minor = немного кровоточит
+inspect-wound-Bleeding-minor = слабое кровотечение
 
-inspect-wound-Bleeding-moderate = кровоточит
+inspect-wound-Bleeding-moderate = кровотечение
 
-inspect-wound-Bleeding-severe = сильно кровоточит
+inspect-wound-Bleeding-severe = обильное кровотечение
 
-inspect-wound-Blunt-minor = в синяках
+inspect-wound-Blunt-minor = синяки
 
-inspect-wound-Blunt-moderate = избит
+inspect-wound-Blunt-moderate = ушибы
 
-inspect-wound-Blunt-severe = сильно избит
+inspect-wound-Blunt-severe = сильные ушибы
 
-inspect-wound-Slash-minor = порезан
+inspect-wound-Slash-minor = порезы
 
-inspect-wound-Slash-moderate = рассечён
+inspect-wound-Slash-moderate = рваные раны
 
-inspect-wound-Slash-severe = почти перерублен.
+inspect-wound-Slash-severe = глубокие рубленые раны
 
-inspect-wound-Pierce-minor = проколот
+inspect-wound-Pierce-minor = колотые раны
 
-inspect-wound-Pierce-moderate = пронзён
+inspect-wound-Pierce-moderate = глубокие проколы
 
-inspect-wound-Pierce-severe = тяжело насажен на предмет
+inspect-wound-Pierce-severe = сквозные ранения
 
-inspect-wound-Ballistic-minor = прострелен
+inspect-wound-Ballistic-minor = огнестрельное ранение
 
-inspect-wound-Ballistic-moderate = разворочен
+inspect-wound-Ballistic-moderate = огнестрельные раны
 
-inspect-wound-Ballistic-severe = весь в пулевых отверстиях
+inspect-wound-Ballistic-severe = множество пулевых отверстий
 
-inspect-wound-Burn-minor = обожжён
+inspect-wound-Burn-minor = ожоги
 
-inspect-wound-Burn-moderate = в волдырях
+inspect-wound-Burn-moderate = ожоговые волдыри
 
-inspect-wound-Burn-severe = обуглен
+inspect-wound-Burn-severe = обугливание
 
-inspect-wound-Cold-minor = переохлаждён
+inspect-wound-Cold-minor = переохлаждение
 
-inspect-wound-Cold-moderate = замёрз
+inspect-wound-Cold-moderate = обморожение
 
-inspect-wound-Cold-severe = обморожен
+inspect-wound-Cold-severe = сильное обморожение
 
-inspect-wound-Shock-minor = слегка обожжён дугой
+inspect-wound-Shock-minor = следы электродуги
 
-inspect-wound-Shock-moderate = поражён током
+inspect-wound-Shock-moderate = поражение током
 
-inspect-wound-Shock-severe = покрыт ожогами от электричества
+inspect-wound-Shock-severe = множественные электроожоги
 
-inspect-wound-Caustic-minor = сильно обожжён
+inspect-wound-Caustic-minor = сильные ожоги
 
-inspect-wound-Caustic-moderate = оплавлен
+inspect-wound-Caustic-moderate = оплавление тканей
 
-inspect-wound-Caustic-severe = некротизирован
+inspect-wound-Caustic-severe = некроз
 
-inspect-wound-Holy-minor = светится
+inspect-wound-Holy-minor = свечение
 
-inspect-wound-Holy-moderate = оплавлен
+inspect-wound-Holy-moderate = оплавление тканей
 
-inspect-wound-Holy-severe = полностью покрыт кислотными ожогами
+inspect-wound-Holy-severe = сплошные кислотные ожоги
 
-inspect-wound-weeping-avulsion-minor = разорван
+inspect-wound-weeping-avulsion-minor = разрыв тканей
 
-inspect-wound-weeping-avulsion-moderate = полностью разорван
+inspect-wound-weeping-avulsion-moderate = обширный разрыв тканей
 
-inspect-wound-weeping-avulsion-severe = полностью разорван, с большой потерей тканей
+inspect-wound-weeping-avulsion-severe = обширный разрыв с большой потерей тканей

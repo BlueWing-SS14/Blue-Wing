@@ -1,4 +1,4 @@
-possession-fail-changeling = Здесь нет души, с которой можно что-то сделать!
+possession-fail-changeling = Здесь нет души, которую можно было бы подчинить!
 
 possession-fail-heretic = Сила Мансуса не позволяет вам овладеть ими!
 
@@ -24,7 +24,7 @@ possession-fail-target-polymorphed = Эта форма слишком неста
 
 possession-popup-others = Конечности {$target} странно выгибаются, {POSS-ADJ($target)} глаза закатываются.
 
-possession-popup-self = Ваша душа выталкивается из тела!
+possession-popup-self = Вашу душу выталкивает из тела!
 
 possession-end-popup = {$target} застывает и безжизненно падает на землю.
 

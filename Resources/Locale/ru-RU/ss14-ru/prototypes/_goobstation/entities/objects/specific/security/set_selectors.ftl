@@ -1,2 +1,2 @@
-ent-HeadOfSecurityWeaponUndetermined = Коробка серии X-00
+ent-HeadOfSecurityWeaponUndetermined = коробка серии X-00
     .desc = Маленький пульт с блюспейс-технологией, сбрасывающий вам оружие серии X-00. Выбирайте с умом.
