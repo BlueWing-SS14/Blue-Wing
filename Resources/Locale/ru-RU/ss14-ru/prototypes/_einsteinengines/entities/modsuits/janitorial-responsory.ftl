@@ -1,0 +1,16 @@
+ent-BaseModsuitPieceERTJanitor = { "" }
+    .desc = { "" }
+ent-ClothingModsuitResponsoryJanitorial = блок управления модсьютом уборочного отряда быстрого реагирования
+    .desc = Главный контроллер модсьюта уборочного отряда быстрого реагирования.
+    .suffix = { ent-BaseModsuitERT.suffix }
+ent-ClothingModsuitGauntletsResponsoryJanitorial = перчатки модсьюта уборочного отряда быстрого реагирования
+    .desc = Пара перчаток для модсьюта уборочного отряда быстрого реагирования.
+ent-ClothingModsuitHelmetResponsoryJanitorial = шлем модсьюта уборочного отряда быстрого реагирования
+    .desc = Современный шлем, разработанный Нанотрейзен для модсьюта уборочного отряда быстрого реагирования. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateResponsoryJanitorial = нагрудник модсьюта уборочного отряда быстрого реагирования
+    .desc = Современный нагрудник, разработанный Нанотрейзен для модсьюта уборочного отряда быстрого реагирования. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsResponsoryJanitorial = ботинки модсьюта уборочного отряда быстрого реагирования
+    .desc = Современные магнитные ботинки для модсьюта уборочного отряда быстрого реагирования. Пока костюм запитан, они не замедляют владельца.
+ent-SuitStorageResponsoryJanitorial = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Модсьют уборочного отряда быстрого реагирования

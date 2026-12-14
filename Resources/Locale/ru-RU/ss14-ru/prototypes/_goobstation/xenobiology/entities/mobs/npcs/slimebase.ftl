@@ -1,0 +1,11 @@
+ent-BaseMobSlimeXenobio = базовый слайм
+    .desc = Он так похож на желе. Интересно, каков он на вкус?
+    .suffix = { ent-SimpleMobBase.suffix }
+ent-MobSlimeXenobioBaby = слайм
+    .desc = Он так похож на желе. Интересно, каков он на вкус?
+    .suffix = Детёныш
+ent-MobSlimeXenobioAdult = { ent-MobSlimeXenobioBaby }
+    .desc = { ent-MobSlimeXenobioBaby.desc }
+    .suffix = Взрослый
+ent-MobSlimeXenobioBabyPending = неопределённый слайм
+    .desc = { ent-MarkerBase.desc }

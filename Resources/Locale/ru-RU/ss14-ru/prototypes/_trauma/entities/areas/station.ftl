@@ -1,0 +1,12 @@
+ent-AreaMaints = техтоннели
+    .desc = { ent-BaseAreaStation.desc }
+    .suffix = { ent-BaseAreaStation.suffix }
+ent-AreaRadstorm = убежище от радиационной бури
+    .desc = { ent-BaseAreaStation.desc }
+    .suffix = { ent-BaseAreaStation.suffix }
+ent-AreaHolodeck = голодек
+    .desc = { ent-BaseAreaStation.desc }
+    .suffix = { ent-BaseAreaStation.suffix }
+ent-AreaLootRoom = комната с добычей
+    .desc = { ent-BaseAreaStation.desc }
+    .suffix = { ent-BaseAreaStation.suffix }

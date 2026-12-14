@@ -1,0 +1,12 @@
+ent-SurgeryStepRearrangeTissue = Переставить мягкие ткани
+    .desc = { ent-SurgeryStepBase.desc }
+ent-SurgeryStepStitchVessels = Зашить кровеносные сосуды
+    .desc = { ent-SurgeryStepCloseBloodOutputs.desc }
+ent-SurgeryStepInsertHypoport = Добавить узел гипопорта
+    .desc = { ent-SurgeryStepInsertOrgan.desc }
+ent-SurgeryStepCreateJoint = Создать сустав
+    .desc = { ent-SurgeryStepSealBones.desc }
+ent-SurgeryStepStitchJoint = Зашить кровеносные сосуды сустава
+    .desc = { ent-SurgeryStepCloseBloodOutputs.desc }
+ent-SurgeryStepRemoveOrganHand = Удалить орган
+    .desc = { ent-SurgeryStepBase.desc }

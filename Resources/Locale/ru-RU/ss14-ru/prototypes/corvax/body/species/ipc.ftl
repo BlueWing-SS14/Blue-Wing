@@ -41,5 +41,3 @@ ent-OrganIpcFootRight = { ent-OrganBaseFootRight }
 ent-OrganIpcBrain = { ent-OrganBaseBrain }
     .desc = { ent-OrganBaseBrain.desc }
     .suffix = { ent-OrganIpc.suffix }
-ent-OrganIPCEyes = { ent-OrganBase }
-    .desc = { ent-OrganBase.desc }

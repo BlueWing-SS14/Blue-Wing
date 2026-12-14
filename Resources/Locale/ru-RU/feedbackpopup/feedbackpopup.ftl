@@ -10,19 +10,19 @@ feedbackpopup-control-no-entries= Нет записей
 feedbackpopup-control-ui-footer = Поделитесь своим мнением!
 
 # Command strings
-command-description-openfeedbackpopup = Opens the feedback popup window.
-command-description-feedback-show = Opens the feedback popup window for the given sessions.
-command-description-feedback-add = Adds a feedback popup prototype to the given clients and opens the popup window if the client didn't already have the prototype listed.
-command-description-feedback-remove = Removes a feedback popup prototype from the given clients.
+command-description-openfeedbackpopup = Открывает окно всплывающей обратной связи.
+command-description-feedback-show = Открывает окно всплывающей обратной связи для указанных сессий.
+command-description-feedback-add = Добавляет прототип всплывающей обратной связи указанным клиентам и открывает окно, если у клиента этого прототипа ещё не было.
+command-description-feedback-remove = Удаляет прототип всплывающей обратной связи у указанных клиентов.
 
 feedbackpopup-give-command-name = givefeedbackpopup
 feedbackpopup-show-command-name = showfeedbackpopup
-cmd-givefeedbackpopup-desc = Gives the targeted player a feedback popup.
-cmd-givefeedbackpopup-help = Usage: givefeedbackpopup <playerUid> <prototypeId>
-cmd-showfeedbackpopup-desc = Open the feedback popup window.
+cmd-givefeedbackpopup-desc = Даёт указанному игроку всплывающую обратную связь.
+cmd-givefeedbackpopup-help = Использование: givefeedbackpopup <playerUid> <prototypeId>
+cmd-showfeedbackpopup-desc = Открыть окно всплывающей обратной связи.
 cmd-showfeedbackpopup-help = Usage: showfeedbackpopup
-feedbackpopup-command-error-invalid-proto = Invalid feedback popup prototype.
-feedbackpopup-command-error-popup-send-fail = Failed to send popup! There probably isn't a mind attached to the given entity.
+feedbackpopup-command-error-invalid-proto = Недопустимый прототип всплывающей обратной связи.
+feedbackpopup-command-error-popup-send-fail = Не удалось отправить окно! Вероятно, к указанной сущности не прикреплён разум.
 feedbackpopup-command-success = Sent popup!
 feedbackpopup-command-hint-playerUid = <playerUid>
 feedbackpopup-command-hint-protoId = <prototypeId>

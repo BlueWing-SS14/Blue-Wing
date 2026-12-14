@@ -1,0 +1,10 @@
+ent-BaseMorphAction = { ent-BaseAction }
+    .desc = { ent-BaseAction.desc }
+ent-ActionMorphReplicate = Репликация
+    .desc = Копирует ваши клетки, создавая вашу реплику. Стоит 150 биомассы.
+ent-ActionMorph = Морф
+    .desc = Искривляет ваше тело, чтобы имитировать внешность почти чего угодно.
+ent-ActionUnMorph = Вернуть форму
+    .desc = Пытается вернуть вам исходную форму, если вы в облике морфа.
+ent-ActionMorphDevour = { ent-ActionDevour }
+    .desc = Попытайтесь съесть предмет или существо, увеличив свою биомассу.

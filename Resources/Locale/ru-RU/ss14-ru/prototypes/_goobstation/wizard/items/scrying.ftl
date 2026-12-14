@@ -1,0 +1,9 @@
+ent-ScryingOrbBase = { "" }
+    .desc = { "" }
+    .suffix = Волшебник
+ent-PonderingOrbWizard = шар размышлений
+    .desc = Заставляет задуматься... сильно задуматься. Волшебным образом показывает сеть камер станции.
+    .suffix = { ent-ScryingOrbBase.suffix }
+ent-ScryingOrbWizard = шар прорицания
+    .desc = Раскалённый шар потусторонней энергии; вглядываясь в него, вы получаете зрение за пределами смертных возможностей.
+    .suffix = { ent-ScryingOrbBase.suffix }

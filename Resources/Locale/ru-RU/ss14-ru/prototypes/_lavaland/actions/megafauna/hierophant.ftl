@@ -1,0 +1,10 @@
+ent-ActionBaseHierophant = действие иерофанта
+    .desc = { ent-BaseAction.desc }
+ent-ActionHierophantBox = Расширяющаяся коробка
+    .desc = Создаёт расширяющуюся коробку в целевой позиции.
+ent-ActionHierophantCrosses = Последовательность крестов
+    .desc = Создаёт последовательность крестов в целевой позиции.
+ent-ActionHierophantChasers = Призвать преследователей
+    .desc = Создаёт преследующие плитки иерофанта, движущиеся к цели.
+ent-ActionHierophantBlink = Блинк
+    .desc = Телепортирует вас в целевую позицию.

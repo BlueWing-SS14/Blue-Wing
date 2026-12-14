@@ -1,0 +1,9 @@
+ent-MeleeDebugGibHoly100 = священный взрыв-посох 100 урона
+    .desc = Узрите силу БОГА!!
+    .suffix = ОТЛАДКА
+ent-MeleeDebugGibHoly200 = священный взрыв-посох 200 урона
+    .desc = Узрите силу БОГА!!
+    .suffix = ОТЛАДКА
+ent-MeleeDebugGibHoly200000 = священный посох кары
+    .desc = ПРОЧЬ, ГРЕШНИК
+    .suffix = ОТЛАДКА

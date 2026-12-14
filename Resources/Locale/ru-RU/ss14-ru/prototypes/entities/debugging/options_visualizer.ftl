@@ -1,3 +1,3 @@
-ent-OptionsVisualizerTest = { "" }
+ent-OptionsVisualizerTest = ТестВизуализатораОпций
     .desc = { "" }
-    .suffix = DEBUG
+    .suffix = ОТЛАДКА

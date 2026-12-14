@@ -1,0 +1,13 @@
+ent-MobCosmicColossusBase = энтропийный колосс
+    .desc = Колоссальное чудовище из зловещей брони и древовидной заразы.
+ent-MobCosmicColossusLone = { ent-MobCosmicColossusBase }
+    .desc = Древнее чудовище из зловещей брони и древовидной заразы.
+    .suffix = Среднераундовый антагонист
+ent-MobCosmicColossus = { ent-MobCosmicColossusBase }
+    .desc = { ent-MobCosmicColossusBase.desc }
+ent-MobTileDamageZone = { "" }
+    .desc = { "" }
+ent-MobTileDamageArea = { "" }
+    .desc = { "" }
+ent-MobTileDamageIssuer = { "" }
+    .desc = { "" }

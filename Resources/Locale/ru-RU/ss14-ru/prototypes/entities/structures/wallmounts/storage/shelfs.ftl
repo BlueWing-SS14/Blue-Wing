@@ -1,7 +1,5 @@
 ent-ShelfBase = полка
     .desc = Странное место для хранения, ну, в общем, чего угодно. Вам кажется, что вы не должны видеть это.
-ent-ShelfBaseWeak = { ent-ShelfBase }
-    .desc = { ent-ShelfBase.desc }
 ent-ShelfBaseReinforced = укреплённая полка
     .desc = Она выглядит такой же прочной, как и наша реальность.
 ent-ShelfWood = деревянная полка
@@ -25,3 +23,5 @@ ent-ShelfChemistry = химическая полка
 ent-ShelfChemistryChemistrySecure = { ent-ShelfChemistry }
     .desc = { ent-ShelfChemistry.desc }
     .suffix = Химия, Защищённый
+ent-ShelfBaseWeak = { ent-ShelfBase }
+    .desc = { ent-ShelfBase.desc }

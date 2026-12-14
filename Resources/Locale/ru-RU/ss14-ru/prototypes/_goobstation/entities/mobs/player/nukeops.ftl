@@ -1,0 +1,14 @@
+ent-MobHumanLoneNuclearOperativeSuit = Костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitElite = Элитный костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitJugg = Костюм одинокого оперативника-джаггернаута
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitCommander = Костюм одинокого оперативника-командира
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitStealth = Стелс-костюм одинокого оперативника
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitMedic = Костюм одинокого оперативника-медика
+    .desc = { ent-MobHuman.desc }
+ent-MobHumanLoneNuclearOperativeSuitDread = Костюм одинокого оперативника-медика
+    .desc = { ent-MobHuman.desc }

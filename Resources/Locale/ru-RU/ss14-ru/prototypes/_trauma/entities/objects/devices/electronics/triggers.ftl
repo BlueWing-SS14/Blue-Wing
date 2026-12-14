@@ -1,0 +1,12 @@
+ent-BaseModularGrenadeTrigger = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-MinibombTimerTrigger = таймерный спуск мини-бомбы
+    .desc = Зловещий таймер.
+ent-WhiteHoleTimerTrigger = таймерный спуск белой дыры
+    .desc = Отталкивающий таймер.
+ent-SupermatterTimerTrigger = таймер суперматерии
+    .desc = Притягательный таймер.
+ent-HolyTimer = святой таймерный спуск
+    .desc = Ради Грааля...
+ent-SilentTimerTrigger = механический спусковой штифт
+    .desc = Механический таймерный спуск без пищания.

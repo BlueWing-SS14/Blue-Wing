@@ -1,5 +1,7 @@
+ent-hydroponicsTray = гидропонный лоток
+    .desc = Межзвёздный космический огород, позволяющий быстро выращивать и селекционировать культуры. Только... помните о космических сорняках.
+ent-HydroponicsTrayEmpty = { ent-hydroponicsTray }
+    .desc = { ent-hydroponicsTray.desc }
+    .suffix = Пустой
 ent-HydroponicsTray = гидропонный лоток
     .desc = Космическая грядка межзвёздного класса, позволяющая быстро выращивать и селекционировать сельскохозяйственные культуры. Только... не забывайте о космических сорняках.
-ent-HydroponicsTrayEmpty = { ent-HydroponicsTray }
-    .desc = { ent-HydroponicsTray.desc }
-    .suffix = Пустой

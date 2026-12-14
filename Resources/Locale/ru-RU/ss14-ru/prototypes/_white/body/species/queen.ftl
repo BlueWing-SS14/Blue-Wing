@@ -1,0 +1,11 @@
+ent-AppearanceXenomorphQueen = { ent-AppearanceXenomorphBase }
+    .desc = { ent-AppearanceXenomorphBase.desc }
+ent-OrganXenomorphTorsoQueen = { ent-OrganXenomorphTorso }
+    .desc = { ent-OrganXenomorphTorso.desc }
+    .suffix = королева ксеноморфов
+ent-OrganXenomorphHeadLarge = большая голова ксеноморфа
+    .desc = Эта голова ксеноморфа значительно крупнее обычной; возможно, принадлежала свирепой Королеве.
+    .suffix = { ent-OrganXenomorphHead.suffix }
+ent-OrganXenomorphPlasmaVesselLargeQueen = { ent-OrganXenomorphPlasmaVesselLarge }
+    .desc = { ent-OrganXenomorphPlasmaVesselLarge.desc }
+    .suffix = { ent-OrganXenomorphPlasmaVesselLarge.suffix }

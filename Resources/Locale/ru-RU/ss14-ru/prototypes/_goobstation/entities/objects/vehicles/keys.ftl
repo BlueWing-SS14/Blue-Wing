@@ -1,0 +1,12 @@
+ent-BaseKey = { ent-BaseItem }
+    .desc = { ent-BaseItem.desc }
+ent-VehicleKeySecway = ключи от секвея
+    .desc = Ключи от будущего.
+ent-VehicleKeySyndicateSegway = ключи от сегвея Синдиката
+    .desc = Выполнены по образцу культового дизайна ЕМАГ.
+ent-VehicleKeyATV = ключи от вездехода
+    .desc = Думаете, это просто один ключ? Ключи от вездехода — значит «Фактически Два ключа от машины».
+ent-VehicleKeyJanicart = Ключи от машины уборщика
+    .desc = Интересный дизайн.
+ent-VehicleKeyForklift = ключи от погрузчика
+    .desc = Ключи от подъёмника!

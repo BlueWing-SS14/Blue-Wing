@@ -1,0 +1,11 @@
+ent-AppearanceShadowDemon = внешность теневого демона
+    .desc = { ent-BaseMobBody.desc }
+ent-OrganShadowDemon = { ent-OrganBase }
+    .desc = { ent-OrganBase.desc }
+    .suffix = теневой демон
+ent-OrganShadowDemonInternal = { ent-OrganShadowDemon }
+    .desc = { ent-OrganShadowDemon.desc }
+    .suffix = { ent-OrganShadowDemon.suffix }
+ent-OrganShadowDemonHeart = сердце тьмы
+    .desc = Оно всё ещё яростно бьётся, излучая ауру страха.
+    .suffix = { ent-OrganAnimalHeart.suffix }

@@ -14,5 +14,3 @@ ent-BoxQMCircuitboards = коробочка печатных плат КМ
     .desc = { ent-ToteBase.desc }
 ent-BoxQMStamps = коробка печатей КМ
     .desc = { ent-BoxStamps.desc }
-ent-BoxRDCircuitboards = коробочка печатных плат НР
-    .desc = { ent-ToteBase.desc }

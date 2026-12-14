@@ -1,4 +1,4 @@
-lobby-state-background-warden-title = Warden
+lobby-state-background-warden-title = Смотритель
 lobby-state-background-warden-artist = Solbusaur
 
 lobby-state-background-invisiblewall-title = Invisible Wall

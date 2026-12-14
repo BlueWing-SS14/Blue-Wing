@@ -1,0 +1,10 @@
+ent-SpawnVehicleSecway = Спавнер «Секвея»
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnVehicleATV = Спавнер вездехода
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnVehicleJanicart = Спавнер уборочной тележки
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnVehicleChairOfficeLight = спавнер лёгкого офисного кресла
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnVehicleChairOfficeDark = спавнер тёмного офисного кресла
+    .desc = { ent-MarkerBase.desc }

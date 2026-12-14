@@ -52,6 +52,6 @@ ent-ClothingEyesEyepatchHudBeerFlipped = пивной монокуляр
     .suffix = { ent-ClothingHeadEyeBaseFlipped.suffix }
 ent-ClothingEyesEyepatchHudDiag = диагностический моновизор
     .desc = Окуляр с индикатором на стекле, способный анализировать целостность и состояние роботов и экзокостюмов. Сделан из си-боргия.
-ent-ClothingEyesEyepatchHudDiagFlipped = { ent-ClothingEyesEyepatchHudDiag }
+ent-ClothingEyesEyepatchHudDiagFlipped = глазная повязка с диагностическим ИЛС
     .desc = { ent-ClothingEyesEyepatchHudDiag.desc }
     .suffix = { ent-ClothingHeadEyeBaseFlipped.suffix }

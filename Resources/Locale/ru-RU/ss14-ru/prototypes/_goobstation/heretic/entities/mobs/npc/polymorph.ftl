@@ -1,0 +1,15 @@
+ent-PolymorphAshJauntAnimation = Неизвестный
+    .desc = Вы не можете понять, что это.
+ent-PolymorphAshJauntEndAnimation = Неизвестный
+    .desc = Вы не можете понять, что это.
+ent-PolymorphAshJaunt = Неизвестный
+    .desc = Вы не можете понять, что это.
+    .suffix = { ent-BaseMobJaunt.suffix }
+ent-PolymorphSpaceJaunt = Неизвестный
+    .desc = Вы не можете понять, что это.
+    .suffix = { ent-BaseMobJaunt.suffix }
+ent-PolymorphMirrorJaunt = Неизвестный
+    .desc = Вы не можете понять, что это.
+    .suffix = { ent-BaseMobJaunt.suffix }
+ent-VoidPrison = Тюрьма пустоты
+    .desc = Зияющая пустота окутывает их бренную оболочку.

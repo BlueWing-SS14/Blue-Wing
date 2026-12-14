@@ -1,9 +1,9 @@
-ent-ClothingHeadBase = { ent-Clothing }
-    .desc = { ent-Clothing.desc }
+ent-ClothingHeadBase = { ent-SolutionFood }
+    .desc = { ent-SolutionFood.desc }
 ent-ClothingHeadBaseButcherable = { ent-ClothingHeadBase }
     .desc = { ent-ClothingHeadBase.desc }
 ent-ClothingHeadLightBase = базовый шлем с фонарём
-    .desc = { ent-ClothingHeadBase.desc }
+    .desc = { ent-ClothingHeadHelmetBase.desc }
 ent-ClothingHeadEVAHelmetBase = базовый космический шлем
     .desc = { ent-ClothingHeadBase.desc }
 ent-ClothingHeadHardsuitBase = базовый шлем скафандра

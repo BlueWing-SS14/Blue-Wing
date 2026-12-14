@@ -1,0 +1,14 @@
+ent-HereticFireAA = огонь
+    .desc = Чёрт, как жарко.
+ent-HereticPaleFog = бледный туман
+    .desc = Там что-то есть...
+ent-TileHereticVoid = пустота
+    .desc = Чёрт, как холодно.
+ent-TileHereticRustRune = руна
+    .desc = Ржавая...
+ent-HereticRustAscensionSpreader = ржавчина
+    .desc = Растёт...
+ent-WallFieldCosmic = космическое поле
+    .desc = Поле, непроходимое для людей, отмеченных космической звездой.
+ent-WallLabyrinth = страницы лабиринта
+    .desc = Поле бумаг, летающих в воздухе и отталкивающих еретиков невозможной силой.

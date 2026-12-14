@@ -1,15 +1,15 @@
-cmd-substepatmos-desc = Substeps the atmosphere simulation by a single atmostick for the provided grid entity. Implicitly pauses atmospherics simulation.
+cmd-substepatmos-desc = Делает один под-шаг атмосферной симуляции (атмотик) для указанной сущности грида. Неявно ставит атмосферную симуляцию на паузу.
 cmd-substepatmos-help = Usage: { $command } <EntityUid>
 
-cmd-error-no-grid-provided-or-invalid-grid = You must either provide a grid entity or be standing on a grid to substep.
-cmd-error-couldnt-parse-entity = Entity provided could not be parsed or does not exist. Try standing on a grid you want to substep.
-cmd-error-no-gridatmosphere = Entity provided doesn't have a GridAtmosphereComponent.
-cmd-error-no-gastileoverlay = Entity provided doesn't have a GasTileOverlayComponent.
-cmd-error-no-mapgrid = Entity provided doesn't have a MapGridComponent.
-cmd-error-no-xform = Entity provided doesn't have a TransformComponent?
-cmd-error-no-valid-map = The grid provided is not on a valid map?
+cmd-error-no-grid-provided-or-invalid-grid = Необходимо указать сущность грида или стоять на гриде для под-шага.
+cmd-error-couldnt-parse-entity = Указанную сущность не удалось распознать или она не существует. Попробуйте встать на нужный грид.
+cmd-error-no-gridatmosphere = У указанной сущности нет GridAtmosphereComponent.
+cmd-error-no-gastileoverlay = У указанной сущности нет GasTileOverlayComponent.
+cmd-error-no-mapgrid = У указанной сущности нет MapGridComponent.
+cmd-error-no-xform = У указанной сущности нет TransformComponent?
+cmd-error-no-valid-map = Указанный грид находится не на допустимой карте?
 
-cmd-substepatmos-info-implicitly-paused-simulation = Implicitly paused atmospherics simulation on { $grid }.
-cmd-substepatmos-info-substepped-grid = Substepped atmospherics simulation by one atmostick on { $grid }.
+cmd-substepatmos-info-implicitly-paused-simulation = Атмосферная симуляция неявно поставлена на паузу на { $grid }.
+cmd-substepatmos-info-substepped-grid = Атмосферная симуляция продвинута на один атмотик на { $grid }.
 
-cmd-substepatmos-completion-grid-substep = EntityUid of the grid you want to substep. Automatically uses the grid you're standing on if empty.
+cmd-substepatmos-completion-grid-substep = EntityUid грида для под-шага. Автоматически использует грид, на котором вы стоите, если не указан.

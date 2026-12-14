@@ -1,0 +1,9 @@
+ent-WeaponMechDebugBallistic = отладочный бах
+    .desc = { ent-BaseMechWeaponRange.desc }
+    .suffix = Оружие меха, ОТЛАДКА, баллистическое
+ent-WeaponMechDebugLaser = отладочный пау
+    .desc = Оружие, использующее свет, усиленный вынужденным излучением.
+    .suffix = Оружие меха, ОТЛАДКА, лазерное
+ent-WeaponMechDebugDisabler = отладочный тью
+    .desc = Оружие самообороны, изматывающее органические цели и ослабляющее их до падения.
+    .suffix = Оружие меха, ОТЛАДКА, разоружитель

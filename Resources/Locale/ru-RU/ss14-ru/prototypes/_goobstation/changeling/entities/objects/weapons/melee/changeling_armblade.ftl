@@ -1,0 +1,12 @@
+ent-ArmBladeChangeling = { ent-Armblade }
+    .desc = { ent-Armblade.desc }
+    .suffix = Несъёмный
+ent-FakeArmBladeChangeling = { ent-ArmBladeChangeling }
+    .desc = { ent-ArmBladeChangeling.desc }
+    .suffix = { ent-ArmBladeChangeling.suffix }
+ent-ArmBladeShattered = { ent-ArmBladeChangeling }
+    .desc = { ent-ArmBladeChangeling.desc }
+    .suffix = { ent-ArmBladeChangeling.suffix }
+ent-ArmBladeShatteredEmpowered = { ent-ArmBladeShattered }
+    .desc = { ent-ArmBladeShattered.desc }
+    .suffix = { ent-ArmBladeShattered.suffix }

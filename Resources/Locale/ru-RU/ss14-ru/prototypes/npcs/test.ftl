@@ -1,3 +1,3 @@
 ent-MobPathfindDummy = Pathfind манекен
-    .desc = { ent-MobXenoRouny.desc }
+    .desc = { ent-MobSpiderAngryBase.desc }
     .suffix = ИИ

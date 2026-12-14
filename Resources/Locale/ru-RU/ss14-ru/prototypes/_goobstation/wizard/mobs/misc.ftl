@@ -1,0 +1,16 @@
+ent-MobCreature = создание
+    .desc = Лишающая рассудка потусторонняя тварь из преисподней.
+    .suffix = { ent-MobSpaceBasic.suffix }
+ent-MobCreatureWizard = Симмонс
+    .desc = Он голоден.
+    .suffix = { ent-MobCreature.suffix }
+ent-SpawnMobCreature = Спавнер создания
+    .desc = { ent-MarkerBase.desc }
+ent-SpawnMobCreatureWizard = Спавнер создания волшебника
+    .desc = { ent-SpawnMobCreature.desc }
+ent-MobStickman = злой палочный человечек
+    .desc = Существо из мира, где только 2 измерения. По крайней мере, оно старается держаться к вам лицом.
+    .suffix = AI
+ent-MobStickmanTemp = { ent-MobStickman }
+    .desc = { ent-MobStickman.desc }
+    .suffix = Временный

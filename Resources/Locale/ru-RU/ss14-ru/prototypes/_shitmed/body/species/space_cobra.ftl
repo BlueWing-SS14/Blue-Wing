@@ -1,0 +1,17 @@
+ent-AppearanceSpaceCobra = внешность космической кобры
+    .desc = { ent-BaseMobBody.desc }
+ent-OrganCobra = { ent-OrganBaseFleshy }
+    .desc = { ent-OrganBaseFleshy.desc }
+    .suffix = кобра
+ent-OrganCobraExternal = { ent-OrganCobra }
+    .desc = { ent-OrganCobra.desc }
+    .suffix = { ent-OrganCobra.suffix }
+ent-OrganCobraInternal = { ent-OrganCobra }
+    .desc = { ent-OrganCobra.desc }
+    .suffix = { ent-OrganCobra.suffix }
+ent-OrganCobraTorso = тело змеи
+    .desc = { ent-OrganAnimalTorso.desc }
+    .suffix = { ent-OrganAnimalTorso.suffix }
+ent-OrganCobraHeart = { ent-OrganAnimalHeart }
+    .desc = { ent-OrganAnimalHeart.desc }
+    .suffix = { ent-OrganAnimalHeart.suffix }

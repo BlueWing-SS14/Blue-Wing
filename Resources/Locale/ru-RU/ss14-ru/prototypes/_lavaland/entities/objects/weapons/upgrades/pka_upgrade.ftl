@@ -1,0 +1,12 @@
+ent-BasePKAUpgrade = модкит ПКУ
+    .desc = Модификационный набор для протокинетического ускорителя.
+ent-PKAUpgradeDamage = модкит ПКУ (урон)
+    .desc = { ent-BasePKAUpgrade.desc }
+ent-PKAUpgradeRange = модкит ПКУ (дальность)
+    .desc = { ent-BasePKAUpgrade.desc }
+ent-PKAUpgradeFireRate = моднабор ПКУ (скорострельность)
+    .desc = { ent-BasePKAUpgrade.desc }
+ent-PKAUpgradePressure = модкит ПКУ (давление)
+    .desc = { ent-BasePKAUpgrade.desc }
+ent-PKAUpgradeSpace = модкит ПКУ (космос)
+    .desc = { ent-BasePKAUpgrade.desc }

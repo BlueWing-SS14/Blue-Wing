@@ -2,7 +2,6 @@ ent-BaseMagazineBoxRifle = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
 ent-MagazineBoxRifleBig = ящик патронов (.20 винтовочные)
     .desc = { ent-BaseMagazineBoxRifle.desc }
-    .suffix = Большой
 ent-MagazineBoxRifle = коробка патронов (.20 винтовочные)
     .desc = Картонная коробка с патронами калибра .20. Предназначена для хранения кинетических боеприпасов общего назначения.
 ent-MagazineBoxRiflePractice = коробка патронов (.20 винтовочные учебные)

@@ -1,0 +1,16 @@
+ent-BaseModsuitPieceERTSecurity = { "" }
+    .desc = { "" }
+ent-ClothingModsuitResponsorySecurity = блок управления модсьютом охранного отряда быстрого реагирования
+    .desc = Главный контроллер модсьюта охранного отряда быстрого реагирования.
+    .suffix = { ent-BaseModsuitERT.suffix }
+ent-ClothingModsuitGauntletsResponsorySecurity = перчатки модсьюта охранного отряда быстрого реагирования
+    .desc = Пара перчаток для модсьюта охранного отряда быстрого реагирования.
+ent-ClothingModsuitHelmetResponsorySecurity = шлем модсьюта охранного отряда быстрого реагирования
+    .desc = Современный шлем, разработанный Нанотрейзен для модсьюта охранного отряда быстрого реагирования. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateResponsorySecurity = нагрудник модсьюта охранного отряда быстрого реагирования
+    .desc = Современный нагрудник, разработанный Нанотрейзен для модсьюта охранного отряда быстрого реагирования. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsResponsorySecurity = ботинки модсьюта охранного отряда быстрого реагирования
+    .desc = Современные магнитные ботинки для модсьюта охранного отряда быстрого реагирования.
+ent-SuitStorageResponsorySecurity = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Модсьют охранного отряда быстрого реагирования

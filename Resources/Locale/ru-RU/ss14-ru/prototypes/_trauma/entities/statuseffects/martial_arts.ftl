@@ -1,0 +1,12 @@
+ent-DragonClawSlowdownStatusEffect = замедление от когтя дракона
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-NinjutsuTakedownStatusEffect = замедление от задержания ниндзюцу
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-JudoDiscombobulateStatusEffect = замедление от дезориентации дзюдо
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-CircleKickSlowdownStatusEffect = замедление от круговой атаки ногой
+    .desc = { ent-StatusEffectSlowdown.desc }
+ent-PushKickVulnerabilityStatusEffect = запыхавшийся
+    .desc = { ent-MobStatusEffectBase.desc }
+ent-StatusEffectAttackSpeed = скорость атаки
+    .desc = { ent-MobStatusEffectBase.desc }

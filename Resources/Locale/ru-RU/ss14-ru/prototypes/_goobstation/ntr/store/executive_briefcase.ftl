@@ -1,0 +1,11 @@
+ent-ExecutiveBriefcaseEmpty = Директорский кейс
+    .desc = Стандартный директорский кейс для защищённого доступа к НаноСети.
+    .suffix = Пустой
+ent-ExecutiveBriefcase = { ent-ExecutiveBriefcaseEmpty }
+    .desc = { ent-ExecutiveBriefcaseEmpty.desc }
+    .suffix = 25 очков
+ent-ExecutiveBriefcaseDebug = { ent-ExecutiveBriefcaseEmpty }
+    .desc = { ent-ExecutiveBriefcaseEmpty.desc }
+    .suffix = Отладка
+ent-StorePresetNTR = { "" }
+    .desc = { "" }

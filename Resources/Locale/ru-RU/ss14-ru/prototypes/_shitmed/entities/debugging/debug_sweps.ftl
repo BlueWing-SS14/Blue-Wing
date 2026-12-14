@@ -1,0 +1,15 @@
+ent-MeleeDebugSever = резак бахов
+    .desc = отрежь свои части через неделю
+    .suffix = ОТЛАДКА
+ent-MeleeDebugSever100 = резак бахов 100 урона
+    .desc = { ent-MeleeDebugSever.desc }
+    .suffix = { ent-MeleeDebugSever.suffix }
+ent-MeleeDebugSever200 = резак бахов 200 урона
+    .desc = { ent-MeleeDebugSever.desc }
+    .suffix = { ent-MeleeDebugSever.suffix }
+ent-MeleeDebugBurner = горелка бахов
+    .desc = сожги свои части
+    .suffix = ОТЛАДКА
+ent-MeleeDebugBurner200 = горелка бахов 200 урона
+    .desc = { ent-MeleeDebugBurner.desc }
+    .suffix = { ent-MeleeDebugBurner.suffix }

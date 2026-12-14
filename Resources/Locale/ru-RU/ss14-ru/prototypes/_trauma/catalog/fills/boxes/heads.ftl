@@ -1,0 +1,12 @@
+ent-BoxSkillChipsBase = коробка скиллчипов
+    .desc = Большая коробка для хранения запасных скиллчипов. Может, стерильна? Кто знает.
+ent-BoxSkillChipsService = коробка сервисных скиллчипов
+    .desc = Большая коробка с сервисными скиллчипами. Определённо не стерильна. Ну да ладно.
+ent-BoxSkillChipsCargo = коробка грузовых скиллчипов
+    .desc = { ent-BoxSkillChipsBase.desc }
+ent-BoxSkillChipsEngi = коробка инженерных скиллчипов
+    .desc = { ent-BoxSkillChipsBase.desc }
+ent-BoxSkillChipsMed = коробка медицинских скиллчипов
+    .desc = { ent-BoxSkillChipsBase.desc }
+ent-BoxSkillChipsSci = коробка научных скиллчипов
+    .desc = { ent-BoxSkillChipsBase.desc }

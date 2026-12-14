@@ -1,0 +1,12 @@
+ent-CrateRotaryPhone = ящик дисковых телефонов
+    .desc = Ящик с 5 телефонами внутри; розыгрыши по телефону — наказуемое нарушение
+ent-CrateServiceCoconutCrab = ящик кокосовых крабов
+    .desc = Это крабсолютное безумие!
+    .suffix = { ent-CrateHydroSecure.suffix }
+ent-CratePlantBGoneSpray = оптовый ящик спреев «Плант-Би-Гон»
+    .desc = От Монстано. «Нежеланные сорняки, встречайте свой Небесный Раундап!»
+ent-CrateHolySuppliesAdvanced = ящик продвинутых святых припасов
+    .desc = Содержит святые припасы для религиозных нужд
+ent-CrateRanchingSupplies = ящик фермерских припасов
+    .desc = Содержит всё необходимое для начала фермерства, еда не входит
+    .suffix = { ent-CrateHydroSecure.suffix }

@@ -1,4 +1,4 @@
-ent-FoodSnackBase = { ent-SolutionTiny }
+ent-FoodSnackHealthyBase = { ent-SolutionTiny }
     .desc = { ent-SolutionTiny.desc }
 ent-FoodSnackBoritos = боритос
     .desc = Хрустящие, солёные чипсы из тортильи. Вероятно, с ними можно приготовить начос.

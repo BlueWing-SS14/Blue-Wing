@@ -1,0 +1,9 @@
+ent-MobCosmicBase = { ent-BaseSimpleMob }
+    .desc = { ent-BaseSimpleMob.desc }
+    .suffix = { ent-BaseSimpleMob.suffix }
+ent-MobCosmicCustodian = зловещий смотритель
+    .desc = Мерзость, созданная из зловещей массы. Она парит с невесомой, пугающей грацией.
+    .suffix = Враждебный
+ent-MobCosmicLodestar = зловещий путеводный свет
+    .desc = Мерзость, созданная из зловещей массы. Внутри мерцает жгучий свет.
+    .suffix = Враждебный

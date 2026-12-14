@@ -1,0 +1,11 @@
+ent-OrganHereticFleshAscendStomach = { ent-OrganBaseStomach }
+    .desc = { ent-OrganBaseStomach.desc }
+    .suffix = { ent-OrganHumanInternal.suffix }
+ent-SolutionStomachHeretic = { ent-SolutionStomach }
+    .desc = { ent-SolutionStomach.desc }
+ent-MobHereticFleshAscendSegmentBase = { "" }
+    .desc = { "" }
+ent-MobHereticFleshAscend = Владыка ночи
+    .desc = Мерзость, сложенная из десятков и десятков отрубленных и изуродованных конечностей, цепляющихся друг за друга.
+ent-MobHereticFleshAscendSegment = хвост червя
+    .desc = Хвост чего-то большего.

@@ -1,0 +1,14 @@
+ent-DecalSpawnerSplatterCleanableBase = { ent-DecalSpawnerBase }
+    .desc = { ent-DecalSpawnerBase.desc }
+ent-DecalSpawnerBloodSplattersTrauma = { ent-DecalSpawnerSplatterCleanableBase }
+    .desc = { ent-DecalSpawnerSplatterCleanableBase.desc }
+    .suffix = Брызги крови
+ent-DecalSpawnerMinorBloodSplattersTrauma = { ent-DecalSpawnerSplatterCleanableBase }
+    .desc = { ent-DecalSpawnerSplatterCleanableBase.desc }
+    .suffix = Малые брызги крови
+ent-DecalSpawnerGibBloodSplatters = { ent-DecalSpawnerSplatterCleanableBase }
+    .desc = { ent-DecalSpawnerSplatterCleanableBase.desc }
+    .suffix = Брызги крови от гиба
+ent-DecalSpawnerGibBrainSplatters = { ent-DecalSpawnerSplatterCleanableBase }
+    .desc = { ent-DecalSpawnerSplatterCleanableBase.desc }
+    .suffix = Брызги крови от мозга

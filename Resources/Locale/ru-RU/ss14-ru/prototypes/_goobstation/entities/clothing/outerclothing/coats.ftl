@@ -1,0 +1,17 @@
+ent-ClothingOuterArmorHoSExperimental = экспериментальный бронированный тренч главы службы безопасности
+    .desc = Шинель, усиленная экспериментальным сплавом с поддержкой блюспейса, для дополнительной защиты и стиля тем, у кого командирское присутствие.
+ent-ClothingOuterCoatZeusJacket = куртка Зевса
+    .desc = Вызывает желание швырнуть ближайшего прохожего в летящий вертолёт.
+ent-ClothingOuterDavidsJacket = куртка парамедика
+    .desc = Ярко-жёлтая сигнальная куртка, любимая парамедиками конца XXI века.
+ent-ClothingOuterDavidsJacketValid = куртка эджраннера
+    .desc = Вы на самом краю. Покажите им, что вы справитесь.
+ent-ClothingOuterCoatWardenBlue = синяя куртка смотрителя
+    .desc = Прочная утилитарная куртка для знакомых с бригом.
+ent-ClothingOuterCoatRDPurple = экспериментальный лабораторный халат директора исследований
+    .desc = Сплетён с экспериментальной технологией... этот лабхалат кажется не более защитным, чем обычный. Зато красиво выглядит.
+ent-ClothingOuterCoatRDPurpleOpened = экспериментальный лабораторный халат директора исследований
+    .desc = { ent-ClothingOuterCoatRD.desc }
+    .suffix = { ent-ClothingOuterStorageFoldableBaseOpened.suffix }
+ent-ClothingOuterCoatHoPLong = длинное пальто главы персонала
+    .desc = Элегантное длинное пальто для главы персонала.

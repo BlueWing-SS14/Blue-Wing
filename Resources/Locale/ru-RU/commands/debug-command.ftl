@@ -1,8 +1,8 @@
-cmd-showmarkers-desc = Toggles visibility of markers such as spawn points.
+cmd-showmarkers-desc = Переключает видимость маркеров, таких как точки появления.
 cmd-showmarkers-help = Usage: { $command }
 
-cmd-showsubfloor-desc = Makes entities below the floor always visible.
+cmd-showsubfloor-desc = Делает сущности под полом всегда видимыми.
 cmd-showsubfloor-help = Usage: { $command }
 
-cmd-notify-desc = Send a notify client side.
+cmd-notify-desc = Отправить уведомление на стороне клиента.
 cmd-notify-help = Usage: { $command } <message>

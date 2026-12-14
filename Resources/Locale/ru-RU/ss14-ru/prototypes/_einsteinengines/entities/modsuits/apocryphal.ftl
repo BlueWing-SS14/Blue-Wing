@@ -1,0 +1,16 @@
+ent-ClothingModsuitApocryphal = блок управления апокрифическим модсьютом
+    .desc = Главный контроллер апокрифического модсьюта.
+    .suffix = { ent-BaseModsuitBatteryAntique.suffix }
+ent-BaseModsuitPieceDeathsquad = { "" }
+    .desc = { "" }
+ent-ClothingModsuitGauntletsApocryphal = перчатки апокрифического модсьюта
+    .desc = Пара перчаток для апокрифического модсьюта.
+ent-ClothingModsuitHelmetApocryphal = шлем апокрифического модсьюта
+    .desc = Современный шлем, разработанный Нанотрейзен для апокрифического модсьюта. Имеет встроенный ИЛС.
+ent-ClothingModsuitChestplateApocryphal = нагрудник апокрифического модсьюта
+    .desc = Современный нагрудник, разработанный Нанотрейзен для апокрифического модсьюта. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
+ent-ClothingModsuitBootsApocryphal = ботинки апокрифического модсьюта
+    .desc = Современные магнитные ботинки для апокрифического модсьюта. Пока костюм запитан, они не замедляют владельца.
+ent-SuitStorageApocryphal = { ent-SuitStorageBase }
+    .desc = { ent-SuitStorageBase.desc }
+    .suffix = Апокрифический модсьют

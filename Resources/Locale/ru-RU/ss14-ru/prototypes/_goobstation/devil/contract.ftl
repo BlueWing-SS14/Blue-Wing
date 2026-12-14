@@ -1,0 +1,11 @@
+ent-BaseDevilContract = контракт снизу
+    .desc = Дьявольский лист чёрного пергамента с подробным контрактом. Кажется, любые чернила, касающиеся страницы, превращаются в кровь.
+ent-PaperDevilContractBlank = { ent-BaseDevilContract }
+    .desc = { ent-BaseDevilContract.desc }
+    .suffix = Пустой
+ent-PaperDevilContract = { ent-PaperDevilContractBlank }
+    .desc = { ent-PaperDevilContractBlank.desc }
+    .suffix = Дьявольский контракт
+ent-PaperDevilContractRevival = контракт из глубин
+    .desc = Дьявольский лист чёрного пергамента с подробным контрактом воскрешения. Кажется, любые чернила, касающиеся страницы, превращаются в кровь.
+    .suffix = Дьявольский контракт, воскрешение

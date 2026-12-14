@@ -1,0 +1,2 @@
+ent-BasePlant = { "" }
+    .desc = { "" }

@@ -1,0 +1,9 @@
+ent-MedkitCombatStasiziumFilled = футуристичная аптечка
+    .desc = Аптечка с лекарствами будущего
+    .suffix = Стазисий
+ent-MedkitCombatBlueFilled = { ent-MedkitCombatBlue }
+    .desc = { ent-MedkitCombatBlue.desc }
+    .suffix = Заполнен, таблетки
+ent-MedkitCombatPurpleFilled = { ent-MedkitCombatPurple }
+    .desc = { ent-MedkitCombatPurple.desc }
+    .suffix = Заполнен, ИПС

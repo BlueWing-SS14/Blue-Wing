@@ -1,0 +1,15 @@
+ent-WeaponShotgunKammererEmpty = { ent-WeaponShotgunKammerer }
+    .desc = { ent-WeaponShotgunKammerer.desc }
+    .suffix = Пустой
+ent-WeaponShotgunDevastator = Опустошитель
+    .desc = 4-ствольный дробовик, чертовски неточный, но результаты говорят сами за себя. Использует патроны 12 калибра.
+    .suffix = Полный
+ent-WeaponShotgunDevastatorEmpty = { ent-WeaponShotgunDevastator }
+    .desc = { ent-WeaponShotgunDevastator.desc }
+    .suffix = Пустой
+ent-WeaponShotgunDoubleBarreledEngraved = двуствольный дробовик
+    .desc = Хорошо сохранившийся двуствольный дробовик вертикальной схемы; его гравировка не даёт никакого тактического преимущества.
+    .suffix = Гравированный
+ent-WeaponShotgunDoubleBarreledEngravedBeanbag = { ent-WeaponShotgunDoubleBarreledEngraved }
+    .desc = { ent-WeaponShotgunDoubleBarreledEngraved.desc }
+    .suffix = Гравированный, нелетальный

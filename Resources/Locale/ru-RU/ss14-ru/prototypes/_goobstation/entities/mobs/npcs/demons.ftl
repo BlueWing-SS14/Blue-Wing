@@ -1,0 +1,14 @@
+ent-MobLivingCurse = живое проклятие
+    .desc = Крайне медленное, но неуязвимо к любому урону, кроме святого.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
+ent-MobSpookyGhost1 = ???
+    .desc = Вы понятия не имеете, что это!
+    .suffix = { ent-MobLivingCurse.suffix }
+ent-SolutionSpookyGhost = { ent-SolutionWeapon }
+    .desc = { ent-SolutionWeapon.desc }
+ent-BaseMobGlutton = обжора
+    .desc = Нечто, что когда-то было клоуном.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }
+ent-MobAbyssCrawler = бездновидный ползун
+    .desc = Бледная масса вздымающейся плоти, шарящая в полумраке. Похоже, у неё нет глаз.
+    .suffix = { ent-SimpleSpaceMobBase.suffix }

@@ -4,7 +4,7 @@ cmd-align-desc =
 
     Use the [dry run] parameter to perform a check without rotating anything.
 cmd-align-help = Usage: {$command} [MapID] [dry run?]
-cmd-align-no-release = You can't use this command if the game is running in RELEASE configuration.
+cmd-align-no-release = Нельзя использовать эту команду, если игра запущена в конфигурации RELEASE.
 cmd-align-hint-id = MapID
 cmd-align-hint-dry = dry run?
 cmd-align-feedback-none = {$dry ->

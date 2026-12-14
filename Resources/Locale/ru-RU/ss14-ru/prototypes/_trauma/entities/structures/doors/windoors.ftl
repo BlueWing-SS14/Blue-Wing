@@ -1,0 +1,9 @@
+ent-WindoorSecureGeneticsLocked = { ent-WindoorSecureScienceLocked }
+    .desc = { ent-WindoorSecureScienceLocked.desc }
+    .suffix = Генетика, заблокирован
+ent-WindoorSecureRoboticsLocked = { ent-WindoorSecureScienceLocked }
+    .desc = { ent-WindoorSecureScienceLocked.desc }
+    .suffix = Робототехника, заблокирован
+ent-WindoorLibraryLocked = { ent-WindoorServiceLocked }
+    .desc = { ent-WindoorServiceLocked.desc }
+    .suffix = Библиотека, заблокирован
