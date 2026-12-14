@@ -34,3 +34,5 @@ ent-DebugLaser = отладочный лазерный луч
 ent-DebugLaserGib = отладочный гиб-луч
     .desc = { ent-DebugLaser.desc }
     .suffix = ОТЛАДКА
+ent-RedLaserMakeshift = слабый красный лазерный луч
+    .desc = { ent-LaserHitscanBase.desc }
