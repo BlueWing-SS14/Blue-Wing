@@ -41,10 +41,15 @@ public sealed partial class WoundSystem
     [SubscribeLocalEvent]
     private void OnWoundRemoved(Entity<WoundComponent> wound, ref EntGotRemovedFromContainerMessage args)
     {
-        if (wound.Comp.HoldingWoundable == EntityUid.Invalid || _timing.ApplyingState)
+        // BW start
+        if (args.Container.ID != WoundContainerId ||
+            wound.Comp.HoldingWoundable == EntityUid.Invalid ||
+            _timing.ApplyingState)
             return;
 
         wound.Comp.HoldingWoundable = EntityUid.Invalid;
+        DirtyField(wound, wound.Comp, nameof(WoundComponent.HoldingWoundable));
+        // BW end
         QueueDel(wound);
     }
 
@@ -330,8 +335,12 @@ public sealed partial class WoundSystem
     {
         var change = FixedPoint2.Zero;
         var part = wound.Comp.HoldingWoundable;
-        if (!_woundableQuery.Resolve(wound.Comp.HoldingWoundable, ref woundable))
+        // BW start
+        if (part == EntityUid.Invalid ||
+            TerminatingOrDeleted(part) ||
+            !_woundableQuery.Resolve(part, ref woundable, false))
             return change;
+        // BW end
 
         var old = wound.Comp.WoundSeverityPoint;
         var overflow = severity - old;

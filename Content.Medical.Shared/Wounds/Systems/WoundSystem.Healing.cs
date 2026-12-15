@@ -266,13 +266,21 @@ public partial class WoundSystem
 
         var holdingWoundable = wound.Comp.HoldingWoundable;
 
+        // BW start
+        WoundableComponent? holdingWoundableComp = null;
+        if (holdingWoundable == EntityUid.Invalid ||
+            TerminatingOrDeleted(holdingWoundable) ||
+            !_woundableQuery.Resolve(holdingWoundable, ref holdingWoundableComp, false))
+            return false;
+        // BW end
+
         var ev = new WoundHealAttemptOnWoundableEvent(wound);
         RaiseLocalEvent(holdingWoundable, ref ev);
 
         if (ev.Cancelled)
             return false;
 
-        var ev1 = new WoundHealAttemptEvent((holdingWoundable, _woundableQuery.Comp(holdingWoundable)), ignoreBlockers);
+        var ev1 = new WoundHealAttemptEvent((holdingWoundable, holdingWoundableComp), ignoreBlockers);
         RaiseLocalEvent(wound, ref ev1);
 
         return !ev1.Cancelled;
