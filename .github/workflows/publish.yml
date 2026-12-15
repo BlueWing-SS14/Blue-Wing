@@ -10,7 +10,26 @@ on:
   - cron: '0 8 */2 * *'
 
 jobs:
+  # Blue Wing fix
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+    - id: check
+      env:
+        PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+      run: |
+        if [ -n "$PUBLISH_TOKEN" ]; then
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "::notice::PUBLISH_TOKEN secret is not set, skipping publish."
+          echo "enabled=false" >> "$GITHUB_OUTPUT"
+        fi
+
   build:
+    needs: check
+    if: needs.check.outputs.enabled == 'true'
     runs-on: ubuntu-latest
 
     steps:
@@ -24,10 +43,10 @@ jobs:
     - name: Get Engine Tag
       run: |
         cd RobustToolbox
+        git fetch --depth=1 --tags # Blue Wing fix
         ENGINE_TAG=$(git describe --tags --abbrev=0)
         git remote add wizden https://github.com/space-wizards/RobustToolbox
         git fetch wizden $ENGINE_TAG # make sure vanilla clients will be able to connect
-        git fetch --depth=1 --tags
         git describe --tags --abbrev=0
 
     - name: Install dependencies
