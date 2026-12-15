@@ -65,7 +65,8 @@ public sealed partial class ScannedGenomeSystem : EntitySystem
     public void ScanGenome(EntityUid mob)
     {
         var scanned = EnsureComp<ScannedGenomeComponent>(mob);
-        var mutatable = _mutatableQuery.Comp(mob);
+        if (!_mutatableQuery.TryComp(mob, out var mutatable)) // BW: TryComp guard
+            return;
         var ent = (mob, scanned);
         foreach (var id in mutatable.Dormant)
         {
@@ -135,20 +136,21 @@ public sealed partial class ScannedGenomeSystem : EntitySystem
         while (difficulty > 0)
         {
             var pair = _random.Next(0, MutationData.PairCount);
-            var i = pair * 2;
+            var top = pair;
+            var bottom = pair + MutationData.PairCount; // BW: top/bottom
             // cant X out a whole pair if theres only 1 difficulty left
             if (difficulty >= 2 && _random.Prob(pairChance))
             {
-                TryX(i);
-                TryX(i + 1);
+                TryX(top); // BW: top
+                TryX(bottom); // BW: bottom
             }
             else if (_random.Prob(0.5f))
             {
-                TryX(i);
+                TryX(top); // BW: top
             }
             else
             {
-                TryX(i + 1);
+                TryX(bottom); // BW: bottom
             }
         }
         var bases = _builder.ToString();
@@ -186,13 +188,19 @@ public sealed partial class ScannedGenomeSystem : EntitySystem
                 continue;
             }
 
-            var rarity = _mutation.GetRarity(id);
+            if (!_mutation.AllMutations.TryGetValue(id, out var mutationComp))
+            {
+                Log.Error($"Sequence of {ToPrettyString(mob)} contains unknown mutation prototype {id}!");
+                continue;
+            }
+
+            var rarity = mutationComp.Rarity; // BW: direct lookup with error log
             sequences.Add(new SequenceState(sequence.Bases, sequence.OriginalBases, data.Number, rarity, data.Discovered ? id.ToString() : null));
         }
     }
 
     /// <summary>
-    /// Removes a sequence of a specific mutation by swap removing with the last mutation.
+    /// Removes a sequence of a specific mutation while preserving sequence order.
     /// </summary>
     public void RemoveSequence(Entity<ScannedGenomeComponent> ent, EntProtoId<MutationComponent> id)
     {
@@ -208,9 +216,7 @@ public sealed partial class ScannedGenomeSystem : EntitySystem
             if (sequence.Mutation != id)
                 continue;
 
-            var last = count - 1;
-            sequences[i] = sequences[last];
-            sequences.RemoveAt(last);
+            sequences.RemoveAt(i); // BW: RemoveAt(i)
             return;
         }
     }
