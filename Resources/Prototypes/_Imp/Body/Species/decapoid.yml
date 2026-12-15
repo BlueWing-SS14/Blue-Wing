@@ -267,6 +267,11 @@
   parent: [OrganBaseHandLeft, OrganDecapoidExternal]
   components:
   - type: HandOrgan
+    # BW start: required hand identity
+    handID: left
+    data:
+      location: Left
+    # BW end
     startingItem: DecapoidClawItem
 
 - type: entity
