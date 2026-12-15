@@ -1,2 +1,2 @@
-ent-FoodCrateKvassTank = { ent-CrateFoodKvassTank }
-    .desc = { ent-CrateFoodKvassTank.desc }
+ent-FoodCrateKvassTank = ящик с баком кваса
+    .desc = Большой бак с квасом.

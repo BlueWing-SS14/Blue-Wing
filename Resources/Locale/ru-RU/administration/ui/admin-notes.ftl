@@ -24,39 +24,40 @@ admin-notes-delete-confirm = Вы уверены?
 admin-notes-edited = Последнее изменение от { $author } в { $date }
 admin-notes-unbanned = Разбанил { $admin } в { $date }
 admin-notes-message-desc = [color=white]Вы получили { $count ->
-    [1] новое сообщение от администрации
-    *[other] новых сообщений от администрации
+    [one] { $count } новое сообщение от администрации
+    [few] { $count } новых сообщения от администрации
+    *[other] { $count } новых сообщений от администрации
 } с момента последней игры на сервере.[/color]
 admin-notes-message-admin = От [bold]{ $admin }[/bold], датировано { TOSTRING($date, "f") }:
-admin-notes-message-wait = Кнопки будут доступны через { $time } секунд.
+admin-notes-message-wait = Кнопки будут доступны через { $time } с.
 admin-notes-message-accept = Скрыть навсегда
 admin-notes-message-dismiss = Скрыть временно
 admin-notes-message-seen = Просмотрено
 admin-notes-banned-from = В бане
 admin-notes-the-server = на сервере
-admin-notes-permanently = перманентно
-admin-notes-days = { $days } дней
-admin-notes-hours = { $hours } часов
-admin-notes-minutes = { $minutes } минут
+admin-notes-permanently = бессрочно
+admin-notes-days = { $days } дн.
+admin-notes-hours = { $hours } ч
+admin-notes-minutes = { $minutes } мин
 
 # Note editor UI
 admin-note-editor-title-new = Новая заметка для { $player }
 admin-note-editor-title-existing = Изменение заметки { $id } для { $player } от { $author }
-admin-note-editor-pop-out = Поп-аут
+admin-note-editor-pop-out = Открыть в отдельном окне
 admin-note-editor-secret = Секрет?
 admin-note-editor-secret-tooltip = Если установить этот флажок, то заметка не будет видна игроку
 admin-note-editor-type-note = Заметка
 admin-note-editor-type-message = Сообщение
 admin-note-editor-type-watchlist = Наблюдение
-admin-note-editor-type-server-ban = Сервер бан
-admin-note-editor-type-role-ban = Роль бан
+admin-note-editor-type-server-ban = Бан на сервере
+admin-note-editor-type-role-ban = Запрет на роль
 admin-note-editor-severity-select = Выбрать
 admin-note-editor-severity-none = Нет
 admin-note-editor-severity-low = Низкий
 admin-note-editor-severity-medium = Средний
 admin-note-editor-severity-high = Высокий
-admin-note-editor-expiry-checkbox = Пермаментно?
-admin-note-editor-expiry-checkbox-tooltip = Уберите флажок, что бы сделать его истекаемым
+admin-note-editor-expiry-checkbox = Бессрочно
+admin-note-editor-expiry-checkbox-tooltip = Уберите флажок, чтобы сделать его истекаемым
 admin-note-editor-expiry-label = Истекает в:
 admin-note-editor-expiry-label-params = Истекает: { $date } (через { $expiresIn })
 admin-note-editor-expiry-label-expired = Истёк

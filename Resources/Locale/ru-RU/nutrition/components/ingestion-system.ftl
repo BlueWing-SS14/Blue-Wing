@@ -57,5 +57,5 @@ edible-verb-pill = глотать
 ## Force feeding
 
 edible-force-feed = { CAPITALIZE($user) } пытается заставить вас что-то { $verb }!
-edible-force-feed-success = { CAPITALIZE($user) } заставил вас что-то { $verb }! { $flavors }{ -edible-satiated(satiated: $satiated, verb: $verb) }
+edible-force-feed-success = { CAPITALIZE($user) } заставляет вас что-то { $verb }! { $flavors }{ -edible-satiated(satiated: $satiated, verb: $verb) }
 edible-force-feed-success-user = Вы успешно накормили { $target }

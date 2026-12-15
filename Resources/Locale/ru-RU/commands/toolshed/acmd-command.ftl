@@ -1,4 +1,4 @@
 command-description-acmd-perms =
-    Returns the admin permissions of the given command, if any.
+    Показывает, какие права администратора требуются для указанной команды, если они заданы.
 command-description-acmd-caninvoke =
-    Check if the given player can invoke the given command.
+    Проверяет, может ли указанный игрок выполнить команду.

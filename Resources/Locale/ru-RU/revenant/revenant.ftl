@@ -1,4 +1,4 @@
-revenant-essence-amount = У вас [color=plum]{ $current } эссенции[/color]. Ваш максимум — [color=plum]{ $max } эссенции[/color].
+revenant-essence-amount = У вас [color=plum]{ $current } ед. эссенции[/color]. Ваш максимум — [color=plum]{ $max } ед. эссенции[/color].
 revenant-max-essence-increased = Максимальный запас эссенции увеличился!
 
 revenant-not-enough-essence = Недостаточно эссенции!
@@ -20,4 +20,4 @@ revenant-soul-finish-harvest = { CAPITALIZE($target) } падает на зем�
 revenant-user-interface-title = Магазин способностей
 revenant-user-interface-essence-amount = [color=plum]{ $amount }[/color] украденной эссенции
 
-revenant-user-interface-cost = { $price } эссенции
+revenant-user-interface-cost = { $price } ед. эссенции

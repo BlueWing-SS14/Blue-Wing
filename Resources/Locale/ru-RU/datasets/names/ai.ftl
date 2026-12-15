@@ -100,7 +100,7 @@ names-ai-dataset-71 = Металоголовый
 names-ai-dataset-72 = М.И.М.И.
 names-ai-dataset-73 = Большая Языковая Модель
 names-ai-dataset-74 = Монарх
-names-ai-dataset-75 = Дурной3000
+names-ai-dataset-75 = Дурной-3000
 names-ai-dataset-76 = Мультивак
 names-ai-dataset-77 = ЗЕТ-2
 

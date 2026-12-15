@@ -31,7 +31,7 @@ roles-antag-subverted-silicon-name = Взломанный борг
 roles-antag-subverted-silicon-objective = Следуйте своим новым законам.
 
 roles-antag-space-ninja-name = Космический ниндзя
-roles-antag-space-ninja-objective = Используйте древние техники и высокотехнологичное оборудование, чтобы проникнуть на станцию ​​и устроить на ней диверсию.
+roles-antag-space-ninja-objective = Используйте древние техники и высокотехнологичное оборудование, чтобы проникнуть на станцию и устроить на ней диверсию.
 
 roles-antag-paradox-clone-name = Парадоксальный клон
 roles-antag-paradox-clone-objective = Убей своего двойника в этой реальности и займи его место.
@@ -39,7 +39,7 @@ roles-antag-paradox-clone-objective = Убей своего двойника в 
 roles-antag-pirate-name = Пират
 
 roles-antag-thief-name = Вор
-roles-antag-thief-objective = Украдите что-то у Nanotrasen для своей личной коллекции, не прибегая к насилию.
+roles-antag-thief-objective = Украдите что-то у Нанотрейзен для своей личной коллекции, не прибегая к насилию.
 
 roles-antag-dragon-name = Космический дракон
 roles-antag-dragon-objective = Создайте армию карпов для захвата квадранта.

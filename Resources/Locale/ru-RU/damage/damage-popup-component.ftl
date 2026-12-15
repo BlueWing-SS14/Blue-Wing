@@ -1,6 +1,6 @@
 -damage-popup-component-type =
     { $setting ->
-        [combined] Комбинированый
+        [combined] Комбинированный
         [total] Всего
         [delta] Дельта
         [hit] Удар

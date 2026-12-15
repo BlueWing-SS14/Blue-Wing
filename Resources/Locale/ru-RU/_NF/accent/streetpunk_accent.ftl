@@ -1,4 +1,4 @@
-accent-streetpunk-replaced-1 = лазерный пистолет|лазерная винтовка|лазерный ствол|лазерное оружие
+accent-streetpunk-replaced-1 = (?:лазерный пистолет|лазерная винтовка|лазерный ствол|лазерное оружие)
 
 accent-streetpunk-replaced-2 = анализатор здоровья
 
@@ -888,9 +888,9 @@ accent-streetpunk-replacement-101 = офисный планктон
 
 accent-streetpunk-replacement-102 = босс
 
-accent-streetpunk-replacement-103 = висун
+accent-streetpunk-replacement-103 = попутчик
 
-accent-streetpunk-replacement-104 = висуны
+accent-streetpunk-replacement-104 = попутчики
 
 accent-streetpunk-replacement-105 = медиа
 
@@ -980,11 +980,11 @@ accent-streetpunk-replacement-147 = браслеты
 
 accent-streetpunk-replacement-148 = котелок
 
-accent-streetpunk-replacement-149 = рожок
+accent-streetpunk-replacement-149 = рацейка
 
 accent-streetpunk-replacement-150 = эфир
 
-accent-streetpunk-replacement-151 = рожок
+accent-streetpunk-replacement-151 = комм
 
 accent-streetpunk-replacement-152 = терм
 
@@ -992,7 +992,7 @@ accent-streetpunk-replacement-153 = терм
 
 accent-streetpunk-replacement-154 = стимы
 
-accent-streetpunk-replacement-155 = дорфы
+accent-streetpunk-replacement-155 = стимы
 
 accent-streetpunk-replacement-156 = борг
 
@@ -1298,7 +1298,7 @@ accent-streetpunk-replacement-306 = неа
 
 accent-streetpunk-replacement-307 = слышь
 
-accent-streetpunk-replacement-308 = без обид
+accent-streetpunk-replacement-308 = сорян
 
 accent-streetpunk-replacement-309 = притормози
 

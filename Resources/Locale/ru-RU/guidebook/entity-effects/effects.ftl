@@ -242,13 +242,13 @@ entity-effect-guidebook-knockdown =
                 *[other] секунд
             } без накопления эффекта
         [remove]{ $chance ->
-                [1] Удаляет
-                *[other] удалить
-            } { NATURALFIXED($time, 3) } { $time ->
+                [1] Сокращает длительность сбивания с ног
+                *[other] сократить длительность сбивания с ног
+            } на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
-            } сбивания с ног
+            }
     }
 
 entity-effect-guidebook-set-solution-temperature-effect =
@@ -382,8 +382,14 @@ entity-effect-guidebook-drunk =
 
 entity-effect-guidebook-electrocute =
     { $chance ->
-        [1] Поражает электрическим током
-        *[other] поразить электрическим током
+        [1] { $stuns ->
+            [true] Оглушает электрическим током
+            *[false] Поражает электрическим током
+        }
+        *[other] { $stuns ->
+            [true] оглушить электрическим током
+            *[false] поразить электрическим током
+        }
     } на { NATURALFIXED($time, 3) } { $time ->
         [one] секунду
         [few] секунды
@@ -404,8 +410,14 @@ entity-effect-guidebook-extinguish-reaction =
 
 entity-effect-guidebook-flammable-reaction =
     { $chance ->
-        [1] Увеличивает
-        *[other] увеличить
+        [1] { $direction ->
+            [decrease] Снижает
+            *[increase] Повышает
+        }
+        *[other] { $direction ->
+            [decrease] снизить
+            *[increase] повысить
+        }
     } воспламеняемость
 
 entity-effect-guidebook-ignite =
@@ -562,7 +574,7 @@ entity-effect-guidebook-plant-robust-harvest =
     { $chance ->
         [1] Повышает
         *[other] повышают
-    } потенцию растения путём { $increase } до максимума в { $limit }. Приводит к тому, что растение теряет свои семена, когда потенция достигает { $seedlesstreshold }. Попытка повысить потенцию свыше { $limit } может вызвать снижение урожайности с вероятностью 10%
+    } силу растения путём { $increase } до максимума в { $limit }. Приводит к тому, что растение теряет свои семена, когда сила достигает { $seedlesstreshold }. Попытка повысить силу растения свыше { $limit } может вызвать снижение урожайности с вероятностью 10%
 
 entity-effect-guidebook-plant-seeds-add =
     { $chance ->

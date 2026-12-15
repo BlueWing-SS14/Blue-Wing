@@ -1,5 +1,5 @@
 fulton-folded = Маяк необходимо развернуть
-fulton-examine = { $time } секунд до эвакуации
+fulton-examine = { $time } с до эвакуации
 fulton-linked = Связанный маяк
 fulton-not-found = Маяк не найден
 fulton-invalid = Невозможно эвакуировать фултоном

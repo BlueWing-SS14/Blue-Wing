@@ -16,7 +16,7 @@ bounty-description-slime-extract = Слаймы съели нашего ксен
 
 bounty-item-insuls = Изолированные перчатки
 
-bounty-description-insuls = Мы захватываем эту станцию, и вы нам в этом поможете. Грейтайд по всему миру!
+bounty-description-insuls = Мы тут станцию захватываем. Подгоните изольки. Грейтайд по всему миру!
 
 bounty-item-ranching-hen = Любая курица
 

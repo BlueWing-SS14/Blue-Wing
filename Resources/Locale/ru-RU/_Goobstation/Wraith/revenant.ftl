@@ -12,4 +12,4 @@ wraith-must-be-corporeal = Чтобы использовать это дейст
 
 collective-mind-wraith = Разум фантомов
 
-wraith-wp-action-needs = [color=Red]{$wp} WP[/color]
+wraith-wp-action-needs = [color=Red]{$wp} ОП[/color]

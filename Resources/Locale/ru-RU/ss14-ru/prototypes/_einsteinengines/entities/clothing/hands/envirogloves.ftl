@@ -1,4 +1,4 @@
-ent-ClothingHandsGlovesEnvirogloves = фороновые энвиро-перчатки
+ent-ClothingHandsGlovesEnvirogloves = плазменные энвиро-перчатки
     .desc = Прикрывают эти непристойные костлявые руки.
 ent-ClothingHandsGlovesEnviroglovesBlack = чёрные энвиро-перчатки
     .desc = Прикрывают эти непристойные костлявые руки.
@@ -25,7 +25,7 @@ ent-ClothingHandsGlovesEnviroglovesAtmos = энвиро-перчатки атм�
     .desc = Прикрывают эти непристойные костлявые руки.
 ent-ClothingHandsGlovesEnviroglovesSalvage = энвиро-перчатки утилизатора
     .desc = Прикрывают эти непристойные костлявые руки.
-ent-ClothingHandsGlovesEnviroglovesLeather = энвиро-перчатки гидропоника
+ent-ClothingHandsGlovesEnviroglovesLeather = энвиро-перчатки ботаника
     .desc = Эти кожаные перчатки защищают костлявые руки от шипов, колючек, игл и заноз.
 ent-ClothingHandsGlovesEnviroglovesPrototype = прототипные энвиро-перчатки
     .desc = Прикрывают эти непристойные костлявые руки.

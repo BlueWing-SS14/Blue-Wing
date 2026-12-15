@@ -6,7 +6,7 @@ cryo-pod-empty-beaker = Тут пусто!
 # Shown when a normal ejection through the eject verb is attempted on a locked pod.
 cryo-pod-locked = Механизм извлечения не реагирует!
 
-cryo-pod-window-product-name = Nanotrasen CRPX-229
+cryo-pod-window-product-name = Нанотрейзен CRPX-229
 cryo-pod-window-product-subtitle = Криогенная капсула восстановления
 cryo-pod-window-loading = Инициализация
 cryo-pod-window-atmos-pressure = Давление
@@ -17,7 +17,7 @@ cryo-pod-window-status-ready-to-inject = Готов к инъекции
 cryo-pod-window-status-injecting = Инъекция реагентов...
 cryo-pod-window-status-not-ready = НЕ ГОТОВО
 cryo-pod-window-status-cooling = Охлаждение пациента...
-cryo-pod-window-checklist-pressure = Герметизировано
+cryo-pod-window-checklist-pressure = Герметично
 cryo-pod-window-checklist-chemicals = Доступные реагенты
 cryo-pod-window-checklist-temperature = Криогенная температура
 cryo-pod-window-checklist-fail = { $item } — НЕТ
@@ -28,7 +28,7 @@ cryo-pod-window-high-temperature-warning = Температура слишком
 
 cryo-pod-window-error-header = ОШИБКА
 # Shown when the eject button is pressed on a locked pod.
-cryo-pod-window-eject-error = Сбой механизма извлечения. Обратитесь к сертифицированному инженеру Nanotrasen для помощи.
+cryo-pod-window-eject-error = Сбой механизма извлечения. Обратитесь к сертифицированному инженеру Нанотрейзен для помощи.
 
 cryo-pod-window-chems-no-beaker = Ёмкость не вставлена
 cryo-pod-window-chems-empty-beaker = Ёмкость пуста

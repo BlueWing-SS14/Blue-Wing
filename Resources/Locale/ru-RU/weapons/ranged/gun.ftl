@@ -19,11 +19,11 @@ gun-ballistic-cycle = Перезарядка
 gun-ballistic-cycled = Перезаряжено
 gun-ballistic-cycled-empty = Разряжено
 gun-ballistic-transfer-invalid = { CAPITALIZE($ammoEntity) } нельзя поместить в { $targetEntity }!
-gun-ballistic-transfer-empty = В { CAPITALIZE($entity) } пусто.
+gun-ballistic-transfer-empty = { CAPITALIZE($entity) } без боеприпасов.
 gun-ballistic-transfer-target-full = { CAPITALIZE($entity) } уже полностью заряжен.
 
 # CartridgeAmmo
-gun-cartridge-spent = Он [color=red]израсходован[/color].
+gun-cartridge-spent = [color=red]Боеприпас израсходован.[/color]
 gun-cartridge-unspent = Он [color=lime]не израсходован[/color].
 
 # BatteryAmmoProvider
@@ -66,5 +66,5 @@ examine-gun-spread-modifier-increase = Разброс повышен на [color
 gun-access-locked = Доступ {$target} заблокирован!
 gun-toggle-on = { CAPITALIZE($target) } включается.
 gun-toggle-off = { CAPITALIZE($target) } выключается.
-gun-not-anchored = { CAPITALIZE($target) } не закреплен!
+gun-not-anchored = { CAPITALIZE($target) } не закреплён!
 gun-network-ammo-examine = Текущий тип снарядов: [color=yellow]{$ammo}[/color].

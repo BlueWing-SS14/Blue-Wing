@@ -1,6 +1,6 @@
 ghost-role-information-nukie-reinforcement-name = Ядерный оперативник
 
-ghost-role-information-nukie-reinforcement-description = Ядерным оперативникам нужны подкрепления. Вы, резервный агент, поможете им.
+ghost-role-information-nukie-reinforcement-description = Вы — резервный агент Синдиката. Ядерным оперативникам нужно подкрепление.
 
 ghost-role-information-nukie-reinforcement-rules = Вы — [color=red][bold]член команды-антагониста[/bold][/color] вместе с ядерными оперативниками, которые вас призвали.
 
@@ -12,9 +12,9 @@ ghost-role-information-SyndiRoach-rules = Вы — [color=red][bold]член к�
 
 ghost-role-information-skibidi-toilet-name = Скибиди-туалет
 
-ghost-role-information-skibidi-toilet-description = Лишайте людей жизни своим скибиди-огайо риззом.
+ghost-role-information-skibidi-toilet-description = Пустите в ход свой огайский скибиди-ризз.
 
-ghost-role-information-skibidi-toilet-rules = Вы — [color=red][bold]антагонист[/bold][/color] с целью лишить жизни как можно больше огайцев.
+ghost-role-information-skibidi-toilet-rules = Вы — [color=red][bold]антагонист[/bold][/color]. Устраните как можно больше жителей Огайо.
 
 ghost-role-information-Hecu-name = Оперативник HECU
 
@@ -32,7 +32,7 @@ ghost-role-information-homunculus-description = Подчиняйтесь том�
 
 ghost-role-information-huborg-name = Урист МакБорг
 
-ghost-role-information-huborg-description = Вы — отвратительное уродство киборга.
+ghost-role-information-huborg-description = Вы — жуткая пародия на киборга.
 
 ghost-role-information-c4-name = Композиция C-4
 
@@ -42,15 +42,15 @@ ghost-role-information-derelict-cyborg-syndicate-name = Заброшенный �
 
 ghost-role-information-derelict-cyborg-syndicate-description = Вы потерялись во время штурма станции. После многих лет воздействия ионных бурь вы оказались рядом с космической станцией.
 
-ghost-role-information-sentient-shark-name = Разумная акулорыбка
+ghost-role-information-sentient-shark-name = Разумная карпоакула
 
 ghost-role-information-plague-mouse-name = Мышь-чумоносица
 
-ghost-role-information-plague-mouse-description = Голодная и озорная мышь. Эта несёт болезнь и распространит её укусом.
+ghost-role-information-plague-mouse-description = Голодная и шустрая мышь, которая разносит заразу укусами.
 
 ghost-role-information-trevor-name = Тревор
 
-ghost-role-information-trevor-description = Доверенный боевой скакун службы безопасности.
+ghost-role-information-trevor-description = Верный боевой скакун СБ.
 
 ghost-role-information-Gman-name = Джи-Мен
 
@@ -78,7 +78,7 @@ ghost-role-cargo-bingle-desc = Служите представителю Нан�
 
 ghost-role-information-alien-tourist-name = Инопланетный турист
 
-ghost-role-information-alien-tourist-description = Осмотрите станцию. Глорпайте на людей. Получите пулю от офицера, у которого палец на спуске.
+ghost-role-information-alien-tourist-description = Осмотрите станцию. Поглорпайте на местных. Попадитесь на глаза офицеру, который сначала стреляет, а потом задаёт вопросы.
 
 ghost-role-information-conquest-name = Завоевание
 
@@ -97,9 +97,9 @@ ghost-role-information-ancient-king-name = Древний ксенокороль
 
 ghost-role-information-ancient-rogue-king-name = Древний мятежный ксенокороль
 
-ghost-role-information-ancient-xeno-description = Существо, которое, как считалось, вымерло, и всё же...
+ghost-role-information-ancient-xeno-description = Это существо считали вымершим. Похоже, зря.
 
-ghost-role-information-ancient-rogue-king-description = Одинокий король, в глазах которого лишь жажда мести. Не проявляйте к ним милосердия!
+ghost-role-information-ancient-rogue-king-description = Одинокий король, в глазах которого лишь жажда мести. Пощады от него не ждите!
 
 ghost-role-information-ancient-rogue-king-rules = Вы никому не подчиняетесь. Убивайте всё, что встанет у вас на пути.
 
@@ -107,11 +107,11 @@ ghost-role-information-rules-default-xeno = Вы — [color={role-type-team-anta
                                             Ваша цель — защищать свою Королеву и расширять свой улей.
                                             Для этого приводите к своей Королеве членов экипажа для заражения.
 
-grey-tide-role-greeting = Давно забытый в глубинах техтоннелей, вы — [color=#880808]СЕРЫЙ ПРИЛИВ[/color]. Одежда, которую вы носите, срослась с вашим телом от долгого робастинга. Эту станцию им не покорить...
+grey-tide-role-greeting = Вы — [color=#880808]ГРЕЙТАЙДЕР[/color]. Про вас давно забыли, а за годы драк в техтоннелях серая форма успела прирасти к телу. Эту станцию вы им не отдадите.
 
-tide-objective-kill-everyone-desc = Эта станция в последний раз причинила вам зло. Робастите и тайдите, пока все они не умрут.
+tide-objective-kill-everyone-desc = Хватит терпеть. Заробастите весь экипаж.
 
-tide-objective-condition-kill-everyone-else-title = Робастите всех.
+tide-objective-condition-kill-everyone-else-title = Заробастите всех.
 
 ghost-role-information-tunnel-clown-name = Туннельный клоун
 
@@ -135,9 +135,9 @@ objective-issuer-lord-singuloth = [color=#320022]Лорд Сингулот[/colo
 
 ghost-role-information-dark-lord-name = Тёмный Лорд
 
-ghost-role-information-dark-lord-description = Агент Синдиката в стиле ситхского лорда. Используйте свои молниевые способности и энергетический меч, чтобы выполнить задачи!
+ghost-role-information-dark-lord-description = Агент Синдиката в образе лорда ситхов. Пускайте в ход молнии и энергетический меч, чтобы выполнить свои задачи.
 
-dark-lord-role-greeting = Вы — [color=#880808]Тёмный Лорд[/color], присланный Синдикатом на эту станцию, чтобы делать их грязную работу. Цели смотрите в листе персонажа.
+dark-lord-role-greeting = Вы — [color=#880808]Тёмный Лорд[/color]. Синдикат послал вас на станцию сделать грязную работу. Цели указаны в окне персонажа.
 
 ghost-role-information-chosen-one-name = Избранный
 
@@ -151,11 +151,11 @@ ghost-role-information-mime-Assassin-name = Мим-убийца
 
 ghost-role-information-mime-Assassin-description = Убийца, который носит одежду мима и предпочитает беззвучные убийства. Как его зовут? Вряд ли он вам скажет, но именно это делает его таким хорошим!
 
-mime-Assassin-role-greeting = Вы — [color=#880808]мим-убийца[/color], вас прислали на эту станцию Синдикатом, чтобы устранить нескольких членов командования, которых необходимо вывести из уравнения. Синдикат снабдил вас инструментами, чтобы выполнить работу тихо... Цели смотрите в листе персонажа и не попадитесь.
+mime-Assassin-role-greeting = Вы — [color=#880808]мим-убийца[/color]. Синдикат послал вас устранить нескольких глав отделов и выдал всё, чтобы сделать это тихо. Сверьтесь с целями в окне персонажа и не попадитесь.
 
 ghost-role-information-dark-priest-name = Тёмный жрец
 
-ghost-role-information-dark-priest-description = Агент тёмных богов, посланный убить кого-то, защитить кого-то и нанять того, кто пробудил его интерес в качестве ученика. Несёт «благословение жнеца».
+ghost-role-information-dark-priest-description = Посланник тёмных богов с «благословением жнеца». Ему предстоит одного убить, другого защитить и взять под своё крыло ученика.
 
 dark-priest-role-greeting = Вы — [color=#880808]тёмный жрец[/color], вас прислали на эту станцию, чтобы выбрать ученика, убить одного человека и защитить другого. Цели смотрите в листе персонажа.
 
@@ -177,4 +177,4 @@ ghost-role-information-contractor-name = Контрактник Синдикат
 
 ghost-role-information-contractor-description = ДЕРЖИ ЕГО... тайдера..?
 
-contractor-role-greeting = Вы — [color=#611b2b]контрактник Синдиката[/color], охотник за головами. Вам поручено доставить цели со станции, мёртвые или живые.
+contractor-role-greeting = Вы — [color=#611b2b]контрактник Синдиката[/color], охотник за головами. Доставляйте тех, кого вам заказали, живыми или мёртвыми.

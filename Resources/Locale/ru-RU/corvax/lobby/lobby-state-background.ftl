@@ -49,7 +49,7 @@ lobby-state-background-regularshift-artist = Gasper_horned
 lobby-state-background-russellmart-title = В безысходности
 lobby-state-background-russellmart-artist = Russell
 
-lobby-state-background-sidor-title = «Меченный, где печать?»
+lobby-state-background-sidor-title = «Меченый, где печать?»
 lobby-state-background-sidor-artist = Kukurudznik
 
 lobby-state-background-singulord-title = Сингулорд
@@ -64,7 +64,7 @@ lobby-state-background-traitor-artist = НезьныйКусь
 lobby-state-background-nukiedudes-title = Нюкеры
 lobby-state-background-nukiedudes-artist = ROBUSTyanka
 
-lobby-state-background-lostandpowerless-title = Потеряны и безсильны
+lobby-state-background-lostandpowerless-title = Потеряны и бессильны
 lobby-state-background-lostandpowerless-artist = ~DreamlyJack~
 
 lobby-state-background-menatwork-title = Мужская работа

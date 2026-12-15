@@ -28,7 +28,7 @@ command-description-language-rm = Удаляет язык у переданно�
 
 command-description-language-lsspoken = Выводит все языки, на которых может говорить сущность. Пример: 'self language:lsspoken'
 
-command-description-language-lsunderstood = Выводит все языки, которые сущность может понимать. Пример: 'self language:lssunderstood'
+command-description-language-lsunderstood = Выводит все языки, которые понимает сущность. Пример команды — self language:lsunderstood.
 
 command-description-translator-addlang = Добавляет новый целевой язык переданному переводчику. Подробнее см. language:add.
 
@@ -40,7 +40,7 @@ command-description-translator-rmrequired = Удаляет у переданно
 
 command-description-translator-lsspoken = Выводит все языки речи переданного переводчика. Пример: 'ent 1234 translator:lsspoken'
 
-command-description-translator-lsunderstood = Выводит все понимаемые языки переданного переводчика. Пример: 'ent 1234 translator:lssunderstood'
+command-description-translator-lsunderstood = Выводит все языки, которые понимает указанный переводчик. Пример команды — ent 1234 translator:lsunderstood.
 
 command-description-translator-lsrequired = Выводит все обязательные языки переданного переводчика. Пример: 'ent 1234 translator:lsrequired'
 

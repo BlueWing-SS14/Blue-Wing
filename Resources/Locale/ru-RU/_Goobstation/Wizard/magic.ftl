@@ -46,7 +46,7 @@ spell-fail-already-wear-eyepatch = У вас уже есть повязка на
 
 spell-fail-no-spells = Вы ещё не выучили ни одного заклинания!
 
-spell-fail-mindswap-changeling = Нельзя обменяться разумами с перевёртышем!
+spell-fail-mindswap-changeling = С генокрадом нельзя поменяться телами!
 
 spell-fail-mindswap-heretic = Нельзя обменяться разумами с еретиком!
 

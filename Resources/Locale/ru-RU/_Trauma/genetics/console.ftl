@@ -28,7 +28,7 @@ genetics-console-chat-apply-enzymes-failed = НЕ УДАЛОСЬ ПРИМЕНИ�
 
 genetics-console-chat-applied-enzymes = УНИКАЛЬНЫЕ ФЕРМЕНТЫ ПРИМЕНЕНЫ
 
-genetics-console-radio-message = Секвенирована мутация «{$mutation}», на сервер НИОКР начислено очков: {$points}!
+genetics-console-radio-message = Мутация «{$mutation}» расшифрована. Серверу РнД начислено очков: {$points}!
 
 genetics-console-damages-you = Секвенирование катастрофически срывается и повреждает ваш геном!
 

@@ -1,9 +1,11 @@
-set-selector-window-title = Выбор неопределённого набора
+set-selector-window-title = Выбор набора снаряжения
 
 set-selector-window-description =
-    Внутри ваши рабочие инструменты, они будут готовы, как только будете готовы вы.
+    Внутри лежит снаряжение для работы.
     Выберите из списка {$maxCount ->
         [1] один набор
+        [one] {$maxCount} набор
+        [few] {$maxCount} разных набора
         *[other] {$maxCount} разных наборов
     }.
 

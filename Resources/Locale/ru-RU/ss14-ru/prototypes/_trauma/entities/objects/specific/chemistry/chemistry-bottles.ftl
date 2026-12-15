@@ -3,4 +3,4 @@ ent-ChemistryBottleBingleJuice = { ent-BaseChemistryBottleFilled }
     .suffix = сок бингла
 ent-ChemistryBottlePlasma = { ent-BaseChemistryBottleFilled }
     .desc = { ent-BaseChemistryBottleFilled.desc }
-    .suffix = форон
+    .suffix = плазма

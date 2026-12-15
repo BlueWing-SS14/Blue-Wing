@@ -300,7 +300,7 @@ accent-bogan-words-71 = (?:правда\?|серьёзно\?|серьезно\?|
 
 accent-bogan-words-replace-71 = в натуре?
 
-accent-bogan-words-72 = безопасность
+accent-bogan-words-72 = (?:служба безопасности|охрана|сб)
 
 accent-bogan-words-replace-72 = ментовка
 

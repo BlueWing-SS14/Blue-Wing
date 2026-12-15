@@ -20,7 +20,7 @@ pda-bound-user-interface-show-uplink-title = Открыть аплинк
 pda-bound-user-interface-show-uplink-description = Получите доступ к своему аплинку
 
 pda-bound-user-interface-lock-uplink-title = Закрыть аплинк
-pda-bound-user-interface-lock-uplink-description = Предотвратите доступ к вашему аплинку персон без кода
+pda-bound-user-interface-lock-uplink-description = Запрещает открывать ваш аплинк без кода.
 
 comp-pda-ui-menu-title = КПК
 

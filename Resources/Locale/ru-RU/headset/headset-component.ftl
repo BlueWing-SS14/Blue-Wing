@@ -1,8 +1,8 @@
 # Chat window radio wrap (prefix and postfix)
-chat-radio-message-wrap = [color={ $color }]{ $channel } [bold]{ $name }[/bold] { $verb }, [font={ $fontType } size={ $fontSize }]{ chat-manager-speech-double-quote-begin }{ $message }{ chat-manager-speech-double-quote-end }[/font][/color]
-chat-radio-message-wrap-bold = [color={ $color }]{ $channel } [bold]{ $name }[/bold] { $verb }, [font={ $fontType } size={ $fontSize }][bold]{ chat-manager-speech-double-quote-begin }{ $message }{ chat-manager-speech-double-quote-end }[/bold][/font][/color]
+chat-radio-message-wrap = [color={ $color }]{ $channel } [bold]{ $name }[/bold] { $verb }, { chat-manager-speech-double-quote-begin }[/color][font="{ $fontType }" size={ $fontSize }][color={ $languageColor }]{ $message }[/color][/font][color={ $color }]{ chat-manager-speech-double-quote-end }[/color]
+chat-radio-message-wrap-bold = [color={ $color }]{ $channel } [bold]{ $name }[/bold] { $verb }, { chat-manager-speech-double-quote-begin }[/color][font="{ $fontType }" size={ $fontSize }][bold][color={ $languageColor }]{ $message }[/color][/bold][/font][color={ $color }]{ chat-manager-speech-double-quote-end }[/color]
 
-examine-headset-default-channel = Канал по умолчанию этой гарнитуры [color={ $color }]{ $channel }[/color].
+examine-headset-default-channel = Префикс { $prefix } отправляет сообщение в канал по умолчанию ([color={ $color }]{ $channel }[/color]).
 
 chat-radio-common = Общий
 chat-radio-centcom = ЦК

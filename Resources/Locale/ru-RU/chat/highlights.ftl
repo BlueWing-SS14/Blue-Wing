@@ -51,7 +51,7 @@ highlights-reporter = репортёр, репортер, журналист
 highlights-tramdriver = водитель трамвая, трам, водитель, сервис
 
 # Silicon
-highlights-borg = киборг, борг, законы, набор законов,
+highlights-borg = киборг, борг, законы, набор законов
 highlights-stationai = станционный ии, "ии", "сии"
 
 # Civilian

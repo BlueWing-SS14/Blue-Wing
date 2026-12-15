@@ -1,6 +1,6 @@
 command-description-storage-fasttake =
-    Takes the most recently placed item from the piped storage entity.
+    Достаёт последний добавленный предмет из переданного хранилища.
 command-description-storage-insert =
-    Inserts the piped entity into the given storage entity.
+    Помещает переданную сущность в указанное хранилище.
 command-description-storage-contents =
-    Gets the entities in the storagebase of the piped entities and passes them along.
+    Возвращает сущности внутри хранилищ переданных объектов.

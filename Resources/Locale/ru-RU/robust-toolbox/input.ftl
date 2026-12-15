@@ -1,5 +1,5 @@
 input-key-Escape = Escape
-input-key-Control = Control
+input-key-Control = Ctrl
 input-key-Shift = Сдвиг
 input-key-Alt = Альт
 input-key-Alt-mac = ⌥
@@ -34,7 +34,7 @@ input-key-Up = Вверх
 input-key-Down = Вниз
 input-key-Right = Вправо
 input-key-Space = Пробел
-input-key-Return = Возвращение
+input-key-Return = Enter
 input-key-NumpadEnter = Num Enter
 input-key-NumpadNum0 = Numpad 0
 input-key-NumpadNum1 = Numpad 1

@@ -26,7 +26,7 @@ construction-graph-tag-templar-helmet = шлем тамплиера
 
 construction-graph-tag-blue = самодельный щит
 
-construction-graph-tag-budget-insuls = дешёвые изолированные перчатки
+construction-graph-tag-budget-insuls = бюджетные изольки
 
 construction-graph-tag-nun-hood = капюшон монахини
 
@@ -50,13 +50,13 @@ construction-graph-tag-exosuit-thruster = маневровый двигател�
 
 construction-graph-tag-durand-armor = броня «Дюранд»
 
-construction-graph-tag-gygax-central-control-module = центральный управляющий модуль «Гайгэкс»
+construction-graph-tag-gygax-central-control-module = центральный управляющий модуль «Гигакс»
 
-construction-graph-tag-gygax-peripherals-control-module = модуль управления периферией «Гайгэкс»
+construction-graph-tag-gygax-peripherals-control-module = модуль управления периферией «Гигакс»
 
-construction-graph-tag-gygax-targeting-control-module = модуль наведения «Гайгэкс»
+construction-graph-tag-gygax-targeting-control-module = модуль наведения «Гигакс»
 
-construction-graph-tag-gygax-armor = броня «Гайгэкс»
+construction-graph-tag-gygax-armor = броня «Гигакс»
 
 construction-graph-tag-energy-sword = энергетический меч
 

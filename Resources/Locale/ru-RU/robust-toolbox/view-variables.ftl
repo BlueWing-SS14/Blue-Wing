@@ -9,7 +9,7 @@ view-variable-instance-entity-server-components-tab-title = Компоненты
 view-variable-instance-entity-client-components-search-bar-placeholder = Поиск
 view-variable-instance-entity-server-components-search-bar-placeholder = Поиск
 view-variable-instance-entity-add-window-server-components = Добавить компонент [Сервер]
-view-variable-instance-entity-add-window-client-components = Добавить компонен [Клиент]
+view-variable-instance-entity-add-window-client-components = Добавить компонент [клиент]
 
 
 ## SoundSpecifier
@@ -20,8 +20,8 @@ vv-sound-collection = Коллекция
 vv-sound-volume = громкость
 vv-sound-pitch = Высота
 vv-sound-max-distance = Макс. дистанция
-vv-sound-rolloff-factor = Rolloff Factor
-vv-sound-reference-distance = Reference Distance
+vv-sound-rolloff-factor = Коэффициент затухания
+vv-sound-reference-distance = Опорное расстояние
 vv-sound-loop = Зациклен
 vv-sound-play-offset = Сдвиг проигрывания (с)
 vv-sound-variation = Вариация высоты

@@ -4,7 +4,7 @@ entity-condition-guidebook-inventory-nested = цель одета в предм�
 
 entity-condition-guidebook-inside-area = цель находится внутри зоны
 
-entity-condition-guidebook-has-marking = у цели есть маркинг «{$marking}»
+entity-condition-guidebook-has-marking = у цели есть отметина «{$marking}»
 
 entity-condition-guidebook-is-species = цель — {$species}
 

@@ -1,20 +1,20 @@
 command-description-stations-list =
-    Returns a list of all stations.
+    Возвращает список всех станций.
 command-description-stations-get =
-    Gets the active station, if and only if there is only one.
+    Возвращает действующую станцию, если она одна.
 command-description-stations-getowningstation =
-    Gets the station that a given entity is "owned by" (within)
+    Возвращает станцию, к которой относится указанная сущность.
 command-description-stations-grids =
-    Returns all grids associated with the input station.
+    Возвращает все гриды переданной станции.
 command-description-stations-config =
-    Returns the config associated with the input station, if any.
+    Возвращает конфигурацию переданной станции, если она задана.
 command-description-stations-addgrid =
-    Adds a grid to the given station.
+    Добавляет грид к указанной станции.
 command-description-stations-rmgrid =
-    Removes a grid from the given station.
+    Удаляет грид из указанной станции.
 command-description-stations-rename =
-    Renames the given station.
+    Переименовывает указанную станцию.
 command-description-stations-largestgrid =
-    Returns the largest grid the given station has, if any.
+    Возвращает крупнейший грид указанной станции, если у неё есть гриды.
 command-description-stations-rerollBounties =
-    Clears all the current bounties for the station and gets a new selection.
+    Сбрасывает текущие заказы станции и подбирает новые.

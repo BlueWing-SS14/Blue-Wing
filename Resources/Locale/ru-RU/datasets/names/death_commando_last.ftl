@@ -76,7 +76,7 @@ names-death-commando-last-dataset-38 = Убийбродяга
 
 names-death-commando-last-dataset-39 = Боль
 
-names-death-commando-last-dataset-40 = Досчатаягрудь
+names-death-commando-last-dataset-40 = Дощатая грудь
 
 names-death-commando-last-dataset-41 = Ударомясо
 

@@ -18,4 +18,4 @@ paper-ui-fill-level = { $currentLength }/{ $maxLength }
 
 paper-ui-save-button = Сохранить ({ $keybind })
 
-paper-tamper-proof-modified-message = Текст на странице был написан с использованием нефальсицицируемых чернил.
+paper-tamper-proof-modified-message = Текст на странице был написан чернилами, защищёнными от подделки.

@@ -25,7 +25,7 @@ cmd-replay-skip-hint = Кол-во тиков или timespan (ЧЧ:ММ:СС).
 
 cmd-replay-set-time-desc = Перемотать вперёд или назад к определённому моменту времени.
 cmd-replay-set-time-help = replay_set <тик или время>
-cmd-replay-set-time-hint = Тик или timespan (ЧЧ:ММ:СС), начиная с
+cmd-replay-set-time-hint = Тик или время от начала повтора (ЧЧ:ММ:СС)
 
 cmd-replay-error-time = "{ $time }" не является integer или timespan.
 cmd-replay-error-args = Недопустимое количество аргументов.
@@ -55,7 +55,7 @@ cmd-replay-recording-stats-result = Продолжительность: { $time 
 
 
 # Time Control UI
-replay-time-box-scrubbing-label = Dynamic Scrubbing
+replay-time-box-scrubbing-label = Перемотка при перетаскивании
 replay-time-box-replay-time-label = Время записи: { $current } / { $end }  ({ $percentage }%)
 replay-time-box-server-time-label = Серверное время: { $current } / { $end }
 replay-time-box-index-label = Индекс: { $current } / { $total }

@@ -5,4 +5,4 @@ ent-TrashBagHolding = бездонный мешок для мусора
 ent-BorgTrashBag = внутренний мешок для мусора
     .desc = Обновлённый мусорный мешок с большим объёмом, установленный напрямую в уборочного борга.
 ent-BagOfSummoningGarbage = заклинание всепоглощающей чистоты
-    .desc = { ent-TrashBagBlue.desc }
+    .desc = { ent-TrashBag.desc }

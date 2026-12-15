@@ -38,7 +38,7 @@ comp-nuclear-reactor-ui-insert-button = Вставить
 
 comp-nuclear-reactor-ui-remove-button = Извлечь
 
-comp-nuclear-reactor-ui-eject-button = Выбросить
+comp-nuclear-reactor-ui-eject-button = Извлечь
 
 comp-nuclear-reactor-ui-view-change = Сменить вид
 

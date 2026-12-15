@@ -1,433 +1,419 @@
 command-help-usage =
-    Usage:
+    Использование:
 command-help-invertible =
-    The behaviour of this command can be inverted using the "not" prefix.
+    Префикс not инвертирует действие команды.
 command-description-tpto =
-    Teleport the given entities to some target entity.
+    Перемещает переданные сущности к указанной цели.
 command-description-player-list =
-    Returns a list of all player sessions.
+    Возвращает все игровые сессии.
 command-description-player-self =
-    Returns the current player session.
+    Возвращает текущую игровую сессию.
 command-description-player-imm =
-    Returns the session associated with the player given as argument.
+    Возвращает сессию указанного игрока.
 command-description-player-entity =
-    Returns the entities of the input sessions.
+    Возвращает сущности, которыми управляют игроки из переданных сессий.
 command-description-self =
-    Returns the current attached entity.
+    Возвращает сущность, привязанную к текущей сессии.
 command-description-physics-velocity =
-    Returns the velocity of the input entities.
+    Возвращает линейную скорость переданных сущностей.
 command-description-physics-angular-velocity =
-    Returns the angular velocity of the input entities.
+    Возвращает угловую скорость переданных сущностей.
 command-description-buildinfo =
-    Provides information about the build of the game.
+    Показывает сведения о сборке игры.
 command-description-cmd-list =
-    Returns a list of all commands, for this side.
+    Выводит команды, доступные на текущей стороне.
 command-description-explain =
-    Explains the given expression, providing command descriptions and signatures. This only works for valid expressions, it can't explain commands that it fails to parse.
+    Показывает описания и сигнатуры команд в указанном выражении. Работает только с выражениями, которые можно разобрать.
 command-description-search =
-    Searches through the input for the provided value.
+    Ищет заданное значение во входных данных.
 command-description-stopwatch =
-    Measures the execution time of the given expression.
+    Измеряет время выполнения указанного выражения.
 command-description-types-consumers =
-    Provides all commands that can consume the given type.
+    Выводит команды, которые принимают указанный тип.
 command-description-types-tree =
-    Debug tool to return all types the command interpreter can downcast the input to.
+    Для отладки. Выводит все типы, к которым интерпретатор может привести входное значение.
 command-description-types-gettype =
-    Returns the type of the input.
+    Возвращает тип входного значения.
 command-description-types-fullname =
-    Returns the full name of the input type according to CoreCLR.
+    Возвращает полное имя входного типа в CoreCLR.
 command-description-as =
-    Casts the input to the given type.
-    Effectively a type hint if you know the type but the interpreter does not.
+    Приводит входное значение к указанному типу. Помогает явно указать тип, если интерпретатор не может вывести его сам.
 command-description-count =
-    Counts the amount of entries in it's input, returning an integer.
+    Подсчитывает элементы на входе и возвращает целое число.
 command-description-map =
-    Maps the input over the given block.
+    Применяет указанный блок к каждому входному элементу.
 command-description-select =
-    Selects N objects or N% of objects from the input.
-    One can additionally invert this command with not to make it select everything except N objects instead.
+    Выбирает N элементов или N% элементов. С префиксом not выбирает все элементы, кроме указанного количества или доли.
 command-description-comp =
-    Returns the given component from the input entities, discarding entities without that component.
+    Возвращает заданный компонент переданных сущностей. Сущности без этого компонента пропускаются.
 command-description-delete =
-    Deletes the input entities.
+    Удаляет переданные сущности.
 command-description-ent =
-    Returns the provided entity ID.
+    Возвращает сущность по указанному идентификатору.
 command-description-entities =
-    Returns all entities on the server.
+    Возвращает все сущности на сервере.
 command-description-paused =
-    Filters the input entities by whether or not they are paused.
+    Фильтрует переданные сущности по состоянию паузы.
 command-description-with =
-    Filters the input entities by whether or not they have the given component.
+    Фильтрует переданные сущности по наличию указанного компонента.
 command-description-fuck =
-    Throws an exception.
+    Выбрасывает исключение.
 command-description-ecscomp-listty =
-    Lists every type of component registered.
+    Перечисляет все зарегистрированные типы компонентов.
 command-description-cd =
-    Changes the session's current directory to the given relative or absolute path.
+    Меняет текущий каталог сессии по относительному или абсолютному пути.
 command-description-ls-here =
-    Lists the contents of the current directory.
+    Показывает содержимое текущего каталога.
 command-description-ls-in =
-    Lists the contents of the given relative or absolute path.
+    Показывает содержимое каталога по относительному или абсолютному пути.
 command-description-methods-get =
-    Returns all methods associated with the input type.
+    Возвращает все методы входного типа.
 command-description-methods-overrides =
-    Returns all methods overridden on the input type.
+    Возвращает методы, переопределённые во входном типе.
 command-description-methods-overridesfrom =
-    Returns all methods overridden from the given type on the input type.
+    Возвращает методы указанного базового типа, переопределённые во входном типе.
 command-description-cmd-moo =
-    Asks the important questions.
+    Задаёт важные вопросы.
 command-description-cmd-descloc =
-    Returns the localization string for a command's description.
+    Возвращает строку локализации описания команды.
 command-description-cmd-getshim =
-    Returns a command's execution shim.
+    Возвращает обёртку для выполнения команды.
 command-description-help =
-    Provides a quick rundown of how to use toolshed.
+    Показывает краткую справку по Toolshed.
 command-description-ioc-registered =
-    Returns all the types registered with IoCManager on the current thread (usually the game thread)
+    Возвращает типы, зарегистрированные в IoCManager текущего потока. Обычно это игровой поток.
 command-description-ioc-get =
-    Gets an instance of an IoC registration.
+    Возвращает экземпляр зарегистрированного в IoC типа.
 command-description-loc-tryloc =
-    Tries to get a localization string, returning null if unable.
+    Возвращает строку локализации или null, если строка отсутствует.
 command-description-loc-loc =
-    Gets a localization string, returning the unlocalized string if unable.
+    Возвращает строку локализации. Если она отсутствует, возвращает исходную строку.
 command-description-physics-angular_velocity =
-    Returns the angular velocity of the given entities.
+    Возвращает угловую скорость указанных сущностей.
 command-description-vars =
-    Provides a list of all variables set in this session.
+    Перечисляет все переменные текущей сессии.
 command-description-any =
-    Returns true if there's any values in the input, otherwise false.
+    Возвращает true, если на входе есть хотя бы одно значение, и false в остальных случаях.
 command-description-contains =
-    Returns whether the input enumerable contains the specified value.
+    Проверяет, есть ли указанное значение во входной последовательности.
 command-description-ArrowCommand =
-    Assigns the input to a variable.
+    Присваивает входное значение переменной.
 command-description-isempty =
-    Returns true if the input is empty, otherwise false.
+    Возвращает true, если входная последовательность пуста, и false в остальных случаях.
 command-description-isnull =
-    Returns true if the input is null, otherwise false.
+    Возвращает true, если входное значение равно null, и false в остальных случаях.
 command-description-unique =
-    Filters the input sequence for uniqueness, removing duplicate values.
+    Удаляет повторяющиеся значения из входной последовательности.
 command-description-where =
-    Given some input sequence IEnumerable<T>, takes a block of signature T -> bool that decides if each input value should be included in the output sequence.
+    Фильтрует последовательность IEnumerable<T> блоком T -> bool. Блок определяет, оставить ли каждый элемент.
 command-description-do =
-    Backwards compatibility with BQL, applies the given old commands over the input sequence.
+    Для совместимости с BQL. Применяет указанные старые команды к входной последовательности.
 command-description-named =
-    Filters the input entities by their name, with the regex ^selector$.
+    Фильтрует сущности по имени с помощью регулярного выражения ^selector$.
 command-description-prototyped =
-    Filters the input entities by their prototype.
+    Фильтрует сущности по их прототипу.
 command-description-nearby =
-    Creates a new list of all entities nearby the inputs within the given range.
+    Собирает сущности в указанном радиусе от входных сущностей.
 command-description-first =
-    Returns the first entry of the given enumerable.
+    Возвращает первый элемент переданной последовательности.
 command-description-splat =
-    "Splats" a block, value, or variable, creating N copies of it in a list.
+    Создаёт список из N копий переданного блока, значения или переменной.
 command-description-val =
-    Casts the given value, block, or variable to the given type. This is mostly a workaround for current limitations of variables.
+    Приводит значение, блок или переменную к указанному типу. Помогает обойти ограничения работы с переменными.
 command-description-var =
-    Returns the contents of the given variable. This will attempt to automatically infer a variables type. Compound commands that modify a variable may need to use the 'val' command instead.
+    Возвращает содержимое переменной и пытается определить её тип. В составной команде, которая изменяет переменную, может понадобиться val.
 command-description-actor-controlled =
-    Filters entities by whether or not they're actively controlled.
+    Фильтрует сущности по наличию активного управления.
 command-description-actor-session =
-    Returns the sessions associated with the input entities.
+    Возвращает сессии, связанные с переданными сущностями.
 command-description-physics-parent =
-    Returns the parent(s) of the input entities.
+    Возвращает родительские сущности для переданных.
 command-description-emplace =
-    Runs the given block over it's inputs, with the input value placed into the variable $value within the block.
-    Additionally breaks out $wx, $wy, $proto, $desc, $name, and $paused for entities.
-    Can also have breakout values for other types, consult the documentation for that type for further info.
+    Выполняет блок для каждого входного значения, передавая его через $value. Для сущностей также доступны $wx, $wy, $proto, $desc, $name и $paused. Дополнительные переменные для других типов описаны в их документации.
 command-description-AddCommand =
-    Performs numeric addition.
+    Складывает числа.
 command-description-SubtractCommand =
-    Performs numeric subtraction.
+    Вычитает числа.
 command-description-MultiplyCommand =
-    Performs numeric multiplication.
+    Умножает числа.
 command-description-DivideCommand =
-    Performs numeric division.
+    Делит числа.
 command-description-min =
-    Returns the minimum of two values.
+    Возвращает меньшее из двух значений.
 command-description-max =
-    Returns the maximum of two values.
+    Возвращает большее из двух значений.
 command-description-BitAndCommand =
-    Performs bitwise AND.
+    Выполняет побитовое И.
 command-description-bitor =
-    Performs bitwise OR.
+    Выполняет побитовое ИЛИ.
 command-description-BitXorCommand =
-    Performs bitwise XOR.
+    Выполняет побитовое исключающее ИЛИ.
 command-description-neg =
-    Negates the input.
+    Меняет знак входного значения.
 command-description-GreaterThanCommand =
-    Performs a greater-than comparison, x > y.
+    Проверяет условие x > y.
 command-description-LessThanCommand =
-    Performs a less-than comparison, x < y.
+    Проверяет условие x < y.
 command-description-GreaterThanOrEqualCommand =
-    Performs a greater-than-or-equal comparison, x >= y.
+    Проверяет условие x >= y.
 command-description-LessThanOrEqualCommand =
-    Performs a less-than-or-equal comparison, x <= y.
+    Проверяет условие x <= y.
 command-description-EqualCommand =
-    Performs an equality comparison, returning true if the inputs are equal.
+    Возвращает true, если входные значения равны.
 command-description-NotEqualCommand =
-    Performs an equality comparison, returning true if the inputs are not equal.
+    Возвращает true, если входные значения различаются.
 command-description-append =
-    Appends a value to the input enumerable.
+    Добавляет значение в конец входной последовательности.
 command-description-DefaultIfNullCommand =
-    Replaces the input with the type's default value if it is null, albeit only for value types (not objects).
+    Заменяет null значением по умолчанию для типа. Поддерживаются только значимые типы.
 command-description-OrValueCommand =
-    If the input is null, uses the provided alternate value.
+    Если входное значение равно null, использует указанный запасной вариант.
 command-description-DebugPrintCommand =
-    Prints the given value transparently, for debug prints in a command run.
+    Печатает значение для отладки и передаёт его дальше.
 command-description-i =
-    Integer constant.
+    Целочисленная константа.
 command-description-f =
-    Float constant.
+    Константа типа float.
 command-description-s =
-    String constant.
+    Строковая константа.
 command-description-b =
-    Bool constant.
+    Логическая константа.
 command-description-join =
-    Joins two sequences together into one sequence.
+    Объединяет две последовательности в одну.
 command-description-reduce =
-    Given a block to use as a reducer, turns a sequence into a single value.
-    The left hand side of the block is implied, and the right hand is stored in $value.
+    Сворачивает последовательность в одно значение указанным блоком. Левый операнд подразумевается, правый доступен в $value.
 command-description-rep =
-    Repeats the input value N times to form a sequence.
+    Повторяет входное значение N раз и возвращает последовательность.
 command-description-take =
-    Takes N values from the input sequence
+    Берёт N значений из входной последовательности.
 command-description-spawn-at =
-    Spawns an entity at the given coordinates.
+    Создаёт сущность по указанным координатам.
 command-description-spawn-on =
-    Spawns an entity on the given entity, at it's coordinates.
+    Создаёт сущность в координатах указанной сущности.
 command-description-spawn-in =
-    Spawns an entity in the given container on the given entity, dropping it at its coordinates if it doesn't fit
+    Создаёт сущность внутри указанного контейнера. Если она туда не помещается, создаёт её на месте контейнера.
 command-description-spawn-attached =
-    Spawns an entity attached to the given entity, at (0 0) relative to it.
+    Создаёт сущность с указанной родительской сущностью в локальной точке (0, 0).
 command-description-mappos =
-    Returns an entity's coordinates relative to it's current map.
+    Возвращает координаты сущности на её текущей карте.
 command-description-pos =
-    Returns an entity's coordinates.
+    Возвращает координаты сущности.
 command-description-tp-coords =
-    Teleports the given entities to the target coordinates.
+    Перемещает переданные сущности к заданным координатам.
 command-description-tp-to =
-    Teleports the given entities to the target entity.
+    Перемещает переданные сущности к указанной сущности.
 command-description-tp-into =
-    Teleports the given entities "into" the target entity, attaching it at (0 0) relative to it.
+    Перемещает переданные сущности в локальную точку (0, 0) указанной родительской сущности.
 command-description-comp-get =
-    Gets the given component from the given entity.
+    Получает указанный компонент сущности.
 command-description-comp-add =
-    Adds the given component to the given entity.
+    Добавляет указанный компонент к сущности.
 command-description-comp-ensure =
-    Ensures the given entity has the given component.
+    Добавляет указанный компонент к сущности, если его ещё нет.
 command-description-comp-has =
-    Check if the given entity has the given component.
+    Проверяет наличие указанного компонента у сущности.
 command-description-AddVecCommand =
-    Adds a scalar (single value) to every element in the input.
+    Прибавляет одно и то же число к каждому входному элементу.
 command-description-SubVecCommand =
-    Subtracts a scalar (single value) from every element in the input.
+    Вычитает одно и то же число из каждого входного элемента.
 command-description-MulVecCommand =
-    Multiplies a scalar (single value) by every element in the input.
+    Умножает каждый входной элемент на одно и то же число.
 command-description-DivVecCommand =
-    Divides every element in the input by a scalar (single value).
+    Делит каждый входной элемент на одно и то же число.
 command-description-rng-to =
-    Returns a number between the input (inclusive) and the argument (exclusive).
+    Возвращает случайное число от входного значения включительно до аргумента исключительно.
 command-description-rng-from =
-    Returns a number between the argument (inclusive) and the input (exclusive))
+    Возвращает случайное число от аргумента включительно до входного значения исключительно.
 command-description-rng-prob =
-    Returns a boolean based on the input probability/chance (from 0 to 1)
+    Возвращает true с указанной вероятностью от 0 до 1, а в остальных случаях возвращает false.
 command-description-sum =
-    Computes the sum of the input.
+    Вычисляет сумму входных значений.
 command-description-bin =
-    "Bins" the input, counting up how many times each unique element occurs.
+    Подсчитывает, сколько раз встречается каждый уникальный входной элемент.
 command-description-extremes =
-    Returns the two extreme ends of a list, interwoven.
+    Чередует элементы с двух концов списка.
 command-description-sortby =
-    Sorts the input least to greatest by the computed key.
+    Упорядочивает входные элементы по возрастанию вычисляемого ключа.
 command-description-sortmapby =
-    Sorts the input least to greatest by the computed key, replacing the value with it's computed key afterward.
+    Упорядочивает элементы по возрастанию вычисляемого ключа и заменяет каждый элемент его ключом.
 command-description-sort =
-    Sorts the input least to greatest.
+    Упорядочивает входные элементы по возрастанию.
 command-description-sortdownby =
-    Sorts the input greatest to least by the computed key.
+    Упорядочивает элементы по убыванию вычисляемого ключа.
 command-description-sortmapdownby =
-    Sorts the input greatest to least by the computed key, replacing the value with it's computed key afterward.
+    Упорядочивает элементы по убыванию вычисляемого ключа и заменяет каждый элемент его ключом.
 command-description-sortdown =
-    Sorts the input greatest to least.
+    Упорядочивает входные элементы по убыванию.
 command-description-iota =
-    Returns a list of numbers 1 to N.
+    Возвращает числа от 1 до N.
 command-description-to =
-    Returns a list of numbers N to M.
+    Возвращает числа от N до M.
 command-description-curtick =
-    The current game tick.
+    Возвращает текущий игровой тик.
 command-description-curtime =
-    The current game time (a TimeSpan)
+    Возвращает текущее игровое время в виде TimeSpan.
 command-description-realtime =
-    The current realtime since startup (a TimeSpan)
+    Возвращает реальное время с момента запуска в виде TimeSpan.
 command-description-servertime =
-    The current server game time, or zero if we are the server (a TimeSpan)
+    Возвращает текущее игровое время сервера в виде TimeSpan. При вызове на сервере возвращает ноль.
 command-description-replace =
-    Replaces the input entities with the given prototype, preserving position and rotation (but nothing else)
+    Заменяет переданные сущности указанным прототипом. Сохраняет только положение и поворот.
 command-description-allcomps =
-    Returns all components on the given entity.
+    Возвращает все компоненты указанной сущности.
 command-description-entitysystemupdateorder-tick =
-    Lists the tick update order of entity systems.
+    Показывает порядок обновления систем сущностей за игровой тик.
 command-description-entitysystemupdateorder-frame =
-    Lists the frame update order of entity systems.
+    Показывает порядок обновления систем сущностей за кадр.
 command-description-more =
-    Prints the contents of $more, i.e. any extras that Toolshed didn't print from the last command.
+    Печатает содержимое $more с остатком вывода последней команды Toolshed.
 command-description-ModulusCommand =
-    Computes the modulus of two values.
-    This is usually remainder, check C#'s documentation for the type.
+    Выполняет операцию по модулю для двух значений. Для большинства типов результатом будет остаток от деления. Подробности зависят от типа C#.
 command-description-ModVecCommand =
-    Performs the modulus operation over the input with the given constant right-hand value.
+    Выполняет операцию по модулю для каждого входного значения с указанным правым операндом.
 command-description-BitAndNotCommand =
-    Performs bitwise AND-NOT over the input.
+    Выполняет побитовое И с инверсией правого операнда.
 command-description-bitornot =
-    Performs bitwise OR-NOT over the input.
+    Выполняет побитовое ИЛИ с инверсией правого операнда.
 command-description-BitXnorCommand =
-    Performs bitwise XNOR over the input.
+    Выполняет инверсию результата побитового исключающего ИЛИ.
 command-description-BitNotCommand =
-    Performs bitwise NOT on the input.
+    Выполняет побитовое НЕ.
 command-description-abs =
-    Computes the absolute value of the input (removing the sign)
+    Вычисляет абсолютное значение.
 command-description-average =
-    Computes the average (arithmetic mean) of the input.
+    Вычисляет среднее арифметическое входных значений.
 command-description-bibytecount =
-    Returns the size of the input in bytes, given that the input implements IBinaryInteger.
-    This is NOT sizeof.
+    Возвращает размер представления значения IBinaryInteger в байтах. Результат может отличаться от sizeof.
 command-description-shortestbitlength =
-    Returns the minimum number of bits needed to represent the input value.
+    Возвращает минимальное число бит для представления входного значения.
 command-description-countleadzeros =
-    Counts the number of leading binary zeros in the input value.
+    Подсчитывает ведущие нулевые биты.
 command-description-counttrailingzeros =
-    Counts the number of trailing binary zeros in the input value.
+    Подсчитывает конечные нулевые биты.
 command-description-fpi =
-    pi (3.14159...) as a float.
+    Число π (3,14159…) типа float.
 command-description-fe =
-    e (2.71828...) as a float.
+    Число e (2,71828…) типа float.
 command-description-ftau =
-    tau (6.28318...) as a float.
+    Число τ (6,28318…) типа float.
 command-description-fepsilon =
-    The epsilon value for a float, exactly 1.4e-45.
+    Значение Epsilon типа float, равное 1,4 × 10⁻⁴⁵.
 command-description-dpi =
-    pi (3.14159...) as a double.
+    Число π (3,14159…) типа double.
 command-description-de =
-    e (2.71828...) as a double.
+    Число e (2,71828…) типа double.
 command-description-dtau =
-    tau (6.28318...) as a double.
+    Число τ (6,28318…) типа double.
 command-description-depsilon =
-    The epsilon value for a double, exactly 4.9406564584124654E-324.
+    Значение Epsilon типа double, равное 4,9406564584124654 × 10⁻³²⁴.
 command-description-hpi =
-    pi (3.14...) as a half.
+    Число π (3,14…) типа Half.
 command-description-he =
-    e (2.71...) as a half.
+    Число e (2,71…) типа Half.
 command-description-htau =
-    tau (6.28...) as a half.
+    Число τ (6,28…) типа Half.
 command-description-hepsilon =
-    The epsilon value for a half, exactly 5.9604645E-08.
+    Значение Epsilon типа Half, равное 5,9604645 × 10⁻⁸.
 command-description-floor =
-    Returns the floor of the input value (rounding toward zero).
+    Округляет число вниз до целого.
 command-description-ceil =
-    Returns the ceil of the input value (rounding away from zero).
+    Округляет число вверх до целого.
 command-description-round =
-    Rounds the input value.
+    Округляет число.
 command-description-trunc =
-    Truncates the input value.
+    Отбрасывает дробную часть.
 command-description-round2frac =
-    Rounds the input value to the specified number of fractional digits.
+    Округляет число до указанного количества знаков после запятой.
 command-description-exponentbytecount =
-    Returns the number of bytes required to store the exponent.
+    Возвращает число байтов для хранения показателя степени.
 command-description-significandbytecount =
-    Returns the number of bytes required to store the significand.
+    Возвращает число байтов для хранения значащей части числа.
 command-description-significandbitcount =
-    Returns the exact bit length of the significand.
+    Возвращает точное число бит в значащей части числа.
 command-description-exponentshortestbitcount =
-    Returns the minimum number of bits to store the exponent.
+    Возвращает минимальное число бит для хранения показателя степени.
 command-description-stepnext =
-    Steps to the next float value, adding one to the significand with carry.
+    Возвращает следующее представимое значение с плавающей запятой, прибавляя единицу к значащей части с переносом.
 command-description-stepprev =
-    Steps to the previous float value, subtracting one from the significand with carry.
+    Возвращает предыдущее представимое значение с плавающей запятой, вычитая единицу из значащей части с заёмом.
 command-description-checkedto =
-    Converts from the input numeric type to the target, erroring if not possible.
+    Преобразует число в указанный тип. При невозможности преобразования выдаёт ошибку.
 command-description-saturateto =
-    Converts from the input numeric type to the target, saturating if the value is out of range.
-    For example, converting 382 to a byte would saturate to 255 (the maximum value of a byte).
+    Преобразует число в указанный тип, ограничивая его диапазоном этого типа. Например, из 382 получается byte со значением 255.
 command-description-truncto =
-    Converts from the input numeric type to the target, with truncation.
-    In the case of integers, this is a bit cast with sign extension.
+    Преобразует число в указанный тип с усечением. Для целых чисел преобразует биты с расширением знака.
 command-description-iscanonical =
-    Returns whether the input is in canonical form.
+    Проверяет, записано ли входное значение в канонической форме.
 command-description-iscomplex =
-    Returns whether the input is a complex number (by value, not by type)
+    Проверяет, является ли входное значение комплексным числом. Проверяется само значение.
 command-description-iseven =
-    Returns whether the input is even.
-    Not a javascript package.
+    Проверяет, чётное ли входное число. К пакетам JavaScript отношения не имеет.
 command-description-isodd =
-    Returns whether the input is odd.
+    Проверяет, нечётное ли входное число.
 command-description-isfinite =
-    Returns whether the input is finite.
+    Проверяет, конечно ли входное значение.
 command-description-isimaginary =
-    Returns whether the input is purely imaginary (no real part).
+    Проверяет, является ли значение чисто мнимым числом, у которого нет действительной части.
 command-description-isinfinite =
-    Returns whether the input is infinite.
+    Проверяет, бесконечно ли входное значение.
 command-description-isinteger =
-    Returns whether the input is an integer (by value, not by type)
+    Проверяет, является ли значение целым числом, независимо от его типа.
 command-description-isnan =
-    Returns whether the input is Not a Number (NaN).
-    This is a special floating point value, so this is by value, not by type.
+    Проверяет, равно ли значение NaN. Это специальное значение чисел с плавающей запятой.
 command-description-isnegative =
-    Returns whether the input is negative.
+    Проверяет, отрицательно ли входное число.
 command-description-ispositive =
-    Returns whether the input is positive.
+    Проверяет, положительно ли входное число.
 command-description-isreal =
-    Returns whether the input is purely real (no imaginary part).
+    Проверяет, является ли значение действительным числом, у которого нет мнимой части.
 command-description-issubnormal =
-    Returns whether the input is in sub-normal form.
+    Проверяет, является ли значение субнормальным числом.
 command-description-iszero =
-    Returns whether the input is zero.
+    Проверяет, равно ли входное число нулю.
 command-description-pow =
-    Computes the power of its lefthand to its righthand. x^y.
+    Возводит левый операнд в степень, заданную правым.
 command-description-sqrt =
-    Computes the square root of its input.
+    Вычисляет квадратный корень из входного числа.
 command-description-cbrt =
-    Computes the cube root of its input.
+    Вычисляет кубический корень из входного числа.
 command-description-root =
-    Computes the Nth root of its input.
+    Вычисляет корень степени N из входного числа.
 command-description-hypot =
-    Computes the hypotenuse of a triangle with the given sides A and B.
+    Вычисляет гипотенузу прямоугольного треугольника по катетам A и B.
 command-description-sin =
-    Computes the sine of the input.
+    Вычисляет синус входного числа.
 command-description-sinpi =
-    Computes the sine of the input multiplied by pi.
+    Умножает входное число на π и вычисляет синус.
 command-description-asin =
-    Computes the arcsine of the input.
+    Вычисляет арксинус входного числа.
 command-description-asinpi =
-    Computes the arcsine of the input multiplied by pi.
+    Вычисляет арксинус входного числа в долях π.
 command-description-cos =
-    Computes the cosine of the input.
+    Вычисляет косинус входного числа.
 command-description-cospi =
-    Computes the cosine of the input multiplied by pi.
+    Умножает входное число на π и вычисляет косинус.
 command-description-acos =
-    Computes the arcosine of the input.
+    Вычисляет арккосинус входного числа.
 command-description-acospi =
-    Computes the arcosine of the input multiplied by pi.
+    Вычисляет арккосинус входного числа в долях π.
 command-description-tan =
-    Computes the tangent of the input.
+    Вычисляет тангенс входного числа.
 command-description-tanpi =
-    Computes the tangent of the input multiplied by pi.
+    Умножает входное число на π и вычисляет тангенс.
 command-description-atan =
-    Computes the arctangent of the input.
+    Вычисляет арктангенс входного числа.
 command-description-atanpi =
-    Computes the arctangent of the input multiplied by pi.
+    Вычисляет арктангенс входного числа в долях π.
 command-description-iterate =
-    Iterates the given function over the input N times, returning a list of results.
-    Think of this like successively applying the function to a value, tracking all the intermediate values.
+    Последовательно применяет функцию N раз, каждый раз передавая ей предыдущий результат. Возвращает все промежуточные результаты.
 command-description-pick =
-    Picks a random value from the input.
+    Выбирает случайное значение из переданной последовательности.
 command-description-tee =
-    Tees the input into the given block, ignoring the block's result.
-    This essentially lets you have a branch in your code to do multiple operations on one value.
+    Передаёт входное значение в блок, игнорирует результат блока и продолжает работу с исходным значением.
 command-description-cmd-info =
-    Returns a CommandSpec for the given command.
-    On its own, this means it'll print the command's help message.
+    Возвращает CommandSpec указанной команды. При отдельном вызове выводит справку по этой команде.
 command-description-comp-rm =
-    Removes the given component from the entity.
+    Удаляет указанный компонент у сущности.
 
 command-description-overlay-toggle = Переключить оверлей
 command-description-overlay-add = Добавить оверлей (если он ещё не существует)

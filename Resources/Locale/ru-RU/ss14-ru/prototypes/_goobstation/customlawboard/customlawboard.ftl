@@ -1,3 +1,3 @@
-ent-SyndicateCustomLawboard = свободный лоуборд Синдиката
+ent-SyndicateCustomLawboard = программируемая плата законов Синдиката
     .desc = Странно выглядящая экспериментальная плата законов. Судя по дисплею Синдиката, её, вероятно, используют в коварных целях.
     .suffix = { ent-FreeformLawboard.suffix }

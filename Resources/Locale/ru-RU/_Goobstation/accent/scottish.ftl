@@ -130,7 +130,7 @@ accent-scottish-words-113 = (?:нюк|нюки|ядерщик|ядерщики)
 
 accent-scottish-words-replace-113 = подрывник
 
-accent-scottish-words-114 = (?:ядерный оператив|нюкоп)
+accent-scottish-words-114 = (?:ядерный опер|нюкоп|ядоп)
 
 accent-scottish-words-replace-114 = подрывник
 

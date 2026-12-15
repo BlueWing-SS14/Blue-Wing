@@ -82,16 +82,16 @@ liar-word-replacement-27 = ранен
 liar-word-28 = здорова
 liar-word-replacement-28 = ранена
 
-liar-word-29 = делай
+liar-word-29 = (?<!\bне\s)делай
 liar-word-replacement-29 = не делай
 
 liar-word-30 = не делай
 liar-word-replacement-30 = делай
 
-liar-word-31 = делает
+liar-word-31 = (?<!\bне\s)делает
 liar-word-replacement-31 = не делает
 
-liar-word-32 = делал
+liar-word-32 = (?<!\bне\s)делал
 liar-word-replacement-32 = не делал
 
 liar-word-33 = не делал

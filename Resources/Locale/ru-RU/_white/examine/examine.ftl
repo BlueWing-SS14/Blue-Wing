@@ -80,7 +80,7 @@ shoes-examine = • {CAPITALIZE(POSS-ADJ($ent))} { $id ->
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
 } на ногах.
 
-id-card-examine-full = • ID {POSS-ADJ($wearer)}: [bold]{$nameAndJob}[/bold].
+id-card-examine-full = • {CAPITALIZE(POSS-ADJ($wearer))} ID-карта: [bold]{$nameAndJob}[/bold].
 
 examine-can-see-selfaware = Глядя на себя, вы видите:
 
@@ -119,9 +119,9 @@ ears-examine-selfaware = • На ушах: { $id ->
 jumpsuit-examine-selfaware = • На теле: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
-}, который на вас надет.
+}.
 
-outer-examine-selfaware = • Ваша { $id ->
+outer-examine-selfaware = • Верхняя одежда: { $id ->
      [empty] [bold]{$item}[/bold]
     *[other] [enttex id={$id} size={ $size }/][bold]{$item}[/bold]
     }.

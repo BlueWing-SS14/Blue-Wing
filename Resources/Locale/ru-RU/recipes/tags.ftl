@@ -18,7 +18,7 @@ construction-graph-tag-mime-meal = обед Хэппи Хонк мимское �
 construction-graph-tag-purple-crayon = фиолетовый мелок
 construction-graph-tag-red-crayon = красный мелок
 construction-graph-tag-yellow-crayon = жёлтый мелок
-construction-graph-tag-black-crayon = чёртый мелок
+construction-graph-tag-black-crayon = чёрный мелок
 
 # eva
 construction-graph-tag-eva-suit = ВКД скафандр
@@ -127,7 +127,7 @@ construction-graph-tag-brig-timer-electronics = микросхема бриг-т
 construction-graph-tag-wallmount-generator-circuit-board = микросхема настенного генератора
 construction-graph-tag-wallmount-apu-circuit-board = микросхема настенной ВСУ
 construction-graph-tag-wallmount-substation-circuit-board = микросхема настенной подстанции
-construction-graph-tag-surveillance-camera-monitor-board = плата монитор камер наблюдения
+construction-graph-tag-surveillance-camera-monitor-board = плата монитора камер наблюдения
 construction-graph-tag-television-board = плата телевизора
 construction-graph-tag-freezer-electronics = микросхема холодильника
 construction-graph-tag-turret-control-electronics = микросхема панели управления охранной турели
@@ -143,7 +143,7 @@ construction-graph-tag-yellow-crystal-shard = жёлтый осколок кри
 construction-graph-tag-black-crystal-shard = чёрный осколок кристалла
 
 # unknown
-construction-graph-tag-weapon-pistol-chimp-upgrade-kit = чип улучшения револьвера МАРТЫХ
+construction-graph-tag-weapon-pistol-chimp-upgrade-kit = чип улучшения пистолета МАРТЫХ
 construction-graph-tag-torch = факел
 
 # atmos

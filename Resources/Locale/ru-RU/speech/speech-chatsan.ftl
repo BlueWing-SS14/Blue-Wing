@@ -2,7 +2,7 @@ chatsan-word-1 = omg
 chatsan-replacement-1 = боже мой
 
 chatsan-word-2 = omfg
-chatsan-replacement-2 = твою ж мать, боже мой
+chatsan-replacement-2 = твою ж мать
 
 chatsan-word-3 = ong
 chatsan-replacement-3 = клянусь
@@ -38,7 +38,7 @@ chatsan-word-14 = ur
 chatsan-replacement-14 = твой
 
 chatsan-word-15 = ffs
-chatsan-replacement-15 = да ради всего святого
+chatsan-replacement-15 = да ё-моё
 
 chatsan-word-16 = iirc
 chatsan-replacement-16 = если я правильно помню
@@ -79,7 +79,7 @@ chatsan-word-29 = ty
 chatsan-replacement-29 = спасибо
 
 chatsan-word-30 = afk
-chatsan-replacement-30 = ssd
+chatsan-replacement-30 = ССД
 
 chatsan-word-31 = stfu
 chatsan-replacement-31 = заткнись нахрен
@@ -110,7 +110,7 @@ chatsan-word-40 = etc.
 chatsan-replacement-etcetera = и так далее
 
 chatsan-word-41 = wyd
-chatsan-replacement-41 = ты что делаешь
+chatsan-replacement-41 = что ты делаешь
 
 chatsan-word-42 = ofc
 chatsan-replacement-42 = конечно
@@ -143,7 +143,7 @@ chatsan-word-51 = rq
 chatsan-replacement-51 = по-быстрому
 
 chatsan-word-52 = dw
-chatsan-replacement-52 = не волнуйся
+chatsan-replacement-52 = не переживай
 
 chatsan-word-53 = wru
 chatsan-replacement-53 = ты где
@@ -152,7 +152,7 @@ chatsan-word-54 = fs
 chatsan-replacement-54 = точно
 
 chatsan-word-55 = ngl
-chatsan-replacement-55 = не буду врать
+chatsan-replacement-55 = если честно
 
 chatsan-word-56 = fml
 chatsan-replacement-56 = жизнь — дерьмо
@@ -176,10 +176,10 @@ chatsan-word-62 = otw
 chatsan-replacement-62 = уже в пути
 
 chatsan-word-63 = yk
-chatsan-replacement-63 = ну знаешь
+chatsan-replacement-63 = ну, знаешь
 
 chatsan-word-64 = istfg
-chatsan-replacement-64 = богом клянусь, чёрт возьми
+chatsan-replacement-64 = да чтоб меня, клянусь
 
 chatsan-word-65 = idgaf
 chatsan-replacement-65 = мне насрать
@@ -188,7 +188,7 @@ chatsan-word-66 = smth
 chatsan-replacement-66 = что-то
 
 chatsan-word-67 = allg
-chatsan-replacement-67 = всё нормально
+chatsan-replacement-67 = всё хорошо
 
 chatsan-word-68 = idk
 chatsan-replacement-68 = не знаю

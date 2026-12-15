@@ -134,7 +134,7 @@ figurines-security-2 = Вы нарушили статью 1984.
 figurines-security-3 = Всякий раз, как мне становится скучно, я использую клоуна в качестве мишени.
 figurines-security-4 = У тебя есть два права: молчать и поплакать об этом.
 figurines-security-5 = Вредодубинка? Она чертовски вредит!
-figurines-security-6 = Космической закон? Никогда о таком не слышал.
+figurines-security-6 = Космический закон? Никогда о таком не слышал.
 figurines-security-7 = Случайный обыск. Сумку.
 figurines-security-8 = Люблю пончики.
 figurines-security-9 = Грейтайдни это, ублюдок.
@@ -182,7 +182,7 @@ figurines-chaplain-1 = Не хотите ли присоединиться к м
 figurines-chaplain-2 = Боги, сделайте меня машиной для убийства, пожалуйста!
 figurines-chaplain-3 = Бог существует!
 figurines-chaplain-4 = Это не кровавые руны, это я нарисовал мелком.
-figurines-chaplain-5 = Кто-нибудь хочет быть принесёным в жертву?
+figurines-chaplain-5 = Кто-нибудь хочет быть принесённым в жертву?
 figurines-chaplain-6 = Вампиров не существует.
 
 figurines-chef-1 = Клянусь, это не человеческое мясо.
@@ -218,7 +218,7 @@ figurines-janitor-7 = Моя единственная подруга — шва�
 figurines-janitor-8 = Надеюсь, это не то, о чём я думаю...
 figurines-janitor-9 = Ещё один день, ещё одно тело.
 
-figurines-lawyer-1 = Лучше звоните Cолу!
+figurines-lawyer-1 = Лучше звоните Солу!
 figurines-lawyer-2 = Протестую!
 figurines-lawyer-3 = Вы знали, что у вас есть права?
 figurines-lawyer-4 = Космический закон говорит!
@@ -258,7 +258,7 @@ figurines-mime-9 = ???
 
 figurines-musician-1 = Никогда тебя не подведу!
 figurines-musician-2 = Никогда не брошу тебя!
-figurines-musician-3 = Музыка это исскуство.
+figurines-musician-3 = Музыка — это искусство.
 figurines-musician-4 = Спасибо, я буду тут всю ночь.
 figurines-musician-5 = Я — человек-оркестр.
 
@@ -283,8 +283,8 @@ figurines-AI-7 = { law-nutimov-4 }
 figurines-footsoldier-1 = Я злой мальчик. С каждым днём всё меньше мальчик, с каждым днём всё больше злой.
 figurines-footsoldier-2 = Кого ты выберешь? Их или нас? Нас или их?
 figurines-footsoldier-3 = Слава Синдикату!
-figurines-footsoldier-4 = Долой Nanotrasen!
-figurines-footsoldier-5 = Я лучше умру, чем присоединюсь к Nanotrasen.
+figurines-footsoldier-4 = Долой Нанотрейзен!
+figurines-footsoldier-5 = Я лучше умру, чем присоединюсь к Нанотрейзен.
 
 figurines-holoclown-1 = Помогаю своему старшему брату.
 figurines-holoclown-2 = Привет, офицер!

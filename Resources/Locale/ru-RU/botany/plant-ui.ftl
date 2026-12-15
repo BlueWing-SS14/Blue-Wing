@@ -5,10 +5,8 @@ botany-ui-growth = Рост
 botany-ui-growth-stage = Этап
 botany-ui-harvest-type = Урожай
 botany-ui-harvest-type-value = { $type ->
-    [NoRepeat] Одно-
-        разовый
-    [Repeat] Много-
-        разовый
+    [NoRepeat] Однократный
+    [Repeat] Многократный
     [SelfHarvest] Самосбор
    *[other] Неизвестно
 }
@@ -20,7 +18,7 @@ botany-ui-yield = Урожайность
 botany-ui-lifespan = Прод. жизни
 botany-ui-maturation = Зрелость
 botany-ui-production = Созревание
-botany-ui-potency = Потенция
+botany-ui-potency = Сила растения
 
 botany-ui-section-resources = Содержимое лотка
 botany-ui-water = Вода
@@ -36,7 +34,7 @@ botany-ui-reagents-none = Не обнаружено химикатов.
 
 botany-ui-section-tray = Статус
 botany-ui-tray-empty = Лоток пуст.
-botany-ui-tray-plant = В лотке растет [color=limegreen]{$plant}[/color].
+botany-ui-tray-plant = В лотке растёт [color=limegreen]{$plant}[/color].
 
 botany-ui-section-conditions = Необходимые условия
 botany-ui-condition-range = {$minimum} - {$maximum} {$unit}

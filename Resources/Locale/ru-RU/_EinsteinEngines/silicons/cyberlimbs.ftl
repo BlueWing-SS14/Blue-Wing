@@ -91,27 +91,27 @@ marking-CyberLimbsMarkingWardtakahashiRLeg = Правая роботизиров
 
 marking-CyberLimbsMarkingWardtakahashiRFoot = Правая роботизированная стопа от «Вард-Такахаси»
 
-marking-CyberLimbsMarkingXionHead = Рабочий монитор от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionHead = Рабочий монитор от «Ксион»
 
-marking-CyberLimbsMarkingXionHeadAlt = Голова от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionHeadAlt = Голова от «Ксион»
 
-marking-CyberLimbsMarkingXionChest = Роботизированный корпус от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionChest = Роботизированный корпус от «Ксион»
 
-marking-CyberLimbsMarkingXionLArm = Левая роботизированная рука от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionLArm = Левая роботизированная рука от «Ксион»
 
-marking-CyberLimbsMarkingXionLHand = Левая роботизированная кисть от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionLHand = Левая роботизированная кисть от «Ксион»
 
-marking-CyberLimbsMarkingXionLLeg = Левая роботизированная нога от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionLLeg = Левая роботизированная нога от «Ксион»
 
-marking-CyberLimbsMarkingXionLFoot = Левая роботизированная стопа от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionLFoot = Левая роботизированная стопа от «Ксион»
 
-marking-CyberLimbsMarkingXionRArm = Правая роботизированная рука от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionRArm = Правая роботизированная рука от «Ксион»
 
-marking-CyberLimbsMarkingXionRHand = Правая роботизированная кисть от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionRHand = Правая роботизированная кисть от «Ксион»
 
-marking-CyberLimbsMarkingXionRLeg = Правая роботизированная нога от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionRLeg = Правая роботизированная нога от «Ксион»
 
-marking-CyberLimbsMarkingXionRFoot = Правая роботизированная стопа от «Xion Manufacturing Group»
+marking-CyberLimbsMarkingXionRFoot = Правая роботизированная стопа от «Ксион»
 
 marking-CyberLimbsMarkingShellguardHead = Рабочий монитор от «Шеллгард Мунишнс»
 

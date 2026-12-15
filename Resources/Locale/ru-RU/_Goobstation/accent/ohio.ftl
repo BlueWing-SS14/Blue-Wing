@@ -116,19 +116,19 @@ accent-ohio-words-replace-19 = бомбически
 
 accent-ohio-words-20 = (?:женщины|женщин|девушки|девочки)
 
-accent-ohio-words-replace-20 = ФЕМКИ
+accent-ohio-words-replace-20 = ДАМЫ
 
 accent-ohio-words-21 = (?:девчонки|девчата|телочки)
 
-accent-ohio-words-replace-21 = ФЕМКИ
+accent-ohio-words-replace-21 = ДАМЫ
 
 accent-ohio-words-22 = (?:девушка|девочка|девчонка)
 
-accent-ohio-words-replace-22 = ФЕМКА
+accent-ohio-words-replace-22 = ДАМА
 
 accent-ohio-words-23 = (?:женщина|баба)
 
-accent-ohio-words-replace-23 = ФЕМКА
+accent-ohio-words-replace-23 = ДАМА
 
 accent-ohio-words-24 = мисс
 
@@ -152,7 +152,7 @@ accent-ohio-words-replace-28 = ФЕМКА
 
 accent-ohio-words-29 = (?:сука|тварь|стерва)
 
-accent-ohio-words-replace-29 = ФЕМКА
+accent-ohio-words-replace-29 = ДАМА
 
 accent-ohio-words-30 = (?:реально|правда|действительно)
 
@@ -542,7 +542,7 @@ accent-ohio-words-126 = (?:пун пун|пунпун|пун-пун)
 
 accent-ohio-words-replace-126 = обезьяна, зависимая от айпада
 
-accent-ohio-words-127 = (?:безопасность|охрана)
+accent-ohio-words-127 = (?:служба безопасности|охрана|сб)
 
 accent-ohio-words-replace-127 = отдел Карен
 

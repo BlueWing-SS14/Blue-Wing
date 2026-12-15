@@ -17,12 +17,12 @@ cuffable-component-remove-cuffs-to-other-partial-success-message = Вы успе
 } у { $otherName } в наручниках.
 cuffable-component-remove-cuffs-by-other-partial-success-message = { $otherName } успешно снимает с вас наручники. { $cuffedHandCount } { $cuffedHandCount ->
     [one] ваша рука осталась
-    [few] ваших руки остались
+    [few] ваши руки остались
     *[other] ваших рук остались
 } в наручниках.
 cuffable-component-remove-cuffs-partial-success-message = Вы успешно снимаете наручники. { $cuffedHandCount } { $cuffedHandCount ->
     [one] ваша рука осталась
-    [few] ваших руки остались
+    [few] ваши руки остались
     *[other] ваших рук остались
 } в наручниках.
 cuffable-component-remove-cuffs-fail-message = Вам не удалось снять наручники.

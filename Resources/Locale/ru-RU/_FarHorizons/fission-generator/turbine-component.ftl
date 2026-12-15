@@ -6,9 +6,9 @@ gas-turbine-examine-blade-null = Похоже, лопасти турбины н�
 
 gas-turbine-examine-blade = Лопасть турбины на месте.
 
-turbine-damaged-0 = Выглядит в хорошем состоянии.[/color]
+turbine-damaged-0 = Турбина в хорошем состоянии.
 
-turbine-damaged-1 = Турбина выглядит слегка поцарапанной.[/color]
+turbine-damaged-1 = На турбине видны мелкие царапины.
 
 turbine-damaged-2 = [color=yellow]Турбина выглядит сильно повреждённой.[/color]
 

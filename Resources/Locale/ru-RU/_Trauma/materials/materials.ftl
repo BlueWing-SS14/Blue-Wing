@@ -10,7 +10,7 @@ materials-brass-ingot = латунный слиток
 
 materials-steel-ingot = стальной слиток
 
-materials-plasteel-ingot = пластальный слиток
+materials-plasteel-ingot = слиток пластали
 
 materials-whetstone = точильный камень
 

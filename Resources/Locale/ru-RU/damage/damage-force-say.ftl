@@ -12,7 +12,7 @@ damage-force-say-7 = ХРК!
 damage-force-say-sleep-1 = хррррр...
 
 damage-force-say-numb-1 = оу-
-damage-force-say-numb-2 = oй-
+damage-force-say-numb-2 = ой-
 damage-force-say-numb-3 = уф-
 damage-force-say-numb-4 = ай-
 damage-force-say-numb-5 = ух-

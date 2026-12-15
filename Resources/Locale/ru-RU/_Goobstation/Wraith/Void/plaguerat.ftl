@@ -32,4 +32,4 @@ wraith-plaguerat-spawn-den-new = Вы создаёте крысиное лого
 
 wraith-plaguerat-spawn-den-destroyed = У вас было старое крысиное логово, теперь оно уничтожено.
 
-wraith-plaguerat-spawn-den-new-again = Вы создаёте новое крысиное логово
+wraith-plaguerat-spawn-den-new-again = Вы создаёте новое крысиное логово.

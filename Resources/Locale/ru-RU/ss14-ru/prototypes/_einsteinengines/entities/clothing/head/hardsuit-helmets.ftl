@@ -4,5 +4,5 @@ ent-ClothingHeadHelmetHardsuitCombatOfficer = шлем боевого скафа
     .desc = { ent-ClothingHeadHelmetHardsuitCombatStandard.desc }
 ent-ClothingHeadHelmetHardsuitCombatMedical = шлем боевого скафандра медика
     .desc = Лёгкий бронированный шлем с синим забралом на всё лицо и налобным фонарём.
-ent-ClothingHeadHelmetHardsuitCombatRiot = шлем боевого скафандра антибунтовой
+ent-ClothingHeadHelmetHardsuitCombatRiot = шлем боевого скафандра для подавления беспорядков
     .desc = Тяжёлый бронированный шлем с герметичным забралом с жёлтыми прорезями и двумя налобными фонарями.
