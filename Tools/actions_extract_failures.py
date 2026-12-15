@@ -50,14 +50,24 @@ all_fails = []
 all_fails.extend(extract('./test_results/logs/Content.IntegrationTests.xml'))
 
 # Create the list of processed failures to create a matrix for later jobs.
+# Blue Wing fix
+MAX_FIELD = 20000
+MAX_ITEMS = 10
+
+def trim(value):
+    if value is None:
+        return ''
+    text = value if isinstance(value, str) else json.dumps(value)
+    return text if len(text) <= MAX_FIELD else '...(truncated)\n' + text[-MAX_FIELD:]
+
 matrix = []
-for fail in all_fails:
+for fail in all_fails[:MAX_ITEMS]:
     matrix.append(
         {
             'name': fail['@name'],
             'fullname': fail['@fullname'],
-            'failure': fail['failure']['message'],
-            'output': fail['output']
+            'failure': trim((fail.get('failure') or {}).get('message')),
+            'output': trim(fail.get('output'))
         }
     )
 
@@ -66,4 +76,4 @@ json_data = json.dumps(matrix).replace('@', '')
 
 # Write to the action step output
 with open(os.environ.get('GITHUB_OUTPUT'), 'a') as f:
-    f.write(f'matrix={json_data}\ncount={len(matrix)}\n')
+    f.write(f'matrix={json_data}\ncount={len(all_fails)}\n')
