@@ -3,4 +3,4 @@ ent-UnlitMolotov = незажжённый коктейль Молотова
 ent-Molotov = коктейль Молотова
     .desc = Метательная огненная взрывчатка
 ent-MolotovFire = огонь
-    .desc = Он горит
+    .desc = Горит.

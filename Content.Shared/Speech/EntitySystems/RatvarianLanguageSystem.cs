@@ -85,6 +85,10 @@ public sealed partial class RatvarianLanguageSystem : RelayAccentSystem<Ratvaria
 
                         newWord.Append((char)letterRot);
                     }
+                    else if (CyrillicText.TryRotate(letter, out var cyrRot)) // ru-RU: ROT16 for cyrillic
+                    {
+                        newWord.Append(cyrRot);
+                    }
                     else
                     {
                         newWord.Append(letter);

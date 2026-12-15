@@ -6,4 +6,4 @@ ent-MedkitCombatBlueFilled = { ent-MedkitCombatBlue }
     .suffix = Заполнен, таблетки
 ent-MedkitCombatPurpleFilled = { ent-MedkitCombatPurple }
     .desc = { ent-MedkitCombatPurple.desc }
-    .suffix = Заполнен, ИПС
+    .suffix = Заполнен, КПБ

@@ -6,11 +6,14 @@ namespace Content.Shared.Speech.EntitySystems;
 public sealed partial class BleatingAccentSystem : RelayAccentSystem<BleatingAccentComponent>
 {
     private static readonly Regex BleatRegex = new("([mbdlpwhrkcnytfo])([aiu])", RegexOptions.IgnoreCase);
+    // ru-RU: "ме-е-е"
+    private static readonly Regex BleatRegexRu = new("([мбдлпвхркнтф])([аеиоуыя])", RegexOptions.IgnoreCase);
 
     public override string Accentuate(string message, Entity<BleatingAccentComponent>? ent = null)
     {
         // Repeats the vowel in certain consonant-vowel pairs
         // So you taaaalk liiiike thiiiis
-        return BleatRegex.Replace(message, "$1$2$2$2$2");
+        message = BleatRegex.Replace(message, "$1$2$2$2$2");
+        return BleatRegexRu.Replace(message, "$1$2$2$2$2");
     }
 }

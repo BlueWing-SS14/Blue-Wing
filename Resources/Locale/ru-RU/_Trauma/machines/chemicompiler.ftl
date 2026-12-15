@@ -24,20 +24,20 @@ chemicompiler-window-mode-save = Нажмите на слот, чтобы сох
 
 chemicompiler-window-mode-load = Нажмите на слот, чтобы загрузить его код в редактор.
 
-chemicompiler-window-status-idle = Простаивает.
+chemicompiler-window-status-idle = Ожидание.
 
 chemicompiler-window-status-running = Выполняется...
 
 chemicompiler-error-too-long = Программа слишком длинная: предел — { $max } символов.
 
-chemicompiler-error-unmatched-start = В программе есть открытая [, которая не закрыта.
+chemicompiler-error-unmatched-start = В программе есть незакрытая [.
 
 chemicompiler-error-unmatched-end = В программе есть ] без предшествующей [.
 
 chemicompiler-halted-power = ХимиКомпилятор гаснет посреди программы.
 
-chemicompiler-halted-limit = ХимиКомпилятор отказывается от программы, которая не закончится.
+chemicompiler-halted-limit = ХимиКомпилятор бросает программу, которая никогда не завершится.
 
 chemicompiler-halted-timeout = ХимиКомпилятор прерывает программу, которая работает слишком долго.
 
-chemicompiler-halted-manual = ХимиКомпилятор останавливает то, что делал.
+chemicompiler-halted-manual = ХимиКомпилятор прекращает работу.

@@ -10,7 +10,7 @@ thaven-mood-cosmic-unfamiliarity-name = Пустая отчуждённость
 
 thaven-mood-cosmic-unfamiliarity-desc = Мир вокруг вас странен и чужд, и все, кого вы встречаете, кажутся незнакомыми. Вы не можете заставить себя верить ни одному их слову.
 
-thaven-mood-cosmic-fakemonument-name = Злой Монумент
+thaven-mood-cosmic-fakemonument-name = Зловещий Монумент
 
 thaven-mood-cosmic-fakemonument-desc = Перед вашим внутренним взором нависает огромная тень — силуэт грозного сооружения. Монумент. Вы должны найти его или построить сами, любой ценой.
 

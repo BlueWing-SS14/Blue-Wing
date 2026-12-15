@@ -10,6 +10,6 @@ marking-TattooTribal1-tattoo_tribal1 = Племенная татуировка
 
 marking-TattooTribal1 = Племенная татуировка
 
-marking-BuffChest_buff = Качок
+marking-BuffChest_buff = Рельефные мышцы
 
-marking-BuffChest = Качок
+marking-BuffChest = Рельефные мышцы

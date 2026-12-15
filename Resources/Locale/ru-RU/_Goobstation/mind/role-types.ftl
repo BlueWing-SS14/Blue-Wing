@@ -13,7 +13,7 @@ role-subtype-ghoul = Гуль
 
 role-subtype-pirate = Пират
 
-role-subtype-brainwashed = Промытый
+role-subtype-brainwashed = С промытыми мозгами
 
 role-subtype-slaughter-demon = Демон резни
 

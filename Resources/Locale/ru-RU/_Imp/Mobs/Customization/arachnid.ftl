@@ -26,7 +26,7 @@ marking-ArachnidEyesDefault = Глаза
 
 marking-ArachnidEyesDefault-eyes = Глаза (стандартные)
 
-marking-ArachnidEyesJumper = Глаза прыгуна
+marking-ArachnidEyesJumper = Глаза паука-скакуна
 
 marking-ArachnidEyesJumper-jumper1 = Внешний правый
 
@@ -36,7 +36,7 @@ marking-ArachnidEyesJumper-jumper3 = Внутренний левый
 
 marking-ArachnidEyesJumper-jumper4 = Внешний левый
 
-marking-ArachnidEyesJumperGlowing = Светящиеся глаза прыгуна
+marking-ArachnidEyesJumperGlowing = Светящиеся глаза паука-скакуна
 
 marking-ArachnidEyesJumperGlowing-jumper1 = Внешний правый
 
@@ -112,13 +112,13 @@ marking-UndergarmentTopTanktopA = Майка
 
 marking-UndergarmentTopTanktopA-tanktop = Майка
 
-marking-UndershirtBraSportsA = Бра (спортивный)
+marking-UndershirtBraSportsA = Бюстгальтер (спортивный)
 
-marking-UndershirtBraSportsA-sports = Бра
+marking-UndershirtBraSportsA-sports = Бюстгальтер
 
-marking-UndershirtBraStraplessA = Бра (без бретелек)
+marking-UndershirtBraStraplessA = Бюстгальтер (без бретелек)
 
-marking-UndershirtBraStraplessA-strapless = Бра
+marking-UndershirtBraStraplessA-strapless = Бюстгальтер
 
 marking-UndershirtDefaultA = Нижняя рубашка
 

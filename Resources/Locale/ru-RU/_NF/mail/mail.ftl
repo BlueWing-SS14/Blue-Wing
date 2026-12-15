@@ -10,4 +10,4 @@ command-mailtestbulk = Отправляет по одной посылке ка�
 
 command-mailtestbulk-help = Использование: {$command} <teleporter_id>
 
-command-mailtestbulk-success = Готово! Все почтовые телепортеры скоро доставят ещё один раунд почты.
+command-mailtestbulk-success = Готово! Все почтовые телепортеры скоро доставят ещё одну партию почты.

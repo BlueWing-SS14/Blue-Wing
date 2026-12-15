@@ -30,9 +30,9 @@ markings-organ-IPCBrain = Позитронный мозг
 markings-organ-IPCPump = Микронасос
 
 # Augments
-markings-organ-AugmentCharger = Зарядное устройство аугментации
+markings-organ-AugmentCharger = Зарядное устройство аугментов
 
-markings-organ-AugmentPowerCell = Элемент питания аугментации
+markings-organ-AugmentPowerCell = Элемент питания аугментов
 
 markings-organ-ArmAugment = Аугментация руки
 
@@ -43,7 +43,7 @@ markings-organ-EggSack = Яйцевой мешок
 
 markings-organ-HiveNode = Узел улья
 
-markings-organ-NeurotoxinGland = Железа нейротоксина
+markings-organ-NeurotoxinGland = Нейротоксиновая железа
 
 markings-organ-PlasmaVessel = Плазменный сосуд
 

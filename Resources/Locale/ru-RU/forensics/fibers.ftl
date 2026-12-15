@@ -8,8 +8,8 @@ fibers-leather = кожаные
 fibers-durathread = дюратканевые
 fibers-latex = латексные
 fibers-nitrile = нитриловые
-fibers-nanomachines = изолирующие наномашинные
-fibers-chameleon = голографические хамелеонные
+fibers-nanomachines = изолирующие загадочные
+fibers-chameleon = загадочные
 fibers-rubber = резиновые
 
 fibers-purple = фиолетовые
@@ -29,4 +29,4 @@ fibers-olive = оливковые
 fibers-silver = серебряные
 fibers-gold = золотые
 
-fibers-kinetic = кинетический
+fibers-kinetic = кинетические

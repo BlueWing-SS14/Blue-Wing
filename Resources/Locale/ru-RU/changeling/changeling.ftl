@@ -7,7 +7,7 @@ changeling-devour-attempt-failed-cannot-devour = Мы не можем погло
 changeling-devour-attempt-failed-already-devoured = Мы уже поглотили это тело!
 changeling-devour-attempt-failed-devoured-recently = Это тело слишком изуродовано, его нельзя поглотить!
 changeling-devour-attempt-failed-not-dead = Это тело ещё живо! Мы не можем его поглотить!
-changeling-devour-attempt-failed-rotting = У этого трупа только гниющая биомасса.
+changeling-devour-attempt-failed-rotting = От этого трупа осталась лишь гниющая биомасса.
 changeling-devour-attempt-failed-protected = Биомасса этой жертвы защищена бронёй!
 changeling-devour-attempt-failed-no-space = Мы превысили максимально допустимое количество личностей!
 
@@ -35,11 +35,11 @@ changeling-transform-bui-drop-identity-entity-popup = Мы избавились 
 changeling-transform-bui-drop-identity-cannot-drop = Мы не можем избавиться от текущей личности.
 
 # voice mimicry
-changeling-voice-mimic-window-title = Подражание голоса
+changeling-voice-mimic-window-title = Подражание голосу
 
 # flesh clothing
 changeling-flesh-clothing-removed-popop = { CAPITALIZE(THE($item)) } распадается на мясистые куски!
-changeling-flesh-clothing-examine-wearer = [color=crimson]Этот предмет замаскированная часть вашего тела. Он исчезнет, если вы его снимете![/color]
+changeling-flesh-clothing-examine-wearer = [color=crimson]Этот предмет — замаскированная часть вашего тела. Он исчезнет, если вы его снимете![/color]
 changeling-flesh-clothing-alert-name = Одежда из плоти
 changeling-flesh-clothing-alert-desc = Нажмите, чтобы переключить имитацию одежды.
 
@@ -83,6 +83,6 @@ changeling-horror-alert-time-name = Оставшееся время
 changeling-horror-alert-time-desc = Когда этот счётчик достигнет 0, наши силы будут исчерпаны.
 changeling-horror-force-transform-self = Наша энергия иссякла, мы больше не можем поддерживать эту форму.
 changeling-horror-force-transform-others = { CAPITALIZE(POSS-ADJ($user)) } плоть стремительно съёживается и отмирает.
-changeling-horror-transform-fail = У нас недостаточно сохранённого ДНК, чтобы раскрыть нас.
+changeling-horror-transform-fail = У нас недостаточно сохранённой ДНК, чтобы раскрыть нас.
 
 changeling-devour-consume-failed-not-dead = Это тело ещё живо! Нельзя поглотить его живым!

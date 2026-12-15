@@ -1,5 +1,5 @@
 ent-Killdozer = килдозер
-    .desc = Oh no
+    .desc = О нет
 ent-UnfinishedKilldozer = куча металлических деталей
     .desc = Это предвещает беду
 ent-WeaponMechMosinPorts = бойницы-мосинки
@@ -9,6 +9,6 @@ ent-WeaponMechMosinPortsEmpty = { ent-WeaponMechMosinPorts }
     .desc = { ent-WeaponMechMosinPorts.desc }
     .suffix = Оружие меха, пустое
 ent-PowerArmorFrame = каркас брони П.О.В.А.Р.
-    .desc = Точная Орбитальная ВОЙНА, броня
+    .desc = Прецизионная Орбитальная ВОЙНА, броня
 ent-T45PowerArmor = броня Т-45 П.О.В.А.Р.
-    .desc = Точная Орбитальная Носимая броня (для) Революционеров
+    .desc = Прецизионная Орбитальная Военная Амуниция Революционеров

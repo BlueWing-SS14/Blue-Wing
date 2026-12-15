@@ -4,14 +4,14 @@ popup-trauma-BoneDamage-Cracked = Вы чувствуете острую бол�
 
 popup-trauma-BoneDamage-Broken = Вы слышите громкий хруст в {$part}!!
 
-self-inspect-trauma-BoneDamage = болит внутри
+self-inspect-trauma-BoneDamage = боль внутри
 
-self-inspect-trauma-BoneDamage-Large = ощущается как вывих
+self-inspect-trauma-BoneDamage-Large = ощущение вывиха
 
-inspect-trauma-BoneDamage = выглядит вывихнутым
+inspect-trauma-BoneDamage = похоже на вывих
 
 popup-trauma-OrganDamage-Damaged = В {$part} ощущается что-то очень неправильное...
 
 popup-trauma-OrganDamage-Destroyed = Вы чувствуете очень острую боль в {$part}!
 
-self-inspect-trauma-OrganDamage = при каждом вдохе ощущается странно.
+self-inspect-trauma-OrganDamage = странные ощущения при каждом вдохе.

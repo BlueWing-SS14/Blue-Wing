@@ -11,7 +11,7 @@ bingle-verb-1 = квакает
 
 bingle-verb-2 = бормочет
 
-bingle-verb-3 = прислушивается
+bingle-verb-3 = восклицает
 
 bingle-verb-4 = ворчит
 
@@ -21,7 +21,7 @@ ghost-role-information-bingle-name = Бингл
 
 ghost-role-information-bingle-description = Яма — это любовь. Яма — это жизнь. Яма должна расти. Используйте +w, чтобы бинглить с другими бинглами.
 
-ghost-role-information-bingle-rules = Вы — [color=red][bold]член команды-антагониста[/bold][/color] вместе с другими бинглами
+ghost-role-information-bingle-rules = Вы — [color=red][bold]командный антагонист[/bold][/color] вместе с другими бинглами
 
 bingle-upgrade-success = Вы чувствуете себя сильнее
 

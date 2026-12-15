@@ -1,4 +1,4 @@
-goobstation-medicalpatch-bounty-desc = Здесь медицинская чрезвычайная ситуация. Пришлите пластыри, чтобы помочь нам.
+goobstation-medicalpatch-bounty-desc = У нас тут чрезвычайная медицинская ситуация. Пришлите пластыри, чтобы помочь нам.
 
 goobstation-medicalpatch-bounty-name = Медицинские пластыри
 

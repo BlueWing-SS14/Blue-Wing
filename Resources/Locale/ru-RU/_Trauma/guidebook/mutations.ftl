@@ -4,6 +4,6 @@ genetics-mutation-guidebook-instability = Нестабильность: {$instab
 
 genetics-mutation-guidebook-recipe = Эта мутация может быть получена из: {$required}.
 
-genetics-mutation-guidebook-locked = Эту мутацию нельзя случайно найти у каждого вида.
+genetics-mutation-guidebook-locked = Эта мутация случайно встречается не у всех видов.
 
 genetics-mutation-guidebook-random = Эту мутацию можно случайно найти у любого вида.

@@ -8,9 +8,9 @@ ghost-role-information-reinforcement-specialist-sec-name = Подкреплен�
 
 ghost-role-information-reinforcement-specialist-laser-name = Подкрепление станции (специалист СБ, лазер)
 
-ghost-role-information-reinforcement-specialist-riot-melee-name = Подкрепление станции (специалист СБ, беспорядки)
+ghost-role-information-reinforcement-specialist-riot-melee-name = Подкрепление станции (специалист СБ, подавление беспорядков)
 
-ghost-role-information-reinforcement-specialist-riot-ranged-name = Подкрепление станции (специалист СБ, беспорядки, дальний бой)
+ghost-role-information-reinforcement-specialist-riot-ranged-name = Подкрепление станции (специалист СБ, подавление беспорядков, дальний бой)
 
 ghost-role-information-reinforcement-specialist-heavy-laser-name = Подкрепление станции (специалист СБ, тяжёлый лазер)
 
@@ -44,7 +44,7 @@ ghost-role-information-reinforcement-DClass-name = Персонал Д-клас�
 
 ghost-role-information-reinforcement-cargo-name = Подкрепление станции (снабжение)
 
-ghost-role-information-reinforcement-salv-name = Подкрепление станции (спасатель)
+ghost-role-information-reinforcement-salv-name = Подкрепление станции (утилизатор)
 
 ghost-role-information-reinforcement-engi-name = Подкрепление станции (инженер)
 

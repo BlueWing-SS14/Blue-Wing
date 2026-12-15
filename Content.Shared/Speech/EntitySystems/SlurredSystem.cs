@@ -38,6 +38,12 @@ public sealed partial class SlurredSystem : RelayAccentSystem<SlurredAccentCompo
                     'a' => "ah",
                     'u' => "oo",
                     'c' => "k",
+                    // ru-RU
+                    'о' => "у",
+                    'с' => "ш",
+                    'а' => "ах",
+                    'у' => "уу",
+                    'ч' => "щ",
                     _ => $"{character}",
                 };
 

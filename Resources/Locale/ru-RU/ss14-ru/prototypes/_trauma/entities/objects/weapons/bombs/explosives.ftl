@@ -1,5 +1,5 @@
 ent-CigarGoldSyndicate = { ent-CigarGold }
     .desc = { ent-CigarGold.desc }
-    .suffix = Взрывной
+    .suffix = Взрывная
 ent-CigarGoldSyndicateCase = { ent-CigarGoldCase }
     .desc = { ent-CigarGoldCase.desc }

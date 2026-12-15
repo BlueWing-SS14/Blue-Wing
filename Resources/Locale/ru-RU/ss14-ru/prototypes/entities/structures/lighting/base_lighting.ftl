@@ -47,6 +47,7 @@ ent-EmergencyLight = аварийная лампа
     .desc = Маленькая лампочка с внутренним аккумулятором, которая включается, как только перестаёт получать питание извне. Технология Нанотрейзен позволяет ей адаптировать свой цвет для оповещения экипажа об обстановке на станции.
 ent-PoweredlightColor = { ent-Poweredlight }
     .desc = { ent-Poweredlight.desc }
+    .suffix = { ent-Poweredlight.suffix }
 ent-AlwaysPoweredlightColor = { ent-AlwaysPoweredWallLight }
     .desc = { ent-AlwaysPoweredWallLight.desc }
     .suffix = { ent-AlwaysPoweredWallLight.suffix }

@@ -3,4 +3,4 @@ ent-DiseaseDnaSampler = пробоотборник ДНК Синдиката
     .suffix = Пустой
 ent-DiseaseDnaSamplerFoxDie = { ent-DiseaseDnaSampler }
     .desc = { ent-DiseaseDnaSampler.desc }
-    .suffix = ФОКСДАЙ
+    .suffix = FOXDIE

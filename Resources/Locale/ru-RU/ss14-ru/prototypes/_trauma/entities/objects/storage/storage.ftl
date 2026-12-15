@@ -1,11 +1,11 @@
 ent-GunpowderBottle = бутылка пороха
     .desc = Хранит порох — важнейший компонент для изготовления пуль.
-    .suffix = пустой
+    .suffix = пустая
 ent-GunpowderBottlePartFull = { ent-GunpowderBottle }
     .desc = { ent-GunpowderBottle.desc }
-    .suffix = на четверть полная
+    .suffix = заполнена на четверть
 ent-GunpowderBottleFull = { ent-GunpowderBottle }
     .desc = { ent-GunpowderBottle.desc }
-    .suffix = полный
-ent-GunpowderCase = корпус пороха
+    .suffix = полная
+ent-GunpowderCase = ящик для пороха
     .desc = { ent-BaseStorageItem.desc }

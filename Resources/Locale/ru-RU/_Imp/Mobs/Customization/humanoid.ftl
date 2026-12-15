@@ -84,7 +84,7 @@ marking-TattooVinesHumanoid = Татуировка (лозы)
 
 marking-TattooVinesHumanoid-vines = Татуировка (лозы)
 
-marking-VitiligoChestF = Распространение витилиго
+marking-VitiligoChestF = Витилиго (обширное)
 
 marking-VitiligoChestSpots = Пятна витилиго
 
@@ -350,9 +350,9 @@ marking-HumanHairShaggyLonger = Лохматые (длиннее)
 
 marking-HumanHairShaggyMessy = Лохматые (растрёпанные)
 
-marking-HumanHairSusie = Девочка-«злючка» (с чёлкой)
+marking-HumanHairSusie = Дрянная девчонка (с чёлкой)
 
-marking-HumanHairSusieNoBangs = Девочка-«злючка»
+marking-HumanHairSusieNoBangs = Дрянная девчонка
 
 marking-HeadEarrings = Серьги (маленькие)
 

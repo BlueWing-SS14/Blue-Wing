@@ -1,6 +1,6 @@
 ent-BorgModulePKAPlaceholder = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-BorgModuleStickyGrenadeLauncher = модуль киборга: липкий гранатомёт
+ent-BorgModuleStickyGrenadeLauncher = модуль киборга: гранатомёт липких гранат
     .desc = { ent-BaseBorgModuleSyndicate.desc }
 ent-BorgModuleSyndicateDoorControl = модуль киборга: управление дверями
     .desc = { ent-BaseBorgModuleSyndicate.desc }

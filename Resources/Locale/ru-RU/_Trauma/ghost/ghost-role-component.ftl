@@ -28,13 +28,13 @@ ghost-role-information-goidabot-desc = ГОЙДА
 
 ghost-role-information-cursed-name = Проклятый артефакт
 
-ghost-role-information-cursed-desc = Вы — артефакт, проклятый разумом. Сводите с ума своего владельца.
+ghost-role-information-cursed-desc = Вы — проклятый артефакт, обретший разум. Сведите своего владельца с ума.
 
 ghost-role-information-giant-spore-name = Гигантская спора
 
-ghost-role-information-giant-spore-desc = Гигантская спора, ожившая ради того, чтобы погибнуть и породить новые грибы. Проживите свою ограниченную жизнь так, чтобы как можно лучше распространить грибницу.
+ghost-role-information-giant-spore-desc = Гигантская спора, ожившая ради того, чтобы погибнуть и породить новые грибы. Потратьте свою короткую жизнь на то, чтобы как можно шире распространить грибницу.
 
-ghost-role-information-animal-rules = Вы — [color={role-type-animal-color}][bold]{role-type-animal-name}[/bold][/color]. Ведите себя так, как ведёт себя ваш вид животного.
+ghost-role-information-animal-rules = Вы — [color={role-type-animal-color}][bold]{role-type-animal-name}[/bold][/color]. Ведите себя так, как вело бы себя ваше животное.
                                          Это значит, что нельзя без причины убивать людей и создавать проблемы.
                                          Вы не помните ничего из своей прежней жизни и ничего из того, что узнали в роли призрака.
                                          Вы можете помнить общие знания об игре, например как готовить или пользоваться предметами.

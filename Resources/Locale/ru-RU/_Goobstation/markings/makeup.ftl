@@ -14,10 +14,10 @@ marking-MakeupNailPolishRight-nail_polish_r = Лак для ногтей (пра
 
 marking-MakeupNailPolishRight = Лак для ногтей (правая рука)
 
-marking-MakeupMothBlush-moth_blush = Румяна мотылька
+marking-MakeupMothBlush-moth_blush = Румяна (ниан)
 
-marking-MakeupMothBlush = Румяна мотылька
+marking-MakeupMothBlush = Румяна (ниан)
 
-marking-MakeupMothLips-moth_lips = Помада мотылька
+marking-MakeupMothLips-moth_lips = Помада (ниан)
 
-marking-MakeupMothLips = Помада мотылька
+marking-MakeupMothLips = Помада (ниан)

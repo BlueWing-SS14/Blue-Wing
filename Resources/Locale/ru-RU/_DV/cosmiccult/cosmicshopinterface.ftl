@@ -43,22 +43,22 @@ cosmic-shop-interface-respec-amount = {$count ->
 
 cosmic-shop-interface-respec-no-influence = Нечего перераспределять.
 
-cosmic-shop-interface-respec-no-rift = Поглотите злой разлом, чтобы можно было перераспределить очки.
+cosmic-shop-interface-respec-no-rift = Поглотите зловещий разлом, чтобы можно было перераспределить очки.
 
 # Levelup
 cosmic-shop-interface-consequences = Переход на следующий уровень будет иметь следующие последствия:
 
-cosmic-shop-interface-consequence-tier1 = Произойдёт всплеск ноосферы низкой силы, и образуются злые разломы.
+cosmic-shop-interface-consequence-tier1 = Произойдёт всплеск ноосферы низкой силы, и образуются зловещие разломы.
 
 cosmic-shop-interface-consequence-tier2 = Произойдёт всплеск ноосферы средней силы, и активность разломов возрастёт.
 
 cosmic-shop-interface-consequence-tier3 = Произойдёт всплеск ноосферы высокой силы, который позволит нам начать Финал.
 
-cosmic-shop-interface-consequence-level1 = Некоторые влияния создадут длящиеся вихри злой энергии.
+cosmic-shop-interface-consequence-level1 = Некоторые влияния будут оставлять после себя вихри зловещей энергии.
 
-cosmic-shop-interface-consequence-level2 = Ваши глаза засветятся злым светом. Их стоит прятать под одеждой.
+cosmic-shop-interface-consequence-level2 = Ваши глаза засветятся зловещим светом. Их стоит прятать под одеждой.
 
-cosmic-shop-interface-consequence-level3 = Использование ваших влияний окутает вас злым светом и выдаст ваше местоположение.
+cosmic-shop-interface-consequence-level3 = Использование ваших влияний окутает вас зловещим светом и выдаст ваше местоположение.
 
 # Buttons
 cosmic-shop-interface-influences-button-gain = Получить

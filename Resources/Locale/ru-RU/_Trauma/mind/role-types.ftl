@@ -10,7 +10,7 @@ role-subtype-hunter = Охотник
 
 role-subtype-spy = Шпион
 
-role-subtype-blood-cultist = Культист Крови
+role-subtype-blood-cultist = Культист крови
 
 role-subtype-construct = Конструкт
 

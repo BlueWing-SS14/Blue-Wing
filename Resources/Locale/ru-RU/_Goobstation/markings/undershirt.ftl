@@ -26,14 +26,14 @@ marking-UndershirtBinder-binder = Бандаж
 
 marking-UndershirtBinder = Бандаж
 
-marking-UndershirtBraClassic-classic = Бра
+marking-UndershirtBraClassic-classic = Бюстгальтер
 
-marking-UndershirtBraClassic = Бра (классический)
+marking-UndershirtBraClassic = Бюстгальтер (классический)
 
-marking-UndershirtBraSports-sports = Бра
+marking-UndershirtBraSports-sports = Бюстгальтер
 
-marking-UndershirtBraSports = Бра (спортивный)
+marking-UndershirtBraSports = Бюстгальтер (спортивный)
 
-marking-UndershirtBraStrapless-strapless = Бра
+marking-UndershirtBraStrapless-strapless = Бюстгальтер
 
-marking-UndershirtBraStrapless = Бра (без бретелек)
+marking-UndershirtBraStrapless = Бюстгальтер (без бретелек)

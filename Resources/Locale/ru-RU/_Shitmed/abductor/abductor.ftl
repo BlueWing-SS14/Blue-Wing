@@ -8,7 +8,7 @@ abductors-weapon-restricted-3 = Вы гладите палочку, но нич�
 
 abductors-weapon-restricted-4 = Вы нюхаете инопланетное оружие.
 
-abductors-gizmo-restricted-1 = Вы вращаете гизмо в руке.
+abductors-gizmo-restricted-1 = Вы вертите гизмо в руке.
 
 abductors-gizmo-restricted-2 = Вы понятия не имеете, как работает эта штука.
 
@@ -20,6 +20,6 @@ abductors-gizmo-mode-brainwash = Промывка мозгов
 
 abductor-gun-restricted-1 = Вы пытаетесь нажать на спусковую скобу, но палец не влезает.
 
-abductor-console-ftl-to-station = Сначала FTL до станции!
+abductor-console-ftl-to-station = Сначала совершите FTL-прыжок к станции!
 
-abductor-send-agent-not-buckled = На инопланетной площадке никого не привязано!
+abductor-send-agent-not-buckled = К инопланетной площадке никто не пристёгнут!

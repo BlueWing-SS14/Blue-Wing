@@ -1,5 +1,5 @@
-ent-MaterialSiloMasterFlatpack = упаковка главного бункера материалов
-    .desc = Упаковка для сборки главного бункера материалов.
+ent-MaterialSiloMasterFlatpack = упаковка главного хранилища материалов
+    .desc = Упаковка для сборки главного хранилища материалов.
 ent-RotaryPhoneFlatPack = упаковка телефона
     .desc = Упаковка для сборки дискового телефона.
 ent-PrintingPressFlatpack = упаковка печатного станка

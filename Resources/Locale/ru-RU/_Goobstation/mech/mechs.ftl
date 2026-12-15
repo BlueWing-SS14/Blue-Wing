@@ -1,4 +1,4 @@
-goobstation-clarke-bounty-desc = Местной колонии добычи в секторе Сол требуется больше мехов. Пришлите нам Кларка.
+goobstation-clarke-bounty-desc = Местной горнодобывающей колонии в секторе Сол требуется больше мехов. Пришлите нам Кларка.
 
 goobstation-clarke-bounty-name = Кларк
 

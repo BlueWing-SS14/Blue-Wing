@@ -1,5 +1,5 @@
-metal-name-modifier-brass = латунь: {$name}
+metal-name-modifier-brass = {$name} (латунь)
 
-metal-name-modifier-steel = сталь: {$name}
+metal-name-modifier-steel = {$name} (сталь)
 
-metal-name-modifier-plasteel = пластальный: {$name}
+metal-name-modifier-plasteel = {$name} (пласталь)

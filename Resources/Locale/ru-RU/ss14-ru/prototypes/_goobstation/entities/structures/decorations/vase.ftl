@@ -1,7 +1,7 @@
 ent-VaseBase = ваза
     .desc = Это ваза. В ней цветы.
 ent-VasePlant0 = пустая ваза
-    .desc = Это ваза. В ней цветы. Эта пустая.
+    .desc = Это ваза. В ней держат цветы. Эта пустая.
 ent-VasePlant1 = { ent-VaseBase }
     .desc = { ent-VaseBase.desc }
 ent-VasePlant2 = { ent-VaseBase }

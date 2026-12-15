@@ -189,12 +189,19 @@ public sealed partial class StationTraitsSystem : EntitySystem
         if (!TryComp<StationTraitsComponent>(station, out var traits) || traits.Reported.Count == 0)
             return;
 
-        sb.AppendLine("[bold]Identified shift divergencies:[/bold]");
+        sb.AppendLine(Loc.GetString("station-report-traits-header"));
         foreach (var id in traits.Reported)
         {
             var trait = ProtoMan.Index(id);
-            if (trait.Report is { } report) // should always be true...
-                sb.AppendLine($"[italic]{trait.Name}[/italic] - {report}");
+            if (trait.Report is not { } report) // should always be false...
+                continue;
+
+            // localized trait name/report, falls back to the raw prototype strings
+            var name = Loc.TryGetString($"station-trait-{trait.ID}-name", out var locName) ? locName : trait.Name;
+            if (Loc.TryGetString($"station-trait-{trait.ID}-report", out var locReport))
+                report = locReport;
+
+            sb.AppendLine(Loc.GetString("station-report-trait-line", ("name", name), ("report", report)));
         }
     }
 

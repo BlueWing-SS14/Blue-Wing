@@ -1,4 +1,4 @@
-xeno-vacuum-examined = Содержит сущностей: [color=yellow]{$n}[/color].
+xeno-vacuum-examined = Содержит существ: [color=yellow]{$n}[/color].
 
 xeno-vacuum-clear-popup = Вы выталкиваете {$ent}!
 

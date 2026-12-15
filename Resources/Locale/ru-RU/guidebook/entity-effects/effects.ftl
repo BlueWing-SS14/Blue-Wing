@@ -114,7 +114,7 @@ entity-effect-guidebook-status-effect-old =
         [update]{ $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } падение минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -220,7 +220,7 @@ entity-effect-guidebook-knockdown =
         [update]{ $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -228,7 +228,7 @@ entity-effect-guidebook-knockdown =
         [add]   { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } падение минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -236,14 +236,14 @@ entity-effect-guidebook-knockdown =
         *[set]  { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } падение минимум на { NATURALFIXED($time, 3) } { $time ->
+            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
             } без накопления эффекта
         [remove]{ $chance ->
-                [1] Сокращает время падения
-                *[other] сократить время падения
+                [1] Сокращает длительность сбивания с ног
+                *[other] сократить длительность сбивания с ног
             } на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды

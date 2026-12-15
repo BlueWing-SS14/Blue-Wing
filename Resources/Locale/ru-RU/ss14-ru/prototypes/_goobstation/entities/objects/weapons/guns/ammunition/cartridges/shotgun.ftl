@@ -1,4 +1,4 @@
-ent-ShellShotgunHighCaliber = патрон (8 калибр, карпоробь)
+ent-ShellShotgunHighCaliber = патрон (8 калибр, карпечь)
     .desc = { ent-BaseShellShotgun.desc }
 ent-ShellShotgunHighCaliberIncendiary = патрон (8 калибр, дыхание дракона)
     .desc = { ent-ShellShotgunHighCaliber.desc }

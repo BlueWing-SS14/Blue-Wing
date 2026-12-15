@@ -23,10 +23,10 @@ entity-effect-popup-blood-stops-swelling = Ваша кровь перестаё�
 
 entity-effect-popup-vampire-light-1 = Солнечный свет жжёт вас!
 
-entity-effect-popup-vampire-light-2 = Вам стоит уйти от космоса...
+entity-effect-popup-vampire-light-2 = Вам стоит держаться подальше от космоса...
 
 entity-effect-popup-vampire-light-3 = Вы выглядите бледным!
 
-entity-effect-popup-pressurized-slime-death = Блоб лопается, разбрызгивая жидкость по окрестности!
+entity-effect-popup-pressurized-slime-death = Блоб лопается, забрызгивая всё вокруг жидкостью!
 
-entity-effect-popup-blood-cult-summon-dagger = Рука {CAPITALIZE($entity)} на мгновение краснеет.
+entity-effect-popup-blood-cult-summon-dagger = Рука {CAPITALIZE($entity)} на мгновение вспыхивает красным.

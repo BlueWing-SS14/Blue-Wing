@@ -11,4 +11,4 @@ cmd-ftldisk-planet = Сущность { $destination } находится на �
 cmd-ftldisk-already-dest-not-enabled = Сущность { $destination } находится на карте { $map }, у которой уже есть FTLDestinationComponent, но он не включён! Задайте это вручную для безопасности.
 cmd-ftldisk-requires-ftl-point = Сущность { $destination } находится на карте { $map }, для перелёта к которой нужна FTL-точка! Она может уже существовать.
 
-cmd-ftldisk-hint = Map netID
+cmd-ftldisk-hint = netID карты

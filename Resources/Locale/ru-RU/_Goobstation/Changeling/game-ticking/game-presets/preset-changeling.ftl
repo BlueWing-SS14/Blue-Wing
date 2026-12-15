@@ -2,13 +2,13 @@ objective-issuer-hivemind = [color=orange]Улей[/color]
 
 objective-issuer-tiger = [color=crimson]Тигриный кооператив[/color]
 
-roundend-prepend-changeling-absorbed-named = [color=white]{$name}[/color] поглотил в общей сложности [color=red]{$number}[/color] органических существ.
+roundend-prepend-changeling-absorbed-named = [color=white]{$name}[/color] — всего поглощено органических существ: [color=red]{$number}[/color].
 
-roundend-prepend-changeling-stolen-named = [color=white]{$name}[/color] извлёк в общей сложности [color=orange]{$number}[/color] образцов ДНК.
+roundend-prepend-changeling-stolen-named = [color=white]{$name}[/color] — всего извлечено образцов ДНК: [color=orange]{$number}[/color].
 
-roundend-prepend-changeling-absorbed = Кто-то поглотил в общей сложности [color=red]{$number}[/color] органических существ.
+roundend-prepend-changeling-absorbed = Кем-то всего поглощено органических существ: [color=red]{$number}[/color].
 
-roundend-prepend-changeling-stolen = Кто-то извлёк в общей сложности [color=orange]{$number}[/color] образцов ДНК.
+roundend-prepend-changeling-stolen = Кем-то всего извлечено образцов ДНК: [color=orange]{$number}[/color].
 
 changeling-gamemode-title = Генокрады
 

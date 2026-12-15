@@ -14,7 +14,7 @@ cosmic-examine-text-imposition = [color=#4cabb3]Барьер астрально�
 
 cosmic-examine-text-chantry = [color=#4cabb3]Вас охватывает жуткое ощущение, что внутри кто-то заперт![/color]
 
-cosmic-examine-text-effigy = [color=#4cabb3]Он излучает нестабильную аномальную энергию![/color]
+cosmic-examine-text-effigy = [color=#4cabb3]Излучает нестабильную аномальную энергию![/color]
 
 cosmic-examine-text-god = [color=#4cabb3]конец есть конец есть конец есть конец есть конец есть конец есть конец есть конец есть конец есть конец есть конец[/color]
 
@@ -30,7 +30,7 @@ cosmic-examine-text-cultentity = [color=#4cabb3]Мощный союзник.[/co
 
 cosmic-examine-text-culteffigy = [color=#4cabb3]Это может пригодиться.[/color]
 
-cosmic-examine-text-sign-cult = [color=#4cabb3]Оно предупреждает о нас. Мы и есть опасность.[/color]
+cosmic-examine-text-sign-cult = [color=#4cabb3]Он предупреждает о нас. Мы и есть опасность.[/color]
 
 cosmic-examine-glyph-cultcount = {$COUNT ->
     [1] [color=#4cabb3]Для активации нужен всего один культист.[/color]

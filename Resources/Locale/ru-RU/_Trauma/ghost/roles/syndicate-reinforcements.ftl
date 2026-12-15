@@ -2,13 +2,13 @@ ghost-role-information-syndicate-reinforcement-grenadier-name = Гренадёр
 
 ghost-role-information-syndicate-reinforcement-grenadier-description = Кому-то нужно подкрепление. Ваша специальность — взрывы, применяйте её с умом.
 
-ghost-role-information-syndicate-reinforcement-hitman-name = Наёмник Синдиката
+ghost-role-information-syndicate-reinforcement-hitman-name = Наёмный убийца Синдиката
 
 ghost-role-information-syndicate-reinforcement-hitman-description = Кому-то нужно подкрепление. Ваша задача — устранить того, от кого хочет избавиться ваш агент.
 
-ghost-role-information-syndicate-behonker-name = Бихонкер Синдиката
+ghost-role-information-syndicate-behonker-name = Бехонкер Синдиката
 
-ghost-role-information-syndicate-behonker-desc = Ученик Матери Хонка нуждается в вас. Помогите ему в трудную минуту.
+ghost-role-information-syndicate-behonker-desc = Последователь Хонкоматери нуждается в вас. Помогите ему в трудную минуту.
 
 ghost-role-information-nukie-carp-name = Карп-ядерный оперативник
 

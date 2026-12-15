@@ -38,7 +38,7 @@ influence-description-conversion = Вливает истинное, незыбл
 
 influence-name-transmutation = Порча материи
 
-influence-description-transmutation = Направляет злую энергию в предмет на вашей ладони, превращая его во что-то другое.
+influence-description-transmutation = Направляет зловещую энергию в предмет на вашей ладони, превращая его во что-то другое.
 
 influence-description-transmutation-upgrade = Если усилить, вы сможете создавать ещё более сложные предметы.
 

@@ -13,7 +13,7 @@ comp-light-replacer-same-light = В этом светильнике уже ес�
 comp-light-replacer-open-empty = { CAPITALIZE(THE($light-replacer)) } совершенно пуст!
 
 # Label
-comp-light-replacer-label = Труба: {$tube}
+comp-light-replacer-label = Трубка: {$tube}
                             Лампа: {$bulb}
 
 ### Status Control
@@ -26,7 +26,7 @@ comp-light-bulb-service = сервисная
 
 # Tubes
 comp-light-bulb-fluorescent = люминесцентная
-comp-light-bulb-exterior = экстерьерная
+comp-light-bulb-exterior = наружная
 comp-light-bulb-sodium = натриевая
 
 # Both

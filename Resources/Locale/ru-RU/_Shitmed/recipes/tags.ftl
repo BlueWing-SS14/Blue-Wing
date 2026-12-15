@@ -1,6 +1,6 @@
 construction-graph-tag-casing = корпус
 
-construction-graph-tag-cell-recharger = плата машины зарядки ячеек
+construction-graph-tag-cell-recharger = плата зарядника батарей
 
 construction-graph-tag-cyborg-recharger = плата станции зарядки киборгов
 
@@ -12,4 +12,4 @@ construction-graph-tag-utility-tools-electronics = электроника пан
 
 construction-graph-tag-surgery-tools-electronics = электроника панели хирургических инструментов
 
-construction-graph-tag-strength-augment-electronics = электроника усилителя силы
+construction-graph-tag-strength-augment-electronics = электроника аугмента силы

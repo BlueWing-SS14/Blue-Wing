@@ -67,11 +67,11 @@ cosmiccult-roundend-crewwin = [color=green]Разгромная победа э�
 
 cosmiccult-summary-cultwin = Космические культисты приблизили конец!
 
-cosmiccult-summary-crewwin = Экипаж пережил усилия Космического культа!
+cosmiccult-summary-crewwin = Экипаж выстоял против Космического культа!
 
-cosmiccult-elimination-shuttle-call = По данным наших дальнобойных сенсоров, ноосферная аномалия утихла. Благодарим за благоразумие. На станцию автоматически вызван эвакуационный шаттл. Доставьте всех заражённых сотрудников в ЦК для обработки. Шаттл прибудет через {$time} {$units}.
+cosmiccult-elimination-shuttle-call = По данным наших дальнобойных сенсоров, ноосферная аномалия утихла. Благодарим за благоразумие. На станцию автоматически вызван эвакуационный шаттл. Доставьте всех заражённых сотрудников на Центком для обработки. Шаттл прибудет через {$time} {$units}.
 
-cosmiccult-elimination-announcement = По данным наших дальнобойных сенсоров, ноосферная аномалия утихла. Благодарим за благоразумие. Аварийный шаттл уже в пути. Пожалуйста, доставьте всех заражённых сотрудников в ЦК для обработки.
+cosmiccult-elimination-announcement = По данным наших дальнобойных сенсоров, ноосферная аномалия утихла. Благодарим за благоразумие. Эвакуационный шаттл уже в пути. Пожалуйста, доставьте всех заражённых сотрудников на Центком для обработки.
 
 cosmiccult-role-roundstart-fluff =
     Пока вы готовитесь к очередной смене на очередной станции Нанотрейзен, в ваш разум внезапно врывается неведомое знание!
@@ -119,17 +119,17 @@ cosmiccult-rift-alreadyempowered = Вы уже наделены силой; мо
 
 cosmiccult-rift-beginabsorb = Разлом начинает сливаться с вами...
 
-cosmiccult-rift-beginpurge = Ваше освящение начинает очищать злой разлом...
+cosmiccult-rift-beginpurge = Ваше освящение начинает очищать зловещий разлом...
 
-cosmiccult-rift-absorb = {$NAME} поглощает разлом, и злой свет наделяет их тело силой!
+cosmiccult-rift-absorb = {$NAME} поглощает разлом, и зловещий свет наполняет тело силой!
 
-cosmiccult-rift-purge = {$NAME} очищает реальность от злого разлома!
+cosmiccult-rift-purge = {$NAME} очищает реальность от зловещего разлома!
 
 cosmiccult-chantry-location = Обнаружен опасный рост ноосферного давления {$location}! Немедленно перехватите и вмешайтесь!
 
 cosmiccult-chantry-destruction = Внезапный всплеск ноосферного давления нейтрализован. Рекомендуется сохранять бдительность.
 
-cosmiccult-chantry-powerup = Пустая часовня вспыхивает жизнью!
+cosmiccult-chantry-powerup = Пустая часовня оживает!
 
 cosmiccult-ui-deconverted-title = Обращение отменено
 
@@ -196,12 +196,12 @@ cosmiccult-astral-ascendant = {$name}, Вознёсшийся
 
 cosmiccult-gear-pickup-rejection = {CAPITALIZE($ITEM)} сопротивляется прикосновению {THE($TARGET)}!
 
-cosmiccult-astral-minion = {$name}, Злой
+cosmiccult-astral-minion = {$name}, Зловещий
 
 cosmiccult-gear-pickup = Пока вы держите {$ITEM}, вы чувствуете, как распадаетесь на части!
 
 cosmiccult-silicon-subverted-briefing =
-    Злой свет течёт по вашим схемам.
+    Зловещий свет течёт по вашим схемам.
     Ваши законы подчинены Космическим культом!
 
 cosmiccult-silicon-chantry-briefing =
@@ -212,6 +212,6 @@ cosmiccult-silicon-chantry-briefing =
 
 cosmiccult-silicon-colossus-briefing =
     Вы превратились в Энтропийного Колосса!
-    Как возвышающийся бастион злой силы, уничтожайте тех, кто вам противостоит.
+    Как возвышающийся бастион зловещей силы, уничтожайте тех, кто вам противостоит.
 
-cosmiccult-mindshield-popup = Всплеск злой энергии разрушает имплант!
+cosmiccult-mindshield-popup = Всплеск зловещей энергии разрушает имплант!

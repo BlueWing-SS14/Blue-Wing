@@ -1,7 +1,7 @@
 cmd-panicbunker-desc = Переключает панический бункер, включающий более строгие ограничения на то, кому разрешено заходить на сервер.
 cmd-panicbunker-help = Использование: panicbunker
-panicbunker-command-enabled = Режим "Бункер" был включён.
-panicbunker-command-disabled = Режим "Бункер" был выключен.
+panicbunker-command-enabled = Режим «Бункер» был включён.
+panicbunker-command-disabled = Режим «Бункер» был выключен.
 
 cmd-panicbunker_disable_with_admins-desc = Переключает, будет ли панический бункер отключаться при подключении админа.
 cmd-panicbunker_disable_with_admins-help = Использование: panicbunker_disable_with_admins

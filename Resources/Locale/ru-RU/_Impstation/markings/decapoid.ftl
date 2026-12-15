@@ -9,17 +9,17 @@ marking-DecapoidEyesThree = Три глаза
 
 marking-DecapoidEyesThree-eyes-2 = Три глаза
 
-marking-DecapoidEyesWideClose = Широко посаженные глаза
+marking-DecapoidEyesWideClose = Широкие близко посаженные глаза
 
-marking-DecapoidEyesWideClose-eyes-3 = Широко посаженные глаза
+marking-DecapoidEyesWideClose-eyes-3 = Широкие близко посаженные глаза
 
 marking-DecapoidEyesStalks = Глазные стебельки
 
 marking-DecapoidEyesStalks-eyes-4 = Глазные стебельки
 
-marking-DecapoidEyesWideFar = Далеко посаженные глаза
+marking-DecapoidEyesWideFar = Широкие далеко посаженные глаза
 
-marking-DecapoidEyesWideFar-eyes-5 = Далеко посаженные глаза
+marking-DecapoidEyesWideFar-eyes-5 = Широкие далеко посаженные глаза
 
 marking-DecapoidEyesSpider = Паучьи глаза
 

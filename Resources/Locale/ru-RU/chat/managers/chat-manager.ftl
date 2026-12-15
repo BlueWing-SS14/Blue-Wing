@@ -18,7 +18,7 @@ chat-manager-max-message-length-exceeded-message = Сообщение слишк
 chat-manager-no-headset-on-message = У вас нет гарнитуры!
 chat-manager-no-radio-key = Не задан ключ канала!
 chat-manager-no-such-channel = Нет канала с ключом «{ $key }»!
-chat-manager-whisper-headset-on-message = Вы не можете шептать в радио!
+chat-manager-whisper-headset-on-message = Нельзя шептать в рацию!
 
 # Unicode U+201C and U+201D Double quotes.
 chat-manager-speech-double-quote-begin = "
@@ -58,7 +58,7 @@ chat-manager-dead-channel-name = МЁРТВЫЕ
 chat-manager-admin-channel-name = АДМИН
 
 chat-manager-rate-limited = Вы отправляете сообщения слишком быстро!
-chat-manager-rate-limit-admin-announcement = Предупреждение о превышении ограничения скорости: { $player }
+chat-manager-rate-limit-admin-announcement = Превышение лимита частоты сообщений: { $player }
 
 ## Speech verbs for chat
 

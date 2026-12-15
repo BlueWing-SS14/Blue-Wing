@@ -6,12 +6,12 @@ comp-emitter-access-locked = Доступ к { $target } заблокирова�
 # Shows when turning the emitter on/off
 # Shows if the user attempts to activate the emitter while it's un-anchored.
 
-emitter-component-type-set = Установить тип: { $type }
+emitter-component-type-set = Тип установлен: { $type }
 
-emitter-destroyed-broadcast = Включенный эмиттер { $location } был уничтожен.
-emitter-unlocked-broadcast = Включенный эмиттер  { $location } разблокирован.
-emitter-unpowered-broadcast = Включенный эмиттер  { $location } потерял питание.
-emitter-turn-off-broadcast = Включенный эмиттер {$location} был выключен.
+emitter-destroyed-broadcast = Включённый эмиттер { $location } был уничтожен.
+emitter-unlocked-broadcast = Включённый эмиттер { $location } разблокирован.
+emitter-unpowered-broadcast = Включённый эмиттер { $location } потерял питание.
+emitter-turn-off-broadcast = Включённый эмиттер {$location} был выключен.
 
 # Shows when turning the emitter on/off
 comp-emitter-turned-on = {$target} включается.

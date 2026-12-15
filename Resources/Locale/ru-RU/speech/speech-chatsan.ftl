@@ -8,13 +8,13 @@ chatsan-word-3 = ong
 chatsan-replacement-3 = клянусь
 
 chatsan-word-4 = wtf
-chatsan-replacement-4 = какого чёрта
+chatsan-replacement-4 = какого хрена
 
 chatsan-word-5 = wth
 chatsan-replacement-5 = какого чёрта
 
 chatsan-word-6 = tf
-chatsan-replacement-6 = какого чёрта
+chatsan-replacement-6 = какого хрена
 
 chatsan-word-7 = afaik
 chatsan-replacement-7 = насколько я знаю
@@ -23,7 +23,7 @@ chatsan-word-8 = ik
 chatsan-replacement-8 = я знаю
 
 chatsan-word-9 = ikr
-chatsan-replacement-9 = да, понимаю
+chatsan-replacement-9 = вот-вот
 
 chatsan-word-10 = idc
 chatsan-replacement-10 = мне всё равно
@@ -70,7 +70,7 @@ chatsan-word-26 = btw
 chatsan-replacement-26 = кстати
 
 chatsan-word-27 = jk
-chatsan-replacement-27 = я шучу
+chatsan-replacement-27 = шучу
 
 chatsan-word-28 = thx
 chatsan-replacement-28 = спасибо
@@ -82,7 +82,7 @@ chatsan-word-30 = afk
 chatsan-replacement-30 = ССД
 
 chatsan-word-31 = stfu
-chatsan-replacement-31 = да заткнись уже
+chatsan-replacement-31 = заткнись нахрен
 
 chatsan-word-32 = gtg
 chatsan-replacement-32 = мне пора
@@ -97,10 +97,10 @@ chatsan-word-35 = hmu
 chatsan-replacement-35 = напиши мне
 
 chatsan-word-36 = gtfo
-chatsan-replacement-36 = вали отсюда
+chatsan-replacement-36 = вали нахрен
 
 chatsan-word-37 = wdym
-chatsan-replacement-37 = что ты имеешь в виду
+chatsan-replacement-37 = в смысле
 
 chatsan-word-38 = mf
 chatsan-replacement-38 = ублюдок
@@ -140,7 +140,7 @@ chatsan-word-50 = istg
 chatsan-replacement-50 = богом клянусь
 
 chatsan-word-51 = rq
-chatsan-replacement-51 = в два счёта
+chatsan-replacement-51 = по-быстрому
 
 chatsan-word-52 = dw
 chatsan-replacement-52 = не переживай
@@ -155,10 +155,10 @@ chatsan-word-55 = ngl
 chatsan-replacement-55 = если честно
 
 chatsan-word-56 = fml
-chatsan-replacement-56 = ну и жизнь
+chatsan-replacement-56 = жизнь — дерьмо
 
 chatsan-word-57 = wtaf
-chatsan-replacement-57 = какого хрена
+chatsan-replacement-57 = какого вообще хрена
 
 chatsan-word-58 = wsg
 chatsan-replacement-58 = как дела
@@ -173,16 +173,16 @@ chatsan-word-61 = omw
 chatsan-replacement-61 = уже иду
 
 chatsan-word-62 = otw
-chatsan-replacement-62 = в пути
+chatsan-replacement-62 = уже в пути
 
 chatsan-word-63 = yk
 chatsan-replacement-63 = ну, знаешь
 
 chatsan-word-64 = istfg
-chatsan-replacement-64 = чёрт возьми, клянусь
+chatsan-replacement-64 = да чтоб меня, клянусь
 
 chatsan-word-65 = idgaf
-chatsan-replacement-65 = мне плевать
+chatsan-replacement-65 = мне насрать
 
 chatsan-word-66 = smth
 chatsan-replacement-66 = что-то
@@ -191,4 +191,4 @@ chatsan-word-67 = allg
 chatsan-replacement-67 = всё хорошо
 
 chatsan-word-68 = idk
-chatsan-replacement-68 = я не знаю
+chatsan-replacement-68 = не знаю

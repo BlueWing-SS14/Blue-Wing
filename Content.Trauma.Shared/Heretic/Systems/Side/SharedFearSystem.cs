@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Content.Goobstation.Common.Examine;
 using Content.Shared.Chat;
+using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Trauma.Common.Heretic;
 using Content.Trauma.Shared.Heretic.Components.Side;
@@ -23,7 +24,8 @@ public abstract partial class SharedFearSystem : EntitySystem
     [Dependency] private EntityQuery<VocalComponent> _vocalQuery = default!;
 
     private const string Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    private readonly Regex _pattern = new("[a-zA-Z0-9]");
+    private const string CharsRu = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя0123456789"; // ru-RU
+    private readonly Regex _pattern = new("[a-zA-Z0-9А-Яа-яЁё]"); // ru-RU: also garble cyrillic
 
     private readonly HashSet<EntityUid> _toRemove = new();
 
@@ -60,7 +62,8 @@ public abstract partial class SharedFearSystem : EntitySystem
 
     private string TransformString(string str)
     {
-        return _pattern.Replace(str, _ => Chars[_random.Next(Chars.Length)].ToString());
+        var chars = CyrillicText.ContainsCyrillic(str) ? CharsRu : Chars; // ru-RU
+        return _pattern.Replace(str, _ => chars[_random.Next(chars.Length)].ToString());
     }
 
     private string ConvertMarkupNode(MarkupNode node)

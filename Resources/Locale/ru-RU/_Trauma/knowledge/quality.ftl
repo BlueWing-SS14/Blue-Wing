@@ -18,4 +18,4 @@ quality-name-3 = {$baseName} (отличное качество)
 
 quality-name-4 = {$baseName} (шедевр мастера)
 
-quality-name-5 = {$baseName} (крепкое качество)
+quality-name-5 = {$baseName} (легендарное качество)

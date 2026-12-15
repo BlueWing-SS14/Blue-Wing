@@ -26,7 +26,7 @@ job-listings-ui-no-available-note = Доступных заданий пока �
 
 job-listings-ui-reputation-title = Звание: {$title}
 
-job-listings-ui-reputation-level-0 = Паинька-никто
+job-listings-ui-reputation-level-0 = Никому не известный паинька
 
 job-listings-ui-reputation-level-1 = Восходящая звезда преступного мира
 

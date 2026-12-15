@@ -10,6 +10,6 @@ side-job-kill-title = Убить {$targetName}, {CAPITALIZE($job)}
 
 side-job-hack-comms-computer-name = Вызвать боевой крейсер Синдиката
 
-side-job-hack-comms-computer-description = Отличная работа. Станция ослаблена. Взломайте консоль связи и передайте сигнал Синдикату. За вами пришлют крейсер.
+side-job-hack-comms-computer-description = Отличная работа. Станция ослаблена. Взломайте консоль связи и передайте сигнал всем силам Синдиката. Они придут.
 
 steal-target-groups-comms-computer = консоль связи

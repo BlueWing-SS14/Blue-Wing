@@ -28,4 +28,4 @@ ui-options-disable-radiation-static = Радиационные помехи
 
 ui-options-disable-radiation-static-tooltip = Убирает помехи на экране при облучении.
 
-ui-options-vision-darkness-scale = Затемнение за пределами поля зрения
+ui-options-vision-darkness-scale = Затемнение вне поля зрения

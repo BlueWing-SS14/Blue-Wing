@@ -14,6 +14,8 @@ public sealed partial class PigLatinAccentSystem : EntitySystem
     private static readonly char[] Punctuation = { '!', '?', '.', '-' };
     private static readonly char[] Vowels = { 'a', 'e', 'i', 'o', 'u' };
     private static readonly string[] VowelSuffix = { "yay", "way", "hay" };
+    // ru-RU: cyrillic words get russian-sounding suffixes
+    private static readonly string[] VowelSuffixRu = { "ей", "вей", "хей" };
 
     private StringBuilder _builder = new();
     private StringBuilder _punctuation = new();
@@ -76,14 +78,16 @@ public sealed partial class PigLatinAccentSystem : EntitySystem
 
         var first = word[0];
         var second = word[1];
-        var firstVowel = Vowels.Contains(first);
-        var secondVowel = Vowels.Contains(second);
+        var ru = CyrillicText.IsCyrillic(first);
+        var firstVowel = Vowels.Contains(first) || CyrillicText.Vowels.Contains(first);
+        var secondVowel = Vowels.Contains(second) || CyrillicText.Vowels.Contains(second);
+        var suffix = ru ? "ей" : "ay";
 
         // If a word starts with a vowel and a consonant add the word "way" at the end of the word.
         if (firstVowel && !secondVowel)
         {
             _builder.Append(word);
-            _builder.Append(_random.Pick(VowelSuffix));
+            _builder.Append(_random.Pick(ru ? VowelSuffixRu : VowelSuffix));
             return;
         }
 
@@ -92,7 +96,7 @@ public sealed partial class PigLatinAccentSystem : EntitySystem
         {
             _builder.Append(word, 1, word.Length - 1);
             _builder.Append(first);
-            _builder.Append("ay");
+            _builder.Append(suffix);
             return;
         }
 
@@ -102,7 +106,7 @@ public sealed partial class PigLatinAccentSystem : EntitySystem
             _builder.Append(word, 2, word.Length - 2);
             _builder.Append(first);
             _builder.Append(second);
-            _builder.Append("ay");
+            _builder.Append(suffix);
             return;
         }
 

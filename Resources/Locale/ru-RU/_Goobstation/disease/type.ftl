@@ -10,8 +10,8 @@ disease-type-parasite = Паразитическая
 
 disease-type-debug = Неизвестная
 
-disease-spread-aerial = Воздушная
+disease-spread-aerial = Воздушно-капельная
 
-disease-spread-blood = Кровяная
+disease-spread-blood = Через кровь
 
 disease-spread-debug = Отладочная

@@ -1,1 +1,1 @@
-holopad-engineering-robotics = Инженерия — Робототехника
+holopad-engineering-robotics = Инженерный — Робототехника

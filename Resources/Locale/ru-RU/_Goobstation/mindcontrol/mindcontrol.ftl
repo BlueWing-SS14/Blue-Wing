@@ -1,10 +1,10 @@
-mindcontrol-popup-start = Вами управляют силой разума
+mindcontrol-popup-start = Ваш разум под чужим контролем
 
 mindcontrol-popup-stop = Туман рассеивается в вашем разуме
 
-mindcontrol-briefing-start = Вами управляют силой разума. Подчиняйтесь {$master}
+mindcontrol-briefing-start = Ваш разум под чужим контролем. Подчиняйтесь {$master}
 
-mindcontrol-briefing-get = ВАМИ УПРАВЛЯЮТ СИЛОЙ РАЗУМА
+mindcontrol-briefing-get = ВАШ РАЗУМ ПОД ЧУЖИМ КОНТРОЛЕМ
 
 mindcontrol-briefing-get-master = Подчиняйтесь {$master}
 

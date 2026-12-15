@@ -1,8 +1,8 @@
 ent-T45PartBase = { ent-BaseItem }
     .desc = Деталь для брони Т-45 П.О.В.А.Р.
-ent-T45Helmet = Шлем Т-45
+ent-T45Helmet = шлем Т-45
     .desc = { ent-T45PartBase.desc }
-ent-T45Chest = Корпус Т-45
+ent-T45Chest = корпус Т-45
     .desc = { ent-T45PartBase.desc }
 ent-T45ArmL = левая рука Т-45
     .desc = { ent-T45PartBase.desc }
@@ -19,5 +19,5 @@ ent-WeaponMechMeleePowerFist = силовой кулак
     .desc = Бронированная перчатка с приводным тараном или подобным устройством, усиливающим удары владельца; используется в броне Т-45 П.О.В.А.Р.
     .suffix = Оружие меха, ближнее
 ent-WeaponMechCombatFlameThrower = тяжёлый огнемёт fO-46 mk3
-    .desc = Стреляет пламенем из своего метателя, можно использовать в броне Т-45 П.О.В.А.Р.
+    .desc = Извергает пламя. Можно использовать в броне Т-45 П.О.В.А.Р.
     .suffix = Оружие меха, пушка, боевое, пламя

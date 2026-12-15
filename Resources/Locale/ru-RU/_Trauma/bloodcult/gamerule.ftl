@@ -2,7 +2,7 @@ blood-cult-title = Кровавый культ
 
 blood-cult-description = Древнейшее и сильнейшее чувство человечества — страх, а древнейший и сильнейший вид страха — страх неизвестного.
 
-roles-antag-blood-cultist-name = Культист Крови
+roles-antag-blood-cultist-name = Культист крови
 
 roles-antag-blood-cultist-objective = Призовите Древнего бога Нар'Си.
 

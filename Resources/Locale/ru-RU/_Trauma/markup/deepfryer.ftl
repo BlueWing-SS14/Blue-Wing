@@ -6,4 +6,4 @@ deep-fryer-no-power = Фритюрнице нужно питание!
 
 deep-fryer-item-cooked = Фритюрница шипит, похоже, что-то готово!
 
-deep-fried-item = обжаренный во фритюре: {$name}
+deep-fried-item = {$name} во фритюре

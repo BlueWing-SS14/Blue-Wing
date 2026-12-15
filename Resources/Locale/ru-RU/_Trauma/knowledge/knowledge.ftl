@@ -26,4 +26,4 @@ trauma-knowledge-title = Вкладка знаний
 
 trauma-character-title = Вкладка персонажа
 
-knowledge-zenkai-boost = Ваше тело наполняется вторым дыханием, потому что вы наконец что-то поняли.
+knowledge-zenkai-boost = Вы наконец что-то поняли — и у вас открывается второе дыхание.

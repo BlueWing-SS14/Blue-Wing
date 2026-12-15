@@ -1,3 +1,3 @@
 roles-antag-contractor-name = Контрактник
 
-roles-antag-contractor-description = Достаньте своих целей — мёртвых или живых.
+roles-antag-contractor-description = Добудьте свои цели — живыми или мёртвыми.

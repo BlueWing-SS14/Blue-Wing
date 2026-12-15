@@ -30,6 +30,6 @@ uplink-rocketinc-name = Набор зажигательных ракет для 
 
 uplink-rocketinc-desc = Коробка с 3 зажигательными ракетами для «Левиафана».
 
-uplink-rocketcon-name = Набор ракет контузии для «Левиафана»
+uplink-rocketcon-name = Набор оглушающих ракет для «Левиафана»
 
-uplink-rocketcon-desc = Коробка с 3 ракетами контузии для «Левиафана».
+uplink-rocketcon-desc = Коробка с 3 оглушающими ракетами для «Левиафана».

@@ -26,4 +26,4 @@ alternate-pray-prompt = Помолиться: {$item}
 
 alternate-pray-start = {$user} начинает шептать {$item}...
 
-nullrod-spelldenial-popup = СИЛА БОЖЬЯ ЗАСТАВЛЯЕТ ВАС!
+nullrod-spelldenial-popup = СИЛА ГОСПОДНЯ ПОВЕЛЕВАЕТ ТЕБЕ!

@@ -1,5 +1,5 @@
 ent-SkillChipNukie = ИВИЛ-чип (Горлекс)
-    .desc = Высокопродвинутый скиллчип, используемый ядерными оперативниками.
+    .desc = Высокотехнологичный скиллчип, используемый ядерными оперативниками.
 ent-SkillChipSyndieSoldierTeamLeader = МРАМ-чип (лидер Синдиката)
     .desc = { ent-SkillChipNukie.desc }
 ent-SkillChipSyndieSoldier = МРАМ-чип (солдат Синдиката)
@@ -10,7 +10,7 @@ ent-SkillChipPirateCaptainScooner = МРАМ-чип (капитан пирато
     .desc = { ent-BaseSkillChipAPTR.desc }
 ent-SkillChipPirateScooner = МРАМ-чип (пират)
     .desc = { ent-BaseSkillChipAPTR.desc }
-ent-SkillChipBlackmarketeer = МРАМ-чип (чёрный торговец)
+ent-SkillChipBlackmarketeer = МРАМ-чип (торговец чёрного рынка)
     .desc = { ent-BaseSkillChipAPTR.desc }
 ent-SkillChipCossack = МРАМ-чип (казак)
     .desc = { ent-BaseSkillChipAPTR.desc }

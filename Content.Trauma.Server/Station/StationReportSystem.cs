@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Globalization;
 using System.Text;
 using Content.Shared.Chat;
 using Content.Shared.Paper;
@@ -55,8 +56,8 @@ public sealed partial class StationReportSystem : EntitySystem
 
             // TODO: custom greenshift/threat level announcement
             _chat.DispatchStationAnnouncement(station,
-                "A summary of the station's situation has been copied and printed to all communications consoles.",
-                "Station Report");
+                Loc.GetString("station-report-announcement"),
+                Loc.GetString("station-report-announcement-sender"));
         }
     }
 
@@ -71,20 +72,22 @@ public sealed partial class StationReportSystem : EntitySystem
     public string CreateReport(EntityUid station)
     {
         _sb.Clear();
-        var date = DateTime.UtcNow.AddYears(_years).ToString("ddd, MMM dd, yyyy");
-        _sb.AppendLine($"[bolditalic]Nanotrasen Department of Intelligence Threat Advisory, Sol Sector, TCD {date}:[/bolditalic]\n");
+        var culture = Loc.DefaultCulture ?? CultureInfo.InvariantCulture;
+        var date = DateTime.UtcNow.AddYears(_years).ToString(Loc.GetString("station-report-date-format"), culture);
+        _sb.AppendLine(Loc.GetString("station-report-header", ("date", date)));
+        _sb.AppendLine();
 
         // TODO: actual dynamic gamemode reports lol
-        _sb.AppendLine("Advisory Level: [bold]Yellow Star[/bold]");
-        _sb.AppendLine("   Your sector's advisory level is Yellow Star.");
-        _sb.AppendLine("   Surveillance shows a credible risk of enemy attack against our assets in the Sol Sector.");
-        _sb.AppendLine("   We advise a heightened level of security alongside maintaining vigilance against potential threats.\n");
+        _sb.AppendLine(Loc.GetString("station-report-advisory"));
+        _sb.AppendLine();
 
         // TODO: station goals
 
         _traits.AppendReport(_sb, station);
 
-        _sb.AppendLine($"\n\n[italic]This advisory is intended for the staff of {Name(station)}. If this is not your station, you must destroy this document immediately.[/italic]");
+        _sb.AppendLine();
+        _sb.AppendLine();
+        _sb.AppendLine(Loc.GetString("station-report-footer", ("station", Name(station))));
 
         return _sb.ToString();
     }
