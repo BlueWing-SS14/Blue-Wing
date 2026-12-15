@@ -11,18 +11,29 @@ namespace Content.Trauma.Shared.Genetics.Abilities;
 [AutoGenerateComponentState]
 public sealed partial class RadioMutationComponent : Component
 {
-    [DataField(required: true)]
+    [DataField(required: true), AutoNetworkedField] // BW: networked so predicted adds and removes match the server
     public List<ProtoId<RadioChannelPrototype>> Channels = new();
 
+    // BW start
     /// <summary>
     /// Active radio channels that were added and not already present.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public List<ProtoId<RadioChannelPrototype>> AddedActive = new();
+    public List<ProtoId<RadioChannelPrototype>> AddedActiveChannels = new();
 
     /// <summary>
     /// Transmitter channels that were added and not already present.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public List<ProtoId<RadioChannelPrototype>> AddedTransmitters = new();
+    public List<ProtoId<RadioChannelPrototype>> AddedTransmitterChannels = new();
+
+    [DataField, AutoNetworkedField]
+    public bool AddedReceiver;
+
+    [DataField, AutoNetworkedField]
+    public bool AddedActive;
+
+    [DataField, AutoNetworkedField]
+    public bool AddedTransmitter;
+    // BW end
 }

@@ -16,15 +16,66 @@ public sealed partial class TagMutationSystem : EntitySystem
         SubscribeLocalEvent<TagMutationComponent, MutationRemovedEvent>(OnRemoved);
     }
 
+    // BW start
     private void OnAdded(Entity<TagMutationComponent> ent, ref MutationAddedEvent args)
     {
-        _tag.AddTags(ent, ent.Comp.Added);
-        _tag.RemoveTags(ent, ent.Comp.Removed);
+        var target = args.Target.Owner;
+        ent.Comp.ActuallyAdded.Clear();
+        ent.Comp.ActuallyRemoved.Clear();
+
+        foreach (var tag in ent.Comp.Added)
+        {
+            if (!_tag.HasTag(target, tag))
+            {
+                if (_tag.AddTag(target, tag))
+                    ent.Comp.ActuallyAdded.Add(tag);
+            }
+        }
+
+        foreach (var tag in ent.Comp.Removed)
+        {
+            if (_tag.HasTag(target, tag))
+            {
+                if (_tag.RemoveTag(target, tag))
+                    ent.Comp.ActuallyRemoved.Add(tag);
+            }
+        }
+
+        Dirty(ent);
     }
 
     private void OnRemoved(Entity<TagMutationComponent> ent, ref MutationRemovedEvent args)
     {
-        _tag.AddTags(ent, ent.Comp.Removed);
-        _tag.RemoveTags(ent, ent.Comp.Added);
+        var target = args.Target.Owner;
+
+        foreach (var tag in ent.Comp.ActuallyRemoved)
+        {
+            _tag.AddTag(target, tag);
+        }
+
+        foreach (var tag in ent.Comp.ActuallyAdded)
+        {
+            var neededByOther = false;
+            foreach (var otherMutation in args.Target.Comp.Mutations.Values)
+            {
+                if (otherMutation == ent.Owner || TerminatingOrDeleted(otherMutation))
+                    continue;
+
+                if (TryComp<TagMutationComponent>(otherMutation, out var otherComp) &&
+                    otherComp.Added.Contains(tag))
+                {
+                    neededByOther = true;
+                    break;
+                }
+            }
+
+            if (!neededByOther)
+                _tag.RemoveTag(target, tag);
+        }
+
+        ent.Comp.ActuallyAdded.Clear();
+        ent.Comp.ActuallyRemoved.Clear();
+        Dirty(ent);
     }
+    // BW end
 }

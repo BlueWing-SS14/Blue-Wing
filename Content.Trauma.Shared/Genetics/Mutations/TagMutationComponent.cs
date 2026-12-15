@@ -7,7 +7,8 @@ namespace Content.Trauma.Shared.Genetics.Mutations;
 /// <summary>
 /// Adds or removes tags to the target mob.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+// BW start
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class TagMutationComponent : Component
 {
     [DataField]
@@ -15,4 +16,11 @@ public sealed partial class TagMutationComponent : Component
 
     [DataField]
     public List<ProtoId<TagPrototype>> Removed = new();
+
+    [DataField, AutoNetworkedField]
+    public List<ProtoId<TagPrototype>> ActuallyAdded = new();
+
+    [DataField, AutoNetworkedField]
+    public List<ProtoId<TagPrototype>> ActuallyRemoved = new();
 }
+// BW end
