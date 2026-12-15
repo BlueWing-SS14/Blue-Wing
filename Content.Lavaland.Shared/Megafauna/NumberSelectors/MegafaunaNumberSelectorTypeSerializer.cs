@@ -18,11 +18,11 @@ public sealed class MegafaunaNumberSelectorTypeSerializer :
         ISerializationContext? context = null)
     {
         // ConstantMegafaunaNumberSelector validation
-        if (float.TryParse(node.Value, out _))
+        if (TryParseNumber(node.Value, out _))
             return new ValidatedValueNode(node);
 
         // RangeMegafaunaNumberSelector validation
-        if (VectorSerializerUtility.TryParseArgs(node.Value, 2, out _))
+        if (TryParseRange(node.Value, out _))
         {
             return new ValidatedValueNode(node);
         }
@@ -37,18 +37,28 @@ public sealed class MegafaunaNumberSelectorTypeSerializer :
         ISerializationContext? context = null,
         ISerializationManager.InstantiationDelegate<MegafaunaNumberSelector>? instanceProvider = null)
     {
-        var type = typeof(MegafaunaNumberSelector);
-
-        if (float.TryParse(node.Value, CultureInfo.InvariantCulture, out var result))
+        if (TryParseNumber(node.Value, out var result))
             return new MegafaunaConstantNumberSelector(result);
 
-        if (VectorSerializerUtility.TryParseArgs(node.Value, 2, out var args))
-        {
-            var x = float.Parse(args[0], CultureInfo.InvariantCulture);
-            var y = float.Parse(args[1], CultureInfo.InvariantCulture);
-            return new MegafaunaRangeNumberSelector(new Vector2(x, y));
-        }
+        if (TryParseRange(node.Value, out var range))
+            return new MegafaunaRangeNumberSelector(range);
 
         throw new InvalidOperationException($"Cannot parse MegafaunaNumberSelector from value: {node.Value}");
+    }
+
+    // A comma separates range bounds; it must not be accepted as a thousands separator.
+    private static bool TryParseNumber(string value, out float number)
+        => float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+
+    private static bool TryParseRange(string value, out Vector2 range)
+    {
+        range = default;
+        if (!VectorSerializerUtility.TryParseArgs(value, 2, out var args)
+            || !TryParseNumber(args[0], out var min)
+            || !TryParseNumber(args[1], out var max))
+            return false;
+
+        range = new Vector2(min, max);
+        return true;
     }
 }

@@ -114,7 +114,7 @@ entity-effect-guidebook-status-effect-old =
         [update]{ $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } сбивание с ног минимум на { NATURALFIXED($time, 3) } { $time ->
+            } { $key } минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -122,7 +122,7 @@ entity-effect-guidebook-status-effect-old =
         [add]   { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } { $key } минимум на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -130,7 +130,7 @@ entity-effect-guidebook-status-effect-old =
         [set]  { $chance ->
                 [1] Вызывает
                 *[other] вызвать
-            } { LOC($key) } на { NATURALFIXED($time, 3) } { $time ->
+            } { $key } на { NATURALFIXED($time, 3) } { $time ->
                 [one] секунду
                 [few] секунды
                 *[other] секунд
@@ -142,7 +142,7 @@ entity-effect-guidebook-status-effect-old =
                 [one] секунду
                 [few] секунды
                 *[other] секунд
-            } { LOC($key) }
+            } { $key }
     }
 
 entity-effect-guidebook-status-effect =
