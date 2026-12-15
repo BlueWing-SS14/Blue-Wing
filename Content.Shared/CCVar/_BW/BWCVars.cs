@@ -10,4 +10,10 @@ public sealed class BWCVars
     /// </summary>
     public static readonly CVarDef<float> VisionDarknessScale =
         CVarDef.Create("trauma.vision_darkness_scale", 0.25f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> GraphicsSunShadows =
+        CVarDef.Create("graphics.sun_shadows", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> GraphicsDecals =
+        CVarDef.Create("graphics.decals", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

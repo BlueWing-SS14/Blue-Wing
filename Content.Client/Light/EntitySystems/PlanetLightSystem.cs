@@ -34,6 +34,8 @@ public sealed partial class PlanetLightSystem : EntitySystem
     }
 
     private bool _ambientOcclusion;
+    private LightBlurOverlay? _lightBlurOverlay; // BW: store overlays for disposal
+    private SunShadowOverlay? _sunShadowOverlay;
 
     public override void Initialize()
     {
@@ -49,8 +51,12 @@ public sealed partial class PlanetLightSystem : EntitySystem
         _overlayMan.AddOverlay(new BeforeLightTargetOverlay());
         _overlayMan.AddOverlay(new RoofOverlay(EntityManager));
         _overlayMan.AddOverlay(new TileEmissionOverlay(EntityManager));
-        _overlayMan.AddOverlay(new LightBlurOverlay());
-        _overlayMan.AddOverlay(new SunShadowOverlay());
+        // BW start: track overlays for disposal
+        _lightBlurOverlay = new LightBlurOverlay();
+        _sunShadowOverlay = new SunShadowOverlay();
+        _overlayMan.AddOverlay(_lightBlurOverlay);
+        _overlayMan.AddOverlay(_sunShadowOverlay);
+        // BW end
         _overlayMan.AddOverlay(new AfterLightTargetOverlay());
     }
 
@@ -69,5 +75,11 @@ public sealed partial class PlanetLightSystem : EntitySystem
         _overlayMan.RemoveOverlay<SunShadowOverlay>();
         _overlayMan.RemoveOverlay<AfterLightTargetOverlay>();
         _overlayMan.RemoveOverlay<AmbientOcclusionOverlay>();
+        // BW start: dispose overlays on shutdown
+        _lightBlurOverlay?.Dispose();
+        _lightBlurOverlay = null;
+        _sunShadowOverlay?.Dispose();
+        _sunShadowOverlay = null;
+        // BW end
     }
 }
