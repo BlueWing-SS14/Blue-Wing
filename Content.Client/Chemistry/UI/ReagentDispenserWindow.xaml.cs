@@ -71,7 +71,13 @@ namespace Content.Client.Chemistry.UI
             ClearButton.Disabled = castState.OutputContainer is null;
             EjectButton.Disabled = castState.OutputContainer is null;
 
-            AmountGrid.Selected = ((int)castState.SelectedDispenseAmount).ToString();
+            // BW start: map U1000 back to MAX button
+            AmountGrid.Selected = castState.SelectedDispenseAmount switch
+            {
+                ReagentDispenserDispenseAmount.U1000 => "MAX",
+                _ => ((int)castState.SelectedDispenseAmount).ToString(),
+            };
+            // BW end
         }
 
         /// <summary>

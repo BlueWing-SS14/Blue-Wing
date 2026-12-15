@@ -114,9 +114,12 @@ namespace Content.Shared.Chemistry
         U10 = 10,
         U15 = 15,
         U20 = 20,
+        U25 = 25, // BW: extra dispense amount
         U30 = 30,
         U40 = 40,
+        U50 = 50, // BW: extra dispense amount
         U60 = 60,
+        U100 = 100, // BW: extra dispense amount
         U120 = 120,
         All,
     }
