@@ -12,6 +12,12 @@ namespace Content.Client.Lobby.UI
     {
         [Dependency] private IClientConsoleHost _consoleHost = default!;
 
+        // BW start: auto-collapse state
+        private const float MinCharacterSetupWidth = 600f;
+        private const float LayoutHorizontalOverhead = 30f;
+        private float _lastRightPanelWidth;
+        private bool _manuallyCollapsed;
+        // BW end
         public LobbyGui()
         {
             RobustXamlLoader.Load(this);
@@ -24,8 +30,18 @@ namespace Content.Client.Lobby.UI
             LeaveButton.OnPressed += _ => _consoleHost.ExecuteCommand("disconnect");
             OptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
 
-            CollapseButton.OnPressed += _ => TogglePanel(false);
-            ExpandButton.OnPressed += _ => TogglePanel(true);
+            // BW start: remember manual panel toggles
+            CollapseButton.OnPressed += _ =>
+            {
+                _manuallyCollapsed = true;
+                TogglePanel(false);
+            };
+            ExpandButton.OnPressed += _ =>
+            {
+                _manuallyCollapsed = false;
+                TogglePanel(true);
+            };
+            // BW end
         }
 
         public void SwitchState(LobbyGuiState state)
@@ -37,24 +53,65 @@ namespace Content.Client.Lobby.UI
             {
                 case LobbyGuiState.Default:
                     DefaultState.Visible = true;
-                    RightSide.Visible = true;
+                    // BW start: restore the right panel
+                    _manuallyCollapsed = false;
+                    TogglePanel(true);
+                    // BW end
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
 
-                    var actualWidth = (float) UserInterfaceManager.RootControl.PixelWidth;
-                    var setupWidth = (float) LeftSide.PixelWidth;
-
-                    if (1 - (setupWidth / actualWidth) > 0.30)
-                    {
-                        RightSide.Visible = false;
-                    }
-
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
+                    UpdateRightPanelForSetup(); // BW: auto-collapse right panel
 
                     break;
             }
         }
+
+        // BW start: auto-collapse on resize
+        protected override void Resized()
+        {
+            base.Resized();
+
+            if (RightSide.Visible && RightSide.Width > 0)
+                _lastRightPanelWidth = RightSide.Width;
+
+            if (CharacterSetupState.Visible)
+                UpdateRightPanelForSetup();
+        }
+
+        private void UpdateRightPanelForSetup()
+        {
+            if (!CanFitRightPanel())
+            {
+                if (RightSide.Visible || !ExpandPanel.Visible)
+                    TogglePanel(false);
+            }
+            else if (!_manuallyCollapsed && (!RightSide.Visible || ExpandPanel.Visible))
+            {
+                TogglePanel(true);
+            }
+        }
+
+        private bool CanFitRightPanel()
+        {
+            var totalWidth = Width > 0 ? Width : UserInterfaceManager.RootControl.Width;
+            if (totalWidth <= 0)
+                return true;
+
+            if (RightSide.Visible && RightSide.Width > 0)
+                _lastRightPanelWidth = RightSide.Width;
+
+            var rightWidth = !float.IsNaN(RightSide.SetWidth)
+                ? RightSide.SetWidth
+                : RightSide.DesiredSize.X > 0
+                    ? RightSide.DesiredSize.X
+                    : _lastRightPanelWidth;
+
+            var requiredSetupWidth = MathF.Max(MinCharacterSetupWidth, CharacterSetupState.DesiredSize.X);
+            return totalWidth - rightWidth - LayoutHorizontalOverhead >= requiredSetupWidth;
+        }
+        // BW end
 
         private void TogglePanel(bool value)
         {
