@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using System.Linq;
 using Content.Medical.Common.Targeting;
+using Robust.Client.ResourceManagement;
 
 namespace Content.Medical.Client.UserInterface.Systems.Targeting.Widgets;
 
@@ -9,6 +9,7 @@ namespace Content.Medical.Client.UserInterface.Systems.Targeting.Widgets;
 public sealed partial class TargetingControl : UIWidget
 {
     private readonly Dictionary<TargetBodyPart, TextureButton> _bodyPartControls;
+    private readonly DollOverlay _overlay; // BW: doll overlay
 
     public event Action<TargetBodyPart>? OnSetTarget;
 
@@ -32,23 +33,111 @@ public sealed partial class TargetingControl : UIWidget
             { TargetBodyPart.RightFoot, RightFootButton },
         };
 
+        // BW start
+        var resCache = IoCManager.Resolve<IResourceCache>();
+        _overlay = new DollOverlay(_bodyPartControls, resCache);
+        TargetDoll.AddChild(_overlay);
+        TargetDoll.Texture = Theme.ResolveTexture("target_doll");
+
         foreach (var bodyPartButton in _bodyPartControls)
         {
             bodyPartButton.Value.MouseFilter = MouseFilterMode.Stop;
             bodyPartButton.Value.OnPressed += _ => OnSetTarget?.Invoke(bodyPartButton.Key);
-
-            TargetDoll.Texture = Theme.ResolveTexture("target_doll");
         }
+        // BW end
     }
 
     public void SetBodyPartsVisible(TargetBodyPart bodyPart)
     {
-        foreach (var bodyPartButton in _bodyPartControls)
-            bodyPartButton.Value.Children.First().Visible = bodyPartButton.Key == bodyPart;
+        _overlay.ActivePart = bodyPart; // BW: active body part
     }
 
     protected override void OnThemeUpdated() => TargetDoll.Texture = Theme.ResolveTexture("target_doll");
 
     public void SetTargetDollVisible(bool visible) => Visible = visible;
 
+    // BW start
+    private sealed class DollOverlay : Control
+    {
+        private const string DollPath = "/Textures/_Shitmed/Interface/Targeting/Doll/";
+        private const float ReferenceDollSize = 32f;
+
+        private readonly Dictionary<TargetBodyPart, TextureButton> _buttons;
+        private readonly Dictionary<TargetBodyPart, PartRenderInfo> _parts;
+
+        public TargetBodyPart ActivePart { get; set; }
+
+        public DollOverlay(
+            Dictionary<TargetBodyPart, TextureButton> buttons,
+            IResourceCache resCache)
+        {
+            _buttons = buttons;
+            MouseFilter = MouseFilterMode.Ignore;
+
+            _parts = new Dictionary<TargetBodyPart, PartRenderInfo>
+            {
+                { TargetBodyPart.Head, LoadPart(resCache, "head", new UIBox2(11, 3, 20, 10), new UIBox2(10, 2, 21, 11)) },
+                { TargetBodyPart.Chest, LoadPart(resCache, "torso", new UIBox2(11, 10, 20, 20), new UIBox2(10, 9, 21, 21)) },
+                { TargetBodyPart.Groin, LoadPart(resCache, "groin", new UIBox2(11, 20, 20, 24), new UIBox2(10, 19, 21, 25)) },
+                { TargetBodyPart.RightArm, LoadPart(resCache, "rightarm", new UIBox2(7, 11, 11, 19), new UIBox2(6, 10, 12, 20)) },
+                { TargetBodyPart.RightHand, LoadPart(resCache, "righthand", new UIBox2(7, 18, 11, 22), new UIBox2(6, 17, 12, 23)) },
+                { TargetBodyPart.LeftArm, LoadPart(resCache, "leftarm", new UIBox2(20, 11, 24, 19), new UIBox2(19, 10, 25, 20)) },
+                { TargetBodyPart.LeftHand, LoadPart(resCache, "lefthand", new UIBox2(20, 18, 24, 22), new UIBox2(19, 17, 25, 23)) },
+                { TargetBodyPart.RightLeg, LoadPart(resCache, "rightleg", new UIBox2(11, 20, 15, 29), new UIBox2(10, 19, 16, 30)) },
+                { TargetBodyPart.RightFoot, LoadPart(resCache, "rightfoot", new UIBox2(9, 29, 15, 32), new UIBox2(8, 28, 16, 32)) },
+                { TargetBodyPart.LeftLeg, LoadPart(resCache, "leftleg", new UIBox2(16, 20, 20, 29), new UIBox2(15, 19, 21, 30)) },
+                { TargetBodyPart.LeftFoot, LoadPart(resCache, "leftfoot", new UIBox2(16, 29, 22, 32), new UIBox2(15, 28, 23, 32)) },
+            };
+        }
+
+        private static PartRenderInfo LoadPart(IResourceCache resCache, string name, UIBox2 activeRect, UIBox2 hoverRect)
+        {
+            return new PartRenderInfo(
+                resCache.GetResource<TextureResource>($"{DollPath}{name}.png").Texture,
+                resCache.GetResource<TextureResource>($"{DollPath}{name}_hover.png").Texture,
+                activeRect,
+                hoverRect);
+        }
+
+        protected override void Draw(DrawingHandleScreen handle)
+        {
+            base.Draw(handle);
+
+            var scaleX = PixelSize.X / ReferenceDollSize;
+            var scaleY = PixelSize.Y / ReferenceDollSize;
+
+            if (_parts.TryGetValue(ActivePart, out var active))
+                DrawTexelRect(handle, active.ActiveTexture, active.ActiveRect, scaleX, scaleY);
+
+            foreach (var (part, button) in _buttons)
+            {
+                if (!button.IsHovered || !_parts.TryGetValue(part, out var hovered))
+                    continue;
+
+                DrawTexelRect(handle, hovered.HoverTexture, hovered.HoverRect, scaleX, scaleY);
+                break;
+            }
+        }
+
+        private static void DrawTexelRect(
+            DrawingHandleScreen handle,
+            Texture texture,
+            UIBox2 texelRect,
+            float scaleX,
+            float scaleY)
+        {
+            handle.DrawTextureRect(texture, new UIBox2(
+                texelRect.Left * scaleX,
+                texelRect.Top * scaleY,
+                texelRect.Right * scaleX,
+                texelRect.Bottom * scaleY));
+        }
+
+        private readonly record struct PartRenderInfo(
+            Texture ActiveTexture,
+            Texture HoverTexture,
+            UIBox2 ActiveRect,
+            UIBox2 HoverRect);
+    }
+    // BW end
 }
