@@ -91,6 +91,7 @@ namespace Content.Client.Options.UI.Tabs
             NetPvsEntrySlider.Value = CVars.NetPVSEntityEnterBudget.DefaultValue;
             NetPvsLeaveSlider.Value = CVars.NetPVSEntityExitBudget.DefaultValue;
             NetInterpRatioSlider.Value = CVars.NetBufferSize.DefaultValue + _stateMan.MinBufferSize;
+            NetPredictCheckbox.Pressed = CVars.NetPredict.DefaultValue; // BW: reset NetPredict
 
             UpdateChanges();
         }
@@ -124,8 +125,28 @@ namespace Content.Client.Options.UI.Tabs
             NetPvsEntryLabel.Text = NetPvsEntrySlider.Value.ToString(CultureInfo.InvariantCulture);
             NetPvsLeaveLabel.Text = NetPvsLeaveSlider.Value.ToString(CultureInfo.InvariantCulture);
 
-            // TODO disable / grey-out the predict and interp sliders if prediction is disabled.
-            // Currently no option to do this, but should be added to the slider control in general
+            // BW start
+            var isEverythingDefault =
+                (int) NetInterpRatioSlider.Value == CVars.NetBufferSize.DefaultValue + _stateMan.MinBufferSize &&
+                (int) NetPredictTickBiasSlider.Value == CVars.NetPredictTickBias.DefaultValue &&
+                NetPredictCheckbox.Pressed == CVars.NetPredict.DefaultValue &&
+                (int) NetPvsSpawnSlider.Value == CVars.NetPVSEntityBudget.DefaultValue &&
+                (int) NetPvsEntrySlider.Value == CVars.NetPVSEntityEnterBudget.DefaultValue &&
+                (int) NetPvsLeaveSlider.Value == CVars.NetPVSEntityExitBudget.DefaultValue;
+
+            DefaultButton.Disabled = isEverythingDefault;
+
+            var predictDisabled = !NetPredictCheckbox.Pressed;
+            SetSliderRowDisabled(NetInterpRatioRow, NetInterpRatioSlider, predictDisabled);
+            SetSliderRowDisabled(NetPredictTickBiasRow, NetPredictTickBiasSlider, predictDisabled);
         }
+
+        private static void SetSliderRowDisabled(BoxContainer row, Slider slider, bool disabled)
+        {
+            slider.Disabled = disabled;
+            slider.DefaultCursorShape = disabled ? CursorShape.Arrow : CursorShape.Pointer;
+            row.Modulate = disabled ? new Color(1f, 1f, 1f, 0.5f) : Color.White;
+        }
+        // BW end
     }
 }

@@ -53,6 +53,8 @@ public sealed partial class OptionsTabControlRow : Control
 
     private ValueList<BaseOption> _options;
 
+    public event Action? OnStateChanged; // BW: notify tabs on load/reset/change
+
     public OptionsTabControlRow()
     {
         RobustXamlLoader.Load(this);
@@ -217,6 +219,7 @@ public sealed partial class OptionsTabControlRow : Control
         DefaultButton.Disabled = !anyModifiedFromDefault;
         ApplyButton.Disabled = !anyModified;
         ResetButton.Disabled = !anyModified;
+        OnStateChanged?.Invoke(); // BW: notify tabs on load/reset/change
     }
 
     private void ApplyButtonPressed(BaseButton.ButtonEventArgs obj)

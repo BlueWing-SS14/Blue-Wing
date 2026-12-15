@@ -44,7 +44,9 @@
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="EnableColorNameCheckBox" Text="{Loc 'ui-options-enable-color-name'}" />
                 <CheckBox Name="ColorblindFriendlyCheckBox" Text="{Loc 'ui-options-colorblind-friendly'}" />
-                <ui:OptionSlider Name="ScreenShakeIntensitySlider" Title="{Loc 'ui-options-screen-shake-intensity'}" />
+                <ui:OptionSlider Name="ScreenShakeIntensitySlider"
+                                 Title="{Loc 'ui-options-screen-shake-intensity'}"
+                                 ToolTip="{Loc 'ui-options-screen-shake-intensity-tooltip'}" /> <!-- BW: tooltip -->
                 <ui:OptionSlider Name="ChatWindowOpacitySlider" Title="{Loc 'ui-options-chat-window-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleSpeakerOpacitySlider" Title="{Loc 'ui-options-speech-bubble-speaker-opacity'}" />
@@ -54,8 +56,14 @@
                 <CheckBox Name="HighlightSoundCheckBox" Text="{Loc 'ui-options-highlight-sound'}" />
                 <CheckBox Name="SkillPopupsCheckBox" Text="{Loc 'ui-options-show-skill-popups'}" />
                 <CheckBox Name="MovieCreditsCheckBox" Text="{Loc 'round-end-credits-trauma-show-credits'}" />
-                <ui:OptionSlider Name="VisionGrainScaleSlider" Title="Vision cone grainyness"/>
-                <ui:OptionSlider Name="VisionDarknessScaleSlider" Title="{Loc 'ui-options-vision-darkness-scale'}" /> <!-- BW: vision cone darkness scale -->
+                <!-- BW start: vision tooltips -->
+                <ui:OptionSlider Name="VisionGrainScaleSlider"
+                                 Title="{Loc 'ui-options-vision-grain-scale'}"
+                                 ToolTip="{Loc 'ui-options-vision-grain-scale-tooltip'}" />
+                <ui:OptionSlider Name="VisionDarknessScaleSlider"
+                                 Title="{Loc 'ui-options-vision-darkness-scale'}"
+                                 ToolTip="{Loc 'ui-options-vision-darkness-scale-tooltip'}" />
+                <!-- BW end -->
                 <!-- </Trauma> -->
                 <ui:OptionColorSlider Name="HighlightsColorSlider"
                     Title="{Loc 'ui-options-highlights-color'}"

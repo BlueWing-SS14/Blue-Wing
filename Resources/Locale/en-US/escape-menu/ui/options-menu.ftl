@@ -407,3 +407,12 @@ ui-options-admin-overlay-ghost-hide-distance = Ghost overlay hide range from mou
 
 ui-options-admin-strip-overlay-title = Strip Overlay
 ui-options-admin-strip-overlay-setting = Show strip overlay by default
+
+ui-options-screen-shake-intensity-tooltip = Scales general camera shake intensity (0% disables it).
+ui-options-lighting-tooltip = Controls lighting resolution and soft shadows. Lowering this improves performance on low-end GPUs.
+ui-options-particles-tooltip = Controls particle density for smoke, sparks, and explosions. Lowering this reduces FPS drops during fires and explosions.
+ui-options-vp-low-res-tooltip = Renders the game viewport at a lower internal resolution, significantly improving FPS on weak GPUs.
+ui-options-parallax-low-quality-tooltip = Uses simplified parallax layers to reduce GPU usage.
+ui-options-ambient-occlusion-tooltip = Adds soft contact shadows near walls and objects. Disabling improves FPS.
+ui-options-mute-unfocused-tooltip = Automatically mutes game audio when the window is minimized or in the background.
+ui-options-audio-hrtf-tooltip = Uses Head-Related Transfer Function for more realistic 3D directional audio on headphones.

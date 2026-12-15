@@ -20,8 +20,14 @@
                 <CheckBox Name="FancyNameBackgroundsCheckBox" Text="{Loc 'ui-options-fancy-name-background'}" />
                 <!-- <Trauma> -->
                 <CheckBox Name="LogInChatCheckBox" Text="{Loc 'ui-options-log-in-chat'}" />
-                <CheckBox Name="CoalesceIdenticalMessagesCheckBox" Text="{Loc 'ui-options-coalesce-identical-messages'}" />
-                <CheckBox Name="DetailedExamineCheckBox" Text="{Loc 'ui-options-detailed-examine'}" />
+                <!-- BW start: misc tooltips -->
+                <CheckBox Name="CoalesceIdenticalMessagesCheckBox"
+                          Text="{Loc 'ui-options-coalesce-identical-messages'}"
+                          ToolTip="{Loc 'ui-options-coalesce-identical-messages-tooltip'}" />
+                <CheckBox Name="DetailedExamineCheckBox"
+                          Text="{Loc 'ui-options-detailed-examine'}"
+                          ToolTip="{Loc 'ui-options-detailed-examine-tooltip'}" />
+                <!-- BW end -->
                 <!-- <.Trauma> -->
                 <CheckBox Name="ChatFollowButton" Text="{Loc 'ui-options-chat-follow-button'}" />
                 <Label Text="{Loc 'ui-options-general-cursor'}"

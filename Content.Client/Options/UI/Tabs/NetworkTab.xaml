@@ -19,8 +19,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
                 <CheckBox Name="NetPredictCheckbox" Text="{Loc 'ui-options-net-predict'}" />
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-interp-ratio'}" />
+            <!-- BW start -->
+            <BoxContainer Name="NetInterpRatioRow" Orientation="Horizontal" Margin="4 10 4 0">
+                <Label Text="{Loc 'ui-options-net-interp-ratio'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-interp-ratio-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetInterpRatioSlider"
                             ToolTip="{Loc 'ui-options-net-interp-ratio-tooltip'}"
@@ -32,8 +35,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetInterpRatioLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-predict-tick-bias'}" />
+            <!-- BW end -->
+            <!-- BW start: tick bias tooltip -->
+            <BoxContainer Name="NetPredictTickBiasRow" Orientation="Horizontal" Margin="4 10 4 0">
+                <Label Text="{Loc 'ui-options-net-predict-tick-bias'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-predict-tick-bias-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPredictTickBiasSlider"
                             ToolTip="{Loc 'ui-options-net-predict-tick-bias-tooltip'}"
@@ -46,8 +53,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetPredictTickBiasLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
+            <!-- BW end -->
+            <!-- BW start: pvs spawn tooltip -->
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-pvs-spawn'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-spawn'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-spawn-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsSpawnSlider"
                             ToolTip="{Loc 'ui-options-net-pvs-spawn-tooltip'}"
@@ -60,8 +71,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetPvsSpawnLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
+            <!-- BW end -->
+            <!-- BW start: pvs entry tooltip -->
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 0">
-                <Label Text="{Loc 'ui-options-net-pvs-entry'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-entry'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-entry-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsEntrySlider"
                             ToolTip="{Loc 'ui-options-net-pvs-entry-tooltip'}"
@@ -74,8 +89,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetPvsEntryLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
+            <!-- BW end -->
+            <!-- BW start: pvs leave tooltip -->
             <BoxContainer Orientation="Horizontal" Margin="4 10 4 10">
-                <Label Text="{Loc 'ui-options-net-pvs-leave'}" />
+                <Label Text="{Loc 'ui-options-net-pvs-leave'}"
+                       MouseFilter="Pass"
+                       ToolTip="{Loc 'ui-options-net-pvs-leave-tooltip'}" />
                 <Control MinSize="8 0" />
                 <Slider Name="NetPvsLeaveSlider"
                             ToolTip="{Loc 'ui-options-net-pvs-leave-tooltip'}"
@@ -88,6 +107,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Label Name="NetPvsLeaveLabel" MinSize="48 0" Align="Right" />
                 <Control MinSize="4 0"/>
             </BoxContainer>
+            <!-- BW end -->
         </BoxContainer>
         <controls:StripeBack HasBottomEdge="False" HasMargins="False">
             <BoxContainer Orientation="Horizontal"

@@ -452,3 +452,12 @@ ui-options-admin-overlay-ghost-hide-distance = Расстояние от кур�
 
 ui-options-admin-strip-overlay-title = Оверлей обыска
 ui-options-admin-strip-overlay-setting = Показывать админ-вид обыска по умолчанию
+
+ui-options-screen-shake-intensity-tooltip = Масштабирует общую силу тряски экрана (0% отключает эффект).
+ui-options-lighting-tooltip = Управляет разрешением освещения и мягкими тенями. Снижение повышает FPS на слабых видеокартах.
+ui-options-particles-tooltip = Управляет плотностью частиц дыма, искр и взрывов. Снижение уменьшает просадки FPS при пожарах и взрывах.
+ui-options-vp-low-res-tooltip = Отрисовывает игровой экран в пониженном внутреннем разрешении, заметно повышая FPS на слабых видеокартах.
+ui-options-parallax-low-quality-tooltip = Использует упрощённые слои параллакса для снижения нагрузки на видеокарту.
+ui-options-ambient-occlusion-tooltip = Добавляет мягкие контактные тени у стен и объектов. Отключение повышает FPS.
+ui-options-mute-unfocused-tooltip = Автоматически отключает звук игры, когда окно свёрнуто или неактивно.
+ui-options-audio-hrtf-tooltip = Использует HRTF для более реалистичного 3D-позиционирования звука в наушниках.

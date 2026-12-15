@@ -30,3 +30,6 @@ ui-options-admin-notifications-title = Уведомления администр
 ui-options-admin-notifications-volume = Громкость уведомлений администрации
 
 ui-options-admin-overlay-antag-format-off = Не показывать статус и тип антагониста
+
+ui-options-coalesce-identical-messages-tooltip = Объединяет повторяющиеся одинаковые сообщения в чате с отображением счётчика.
+ui-options-detailed-examine-tooltip = Показывает дополнительную подробную информацию при осмотре объектов.

@@ -38,11 +38,23 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
                 <!-- Quality -->
                 <Label Text="{Loc 'ui-options-quality-label'}" StyleClasses="LabelKeyText"/>
-                <ui:OptionDropDown Name="DropDownLightingQuality" Title="{Loc 'ui-options-lighting-label'}" />
-                <ui:OptionDropDown Name="DropDownParticleQuality" Title="{Loc 'ui-options-particles-label'}" /> <!-- Starfall: Particles -->
-                <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
-                <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
-                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+                <!-- BW start: quality option tooltips -->
+                <ui:OptionDropDown Name="DropDownLightingQuality"
+                                   Title="{Loc 'ui-options-lighting-label'}"
+                                   ToolTip="{Loc 'ui-options-lighting-tooltip'}" />
+                <ui:OptionDropDown Name="DropDownParticleQuality"
+                                   Title="{Loc 'ui-options-particles-label'}"
+                                   ToolTip="{Loc 'ui-options-particles-tooltip'}" /> <!-- Starfall: Particles -->
+                <CheckBox Name="ViewportLowResCheckBox"
+                          Text="{Loc 'ui-options-vp-low-res'}"
+                          ToolTip="{Loc 'ui-options-vp-low-res-tooltip'}" />
+                <CheckBox Name="ParallaxLowQualityCheckBox"
+                          Text="{Loc 'ui-options-parallax-low-quality'}"
+                          ToolTip="{Loc 'ui-options-parallax-low-quality-tooltip'}" />
+                <CheckBox Name="AmbientOcclusionCheckBox"
+                          Text="{Loc 'ui-options-ambient-occlusion'}"
+                          ToolTip="{Loc 'ui-options-ambient-occlusion-tooltip'}" />
+                <!-- BW end -->
                 <ui:OptionSlider Name="SharpnessSlider" Title="{Loc 'ui-options-sharpness'}" />
 
                 <!-- Interface -->

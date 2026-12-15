@@ -18,4 +18,22 @@ public sealed partial class OptionDropDown : Control
         get => NameLabel.Text;
         set => NameLabel.Text = value;
     }
+
+    // BW start: forward tooltip to button
+    public new string? ToolTip
+    {
+        get => base.ToolTip;
+        set
+        {
+            base.ToolTip = value;
+            Button.ToolTip = value;
+        }
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        Button.ToolTip ??= base.ToolTip;
+    }
+    // BW end
 }

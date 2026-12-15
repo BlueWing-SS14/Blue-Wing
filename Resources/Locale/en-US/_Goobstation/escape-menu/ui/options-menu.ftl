@@ -20,3 +20,6 @@ ui-options-admin-notifications-title = Admin Notifications
 ui-options-admin-notifications-volume = Admin Notification Volume
 
 ui-options-admin-overlay-antag-format-off = Don't show antag status/roletype
+
+ui-options-coalesce-identical-messages-tooltip = Groups repeated identical chat messages together with a counter.
+ui-options-detailed-examine-tooltip = Shows additional detailed information when examining entities.

@@ -19,4 +19,7 @@ ui-options-function-rotate-mod = Rotate mod key (Mouse Wheel)
 
 ui-options-disable-radiation-static = Radiation noise
 ui-options-disable-radiation-static-tooltip = Removes the camera noise caused by radiation.
+ui-options-vision-grain-scale = Vision cone grainyness
 ui-options-vision-darkness-scale = Vision cone darkness
+ui-options-vision-grain-scale-tooltip = Adjusts film-grain intensity outside your character's field of view. Lowering to 0% disables the grain shader and improves FPS.
+ui-options-vision-darkness-scale-tooltip = Adjusts darkness intensity outside your character's field of view.

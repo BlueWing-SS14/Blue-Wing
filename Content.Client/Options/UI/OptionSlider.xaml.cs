@@ -19,4 +19,33 @@ public sealed partial class OptionSlider : Control
         get => NameLabel.Text;
         set => NameLabel.Text = value;
     }
+
+    // BW start
+    public new string? ToolTip
+    {
+        get => base.ToolTip;
+        set
+        {
+            base.ToolTip = value;
+            Slider.ToolTip = value;
+        }
+    }
+
+    public bool Disabled
+    {
+        get => Slider.Disabled;
+        set
+        {
+            Slider.Disabled = value;
+            Slider.DefaultCursorShape = value ? CursorShape.Arrow : CursorShape.Pointer;
+            Modulate = value ? new Color(1f, 1f, 1f, 0.5f) : Color.White;
+        }
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        Slider.ToolTip ??= base.ToolTip;
+    }
+    // BW end
 }

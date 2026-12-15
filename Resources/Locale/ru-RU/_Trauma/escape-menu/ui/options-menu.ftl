@@ -28,4 +28,7 @@ ui-options-disable-radiation-static = Радиационные помехи
 
 ui-options-disable-radiation-static-tooltip = Убирает помехи на экране при облучении.
 
+ui-options-vision-grain-scale = Зернистость конуса зрения
 ui-options-vision-darkness-scale = Затемнение вне поля зрения
+ui-options-vision-grain-scale-tooltip = Настраивает зернистость вне поля зрения персонажа. Значение 0% отключает шейдер зернистости и повышает FPS.
+ui-options-vision-darkness-scale-tooltip = Настраивает затемнение вне поля зрения персонажа.
