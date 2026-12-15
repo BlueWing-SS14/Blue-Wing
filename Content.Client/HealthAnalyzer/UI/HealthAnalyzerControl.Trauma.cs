@@ -160,6 +160,7 @@ public sealed partial class HealthAnalyzerControl
     public void PopulateBody(EntityUid target, ref HealthAnalyzerUiState state, bool bloodLevelLow = false)
     {
         var selectedPart = _entityManager.GetEntity(state.Part);
+        var originalTarget = target; // BW: mob identity
         if (selectedPart != null)
             target = selectedPart.Value;
         var isPart = selectedPart != null;
@@ -174,9 +175,9 @@ public sealed partial class HealthAnalyzerControl
         var damage = _damageable.GetAllDamage((target, damageable));
         DamageLabel.Text = damage.GetTotal().ToString();
 
-        var identity = Identity.Name(target, _entityManager);
+        var identity = Identity.Name(originalTarget, _entityManager); // BW: original target
         if (isPart)
-            PartNameLabel.Text = identity;
+            PartNameLabel.Text = Identity.Name(target, _entityManager);
 
         var damageSortedGroups = _damageable.GetDamagePerGroup((target, damageable))
             .OrderByDescending(damage => damage.Value)
@@ -186,7 +187,7 @@ public sealed partial class HealthAnalyzerControl
 
         DrawDiagnosticGroups(damageSortedGroups, damagePerType);
 
-        if (_entityManager.TryGetComponent<DiseaseCarrierComponent>(target, out var carrier))
+        if (_entityManager.TryGetComponent<DiseaseCarrierComponent>(originalTarget, out var carrier)) // BW: read diseases from mob, not selected part
         {
             DrawDiseases(carrier.Diseases.ContainedEntities);
         }
@@ -219,7 +220,7 @@ public sealed partial class HealthAnalyzerControl
             });
         }
 
-        foreach (var part in _body.GetOrgans<WoundableComponent>(target))
+        foreach (var part in _body.GetOrgans<WoundableComponent>(originalTarget)) // BW: GetOrgans requires BodyComponent on mob, not selected part
         {
             if (isPart && part.Owner != selectedPart)
                 continue;
