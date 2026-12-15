@@ -68,7 +68,6 @@ ent-WallSolidRust = { ent-WallSolid }
     .suffix = Ржавый
 ent-WallXenoborg = мехадермическая стена
     .desc = { ent-WallPlastitanium.desc }
-    .suffix = { ent-WallPlastitanium.suffix }
 ent-WallXenoborgDiagonal = мехадермическая стена
     .desc = { ent-WallPlastitaniumDiagonal.desc }
     .suffix = Диагональ

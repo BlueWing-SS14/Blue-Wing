@@ -1,2 +1,2 @@
 command-description-jobboard-completeJob =
-    Completes a given salvage job board job for the station.
+    Отмечает указанный заказ утилизаторов на станции как выполненный.

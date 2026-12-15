@@ -1,10 +1,10 @@
 command-description-clone-humanoidappearance =
-    Clones the humanoid appearance of provided entity to all input entities.
+    Копирует внешность указанного гуманоида всем переданным сущностям.
 command-description-clone-comps =
-    Clones all components from the provided entity to all input entities. Only works for supported components.
+    Копирует все поддерживаемые компоненты указанной сущности всем переданным сущностям.
 command-description-clone-equipment =
-    Clones the equipment from the provided entity to all input entities. Uses base prototypes, meaning changes to equipment won't persist to the cloned versions.
+    Копирует снаряжение указанной сущности всем переданным сущностям. Копии создаются по исходным прототипам предметов, поэтому сделанные после создания изменения теряются.
 command-description-clone-implants =
-    Clones the implants from the provided entity to all input entities. Uses base prototypes, meaning changes to implants won't persist to the cloned versions.
+    Копирует импланты указанной сущности всем переданным сущностям. Копии создаются по исходным прототипам имплантов, поэтому сделанные после создания изменения теряются.
 command-description-clone-storage =
-    Clones the storage from the provided entity to all input entities. Uses base prototypes, meaning changes to contents won't persist to the cloned versions.
+    Копирует содержимое хранилища указанной сущности всем переданным сущностям. Копии создаются по исходным прототипам предметов, поэтому сделанные после создания изменения теряются.

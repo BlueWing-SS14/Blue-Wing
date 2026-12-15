@@ -1,5 +1,5 @@
 ent-WardrobeBase = { ent-ClosetSteelBase }
-    .desc = Стандартное хранилище Nanotrasen для одежды и снаряжения.
+    .desc = Стандартное хранилище Нанотрейзен для одежды и снаряжения.
 ent-WardrobeBlue = синий гардероб
     .desc = Гардероб, наполненный стильной синей одеждой.
 ent-WardrobePink = розовый гардероб

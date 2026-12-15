@@ -55,7 +55,7 @@ entity-effect-guidebook-remove-marking = { $chance ->
 
 entity-effect-guidebook-speak = Вызывает невольную речь
 
-entity-effect-guidebook-scale-entity = Масштабирует размер цели на ({$x}, {y})
+entity-effect-guidebook-scale-entity = Меняет масштаб цели по осям X и Y с коэффициентами {$x} и {$y}
 
 entity-effect-guidebook-attack-self = {$chance ->
     [1] заставляет

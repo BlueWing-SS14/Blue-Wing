@@ -170,7 +170,7 @@ marking-HandTwistingLeftMoth-twisting = Витой шрам (левая кист
 
 marking-HandProstheticRightMoth = Протез (правая кисть)
 
-marking-HandProstheticRightMoth-prosthetic = Протез кисти (правая)
+marking-HandProstheticRightMoth-prosthetic = Протез (правая кисть)
 
 marking-HandTwistingRightMoth = Шрам (витой, правая кисть)
 
@@ -248,9 +248,9 @@ marking-MothFireflyOverlay-firefly1 = Светлячок (наложение)
 
 marking-MothGlasswing = Крылья (стеклянница, без открытых крыльев)
 
-marking-MothGlasswing-glasswing1 = Внешние
+marking-MothGlasswing-glasswing1 = Внешняя часть
 
-marking-MothGlasswing-glasswing2 = Внутренние
+marking-MothGlasswing-glasswing2 = Внутренняя часть
 
 marking-MothGlasswing-glasswing3 = Полоса
 

@@ -46,125 +46,125 @@ spy-department-6 = Сервис
 
 spy-department-7 = Снабжение
 
-spy-affected-1 = катастрофой
+spy-affected-1 = катастрофа
 
-spy-affected-2 = в огне
+spy-affected-2 = пожар
 
-spy-affected-3 = живым
+spy-affected-3 = выживание
 
-spy-affected-4 = провалом
+spy-affected-4 = провал
 
-spy-affected-5 = успехом
+spy-affected-5 = успех
 
-spy-affected-6 = лучше, чем ожидалось
+spy-affected-6 = результат выше ожиданий
 
-spy-affected-7 = взорванным
+spy-affected-7 = ущерб от взрыва
 
-spy-affected-8 = скучающим
+spy-affected-8 = скука
 
-spy-affected-9 = скучным
+spy-affected-9 = уныние
 
-spy-affected-10 = горящим
+spy-affected-10 = горение
 
-spy-affected-11 = занятым
+spy-affected-11 = занятость
 
-spy-affected-12 = чистым
+spy-affected-12 = чистота
 
-spy-affected-13 = растерянным
+spy-affected-13 = растерянность
 
-spy-affected-14 = запутанным
+spy-affected-14 = неразбериха
 
-spy-affected-15 = залитым кровью
+spy-affected-15 = всё в крови
 
-spy-affected-16 = проклятым
+spy-affected-16 = проклятие
 
-spy-affected-17 = мёртвым
+spy-affected-17 = гибель
 
-spy-affected-18 = грязным
+spy-affected-18 = грязь
 
-spy-affected-19 = нарушенным
+spy-affected-19 = нарушение работы
 
-spy-affected-20 = выведенным из строя
+spy-affected-20 = вывод из строя
 
-spy-affected-21 = снесённым
+spy-affected-21 = снос
 
-spy-affected-22 = уничтоженным
+spy-affected-22 = уничтожение
 
-spy-affected-23 = опустошённым
+spy-affected-23 = опустошение
 
-spy-affected-24 = охваченным пламенем
+spy-affected-24 = всё охвачено пламенем
 
-spy-affected-25 = взорванным
+spy-affected-25 = всё взорвано
 
-spy-affected-26 = взрывающимся
+spy-affected-26 = череда взрывов
 
-spy-affected-27 = свободным
+spy-affected-27 = свобода
 
-spy-affected-28 = разочарованным
+spy-affected-28 = разочарование
 
-spy-affected-29 = работающим
+spy-affected-29 = исправная работа
 
-spy-affected-30 = опасным
+spy-affected-30 = опасность
 
-spy-affected-31 = ужаснувшимся
+spy-affected-31 = ужас
 
-spy-affected-32 = ужасающим
+spy-affected-32 = внушает ужас
 
-spy-affected-33 = в хаосе
+spy-affected-33 = хаос
 
-spy-affected-34 = вдохновлённым
+spy-affected-34 = воодушевление
 
-spy-affected-35 = вдохновляющим
+spy-affected-35 = вдохновляет
 
-spy-affected-36 = целым
+spy-affected-36 = всё цело
 
-spy-affected-37 = запертым
+spy-affected-37 = изоляция
 
-spy-affected-38 = неработающим
+spy-affected-38 = неисправность
 
-spy-affected-39 = обращённым в пыль
+spy-affected-39 = ничего не осталось
 
-spy-affected-40 = оскорблённым
+spy-affected-40 = обида
 
-spy-affected-41 = в огне
+spy-affected-41 = всё в огне
 
-spy-affected-42 = оптимизированным
+spy-affected-42 = оптимизация
 
-spy-affected-43 = мирным
+spy-affected-43 = мир
 
-spy-affected-44 = мощным
+spy-affected-44 = могущество
 
-spy-affected-45 = тихим
+spy-affected-45 = тишина
 
-spy-affected-46 = разорённым
+spy-affected-46 = разорение
 
-spy-affected-47 = саботированным
+spy-affected-47 = саботаж
 
-spy-affected-48 = безопасным
+spy-affected-48 = безопасность
 
-spy-affected-49 = жутким
+spy-affected-49 = страх
 
-spy-affected-50 = возмущённым
+spy-affected-50 = возмущение
 
-spy-affected-51 = безмятежным
+spy-affected-51 = безмятежность
 
-spy-affected-52 = разбитым вдребезги
+spy-affected-52 = всё разбито вдребезги
 
-spy-affected-53 = ужасным
+spy-affected-53 = кошмар
 
-spy-affected-54 = спокойным
+spy-affected-54 = спокойствие
 
-spy-affected-55 = неузнаваемым
+spy-affected-55 = не узнать
 
-spy-affected-56 = изуродованным
+spy-affected-56 = следы вандализма
 
-spy-affected-57 = разгромленным
+spy-affected-57 = разгром
 
 spy-location-1 = атмосферика
 
 spy-location-2 = отбытие
 
-spy-location-3 = инженерная
+spy-location-3 = инженерный отсек
 
 spy-location-4 = генетика
 
@@ -244,7 +244,7 @@ spy-rivals-13 = оперативники
 
 spy-rivals-14 = грубияны
 
-spy-rivals-15 = разумные нечеловекоподобные
+spy-rivals-15 = разумные негуманоиды
 
 spy-rivals-16 = шпионы
 
@@ -284,7 +284,7 @@ spy-happenings-13 = сборка мехов
 
 spy-happenings-14 = горные работы
 
-spy-happenings-15 = необязательные операции
+spy-happenings-15 = необязательные хирургические операции
 
 spy-happenings-16 = общественные собрания
 

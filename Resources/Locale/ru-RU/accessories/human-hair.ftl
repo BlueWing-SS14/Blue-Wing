@@ -118,8 +118,8 @@ marking-HumanHairBusiness3-business3 = Деловая 3
 marking-HumanHairBusiness4 = Деловая 4
 marking-HumanHairBusiness4-business4 = Деловая 4
 
-marking-HumanHairBuzzcut = Баз кат
-marking-HumanHairBuzzcut-buzzcut = Баз кат
+marking-HumanHairBuzzcut = Под машинку
+marking-HumanHairBuzzcut-buzzcut = Под машинку
 
 marking-HumanHairCia = ЦРУ
 marking-HumanHairCia-cia = ЦРУ
@@ -142,8 +142,8 @@ marking-HumanHairClassicCornrows2-classiccornrows2 = Классическая К
 marking-HumanHairClassicFloorlengthBedhead = Классическая Небрежная (До пола)
 marking-HumanHairClassicFloorlengthBedhead-classicfloorlength_bedhead = Классическая Небрежная (До пола)
 
-marking-HumanHairClassicLong2 = Классическая Длинные волосы 2
-marking-HumanHairClassicLong2-classiclong2 = Классическая Длинные волосы 2
+marking-HumanHairClassicLong2 = Классические длинные волосы 2
+marking-HumanHairClassicLong2-classiclong2 = Классические длинные волосы 2
 
 marking-HumanHairClassicLong3 = Классическая Длинные волосы 3
 marking-HumanHairClassicLong3-classiclong3 = Классическая Длинные волосы 3
@@ -491,8 +491,8 @@ marking-HumanHairF-f = Короткая 7
 marking-HumanHairShorthairg = Короткая 8
 marking-HumanHairShorthairg-shorthairg = Короткая 8
 
-marking-HumanHair80s = Короткая (80-ые)
-marking-HumanHair80s-80s = Короткая (80-ые)
+marking-HumanHair80s = Короткая стрижка в стиле 80-х
+marking-HumanHair80s-80s = Короткая стрижка в стиле 80-х
 
 marking-HumanHairRosa = Короткая (Роза)
 marking-HumanHairRosa-rosa = Короткая (Роза)

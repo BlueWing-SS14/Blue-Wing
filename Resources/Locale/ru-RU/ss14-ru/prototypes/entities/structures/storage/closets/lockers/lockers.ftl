@@ -97,5 +97,5 @@ ent-LockerClown = шкаф клоуна
     .desc = { ent-LockerBase.desc }
 ent-LockerMime = шкаф мима
     .desc = { ent-LockerBase.desc }
-ent-LockerRepresentative = шкаф представителя Nanotrasen
+ent-LockerRepresentative = шкаф представителя Нанотрейзен
     .desc = { ent-LockerBase.desc }

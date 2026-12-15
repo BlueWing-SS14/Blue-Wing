@@ -324,13 +324,13 @@ ui-options-function-text-select-all = Выделить всё
 ui-options-function-text-copy = Копировать
 ui-options-function-text-cut = Вырезать
 ui-options-function-text-paste = Вставить
-ui-options-function-text-history-prev = Предыдущее с истории
-ui-options-function-text-history-next = Следующее с истории
-ui-options-function-text-release-focus = Release focus
-ui-options-function-text-scroll-to-bottom = Пролистать вниз
-ui-options-function-text-tab-complete = Tab completion
-ui-options-function-text-complete-next = Complete next
-ui-options-function-text-complete-prev = Complete previous
+ui-options-function-text-history-prev = Предыдущая запись в истории
+ui-options-function-text-history-next = Следующая запись в истории
+ui-options-function-text-release-focus = Выйти из поля ввода
+ui-options-function-text-scroll-to-bottom = Прокрутить до конца
+ui-options-function-text-tab-complete = Дополнить ввод
+ui-options-function-text-complete-next = Следующий вариант автодополнения
+ui-options-function-text-complete-prev = Предыдущий вариант автодополнения
 
 ## Network menu
 

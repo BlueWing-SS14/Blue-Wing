@@ -7,7 +7,7 @@ construction-graph-tag-turretboard = плата турели революцио�
 
 construction-graph-tag-hand-teleporter = ручной телепортер
 
-construction-graph-tag-RCD = RCD
+construction-graph-tag-RCD = РСУ
 
 construction-graph-tag-encryption-revolutionary = ключ шифрования революционеров
 

@@ -1,4 +1,4 @@
-ent-BaseMobTajaran = Юрист МакТаяр
+ent-BaseMobTajaran = Урист МакТаяр
     .desc = { ent-BaseMobSpeciesOrganic.desc }
-ent-MobTajaranDummy = Юрист МакРуки
+ent-MobTajaranDummy = Урист МакРуки
     .desc = Манекен таярана, предназначенный для настройки персонажа.

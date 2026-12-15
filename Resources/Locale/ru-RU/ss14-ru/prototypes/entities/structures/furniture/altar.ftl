@@ -1,6 +1,6 @@
 ent-AltarBase = алтарь
     .desc = Алтарь богов.
-ent-AltarNanotrasen = алтарь Nanotrasen
+ent-AltarNanotrasen = алтарь Нанотрейзен
     .desc = { ent-AltarBase.desc }
 ent-AltarChaos = алтарь хаоса
     .desc = { ent-AltarNanotrasen.desc }
@@ -38,7 +38,7 @@ ent-AltarFangs = клыкастый алтарь
     .desc = { ent-AltarHeaven.desc }
 ent-AltarBananium = алтарь Хонкоматери
     .desc = Бананиумовый алтарь, посвящённый Хонкоматери.
-ent-AltarBaseWood = алтарь Nanotrasen
+ent-AltarBaseWood = алтарь Нанотрейзен
     .desc = { ent-AltarBase.desc }
 ent-AltarBaseSteel = { ent-AltarBase }
     .desc = { ent-AltarBase.desc }

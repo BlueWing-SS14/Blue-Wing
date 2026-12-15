@@ -94,7 +94,7 @@ accent-italian-words-24 = (?:оперативники|оперативников
 
 accent-italian-words-replace-24 = греки
 
-accent-italian-words-25 = (?:сб|сек)
+accent-italian-words-25 = (?:сб|служба безопасности)
 
 accent-italian-words-replace-25 = полиция
 

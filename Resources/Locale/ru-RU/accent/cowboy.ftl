@@ -46,7 +46,7 @@ accent-cowboy-replacement-15 = чёрная водица
 accent-cowboy-words-16 = (?:растерялся|растерялась|растерялись|запутался|запуталась|запутались)
 accent-cowboy-replacement-16 = хоть стой, хоть падай
 
-accent-cowboy-words-17 = (?:круто|классно|здорово)
+accent-cowboy-words-17 = (?:круто|классно|здо́рово)
 accent-cowboy-replacement-17 = лихо
 
 accent-cowboy-words-18 = (?:труп|трупы)
@@ -115,7 +115,7 @@ accent-cowboy-replacement-38 = связан по рукам
 accent-cowboy-words-39 = (?:ад|чёрт|чёрт побери)
 accent-cowboy-replacement-39 = тысяча чертей
 
-accent-cowboy-words-40 = (?:здравствуйте|здравствуй|здорово)
+accent-cowboy-words-40 = (?:здравствуйте|здравствуй|здорово|здарова)
 accent-cowboy-replacement-40 = хауди
 
 accent-cowboy-words-41 = (?:эй|хэй|хей)

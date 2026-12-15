@@ -27,7 +27,7 @@ xenoarch-trigger-examine-wrenching = Вокруг него свободно кр
 xenoarch-trigger-examine-prying = С его поверхности поднимается панель.
 xenoarch-trigger-examine-screwing = На нём имеется приподнятая часть с небольшой вставкой в ней.
 xenoarch-trigger-examine-pulsing = Из поверхности артефакта торчит открытый диод.
-xenoarch-trigger-examine-timer = Резьбы и царапины покрываю поверхность... Вы едва различаете число: [italic]{ $time }[/italic]
+xenoarch-trigger-examine-timer = Насечки и царапины покрывают всю поверхность. Едва различимо число [italic]{ $time }[/italic]
 
 ### Effects hints
 xenoarch-effect-puddle = Производит лужу из следующих реагентов: { $reagent }

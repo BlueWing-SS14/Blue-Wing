@@ -1,4 +1,4 @@
-accent-scottish-words-1 = что
+accent-scottish-words-1 = (?<!\bпотому[ \t]+)что
 accent-scottish-words-replace-1 = чаво
 
 accent-scottish-words-2 = чего
@@ -130,7 +130,7 @@ accent-scottish-words-replace-43 = кабы
 accent-scottish-words-44 = чтобы
 accent-scottish-words-replace-44 = штоб
 
-accent-scottish-words-45 = потому что
+accent-scottish-words-45 = потому[ \t]+что
 accent-scottish-words-replace-45 = потому как
 
 accent-scottish-words-46 = как

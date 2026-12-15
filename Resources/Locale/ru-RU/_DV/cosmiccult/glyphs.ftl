@@ -10,7 +10,7 @@ cult-glyph-too-many-targets = На руне слишком много целей
 
 cult-glyph-target-mindshield = Ментальный щит не даёт влиянию руны закрепиться!
 
-cult-glyph-target-chaplain = Искра божественной силы не даёт влиянию руны закрепиться!
+cult-glyph-target-chaplain = Искра божественного света не даёт руне закрепиться!
 
 cult-glyph-name-knowledge = Пакт знания
 
@@ -30,7 +30,7 @@ cult-glyph-description-blades = Клинки. Превращает острые 
 
 cult-glyph-name-cessation = Согласие прекращения
 
-cult-glyph-description-cessation = Прекращение. Превращает переносной атмосферный скруббер в Пустой шпиль для нашего использования.
+cult-glyph-description-cessation = Прекращение. Превращает переносной скруббер в Пустой шпиль для культа.
 
 cult-glyph-name-truth = Согласие истины
 

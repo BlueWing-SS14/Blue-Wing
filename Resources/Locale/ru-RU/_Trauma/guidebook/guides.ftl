@@ -8,7 +8,7 @@ guide-entry-xenobiology = Ксенобиология
 
 guide-entry-counterattack = Контратака
 
-guide-entry-tackle = Таклинг
+guide-entry-tackle = Рывок
 
 guide-entry-forging = Ковка
 
@@ -36,7 +36,7 @@ guide-entry-morph = Морф
 
 guide-entry-shadow-demon = Теневой демон
 
-guide-entry-slaughter-demon = Демон-кровопийца
+guide-entry-slaughter-demon = Демон резни
 
 guide-entry-progtot = Список заданий для предателей
 

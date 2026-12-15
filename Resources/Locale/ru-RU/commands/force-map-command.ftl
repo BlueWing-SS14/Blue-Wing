@@ -1,4 +1,4 @@
-cmd-forcemap-desc = Принуждает игру начать следующий раунд на указаной карте.
+cmd-forcemap-desc = Принуждает игру начать следующий раунд на указанной карте.
 cmd-forcemap-help = Использование: forcemap <map ID>
 cmd-forcemap-success = Следующий раунд начнётся на карте { $map }.
 cmd-forcemap-cleared = Настройки принудительной карты очищены.

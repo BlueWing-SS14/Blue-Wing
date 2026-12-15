@@ -220,7 +220,7 @@ fugitive-crime-92 = Руководство преступной группиро
 
 fugitive-crime-93 = Подкуп руководящего лица
 
-fugitive-crime-94 = Братание
+fugitive-crime-94 = Недопустимые связи с коллегами
 
 fugitive-crime-95 = Корпоративный шпионаж
 

@@ -302,7 +302,7 @@ marking-VitiligoHandR = Витилиго (правая кисть)
 
 marking-FloralBeard = Борода (цветочная)
 
-marking-BurqaSolid = Бурка
+marking-BurqaSolid = Паранджа
 
 marking-HairFloralLong = Цветочные волосы (длинные)
 

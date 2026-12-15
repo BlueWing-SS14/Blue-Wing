@@ -203,7 +203,7 @@ ghost-role-information-hellspawn-name = Адское отродье
 ghost-role-information-hellspawn-description = Несите смерть всем, кто не повинуется великой богине Нар'Си.
 
 ghost-role-information-Death-Squad-name = Оперативник Эскадрона смерти
-ghost-role-information-Death-Squad-description = Один из лучших агентов Nanotrasen. Выполните поставленную задачу любой (почти) ценой!
+ghost-role-information-Death-Squad-description = Один из лучших агентов Нанотрейзен. Выполните поставленную задачу любой (почти) ценой!
 ghost-role-information-Death-Squad-rules = Вы обязаны подчиняться приказам своего командира, вы фактически его [color={ role-type-familiar-color }][bold]{ role-type-familiar-name }[/bold][/color].
 
 ghost-role-information-SyndiCat-name = СиндиКот
@@ -348,7 +348,7 @@ ghost-role-information-xenoborg-name = Ксеноборг
 ghost-role-information-xenoborg-desc = Странный киборг, сделанный, чтобы воспроизводить себя и захватывать станцию, превращая любое разумное существо в ксеноборга.
 
 ghost-role-information-wizard-name = Волшебник
-ghost-role-information-wizard-desc = Вы член Федерации космических волшебников, отправленный сюда, чтобы заставить станцию ​​содрогнуться перед вашей магической мощью.
+ghost-role-information-wizard-desc = Вы член Федерации космических волшебников, отправленный сюда, чтобы заставить станцию содрогнуться перед вашей магической мощью.
 
 ghost-role-information-emotional-support-scurret-name = Слизенёк эмоциональной поддержки
 ghost-role-information-emotional-support-scurret-description = Поддерживайте экипаж, будьте очаровательными, часто говорите "ва".

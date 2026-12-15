@@ -112,7 +112,7 @@ cmd-lsasm-desc = Выводит список загруженных сборок
 cmd-lsasm-help = Использование: lsasm
 
 ## 'exec' command
-cmd-exec-desc = cmd-exec-desc = Исполняет скриптовый файл из записываемых пользовательских данных игры.
+cmd-exec-desc = Исполняет скриптовый файл из записываемых пользовательских данных игры.
 cmd-exec-help = Использование: { $command } <имя файла>
     Каждая строка в файле выполняется как одна команда, если только она не начинается со знака #
 
@@ -126,7 +126,7 @@ cmd-dump_net_comps-error-writeable = Регистрация всё ещё дос
 cmd-dump_net_comps-header = Регистрации сетевых компонентов:
 
 ## 'dump_event_tables' command
-cmd-dump_event_tables-desc = cmd-dump_event_tables-desc = Выводит таблицы направленных событий для сущности.
+cmd-dump_event_tables-desc = Выводит таблицы направленных событий для сущности.
 cmd-dump_event_tables-help = Использование: { $command } <entityUid>
 
 cmd-dump_event_tables-missing-arg-entity = Отсутствует аргумент сущности
@@ -134,7 +134,7 @@ cmd-dump_event_tables-error-entity = Недопустимая сущность
 cmd-dump_event_tables-arg-entity = <entityUid>
 
 ## 'monitor' command
-cmd-monitor-desc = cmd-monitor-desc = Переключение отладочного монитора в меню F3.
+cmd-monitor-desc = Переключение отладочного монитора в меню F3.
 cmd-monitor-help = Использование: { $command } <имя>
     Возможные мониторы: { $monitors }
     Вы также можете использовать специальные значения "-all" и "+all", чтобы соответственно скрыть или показать все мониторы.
@@ -166,7 +166,7 @@ cmd-hint-savemap-force = [bool]
 
 cmd-loadmap-desc = Загружает карту с диска в игру.
 cmd-loadmap-help = Использование: { $command } <MapID> <Путь> [x] [y] [вращение] [consistentUids]
-cmd-loadmap-nullspace = Вы не можеге загрузить в карту 0.
+cmd-loadmap-nullspace = Вы не можете загрузить в карту 0.
 cmd-loadmap-exists = Карта { $mapId } уже существует.
 cmd-loadmap-success = Карта { $mapId } была загружена из { $path }.
 cmd-loadmap-error = При загрузке карты из { $path } произошла ошибка.
@@ -422,8 +422,8 @@ cmd-dumpentities-help = Использование: { $command }
 cmd-getcomponentregistration-desc = Получает информацию о регистрации компонента.
 cmd-getcomponentregistration-help = Использование: { $command } <имя компонента>
 
-cmd-showrays-desc = Переключает отладку отображения физических лучей. Необходимо указать целое число для <продлжительности жизни луча>.
-cmd-showrays-help = Использование: { $command } <продлжительность жизни луча>
+cmd-showrays-desc = Переключает отладку отображения физических лучей. Необходимо указать целое число для <продолжительности жизни луча>.
+cmd-showrays-help = Использование: { $command } <продолжительность жизни луча>
 
 cmd-disconnect-desc = Немедленно отключиться от сервера и вернуться в главное меню.
 cmd-disconnect-help = Использование: { $command }
@@ -540,7 +540,7 @@ cmd-hwid-help = Использование: { $command }
 cmd-vvread-desc = Получить значение пути с помощью VV (Просмотра переменных/View Variables).
 cmd-vvread-help = Использование: { $command } <путь>
 
-cmd-vvwrite-desc = зменить значение пути с помощью VV (Просмотра переменных/View Variables).
+cmd-vvwrite-desc = Изменить значение пути с помощью VV (Просмотра переменных/View Variables).
 cmd-vvwrite-help = Использование: { $command } <путь>
 
 cmd-vvinvoke-desc = Вызов/запуск пути с аргументами с помощью VV.
@@ -557,7 +557,7 @@ cmd-hub_advertise_now-desc = Немедленно разместить серв�
 cmd-hub_advertise_now-help = Использование: { $command }
 
 cmd-echo-desc = Вывести аргументы в обратно консоль.
-cmd-echo-help = Использование: { $command } "<сообшение>"
+cmd-echo-help = Использование: { $command } "<сообщение>"
 
 ## 'vfs_ls' command
 cmd-vfs_ls-desc = Перечислить содержимое каталогов в VFS.
@@ -571,7 +571,7 @@ cmd-vfs_ls-hint-path = <путь>
 cmd-reloadtiletextures-desc = Перезагрузить атлас текстур плиток для разрешения быстрой перезагрузки спрайтов плиток.
 cmd-reloadtiletextures-help = Использование: { $command }
 
-cmd-audio_length-desc = Отобразить длинну аудиофайла
+cmd-audio_length-desc = Отобразить длину аудиофайла
 cmd-audio_length-help = Использование: { $command } { cmd-audio_length-arg-file-name }
 cmd-audio_length-arg-file-name = <имя файла>
 

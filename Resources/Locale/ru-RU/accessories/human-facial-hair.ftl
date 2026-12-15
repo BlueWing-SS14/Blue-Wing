@@ -7,8 +7,8 @@ marking-HumanFacialHairBrokenman-brokenman = Борода (Сломанный ч
 marking-HumanFacialHairChin = Борода (Шкиперская бородка)
 marking-HumanFacialHairChin-chin = Борода (Шкиперская бородка)
 
-marking-HumanFacialHairDwarf = Борода (Дворф)
-marking-HumanFacialHairDwarf-dwarf = орода (Дворф)
+marking-HumanFacialHairDwarf = Борода (дворф)
+marking-HumanFacialHairDwarf-dwarf = Борода (дворф)
 
 marking-HumanFacialHairFullbeard = Борода (Полная)
 marking-HumanFacialHairFullbeard-fullbeard = Борода (Полная)

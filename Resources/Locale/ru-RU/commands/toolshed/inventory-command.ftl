@@ -1,22 +1,22 @@
 command-description-inventory-getflags =
-    Gets all entities in slots on the piped inventory entity matching a certain slot flag.
+    Возвращает предметы из ячеек инвентаря с указанным флагом.
 command-description-inventory-getnamed =
-    Gets all entities in slots on the piped inventory entity matching a certain slot name.
+    Возвращает предметы из ячеек инвентаря с указанным именем.
 command-description-inventory-forceput =
-    Puts a given entity on the first piped entity that has a slot matching the given flag, deleting any item previously in that slot.
+    Экипирует предмет на первую переданную сущность с подходящей по флагу ячейкой. Предмет, занявший ячейку, удаляется.
 command-description-inventory-forcespawn =
-    Spawns a given prototype on the first piped entity that has a slot matching the given flag, deleting any item previously in that slot.
+    Создаёт предмет по заданному прототипу и экипирует его на первую переданную сущность с подходящей по флагу ячейкой. Предыдущий предмет удаляется.
 command-description-inventory-put =
-    Puts a given entity on the first piped entity that has a slot matching the given flag, unequiping any item previously in that slot.
+    Экипирует предмет на первую переданную сущность с подходящей по флагу ячейкой. Предыдущий предмет снимается.
 command-description-inventory-spawn =
-    Spawns a given prototype on the first piped entity that has a slot matching the given flag, unequiping any item previously in that slot.
+    Создаёт предмет по заданному прототипу и экипирует его на первую переданную сущность с подходящей по флагу ячейкой. Предыдущий предмет снимается.
 command-description-inventory-tryput =
-    Tries to put a given entity on the first piped entity that has a slot matching the given flag, failing if any item is in currently in that slot.
+    Пытается экипировать предмет на первую переданную сущность с подходящей по флагу ячейкой. Если в ячейке уже есть предмет, команда завершается ошибкой.
 command-description-inventory-tryspawn =
-    Tries to spawn a given prototype on the first piped entity that has a slot matching the given flag, failing if any item is in currently in that slot.
+    Пытается создать и экипировать предмет по заданному прототипу на первую переданную сущность с подходящей по флагу ячейкой. Если ячейка занята, команда завершается ошибкой.
 command-description-inventory-ensure =
-    Puts a given entity on the first piped entity that has a slot matching the given flag if none exists, passing through the UID of whatever is in the slot by the end.
+    Экипирует предмет на первую переданную сущность с подходящей по флагу ячейкой, если она свободна. Возвращает UID предмета, оказавшегося в ячейке.
 command-description-inventory-ensurespawn =
-    Spawns a given prototype on the first piped entity that has a slot matching the given flag if none exists, passing through the UID of whatever is in the slot by the end.
+    Создаёт и экипирует предмет по заданному прототипу на первую переданную сущность с подходящей по флагу ячейкой, если она свободна. Возвращает UID предмета, оказавшегося в ячейке.
 command-description-inventory-contents =
-    Gets the entities in the inventory slots of the piped entities and passes them along.
+    Возвращает предметы из ячеек инвентаря переданных сущностей.

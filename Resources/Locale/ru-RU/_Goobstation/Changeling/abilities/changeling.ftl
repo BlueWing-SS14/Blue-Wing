@@ -35,7 +35,7 @@ changeling-absorb-fail-nograb = Хватка недостаточно крепк
 
 changeling-absorb-fail-onfire = Цель горит, сначала потушите её!
 
-changeling-absorbbiomatter-start = {THE($user)} начинает поглощать еду!
+changeling-absorbbiomatter-start = {CAPITALIZE(THE($user))} начинает поглощать еду!
 
 changeling-absorbbiomatter-bad-food = Эту еду нельзя поглотить.
 

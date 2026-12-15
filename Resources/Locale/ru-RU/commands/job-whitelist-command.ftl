@@ -5,7 +5,7 @@ cmd-jobwhitelist-hint-job = [job]
 
 cmd-jobwhitelistadd-desc = Позволяет игроку играть на должности из вайтлиста.
 cmd-jobwhitelistadd-help = Использование: jobwhitelistadd <username> <job>
-cmd-jobwhitelistadd-already-whitelisted = { $player } уже в вайтлисте на должность { $jobId } .({ $jobName }).
+cmd-jobwhitelistadd-already-whitelisted = { $player } уже в вайтлисте на должность { $jobId } ({ $jobName }).
 cmd-jobwhitelistadd-added = { $player } добавлен в вайтлист { $jobId } ({ $jobName }).
 
 cmd-jobwhitelistget-desc = Даёт список всех должностей, в вайтлистах на которые игрок состоит.

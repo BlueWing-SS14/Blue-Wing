@@ -52,19 +52,20 @@ mawed-crucible-examine-unanchored =
 
 mawed-crucible-examine-can-refill-flask = Этим можно наполнить потустороннюю колбу.
 
-mawed-crucible-examine-full = Тигель вскипает вязкой жидкостью до краёв и готов к использованию.
+mawed-crucible-examine-full = Тигель до краёв полон бурлящей вязкой жидкости и готов к использованию.
 
 mawed-crucible-examine-not-full =
     Тигелю нужно ещё [bold]{$to-fill}[/bold] { $to-fill ->
-        [1] орган или часть тела
+        [one] орган или часть тела
+        [few] органа или части тела
         *[other] органов или частей тела
     }
 
-mawed-crucible-full-message = тигель полон!
+mawed-crucible-full-message = Тигель полон!
 
-mawed-crucible-not-enough-fuel-message = недостаточно топлива!
+mawed-crucible-not-enough-fuel-message = Недостаточно топлива!
 
-mawed-crucible-flask-full-message = колба полна!
+mawed-crucible-flask-full-message = Колба полна!
 
 mirror-maid-examine-message-user = {$ent} словно слегка мерцает, появляясь и исчезая.
 

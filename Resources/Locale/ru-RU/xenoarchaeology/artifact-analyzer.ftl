@@ -36,7 +36,7 @@ analysis-console-progress-text = { $seconds ->
 }
 
 analysis-console-extract-value = [font="Monospace" size=11][color=orange]Узел { $id } (+{ $value })[/color][/font]
-analysis-console-extract-none = [font="Monospace" size=11][color=orange] У разблокированых узлов не осталось очков для извлечения [/color][/font]
+analysis-console-extract-none = [font="Monospace" size=11][color=orange] У разблокированных узлов не осталось очков для извлечения [/color][/font]
 analysis-console-extract-sum = [font="Monospace" size=11][color=orange]Всего изучено: { $value }[/color][/font]
 
 analyzer-artifact-extract-popup = Поверхность артефакта мерцает энергией!

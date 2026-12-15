@@ -14,7 +14,7 @@ advertisement-block-game-13 = Это блочный дождь, аллилуйя
 
 thankyou-block-game-1 = Сыграйте ещё раз!
 thankyou-block-game-2 = Неплохо сыграно!
-thankyou-block-game-3 = Ещё одну каточку?
+thankyou-block-game-3 = Ещё одну партию?
 thankyou-block-game-4 = Уже заканчиваете?
 thankyou-block-game-5 = Блоки будут скучать по вам.
 thankyou-block-game-6 = Спасибо за игру!

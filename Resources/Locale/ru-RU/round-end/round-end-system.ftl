@@ -9,9 +9,11 @@ round-end-system-round-restart-eta-announcement = Раунд перезапус�
 
 eta-units-minutes = {$amount ->
     [one] минуту
+    [few] минуты
     *[other] минут
 }
 eta-units-seconds = {$amount ->
     [one] секунду
+    [few] секунды
     *[other] секунд
 }

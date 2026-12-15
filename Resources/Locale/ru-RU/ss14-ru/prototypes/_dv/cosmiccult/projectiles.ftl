@@ -1,5 +1,5 @@
 ent-ProjectileCosmicNova = Астральная нова
-    .desc = Uh oh.
+    .desc = Ой.
 ent-ProjectileCosmic = Зловещий снаряд
     .desc = Ай.
 ent-ProjectileCosmicRazor = Астральный снаряд

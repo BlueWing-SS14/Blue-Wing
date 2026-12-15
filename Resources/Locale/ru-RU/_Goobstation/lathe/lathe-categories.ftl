@@ -1,10 +1,10 @@
-lathe-category-mechs-vim = Vim
+lathe-category-mechs-vim = ВИМ
 
-lathe-category-mechs-honker = H.O.N.K.
+lathe-category-mechs-honker = Х.О.Н.К.
 
-lathe-category-mechs-hamptr = H.A.M.P.T.R.
+lathe-category-mechs-hamptr = ХАМЯК
 
-lathe-category-mechs-ripley = Ripley
+lathe-category-mechs-ripley = Рипли
 
 lathe-category-mechs-ripleymkii = Рипли МК-II
 

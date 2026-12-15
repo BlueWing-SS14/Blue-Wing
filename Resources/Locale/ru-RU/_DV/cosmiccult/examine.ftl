@@ -43,7 +43,7 @@ cosmic-examine-glyph-truth = [color=#4cabb3]Внушает чистую, нез�
 
 cosmic-examine-glyph-knowledge = [color=#4cabb3]Внушает искру незыблемого знания. Может обратить большинство в наши ряды.[/color]
 
-cosmic-examine-glyph-cessation = [color=#4cabb3]Превращает переносной скруббер в Пустой шпиль для нашего использования.[/color]
+cosmic-examine-glyph-cessation = [color=#4cabb3]Превращает переносной скруббер в Пустой шпиль для культа.[/color]
 
 cosmic-examine-glyph-projection = [color=#4cabb3]Позволяет нам возноситься во временном астральном облике, чтобы шпионить за окружающими.[/color]
 

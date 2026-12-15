@@ -4,4 +4,9 @@ objective-condition-blood-description = Ваш голод огромен. Что
 
 objective-condition-bloodsuck-title = Охота
 
-objective-condition-bloodsuck-description = Вы должны охотиться за кровью. Высосите кровь у {$count} разных жертв и обратите её себе на пользу!
+objective-condition-bloodsuck-description =
+    Найдите {$count} {$count ->
+        [one] жертву
+        [few] разных жертвы
+        *[other] разных жертв
+    } и выпейте кровь каждой. Используйте её себе на пользу!

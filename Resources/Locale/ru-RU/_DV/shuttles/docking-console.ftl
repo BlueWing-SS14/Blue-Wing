@@ -1,6 +1,6 @@
 docking-console-no-shuttle = Шаттл не обнаружен
 
-docking-console-ftl = FTL
+docking-console-ftl = БСС
 
 docking-console-call = Вызвать шаттл
 
@@ -10,7 +10,7 @@ shuttle-destination-lavaland = Лаваленд
 
 shuttle-destination-glacier-surface = Поверхность ледника
 
-docking-console-ftl-message-Unknown = Получение состояния FTL...
+docking-console-ftl-message-Unknown = Проверка состояния БСС…
 
 docking-console-ftl-message-Ready = Все системы готовы.
 
@@ -18,6 +18,6 @@ docking-console-ftl-message-NoSelection = Выберите один из пун�
 
 docking-console-ftl-message-NoAccess = ОШИБКА: доступ запрещён.
 
-docking-console-ftl-message-RechargingFtl = ВНИМАНИЕ: система FTL не готова.
+docking-console-ftl-message-RechargingFtl = ВНИМАНИЕ: система БСС ещё перезаряжается.
 
-docking-console-ftl-message-InFtl = FTL запущен!
+docking-console-ftl-message-InFtl = БСС запущен!

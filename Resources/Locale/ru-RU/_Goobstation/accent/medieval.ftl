@@ -294,7 +294,7 @@ accent-medieval-words-replace-53 = как изволите
 
 accent-medieval-words-54 = (?:является|являются)
 
-accent-medieval-words-replace-54 = бысть
+accent-medieval-words-replace-54 = есть
 
 accent-medieval-words-55 = никогда
 
@@ -666,7 +666,7 @@ accent-medieval-words-replace-147 = землепашцы
 
 accent-medieval-words-148 = (?:медотсек|медбей|медблок|медбэй)
 
-accent-medieval-words-replace-148 = Аптекарский приказ
+accent-medieval-words-replace-148 = аптекарский приказ
 
 accent-medieval-words-149 = (?:медицина|медицинский|медчасть|медицинская)
 

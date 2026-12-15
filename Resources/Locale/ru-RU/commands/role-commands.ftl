@@ -5,8 +5,8 @@ cmd-addrole-role-not-found = Не удаётся найти эту роль.
 cmd-addrole-mind-already-has-role = У разума уже есть эта роль.
 
 cmd-listroles-desc = Список всех доступных ролей.
-cmd-listroles-help = Usage: listroles
+cmd-listroles-help = Использование: listroles
 
 cmd-rmrole-desc = Удаляет роль из разума игрока.
 cmd-rmrole-help = Использование: rmrole <session ID> <Role Type>
-                  The role type is the actual C# type name.
+                  Тип роли указывается как имя типа в C#.

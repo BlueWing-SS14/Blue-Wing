@@ -1,7 +1,7 @@
 doc-text-printer-report-station =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -24,7 +24,7 @@ doc-text-printer-report-station =
 doc-text-printer-report-on-elimination-of-violations =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -46,7 +46,7 @@ doc-text-printer-report-on-elimination-of-violations =
 doc-text-printer-report-department =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -68,7 +68,7 @@ doc-text-printer-report-department =
 doc-text-printer-report-employee-performance =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -86,7 +86,7 @@ doc-text-printer-report-employee-performance =
 doc-text-printer-report-on-the-chapters-meeting =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -113,7 +113,7 @@ doc-text-printer-report-on-the-chapters-meeting =
 doc-text-printer-internal-affairs-agents-report =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ЮР-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -132,7 +132,7 @@ doc-text-printer-internal-affairs-agents-report =
 doc-text-printer-condition-report =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ИНЖ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
      =============================================
@@ -154,7 +154,7 @@ doc-text-printer-condition-report =
 doc-text-printer-Report-study-object =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -174,7 +174,7 @@ doc-text-printer-Report-study-object =
 doc-text-printer-experiment-report =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: НИО[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -202,7 +202,7 @@ doc-text-printer-experiment-report =
 doc-text-printer-disposal-report =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СНБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -220,7 +220,7 @@ doc-text-printer-disposal-report =
 doc-text-printer-application-appointment-interim =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -239,7 +239,7 @@ doc-text-printer-application-appointment-interim =
 doc-text-printer-application-appointment-interim-captain =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -258,7 +258,7 @@ doc-text-printer-application-appointment-interim-captain =
 doc-text-printer-application-employment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]S:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -275,7 +275,7 @@ doc-text-printer-application-employment =
 doc-text-printer-letter-resignation =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -292,7 +292,7 @@ doc-text-printer-letter-resignation =
 doc-text-printer-application-access =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -311,7 +311,7 @@ doc-text-printer-application-access =
 doc-text-printer-application-equipment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -330,7 +330,7 @@ doc-text-printer-application-equipment =
 doc-text-printer-appeal =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -350,7 +350,7 @@ doc-text-printer-appeal =
 doc-text-printer-evacuation-shuttle-request =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -368,7 +368,7 @@ doc-text-printer-evacuation-shuttle-request =
 doc-text-printer-shuttle-registration-request =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -378,7 +378,7 @@ doc-text-printer-shuttle-registration-request =
     Составитель документа: :ФИО:
     Должность составителя: :ДОЛЖНОСТЬ:
     
-    Я, :ФИО:, в должности :ДОЛЖНОСТЬ:, прошу провести регистрацию шаттла в системе NanoTrasen для идентификации.
+    Я, :ФИО:, в должности :ДОЛЖНОСТЬ:, прошу провести регистрацию шаттла в системе Нанотрейзен для идентификации.
     Размеры шаттла:
     
     Класс шаттла:
@@ -392,7 +392,7 @@ doc-text-printer-shuttle-registration-request =
 doc-text-printer-request-call-members-central-committee-dso =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -411,7 +411,7 @@ doc-text-printer-request-call-members-central-committee-dso =
 doc-text-printer-request-to-establish-threat-level =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -430,7 +430,7 @@ doc-text-printer-request-to-establish-threat-level =
 doc-text-printer-request-change-salary =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -448,7 +448,7 @@ doc-text-printer-request-change-salary =
 doc-text-printer-request-for-non-listed-employment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -474,7 +474,7 @@ doc-text-printer-request-for-non-listed-employment =
 doc-text-printer-request-for-promotion =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -496,7 +496,7 @@ doc-text-printer-request-for-promotion =
 doc-text-printer-request-documents =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ЮР-КОД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -513,7 +513,7 @@ doc-text-printer-request-documents =
 doc-text-printer-request-euthanasia =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-МЕД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -530,7 +530,7 @@ doc-text-printer-request-euthanasia =
 doc-text-printer-request-construction-work =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД-ИНЖ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -548,7 +548,7 @@ doc-text-printer-request-construction-work =
 doc-text-printer-request-modernization =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД-НИО[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -566,7 +566,7 @@ doc-text-printer-request-modernization =
 doc-text-printer-complaint-violation-labor-rules =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-ЮР[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -584,7 +584,7 @@ doc-text-printer-complaint-violation-labor-rules =
 doc-text-printer-complaint-offense =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -602,7 +602,7 @@ doc-text-printer-complaint-offense =
 doc-text-printer-permission-equipment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -619,7 +619,7 @@ doc-text-printer-permission-equipment =
 doc-text-printer-permission-to-travel-in-case-of-threat =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -639,7 +639,7 @@ doc-text-printer-permission-to-travel-in-case-of-threat =
 doc-text-printer-search-permission =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -657,7 +657,7 @@ doc-text-printer-search-permission =
 doc-text-printer-permission-to-carry-weapons =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -679,7 +679,7 @@ doc-text-printer-permission-to-carry-weapons =
 doc-text-printer-prescription-drug-authorization =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: МЕД-ПД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -699,7 +699,7 @@ doc-text-printer-prescription-drug-authorization =
 doc-text-printer-permission-dispose-body =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: МЕД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -717,7 +717,7 @@ doc-text-printer-permission-dispose-body =
 doc-text-printer-construction-permit =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ИНЖ-КОД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -735,7 +735,7 @@ doc-text-printer-construction-permit =
 doc-text-printer-permission-to-extend-marriage =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-СРВ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -758,7 +758,7 @@ doc-text-printer-permission-to-extend-marriage =
 doc-text-printer-order-dismissal =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -775,7 +775,7 @@ doc-text-printer-order-dismissal =
 doc-text-printer-order-deprivation-access =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -792,7 +792,7 @@ doc-text-printer-order-deprivation-access =
 doc-text-printer-order-encouragement =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -809,7 +809,7 @@ doc-text-printer-order-encouragement =
 doc-text-printer-order-parole-prisoner =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -826,7 +826,7 @@ doc-text-printer-order-parole-prisoner =
 doc-text-printer-order-recognizing-rentience-creature =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: НИО[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -847,7 +847,7 @@ doc-text-printer-order-recognizing-rentience-creature =
 doc-text-printer-order-medical-intervention =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД-МЕД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -865,7 +865,7 @@ doc-text-printer-order-medical-intervention =
 doc-text-printer-product-manufacturing-order =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД-КОД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -885,7 +885,7 @@ doc-text-printer-product-manufacturing-order =
 doc-text-printer-order-purchase-resources-equipment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОД-СНБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -906,7 +906,7 @@ doc-text-printer-order-purchase-resources-equipment =
 doc-text-printer-ordering-special-equipment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ЦК[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -926,7 +926,7 @@ doc-text-printer-ordering-special-equipment =
 doc-text-printer-order-purchase-weapons =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ-СНБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -944,7 +944,7 @@ doc-text-printer-order-purchase-weapons =
 doc-text-printer-certificate =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ-ПД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -961,7 +961,7 @@ doc-text-printer-certificate =
 doc-text-printer-certificate-advanced-training =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: КОМ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -977,7 +977,7 @@ doc-text-printer-certificate-advanced-training =
 doc-text-printer-certificate-offense =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ПД-СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1002,7 +1002,7 @@ doc-text-printer-certificate-offense =
 doc-text-printer-death-certificate =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: МЕД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1024,7 +1024,7 @@ doc-text-printer-death-certificate =
 doc-text-printer-marriage-certificate =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СРВ-ПД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1045,7 +1045,7 @@ doc-text-printer-marriage-certificate =
 doc-text-printer-divorce-certificate =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СРВ-ПД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1068,7 +1068,7 @@ doc-text-printer-divorce-certificate =
 doc-text-printer-closing-indictment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1090,7 +1090,7 @@ doc-text-printer-closing-indictment =
 doc-text-printer-sentence =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: СБ[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1113,7 +1113,7 @@ doc-text-printer-sentence =
 doc-text-printer-judgment =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ЮР[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1145,7 +1145,7 @@ doc-text-printer-judgment =
 doc-text-printer-statement-health =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: МЕД-ПД[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1171,7 +1171,7 @@ doc-text-printer-statement-health =
 doc-text-printer-decision-to-start-trial =
     ⠀[color=#1b487e]███░███░░░░██░░░░[/color]
     ⠀[color=#1b487e]░██░████░░░██░░░░[/color]      [head=3]Бланк документа[/head]
-    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]NanoTrasen[/head]
+    ⠀[color=#1b487e]░░█░██░██░░██░█░░[/color]               [head=3]Нанотрейзен[/head]
     ⠀[color=#1b487e]░░░░██░░██░██░██░[/color] [bold]:СТАНЦИЯ: ЮР[/bold]
     ⠀[color=#1b487e]░░░░██░░░████░███[/color]
     =============================================
@@ -1248,7 +1248,7 @@ doc-text-printer-note-beginning-military-actions =
     Время от начала смены и дата: :ДАТА:
     Позывной агента:
     
-    Неуважаемые корпоративные крысы NanoTrasen! Синдикат официально объявляет о начале военных действий с вами, а также о начале операции по вашему истреблению.
+    Неуважаемые корпоративные крысы Нанотрейзен! Синдикат официально объявляет о начале военных действий с вами, а также о начале операции по вашему истреблению.
     Причина предъявления ноты:
     
     =============================================

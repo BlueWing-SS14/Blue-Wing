@@ -1,8 +1,6 @@
-ent-BaseMobSlaughterDemon = демон-убийца
+ent-BaseMobSlaughterDemon = демон резни
     .desc = Крупное грозное создание, покрытое бронированной чёрной чешуёй. Вам стоит бежать.
 ent-MobLaughterDemon = демон смеха
     .desc = Крупное очаровательное создание в броне с розовыми бантиками.
-    .suffix = { ent-BaseMobSlaughterDemon.suffix }
-ent-MobLesserSlaughterDemon = малый демон-убийца
+ent-MobLesserSlaughterDemon = младший демон резни
     .desc = { ent-BaseMobSlaughterDemon.desc }
-    .suffix = { ent-BaseMobSlaughterDemon.suffix }

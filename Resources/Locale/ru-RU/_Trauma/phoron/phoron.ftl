@@ -7,8 +7,10 @@ ent-PlasmaGlassReactorGasChannel = газовый канал реактора и
 ent-PlasmaGlassReactorHeatExchanger = теплообменный стержень реактора из плазменного стекла
 
 ent-WeaponPlasmaCutter = плазменный резак
+    .desc = Оружие самообороны, которое ослабляет живые цели до потери сознания. Плазменные заряды также подходят для добычи руды.
 
 ent-WeaponPlasmaRifle = плазменная винтовка
+    .desc = Может взорваться прямо перед носом. А может и не взорваться.
 
 ent-WindoorAssemblySecurePlasma = сборка защищённого плазменного окна-двери
 

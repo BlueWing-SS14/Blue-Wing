@@ -6,10 +6,10 @@ goobstation-durand-bounty-desc = Силам обеспечения спокой�
 
 goobstation-durand-bounty-name = Дюранд
 
-goobstation-ripley-bounty-desc = «Гефест Индастриз» ищет запасных мехов для своих карьеров. Пришлите Рипли MkII.
+goobstation-ripley-bounty-desc = «Гефест Индастриз» ищет запасных мехов для своих карьеров. Пришлите Рипли МК-II.
 
-goobstation-ripley-bounty-name = Рипли MkII
+goobstation-ripley-bounty-name = Рипли МК-II
 
-goobstation-gygax-bounty-desc = Силам обеспечения спокойствия нужно усилить отряды миротворцев. Запрашиваем Гайгэкса.
+goobstation-gygax-bounty-desc = Силам обеспечения спокойствия нужно усилить отряды миротворцев. Запрашиваем Гигакса.
 
-goobstation-gygax-bounty-name = Гайгэкс
+goobstation-gygax-bounty-name = Гигакс

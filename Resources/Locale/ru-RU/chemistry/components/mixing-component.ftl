@@ -6,8 +6,8 @@ mixing-verb-default-condense = конденсирование
 mixing-verb-centrifuge = центрифугирование
 mixing-verb-electrolysis = электролиз
 mixing-verb-holy = благословение
-mixing-verb-stir = метод стир
-mixing-verb-shake = метод шейк
+mixing-verb-stir = перемешивание
+mixing-verb-shake = встряхивание
 
 ## Entity
 

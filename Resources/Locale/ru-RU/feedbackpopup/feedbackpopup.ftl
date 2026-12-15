@@ -23,6 +23,6 @@ cmd-showfeedbackpopup-desc = Открыть окно всплывающей об
 cmd-showfeedbackpopup-help = Usage: showfeedbackpopup
 feedbackpopup-command-error-invalid-proto = Недопустимый прототип всплывающей обратной связи.
 feedbackpopup-command-error-popup-send-fail = Не удалось отправить окно! Вероятно, к указанной сущности не прикреплён разум.
-feedbackpopup-command-success = Sent popup!
+feedbackpopup-command-success = Окно обратной связи отправлено.
 feedbackpopup-command-hint-playerUid = <playerUid>
 feedbackpopup-command-hint-protoId = <prototypeId>

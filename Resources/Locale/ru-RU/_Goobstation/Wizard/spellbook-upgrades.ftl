@@ -114,9 +114,9 @@ spellbook-upgrade-spell-cards-name = Улучшение «Магические �
 
 spellbook-upgrade-spell-cards-desc = Улучшает «Магические карты» до третьего уровня!
 
-spellbook-upgrade-force-wall-name = Улучшение «Силовой барьер»
+spellbook-upgrade-force-wall-name = Улучшение «Магический барьер»
 
-spellbook-upgrade-force-wall-desc = Улучшает «Силовой барьер» до пятого уровня!
+spellbook-upgrade-force-wall-desc = Улучшает «Магический барьер» до пятого уровня!
 
 spellbook-upgrade-simians-name = Улучшение «Призыв обезьян»
 

@@ -46,9 +46,9 @@ marking-BadMoltLArm = Шрам (неудачная линька, левая ру
 
 marking-BadMoltLArm-badmolt = Шрам (неудачная линька, левая рука)
 
-marking-BurqaSolidLizard = Бурка
+marking-BurqaSolidLizard = Паранджа
 
-marking-BurqaSolidLizard-burqasolidlizard = Бурка
+marking-BurqaSolidLizard-burqasolidlizard = Паранджа
 
 marking-HijabFashionableLizard = Хиджаб (модный)
 

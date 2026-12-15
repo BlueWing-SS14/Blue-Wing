@@ -20,4 +20,4 @@ ghost-role-information-fugitive-name = Беглец
 
 ghost-role-information-fugitive-description = Вы — беглый заключённый. Ваше прошлое наконец догнало вас, но вы не позволите себя поймать. Не сегодня.
 
-ghost-role-information-fugitive-rules = Вы — [color={role-type-team-antagonist-color}][bold]{role-type-solo-antagonist-name}[/bold][/color]. Старайтесь затаиться, а не вступать в прямое столкновение с охотниками или службой безопасности.
+ghost-role-information-fugitive-rules = Вы — [color={role-type-solo-antagonist-color}][bold]{role-type-solo-antagonist-name}[/bold][/color]. Затаитесь и избегайте столкновений с охотниками и службой безопасности.

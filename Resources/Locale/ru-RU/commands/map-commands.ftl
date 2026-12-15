@@ -2,4 +2,4 @@ cmd-loadgamemap-desc = Загружает указанную игровую ка
 cmd-loadgamemap-help = loadgamemap <mapid> <gamemap> [<x> <y> [<name>]]
 
 cmd-listgamemaps-desc = Выводит список игровых карт, которые можно использовать в loadgamemap.
-cmd-listgamemaps-help = Usage: listgamemaps
+cmd-listgamemaps-help = Использование: listgamemaps

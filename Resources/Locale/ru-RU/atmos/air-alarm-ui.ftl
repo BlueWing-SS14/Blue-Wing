@@ -80,7 +80,7 @@ air-alarm-ui-vent-internal-bound-label = Внутренний порог
 
 air-alarm-ui-scrubber-pump-direction-label = Направление
 air-alarm-ui-scrubber-volume-rate-label = Объём (Л)
-air-alarm-ui-scrubber-wide-net-label = ШирокаяСеть
+air-alarm-ui-scrubber-wide-net-label = Широкая зона
 air-alarm-ui-scrubber-select-all-gases-label = Включить все
 air-alarm-ui-scrubber-deselect-all-gases-label = Отключить все
 

@@ -1,9 +1,9 @@
 cmd-showaccessreaders-desc = Переключает показ прав считывателей доступа на карте
 cmd-showaccessreaders-help =
-    Overlay Info:
-    -Disabled | The access reader is disabled
-    +Unrestricted | The access reader has no restrictions
-    +Set [Index]: [Tag Name]| A tag in an access set (accessor needs all tags in the set to be allowed by the set)
-    +Key [StationUid]: [StationRecordKeyId] | A StationRecordKey that is allowed
-    -Tag [Tag Name] | A tag that is not allowed (takes priority over other allows)
+    Метки на карте:
+    -Disabled | Считыватель отключён.
+    +Unrestricted | Считыватель пропускает всех.
+    +Set [номер]: [тег] | Для доступа нужны все теги из набора с этим номером.
+    +Key [StationUid]: [StationRecordKeyId] | Разрешённый ключ записи станции.
+    -Tag [тег] | Запрещённый тег. Запрет имеет приоритет над разрешениями.
 cmd-showaccessreaders-status = Оверлей отладки считывателей доступа установлен в { $status }.

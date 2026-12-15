@@ -660,7 +660,7 @@ accent-caveman-words-replace-147 = клетка
 
 accent-caveman-words-148 = (?:гп|хоп|глава персонала)
 
-accent-caveman-words-replace-148 = скучно
+accent-caveman-words-replace-148 = вождь печатей
 
 accent-caveman-words-149 = (?:вор|вора|воры|воришка)
 
@@ -790,11 +790,11 @@ accent-caveman-words-180 = (?:мим|мима|мимы)
 
 accent-caveman-words-replace-180 = тихий унга
 
-accent-caveman-words-181 = (?:км|квм|квартмастер)
+accent-caveman-words-181 = (?:(?<!\d[ \t]*)км|квм|квартмастер)
 
 accent-caveman-words-replace-181 = вождь торговли
 
-accent-caveman-words-182 = (?:км|кма|квартирмейстер|квартирмейстера|завхоз)
+accent-caveman-words-182 = (?:кма|квартирмейстер|квартирмейстера|завхоз)
 
 accent-caveman-words-replace-182 = вождь торговли
 

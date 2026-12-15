@@ -1,7 +1,7 @@
 plant-attribute-growth = возраст
 plant-attribute-water = уровень воды
 plant-attribute-water-consumption = потребление воды
-plant-attribute-potency = потенция
+plant-attribute-potency = сила растения
 plant-attribute-weeds = уровень сорняков
 plant-attribute-weed-tolerance = устойчивость к сорнякам
 plant-attribute-toxins = уровень токсинов

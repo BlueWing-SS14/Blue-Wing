@@ -1,4 +1,4 @@
-accent-dwarf-words-1 = что
+accent-dwarf-words-1 = (?<!\bпотому[ \t]+)что
 
 accent-dwarf-words-replace-1 = чего, кремень
 
@@ -174,7 +174,7 @@ accent-dwarf-words-44 = чтобы
 
 accent-dwarf-words-replace-44 = шоб
 
-accent-dwarf-words-45 = потому что
+accent-dwarf-words-45 = потому[ \t]+что
 
 accent-dwarf-words-replace-45 = потому как-ж
 
@@ -346,11 +346,11 @@ accent-dwarf-words-88 = после
 
 accent-dwarf-words-replace-88 = опосля-ж
 
-accent-dwarf-words-90 = собираюсь
+accent-dwarf-words-90 = собираюсь(?![ \t]+идти\b)
 
 accent-dwarf-words-replace-90 = собрался-ж
 
-accent-dwarf-words-91 = собираюсь идти
+accent-dwarf-words-91 = собираюсь[ \t]+идти
 
 accent-dwarf-words-replace-91 = пошёл-ка
 
@@ -438,7 +438,7 @@ accent-dwarf-words-113 = ядерщик
 
 accent-dwarf-words-replace-113 = подрывник
 
-accent-dwarf-words-114 = ядерный оператив
+accent-dwarf-words-114 = ядерный опер
 
 accent-dwarf-words-replace-114 = подрывник
 

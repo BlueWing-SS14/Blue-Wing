@@ -1,3 +1,3 @@
-role-subtype-cultist = Культист
+role-subtype-cultist = Космический культист
 
-role-subtype-colossus = Колосс
+role-subtype-colossus = Энтропийный колосс
