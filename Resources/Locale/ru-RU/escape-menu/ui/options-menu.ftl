@@ -400,6 +400,8 @@ ui-options-disable-singulo-warp = Сингулярность
 ui-options-disable-singulo-warp-tooltip = Отключает эффект искажения изображения от сингулярности.
 
 ui-options-screen-shake-intensity = Интенсивность дрожания экрана
+ui-options-explosion-screen-shake-intensity = Дрожание экрана от взрывов
+ui-options-explosion-screen-shake-intensity-tooltip = Масштабирует тряску экрана от взрывов.
 
 ui-options-chat-window-opacity = Непрозрачность окна чата
 ui-options-speech-bubble-text-opacity = Непрозрачность текста речевого пузыря

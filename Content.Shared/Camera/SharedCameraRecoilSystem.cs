@@ -50,7 +50,8 @@ public abstract partial class SharedCameraRecoilSystem : EntitySystem
     ///     If the entity is missing <see cref="CameraRecoilComponent" /> and/or <see cref="EyeComponent" />,
     ///     this call will have no effect. It is safe to call this function on any entity.
     /// </remarks>
-    public abstract void KickCamera(EntityUid euid, Vector2 kickback, CameraRecoilComponent? component = null);
+    public abstract void KickCamera(EntityUid euid, Vector2 kickback, CameraRecoilComponent? component = null,
+        CameraShakeSource source = CameraShakeSource.General); // BW: per-source screen shake
 
     private void UpdateEyes(float frameTime)
     {
@@ -99,16 +100,25 @@ public abstract partial class SharedCameraRecoilSystem : EntitySystem
     }
 }
 
+// BW start
 [Serializable]
 [NetSerializable]
 public sealed class CameraKickEvent : EntityEventArgs
 {
     public readonly NetEntity NetEntity;
     public readonly Vector2 Recoil;
+    public readonly CameraShakeSource Source;
 
     public CameraKickEvent(NetEntity netEntity, Vector2 recoil)
+        : this(netEntity, recoil, CameraShakeSource.General)
+    {
+    }
+
+    public CameraKickEvent(NetEntity netEntity, Vector2 recoil, CameraShakeSource source)
     {
         Recoil = recoil;
         NetEntity = netEntity;
+        Source = source;
     }
 }
+// BW end

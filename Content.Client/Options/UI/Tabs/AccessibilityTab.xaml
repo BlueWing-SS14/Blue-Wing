@@ -47,6 +47,11 @@
                 <ui:OptionSlider Name="ScreenShakeIntensitySlider"
                                  Title="{Loc 'ui-options-screen-shake-intensity'}"
                                  ToolTip="{Loc 'ui-options-screen-shake-intensity-tooltip'}" /> <!-- BW: tooltip -->
+                <!-- BW start: per-source screen shake -->
+                <ui:OptionSlider Name="ExplosionScreenShakeIntensitySlider"
+                                 Title="{Loc 'ui-options-explosion-screen-shake-intensity'}"
+                                 ToolTip="{Loc 'ui-options-explosion-screen-shake-intensity-tooltip'}" />
+                <!-- BW end -->
                 <ui:OptionSlider Name="ChatWindowOpacitySlider" Title="{Loc 'ui-options-chat-window-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleTextOpacitySlider" Title="{Loc 'ui-options-speech-bubble-text-opacity'}" />
                 <ui:OptionSlider Name="SpeechBubbleSpeakerOpacitySlider" Title="{Loc 'ui-options-speech-bubble-speaker-opacity'}" />

@@ -10,6 +10,7 @@ public sealed partial class CameraRecoilSystem : SharedCameraRecoilSystem
     [Dependency] private IConfigurationManager _configManager = default!;
 
     private float _intensity;
+    private float _explosionIntensity = 1f; // BW: per-source screen shake
 
     public override void Initialize()
     {
@@ -17,6 +18,7 @@ public sealed partial class CameraRecoilSystem : SharedCameraRecoilSystem
         SubscribeNetworkEvent<CameraKickEvent>(OnCameraKick);
 
         Subs.CVar(_configManager, CCVars.ScreenShakeIntensity, OnCvarChanged, true);
+        Subs.CVar(_configManager, CCVars.ExplosionScreenShakeIntensity, OnExplosionCvarChanged, true); // BW: per-source screen shake
     }
 
     private void OnCvarChanged(float value)
@@ -24,20 +26,36 @@ public sealed partial class CameraRecoilSystem : SharedCameraRecoilSystem
         _intensity = value;
     }
 
-    private void OnCameraKick(CameraKickEvent ev)
+    // BW start
+    private void OnExplosionCvarChanged(float value)
     {
-        KickCamera(GetEntity(ev.NetEntity), ev.Recoil);
+        _explosionIntensity = value;
     }
 
-    public override void KickCamera(EntityUid uid, Vector2 recoil, CameraRecoilComponent? component = null)
+    private float GetSourceIntensity(CameraShakeSource source)
+        => source switch
+        {
+            CameraShakeSource.Explosion => _explosionIntensity,
+            _ => _intensity,
+        };
+    // BW end
+
+    private void OnCameraKick(CameraKickEvent ev)
     {
-        if (_intensity == 0)
+        KickCamera(GetEntity(ev.NetEntity), ev.Recoil, source: ev.Source); // BW: keep the shake source
+    }
+
+    public override void KickCamera(EntityUid uid, Vector2 recoil, CameraRecoilComponent? component = null,
+        CameraShakeSource source = CameraShakeSource.General) // BW: source param
+    {
+        var intensity = GetSourceIntensity(source); // BW: per-source screen shake
+        if (intensity <= 0f)
             return;
 
         if (!Resolve(uid, ref component, false))
             return;
 
-        recoil *= _intensity;
+        recoil *= intensity;
 
         // Use really bad math to "dampen" kicks when we're already kicked.
         var existing = component.CurrentKick.Length();

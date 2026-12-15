@@ -358,6 +358,8 @@ ui-options-disable-singulo-warp = Singularity
 ui-options-disable-singulo-warp-tooltip = Disables the screen warping effect on the singularity.
 
 ui-options-screen-shake-intensity = Screen shake intensity
+ui-options-explosion-screen-shake-intensity = Explosion screen shake intensity
+ui-options-explosion-screen-shake-intensity-tooltip = Scales camera shake caused by explosions.
 
 ui-options-chat-window-opacity = Chat window opacity
 ui-options-speech-bubble-text-opacity = Speech bubble text opacity
