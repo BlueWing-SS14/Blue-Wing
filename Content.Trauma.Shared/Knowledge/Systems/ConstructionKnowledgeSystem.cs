@@ -57,6 +57,8 @@ public sealed partial class ConstructionKnowledgeSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnConstructed(Entity<KnowledgeHolderComponent> ent, ref ConstructedEvent args)
     {
+        if (!_knowledge.SkillsEnabled) return; // BW: no quality roll when skills are disabled
+
         if (!ProtoMan.Resolve<ConstructionPrototype>(args.Prototype, out var proto))
             return;
 
@@ -97,6 +99,8 @@ public sealed partial class ConstructionKnowledgeSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnForgingCompleted(Entity<KnowledgeHolderComponent> ent, ref ForgingCompletedEvent args)
     {
+        if (!_knowledge.SkillsEnabled) return; // BW: no quality roll when skills are disabled
+
         var item = args.Target;
         if (EnsureComp<QualityComponent>(item, out var quality))
             return;

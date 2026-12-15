@@ -6,7 +6,9 @@ using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Whitelist;
+using Content.Trauma.Common.CCVar; // BW: track skills CVar
 using Content.Trauma.Common.Knowledge.Systems;
+using Robust.Shared.Configuration; // BW: track skills CVar
 using Robust.Shared.Containers;
 using System.Linq;
 
@@ -21,6 +23,7 @@ public sealed partial class EnchantingSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private CommonKnowledgeSystem _knowledge = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // BW: track skills CVar
     [Dependency] private EntityQuery<EnchantComponent> _query = default!;
     [Dependency] private EntityQuery<EnchantedComponent> _enchantedQuery = default!;
     [Dependency] private EntityQuery<ItemComponent> _itemQuery = default!;
@@ -33,11 +36,13 @@ public sealed partial class EnchantingSystem : EntitySystem
     private HashSet<Entity<EnchantedComponent>> _enchantedItems = new();
 
     private static readonly EntProtoId MagicalLiteracy = "MagicalLiteracyKnowledge";
+    private bool _skillsEnabled; // BW: track skills CVar
 
     public override void Initialize()
     {
         base.Initialize();
 
+        Subs.CVar(_cfg, TraumaCVars.SkillsEnabled, x => _skillsEnabled = x, true); // BW: track skills CVar
         _enchantName = Factory.CompName<EnchantComponent>();
 
         CacheEnchants();
@@ -55,9 +60,15 @@ public sealed partial class EnchantingSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        var mastery = 0;
-        if (_knowledge.GetKnowledge(args.Examiner, MagicalLiteracy) is { } skill)
-            mastery = _knowledge.GetMastery(skill.Comp);
+        // BW start: show all enchants when skills are disabled
+        var mastery = int.MaxValue;
+        if (_skillsEnabled)
+        {
+            mastery = _knowledge.GetKnowledge(args.Examiner, MagicalLiteracy) is { } skill
+                ? _knowledge.GetMastery(skill.Comp)
+                : 0;
+        }
+        // BW end
 
         using (args.PushGroup(nameof(EnchantedComponent)))
         {
