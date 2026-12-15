@@ -57,6 +57,8 @@ public sealed partial class ConstructionKnowledgeSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnConstructed(Entity<KnowledgeHolderComponent> ent, ref ConstructedEvent args)
     {
+        if (!_knowledge.SkillsEnabled) return; // BW: skills disabled
+
         if (!ProtoMan.Resolve<ConstructionPrototype>(args.Prototype, out var proto))
             return;
 
