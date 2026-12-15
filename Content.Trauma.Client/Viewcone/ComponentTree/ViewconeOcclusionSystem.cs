@@ -12,11 +12,22 @@ namespace Content.Trauma.Client.Viewcone.ComponentTree;
 public sealed partial class ViewconeOcclusionSystem : ComponentTreeSystem<ViewconeOccludableTreeComponent, ViewconeOccludableComponent>
 {
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private ViewconeOverlaySystem _viewcone = default!; // BW: viewcone activity
     [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     protected override bool DoFrameUpdate => true;
     protected override bool DoTickUpdate => false;
     protected override bool Recursive => false;
+
+    // BW start
+    public override void FrameUpdate(float frameTime)
+    {
+        if (!_viewcone.Active)
+            return;
+
+        base.FrameUpdate(frameTime);
+    }
+    // BW end
 
     protected override Box2 ExtractAabb(in ComponentTreeEntry<ViewconeOccludableComponent> entry, Vector2 pos, Angle rot)
     {

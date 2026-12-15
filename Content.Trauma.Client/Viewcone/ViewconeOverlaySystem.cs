@@ -329,6 +329,9 @@ public sealed partial class ViewconeOverlaySystem : EntitySystem
 
     public bool IgnoresViewcone(EntityUid uid)
     {
+        if (!Exists(uid)) // BW: ignore deleted entities
+            return false;
+
         var ev = new ViewconeOverrideEvent();
         RaiseLocalEvent(uid, ref ev);
         return ev.Override;
