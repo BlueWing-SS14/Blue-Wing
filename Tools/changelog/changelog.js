@@ -3,10 +3,12 @@
 // The default category, and a map of category cl name to filename in Resources/Changelog
 const ChangelogsDir = "../../Resources/Changelog/"; // must have trailing /
 // IF YOU ARE A FORK, CHANGE THESE!!!!!!!!!!!!
-const MainCategory = "TRAUMA";
-const MainCategoryPath = "TraumaChangelog.yml";
+// Blue Wing - own file, so upstream merges don't conflict with our entries
+const MainCategory = "BLUEWING";
+const MainCategoryPath = "BlueWingChangelog.yml";
 const CategoryPaths = {
 	[MainCategory]: MainCategoryPath,
+	TRAUMA: "TraumaChangelog.yml",
 	WIZDEN: "Changelog.yml",
     WIZDENADMIN: "Admin.yml",
     MAPS: "Maps.yml",
@@ -38,7 +40,7 @@ const fs = require("fs");
 const yaml = require("js-yaml");
 
 // Regexes
-const HeaderRegex = /^\s*(?::cl:|🆑) *([a-z0-9_\-() ,.]+)?\s+(.+)/ims; // :cl: or 🆑 [0] followed by optional author name [1] and the changelog [2]
+const HeaderRegex = /^\s*(?::cl:|🆑) *([\p{L}0-9_\-() ,.]+)?\s+(.+)/imsu; // :cl: or 🆑 [0] followed by optional author name [1] and the changelog [2]
 const LineRegex = /\r?\n/;
 const CategoryRegex = /^([a-zA-Z]+)\s*:/;
 const EntryRegex = /^ *[*-]? *(add|remove|tweak|fix):\s*([^\n\r]+)\s*$/im; // * or - followed by change type [0] and change message [1]
@@ -80,7 +82,7 @@ async function main() {
     time = time.replace("z", ".0000000+00:00").replace("Z", ".0000000+00:00");
 
     // Remove comments from the body
-    commentlessBody = body.replace(CommentRegex, '');
+    const commentlessBody = (body ?? '').replace(CommentRegex, ''); // body is null if the description is empty
 
     // Get author
     const headerMatch = HeaderRegex.exec(commentlessBody);
@@ -154,7 +156,7 @@ function getChanges(body) {
     	}
 
         (entries[category] ??= [])
-        	.push({ type: match[1], message: match[2].trim() });
+        	.push({ type: match[1].toLowerCase(), message: match[2].trim() });
         empty = false;
     }
 
@@ -197,6 +199,12 @@ function writeChangelog(path, entry) {
 
     const file = fs.readFileSync(path, "utf8");
     const data = yaml.load(file);
+
+    // Blue Wing - don't add the same PR twice if the workflow gets re-run
+    if (data.Entries.some(e => e.url === entry.url)) {
+    	console.log(`${entry.url} is already in ${path}, skipping`);
+    	return;
+    }
 
 	entry.id = getHighestCLNumber(data.Entries) + 1;
 
