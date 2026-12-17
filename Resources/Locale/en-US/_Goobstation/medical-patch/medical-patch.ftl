@@ -13,3 +13,5 @@ goobstation-medicalpatch-sticy-trystick = Started placing patch
 goobstation-medicalpatch-sticy-trystick-success = Patch placed
 goobstation-medicalpatch-sticy-tryremove = Started removing patch
 goobstation-medicalpatch-sticy-tryremove-success = Patch removed
+
+goobstation-medicalpatch-no-room-to-inject = There is no room to inject the patch's reagents

@@ -46,3 +46,5 @@ implanter-label-draw = [color=red]{$implantName}[/color]
     Mode: [color=white]{$modeString}[/color]
 
 implanter-contained-implant-text = [color=green]{$desc}[/color]
+
+injector-invalid-injector-toggle-mode = Invalid mode

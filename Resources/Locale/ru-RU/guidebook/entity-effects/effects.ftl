@@ -639,3 +639,21 @@ entity-effect-guidebook-make-trap-in-container =
         [1] Заключает
         *[other] заключить
     } цель в { $entityname }
+
+entity-effect-guidebook-detach-part =
+    { $chance ->
+        [1] Отсоединяет
+        *[other] отсоединять
+    } орган от тела
+
+entity-effect-guidebook-gib =
+    { $chance ->
+        [1] Разрывает
+        *[other] разрывать
+    } цель на куски
+
+entity-effect-guidebook-regenerate-part =
+    { $chance ->
+        [1] Восстанавливает
+        *[other] восстанавливать
+    } орган «{$slot}» у цели

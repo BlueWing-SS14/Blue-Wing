@@ -12,3 +12,5 @@ cult-rending-drawing-finished = The Geometer Of Blood has finished drawing the r
 cult-rending-already-summoning = Can not start the ritual: it's already in progress.
 cult-rending-started = The Geometer Of Blood has started the ritual of Dimensional Rending!
 cult-rending-prevented = Someone has stopped the ritual.
+
+blood-cult-summon-cuffed = Cannot summon a cuffed cultist!

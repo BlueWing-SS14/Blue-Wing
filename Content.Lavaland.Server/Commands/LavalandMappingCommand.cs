@@ -16,9 +16,9 @@ public sealed partial class LavalandMappingCommand : IConsoleCommand
 
     public string Command => "mappinglavaland";
 
-    public string Description => "Loads lavaland world on a new map. Be careful, this can cause freezes on runtime!";
+    public string Description => Loc.GetString("cmd-mappinglavaland-desc");
 
-    public string Help => "mappinglavaland <prototype id> <seed (optional)>";
+    public string Help => Loc.GetString("cmd-mappinglavaland-help");
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
@@ -28,20 +28,20 @@ public sealed partial class LavalandMappingCommand : IConsoleCommand
         switch (args.Length)
         {
             case 0:
-                shell.WriteLine(Loc.GetString("Enter Lavaland prototype ID as a first argument"));
+                shell.WriteLine(Loc.GetString("cmd-mappinglavaland-arg-missing"));
                 shell.WriteLine(Help);
                 return;
             case 1:
                 if (!_proto.TryIndex(args[0], out lavalandProto))
                 {
-                    shell.WriteLine(Loc.GetString("Wrong lavaland prototype!"));
+                    shell.WriteLine(Loc.GetString("cmd-mappinglavaland-invalid-prototype"));
                     return;
                 }
                 break;
             case 2:
                 if (!_proto.TryIndex(args[0], out lavalandProto))
                 {
-                    shell.WriteLine(Loc.GetString("Wrong lavaland prototype!"));
+                    shell.WriteLine(Loc.GetString("cmd-mappinglavaland-invalid-prototype"));
                     return;
                 }
 
@@ -63,8 +63,8 @@ public sealed partial class LavalandMappingCommand : IConsoleCommand
             lavalandSys.EnsurePreloaderMap();
 
         if (!lavalandSys.SetupLavalandPlanet(lavalandProto, out var lavaland, lavalandSeed))
-            shell.WriteLine("Failed to load lavaland! Ensure that lavaland.enabled CVar is set to true and check server-side logs.");
+            shell.WriteLine(Loc.GetString("cmd-mappinglavaland-failed"));
         else
-            shell.WriteLine($"Successfully created new lavaland map: {_entityManager.ToPrettyString(lavaland)}");
+            shell.WriteLine(Loc.GetString("cmd-mappinglavaland-success", ("map", _entityManager.ToPrettyString(lavaland))));
     }
 }

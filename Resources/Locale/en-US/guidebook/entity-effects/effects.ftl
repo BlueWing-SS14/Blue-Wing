@@ -557,3 +557,21 @@ entity-effect-guidebook-plant-mutate-chemicals =
         [1] Mutates
         *[other] mutate
     } a plant to produce {$name}
+
+entity-effect-guidebook-detach-part =
+    { $chance ->
+        [1] Detaches
+        *[other] detach
+    } the organ from the body
+
+entity-effect-guidebook-gib =
+    { $chance ->
+        [1] Gibs
+        *[other] gib
+    } the target
+
+entity-effect-guidebook-regenerate-part =
+    { $chance ->
+        [1] Regenerates
+        *[other] regenerate
+    } the target's {$slot}

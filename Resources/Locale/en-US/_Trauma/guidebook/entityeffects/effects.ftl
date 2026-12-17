@@ -111,3 +111,27 @@ entity-effect-guidebook-heal-bone-damage = { $chance ->
      [1] heals
      *[other] heal
 } {NATURALFIXED($amount, 2)} bone damage
+
+entity-effect-guidebook-random-polymorph = {$chance ->
+    [1] randomly polymorphs
+    *[other] randomly polymorph
+} the target
+
+entity-effect-paint-target-guidebook-text = {$chance ->
+    [1] paints
+    *[other] paint
+} the target
+
+entity-effect-guidebook-relay-mutated = for the target mob, {$effect}
+
+entity-effect-guidebook-relay-puller = for the entity pulling the target, {$effect}
+
+entity-effect-guidebook-remove-snares = {$chance ->
+    [1] removes
+    *[other] remove
+} snares from the target
+
+entity-effect-guidebook-revert-polymorph = {$chance ->
+    [1] reverts
+    *[other] revert
+} the target's polymorph

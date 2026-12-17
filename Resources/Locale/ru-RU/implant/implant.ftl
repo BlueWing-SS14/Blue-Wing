@@ -26,3 +26,5 @@ implanter-label-draw = [color=red]{ $implantName }[/color]
     Режим: [color=white]{ $modeString }[/color]
 
 implanter-contained-implant-text = [color=green]{ $desc }[/color]
+
+injector-invalid-injector-toggle-mode = Недопустимый режим

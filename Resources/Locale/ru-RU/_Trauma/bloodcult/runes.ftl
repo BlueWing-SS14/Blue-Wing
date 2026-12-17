@@ -19,3 +19,5 @@ cult-rending-already-summoning = Нельзя начать ритуал: он у
 cult-rending-started = Геометр Крови начал ритуал разрыва измерений!
 
 cult-rending-prevented = Кто-то остановил ритуал.
+
+blood-cult-summon-cuffed = Нельзя призвать культиста в наручниках!

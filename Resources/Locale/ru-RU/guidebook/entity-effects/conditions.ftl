@@ -111,3 +111,9 @@ entity-condition-guidebook-bloodlevel =
     }
 
 entity-condition-guidebook-is-sleeping-condition = цель спит
+
+entity-condition-guidebook-has-organ =
+    цель { $invert ->
+        [true] не имеет
+        *[false] имеет
+    } орган «{$organ}»

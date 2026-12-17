@@ -78,13 +78,12 @@ public sealed partial class MedicalPatchSystem : EntitySystem
         }
         if (!_solution.TryGetInjectableSolution(target, out var targetSoln, out var targetSolution))
         {
-            //_popup.PopupEntity(Loc.GetString("Medical Patch cant find a bloodsystem"), target);
             return false;
         }
         var realTransferAmount = FixedPoint2.Min(transferAmount, targetSolution.AvailableVolume);
         if (realTransferAmount <= 0)
         {
-            _popup.PopupEntity(Loc.GetString("No room to inject"), target);
+            _popup.PopupEntity(Loc.GetString("goobstation-medicalpatch-no-room-to-inject"), target);
             return true;
         }
         var removedSolution = _solution.SplitSolution(medicalPatchSoln.Value, realTransferAmount);

@@ -114,3 +114,27 @@ entity-effect-guidebook-heal-bone-damage = { $chance ->
      [1] лечит
      *[other] лечить
 } {NATURALFIXED($amount, 2)} ед. костного урона
+
+entity-effect-guidebook-random-polymorph = {$chance ->
+    [1] случайно превращает
+    *[other] случайно превращать
+} цель
+
+entity-effect-paint-target-guidebook-text = {$chance ->
+    [1] красит
+    *[other] красить
+} цель
+
+entity-effect-guidebook-relay-mutated = для существа-цели: {$effect}
+
+entity-effect-guidebook-relay-puller = для существа, тянущего цель: {$effect}
+
+entity-effect-guidebook-remove-snares = {$chance ->
+    [1] снимает
+    *[other] снимать
+} путы с цели
+
+entity-effect-guidebook-revert-polymorph = {$chance ->
+    [1] отменяет
+    *[other] отменять
+} превращение цели

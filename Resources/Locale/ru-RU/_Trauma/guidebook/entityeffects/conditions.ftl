@@ -32,3 +32,17 @@ entity-condition-guidebook-organ-slot = у части тела «{$part}» це�
 }
 
 entity-condition-guidebook-moving = цель движется со скоростью не менее { $speed } м/с
+
+entity-condition-guidebook-dna-unstable = ДНК цели нестабильна
+entity-condition-guidebook-holding-item = цель держит предмет в руках
+entity-condition-guidebook-standing = цель стоит на ногах
+entity-condition-guidebook-in-container = цель находится внутри контейнера
+
+entity-condition-guidebook-vital-damage =
+    { $max ->
+        [2147483648] у цели как минимум { NATURALFIXED($min, 2) } критического урона
+        *[other] { $min ->
+                [0] у цели не более { NATURALFIXED($max, 2) } критического урона
+                *[other] у цели от { NATURALFIXED($min, 2) } до { NATURALFIXED($max, 2) } критического урона
+            }
+    }

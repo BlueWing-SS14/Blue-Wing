@@ -38,7 +38,7 @@ public sealed partial class CultRuneBloodBoilSystem : EntitySystem
 
         if (targets.Count == 0)
         {
-            args.Popup = Loc.GetString("cult-blood-boil-rune-no-targets");
+            args.Popup = Loc.GetString("cult-rune-no-targets");
             return;
         }
 

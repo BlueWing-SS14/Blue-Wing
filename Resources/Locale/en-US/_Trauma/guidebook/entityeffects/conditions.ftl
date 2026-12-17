@@ -23,3 +23,17 @@ entity-condition-guidebook-organ-slot = the target's {$part} {$inverted ->
 } {$slot} slot
 
 entity-condition-guidebook-moving = the target is moving at least { $speed } m/s
+
+entity-condition-guidebook-dna-unstable = the target's DNA is unstable
+entity-condition-guidebook-holding-item = the target is holding an item
+entity-condition-guidebook-standing = the target is standing
+entity-condition-guidebook-in-container = the target is inside a container
+
+entity-condition-guidebook-vital-damage =
+    { $max ->
+        [2147483648] the target has at least {NATURALFIXED($min, 2)} vital damage
+        *[other] { $min ->
+                    [0] the target has at most {NATURALFIXED($max, 2)} vital damage
+                    *[other] the target has between {NATURALFIXED($min, 2)} and {NATURALFIXED($max, 2)} vital damage
+                 }
+    }

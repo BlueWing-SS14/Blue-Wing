@@ -9,3 +9,5 @@ goobstation-medicalpatch-sticy-trystick-success = Пластырь наклее�
 goobstation-medicalpatch-sticy-tryremove = Начинаете снимать пластырь
 
 goobstation-medicalpatch-sticy-tryremove-success = Пластырь снят
+
+goobstation-medicalpatch-no-room-to-inject = Недостаточно места для введения реагентов пластыря

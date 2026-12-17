@@ -95,3 +95,9 @@ entity-condition-guidebook-internals =
 
 entity-condition-guidebook-mouth-uncovered-condition =
     the mob has an uncovered mouth
+
+entity-condition-guidebook-has-organ =
+    the target { $invert ->
+                 [true] does not have
+                 *[false] has
+                } a {$organ}

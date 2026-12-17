@@ -247,7 +247,7 @@ public sealed partial class LoadoutSystem : EntitySystem
             }
         }
 
-        return Loc.GetString($"unknown");
+        return Loc.GetString("loadout-unknown");
     }
 
     private void OnMapInit(EntityUid uid, LoadoutComponent component, MapInitEvent args)

@@ -36,3 +36,5 @@ time-transfer-panel-no-player-database-message = Игрок не найден в
 
 # Please change it if you really-really need to do it
 time-transfer-panel-author = Сделано BombasterDS для Goobstation
+
+time-transfer-panel-warning-no-perms = У вас нет прав на перенос времени
