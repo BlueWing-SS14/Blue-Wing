@@ -17,6 +17,8 @@ namespace Content.Client.Lobby.UI
         private const float LayoutHorizontalOverhead = 30f;
         private float _lastRightPanelWidth;
         private bool _manuallyCollapsed;
+        private bool _manuallyExpanded;
+        private bool _fitCheckQueued;
         // BW end
         public LobbyGui()
         {
@@ -34,14 +36,18 @@ namespace Content.Client.Lobby.UI
             CollapseButton.OnPressed += _ =>
             {
                 _manuallyCollapsed = true;
+                _manuallyExpanded = false;
                 TogglePanel(false);
             };
             ExpandButton.OnPressed += _ =>
             {
                 _manuallyCollapsed = false;
+                _manuallyExpanded = true;
                 TogglePanel(true);
             };
             // BW end
+
+            CharacterSetupState.OnResized += QueueFitCheck; // BW start: the setup gets its real desired size only after it is laid out
         }
 
         public void SwitchState(LobbyGuiState state)
@@ -55,14 +61,17 @@ namespace Content.Client.Lobby.UI
                     DefaultState.Visible = true;
                     // BW start: restore the right panel
                     _manuallyCollapsed = false;
+                    _manuallyExpanded = false;
                     TogglePanel(true);
                     // BW end
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
+                    _manuallyExpanded = false; // BW: re-evaluate the fit on every entry
 
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
                     UpdateRightPanelForSetup(); // BW: auto-collapse right panel
+                    QueueFitCheck(); // BW: DesiredSize is still zero until the layout pass runs
 
                     break;
             }
@@ -80,8 +89,26 @@ namespace Content.Client.Lobby.UI
                 UpdateRightPanelForSetup();
         }
 
+        private void QueueFitCheck()
+        {
+            if (_fitCheckQueued)
+                return;
+
+            _fitCheckQueued = true;
+            UserInterfaceManager.DeferAction(() =>
+            {
+                _fitCheckQueued = false;
+
+                if (CharacterSetupState.Visible)
+                    UpdateRightPanelForSetup();
+            });
+        }
+
         private void UpdateRightPanelForSetup()
         {
+            if (_manuallyExpanded)
+                return;
+
             if (!CanFitRightPanel())
             {
                 if (RightSide.Visible || !ExpandPanel.Visible)
