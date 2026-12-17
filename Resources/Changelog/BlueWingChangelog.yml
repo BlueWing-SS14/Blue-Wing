@@ -29,3 +29,10 @@ Entries:
   id: 2
   time: '2026-12-17T01:27:08.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/15
+- author: AwareFoxy
+  changes:
+  - type: Add
+    message: Апстрим на 17.12
+  id: 3
+  time: '2026-12-17T01:57:20.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/16
