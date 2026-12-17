@@ -24,7 +24,7 @@ loadout-group-roboticist-envirosuit = Защитный костюм робото
 loadout-group-roboticist-envirogloves = Защитные перчатки робототехника
 
 # DClass
-loadout-group-dclass-jumpsuit = Комбинезон Д-класса
+loadout-group-dclass-jumpsuit = Комбинезон нулевого стажёра
 
 loadout-group-dclass-mask = Маска
 
@@ -36,11 +36,11 @@ loadout-group-dclass-shoes = Обувь
 
 loadout-group-dclass-neck = Шея
 
-loadout-group-dclass-envirohelm = Защитный шлем Д-класса
+loadout-group-dclass-envirohelm = Защитный шлем нулевого стажёра
 
-loadout-group-dclass-envirosuit = Защитный костюм Д-класса
+loadout-group-dclass-envirosuit = Защитный костюм нулевого стажёра
 
-loadout-group-dclass-envirogloves = Защитные перчатки Д-класса
+loadout-group-dclass-envirogloves = Защитные перчатки нулевого стажёра
 
 # Tram driver
 loadout-group-tramdriver-trinkets = Безделушки машиниста трамвая

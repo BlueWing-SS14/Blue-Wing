@@ -84,7 +84,7 @@ reinforcement-research-assistant-name = Нанять научного ассис
 
 reinforcement-research-assistant-desc = Наймите научного ассистента для поддержки научных операций. Минимальное время прибытия — три минуты.
 
-reinforcement-dclass-name = Купить Д-класс
+reinforcement-dclass-name = Купить нулевого стажёра
 
 reinforcement-dclass-desc = Наймите расходного сотрудника, подобранного на какой-нибудь захолустной планете. Минимальное время прибытия — три минуты.
 
