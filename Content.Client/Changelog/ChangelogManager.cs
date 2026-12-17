@@ -19,7 +19,7 @@ namespace Content.Client.Changelog
         [Dependency] private IConfigurationManager _configManager = default!;
 
         private const string SawmillName = "changelog";
-        public const string MainChangelogName = "Traumalog";
+        public const string MainChangelogName = "BlueWing"; // Blue Wing - was Traumalog
 
         private ISawmill _sawmill = default!;
 

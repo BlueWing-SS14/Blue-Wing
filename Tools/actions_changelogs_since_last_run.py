@@ -26,7 +26,10 @@ DISCORD_SPLIT_LIMIT = 2000
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL")
 TRUNCATION_SUFFIX = " [...]"
 
-CHANGELOG_FILE = "Resources/Changelog/TraumaChangelog.yml"
+# Blue Wing - if set, compare against this local file instead of the last publish run
+OLD_CHANGELOG_FILE = os.environ.get("OLD_CHANGELOG_FILE")
+
+CHANGELOG_FILE = "Resources/Changelog/BlueWingChangelog.yml"  # Blue Wing
 
 TYPES_TO_EMOJI = {"Fix": "🐛", "Add": "🆕", "Remove": "❌", "Tweak": "⚒️"}
 
@@ -45,6 +48,8 @@ def main():
         # to debug this script locally, you can use
         # a separate local file as the old changelog
         last_changelog_stream = DEBUG_CHANGELOG_FILE_OLD.read_text(encoding="utf-8-sig")
+    elif OLD_CHANGELOG_FILE:  # Blue Wing
+        last_changelog_stream = Path(OLD_CHANGELOG_FILE).read_text(encoding="utf-8-sig")
     else:
         # when running this normally in a GitHub actions workflow,
         # it will get the old changelog from the GitHub API
