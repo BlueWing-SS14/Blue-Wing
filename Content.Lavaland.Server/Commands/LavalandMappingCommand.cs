@@ -62,9 +62,9 @@ public sealed partial class LavalandMappingCommand : IConsoleCommand
         if (lavalandSys.GetPreloaderEntity() == null)
             lavalandSys.EnsurePreloaderMap();
 
-        if (!lavalandSys.SetupLavalandPlanet(lavalandProto, out var lavaland, lavalandSeed))
+        if (!lavalandSys.SetupLavalandPlanet(lavalandProto, out var lavaland, lavalandSeed) || lavaland == null)
             shell.WriteLine(Loc.GetString("cmd-mappinglavaland-failed"));
         else
-            shell.WriteLine(Loc.GetString("cmd-mappinglavaland-success", ("map", _entityManager.ToPrettyString(lavaland))));
+            shell.WriteLine(Loc.GetString("cmd-mappinglavaland-success", ("map", _entityManager.ToPrettyString(lavaland.Value.Owner))));
     }
 }
