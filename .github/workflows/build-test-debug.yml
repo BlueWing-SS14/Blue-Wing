@@ -1,4 +1,4 @@
-name: Build & Test Debug
+name: CI
 
 on:
   merge_group:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build-release:
-    name: Release Build & YAML Linter
+    name: Release
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -30,7 +30,7 @@ jobs:
       run: dotnet run --project Content.YAMLLinter -c Release --no-build
 
   build-debug:
-    name: DebugOpt Build
+    name: Debug
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -68,7 +68,7 @@ jobs:
         if-no-files-found: error
 
   test-main:
-    name: Integration Tests
+    name: Integration
     needs: build-debug
     # A failed build must fail the existing required checks instead of skipping them.
     if: ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
@@ -124,7 +124,7 @@ jobs:
         compression-level: 9
 
   test-maps:
-    name: Map & GameRule Tests
+    name: Maps
     needs: build-debug
     # A failed build must fail the existing required checks instead of skipping them.
     if: ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
