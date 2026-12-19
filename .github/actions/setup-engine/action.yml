@@ -1,0 +1,12 @@
+name: Set up engine
+description: Resolve the requested engine revision before fetching nested submodules.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: git submodule update --init
+    - uses: Trauma-Station/submodule-dependency@v0.2.2
+      with:
+        map: '{"QuietToolbox":"RobustToolbox"}'
+    - shell: bash
+      run: git -C RobustToolbox submodule update --init --recursive

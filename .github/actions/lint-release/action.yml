@@ -1,0 +1,11 @@
+name: Release build and YAML linter
+description: Build the solution including Content.Packaging and validate prototypes.
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/restore
+    - shell: bash
+      run: dotnet build --configuration Release --no-restore /p:WarningsAsErrors= /m
+    - shell: bash
+      run: dotnet run --project Content.YAMLLinter --configuration Release --no-build

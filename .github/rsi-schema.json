@@ -3,7 +3,7 @@
    "default":{
 
    },
-   "description":"JSON Schema for SS14 RSI validation.",
+   "description":"JSON-схема для проверки RSI в SS14.",
    "examples":[
       {
          "version":1,
@@ -62,20 +62,20 @@
       "size",
       "states"
    ],
-   "title":"RSI Schema",
+   "title":"Схема RSI",
    "type":"object",
    "properties":{
       "version":{
          "$id":"#/properties/version",
          "default":"",
-         "description":"RSI version integer.",
-         "title":"The version schema",
+         "description":"Версия RSI (целое число).",
+         "title":"Версия",
          "type":"integer"
       },
       "license":{
          "$id":"#/properties/license",
          "default":"",
-         "description":"The license for the associated icon states. Restricted to SS14-compatible asset licenses.",
+         "description":"Лицензия для состояний иконок. Только лицензии ассетов, совместимые с SS14.",
          "enum":[
             "CC-BY-SA-3.0",
             "CC-BY-SA-4.0",
@@ -88,14 +88,14 @@
          "examples":[
             "CC-BY-SA-3.0"
          ],
-         "title":"License",
+         "title":"Лицензия",
          "type":"string"
       },
       "copyright":{
          "$id":"#/properties/copyright",
          "type":"string",
-         "title":"Copyright Info",
-         "description":"The copyright holder. This is typically a link to the commit of the codebase that the icon is pulled from.",
+         "title":"Авторские права",
+         "description":"Правообладатель. Обычно это ссылка на коммит кодовой базы, из которой взята иконка.",
          "default":"",
          "examples":[
             "Taken from CODEBASE at COMMIT LINK"
@@ -106,14 +106,14 @@
          "default":{
 
          },
-         "description":"The dimensions of the sprites inside the RSI.  This is not the size of the PNG files that store the sprite sheet.",
+         "description":"Размер спрайтов внутри RSI. Это не размер PNG-файлов со спрайт-листами.",
          "examples":[
             {
                "x":32,
                "y":32
             }
          ],
-         "title":"Sprite Dimensions",
+         "title":"Размер спрайтов",
          "required":[
             "x",
             "y"
@@ -142,8 +142,8 @@
       "states":{
          "$id":"#/properties/states",
          "type":"array",
-         "title":"Icon States",
-         "description":"Metadata for icon states. Includes name, directions, delays, etc.",
+         "title":"Состояния иконок",
+         "description":"Метаданные состояний иконок: имя, направления, задержки и т.д.",
          "default":[
 
          ],

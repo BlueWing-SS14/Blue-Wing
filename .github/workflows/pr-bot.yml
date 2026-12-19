@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 10
     steps:
     - name: "Labels: Untriaged"
-      if: ${{ !cancelled() && github.event.action == 'opened' && join(github.event.issue.labels) == '' }}
+      if: ${{ !cancelled() && github.event.action == 'opened' && !github.event.issue.labels[0] && !github.event.pull_request.labels[0] }}
       env:
         GH_TOKEN: ${{ github.token }}
         NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}

@@ -32,5 +32,5 @@
 
 "Changes: No C#":
 - changed-files:
-  # Equiv to any-glob-to-all as long as this has one matcher. If ALL changed files are not C# files, then apply label.
+  # Пока здесь один шаблон, это то же самое, что any-glob-to-all. Метка ставится, если среди изменённых файлов нет ни одного C#.
   - all-globs-to-all-files: "!**/*.cs"

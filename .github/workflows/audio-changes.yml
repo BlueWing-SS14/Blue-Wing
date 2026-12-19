@@ -34,20 +34,34 @@ jobs:
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         MODIFIED: ${{ steps.files.outputs.modified }}
         ADDED: ${{ steps.files.outputs.added }}
+      shell: python
       run: |
-        count=0
-        infos=""
-        while IFS= read -r path; do
-          [ -n "$path" ] || continue
-          count=$((count + 1))
-          url_path=$(jq -rn --arg p "$path" '$p | split("/") | map(@uri) | join("/")')
-          gh api -H "Accept: application/vnd.github.raw" "repos/$HEAD_REPO/contents/$url_path?ref=$HEAD_SHA" > "$RUNNER_TEMP/sound"
-          infos+="$path: $(file -b "$RUNNER_TEMP/sound")"$'\n'
-        done < <(jq -r '.[]' <<< "$MODIFIED"; jq -r '.[]' <<< "$ADDED")
+        import json
+        import os
+        import secrets
+        import subprocess
+        import tempfile
+        from concurrent.futures import ThreadPoolExecutor
+        from urllib.parse import quote
 
-        echo "Infos = $infos"
-        delim="EOF_$(openssl rand -hex 8)"
-        printf 'info<<%s\n**Sound Bot**\n\nThis PR changed %d sounds:\n<details>\n\n```\n%s```\n\n</details>\n%s\n' "$delim" "$count" "$infos" "$delim" >> "$GITHUB_OUTPUT"
+        def describe(path):
+            url = f"repos/{os.environ['HEAD_REPO']}/contents/{quote(path)}?ref={os.environ['HEAD_SHA']}"
+            with tempfile.NamedTemporaryFile() as sound:
+                subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", url],
+                               stdout=sound, check=True)
+                info = subprocess.check_output(["file", "-b", sound.name], text=True)
+            return f"{path}: {info}"
+
+        paths = json.loads(os.environ["MODIFIED"] or "[]") + json.loads(os.environ["ADDED"] or "[]")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            details = "".join(pool.map(describe, paths))
+
+        delimiter = secrets.token_hex(16)
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print(f"info<<{delimiter}", file=output)
+            print(f"**Sound Bot**\n\nThis PR changed {len(paths)} sounds:\n<details>\n", file=output)
+            print("```\n" + details + "```\n\n</details>", file=output)
+            print(delimiter, file=output)
 
     - name: Potentially find comment
       uses: peter-evans/find-comment@v4
@@ -74,11 +88,4 @@ jobs:
         body: |
           ${{ steps.info.outputs.info }}
 
-    - name: Update comment to read that it has been edited
-      if: steps.fc.outputs.comment-id != ''
-      uses: peter-evans/create-or-update-comment@v5
-      with:
-        comment-id: ${{ steps.fc.outputs.comment-id }}
-        edit-mode: append
-        body: |
           Edit: Updated after ${{ github.event.pull_request.head.sha }}

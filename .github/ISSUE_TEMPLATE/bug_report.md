@@ -1,22 +1,22 @@
 ---
-name: Bug report
-about: Create a report to help us improve
+name: Баг-репорт
+about: Сообщите об ошибке, чтобы мы могли её исправить
 title: ''
 labels: 'S: Untriaged'
 type: 'Bug'
 assignees: ''
 ---
 
-## 📋 Description
+## 📋 Описание
 
-## 🔁 Steps to Reproduce
+## 🔁 Как воспроизвести
 
-## 📸 Screenshots / Videos
+## 📸 Скриншоты / видео
 
-## Error logs
+## Логи ошибок
 <!--
-If this issue is about a game crash, error, debug assertion, etc, include the stack trace from your logs below.
-If your game crashed, look at client.stdout.log or client.old.log in the launcher's Open Logs Directory button.
-The stack trace will be multiple.lines starting with "at" eith lots of file paths.
-Post the relevant error if you know, or just post the log file directly if unsure.
+Если проблема связана с вылетом игры, ошибкой, debug assertion и т.п., приложите сюда стектрейс из логов.
+Если игра вылетела, найдите client.stdout.log или client.old.log через кнопку Open Logs Directory в лаунчере.
+Стектрейс — это несколько строк, начинающихся с "at", с большим количеством путей к файлам.
+Приложите нужную ошибку, если знаете, какая это, или просто весь файл лога, если не уверены.
 -->

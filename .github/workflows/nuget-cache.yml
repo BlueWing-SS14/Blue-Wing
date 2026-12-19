@@ -1,0 +1,46 @@
+name: Warm NuGet cache
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+  push:
+    branches: [master]
+    paths:
+      - '**/*.csproj'
+      - '**/*.props'
+      - '**/*.targets'
+      - '**/nuget.config'
+      - '**/NuGet.Config'
+      - '**/global.json'
+      - '**/packages.lock.json'
+      - '**/*.slnx'
+      - RobustToolbox
+      - .gitmodules
+      - .github/actions/restore/**
+      - .github/actions/setup-engine/**
+      - .github/workflows/nuget-cache.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuget-cache-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - id: restore
+        uses: ./.github/actions/restore
+      - uses: actions/cache/save@v6
+        if: steps.restore.outputs.cache-hit != 'true'
+        with:
+          path: ~/.nuget/packages
+          key: ${{ steps.restore.outputs.cache-key }}

@@ -1,4 +1,4 @@
-name: Build & Test Debug
+name: CI
 
 on:
   merge_group:
@@ -15,60 +15,90 @@ permissions:
 
 jobs:
   build-release:
-    name: Release Build & YAML Linter
+    name: Release
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-    - &checkout
-      name: Checkout Master
-      uses: actions/checkout@v7
-
-    - &submodule
-      name: Setup Submodule
-      run: git submodule update --init --recursive
-
-    - &submodule_pull
-      name: Pull engine updates
-      uses: Trauma-Station/submodule-dependency@v0.2.2
-      with:
-        map: |
-          {
-            "QuietToolbox": "RobustToolbox"
-          }
-
-    - &submodule_update
-      name: Update Engine Submodules
-      run: |
-        cd RobustToolbox/
-        git submodule update --init --recursive
-
-    - &restore
-      name: Install dependencies
-      run: dotnet restore
-
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/restore
     - name: Build Project
       run: dotnet build --configuration Release --no-restore /m
 
     - name: Run YAML Linter
-      run: dotnet run --project Content.YAMLLinter/Content.YAMLLinter.csproj --no-build
+      run: dotnet run --project Content.YAMLLinter -c Release --no-build
 
-  # Run every test that doesnt have a [Category] set
-  test-main:
-    name: Integration Tests
+  build-debug:
+    name: Debug
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      artifact: debug-tests-${{ github.run_attempt }}
+      engine-sha: ${{ steps.pack.outputs.engine-sha }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/restore
+    - run: dotnet build --configuration DebugOpt --no-restore /m
+
+    # tar preserves modes and stores identical hard-linked dependencies only once.
+    - name: Pack test binaries
+      id: pack
+      shell: bash
+      run: |
+        dirs=(bin/Content.{Client,Server,Tests,IntegrationTests,MapRenderer})
+        hardlink --ignore-time "${dirs[@]}"
+        # A dependency PR can produce a local merge commit that no remote has.
+        base=$(git rev-parse HEAD:RobustToolbox)
+        sha=$(git -C RobustToolbox rev-parse HEAD)
+        echo "engine-sha=$sha" >> "$GITHUB_OUTPUT"
+        if [[ "$sha" != "$base" ]]; then
+          git -C RobustToolbox bundle create ../engine.bundle HEAD "^$base"
+          dirs+=(engine.bundle)
+        fi
+        tar -cf - "${dirs[@]}" | zstd -T0 -3 -o tests.tar.zst
+    - uses: actions/upload-artifact@v7
+      with:
+        name: debug-tests-${{ github.run_attempt }}
+        path: tests.tar.zst
+        compression-level: 0
+        retention-days: 7
+        if-no-files-found: error
+
+  test-main:
+    name: Integration
+    needs: build-debug
+    # A failed build must fail the existing required checks instead of skipping them.
+    if: ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *restore
-    - &build_debug
-      name: Build Project
-      id: build
-      run: dotnet build --configuration DebugOpt --no-restore /m
+    - &check_build
+      name: Check DebugOpt build
+      run: test "${{ needs.build-debug.result }}" = success
+    - &checkout
+      uses: actions/checkout@v7
+    - &download
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ needs.build-debug.outputs.artifact }}
+    - &unpack
+      name: Restore binaries and matching engine revision
+      id: unpack
+      env:
+        ENGINE_SHA: ${{ needs.build-debug.outputs.engine-sha }}
+      shell: bash
+      run: |
+        tar --zstd -xf tests.tar.zst
+        git submodule update --init
+        if [[ "$ENGINE_SHA" != "$(git rev-parse HEAD:RobustToolbox)" ]]; then
+          git -C RobustToolbox fetch ../engine.bundle HEAD
+          git -C RobustToolbox checkout --detach "$ENGINE_SHA"
+        fi
+        test "$(git -C RobustToolbox rev-parse HEAD)" = "$ENGINE_SHA"
+        git -C RobustToolbox submodule update --init --recursive
 
     - name: Run Content.Tests
       run: |
@@ -76,7 +106,7 @@ jobs:
         dotnet test bin/Content.Tests/Content.Tests.dll -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results_unit"
 
     - name: Run main Content.IntegrationTests
-      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      if: ${{ !cancelled() && steps.unpack.outcome == 'success' }}
       run: |
         DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
           NUnit.Where="cat != MapTests && cat != GameRuleTests" \
@@ -87,22 +117,24 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: nunit3-results-main-${{ github.run_attempt }}
-        path: test_results/*
+        path: |
+          test_results/*
+          test_results_unit/*
         retention-days: 7
         compression-level: 9
 
   test-maps:
-    name: Map & GameRule Tests
-    if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
+    name: Maps
+    needs: build-debug
+    # A failed build must fail the existing required checks instead of skipping them.
+    if: ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+    - *check_build
     - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *restore
-    - *build_debug
+    - *download
+    - *unpack
 
     - name: Run MapTests & GameRuleTests
       run: |
@@ -111,7 +143,7 @@ jobs:
           NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
     - name: Run Map Renderer
-      if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      if: ${{ !cancelled() && steps.unpack.outcome == 'success' }}
       run: |
         [ -e bin/Content.MapRenderer/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.MapRenderer/
         dotnet exec bin/Content.MapRenderer/Content.MapRenderer.dll Dev

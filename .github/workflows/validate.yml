@@ -1,12 +1,15 @@
 name: Validate
 
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
   merge_group:
   pull_request:
     types: [ opened, reopened, synchronize, ready_for_review ]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
 permissions:
@@ -15,7 +18,7 @@ permissions:
 jobs:
   validate:
     name: Validate
-    if: github.event.pull_request.draft == false
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,20 +28,33 @@ jobs:
 
     - name: Get changed files
       id: changes
+      env:
+        PR_BODY: ${{ github.event.pull_request.body }}
       run: |
-        if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
-          echo "rsi=true" >> "$GITHUB_OUTPUT"
-          exit 0
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          # Include both sides of renames, including moves out of a validated directory.
+          git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+          if grep -qx RobustToolbox "$RUNNER_TEMP/changed.txt"; then
+            echo "engine=true" >> "$GITHUB_OUTPUT"
+          fi
         fi
 
-        git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
-        echo "$(wc -l < "$RUNNER_TEMP/changed.txt") changed files"
+        # Match the dependency syntax in submodule-dependency@v0.2.2.
+        if [ "$GITHUB_EVENT_NAME" != pull_request ] ||
+           grep -qiE '(requires|depends on) \[?(https://github\.com/)?[a-z0-9_-]+/[a-z0-9_-]+(#|/pull/)[0-9]+' <<< "$PR_BODY" ||
+           grep -qE '^(RobustToolbox$|\.gitmodules$|\.github/(Schemas/|actions/|workflows/|rsi-schema\.json))' "$RUNNER_TEMP/changed.txt"; then
+          printf 'rsi=true\nrga=true\nmaps=true\n' >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
 
         if grep -qE '\.rsi(/|$)' "$RUNNER_TEMP/changed.txt"; then
           echo "rsi=true" >> "$GITHUB_OUTPUT"
         fi
-        if grep -qx 'RobustToolbox' "$RUNNER_TEMP/changed.txt"; then
-          echo "engine=true" >> "$GITHUB_OUTPUT"
+        if grep -qE 'attributions\.ya?ml"?$' "$RUNNER_TEMP/changed.txt"; then
+          echo "rga=true" >> "$GITHUB_OUTPUT"
+        fi
+        if grep -q 'Resources/Maps/' "$RUNNER_TEMP/changed.txt"; then
+          echo "maps=true" >> "$GITHUB_OUTPUT"
         fi
 
     - name: CRLF Check
@@ -58,7 +74,9 @@ jobs:
 
     - name: Setup Submodule
       id: submodule
-      if: ${{ !cancelled() }}
+      if: >-
+        !cancelled() && (steps.changes.outputs.rsi == 'true' ||
+        steps.changes.outputs.rga == 'true' || steps.changes.outputs.maps == 'true')
       run: git submodule update --init
 
     - name: Pull engine updates
@@ -84,7 +102,7 @@ jobs:
         python RobustToolbox/Schemas/validate_rsis.py Resources/
 
     - name: Validate RGA schema
-      if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rga == 'true' }}
       uses: PaulRitter/yaml-schema-validator@v1
       with:
         schema: .github/Schemas/rga.yml
@@ -93,7 +111,7 @@ jobs:
         validators_requirements: .github/Schemas/rga_requirements.txt
 
     - name: Validate map file schema
-      if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.maps == 'true' }}
       uses: PaulRitter/yaml-schema-validator@v1
       with:
         schema: RobustToolbox/Schemas/mapfile.yml
