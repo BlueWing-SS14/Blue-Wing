@@ -28,4 +28,10 @@ public interface ILinkAccountManager : IPostInjectInit
     /// On the server, always returns false.
     /// </summary>
     public bool CanViewPatronPerks();
+
+    /// <summary>
+    /// Gets the OOC icon prototype id to show for a player, or null for none.
+    /// On the client, always returns null.
+    /// </summary>
+    public string? GetOocIcon(NetUserId user);
 }

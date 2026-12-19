@@ -6,8 +6,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     xmlns="https://spacestation14.io"
     xmlns:controls="using:Content.Client.UserInterface.Controls"
     Title="{Loc 'rmc-ui-patron-perks'}"
-    MinSize="625 475">
+    MinSize="700 475">
     <TabContainer Name="Tabs" Access="Public">
+        <BoxContainer Name="MainTab" Access="Public" Orientation="Vertical" Margin="5">
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <RichTextLabel Name="MainTabLabel" Access="Public" />
+            </ScrollContainer>
+        </BoxContainer>
         <BoxContainer Name="LobbyMessageTab" Access="Public" Orientation="Vertical" Margin="5">
             <Label Text="{Loc 'rmc-ui-lobby-message-description'}" />
             <LineEdit Name="LobbyMessage" Access="Public" Margin="0 10 0 0" />
@@ -25,12 +30,55 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <controls:Separator Margin="0 15" Orientation="Horizontal"/>
             <Label Text="{Loc 'rmc-ui-shoutout-info'}" />
         </BoxContainer>
-        <BoxContainer Name="GhostColorTab" Access="Public" Orientation="Vertical" Margin="5">
-            <Label Text="{Loc 'rmc-ui-ghost-color'}" />
-            <ColorSelectorSliders Name="GhostColorSliders" Access="Public" Margin="0 10 0 0" />
-            <Button Name="GhostColorClearButton" Access="Public" Text="{Loc 'rmc-ui-ghost-color-clear'}" />
-            <Button Name="GhostColorSaveButton" Access="Public" Text="{Loc 'rmc-ui-save'}"
-                    Disabled="True" />
+        <BoxContainer Name="GhostTab" Access="Public" Orientation="Horizontal" Margin="5">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                <Label Name="GhostColorLabel" Access="Public" Text="{Loc 'rmc-ui-ghost-color'}" />
+                <ColorSelectorSliders Name="GhostColorSliders" Access="Public" Margin="0 10 0 0" />
+                <Button Name="GhostColorClearButton" Access="Public" Text="{Loc 'rmc-ui-ghost-color-clear'}" />
+                <Button Name="GhostColorSaveButton" Access="Public" Text="{Loc 'rmc-ui-save'}"
+                        Disabled="True" Margin="0 0 0 10" />
+                <BoxContainer Name="PersonalGhostRow" Access="Public" Orientation="Horizontal" Margin="0 0 0 10">
+                    <Label Text="{Loc 'maecenas-personal-ghost'}" HorizontalExpand="True" />
+                    <OptionButton Name="PersonalGhostButton" Access="Public" MinWidth="220" />
+                </BoxContainer>
+                <Label Name="GhostCosmeticsLabel" Access="Public" Text="{Loc 'goob-ui-ghost-cosmetics-description'}" />
+                <BoxContainer Name="GhostParticlesRow" Access="Public" Orientation="Horizontal" Margin="0 10 0 0">
+                    <Label Text="{Loc 'goob-ui-ghost-cosmetics-particles'}" HorizontalExpand="True" />
+                    <OptionButton Name="GhostParticlesButton" Access="Public" MinWidth="220" />
+                </BoxContainer>
+                <BoxContainer Name="GhostHatRow" Access="Public" Orientation="Horizontal" Margin="0 5 0 0">
+                    <Label Text="{Loc 'goob-ui-ghost-cosmetics-hat'}" HorizontalExpand="True" />
+                    <OptionButton Name="GhostHatButton" Access="Public" MinWidth="220" />
+                </BoxContainer>
+                <BoxContainer Name="GhostMaskRow" Access="Public" Orientation="Horizontal" Margin="0 5 0 0">
+                    <Label Text="{Loc 'goob-ui-ghost-cosmetics-mask'}" HorizontalExpand="True" />
+                    <OptionButton Name="GhostMaskButton" Access="Public" MinWidth="220" />
+                </BoxContainer>
+                <Button Name="GhostCosmeticsSaveButton" Access="Public" Text="{Loc 'rmc-ui-save'}"
+                        Disabled="True" Margin="0 10 0 0" />
+            </BoxContainer>
+            <PanelContainer Margin="10 0 0 0" VerticalAlignment="Center" StyleClasses="AngleRect">
+                <SpriteView Name="GhostCosmeticsPreview" Access="Public" Scale="3 3" SetSize="128 128"
+                            OverrideDirection="South" />
+            </PanelContainer>
+        </BoxContainer>
+        <BoxContainer Name="OocIconTab" Access="Public" Orientation="Vertical" Margin="5">
+            <Label Text="{Loc 'goob-ui-ooc-icon-description'}" />
+            <BoxContainer Orientation="Horizontal" Margin="0 10 0 0">
+                <Label Text="{Loc 'goob-ui-ooc-icon-selected'}" VerticalAlignment="Center" />
+                <AnimatedTextureRect Name="OocIconPreview" Access="Public" SetSize="32 32" Margin="8 0"
+                                     VerticalAlignment="Center" />
+                <Label Name="OocIconSelectedName" Access="Public" VerticalAlignment="Center" />
+            </BoxContainer>
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False" Margin="0 10 0 0">
+                <BoxContainer Name="OocIconList" Access="Public" Orientation="Vertical" />
+            </ScrollContainer>
+            <BoxContainer Orientation="Horizontal" Margin="0 10 0 0">
+                <Button Name="OocIconDefaultButton" Access="Public" Text="{Loc 'goob-ui-ooc-icon-default'}"
+                        HorizontalExpand="True" />
+                <Button Name="OocIconSaveButton" Access="Public" Text="{Loc 'rmc-ui-save'}"
+                        HorizontalExpand="True" Disabled="True" />
+            </BoxContainer>
         </BoxContainer>
     </TabContainer>
 </controls:FancyWindow>

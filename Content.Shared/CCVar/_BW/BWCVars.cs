@@ -16,4 +16,10 @@ public sealed class BWCVars
 
     public static readonly CVarDef<bool> GraphicsDecals =
         CVarDef.Create("graphics.decals", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether to draw the trails patrons' ghosts leave behind.
+    /// </summary>
+    public static readonly CVarDef<bool> GraphicsGhostTrails =
+        CVarDef.Create("graphics.ghost_trails", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

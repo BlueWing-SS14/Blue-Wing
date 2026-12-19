@@ -1,5 +1,6 @@
 // <Trauma>
 using Content.Trauma.Common.LinkAccount;
+using Content.Trauma.Common.Patrons; // BW: Maecenas System
 // </Trauma>
 using System.Linq;
 using System.Numerics;
@@ -300,14 +301,14 @@ public sealed partial class CreditsWindow : DefaultWindow
         }
 
         var first = true;
-        foreach (var tier in patrons.GroupBy(p => p.Tier).OrderBy(p => PatronTierPriority[p.Key]))
+        foreach (var tier in patrons.GroupBy(p => p.Tier).OrderBy(p => GetTierPriority(p.Key)).ThenBy(p => p.Key)) // BW: tiers can be prototypes
         {
             if (!first)
                 patronsContainer.AddChild(new Control { MinSize = new Vector2(0, 10) });
 
             first = false;
             patronsContainer.AddChild(new Label
-                { StyleClasses = { StyleClass.LabelHeading }, Text = $"{tier.Key}" });
+                { StyleClasses = { StyleClass.LabelHeading }, Text = GetTierName(tier.Key) }); // BW: tiers can be prototypes
 
             var msg = string.Join(", ", tier.OrderBy(p => p.Name).Select(p => p.Name));
 
@@ -317,6 +318,23 @@ public sealed partial class CreditsWindow : DefaultWindow
             patronsContainer.AddChild(label);
         }
     }
+
+    // BW start: Maecenas System - patron tiers are prototype ids, or database names for tiers without a prototype
+    private int GetTierPriority(string tier)
+    {
+        if (_protoManager.TryIndex<PatronTierPrototype>(tier, out var proto))
+            return proto.Priority;
+
+        return PatronTierPriority.GetValueOrDefault(tier, int.MaxValue);
+    }
+
+    private string GetTierName(string tier)
+    {
+        return _protoManager.TryIndex<PatronTierPrototype>(tier, out var proto)
+            ? Loc.GetString(proto.Name)
+            : tier;
+    }
+    // BW end
 
     private IEnumerable<PatronEntry> LoadPatrons()
     {
