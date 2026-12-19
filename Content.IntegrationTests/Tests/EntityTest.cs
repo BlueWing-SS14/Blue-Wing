@@ -343,6 +343,9 @@ namespace Content.IntegrationTests.Tests
             } // Goob end, yeah im putting the whole test in a for loop.
         }
 
+        // BW: split the longest entity test so both test workers can run it.
+        private const int EntityCountShards = 4;
+
         /// <summary>
         /// This test checks that spawning and deleting an entity doesn't somehow create other unrelated entities.
         /// </summary>
@@ -358,7 +361,7 @@ namespace Content.IntegrationTests.Tests
         /// crude test to try catch issues like this, and possibly should just be disabled.
         /// </remarks>
         [Test]
-        public async Task SpawnAndDeleteEntityCountTest()
+        public async Task SpawnAndDeleteEntityCountTest([Range(0, EntityCountShards - 1)] int shard) // BW
         {
             var pair = Pair;
             var mapSys = pair.Server.System<SharedMapSystem>();
@@ -404,6 +407,14 @@ namespace Content.IntegrationTests.Tests
             // </Trauma>
 
             protoIds.Sort();
+            // <BW> - interleave the sorted prototypes so similar ones are spread across shards
+            var shardIds = new List<EntProtoId>(protoIds.Count / EntityCountShards + 1);
+            for (var i = shard; i < protoIds.Count; i += EntityCountShards)
+            {
+                shardIds.Add(protoIds[i]);
+            }
+            protoIds = shardIds;
+            // </BW>
             var mapId = MapId.Nullspace;
 
             await server.WaitPost(() =>
