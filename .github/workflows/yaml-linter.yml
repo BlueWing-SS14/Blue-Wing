@@ -1,10 +1,9 @@
 name: YAML Linter
 
+# Blue Wing - on PRs the linter runs in Build & Test Debug (build-release job), this is only for publish.yml
 on:
   workflow_call:
-  merge_group:
-  pull_request:
-    types: [ opened, reopened, synchronize, ready_for_review ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}

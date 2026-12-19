@@ -1,0 +1,101 @@
+name: Validate
+
+# Blue Wing - one check instead of five: CRLF, submodule update, RSI, RGA and map schema validation.
+# Every check after the first still runs if an earlier one failed, so the log shows all problems at once.
+on:
+  merge_group:
+  pull_request:
+    types: [ opened, reopened, synchronize, ready_for_review ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
+jobs:
+  validate:
+    name: Validate
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 2 # the PR merge commit and its parents, to see what the PR changed
+
+    - name: Get changed files
+      id: changes
+      run: |
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+          echo "rsi=true" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+        echo "$(wc -l < "$RUNNER_TEMP/changed.txt") changed files"
+
+        if grep -qE '\.rsi(/|$)' "$RUNNER_TEMP/changed.txt"; then
+          echo "rsi=true" >> "$GITHUB_OUTPUT"
+        fi
+        if grep -qx 'RobustToolbox' "$RUNNER_TEMP/changed.txt"; then
+          echo "engine=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: CRLF Check
+      run: Tools/check_crlf.py
+
+    - name: No submodule update check
+      if: ${{ !cancelled() && steps.changes.outputs.engine == 'true' }}
+      run: |
+        if [ "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 1 ]; then
+          echo "Only RobustToolbox was changed; allowing standalone submodule update."
+          exit 0
+        fi
+
+        echo "::error::RobustToolbox was updated alongside other files, update it in a separate PR:"
+        sed 's/^/ - /' "$RUNNER_TEMP/changed.txt"
+        exit 1
+
+    - name: Setup Submodule
+      id: submodule
+      if: ${{ !cancelled() }}
+      run: git submodule update --init
+
+    - name: Pull engine updates
+      id: engine
+      if: ${{ !cancelled() && steps.submodule.outcome == 'success' }}
+      uses: Trauma-Station/submodule-dependency@v0.2.2
+      with:
+        map: |
+          {
+            "QuietToolbox": "RobustToolbox"
+          }
+
+    - name: Setup Python
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rsi == 'true' }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.x'
+
+    - name: Validate RSIs
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rsi == 'true' }}
+      run: |
+        pip install pillow jsonschema
+        python RobustToolbox/Schemas/validate_rsis.py Resources/
+
+    - name: Validate RGA schema
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+      uses: PaulRitter/yaml-schema-validator@v1
+      with:
+        schema: .github/Schemas/rga.yml
+        path_pattern: .*attributions.ya?ml$
+        validators_path: RobustToolbox/Schemas/rga_validators.py
+        validators_requirements: .github/Schemas/rga_requirements.txt
+
+    - name: Validate map file schema
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+      uses: PaulRitter/yaml-schema-validator@v1
+      with:
+        schema: RobustToolbox/Schemas/mapfile.yml
+        path_pattern: .*Resources/Maps/.*
+        validators_path: RobustToolbox/Schemas/mapfile_validators.py
+        validators_requirements: .github/Schemas/mapfile_requirements.txt

@@ -75,7 +75,6 @@ jobs:
       run: Tools/publish_multi_request.py
       env:
         PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-        GITHUB_REPOSITORY: ${{ vars.GITHUB_REPOSITORY }}
 
     # Blue Wing - discord changelog is sent by changelog.yml when a PR is merged
 

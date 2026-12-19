@@ -319,3 +319,7 @@ error.glsl
 
 # C# Dev Kit cache file
 *.lscache
+
+# vibecode
+CLAUDE.md
+.claude/*
