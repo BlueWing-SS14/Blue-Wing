@@ -221,7 +221,7 @@ def changelog_entries_to_message_lines(entries: Iterable[ChangelogEntry]) -> lis
 
     for contributor_name, group in itertools.groupby(entries, lambda x: x["author"]):
         message_lines.append("\n")
-        message_lines.append(f"**{contributor_name}** updated:\n")
+        message_lines.append(f"Изменения от **{contributor_name}**:\n")
 
         for entry in group:
             url = entry.get("url")

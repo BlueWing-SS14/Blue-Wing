@@ -1,0 +1,111 @@
+name: PR Bot
+
+on:
+  issues:
+    types: [ opened ]
+  pull_request_target:
+    types: [ opened, reopened, synchronize, ready_for_review ]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  bot:
+    name: PR Bot
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+    - name: "Labels: Untriaged"
+      if: ${{ !cancelled() && github.event.action == 'opened' && join(github.event.issue.labels) == '' }}
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+      run: |
+        gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/labels" -f "labels[]=S: Untriaged" --silent
+
+    - name: "Labels: PR"
+      if: ${{ !cancelled() && github.event_name == 'pull_request_target' }}
+      uses: actions/labeler@v5
+
+    - name: "Labels: Size"
+      if: ${{ !cancelled() && github.event_name == 'pull_request_target' }}
+      uses: pascalgn/size-label-action@v0.5.5
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      with:
+        # Custom size configuration
+        sizes: >
+          {
+            "0": "XS",
+            "10": "S",
+            "100": "M",
+            "1000": "L",
+            "5000": "XL"
+          }
+
+    - name: Check Merge Conflicts
+      if: ${{ !cancelled() && github.event_name == 'pull_request_target' && github.event.pull_request.draft == false }}
+      uses: eps1lon/actions-label-merge-conflict@v3.1.0
+      with:
+        dirtyLabel: "S: Merge Conflict"
+        repoToken: ${{ github.token }}
+        commentOnDirty: "This pull request has conflicts, please resolve those before we can evaluate the pull request."
+
+    - name: Close PRs on master
+      if: >-
+        !cancelled() && github.event_name == 'pull_request_target' &&
+        (github.event.action == 'opened' || github.event.action == 'ready_for_review') &&
+        (github.head_ref == 'master' || github.head_ref == 'main' || github.head_ref == 'develop')
+      uses: superbrothers/close-pull-request@v3
+      with:
+        comment: "Thank you for your contribution! It appears you created a PR from your master branch, this is [something you should avoid doing](https://jmeridth.com/posts/do-not-issue-pull-requests-from-your-master-branch/), and thus this PR has been automatically closed. \n \n We suggest you follow [our git usage documentation](https://docs.spacestation14.com/en/general-development/setup/git-for-the-ss14-developer.html). \n \n You can move your current work from the master branch to another branch by following [these commands](https://ohshitgit.com/#accidental-commit-master). And then you may recreate your PR using the new branch."
+
+    - name: Close webedit PRs
+      if: ${{ !cancelled() && github.event_name == 'pull_request_target' && github.event.action == 'opened' }}
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const owner = context.repo.owner;
+          const repo = context.repo.repo;
+          const base = context.payload.pull_request.base.sha;
+          const head = context.payload.pull_request.head.sha;
+          const pr_number = context.payload.pull_request.number;
+
+          const { data: comparison } = await github.rest.repos.compareCommits({
+            owner,
+            repo,
+            base,
+            head,
+          });
+
+          const commits = comparison.commits;
+
+          if (commits.length === 0) {
+            return;
+          }
+
+          for (const commit of commits) {
+            const name = commit.commit.committer?.name;
+            core.info(`commit ${commit.sha.substring(0, 7)} by "${name}"`);
+
+            if (name !== "GitHub") {
+              core.info("Not a webedit, skipping!");
+              return;
+            }
+          }
+
+          await github.rest.issues.createComment({
+            owner: owner,
+            repo: repo,
+            issue_number: pr_number,
+            body: "This PR has been automatically closed for being a webedit.\nUse a git client and read [Git for the SS14 Developer](https://docs.spacestation14.com/en/general-development/setup/git-for-the-ss14-developer.html) or ask for help."
+          });
+
+          await github.rest.pulls.update({
+            owner: owner,
+            repo: repo,
+            pull_number: pr_number,
+            state: "closed"
+          });

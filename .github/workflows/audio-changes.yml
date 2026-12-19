@@ -2,42 +2,55 @@ name: List Audio Changes
 
 on:
   pull_request_target:
+    types: [ opened, reopened, synchronize, ready_for_review ]
     paths:
     - '**.ogg'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
 
 jobs:
   run:
     name: List Audio Changes
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4.2.2
-      with:
-        repository: ${{ github.event.pull_request.head.repo.full_name }}
-        ref: ${{ github.event.pull_request.head.sha }}
-        sparse-checkout: |
-          .github
-          Resources/Audio
-
     - name: Get changed files
       id: files
       uses: Ana06/get-changed-files@v2.3.0
       with:
-        format: 'space-delimited'
+        format: 'json'
         filter: '**.ogg'
 
     - name: Get audio info
       id: info
+      env:
+        GH_TOKEN: ${{ github.token }}
+        HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        MODIFIED: ${{ steps.files.outputs.modified }}
+        ADDED: ${{ steps.files.outputs.added }}
       run: |
-        files="${{ steps.files.outputs.modified }} ${{ steps.files.outputs.added }}"
-        count=`echo $files | wc -w`
-        # no trolling
-        infos=`file -- $files | sed s/EOF/E0F/g`
+        count=0
+        infos=""
+        while IFS= read -r path; do
+          [ -n "$path" ] || continue
+          count=$((count + 1))
+          url_path=$(jq -rn --arg p "$path" '$p | split("/") | map(@uri) | join("/")')
+          gh api -H "Accept: application/vnd.github.raw" "repos/$HEAD_REPO/contents/$url_path?ref=$HEAD_SHA" > "$RUNNER_TEMP/sound"
+          infos+="$path: $(file -b "$RUNNER_TEMP/sound")"$'\n'
+        done < <(jq -r '.[]' <<< "$MODIFIED"; jq -r '.[]' <<< "$ADDED")
+
         echo "Infos = $infos"
-        printf 'info<<EOF\n**Sound Bot**\n\nThis PR changed %d sounds:\n<details>\n\n```\n%s\n```\n\n</details>\nEOF' "$count" "$infos" >> $GITHUB_OUTPUT
+        delim="EOF_$(openssl rand -hex 8)"
+        printf 'info<<%s\n**Sound Bot**\n\nThis PR changed %d sounds:\n<details>\n\n```\n%s```\n\n</details>\n%s\n' "$delim" "$count" "$infos" "$delim" >> "$GITHUB_OUTPUT"
 
     - name: Potentially find comment
-      uses: peter-evans/find-comment@v1
+      uses: peter-evans/find-comment@v4
       id: fc
       with:
         issue-number: ${{ github.event.number }}
@@ -46,7 +59,7 @@ jobs:
 
     - name: Create comment if it doesn't exist
       if: steps.fc.outputs.comment-id == ''
-      uses: peter-evans/create-or-update-comment@v1
+      uses: peter-evans/create-or-update-comment@v5
       with:
         issue-number: ${{ github.event.number }}
         body: |
@@ -54,7 +67,7 @@ jobs:
 
     - name: Update comment if it exists
       if: steps.fc.outputs.comment-id != ''
-      uses: peter-evans/create-or-update-comment@v1
+      uses: peter-evans/create-or-update-comment@v5
       with:
         comment-id: ${{ steps.fc.outputs.comment-id }}
         edit-mode: replace
@@ -63,7 +76,7 @@ jobs:
 
     - name: Update comment to read that it has been edited
       if: steps.fc.outputs.comment-id != ''
-      uses: peter-evans/create-or-update-comment@v1
+      uses: peter-evans/create-or-update-comment@v5
       with:
         comment-id: ${{ steps.fc.outputs.comment-id }}
         edit-mode: append

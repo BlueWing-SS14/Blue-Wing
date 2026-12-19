@@ -3,6 +3,9 @@ name: Hunt for Heisentests
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   hunt:
     runs-on: ubuntu-latest
@@ -43,11 +46,16 @@ jobs:
         retention-days: 7
         compression-level: 9
 
+    - name: Setup Python
+      if: failure()
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.x'
+
     - name: Extract Failures
       if: failure()
       id: get_fails
       run: |
-        python -m pip install --upgrade pip
         pip install xmltodict
         python Tools/actions_extract_failures.py
 
@@ -55,6 +63,7 @@ jobs:
     needs: [ hunt ]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     strategy:
       matrix:
