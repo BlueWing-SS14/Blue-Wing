@@ -409,6 +409,30 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
+        // BW start: Atomic temporary server ban expiration update
+        public async Task<bool> TryEditServerBanExpiration(
+            int id,
+            DateTimeOffset expectedExpiration,
+            DateTimeOffset expiration,
+            Guid? editedBy,
+            DateTimeOffset editedAt)
+        {
+            await using var db = await GetDb();
+
+            var updated = await db.DbContext.Ban
+                .Where(b => b.Id == id &&
+                            b.Type == BanType.Server &&
+                            b.Unban == null &&
+                            b.ExpirationTime == expectedExpiration.UtcDateTime)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(b => b.ExpirationTime, expiration.UtcDateTime)
+                    .SetProperty(b => b.LastEditedById, editedBy)
+                    .SetProperty(b => b.LastEditedAt, editedAt.UtcDateTime));
+
+            return updated != 0;
+        }
+        // BW end
+
         protected static async Task<ServerBanExemptFlags?> GetBanExemptionCore(
             DbGuard db,
             NetUserId? userId,

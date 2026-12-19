@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._BW.Gulag;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -124,7 +125,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     {
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Server, null);
 
-        await _db.AddBanAsync(banDef);
+        banDef = await _db.AddBanAsync(banDef); // BW: Capture DB-assigned ban id
         OnBanCreated?.Invoke(banDef); // Trauma
 
         if (_cfg.GetCVar(CCVars.ServerBanResetLastReadRules))
@@ -169,7 +170,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         _sawmill.Info(logMessage);
         _chat.SendAdminAlert(logMessage);
 
-        KickMatchingConnectedPlayers(banDef, "newly placed ban");
+        await HandleMatchingConnectedPlayers(banDef, "newly placed ban"); // BW: Route temp bans to gulag
     }
 
     private NoteSeverity GetSeverityForServerBan(CreateBanInfo banInfo, CVarDef<string> defaultCVar)
@@ -184,17 +185,45 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         return NoteSeverity.None;
     }
 
-    private void KickMatchingConnectedPlayers(BanDef def, string source)
+    // BW start: Route connected server-banned players to kick or gulag
+    public async Task HandleServerBanChangedAsync(int banId)
     {
+        var ban = await _db.GetBanAsync(banId);
+        if (ban is null || ban.Type != BanType.Server)
+            return;
+
+        var gulag = _systems.GetEntitySystem<GulagSystem>();
+        if (ban.Unban is not null ||
+            ban.ExpirationTime is { } expiration && expiration <= DateTimeOffset.UtcNow)
+        {
+            await gulag.RefreshTemporaryBanAsync(banId);
+            return;
+        }
+
+        await HandleMatchingConnectedPlayers(ban, "edited ban");
+    }
+
+    private async Task HandleMatchingConnectedPlayers(BanDef def, string source)
+    {
+        var gulag = _systems.GetEntitySystem<GulagSystem>();
+
         foreach (var player in _playerManager.Sessions)
         {
-            if (BanMatchesPlayer(player, def))
+            if (player.Status == SessionStatus.Disconnected || !BanMatchesPlayer(player, def))
+                continue;
+
+            if (def.ExpirationTime == null)
             {
                 KickForBanDef(player, def);
                 _sawmill.Info($"Kicked player {player.Name} ({player.UserId}) through {source}");
             }
+            else if (await gulag.HandleTemporaryBanAsync(player))
+            {
+                _sawmill.Info($"Sent player {player.Name} ({player.UserId}) to the gulag through {source}");
+            }
         }
     }
+    // BW end
 
     private bool BanMatchesPlayer(ICommonSession player, BanDef ban)
     {

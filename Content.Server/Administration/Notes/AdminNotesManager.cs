@@ -22,6 +22,7 @@ namespace Content.Server.Administration.Notes;
 public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectInit
 {
     [Dependency] private IAdminManager _admins = default!;
+    [Dependency] private IBanManager _bans = default!; // BW: Notify ban manager on server ban edits
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private ILogManager _logManager = default!;
     [Dependency] private EuiManager _euis = default!;
@@ -314,6 +315,10 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
                 if (severity is null)
                     throw new ArgumentException("Severity cannot be null for a ban", nameof(severity));
                 await _db.EditBan(noteId, message, severity.Value, expiryTime, editedBy.UserId, editedAt);
+                // BW start: Re-apply edited server bans for connected players
+                if (type == NoteType.ServerBan)
+                    await _bans.HandleServerBanChangedAsync(noteId);
+                // BW end
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown note type");
