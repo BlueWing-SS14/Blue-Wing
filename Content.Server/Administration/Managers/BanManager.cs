@@ -217,9 +217,19 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
                 KickForBanDef(player, def);
                 _sawmill.Info($"Kicked player {player.Name} ({player.UserId}) through {source}");
             }
+            else if (!gulag.IsGulagMapActive)
+            {
+                KickForBanDef(player, def);
+                _sawmill.Info($"Kicked player {player.Name} ({player.UserId}) through {source} (gulag map not loaded)");
+            }
             else if (await gulag.HandleTemporaryBanAsync(player))
             {
                 _sawmill.Info($"Sent player {player.Name} ({player.UserId}) to the gulag through {source}");
+            }
+            else if (player.Status != SessionStatus.Disconnected && gulag.IsUserGulagged(player.UserId))
+            {
+                KickForBanDef(player, def);
+                _sawmill.Info($"Kicked player {player.Name} ({player.UserId}) through {source} (unable to send to gulag)");
             }
         }
     }

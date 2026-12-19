@@ -104,5 +104,7 @@ public sealed class GulagDatabaseTest
 
         var unbannedServerBan = await db.GetBanAsync(serverBanId);
         Assert.That(unbannedServerBan?.ExpirationTime, Is.EqualTo(updatedExpiration));
+
+        await pair.CleanReturnAsync();
     }
 }
