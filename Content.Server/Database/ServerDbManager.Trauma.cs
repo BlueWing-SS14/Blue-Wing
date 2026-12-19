@@ -56,17 +56,48 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.SetNTShoutout(player, name));
     }
 
-    public Task<List<(string, string)>> GetLobbyMessages()
+    public Task<List<(string Message, string User, int TierId, bool TierAllows)>> GetLobbyMessages() // BW
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetLobbyMessages());
     }
 
-    public Task<List<string>> GetShoutouts()
+    public Task<List<(string Name, int TierId, bool TierAllows)>> GetShoutouts() // BW
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.GetShoutouts());
     }
+
+    // BW start: Maecenas System
+    public Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetMaecenasPersonal(player, cancel));
+    }
+
+    public Task SetPersonalGhost(Guid player, string? ghost)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.UpdateMaecenasPersonal(player, settings => settings.Ghost = ghost));
+    }
+
+    public Task SetPersonalOocIcon(Guid player, string? icon)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.UpdateMaecenasPersonal(player, settings => settings.OocIcon = icon));
+    }
+
+    public Task SetPersonalGhostCosmetics(Guid player, string? particles, string? hat, string? mask)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.UpdateMaecenasPersonal(player, settings =>
+        {
+            settings.GhostParticles = particles;
+            settings.GhostHat = hat;
+            settings.GhostMask = mask;
+        }));
+    }
+    // BW end
 
     #endregion
 

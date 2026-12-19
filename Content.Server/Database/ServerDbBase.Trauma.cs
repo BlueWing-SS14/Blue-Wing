@@ -105,33 +105,70 @@ public abstract partial class ServerDbBase
         await db.DbContext.SaveChangesAsync();
     }
 
-    public async Task<List<(string Message, string User)>> GetLobbyMessages()
+    public async Task<List<(string Message, string User, int TierId, bool TierAllows)>> GetLobbyMessages() // BW: tier perms are checked against prototypes by the caller
     {
         await using var db = await GetDb();
         var messages = await db.DbContext.RMCPatronLobbyMessages
             .Include(p => p.Patron)
             .ThenInclude(p => p.Player)
-            .Where(p => p.Patron.Tier.LobbyMessage)
             .Where(p => !string.IsNullOrWhiteSpace(p.Message))
-            .Select(p => new { p.Message, p.Patron.Player.LastSeenUserName })
-            .Select(p => new ValueTuple<string, string>(p.Message, p.LastSeenUserName))
+            .Select(p => new { p.Message, p.Patron.Player.LastSeenUserName, p.Patron.TierId, p.Patron.Tier.LobbyMessage })
             .ToListAsync();
 
-        return messages;
+        return messages
+            .Select(p => (p.Message, p.LastSeenUserName, p.TierId, p.LobbyMessage))
+            .ToList();
     }
 
-    public async Task<List<string>> GetShoutouts()
+    public async Task<List<(string Name, int TierId, bool TierAllows)>> GetShoutouts() // BW: tier perms are checked against prototypes by the caller
     {
         await using var db = await GetDb();
         var ntNames = await db.DbContext.RMCPatronRoundEndNTShoutouts
             .Include(p => p.Patron)
-            .Where(p => p.Patron.Tier.RoundEndShoutout)
             .Where(p => !string.IsNullOrWhiteSpace(p.Name))
-            .Select(p => p.Name)
+            .Select(p => new { p.Name, p.Patron.TierId, p.Patron.Tier.RoundEndShoutout })
             .ToListAsync();
 
-        return ntNames;
+        return ntNames
+            .Select(p => (p.Name, p.TierId, p.RoundEndShoutout))
+            .ToList();
     }
+
+    // BW start: Maecenas System
+    public async Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel)
+    {
+        await using var db = await GetDb(cancel);
+        return await db.DbContext.MaecenasPersonalSettings
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.PlayerId == player, cancel);
+    }
+
+    public async Task UpdateMaecenasPersonal(Guid player, Action<MaecenasPersonalSettings> update)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            await using var db = await GetDb();
+            var settings = await db.DbContext.MaecenasPersonalSettings.FirstOrDefaultAsync(p => p.PlayerId == player);
+            var added = settings == null;
+            if (settings == null)
+            {
+                settings = new MaecenasPersonalSettings { PlayerId = player };
+                db.DbContext.MaecenasPersonalSettings.Add(settings);
+            }
+
+            update(settings);
+            try
+            {
+                await db.DbContext.SaveChangesAsync();
+                return;
+            }
+            catch (DbUpdateException) when (added && attempt == 0)
+            {
+                // Another write created the row first, update it instead.
+            }
+        }
+    }
+    // BW end
 
     #endregion
 

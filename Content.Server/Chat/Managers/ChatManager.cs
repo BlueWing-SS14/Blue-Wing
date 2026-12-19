@@ -293,11 +293,23 @@ internal sealed partial class ChatManager : IChatManager
             var prefs = _preferencesManager.GetPreferences(player.UserId);
             colorOverride = prefs.AdminOOCColor;
         }
-        if (  _netConfigManager.GetClientCVar(player.Channel, CCVars.ShowOocPatronColor) &&
-            _linkAccount.IsPatron(player)) // Trauma - replace patron method
+        // BW start: Maecenas System - OOC icons
+        if (_netConfigManager.GetClientCVar(player.Channel, CCVars.ShowOocPatronColor))
         {
-            wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", "#aa00ff"),("playerName", player.Name), ("message", FormattedMessage.EscapeText(message))); // RMC - Patreon
+            var oocIcon = _linkAccount.GetOocIcon(player.UserId);
+            if (_linkAccount.IsPatron(player))
+            {
+                var patronColor = colorOverride?.ToHex() ?? "#aa00ff"; // admin OOC color overrides the patron color
+                wrappedMessage = oocIcon != null
+                    ? Loc.GetString("chat-manager-send-ooc-patron-wrap-message-icon", ("tierIcon", oocIcon), ("patronColor", patronColor), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)))
+                    : Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", patronColor), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
+            }
+            else if (oocIcon != null)
+            {
+                wrappedMessage = Loc.GetString("chat-manager-send-ooc-personal-wrap-message", ("tierIcon", oocIcon), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
+            }
         }
+        // BW end
 
         //TODO: player.Name color, this will need to change the structure of the MsgChatMessage
         ChatMessageToAll(ChatChannel.OOC, message, wrappedMessage, EntityUid.Invalid, hideChat: false, recordReplay: true, colorOverride: colorOverride, author: player.UserId);

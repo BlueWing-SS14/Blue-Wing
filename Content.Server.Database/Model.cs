@@ -60,6 +60,7 @@ namespace Content.Server.Database
         public DbSet<RMCLinkedAccount> RMCLinkedAccounts { get; set; } = default!;
         public DbSet<RMCPatronTier> RMCPatronTiers { get; set; } = default!;
         public DbSet<RMCPatron> RMCPatrons { get; set; } = default!;
+        public DbSet<MaecenasPersonalSettings> MaecenasPersonalSettings { get; set; } = default!; // BW: Maecenas System
         public DbSet<RMCLinkingCodes> RMCLinkingCodes { get; set; } = default!;
         public DbSet<RMCLinkedAccountLogs> RMCLinkedAccountLogs { get; set; } = default!;
         public DbSet<RMCPatronLobbyMessage> RMCPatronLobbyMessages { get; set; } = default!;
@@ -361,6 +362,15 @@ namespace Content.Server.Database
             modelBuilder.Entity<RMCPatronTier>()
                 .HasIndex(t => t.DiscordRole)
                 .IsUnique();
+
+            // BW start: Maecenas System
+            modelBuilder.Entity<MaecenasPersonalSettings>()
+                .HasOne(p => p.Player)
+                .WithOne()
+                .HasForeignKey<MaecenasPersonalSettings>(p => p.PlayerId)
+                .HasPrincipalKey<Player>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            // BW end
 
             modelBuilder.Entity<RMCLinkingCodes>()
                 .HasOne(l => l.Player)
