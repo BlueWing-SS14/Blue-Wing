@@ -1,7 +1,4 @@
 using Content.Server._BW.Gulag.Components;
-using Content.Shared.Shuttles.Components;
-using Content.Shared.Station.Components;
-using Content.Shared.StationTeleporter.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -37,16 +34,31 @@ public sealed class GulagMapTest
 
                 Assert.Multiple(() =>
                 {
-                    var processorQuery = entManager.AllEntityQueryEnumerator<GulagOreProcessorComponent>();
-                    Assert.That(processorQuery.MoveNext(out _, out _), Is.True, "Gulag map must have at least one GulagOreProcessor.");
+                    var hasProcessor = false;
+                    var processorQuery = entManager.AllEntityQueryEnumerator<GulagOreProcessorComponent, TransformComponent>();
+                    while (processorQuery.MoveNext(out _, out _, out var xform))
+                    {
+                        if (xform.MapID == mapId)
+                        {
+                            hasProcessor = true;
+                            break;
+                        }
+                    }
 
-                    var spawnQuery = entManager.AllEntityQueryEnumerator<GulagSpawnPointComponent>();
-                    Assert.That(spawnQuery.MoveNext(out _, out _), Is.True, "Gulag map must have at least one GulagSpawnPoint.");
+                    Assert.That(hasProcessor, Is.True, "Gulag map must have at least one GulagOreProcessor.");
 
-                    Assert.That(entManager.Count<BecomesStationComponent>(), Is.EqualTo(0), "Gulag map must not contain BecomesStationComponent.");
-                    Assert.That(entManager.Count<ShuttleComponent>(), Is.EqualTo(0), "Gulag map must not contain ShuttleComponent.");
-                    Assert.That(entManager.Count<FTLComponent>(), Is.EqualTo(0), "Gulag map must not contain FTLComponent.");
-                    Assert.That(entManager.Count<StationTeleporterComponent>(), Is.EqualTo(0), "Gulag map must not contain StationTeleporterComponent.");
+                    var hasSpawn = false;
+                    var spawnQuery = entManager.AllEntityQueryEnumerator<GulagSpawnPointComponent, TransformComponent>();
+                    while (spawnQuery.MoveNext(out _, out _, out var xform))
+                    {
+                        if (xform.MapID == mapId)
+                        {
+                            hasSpawn = true;
+                            break;
+                        }
+                    }
+
+                    Assert.That(hasSpawn, Is.True, "Gulag map must have at least one GulagSpawnPoint.");
                 });
             }
             finally

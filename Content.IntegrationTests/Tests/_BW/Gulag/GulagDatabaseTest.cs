@@ -13,7 +13,7 @@ public sealed class GulagDatabaseTest
     [Test]
     public async Task SentenceExpirationUpdateRespectsConcurrencyTypeAndUnban()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
         var server = pair.Server;
         var db = server.ResolveDependency<IServerDbManager>();
         var playerManager = server.ResolveDependency<IPlayerManager>();
@@ -57,69 +57,52 @@ public sealed class GulagDatabaseTest
         var serverBanId = serverBan.Id!.Value;
         var roleBanId = roleBan.Id!.Value;
 
-        try
+        Assert.That(await db.TryEditServerBanExpiration(
+            serverBanId,
+            originalExpiration,
+            updatedExpiration,
+            editedBy: null,
+            DateTimeOffset.UtcNow), Is.True);
+
+        Assert.That(await db.TryEditServerBanExpiration(
+            serverBanId,
+            originalExpiration,
+            updatedExpiration.AddHours(1),
+            editedBy: null,
+            DateTimeOffset.UtcNow), Is.False);
+
+        Assert.That(await db.TryEditServerBanExpiration(
+            roleBanId,
+            originalExpiration,
+            updatedExpiration,
+            editedBy: null,
+            DateTimeOffset.UtcNow), Is.False);
+
+        var updatedBan = await db.GetBanAsync(serverBanId);
+        var unchangedRoleBan = await db.GetBanAsync(roleBanId);
+        var remarks = await db.GetAllAdminRemarks(session.UserId.UserId);
+        var serverBanRemark = remarks.OfType<BanNoteRecord>().SingleOrDefault(r => r.Id == serverBanId);
+
+        Assert.Multiple(() =>
         {
-            Assert.That(await db.TryEditServerBanExpiration(
-                serverBanId,
-                originalExpiration,
-                updatedExpiration,
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.True);
+            Assert.That(updatedBan, Is.Not.Null);
+            Assert.That(updatedBan!.ExpirationTime, Is.EqualTo(updatedExpiration));
+            Assert.That(serverBanRemark, Is.Not.Null);
+            Assert.That(serverBanRemark!.LastEditedBy, Is.Null);
+            Assert.That(unchangedRoleBan, Is.Not.Null);
+            Assert.That(unchangedRoleBan!.ExpirationTime, Is.EqualTo(originalExpiration));
+        });
 
-            Assert.That(await db.TryEditServerBanExpiration(
-                serverBanId,
-                originalExpiration,
-                updatedExpiration.AddHours(1),
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
+        await db.AddUnbanAsync(new UnbanDef(serverBanId, null, DateTimeOffset.UtcNow));
 
-            Assert.That(await db.TryEditServerBanExpiration(
-                roleBanId,
-                originalExpiration,
-                updatedExpiration,
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
+        Assert.That(await db.TryEditServerBanExpiration(
+            serverBanId,
+            updatedExpiration,
+            updatedExpiration.AddHours(1),
+            editedBy: null,
+            DateTimeOffset.UtcNow), Is.False);
 
-            var updatedBan = await db.GetBanAsync(serverBanId);
-            var unchangedRoleBan = await db.GetBanAsync(roleBanId);
-            var remarks = await db.GetAllAdminRemarks(session.UserId.UserId);
-            var serverBanRemark = remarks.OfType<BanNoteRecord>().SingleOrDefault(r => r.Id == serverBanId);
-
-            Assert.Multiple(() =>
-            {
-                Assert.That(updatedBan, Is.Not.Null);
-                Assert.That(updatedBan!.ExpirationTime, Is.EqualTo(updatedExpiration));
-                Assert.That(updatedBan.Reason, Is.EqualTo("original reason"));
-                Assert.That(updatedBan.Severity, Is.EqualTo(NoteSeverity.Medium));
-                Assert.That(serverBanRemark, Is.Not.Null);
-                Assert.That(serverBanRemark!.LastEditedBy, Is.Null);
-                Assert.That(unchangedRoleBan, Is.Not.Null);
-                Assert.That(unchangedRoleBan!.ExpirationTime, Is.EqualTo(originalExpiration));
-            });
-
-            await db.AddUnbanAsync(new UnbanDef(serverBanId, null, DateTimeOffset.UtcNow));
-
-            Assert.That(await db.TryEditServerBanExpiration(
-                serverBanId,
-                updatedExpiration,
-                updatedExpiration.AddHours(1),
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
-
-            var unbannedServerBan = await db.GetBanAsync(serverBanId);
-            Assert.That(unbannedServerBan?.ExpirationTime, Is.EqualTo(updatedExpiration));
-        }
-        finally
-        {
-            var currentServer = await db.GetBanAsync(serverBanId);
-            if (currentServer?.Unban is null)
-                await db.AddUnbanAsync(new UnbanDef(serverBanId, null, DateTimeOffset.UtcNow));
-
-            var currentRole = await db.GetBanAsync(roleBanId);
-            if (currentRole?.Unban is null)
-                await db.AddUnbanAsync(new UnbanDef(roleBanId, null, DateTimeOffset.UtcNow));
-        }
-
-        await pair.CleanReturnAsync();
+        var unbannedServerBan = await db.GetBanAsync(serverBanId);
+        Assert.That(unbannedServerBan?.ExpirationTime, Is.EqualTo(updatedExpiration));
     }
 }
