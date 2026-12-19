@@ -2,6 +2,7 @@
 using Content.Trauma.Common.Ghost;
 // </Trauma>
 using System.Linq;
+using Content.Server._BW.Gulag;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
@@ -49,6 +50,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private EuiManager _euiManager = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private GulagSystem _gulag = default!; // BW: Block ghost role access for gulagged players
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private FollowerSystem _followerSystem = default!;
@@ -464,6 +466,11 @@ public sealed partial class GhostRoleSystem : EntitySystem
     /// <param name="identifier">ID of the ghost role.</param>
     public void Request(ICommonSession player, uint identifier)
     {
+        // BW start: Block ghost role requests for gulagged players
+        if (_gulag.IsUserGulagged(player.UserId))
+            return;
+        // BW end
+
         if (player.AttachedEntity is not { Valid: true } attached ||
             !TryComp<GhostComponent>(attached, out var ghost) || !ghost.CanTakeGhostRoles) // Goobstation
             return;
@@ -575,6 +582,11 @@ public sealed partial class GhostRoleSystem : EntitySystem
     /// <returns>True if takeover was successful, otherwise false.</returns>
     public bool Takeover(ICommonSession player, uint identifier)
     {
+        // BW start: Block ghost role takeovers for gulagged players
+        if (_gulag.IsUserGulagged(player.UserId))
+            return false;
+        // BW end
+
         if (!_ghostRoles.TryGetValue(identifier, out var role))
             return false;
 

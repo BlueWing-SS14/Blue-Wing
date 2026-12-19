@@ -6,6 +6,12 @@ namespace Content.Shared.CCVar;
 public sealed class BWCVars
 {
     /// <summary>
+    /// Number of gulag ore points required to reduce a temporary ban by one second.
+    /// </summary>
+    public static readonly CVarDef<double> GulagPointsToTimeRatio =
+        CVarDef.Create("bw.gulag.points_to_time", 1d, CVar.SERVERONLY);
+
+    /// <summary>
     /// Scale for how dark the out-of-vision blind spot is, 0 is no darkening and 1 is completely black.
     /// </summary>
     public static readonly CVarDef<float> VisionDarknessScale =

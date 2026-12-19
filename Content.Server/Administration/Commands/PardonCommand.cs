@@ -1,3 +1,4 @@
+using Content.Server._BW.Gulag;
 using Content.Server.Database;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -8,6 +9,7 @@ namespace Content.Server.Administration.Commands
     public sealed partial class PardonCommand : LocalizedCommands
     {
         [Dependency] private IServerDbManager _dbManager = default!;
+        [Dependency] private IEntityManager _entityManager = default!; // BW: Resolve GulagSystem on pardon
 
         public override string Command => "pardon";
 
@@ -51,6 +53,10 @@ namespace Content.Server.Administration.Commands
             }
 
             await _dbManager.AddUnbanAsync(new UnbanDef(banId, player?.UserId, DateTimeOffset.Now));
+            // BW start: Refresh cached gulag bans after pardoning a ban
+            var gulag = _entityManager.System<GulagSystem>();
+            await gulag.RefreshTemporaryBanAsync(banId);
+            // BW end
 
             shell.WriteLine(Loc.GetString($"cmd-pardon-success", ("id", banId)));
         }
