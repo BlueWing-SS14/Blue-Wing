@@ -36,3 +36,12 @@ Entries:
   id: 3
   time: '2026-12-17T01:57:20.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/16
+- author: AwareFoxy
+  changes:
+  - type: Fix
+    message: >-
+      Игрок, отключившийся во время посещения тела призраком, при
+      переподключении снова возвращается в своё тело, а не в нового призрака.
+  id: 4
+  time: '2026-12-19T04:58:30.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/20
