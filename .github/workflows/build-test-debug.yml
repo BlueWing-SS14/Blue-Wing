@@ -10,9 +10,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
-# Blue Wing - 3 jobs (= 3 checks on the PR) instead of 8.
-# Each test job builds DebugOpt itself instead of waiting for a shared build job + artifacts,
-# so the jobs run in parallel and the total time stays about the same.
+permissions:
+  contents: read
+
 jobs:
   build-release:
     name: Release Build & YAML Linter
@@ -53,7 +53,7 @@ jobs:
     - name: Run YAML Linter
       run: dotnet run --project Content.YAMLLinter/Content.YAMLLinter.csproj --no-build
 
-  # Content.Tests unit tests + every integration test that doesnt have a [Category] set
+  # Run every test that doesnt have a [Category] set
   test-main:
     name: Integration Tests
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
@@ -75,7 +75,6 @@ jobs:
         [ -e bin/Content.Tests/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.Tests/
         dotnet test bin/Content.Tests/Content.Tests.dll -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results_unit"
 
-    # still run integration tests if unit tests failed, to see everything that broke at once
     - name: Run main Content.IntegrationTests
       if: ${{ !cancelled() && steps.build.outcome == 'success' }}
       run: |
@@ -92,7 +91,6 @@ jobs:
         retention-days: 7
         compression-level: 9
 
-  # Any test with Category("MapTests") or Category("GameRuleTests"), plus the map renderer
   test-maps:
     name: Map & GameRule Tests
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false

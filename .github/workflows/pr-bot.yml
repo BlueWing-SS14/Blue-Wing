@@ -1,8 +1,5 @@
 name: PR Bot
 
-# Blue Wing - one check instead of six: labels (PR, size, untriaged, merge conflict)
-# and auto-closing PRs from master / webedits.
-# Every step runs on its own, a failing one doesn't skip the rest.
 on:
   issues:
     types: [ opened ]

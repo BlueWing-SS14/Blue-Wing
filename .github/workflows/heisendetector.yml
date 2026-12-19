@@ -3,6 +3,9 @@ name: Hunt for Heisentests
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   hunt:
     runs-on: ubuntu-latest
@@ -60,6 +63,7 @@ jobs:
     needs: [ hunt ]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     strategy:
       matrix:

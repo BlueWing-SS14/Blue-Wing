@@ -1,6 +1,6 @@
 name: YAML Linter
 
-# Blue Wing - on PRs the linter runs in Build & Test Debug (build-release job), this is only for publish.yml
+# Blue Wing - on PRs runs in build-test-debug.yml
 on:
   workflow_call:
   workflow_dispatch:
@@ -8,6 +8,9 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
+permissions:
+  contents: read
 
 jobs:
   build:

@@ -61,7 +61,7 @@ jobs:
       - name: Generate and Commit Changelog
         id: commit
         env:
-          # Blue Wing fix - only this step needs the token (changelog.js reads the PR body)
+          # Blue Wing fix
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
           COMMIT_MESSAGE: ${{ vars.CHANGELOG_MESSAGE || 'Automatic changelog update' }} (PR ${{ github.event.number }})
         run: |
