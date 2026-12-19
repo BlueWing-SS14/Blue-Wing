@@ -15,7 +15,7 @@ class License(Validator):
         "CC-BY-ND-4.0",
         "CC0-1.0",
         "MIT",
-        "Custom" # implies that the license is described in the copyright field.
+        "Custom" # лицензия описана в поле copyright
         ]
 
     def _is_valid(self, value):
@@ -25,5 +25,5 @@ class Url(Validator):
     tag = "url"
 
     def _is_valid(self, value):
-        # Source field is required to ensure its not neglected, but there may be no applicable URL
+        # Поле source обязательно, чтобы про него не забывали, но подходящей ссылки может и не быть
         return (value == "NA") or validators.url(value)
