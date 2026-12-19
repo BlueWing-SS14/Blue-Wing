@@ -115,6 +115,11 @@ function load_contribs([string] $repo)
 $engineJson = load_contribs("space-wizards/RobustToolbox")
 $contentJson = load_contribs("Trauma-Station/Trauma-Station")
 
+if ($env:GITHUB_REPOSITORY -eq "BlueWing-SS14/Blue-Wing")
+{
+    $contentJson += load_contribs $env:GITHUB_REPOSITORY
+}
+
 ($engineJson).login + ($contentJson).login + ($add) `
     | select -unique `
     | Where-Object { -not $ignore[$_] }`

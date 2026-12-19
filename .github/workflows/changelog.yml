@@ -29,6 +29,11 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token || secrets.BOT_TOKEN || github.token }}
           ref: ${{ env.BRANCH }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Resources/Changelog/
+            /Tools/changelog/
+            /Tools/actions_changelogs_since_last_run.py
 
       - name: Setup Git
         env:
@@ -51,11 +56,13 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 24.x
+          cache: npm
+          cache-dependency-path: Tools/changelog/package-lock.json
 
       - name: Install Dependencies
         run: |
           cd "Tools/changelog"
-          npm install --no-audit --no-fund --ignore-scripts
+          npm ci --no-audit --no-fund --ignore-scripts
         shell: bash
 
       - name: Generate and Commit Changelog

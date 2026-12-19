@@ -1,0 +1,21 @@
+name: Restore NuGet packages
+description: Read the master cache and regenerate project assets on every runner.
+outputs:
+  cache-hit:
+    description: Whether the exact dependency key was restored.
+    value: ${{ steps.cache.outputs.cache-hit }}
+  cache-key:
+    description: Primary key for the master cache writer.
+    value: ${{ steps.cache.outputs.cache-primary-key }}
+runs:
+  using: composite
+  steps:
+    - id: cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.nuget/packages
+        key: nuget-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', '**/nuget.config', '**/NuGet.Config', '**/global.json', '**/packages.lock.json', '**/*.slnx') }}
+        restore-keys: |
+          nuget-v2-${{ runner.os }}-${{ runner.arch }}-
+    - shell: bash
+      run: dotnet restore
