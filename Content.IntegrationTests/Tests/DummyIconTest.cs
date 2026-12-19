@@ -8,6 +8,7 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests
 {
     [TestFixture]
+    [Category("PrototypeTests")] // BW
     public sealed class DummyIconTest : GameTest
     {
         [Test]

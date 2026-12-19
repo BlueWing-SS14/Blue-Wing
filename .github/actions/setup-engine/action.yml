@@ -9,4 +9,4 @@ runs:
       with:
         map: '{"QuietToolbox":"RobustToolbox"}'
     - shell: bash
-      run: git -C RobustToolbox submodule update --init --recursive
+      run: git -C RobustToolbox submodule update --init --recursive --jobs 4

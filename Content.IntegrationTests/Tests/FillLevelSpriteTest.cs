@@ -13,6 +13,7 @@ namespace Content.IntegrationTests.Tests;
 /// Tests to see if any entity prototypes specify solution fill level sprites that don't exist.
 /// </summary>
 [TestFixture]
+[Category("PrototypeTests")] // BW
 public sealed class FillLevelSpriteTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, PreloadClientResources = true };

@@ -9,6 +9,7 @@ using Robust.UnitTesting;
 
 namespace Content.IntegrationTests.Tests.PrototypeTests;
 
+[Category("PrototypeTests")] // BW
 public sealed class PrototypeTests : GameTest
 {
     /// <summary>
