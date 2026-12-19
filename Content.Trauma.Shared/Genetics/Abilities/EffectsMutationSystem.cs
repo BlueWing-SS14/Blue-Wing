@@ -27,6 +27,10 @@ public sealed partial class EffectsMutationSystem : EntitySystem
         if (args.Automatic && ent.Comp.IgnoreAutomatic)
             return;
 
+        // BW: nothing to revert on a mob that is being deleted
+        if (TerminatingOrDeleted(args.Target))
+            return;
+
         _effects.ApplyEffects(args.Target, ent.Comp.Removed, user: args.User, predicted: args.Predicted);
     }
 }
