@@ -323,3 +323,8 @@ error.glsl
 # vibecode
 CLAUDE.md
 .claude/*
+.mcp.json
+AGENTS.md
+AGENTS.override.md
+.codex/
+.agents/
