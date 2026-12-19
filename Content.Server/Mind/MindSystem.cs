@@ -56,6 +56,16 @@ public sealed partial class MindSystem : SharedMindSystem
         if (!TryGetMind(uid, out var mindId, out var mind, component))
             return;
 
+        // BW start: this entity is only being visited, return the mind to its body instead of ghosting it
+        // TryGetMind falls back to the visiting mind, and EntityTerminatingEvent order between this and
+        // OnVisitingTerminating is not guaranteed
+        if (mind.VisitingEntity == uid && mind.OwnedEntity != uid)
+        {
+            UnVisit(mindId, mind);
+            return;
+        }
+        // BW end
+
         // If the player is currently visiting some other entity, simply attach to that entity.
         if (mind.VisitingEntity is {Valid: true} visiting
             && visiting != uid

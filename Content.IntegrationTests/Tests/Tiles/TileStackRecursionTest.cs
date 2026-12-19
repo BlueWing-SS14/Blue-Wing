@@ -8,6 +8,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Tiles;
 
+[Category("PrototypeTests")] // BW
 public sealed class TileStackRecursionTest : GameTest
 {
     [Test]

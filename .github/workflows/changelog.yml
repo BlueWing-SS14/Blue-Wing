@@ -4,8 +4,6 @@ on:
     types: [closed]
 
 env:
-  # Blue Wing fix
-  GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
   PR_NUMBER: ${{ github.event.number }}
   BRANCH: ${{ vars.CHANGELOG_BRANCH || github.event.repository.default_branch }}
 
@@ -27,10 +25,15 @@ jobs:
           private-key: ${{ secrets.CHANGELOG_APP_PRIVATE_ID }}
 
       - name: Checkout Master
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ steps.app-token.outputs.token || secrets.BOT_TOKEN || github.token }}
           ref: ${{ env.BRANCH }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Resources/Changelog/
+            /Tools/changelog/
+            /Tools/actions_changelogs_since_last_run.py
 
       - name: Setup Git
         env:
@@ -53,16 +56,20 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 24.x
+          cache: npm
+          cache-dependency-path: Tools/changelog/package-lock.json
 
       - name: Install Dependencies
         run: |
           cd "Tools/changelog"
-          npm install
+          npm ci --no-audit --no-fund --ignore-scripts
         shell: bash
 
       - name: Generate and Commit Changelog
         id: commit
         env:
+          # Blue Wing fix
+          GITHUB_TOKEN: ${{ secrets.BOT_TOKEN || github.token }}
           COMMIT_MESSAGE: ${{ vars.CHANGELOG_MESSAGE || 'Automatic changelog update' }} (PR ${{ github.event.number }})
         run: |
           for attempt in 1 2 3 4 5; do

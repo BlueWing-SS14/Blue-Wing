@@ -1,0 +1,29 @@
+name: Restore NuGet packages
+description: Read the master cache and regenerate project assets on every runner.
+outputs:
+  cache-hit:
+    description: Whether the exact dependency key was restored.
+    value: ${{ steps.cache.outputs.cache-hit }}
+  cache-key:
+    description: Primary key for the master cache writer.
+    value: ${{ steps.cache.outputs.cache-primary-key }}
+runs:
+  using: composite
+  steps:
+    # Hash tracked dependency paths and blob IDs without walking game assets.
+    - id: dependencies
+      shell: bash
+      run: |
+        digest=$(git ls-files --stage --recurse-submodules -z -- \
+          '*.csproj' '*.props' '*.targets' '*nuget.config' '*NuGet.Config' \
+          '*global.json' '*packages.lock.json' '*.slnx' | sha256sum)
+        echo "digest=${digest%% *}" >> "$GITHUB_OUTPUT"
+    - id: cache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.nuget/packages
+        key: nuget-v2-${{ runner.os }}-${{ runner.arch }}-${{ steps.dependencies.outputs.digest }}
+        restore-keys: |
+          nuget-v2-${{ runner.os }}-${{ runner.arch }}-
+    - shell: bash
+      run: dotnet restore

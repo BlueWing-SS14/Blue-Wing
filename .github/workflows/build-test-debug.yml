@@ -1,4 +1,4 @@
-name: Build & Test Debug
+name: CI
 
 on:
   merge_group:
@@ -10,215 +10,174 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  build-release:
+    name: Release
     if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
-    - &checkout
-      name: Checkout Master
-      uses: actions/checkout@v7
-
-    - &submodule
-      name: Setup Submodule
-      run: git submodule update --init --recursive
-
-    - &submodule_pull
-      name: Pull engine updates
-      uses: Trauma-Station/submodule-dependency@v0.2.2
-      with:
-        map: |
-          {
-            "QuietToolbox": "RobustToolbox"
-          }
-
-    - &submodule_update
-      name: Update Engine Submodules
-      run: |
-        cd RobustToolbox/
-        git submodule update --init --recursive
-
-    - &restore
-      name: Install dependencies
-      run: dotnet restore
-
-    - name: Build Project
-      run: dotnet build --configuration DebugOpt --no-restore /m
-
-    - name: Save build artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: build-output
-        path: |
-          bin/Content.*/*.json
-          bin/Content.IntegrationTests/*.dll
-          bin/Content.IntegrationTests/*.pdb
-          bin/Content.IntegrationTests/runtimes/linux-x64/**
-          bin/Content.MapRenderer/*.dll
-          bin/Content.MapRenderer/*.pdb
-          bin/Content.Tests/*.dll
-        retention-days: 1
-
-  build-release:
-    needs: build # just to not run it if it fails on debug, doesnt actually need it
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *restore
+    - uses: actions/checkout@v7
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/restore
     - name: Build Project
       run: dotnet build --configuration Release --no-restore /m
 
-  # Run Content.Tests unit tests separately, nothing depends on them so it's quick (~2 mins total)
-  test-unit:
-    needs: build
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - &download_build
-      name: Download build artifacts
-      uses: actions/download-artifact@v4
-      with:
-        name: build-output
-        path: bin/
+    - name: Run YAML Linter
+      run: dotnet run --project Content.YAMLLinter -c Release --no-build
 
-    - name: Link runtimes
-      run: ln -s $(pwd)/bin/Content.IntegrationTests/runtimes bin/Content.Tests/
+  build-debug:
+    name: Debug
+    if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      artifact: debug-tests-${{ github.run_attempt }}
+    steps:
+    # Only the compiler runs here. Tests and the renderer check out all assets.
+    - uses: actions/checkout@v7
+      with:
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*
+          !/Resources/
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/restore
+    - run: dotnet build --configuration DebugOpt --no-restore /m
+
+    # tar preserves modes and stores identical hard-linked dependencies only once.
+    - name: Pack test binaries
+      shell: bash
+      run: |
+        dirs=(bin/Content.{Client,Server,Tests,IntegrationTests,MapRenderer})
+        hardlink --ignore-time "${dirs[@]}"
+        # Ship the runtime resources from the actual build, including dependency PRs.
+        # Only Linux x64 runners consume this archive.
+        find "${dirs[@]}" -path '*/runtimes/*' -type d -prune ! -name linux-x64 -print > "$RUNNER_TEMP/exclude-runtimes"
+        tar -X "$RUNNER_TEMP/exclude-runtimes" -cf - "${dirs[@]}" RobustToolbox/Resources | zstd -T0 -3 -o tests.tar.zst
+    - uses: actions/upload-artifact@v7
+      with:
+        name: debug-tests-${{ github.run_attempt }}
+        path: tests.tar.zst
+        compression-level: 0
+        retention-days: 7
+        if-no-files-found: error
+
+  tests:
+    name: ${{ matrix.name }}
+    needs: build-debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Core
+            suite: main
+            filter: cat != GameRuleTests && cat != EntityTests && cat != PrototypeTests
+          - name: Game rules
+            suite: rules
+            filter: cat == GameRuleTests
+          - name: Entities
+            suite: entities
+            filter: cat != GameRuleTests && cat == EntityTests
+          - name: Prototypes
+            suite: prototypes
+            filter: cat != GameRuleTests && cat != EntityTests && cat == PrototypeTests
+    env:
+      MAP_FILTER: cat != MapTests
+    steps: &test_steps
+    - &checkout
+      uses: actions/checkout@v7
+    - &download
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ needs.build-debug.outputs.artifact }}
+    - &unpack
+      name: Restore binaries and engine resources
+      id: unpack
+      run: tar --zstd -xf tests.tar.zst
 
     - name: Run Content.Tests
-      run: dotnet test bin/Content.Tests/Content.Tests.dll -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
-
-    # never seen it fail once IDC about archiving it
-
-  # Run every test that doesnt have a [Category] set
-  test-main:
-    needs: build
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *download_build
-
-    - name: Run main Content.IntegrationTests
+      if: matrix.suite == 'main'
       run: |
-        DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
-          NUnit.Where="cat != MapTests && cat != GameRuleTests" \
+        [ -e bin/Content.Tests/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.Tests/
+        dotnet test bin/Content.Tests/Content.Tests.dll -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results_unit"
+
+    - name: Run Content.IntegrationTests
+      if: ${{ !cancelled() && steps.unpack.outcome == 'success' }}
+      env:
+        FILTER: ${{ matrix.filter }}
+        DOTNET_gcServer: 1
+      run: |
+        dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
+          NUnit.Where="($MAP_FILTER) && ($FILTER)" \
           NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+        # VSTest can exit successfully when the filter matches nothing.
+        grep -q '<test-case ' test_results/logs/Content.IntegrationTests.xml
 
     - name: Archive NUnit3 test results
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
-        name: nunit3-results-main-${{ github.run_attempt }}
-        path: test_results/*
+        name: nunit3-results-${{ matrix.suite }}-${{ github.run_attempt }}
+        path: |
+          test_results/*
+          test_results_unit/*
         retention-days: 7
         compression-level: 9
 
-  # Test all the map tests seperately
-  # Any test with Category("MapTests") is used
-  test-maps:
-    needs: build
-    if: github.event.pull_request.draft == false
+  map-suites:
+    name: ${{ matrix.name }}
+    needs: build-debug
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Game maps
+            suite: game-maps
+            filter: cat == GameMapTests
+          - name: Map files
+            suite: maps
+            filter: cat != GameMapTests
+    env:
+      MAP_FILTER: cat == MapTests
+    steps: *test_steps
 
+  renderer:
+    name: Map Renderer
+    needs: build-debug
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
     - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *download_build
-
-    - name: Run MapTests
-      run: |
-        DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
-          NUnit.Where="cat == MapTests" \
-          NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
-
-    - name: Archive NUnit3 test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: nunit3-results-maps-${{ github.run_attempt }}
-        path: test_results/*
-        retention-days: 7
-        compression-level: 9
-
-  # Test all the gamerule tests seperately
-  # Any test with Category("GameRuleTests") is used
-  test-gamerules:
-    needs: build
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-
-    steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *download_build
-
-    - name: Run GameRuleTests
-      run: |
-        DOTNET_gcServer=1 dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
-          NUnit.Where="cat == GameRuleTests" \
-          NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
-
-    - name: Archive NUnit3 test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: nunit3-results-gamerules-${{ github.run_attempt }}
-        path: test_results/*
-        retention-days: 7
-        compression-level: 9
-
-  test-map-render:
-    needs: build
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-
-    steps:
-    - *checkout
-    - *submodule
-    - *submodule_pull
-    - *submodule_update
-    - *download_build
-
-    - name: Link runtimes
-      run: ln -s $(pwd)/bin/Content.IntegrationTests/runtimes bin/Content.MapRenderer/
-
+    - *download
+    - *unpack
     - name: Run Map Renderer
-      run: dotnet exec bin/Content.MapRenderer/Content.MapRenderer.dll Dev
+      run: |
+        [ -e bin/Content.MapRenderer/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.MapRenderer/
+        dotnet exec bin/Content.MapRenderer/Content.MapRenderer.dll Dev
 
-  ci-success:
-    name: Build & Test Debug
-    needs: [build, build-release, test-unit, test-main, test-maps, test-gamerules, test-map-render]
+  # Static names keep required checks available even when the matrices are skipped.
+  test-main:
+    name: Integration
+    needs: [build-debug, tests]
+    if: &check_build ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
     runs-on: ubuntu-latest
-    if: always()
     steps:
-      - name: CI succeeded
-        run: |
-          if [[ "${{ needs.build.result }}" != "success" ||
-                "${{ needs.build-release.result }}" != "success" ||
-                "${{ needs.test-unit.result }}" != "success" ||
-                "${{ needs.test-main.result }}" != "success" ||
-                "${{ needs.test-maps.result }}" != "success" ||
-                "${{ needs.test-gamerules.result }}" != "success" ||
-                "${{ needs.test-map-render.result }}" != "success" ]]; then
-            echo "Not all tests succeeded!"
-            exit 1
-          fi
-          exit 0
+    - run: test "${{ needs.tests.result }}" = success
+
+  test-maps:
+    name: Maps
+    needs: [build-debug, map-suites, renderer]
+    if: *check_build
+    runs-on: ubuntu-latest
+    steps:
+    - run: |
+        test "${{ needs.map-suites.result }}" = success
+        test "${{ needs.renderer.result }}" = success

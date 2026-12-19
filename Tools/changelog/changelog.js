@@ -82,7 +82,12 @@ async function main() {
     time = time.replace("z", ".0000000+00:00").replace("Z", ".0000000+00:00");
 
     // Remove comments from the body
-    const commentlessBody = (body ?? '').replace(CommentRegex, ''); // body is null if the description is empty
+    let commentlessBody = body ?? ''; // body is null if the description is empty, Blue Wing - strip nested comments too
+    let previousBody;
+    do {
+        previousBody = commentlessBody;
+        commentlessBody = commentlessBody.replace(CommentRegex, '');
+    } while (commentlessBody !== previousBody);
 
     // Get author
     const headerMatch = HeaderRegex.exec(commentlessBody);

@@ -1,0 +1,120 @@
+name: Validate
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+  merge_group:
+  pull_request:
+    types: [ opened, reopened, synchronize, ready_for_review ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 2
+
+    - name: Get changed files
+      id: changes
+      env:
+        PR_BODY: ${{ github.event.pull_request.body }}
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          # Include both sides of renames, including moves out of a validated directory.
+          git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+          if grep -qx RobustToolbox "$RUNNER_TEMP/changed.txt"; then
+            echo "engine=true" >> "$GITHUB_OUTPUT"
+          fi
+        fi
+
+        # Match the dependency syntax in submodule-dependency@v0.2.2.
+        if [ "$GITHUB_EVENT_NAME" != pull_request ] ||
+           grep -qiE '(requires|depends on) \[?(https://github\.com/)?[a-z0-9_-]+/[a-z0-9_-]+(#|/pull/)[0-9]+' <<< "$PR_BODY" ||
+           grep -qE '^(RobustToolbox$|\.gitmodules$|\.github/(Schemas/|actions/|workflows/|rsi-schema\.json))' "$RUNNER_TEMP/changed.txt"; then
+          printf 'rsi=true\nrga=true\nmaps=true\n' >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        if grep -qE '\.rsi(/|$)' "$RUNNER_TEMP/changed.txt"; then
+          echo "rsi=true" >> "$GITHUB_OUTPUT"
+        fi
+        if grep -qE 'attributions\.ya?ml"?$' "$RUNNER_TEMP/changed.txt"; then
+          echo "rga=true" >> "$GITHUB_OUTPUT"
+        fi
+        if grep -q 'Resources/Maps/' "$RUNNER_TEMP/changed.txt"; then
+          echo "maps=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: CRLF Check
+      run: Tools/check_crlf.py
+
+    - name: No submodule update check
+      if: ${{ !cancelled() && steps.changes.outputs.engine == 'true' }}
+      run: |
+        if [ "$(wc -l < "$RUNNER_TEMP/changed.txt")" -eq 1 ]; then
+          echo "Only RobustToolbox was changed; allowing standalone submodule update."
+          exit 0
+        fi
+
+        echo "::error::RobustToolbox was updated alongside other files, update it in a separate PR:"
+        sed 's/^/ - /' "$RUNNER_TEMP/changed.txt"
+        exit 1
+
+    - name: Setup Submodule
+      id: submodule
+      if: >-
+        !cancelled() && (steps.changes.outputs.rsi == 'true' ||
+        steps.changes.outputs.rga == 'true' || steps.changes.outputs.maps == 'true')
+      run: git submodule update --init
+
+    - name: Pull engine updates
+      id: engine
+      if: ${{ !cancelled() && steps.submodule.outcome == 'success' }}
+      uses: Trauma-Station/submodule-dependency@v0.2.2
+      with:
+        map: |
+          {
+            "QuietToolbox": "RobustToolbox"
+          }
+
+    - name: Setup Python
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rsi == 'true' }}
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.x'
+
+    - name: Validate RSIs
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rsi == 'true' }}
+      run: |
+        pip install pillow jsonschema
+        python RobustToolbox/Schemas/validate_rsis.py Resources/
+
+    - name: Validate RGA schema
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.rga == 'true' }}
+      uses: PaulRitter/yaml-schema-validator@v1
+      with:
+        schema: .github/Schemas/rga.yml
+        path_pattern: .*attributions.ya?ml$
+        validators_path: RobustToolbox/Schemas/rga_validators.py
+        validators_requirements: .github/Schemas/rga_requirements.txt
+
+    - name: Validate map file schema
+      if: ${{ !cancelled() && steps.engine.outcome == 'success' && steps.changes.outputs.maps == 'true' }}
+      uses: PaulRitter/yaml-schema-validator@v1
+      with:
+        schema: RobustToolbox/Schemas/mapfile.yml
+        path_pattern: .*Resources/Maps/.*
+        validators_path: RobustToolbox/Schemas/mapfile_validators.py
+        validators_requirements: .github/Schemas/mapfile_requirements.txt
