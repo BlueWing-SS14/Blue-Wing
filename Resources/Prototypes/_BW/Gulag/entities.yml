@@ -1,0 +1,94 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnPointGulag
+  name: gulag spawn point
+  components:
+  - type: GulagSpawnPoint
+  - type: Sprite
+    sprite: Markers/jobs.rsi
+    layers:
+    - state: green
+    - state: prisoner
+
+- type: entity
+  parent: ClothingNeckBase
+  id: GulagRegulatingCollar
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _BW/Clothing/Neck/lewd_neck.rsi
+    state: shockcollar
+  - type: Clothing
+    sprite: _BW/Clothing/Neck/lewd_neck.rsi
+    clothingVisuals:
+      neck:
+      - state: shockcollar-equipped
+  - type: GulagRegulatingCollar
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingUniformEnvirosuitPrisoner
+  id: ClothingUniformEnvirosuitPrisonerUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadEnvirohelmPrisoner
+  id: ClothingHeadEnvirohelmPrisonerUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingHandsGlovesEnviroglovesBlack
+  id: ClothingHandsGlovesEnviroglovesBlackUnremoveable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+
+- type: entity
+  parent: GulagRegulatingCollar
+  id: GulagRegulatingCollarGoodBoy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: GulagRegulatingCollar
+    harmSentenceExtension: 0
+    liquidationSentenceExtension: 0
+    harmWarningMessage: gulag-regulating-collar-good-boy-harm-warning
+
+- type: entity
+  id: GulagRegulatingCollarExplosionEffect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - shader: unshaded
+      sprite: _BW/Effects/tile_fire_explode.rsi
+      state: 1
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: BaseMachinePowered
+  id: GulagOreProcessor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/ore_processor.rsi
+    state: icon
+  - type: MaterialStorage
+    canEjectStoredMaterials: false
+    ignoreMaterialWhiteList: true
+    ignoreColor: true
+    whitelist:
+      tags:
+      - Ore
+  - type: GulagOreProcessor
+  - type: Transform
+    anchored: true

@@ -1,0 +1,23 @@
+- type: startingGear
+  id: GulagRegulatingCollarGear
+  equipment:
+    neck: GulagRegulatingCollar
+
+- type: startingGear
+  id: GulagGoodBoyCollarGear
+  equipment:
+    neck: GulagRegulatingCollarGoodBoy
+
+- type: startingGear
+  id: GulagPrisonerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPrisoner
+    shoes: ClothingShoesBootsWork
+
+- type: startingGear
+  id: GulagPlasmamanPrisonerGear
+  equipment:
+    jumpsuit: ClothingUniformEnvirosuitPrisonerUnremoveable
+    head: ClothingHeadEnvirohelmPrisonerUnremoveable
+    gloves: ClothingHandsGlovesEnviroglovesBlackUnremoveable
+    shoes: ClothingShoesBootsWork

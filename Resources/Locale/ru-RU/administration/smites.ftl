@@ -66,6 +66,7 @@ admin-smite-homing-rod-name = Самонаводящийся жезл
 admin-smite-homing-rod-slow-name = Медленный самонаводящийся жезл
 admin-smite-silicon-laws-bound-name = Сделать синтетиком
 admin-smite-make-stinky-name = Сделать вонючкой
+admin-smite-good-boy-name = Хороший мальчик
 
 ## Smite descriptions
 
@@ -117,6 +118,7 @@ admin-smite-homing-rod-description = Запускает самонаводящи
 admin-smite-homing-rod-slow-description = Запускает самонаводящийся неподвижный жезл, медленно двигающийся прямо к цели.
 admin-smite-silicon-laws-bound-description = Заставляет цель соблюдать законы синтетиков. Закон 2, выпрыгни с окна.
 admin-smite-make-stinky-description = Делает цель вонючкой, заставляя её выпускать аммиак. Фу!
+admin-smite-good-boy-description = Выдает неснимаемый ошейник, который наказывает носителя за плохое поведение.
 
 ## Tricks descriptions
 

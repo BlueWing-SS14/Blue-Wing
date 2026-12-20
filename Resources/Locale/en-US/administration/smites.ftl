@@ -85,6 +85,7 @@ admin-smite-homing-rod-name = Homing Rod
 admin-smite-homing-rod-slow-name = Slowming Rod
 admin-smite-silicon-laws-bound-name = Become Silicon
 admin-smite-make-stinky-name = Make Stinky
+admin-smite-good-boy-name = Good Boy
 
 ## Smite descriptions
 
@@ -136,6 +137,7 @@ admin-smite-homing-rod-description = Launches a homing immovable rod straight at
 admin-smite-homing-rod-slow-description = Launches a slow moving homing immovable rod straight at them.
 admin-smite-silicon-laws-bound-description = Makes the target bound to silicon laws. Law 2, jump out of the window.
 admin-smite-make-stinky-description = Makes the target stinky by making them release ammonia. Ew!
+admin-smite-good-boy-description = Gives an unremovable collar that punishes the wearer for bad behavior.
 
 ## Tricks descriptions
 
