@@ -17,18 +17,23 @@ using Content.Shared.CCVar;
 using Content.Shared.Follower;
 using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Events;
+using Content.Shared.Ghost.Components;
+using Content.Shared.Ghost.Systems;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Inventory;
 using Content.Shared.Materials;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Popups;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
 using Content.Shared.Throwing;
+using Content.Shared.Whitelist;
 using Content.Trauma.Common.Materials;
 using Robust.Server.GameObjects;
 using Robust.Server.Player;
@@ -36,6 +41,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
@@ -61,6 +67,11 @@ public sealed partial class GulagSystem : EntitySystem
     private static readonly ProtoId<StartingGearPrototype> GulagPlasmamanPrisonerGear = "GulagPlasmamanPrisonerGear";
     private static readonly ProtoId<SpeciesPrototype> PlasmamanSpecies = "Plasmaman";
     private static readonly TimeSpan MaxSentenceAdjustment = TimeSpan.FromDays(3650);
+    private static readonly TimeSpan SafeguardUpdateRate = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan DeadRespawnDelay = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan BaseRetryBackoff = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan MaxRetryBackoff = TimeSpan.FromMinutes(2);
+    private static readonly TimeSpan ShutdownDrainTimeout = TimeSpan.FromSeconds(5);
     private const int MaxDbEditRetries = 3;
 
     [Dependency] private IAdminManager _adminManager = default!;
@@ -76,6 +87,7 @@ public sealed partial class GulagSystem : EntitySystem
     [Dependency] private MaterialStorageSystem _materialStorage = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MindSystem _mind = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private PopupSystem _popup = default!;
@@ -87,24 +99,36 @@ public sealed partial class GulagSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private UserDbDataManager _userDb = default!;
+    [Dependency] private EntityWhitelistSystem _whitelist = default!;
 
     private readonly Dictionary<ICommonSession, List<BanDef>> _cachedTemporaryBans = [];
+    private readonly Dictionary<ICommonSession, ulong> _sessionCacheVersions = [];
     private readonly Dictionary<ICommonSession, CancellationTokenSource> _sessionLoadCts = [];
     private readonly Dictionary<int, HashSet<ICommonSession>> _cachedBanSessions = [];
-    private readonly Dictionary<int, PendingSentenceReduction> _pendingSentenceReductions = [];
-    private readonly Dictionary<int, SemaphoreSlim> _banDbLocks = [];
-    private readonly HashSet<int> _scheduledReductionFlushes = [];
+    private readonly Dictionary<int, double> _pendingSentenceReductions = [];
+    private readonly Dictionary<int, Task> _activeReductionFlushes = [];
+    private readonly HashSet<Task> _activeReductionDbTasks = [];
+    private readonly Dictionary<int, RetryState> _reductionRetryState = [];
+    private readonly Dictionary<int, BanLockEntry> _banDbLocks = [];
+    private readonly Dictionary<NetUserId, TimeSpan> _pendingDeadRespawns = [];
+    private readonly Dictionary<EntityUid, HashSet<NetUserId>> _killPenaltyApplied = [];
     private readonly List<EntityCoordinates> _spawnCoordinates = [];
-
-    private readonly TimeSpan _safeguardUpdateRate = TimeSpan.FromSeconds(10);
 
     private double _pointsToTimeRatio;
     private MapId? _activeMap;
     private EntityUid? _mapEntity;
+    private EntityUid? _gridEntity;
     private TimeSpan _nextSafeguardUpdate;
-    private Task _pendingFlushTask = Task.CompletedTask;
+    private bool _shuttingDown;
 
-    public bool IsGulagMapActive => _activeMap is not null && _mapEntity is not null;
+    private bool IsMapLoaded =>
+        _activeMap is not null &&
+        _mapEntity is not null &&
+        Exists(_mapEntity.Value);
+
+    public bool IsGulagMapActive =>
+        IsMapLoaded &&
+        _gameTicker.RunLevel == GameRunLevel.InRound;
 
     public override void Initialize()
     {
@@ -122,16 +146,21 @@ public sealed partial class GulagSystem : EntitySystem
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<KillReportedEvent>(OnKillReported);
 
+        SubscribeLocalEvent<GulagBoundComponent, MobStateChangedEvent>(OnBoundMobStateChanged, before: [typeof(GulagRegulatingCollarSystem)]);
+        SubscribeLocalEvent<GulagBoundComponent, EntityTerminatingEvent>(OnBoundTerminating);
+        SubscribeLocalEvent<GulagBoundComponent, GhostAttemptEvent>(OnBoundGhostAttempt);
+
         SubscribeLocalEvent<GulagOreProcessorComponent, MaterialStorageInsertAttemptEvent>(OnOreInsertAttempt);
         SubscribeLocalEvent<GulagOreProcessorComponent, MaterialEntityInsertedEvent>(OnOreInserted);
 
         SubscribeLocalEvent<ActorComponent, AttemptFollowEvent>(OnAttemptFollow);
         SubscribeLocalEvent<ActorComponent, GulagChatMessageAttemptEvent>(OnChatMessageAttempt);
+        SubscribeLocalEvent<ActorComponent, GhostAttemptEvent>(OnActorGhostAttempt);
     }
 
     public override void Shutdown()
     {
-        base.Shutdown();
+        _shuttingDown = true;
 
         foreach (var cts in _sessionLoadCts.Values)
         {
@@ -140,17 +169,50 @@ public sealed partial class GulagSystem : EntitySystem
         }
 
         _sessionLoadCts.Clear();
-        _pendingFlushTask = FlushAllPendingSentenceReductionsAsync();
+
+        DrainPendingReductionsOnShutdown();
+
+        _cachedTemporaryBans.Clear();
+        _sessionCacheVersions.Clear();
+        _cachedBanSessions.Clear();
+        _reductionRetryState.Clear();
+        _activeReductionDbTasks.Clear();
+        _pendingDeadRespawns.Clear();
+        _killPenaltyApplied.Clear();
+        _spawnCoordinates.Clear();
+        _activeMap = null;
+        _mapEntity = null;
+        _gridEntity = null;
+
+        foreach (var banId in _banDbLocks.Keys.ToArray())
+        {
+            var entry = _banDbLocks[banId];
+            if (entry.RefCount != 0)
+                continue;
+
+            _banDbLocks.Remove(banId);
+            entry.Lock.Dispose();
+        }
+
+        base.Shutdown();
     }
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        if (_timing.CurTime >= _nextSafeguardUpdate)
+        var curTime = _timing.CurTime;
+
+        if (_reductionRetryState.Count > 0)
+            ProcessPendingReductionRetries(curTime);
+
+        if (_pendingDeadRespawns.Count > 0)
+            ProcessPendingDeadRespawns(curTime);
+
+        if (curTime >= _nextSafeguardUpdate)
         {
             Safeguard();
-            _nextSafeguardUpdate = _timing.CurTime + _safeguardUpdateRate;
+            _nextSafeguardUpdate = curTime + SafeguardUpdateRate;
         }
     }
 
@@ -168,6 +230,7 @@ public sealed partial class GulagSystem : EntitySystem
 
         if (!IsSessionGulagged(player, out var bans))
         {
+            ClearCachedTemporaryBans(player);
             ReleaseSessionFromGulag(player);
             return false;
         }
@@ -201,6 +264,7 @@ public sealed partial class GulagSystem : EntitySystem
 
             if (!IsSessionGulagged(session, out var bans))
             {
+                ClearCachedTemporaryBans(session);
                 ReleaseSessionFromGulag(session);
                 continue;
             }
@@ -210,6 +274,10 @@ public sealed partial class GulagSystem : EntitySystem
                 var updatedExpiration = GetPrimaryBan(bans).ExpirationTime;
                 if (previousExpiration != updatedExpiration && updatedExpiration is { } expiration)
                     NotifySentenceUpdated(session, expiration);
+            }
+            else if (IsGulagMapActive)
+            {
+                TrySendToGulag(session);
             }
         }
     }
@@ -244,33 +312,37 @@ public sealed partial class GulagSystem : EntitySystem
         if (!IsSessionConnected(session) || !IsSessionGulagged(session, out var bans))
             return false;
 
-        if (_mapEntity is null || _activeMap is null)
+        if (!IsMapLoaded)
         {
             Log.Error($"Unable to send {session.Name} ({session.UserId}) to the gulag: gulag map is not loaded.");
             return false;
         }
 
         if (IsBoundOnActiveMap(session.AttachedEntity))
+        {
+            if (session.AttachedEntity is { } bound && _mobState.IsDead(bound))
+                ScheduleDeadRespawn(session.UserId);
             return true;
+        }
 
         var primaryBan = GetPrimaryBan(bans);
         var prisonerName = GetPrisonerName(primaryBan);
 
-        if (session.AttachedEntity is { } playerEntity &&
-            HasComp<HumanoidProfileComponent>(playerEntity))
+        profile ??= _preferences.GetPreferences(session.UserId).SelectedCharacter as HumanoidCharacterProfile;
+        if (profile is not null)
+        {
+            CleanupReplacedEntityAndMind(session, session.AttachedEntity);
+            SpawnPlayer(session, profile, prisonerName);
+        }
+        else if (session.AttachedEntity is { } playerEntity &&
+                 HasComp<HumanoidProfileComponent>(playerEntity))
         {
             SendEntityToGulag(playerEntity, prisonerName);
         }
         else
         {
-            profile ??= _preferences.GetPreferences(session.UserId).SelectedCharacter as HumanoidCharacterProfile;
-            if (profile is null)
-            {
-                Log.Error($"Unable to send {session.Name} ({session.UserId}) to the gulag: selected profile is not humanoid.");
-                return false;
-            }
-
-            SpawnPlayer(session, profile, prisonerName);
+            Log.Error($"Unable to send {session.Name} ({session.UserId}) to the gulag: selected profile is not humanoid.");
+            return false;
         }
 
         var expiration = primaryBan.ExpirationTime!.Value;
@@ -287,10 +359,11 @@ public sealed partial class GulagSystem : EntitySystem
             return;
 
         var sessionToken = GetOrCreateSessionLoadToken(player);
+        var version = NextSessionCacheVersion(player);
 
         var channel = player.Channel;
         ImmutableArray<byte>? hwId = channel.UserData.HWId;
-        if (hwId.Value.Length == 0 || !_cfg.GetCVar(CCVars.BanHardwareIds))
+        if (hwId is not { IsDefaultOrEmpty: false } || !_cfg.GetCVar(CCVars.BanHardwareIds))
             hwId = null;
 
         var bans = await _db.GetBansAsync(
@@ -304,21 +377,33 @@ public sealed partial class GulagSystem : EntitySystem
             .Where(IsActiveTemporaryBan)
             .ToList();
 
-        if (!IsSessionConnected(player) || sessionToken.IsCancellationRequested)
+        if (_shuttingDown || !IsSessionConnected(player) || sessionToken.IsCancellationRequested)
             return;
 
         cancel.ThrowIfCancellationRequested();
+
+        if (_sessionCacheVersions.GetValueOrDefault(player) != version)
+            return;
+
         ReplaceCachedTemporaryBans(player, temporaryBans);
     }
 
     private void OnPlayerDataLoaded(ICommonSession player)
     {
-        if (!IsSessionConnected(player) || !IsSessionGulagged(player, out _))
+        if (!IsSessionConnected(player))
             return;
+
+        if (!IsSessionGulagged(player, out _))
+        {
+            ClearCachedTemporaryBans(player);
+            if (IsBoundEntity(player.AttachedEntity))
+                ReleaseSessionFromGulag(player);
+            return;
+        }
 
         _chat.DispatchServerMessage(player, Loc.GetString("gulag-chat-join-message"));
 
-        if (_activeMap is not null && player.AttachedEntity is not null)
+        if (IsGulagMapActive && player.AttachedEntity is not null)
             TrySendToGulag(player);
     }
 
@@ -332,6 +417,8 @@ public sealed partial class GulagSystem : EntitySystem
 
         RemoveSessionFromBanIndex(player);
         _cachedTemporaryBans.Remove(player);
+        _sessionCacheVersions.Remove(player);
+        _pendingDeadRespawns.Remove(player.UserId);
     }
 
     private void OnPlayerBeforeSpawn(PlayerBeforeSpawnEvent ev)
@@ -345,13 +432,80 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnPlayerAttached(PlayerAttachedEvent ev)
     {
-        if (!IsUserGulagged(ev.Player.UserId) ||
-            Transform(ev.Entity).MapID == _activeMap)
+        if (!IsSessionGulagged(ev.Player, out _))
         {
+            if (IsBoundEntity(ev.Entity))
+                ReleaseSessionFromGulag(ev.Player);
+            return;
+        }
+
+        if (!IsGulagMapActive)
+            return;
+
+        if (IsBoundOnActiveMap(ev.Entity))
+        {
+            if (_mobState.IsDead(ev.Entity))
+                ScheduleDeadRespawn(ev.Player.UserId);
             return;
         }
 
         TrySendToGulag(ev.Player);
+    }
+
+    private void OnBoundMobStateChanged(Entity<GulagBoundComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState == MobState.Alive)
+        {
+            _killPenaltyApplied.Remove(ent.Owner);
+        }
+        else if (args.NewMobState >= MobState.SoftCrit &&
+                 args.OldMobState < args.NewMobState &&
+                 args.Origin is { } origin &&
+                 origin != ent.Owner &&
+                 HasComp<HumanoidProfileComponent>(ent.Owner) &&
+                 !_mobState.IsDead(origin) &&
+                 _playerManager.TryGetSessionByEntity(origin, out var attackerSession) &&
+                 IsSessionGulagged(attackerSession, out _) &&
+                 _regulatingCollar.TryGetWornCollar(origin, out var collar) &&
+                 !collar.Comp.LiquidationTriggered &&
+                 !collar.Comp.LiquidationSentenceApplied &&
+                 collar.Comp.LiquidationSentenceExtension > TimeSpan.Zero)
+        {
+            MarkKillPenaltyApplied(ent.Owner, attackerSession.UserId);
+        }
+
+        if (!_playerManager.TryGetSessionByEntity(ent.Owner, out var session))
+            return;
+
+        if (args.NewMobState == MobState.Dead)
+        {
+            if (IsSessionGulagged(session, out _))
+                ScheduleDeadRespawn(session.UserId);
+        }
+        else
+        {
+            _pendingDeadRespawns.Remove(session.UserId);
+        }
+    }
+
+    private void OnBoundTerminating(Entity<GulagBoundComponent> ent, ref EntityTerminatingEvent args)
+    {
+        _killPenaltyApplied.Remove(ent.Owner);
+    }
+
+    private void OnBoundGhostAttempt(Entity<GulagBoundComponent> ent, ref GhostAttemptEvent args)
+    {
+        if (!_playerManager.TryGetSessionByEntity(ent.Owner, out var session) ||
+            IsSessionGulagged(session, out _))
+        {
+            args.Cancelled = true;
+        }
+    }
+
+    private void OnActorGhostAttempt(Entity<ActorComponent> ent, ref GhostAttemptEvent args)
+    {
+        if (IsSessionGulagged(ent.Comp.PlayerSession, out _))
+            args.Cancelled = true;
     }
 
     private void OnKillReported(ref KillReportedEvent ev)
@@ -369,14 +523,21 @@ public sealed partial class GulagSystem : EntitySystem
             return;
         }
 
-        if (_playerManager.TryGetSessionById(source.PlayerId, out var session) &&
-            session.AttachedEntity is { } entity &&
-            _regulatingCollar.HasTriggeredPenaltyLiquidation(entity))
-        {
+        if (!MarkKillPenaltyApplied(ev.Entity, source.PlayerId))
             return;
-        }
 
         TryExtendSentence(source.PlayerId, DefaultKillSentenceExtension);
+    }
+
+    private bool MarkKillPenaltyApplied(EntityUid victim, NetUserId attackerId)
+    {
+        if (!_killPenaltyApplied.TryGetValue(victim, out var penalized))
+        {
+            penalized = [];
+            _killPenaltyApplied[victim] = penalized;
+        }
+
+        return penalized.Add(attackerId);
     }
 
     public bool TryExtendSentence(EntityUid playerEntity, TimeSpan sentenceExtension)
@@ -407,10 +568,15 @@ public sealed partial class GulagSystem : EntitySystem
             return;
         }
 
-        var dbLock = GetBanLock(banId);
-        await dbLock.WaitAsync();
+        var lockEntry = AcquireBanLock(banId);
+        var entered = false;
         try
         {
+            await lockEntry.Lock.WaitAsync();
+            entered = true;
+
+            var maxExpiration = RoundToMicrosecondsDown(DateTimeOffset.MaxValue);
+
             for (var attempt = 0; attempt < MaxDbEditRetries; attempt++)
             {
                 var ban = await _db.GetBanAsync(banId);
@@ -418,11 +584,18 @@ public sealed partial class GulagSystem : EntitySystem
                     !IsActiveTemporaryBan(ban) ||
                     ban.ExpirationTime is not { } expiration)
                 {
-                    await RefreshTemporaryBanAsync(banId);
+                    if (!_shuttingDown)
+                        await RefreshTemporaryBanAsync(banId);
                     return;
                 }
 
-                var newExpiration = expiration + sentenceExtension;
+                if (expiration >= maxExpiration)
+                    return;
+
+                var newExpiration = maxExpiration - expiration < sentenceExtension
+                    ? maxExpiration
+                    : expiration + sentenceExtension;
+
                 if (await _db.TryEditServerBanExpiration(
                         banId,
                         expiration,
@@ -430,12 +603,22 @@ public sealed partial class GulagSystem : EntitySystem
                         editedBy: null,
                         DateTimeOffset.UtcNow))
                 {
-                    UpdateCachedTemporaryBan(WithExpiration(ban, newExpiration));
+                    if (!_shuttingDown)
+                    {
+                        UpdateCachedTemporaryBan(WithExpiration(ban, newExpiration));
+                        if (_playerManager.TryGetSessionById(playerId, out var session) &&
+                            IsSessionConnected(session))
+                        {
+                            NotifySentenceUpdated(session, newExpiration);
+                        }
+                    }
+
                     return;
                 }
             }
 
-            await RefreshTemporaryBanAsync(banId);
+            if (!_shuttingDown)
+                await RefreshTemporaryBanAsync(banId);
         }
         catch (Exception e)
         {
@@ -443,13 +626,13 @@ public sealed partial class GulagSystem : EntitySystem
         }
         finally
         {
-            dbLock.Release();
+            ReleaseBanLock(banId, lockEntry, entered);
         }
     }
 
     private void OnOreInsertAttempt(Entity<GulagOreProcessorComponent> ent, ref MaterialStorageInsertAttemptEvent args)
     {
-        if (_pointsToTimeRatio <= 0 ||
+        if (!HasValidPointsRatio() ||
             !_playerManager.TryGetSessionByEntity(args.User, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
             GetPrimaryBan(bans).Id is null)
@@ -461,7 +644,7 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnOreInserted(Entity<GulagOreProcessorComponent> ent, ref MaterialEntityInsertedEvent args)
     {
-        if (_pointsToTimeRatio <= 0 ||
+        if (!HasValidPointsRatio() ||
             args.User is not { } user ||
             !_playerManager.TryGetSessionByEntity(user, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
@@ -473,31 +656,45 @@ public sealed partial class GulagSystem : EntitySystem
         }
 
         var points = 0d;
+        var materialsToClear = new List<string>(composition.MaterialComposition.Count);
         foreach (var (materialId, volumePerItem) in composition.MaterialComposition)
         {
             var volume = volumePerItem * args.Count;
             if (volume <= 0)
                 continue;
 
-            var material = _prototype.Index<MaterialPrototype>(materialId);
-            points += material.Price * volume;
+            if (!_prototype.TryIndex<MaterialPrototype>(materialId, out var material))
+            {
+                Log.Warning($"Unknown material prototype '{materialId}' on inserted gulag ore {ToPrettyString(args.Inserted)}.");
+                return;
+            }
+
+            var contribution = material.Price * volume;
+            if (!double.IsFinite(contribution))
+            {
+                Log.Warning($"Non-finite gulag ore point value for material '{materialId}' on {ToPrettyString(args.Inserted)}.");
+                return;
+            }
+
+            points += contribution;
+            materialsToClear.Add(materialId);
+        }
+
+        if (!double.IsFinite(points) || points <= 0)
+            return;
+
+        foreach (var materialId in materialsToClear)
+        {
             _materialStorage.TrySetMaterialAmount(ent.Owner, materialId, 0, storage);
         }
 
-        if (points <= 0)
-            return;
-
-        if (_pendingSentenceReductions.TryGetValue(banId, out var pending))
-            _pendingSentenceReductions[banId] = pending with { Points = pending.Points + points };
-        else
-            _pendingSentenceReductions[banId] = new PendingSentenceReduction(points);
-
+        RequeuePendingReduction(banId, points);
         ScheduleSentenceReductionFlush(banId);
 
         var reduction = ConvertPointsToTime(points);
         var reductionSeconds = (int) Math.Round(reduction.TotalSeconds);
-        if (reduction > TimeSpan.Zero)
-            reductionSeconds = Math.Max(1, reductionSeconds);
+        if (reductionSeconds <= 0)
+            return;
 
         var reductionMinutes = reductionSeconds / 60;
         var remainingSeconds = reductionSeconds % 60;
@@ -513,6 +710,14 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnRoundStarting(RoundStartingEvent ev)
     {
+        if (_activeMap is { } existingMap && _mapEntity is { } existingMapEntity && Exists(existingMapEntity))
+            _map.DeleteMap(existingMap);
+
+        _activeMap = null;
+        _mapEntity = null;
+        _gridEntity = null;
+        _spawnCoordinates.Clear();
+
         var mapEntity = _map.CreateMap(out var mapId, runMapInit: false);
         _metaData.SetEntityName(mapEntity, Loc.GetString("gulag-map-name"));
 
@@ -529,7 +734,7 @@ public sealed partial class GulagSystem : EntitySystem
 
         _activeMap = mapId;
         _mapEntity = mapEntity;
-        _spawnCoordinates.Clear();
+        _gridEntity = grid.Value;
 
         var query = EntityQueryEnumerator<GulagSpawnPointComponent, TransformComponent>();
         while (query.MoveNext(out _, out _, out var transform))
@@ -544,164 +749,428 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
-        _pendingFlushTask = FlushAllPendingSentenceReductionsAsync();
+        _ = FlushAllPendingSentenceReductionsAsync(force: true);
 
         _activeMap = null;
         _mapEntity = null;
+        _gridEntity = null;
         _spawnCoordinates.Clear();
+        _pendingDeadRespawns.Clear();
+        _killPenaltyApplied.Clear();
         _nextSafeguardUpdate = TimeSpan.Zero;
     }
 
-    private void ScheduleSentenceReductionFlush(int banId)
+    private Task ScheduleSentenceReductionFlush(int banId, bool force = false)
     {
-        if (!_scheduledReductionFlushes.Add(banId))
-            return;
+        if (_shuttingDown)
+            return Task.CompletedTask;
 
-        _pendingFlushTask = FlushPendingReductionsForBanAsync(banId);
-    }
+        if (_activeReductionFlushes.TryGetValue(banId, out var existing))
+            return existing;
 
-    private async Task FlushAllPendingSentenceReductionsAsync()
-    {
-        var banIds = _pendingSentenceReductions.Keys.ToArray();
-        if (banIds.Length == 0)
-            return;
-
-        var tasks = new List<Task>(banIds.Length);
-        foreach (var banId in banIds)
+        if (!force &&
+            _reductionRetryState.TryGetValue(banId, out var retry) &&
+            _timing.CurTime < retry.NextRetryAt)
         {
-            if (_scheduledReductionFlushes.Add(banId))
-                tasks.Add(FlushPendingReductionsForBanAsync(banId));
+            return Task.CompletedTask;
         }
 
-        if (tasks.Count > 0)
-            await Task.WhenAll(tasks);
+        var task = RunReductionFlushAsync(banId);
+        if (!task.IsCompleted)
+            _activeReductionFlushes[banId] = task;
+
+        return task;
+    }
+
+    private async Task RunReductionFlushAsync(int banId)
+    {
+        try
+        {
+            await FlushPendingReductionsForBanAsync(banId);
+        }
+        finally
+        {
+            _activeReductionFlushes.Remove(banId);
+        }
+    }
+
+    private async Task FlushAllPendingSentenceReductionsAsync(bool force = true)
+    {
+        var seenTasks = new HashSet<Task>();
+        var attemptedBanIds = new HashSet<int>();
+        while (true)
+        {
+            var batch = new List<Task>();
+
+            foreach (var (banId, activeTask) in _activeReductionFlushes)
+            {
+                if (seenTasks.Add(activeTask))
+                {
+                    attemptedBanIds.Add(banId);
+                    batch.Add(activeTask);
+                }
+            }
+
+            foreach (var banId in _pendingSentenceReductions.Keys.ToArray())
+            {
+                if (attemptedBanIds.Contains(banId) && _reductionRetryState.ContainsKey(banId))
+                    continue;
+
+                var task = ScheduleSentenceReductionFlush(banId, force);
+                attemptedBanIds.Add(banId);
+                if (!task.IsCompleted && seenTasks.Add(task))
+                    batch.Add(task);
+            }
+
+            if (batch.Count == 0)
+                return;
+
+            await Task.WhenAll(batch);
+        }
     }
 
     private async Task FlushPendingReductionsForBanAsync(int banId)
     {
-        var dbLock = GetBanLock(banId);
-        var allowImmediateRetry = true;
+        var lockEntry = AcquireBanLock(banId);
+        var entered = false;
         try
         {
-            while (true)
+            while (!_shuttingDown)
             {
-                await dbLock.WaitAsync();
+                await lockEntry.Lock.WaitAsync();
+                entered = true;
                 try
                 {
-                    if (!_pendingSentenceReductions.Remove(banId, out var pending) || pending.Points <= 0)
+                    if (!_pendingSentenceReductions.TryGetValue(banId, out var pendingPoints) ||
+                        !double.IsFinite(pendingPoints) ||
+                        pendingPoints <= 0)
+                    {
+                        _pendingSentenceReductions.Remove(banId);
+                        _reductionRetryState.Remove(banId);
                         return;
+                    }
 
-                    var reduction = ConvertPointsToTime(pending.Points);
+                    var reduction = ConvertPointsToTime(pendingPoints);
                     if (reduction <= TimeSpan.Zero)
                         return;
 
-                    var applied = false;
-                    var banInactive = false;
+                    _pendingSentenceReductions.Remove(banId);
+
                     try
                     {
-                        for (var attempt = 0; attempt < MaxDbEditRetries; attempt++)
-                        {
-                            var ban = await _db.GetBanAsync(banId);
-                            if (ban is null ||
-                                !IsActiveTemporaryBan(ban) ||
-                                ban.ExpirationTime is not { } expiration)
-                            {
-                                banInactive = true;
-                                await RefreshTemporaryBanAsync(banId);
-                                break;
-                            }
+                        var dbTask = ApplySentenceReductionDbAsync(_db, banId, reduction);
+                        if (!dbTask.IsCompleted)
+                            _activeReductionDbTasks.Add(dbTask);
 
-                            var newExpiration = expiration - reduction;
-                            if (await _db.TryEditServerBanExpiration(
-                                    banId,
-                                    expiration,
-                                    newExpiration,
-                                    editedBy: null,
-                                    DateTimeOffset.UtcNow))
-                            {
-                                applied = true;
-                                UpdateCachedTemporaryBan(WithExpiration(ban, newExpiration));
-                                break;
-                            }
+                        ReductionDbResult result;
+                        try
+                        {
+                            result = await dbTask;
+                        }
+                        finally
+                        {
+                            _activeReductionDbTasks.Remove(dbTask);
                         }
 
-                        if (!applied && !banInactive)
+                        if (result.BanInactive)
                         {
-                            allowImmediateRetry = false;
-                            RequeuePendingReduction(banId, pending.Points);
-                            await RefreshTemporaryBanAsync(banId);
+                            _reductionRetryState.Remove(banId);
+                            if (!_shuttingDown)
+                                await RefreshTemporaryBanAsync(banId);
+                        }
+                        else if (result.Applied)
+                        {
+                            _reductionRetryState.Remove(banId);
+                            if (!_shuttingDown && result.UpdatedBan is { } updatedBan)
+                                UpdateCachedTemporaryBan(updatedBan);
+                        }
+                        else
+                        {
+                            if (!_shuttingDown)
+                            {
+                                RequeuePendingReduction(banId, pendingPoints);
+                                ScheduleReductionRetryBackoff(banId);
+                                await RefreshTemporaryBanAsync(banId);
+                            }
                             return;
                         }
                     }
                     catch (Exception e)
                     {
-                        allowImmediateRetry = false;
-                        RequeuePendingReduction(banId, pending.Points);
+                        if (!_shuttingDown)
+                        {
+                            RequeuePendingReduction(banId, pendingPoints);
+                            ScheduleReductionRetryBackoff(banId);
+                        }
                         Log.Error($"Failed to reduce gulag sentence for ban {banId}: {e}");
                         return;
                     }
                 }
                 finally
                 {
-                    dbLock.Release();
+                    lockEntry.Lock.Release();
+                    entered = false;
                 }
 
-                if (!_pendingSentenceReductions.ContainsKey(banId))
+                if (!_pendingSentenceReductions.TryGetValue(banId, out var remaining) ||
+                    ConvertPointsToTime(remaining) <= TimeSpan.Zero)
+                {
                     return;
+                }
             }
         }
         finally
         {
-            _scheduledReductionFlushes.Remove(banId);
+            ReleaseBanLock(banId, lockEntry, entered);
+        }
+    }
 
-            if (allowImmediateRetry &&
-                _pendingSentenceReductions.ContainsKey(banId) &&
-                _scheduledReductionFlushes.Add(banId))
+    private static async Task<ReductionDbResult> ApplySentenceReductionDbAsync(
+        IServerDbManager db,
+        int banId,
+        TimeSpan reduction)
+    {
+        for (var attempt = 0; attempt < MaxDbEditRetries; attempt++)
+        {
+            var ban = await db.GetBanAsync(banId).ConfigureAwait(false);
+            if (ban is null ||
+                !IsActiveTemporaryBan(ban) ||
+                ban.ExpirationTime is not { } expiration)
             {
-                _pendingFlushTask = FlushPendingReductionsForBanAsync(banId);
+                return new ReductionDbResult(Applied: false, BanInactive: true, UpdatedBan: null);
+            }
+
+            var now = DateTimeOffset.UtcNow;
+            var newExpiration = expiration - reduction;
+            if (newExpiration < now)
+                newExpiration = now;
+
+            if (await db.TryEditServerBanExpiration(
+                    banId,
+                    expiration,
+                    newExpiration,
+                    editedBy: null,
+                    now).ConfigureAwait(false))
+            {
+                return new ReductionDbResult(Applied: true, BanInactive: false, UpdatedBan: WithExpiration(ban, newExpiration));
+            }
+        }
+
+        return new ReductionDbResult(Applied: false, BanInactive: false, UpdatedBan: null);
+    }
+
+    private void DrainPendingReductionsOnShutdown()
+    {
+        var activeDbTasks = _activeReductionDbTasks.ToArray();
+        var pendingSnapshot = _pendingSentenceReductions.ToArray();
+        _pendingSentenceReductions.Clear();
+
+        if (activeDbTasks.Length == 0 && pendingSnapshot.Length == 0)
+            return;
+
+        var ratio = _pointsToTimeRatio;
+        var db = _db;
+        var log = Log;
+        var deadline = DateTime.UtcNow + ShutdownDrainTimeout;
+
+        if (pendingSnapshot.Length > 0 && double.IsFinite(ratio) && ratio > 0)
+        {
+            var drainTask = Task.Run(async () =>
+            {
+                foreach (var (banId, points) in pendingSnapshot)
+                {
+                    var reduction = ConvertPointsToTime(points, ratio);
+                    if (reduction <= TimeSpan.Zero)
+                        continue;
+
+                    try
+                    {
+                        await ApplySentenceReductionDbAsync(db, banId, reduction).ConfigureAwait(false);
+                    }
+                    catch (Exception e)
+                    {
+                        log.Error($"Failed to flush gulag sentence reduction for ban {banId} during shutdown: {e}");
+                    }
+                }
+            });
+
+            try
+            {
+                var remaining = deadline - DateTime.UtcNow;
+                if (remaining <= TimeSpan.Zero || !drainTask.Wait(remaining))
+                    log.Warning("Timed out waiting for pending gulag sentence reductions to flush during shutdown.");
+            }
+            catch (Exception e)
+            {
+                log.Error($"Error while draining pending gulag sentence reductions during shutdown: {e}");
+            }
+        }
+
+        if (activeDbTasks.Length > 0)
+        {
+            try
+            {
+                var remaining = deadline - DateTime.UtcNow;
+                if (remaining <= TimeSpan.Zero || !Task.WhenAll(activeDbTasks).Wait(remaining))
+                    log.Warning($"Timed out waiting for {activeDbTasks.Length} in-flight gulag sentence reduction DB operation(s) during shutdown.");
+            }
+            catch (Exception e)
+            {
+                log.Error($"Error while waiting for in-flight gulag sentence reduction DB operations during shutdown: {e}");
             }
         }
     }
 
-    private void RequeuePendingReduction(int banId, double points)
+    private void ProcessPendingReductionRetries(TimeSpan curTime)
     {
-        if (points <= 0)
+        foreach (var (banId, retry) in _reductionRetryState.ToArray())
+        {
+            if (!_pendingSentenceReductions.TryGetValue(banId, out var points) ||
+                !double.IsFinite(points) ||
+                points <= 0)
+            {
+                _pendingSentenceReductions.Remove(banId);
+                _reductionRetryState.Remove(banId);
+                continue;
+            }
+
+            if (curTime < retry.NextRetryAt || _activeReductionFlushes.ContainsKey(banId))
+                continue;
+
+            ScheduleSentenceReductionFlush(banId, force: true);
+        }
+    }
+
+    private void ScheduleReductionRetryBackoff(int banId)
+    {
+        if (_shuttingDown)
             return;
 
-        if (_pendingSentenceReductions.TryGetValue(banId, out var existing))
-            _pendingSentenceReductions[banId] = existing with { Points = existing.Points + points };
-        else
-            _pendingSentenceReductions[banId] = new PendingSentenceReduction(points);
+        var retryCount = _reductionRetryState.TryGetValue(banId, out var existing)
+            ? existing.RetryCount + 1
+            : 1;
+
+        var multiplier = 1 << Math.Min(retryCount - 1, 5);
+        var delay = TimeSpan.FromTicks(Math.Min(BaseRetryBackoff.Ticks * multiplier, MaxRetryBackoff.Ticks));
+        _reductionRetryState[banId] = new RetryState(_timing.CurTime + delay, retryCount);
+    }
+
+    private void RequeuePendingReduction(int banId, double points)
+    {
+        if (!double.IsFinite(points) || points <= 0)
+            return;
+
+        _pendingSentenceReductions[banId] = _pendingSentenceReductions.GetValueOrDefault(banId) + points;
+    }
+
+    private void ProcessPendingDeadRespawns(TimeSpan curTime)
+    {
+        foreach (var (userId, respawnAt) in _pendingDeadRespawns.ToArray())
+        {
+            if (curTime < respawnAt)
+                continue;
+
+            _pendingDeadRespawns.Remove(userId);
+
+            if (!IsGulagMapActive ||
+                !_playerManager.TryGetSessionById(userId, out var session) ||
+                !IsSessionConnected(session))
+            {
+                continue;
+            }
+
+            if (!IsSessionGulagged(session, out var bans))
+            {
+                ClearCachedTemporaryBans(session);
+                ReleaseSessionFromGulag(session);
+                continue;
+            }
+
+            if (session.AttachedEntity is { } attached &&
+                Exists(attached) &&
+                !TerminatingOrDeleted(attached) &&
+                !_mobState.IsDead(attached))
+            {
+                continue;
+            }
+
+            var profile = _preferences.GetPreferences(session.UserId).SelectedCharacter as HumanoidCharacterProfile;
+            if (profile is null)
+            {
+                Log.Error($"Unable to respawn dead gulag prisoner {session.Name} ({session.UserId}): selected profile is not humanoid.");
+                continue;
+            }
+
+            var prisonerName = GetPrisonerName(GetPrimaryBan(bans));
+            CleanupReplacedEntityAndMind(session, session.AttachedEntity);
+            SpawnPlayer(session, profile, prisonerName);
+        }
+    }
+
+    private void ScheduleDeadRespawn(NetUserId userId)
+    {
+        if (!_pendingDeadRespawns.ContainsKey(userId))
+            _pendingDeadRespawns[userId] = _timing.CurTime + DeadRespawnDelay;
     }
 
     private void Safeguard()
     {
-        if (_activeMap is null)
+        if (!IsGulagMapActive)
             return;
 
-        var boundSessions = new List<(ICommonSession Session, MapId MapId)>();
+        var checkedSessions = new HashSet<ICommonSession>();
+        var boundEntries = new List<(ICommonSession Session, EntityUid Entity, MapId MapId)>();
         var query = EntityQueryEnumerator<GulagBoundComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var transform))
         {
             if (_playerManager.TryGetSessionByEntity(uid, out var session))
-                boundSessions.Add((session, transform.MapID));
+                boundEntries.Add((session, uid, transform.MapID));
         }
 
-        foreach (var (session, mapId) in boundSessions)
+        foreach (var (session, entity, mapId) in boundEntries)
         {
+            checkedSessions.Add(session);
+
             if (!IsSessionGulagged(session, out _))
             {
+                ClearCachedTemporaryBans(session);
                 ReleaseSessionFromGulag(session);
                 continue;
             }
 
             if (mapId != _activeMap)
+            {
+                ReturnBoundEntityToGulag(entity);
+            }
+            else if (_mobState.IsDead(entity))
+            {
+                ScheduleDeadRespawn(session.UserId);
+            }
+        }
+
+        foreach (var session in _cachedTemporaryBans.Keys.ToArray())
+        {
+            if (checkedSessions.Contains(session) || !IsSessionConnected(session))
+                continue;
+
+            if (!IsSessionGulagged(session, out _))
+            {
+                ClearCachedTemporaryBans(session);
+                ReleaseSessionFromGulag(session);
+                continue;
+            }
+
+            if (!IsBoundOnActiveMap(session.AttachedEntity))
                 TrySendToGulag(session);
+            else if (session.AttachedEntity is { } attached && _mobState.IsDead(attached))
+                ScheduleDeadRespawn(session.UserId);
         }
     }
 
     private void ReleaseSessionFromGulag(ICommonSession session)
     {
+        _pendingDeadRespawns.Remove(session.UserId);
+
         var entity = session.AttachedEntity;
         var wasBound = false;
         var onGulagMap = false;
@@ -709,7 +1178,7 @@ public sealed partial class GulagSystem : EntitySystem
         if (entity is { } attached && Exists(attached) && !TerminatingOrDeleted(attached))
         {
             wasBound = HasComp<GulagBoundComponent>(attached);
-            onGulagMap = _activeMap is not null && Transform(attached).MapID == _activeMap;
+            onGulagMap = IsMapLoaded && Transform(attached).MapID == _activeMap;
 
             if (wasBound)
                 RemComp<GulagBoundComponent>(attached);
@@ -737,33 +1206,37 @@ public sealed partial class GulagSystem : EntitySystem
 
     private bool IsSessionGulagged(ICommonSession session, out IReadOnlyList<BanDef> bans)
     {
-        if (!_cachedTemporaryBans.TryGetValue(session, out var cachedBans))
+        if (!_cachedTemporaryBans.TryGetValue(session, out var cachedBans) || cachedBans.Count == 0)
         {
             bans = Array.Empty<BanDef>();
             return false;
         }
 
-        var removedAny = false;
-        for (var i = cachedBans.Count - 1; i >= 0; i--)
+        var allActive = true;
+        foreach (var ban in cachedBans)
         {
-            var ban = cachedBans[i];
-            if (IsActiveTemporaryBan(ban))
-                continue;
-
-            cachedBans.RemoveAt(i);
-            removedAny = true;
-            if (ban.Id is { } banId)
-                RemoveSessionFromBanIndex(session, banId);
+            if (!IsActiveTemporaryBan(ban))
+            {
+                allActive = false;
+                break;
+            }
         }
 
-        bans = cachedBans;
-        if (cachedBans.Count > 0)
+        if (allActive)
+        {
+            bans = cachedBans;
             return true;
+        }
 
-        if (removedAny)
-            ReleaseSessionFromGulag(session);
+        var activeBans = new List<BanDef>(cachedBans.Count);
+        foreach (var ban in cachedBans)
+        {
+            if (IsActiveTemporaryBan(ban))
+                activeBans.Add(ban);
+        }
 
-        return false;
+        bans = activeBans;
+        return activeBans.Count > 0;
     }
 
     private bool IsSessionConnected(ICommonSession session)
@@ -784,24 +1257,56 @@ public sealed partial class GulagSystem : EntitySystem
         return cts.Token;
     }
 
-    private SemaphoreSlim GetBanLock(int banId)
+    private ulong NextSessionCacheVersion(ICommonSession session)
     {
-        if (!_banDbLocks.TryGetValue(banId, out var dbLock))
+        var version = _sessionCacheVersions.GetValueOrDefault(session) + 1;
+        _sessionCacheVersions[session] = version;
+        return version;
+    }
+
+    private BanLockEntry AcquireBanLock(int banId)
+    {
+        if (!_banDbLocks.TryGetValue(banId, out var entry))
         {
-            dbLock = new SemaphoreSlim(1, 1);
-            _banDbLocks[banId] = dbLock;
+            entry = new BanLockEntry();
+            _banDbLocks[banId] = entry;
         }
 
-        return dbLock;
+        entry.RefCount++;
+        return entry;
+    }
+
+    private void ReleaseBanLock(int banId, BanLockEntry entry, bool entered)
+    {
+        if (entered)
+            entry.Lock.Release();
+
+        entry.RefCount--;
+        if (entry.RefCount == 0 &&
+            _banDbLocks.TryGetValue(banId, out var current) &&
+            current == entry)
+        {
+            _banDbLocks.Remove(banId);
+            entry.Lock.Dispose();
+        }
     }
 
     private bool IsBoundOnActiveMap(EntityUid? entity)
     {
         return entity is { } uid &&
-               _activeMap is not null &&
+               IsMapLoaded &&
                Exists(uid) &&
+               !TerminatingOrDeleted(uid) &&
                HasComp<GulagBoundComponent>(uid) &&
                Transform(uid).MapID == _activeMap;
+    }
+
+    private bool IsBoundEntity(EntityUid? entity)
+    {
+        return entity is { } uid &&
+               Exists(uid) &&
+               !TerminatingOrDeleted(uid) &&
+               HasComp<GulagBoundComponent>(uid);
     }
 
     private DateTimeOffset? GetCachedPrimaryExpiration(ICommonSession session)
@@ -809,6 +1314,11 @@ public sealed partial class GulagSystem : EntitySystem
         return IsSessionGulagged(session, out var bans)
             ? GetPrimaryBan(bans).ExpirationTime
             : null;
+    }
+
+    private bool HasValidPointsRatio()
+    {
+        return double.IsFinite(_pointsToTimeRatio) && _pointsToTimeRatio > 0;
     }
 
     private void NotifySentenceUpdated(ICommonSession session, DateTimeOffset expiration)
@@ -859,6 +1369,8 @@ public sealed partial class GulagSystem : EntitySystem
 
         foreach (var session in cachedSessions.ToArray())
         {
+            NextSessionCacheVersion(session);
+
             if (!_cachedTemporaryBans.TryGetValue(session, out var bans))
                 continue;
 
@@ -872,11 +1384,20 @@ public sealed partial class GulagSystem : EntitySystem
                 bans.RemoveAt(index);
 
             if (!IsSessionGulagged(session, out _))
+            {
+                ClearCachedTemporaryBans(session);
                 ReleaseSessionFromGulag(session);
+            }
         }
 
         if (!IsActiveTemporaryBan(ban))
             _cachedBanSessions.Remove(banId);
+    }
+
+    private void ClearCachedTemporaryBans(ICommonSession session)
+    {
+        RemoveSessionFromBanIndex(session);
+        _cachedTemporaryBans.Remove(session);
     }
 
     private void ReplaceCachedTemporaryBans(ICommonSession session, List<BanDef> bans)
@@ -942,24 +1463,77 @@ public sealed partial class GulagSystem : EntitySystem
             .WithWebhookReason(ban.WebhookReason);
     }
 
-    private void SendEntityToGulag(EntityUid playerEntity, string? prisonerName)
+    private void ReturnBoundEntityToGulag(EntityUid entity)
     {
-        if (_inventory.TryGetContainerSlotEnumerator(playerEntity, out var enumerator))
+        if (!Exists(entity) || TerminatingOrDeleted(entity))
+            return;
+
+        _transform.SetCoordinates(entity, GetSpawnPosition());
+        _transform.AttachToGridOrMap(entity);
+        TryEquipRegulatingCollar(entity, replaceExisting: false);
+    }
+
+    private void DropInventoryAndHands(EntityUid entity, bool force)
+    {
+        if (_inventory.TryGetContainerSlotEnumerator(entity, out var enumerator))
         {
             while (enumerator.NextItem(out var item, out var slot))
             {
-                if (_inventory.TryUnequip(playerEntity, playerEntity, slot.Name, true, true))
+                if (_inventory.TryUnequip(entity, entity, slot.Name, silent: true, force: force))
                     _physics.ApplyAngularImpulse(item, ThrowingSystem.ThrowAngularImpulse);
             }
         }
 
-        if (TryComp(playerEntity, out HandsComponent? hands))
+        if (TryComp(entity, out HandsComponent? hands))
         {
-            foreach (var hand in _hands.EnumerateHands((playerEntity, hands)))
+            foreach (var hand in _hands.EnumerateHands((entity, hands)))
             {
-                _hands.TryDrop((playerEntity, hands), hand, checkActionBlocker: false, doDropInteraction: false);
+                _hands.TryDrop((entity, hands), hand, checkActionBlocker: false, doDropInteraction: false);
             }
         }
+    }
+
+    private void CleanupReplacedEntityAndMind(ICommonSession session, EntityUid? oldEntity)
+    {
+        EntityUid? oldMindId = null;
+        EntityUid? oldOwnedEntity = null;
+        if (_mind.TryGetMind(session, out var mindId, out var mind))
+        {
+            oldMindId = mindId;
+            oldOwnedEntity = mind.OwnedEntity;
+        }
+
+        if (oldEntity is { } existing && Exists(existing) && !TerminatingOrDeleted(existing))
+        {
+            var isGhost = HasComp<GhostComponent>(existing);
+            var isHumanoid = HasComp<HumanoidProfileComponent>(existing);
+            var wasBound = HasComp<GulagBoundComponent>(existing);
+
+            if (isHumanoid)
+            {
+                if (_regulatingCollar.TryGetWornCollar(existing, out _))
+                    _regulatingCollar.RemoveWornCollar(existing);
+
+                DropInventoryAndHands(existing, force: !wasBound);
+            }
+
+            _mind.WipeMind(session);
+
+            if (isGhost || (isHumanoid && (oldOwnedEntity is null || oldOwnedEntity == existing)))
+                QueueDel(existing);
+        }
+        else
+        {
+            _mind.WipeMind(session);
+        }
+
+        if (oldMindId is { } mindToDelete && Exists(mindToDelete) && !TerminatingOrDeleted(mindToDelete))
+            QueueDel(mindToDelete);
+    }
+
+    private void SendEntityToGulag(EntityUid playerEntity, string? prisonerName)
+    {
+        DropInventoryAndHands(playerEntity, force: true);
 
         _transform.SetCoordinates(playerEntity, GetSpawnPosition());
         _transform.AttachToGridOrMap(playerEntity);
@@ -970,12 +1544,13 @@ public sealed partial class GulagSystem : EntitySystem
     private void SpawnPlayer(ICommonSession session, HumanoidCharacterProfile profile, string prisonerName)
     {
         var mind = _mind.CreateMind(session.UserId, prisonerName);
-        _mind.SetUserId(mind, session.UserId);
-
         var mob = _spawning.SpawnPlayerMob(GetSpawnPosition(), null, profile, null);
-        _mind.TransferTo(mind, mob);
 
         SetupPrisonerEntity(mob, prisonerName);
+
+        _pendingDeadRespawns.Remove(session.UserId);
+
+        _mind.TransferTo(mind, mob);
     }
 
     private void SetupPrisonerEntity(EntityUid entity, string? prisonerName)
@@ -1009,25 +1584,35 @@ public sealed partial class GulagSystem : EntitySystem
 
     private bool TryEquipRegulatingCollar(EntityUid playerEntity, ProtoId<StartingGearPrototype> collarGear, bool replaceExisting)
     {
-        var hasTargetProto = _prototype.Index(collarGear).Equipment.TryGetValue(GulagRegulatingCollarSystem.NeckSlot, out var targetProtoId);
+        if (!_prototype.Index(collarGear).Equipment.TryGetValue(GulagRegulatingCollarSystem.NeckSlot, out var targetProtoId))
+            return false;
+
+        if (!_inventory.TryGetSlotContainer(playerEntity, GulagRegulatingCollarSystem.NeckSlot, out _, out var slotDef))
+            return false;
+
+        if (slotDef.Whitelist is { } whitelist && !_whitelist.IsWhitelistPass(whitelist, targetProtoId))
+            return false;
+
+        if (slotDef.Blacklist is { } blacklist && _whitelist.IsWhitelistPass(blacklist, targetProtoId))
+            return false;
 
         if (_regulatingCollar.TryGetWornCollar(playerEntity, out var currentCollar))
         {
             if (!replaceExisting)
                 return true;
 
-            if (hasTargetProto &&
-                MetaData(currentCollar.Owner).EntityPrototype?.ID == targetProtoId.Id)
-            {
+            if (MetaData(currentCollar.Owner).EntityPrototype?.ID == targetProtoId.Id)
                 return true;
-            }
 
-            _inventory.TryUnequip(playerEntity, playerEntity, GulagRegulatingCollarSystem.NeckSlot, silent: true, force: true);
+            if (!_inventory.TryUnequip(playerEntity, playerEntity, GulagRegulatingCollarSystem.NeckSlot, silent: true, force: true))
+                return false;
+
             QueueDel(currentCollar.Owner);
         }
         else if (replaceExisting && _inventory.TryGetSlotEntity(playerEntity, GulagRegulatingCollarSystem.NeckSlot, out _))
         {
-            _inventory.TryUnequip(playerEntity, playerEntity, GulagRegulatingCollarSystem.NeckSlot, silent: true, force: true);
+            if (!_inventory.TryUnequip(playerEntity, playerEntity, GulagRegulatingCollarSystem.NeckSlot, silent: true, force: true))
+                return false;
         }
 
         _spawning.EquipStartingGear(playerEntity, collarGear, raiseEvent: false);
@@ -1039,16 +1624,29 @@ public sealed partial class GulagSystem : EntitySystem
         if (_spawnCoordinates.Count > 0)
             return _random.Pick(_spawnCoordinates);
 
+        if (_gridEntity is { } gridUid &&
+            Exists(gridUid) &&
+            TryComp<MapGridComponent>(gridUid, out var gridComp))
+        {
+            Log.Error($"No {nameof(GulagSpawnPointComponent)} found on the active gulag map; falling back to grid center.");
+            return new EntityCoordinates(gridUid, gridComp.LocalAABB.Center);
+        }
+
         Log.Error($"No {nameof(GulagSpawnPointComponent)} found on the active gulag map; falling back to map origin.");
         return Transform(_mapEntity!.Value).Coordinates;
     }
 
     private TimeSpan ConvertPointsToTime(double points)
     {
-        if (_pointsToTimeRatio <= 0 || points <= 0)
+        return ConvertPointsToTime(points, _pointsToTimeRatio);
+    }
+
+    private static TimeSpan ConvertPointsToTime(double points, double ratio)
+    {
+        if (!double.IsFinite(ratio) || ratio <= 0 || !double.IsFinite(points) || points <= 0)
             return TimeSpan.Zero;
 
-        return RoundToMicroseconds(TimeSpan.FromSeconds(Math.Min(points / _pointsToTimeRatio, MaxSentenceAdjustment.TotalSeconds)));
+        return RoundToMicroseconds(TimeSpan.FromSeconds(Math.Min(points / ratio, MaxSentenceAdjustment.TotalSeconds)));
     }
 
     private static TimeSpan RoundToMicroseconds(TimeSpan value)
@@ -1056,6 +1654,12 @@ public sealed partial class GulagSystem : EntitySystem
         var clamped = value > MaxSentenceAdjustment ? MaxSentenceAdjustment : value;
         var microseconds = Math.Round(clamped.Ticks / 10d);
         return TimeSpan.FromTicks((long) microseconds * 10L);
+    }
+
+    private static DateTimeOffset RoundToMicrosecondsDown(DateTimeOffset value)
+    {
+        var ticks = value.Ticks - (value.Ticks % 10L);
+        return new DateTimeOffset(ticks, value.Offset);
     }
 
     private string GetPrisonerName(BanDef ban)
@@ -1069,15 +1673,23 @@ public sealed partial class GulagSystem : EntitySystem
         if (_adminManager.IsAdmin(session))
             return;
 
-        if (IsUserGulagged(session.UserId))
+        if (IsSessionGulagged(session, out _))
             args.Cancel();
     }
 
     private void OnChatMessageAttempt(EntityUid uid, ActorComponent component, GulagChatMessageAttemptEvent args)
     {
-        if (IsUserGulagged(component.PlayerSession.UserId))
+        if (IsSessionGulagged(component.PlayerSession, out _))
             args.Cancel();
     }
 
-    private sealed record PendingSentenceReduction(double Points);
+    private readonly record struct ReductionDbResult(bool Applied, bool BanInactive, BanDef? UpdatedBan);
+
+    private readonly record struct RetryState(TimeSpan NextRetryAt, int RetryCount);
+
+    private sealed class BanLockEntry
+    {
+        public readonly SemaphoreSlim Lock = new(1, 1);
+        public int RefCount;
+    }
 }

@@ -8,10 +8,8 @@ using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
-using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Localization;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._BW.Gulag;
@@ -25,6 +23,7 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
     [Dependency] private ElectrocutionSystem _electrocution = default!;
     [Dependency] private GulagSystem _gulag = default!;
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -33,9 +32,44 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<GulagRegulatingCollarComponent, ComponentShutdown>(OnCollarShutdown);
         SubscribeLocalEvent<HumanoidProfileComponent, DamageChangedEvent>(OnHumanoidDamaged, after: [typeof(MobThresholdSystem)]);
         SubscribeLocalEvent<HumanoidProfileComponent, MobStateChangedEvent>(OnHumanoidMobStateChanged);
         SubscribeLocalEvent<HumanoidProfileComponent, GulagChatMessageAttemptEvent>(OnChatMessageAttempt);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<GulagRegulatingCollarComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.PendingLiquidationWearer is not { } wearer)
+                continue;
+
+            if (TerminatingOrDeleted(uid) ||
+                TerminatingOrDeleted(wearer) ||
+                !TryGetWornCollar(wearer, out var wornCollar) ||
+                wornCollar.Owner != uid)
+            {
+                ClearPendingLiquidation(comp);
+                comp.LiquidationTriggered = false;
+                continue;
+            }
+
+            if (comp.BeepsRemaining > 0 && now >= comp.NextBeepTime)
+            {
+                var interval = comp.BeepInterval < TimeSpan.Zero ? TimeSpan.Zero : comp.BeepInterval;
+                comp.BeepsRemaining--;
+                comp.NextBeepTime = now + interval;
+                _audio.PlayPvs(comp.BeepSound, uid);
+            }
+
+            if (now >= comp.LiquidationTime)
+                DoLiquidation(wearer, (uid, comp));
+        }
     }
 
     public bool TryGetWornCollar(EntityUid wearer, out Entity<GulagRegulatingCollarComponent> collar)
@@ -82,22 +116,45 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
 
     public bool TryPunishChatMessage(EntityUid wearer)
     {
-        if (!TryGetWornCollar(wearer, out var collar) ||
+        if (!_mobState.IsAlive(wearer) ||
+            !TryGetWornCollar(wearer, out var collar) ||
             collar.Comp.LiquidationTriggered)
         {
             return false;
         }
 
+        return TryPunishChatMessage(wearer, collar);
+    }
+
+    private bool TryPunishChatMessage(EntityUid wearer, Entity<GulagRegulatingCollarComponent> collar)
+    {
+        if (collar.Comp.LiquidationTriggered || _timing.CurTime < collar.Comp.NextChatPunishment)
+            return false;
+
+        var cooldown = collar.Comp.ChatPunishmentCooldown < TimeSpan.Zero
+            ? TimeSpan.Zero
+            : collar.Comp.ChatPunishmentCooldown;
+        collar.Comp.NextChatPunishment = _timing.CurTime + cooldown;
         ShockWearer(wearer, collar);
         Speak(collar, collar.Comp.SpeechPunishmentMessage);
         return true;
     }
 
+    private void OnCollarShutdown(Entity<GulagRegulatingCollarComponent> ent, ref ComponentShutdown args)
+    {
+        ClearPendingLiquidation(ent.Comp);
+    }
+
+    // Note: Damage/mob-state handlers intentionally rely on args.Origin directly.
+    // HitscanBasicDamageSystem passes the Gun entity and ExplosionSystem passes null;
+    // resolving Gun -> ParentUid could misattribute remote, carried, or non-shooter triggers.
     private void OnHumanoidDamaged(EntityUid uid, HumanoidProfileComponent component, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased ||
+            _mobState.IsDead(uid) ||
             args.Origin is not { } user ||
             user == uid ||
+            _mobState.IsDead(user) ||
             !TryGetWornCollar(user, out var collar) ||
             collar.Comp.LiquidationTriggered)
         {
@@ -113,6 +170,7 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
             args.OldMobState >= args.NewMobState ||
             args.Origin is not { } user ||
             user == uid ||
+            _mobState.IsDead(user) ||
             !TryGetWornCollar(user, out var collar))
         {
             return;
@@ -123,8 +181,14 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
 
     private void OnChatMessageAttempt(Entity<HumanoidProfileComponent> ent, ref GulagChatMessageAttemptEvent args)
     {
-        if (TryPunishChatMessage(ent))
-            args.Cancel();
+        if (args.IsInGameOoc || !_mobState.IsAlive(ent.Owner))
+            return;
+
+        if (!TryGetWornCollar(ent.Owner, out var collar) || collar.Comp.LiquidationTriggered)
+            return;
+
+        TryPunishChatMessage(ent.Owner, collar);
+        args.Cancel();
     }
 
     private bool TryPunishHarm(EntityUid wearer, Entity<GulagRegulatingCollarComponent> collar)
@@ -156,22 +220,20 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
 
         collar.Comp.LiquidationTriggered = true;
         Speak(collar, collar.Comp.LiquidationMessage);
-        _gulag.TryExtendSentence(wearer, collar.Comp.LiquidationSentenceExtension);
-
-        var collarUid = collar.Owner;
-        var beepSound = collar.Comp.BeepSound;
-        var beepCount = collar.Comp.BeepCount;
-        var beepInterval = collar.Comp.BeepInterval;
-        var liquidationEffect = collar.Comp.LiquidationEffect;
-
-        for (var i = 0; i < beepCount; i++)
+        if (!collar.Comp.LiquidationSentenceApplied &&
+            _gulag.TryExtendSentence(wearer, collar.Comp.LiquidationSentenceExtension))
         {
-            var delay = TimeSpan.FromTicks(beepInterval.Ticks * i);
-            Timer.Spawn(delay, () => TryPlayBeep(collarUid, beepSound));
+            collar.Comp.LiquidationSentenceApplied = true;
         }
 
-        Timer.Spawn(TimeSpan.FromTicks(beepInterval.Ticks * beepCount),
-            () => DoLiquidation(wearer, collarUid, liquidationEffect));
+        var beepCount = Math.Max(0, collar.Comp.BeepCount);
+        var beepInterval = collar.Comp.BeepInterval < TimeSpan.Zero ? TimeSpan.Zero : collar.Comp.BeepInterval;
+        var now = _timing.CurTime;
+
+        collar.Comp.PendingLiquidationWearer = wearer;
+        collar.Comp.BeepsRemaining = beepCount;
+        collar.Comp.NextBeepTime = now;
+        collar.Comp.LiquidationTime = now + TimeSpan.FromTicks(beepInterval.Ticks * beepCount);
 
         return true;
     }
@@ -198,28 +260,28 @@ public sealed partial class GulagRegulatingCollarSystem : EntitySystem
             ignoreActionBlocker: true);
     }
 
-    private void TryPlayBeep(EntityUid collar, SoundSpecifier sound)
+    private static void ClearPendingLiquidation(GulagRegulatingCollarComponent comp)
     {
-        if (!Exists(collar))
-            return;
-
-        _audio.PlayPvs(sound, collar);
+        comp.PendingLiquidationWearer = null;
+        comp.BeepsRemaining = 0;
     }
 
-    private void DoLiquidation(EntityUid wearer, EntityUid collarUid, EntProtoId liquidationEffect)
+    private void DoLiquidation(EntityUid wearer, Entity<GulagRegulatingCollarComponent> collar)
     {
-        if (!Exists(wearer) || !Exists(collarUid))
+        ClearPendingLiquidation(collar.Comp);
+
+        if (TerminatingOrDeleted(wearer) || TerminatingOrDeleted(collar.Owner))
             return;
 
-        if (!TryGetWornCollar(wearer, out var wornCollar) || wornCollar.Owner != collarUid)
+        if (!TryGetWornCollar(wearer, out var wornCollar) || wornCollar.Owner != collar.Owner)
         {
-            if (TryComp(collarUid, out GulagRegulatingCollarComponent? detached))
-                detached.LiquidationTriggered = false;
+            collar.Comp.LiquidationTriggered = false;
             return;
         }
 
-        Spawn(liquidationEffect, _transform.GetMapCoordinates(wearer));
-        if (!_body.TryDecapitate(wearer))
-            wornCollar.Comp.LiquidationTriggered = false;
+        Spawn(collar.Comp.LiquidationEffect, _transform.GetMapCoordinates(wearer));
+        // Do not reset LiquidationTriggered when TryDecapitate fails; otherwise non-decapitable
+        // or headless wearers repeatedly re-trigger +24h sentence extensions and effects.
+        _body.TryDecapitate(wearer);
     }
 }

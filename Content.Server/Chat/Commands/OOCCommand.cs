@@ -1,6 +1,7 @@
 using Content.Server._BW.Gulag;
 using Content.Server.Chat.Managers;
 using Content.Shared.Administration;
+using Content.Shared.Players.RateLimiting; // BW: Rate-limit gulag OOC punishment
 using Robust.Shared.Console;
 
 namespace Content.Server.Chat.Commands
@@ -32,13 +33,16 @@ namespace Content.Server.Chat.Commands
             var gulag = _entityManager.System<GulagSystem>();
             if (gulag.IsUserGulagged(player.UserId))
             {
+                if (_chatManager.HandleRateLimit(player) != RateLimitStatus.Allowed)
+                    return;
+
                 if (player.AttachedEntity is { Valid: true } entity)
                 {
                     var regulatingCollar = _entityManager.System<GulagRegulatingCollarSystem>();
                     regulatingCollar.TryPunishChatMessage(entity);
                 }
 
-                shell.WriteError("You cannot use OOC chat while serving a gulag sentence.");
+                shell.WriteError(Loc.GetString("gulag-ooc-blocked"));
                 return;
             }
             // BW end

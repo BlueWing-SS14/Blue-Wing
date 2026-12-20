@@ -18,8 +18,10 @@ public sealed class GulagDatabaseTest
         var db = server.ResolveDependency<IServerDbManager>();
         var playerManager = server.ResolveDependency<IPlayerManager>();
         var session = playerManager.Sessions.Single();
-        var originalExpiration = DateTimeOffset.UtcNow.AddHours(1);
+        var originalExpiration = TruncateToMicroseconds(DateTimeOffset.UtcNow.AddHours(1));
         var updatedExpiration = originalExpiration.AddHours(1);
+        var editedAt = TruncateToMicroseconds(DateTimeOffset.UtcNow);
+        var editorUserId = session.UserId.UserId;
 
         var serverBan = await db.AddBanAsync(new BanDef(
             id: null,
@@ -63,22 +65,22 @@ public sealed class GulagDatabaseTest
                 serverBanId,
                 originalExpiration,
                 updatedExpiration,
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.True);
+                editedBy: editorUserId,
+                editedAt), Is.True);
 
             Assert.That(await db.TryEditServerBanExpiration(
                 serverBanId,
                 originalExpiration,
                 updatedExpiration.AddHours(1),
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
+                editedBy: editorUserId,
+                editedAt.AddMinutes(1)), Is.False);
 
             Assert.That(await db.TryEditServerBanExpiration(
                 roleBanId,
                 originalExpiration,
                 updatedExpiration,
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
+                editedBy: editorUserId,
+                editedAt.AddMinutes(1)), Is.False);
 
             var updatedBan = await db.GetBanAsync(serverBanId);
             var unchangedRoleBan = await db.GetBanAsync(roleBanId);
@@ -92,7 +94,8 @@ public sealed class GulagDatabaseTest
                 Assert.That(updatedBan.Reason, Is.EqualTo("original reason"));
                 Assert.That(updatedBan.Severity, Is.EqualTo(NoteSeverity.Medium));
                 Assert.That(serverBanRemark, Is.Not.Null);
-                Assert.That(serverBanRemark!.LastEditedBy, Is.Null);
+                Assert.That(serverBanRemark!.LastEditedBy?.UserId, Is.EqualTo(session.UserId));
+                Assert.That(serverBanRemark.LastEditedAt, Is.EqualTo(editedAt));
                 Assert.That(unchangedRoleBan, Is.Not.Null);
                 Assert.That(unchangedRoleBan!.ExpirationTime, Is.EqualTo(originalExpiration));
             });
@@ -103,8 +106,8 @@ public sealed class GulagDatabaseTest
                 serverBanId,
                 updatedExpiration,
                 updatedExpiration.AddHours(1),
-                editedBy: null,
-                DateTimeOffset.UtcNow), Is.False);
+                editedBy: editorUserId,
+                editedAt.AddMinutes(2)), Is.False);
 
             var unbannedServerBan = await db.GetBanAsync(serverBanId);
             Assert.That(unbannedServerBan?.ExpirationTime, Is.EqualTo(updatedExpiration));
@@ -121,5 +124,11 @@ public sealed class GulagDatabaseTest
         }
 
         await pair.CleanReturnAsync();
+    }
+
+    private static DateTimeOffset TruncateToMicroseconds(DateTimeOffset value)
+    {
+        var ticks = value.Ticks - (value.Ticks % TimeSpan.TicksPerMicrosecond);
+        return new DateTimeOffset(ticks, value.Offset);
     }
 }

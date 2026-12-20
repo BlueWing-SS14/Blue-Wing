@@ -422,7 +422,7 @@ namespace Content.Server.Database
             var updated = await db.DbContext.Ban
                 .Where(b => b.Id == id &&
                             b.Type == BanType.Server &&
-                            b.Unban == null &&
+                            !db.DbContext.Unban.Any(u => u.BanId == b.Id) &&
                             b.ExpirationTime == expectedExpiration.UtcDateTime)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(b => b.ExpirationTime, expiration.UtcDateTime)

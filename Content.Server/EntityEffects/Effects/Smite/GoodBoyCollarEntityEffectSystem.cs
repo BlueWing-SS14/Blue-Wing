@@ -21,8 +21,7 @@ public sealed partial class GoodBoyCollarEntityEffectSystem : EntityEffectSystem
         }
 
         if (_regulatingCollar.TryGetWornCollar(entity.Owner, out var collar) &&
-            (collar.Comp.HarmSentenceExtension > TimeSpan.Zero ||
-             collar.Comp.LiquidationSentenceExtension > TimeSpan.Zero))
+            _regulatingCollar.HasSentencePenalty(collar))
         {
             return;
         }

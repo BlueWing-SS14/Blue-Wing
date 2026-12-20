@@ -125,7 +125,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     {
         var (banDef, expires) = await CreateBanDef(banInfo, BanType.Server, null);
 
-        banDef = await _db.AddBanAsync(banDef); // BW: Capture DB-assigned ban id
+        banDef = (await _db.AddBanAsync(banDef)).WithWebhookReason(banDef.WebhookReason); // BW: Capture DB-assigned ban id while preserving WebhookReason
         OnBanCreated?.Invoke(banDef); // Trauma
 
         if (_cfg.GetCVar(CCVars.ServerBanResetLastReadRules))

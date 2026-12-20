@@ -69,7 +69,7 @@
     layers:
     - shader: unshaded
       sprite: _BW/Effects/tile_fire_explode.rsi
-      state: 1
+      state: "1"
   - type: Tag
     tags:
     - HideContextMenu

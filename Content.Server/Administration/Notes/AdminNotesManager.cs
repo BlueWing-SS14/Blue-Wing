@@ -317,7 +317,16 @@ public sealed partial class AdminNotesManager : IAdminNotesManager, IPostInjectI
                 await _db.EditBan(noteId, message, severity.Value, expiryTime, editedBy.UserId, editedAt);
                 // BW start: Re-apply edited server bans for connected players
                 if (type == NoteType.ServerBan)
-                    await _bans.HandleServerBanChangedAsync(noteId);
+                {
+                    try
+                    {
+                        await _bans.HandleServerBanChangedAsync(noteId);
+                    }
+                    catch (Exception e)
+                    {
+                        _sawmill.Error($"Failed to apply edited server ban {noteId} to connected players: {e}");
+                    }
+                }
                 // BW end
                 break;
             default:

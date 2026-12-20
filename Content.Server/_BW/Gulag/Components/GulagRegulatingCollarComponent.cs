@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._BW.Gulag.Components;
 
-[RegisterComponent, Access(typeof(GulagRegulatingCollarSystem))]
+[RegisterComponent, AutoGenerateComponentPause, Access(typeof(GulagRegulatingCollarSystem))]
 public sealed partial class GulagRegulatingCollarComponent : Component
 {
     [DataField]
@@ -41,6 +41,9 @@ public sealed partial class GulagRegulatingCollarComponent : Component
     public TimeSpan HarmCooldown = TimeSpan.FromSeconds(2.5);
 
     [DataField]
+    public TimeSpan ChatPunishmentCooldown = TimeSpan.FromSeconds(2.5);
+
+    [DataField]
     public EntProtoId LiquidationEffect = "GulagRegulatingCollarExplosionEffect";
 
     [ViewVariables]
@@ -50,5 +53,23 @@ public sealed partial class GulagRegulatingCollarComponent : Component
     public bool LiquidationTriggered;
 
     [ViewVariables]
+    public bool LiquidationSentenceApplied;
+
+    [ViewVariables, AutoPausedField]
     public TimeSpan NextHarmPunishment;
+
+    [ViewVariables, AutoPausedField]
+    public TimeSpan NextChatPunishment;
+
+    [ViewVariables]
+    public EntityUid? PendingLiquidationWearer;
+
+    [ViewVariables]
+    public int BeepsRemaining;
+
+    [ViewVariables, AutoPausedField]
+    public TimeSpan NextBeepTime;
+
+    [ViewVariables, AutoPausedField]
+    public TimeSpan LiquidationTime;
 }

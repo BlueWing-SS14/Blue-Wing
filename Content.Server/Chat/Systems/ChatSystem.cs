@@ -322,7 +322,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             return;
 
         // BW start: Block or punish gulag in-game OOC chat attempts
-        if (TryHandleGulagChatMessage(source, player))
+        if (TryHandleGulagChatMessage(source, player, isInGameOoc: true))
             return;
         // BW end
 
@@ -360,12 +360,12 @@ public sealed partial class ChatSystem : SharedChatSystem
     }
 
     // BW start: Helper to raise gulag chat attempt event
-    private bool TryHandleGulagChatMessage(EntityUid source, ICommonSession? player)
+    private bool TryHandleGulagChatMessage(EntityUid source, ICommonSession? player, bool isInGameOoc = false)
     {
         if (player == null)
             return false;
 
-        var ev = new GulagChatMessageAttemptEvent();
+        var ev = new GulagChatMessageAttemptEvent(isInGameOoc);
         RaiseLocalEvent(source, ev);
         return ev.Cancelled;
     }
