@@ -77,18 +77,12 @@ jobs:
         include:
           - name: Core
             suite: main
-            filter: cat != GameRuleTests && cat != EntityTests && cat != PrototypeTests
-          - name: Game rules
-            suite: rules
-            filter: cat == GameRuleTests
+          - name: Gameplay
+            suite: gameplay
           - name: Entities
             suite: entities
-            filter: cat != GameRuleTests && cat == EntityTests
           - name: Prototypes
             suite: prototypes
-            filter: cat != GameRuleTests && cat != EntityTests && cat == PrototypeTests
-    env:
-      MAP_FILTER: cat != MapTests
     steps: &test_steps
     - &checkout
       uses: actions/checkout@v7
@@ -102,22 +96,42 @@ jobs:
       run: tar --zstd -xf tests.tar.zst
 
     - name: Run Content.Tests
-      if: matrix.suite == 'main'
+      if: matrix.suite == 'gameplay'
       run: |
         [ -e bin/Content.Tests/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.Tests/
         dotnet test bin/Content.Tests/Content.Tests.dll -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results_unit"
+        grep -q '<test-case .*result="Passed"' test_results_unit/logs/Content.Tests.xml || {
+          echo "::error::No passing unit tests in the NUnit report."
+          exit 1
+        }
 
     - name: Run Content.IntegrationTests
       if: ${{ !cancelled() && steps.unpack.outcome == 'success' }}
       env:
-        FILTER: ${{ matrix.filter }}
+        SUITE: ${{ matrix.suite }}
         DOTNET_gcServer: 1
       run: |
+        # Gameplay takes game rules plus the heaviest gameplay namespaces to balance Core.
+        # Keep both sides of each split together so every test runs exactly once.
+        gameplay='cat == GameRuleTests || namespace =~ /[.](Commands|Damageable|Minds|_Trauma)$/'
+        common='cat != MapTests && cat != EntityTests && cat != PrototypeTests'
+        case "$SUITE" in
+          main)       filter="$common && !($gameplay)" ;;
+          gameplay)   filter="$common && ($gameplay)" ;;
+          entities)   filter='cat != MapTests && cat == EntityTests' ;;
+          prototypes) filter='cat != MapTests && cat != EntityTests && cat == PrototypeTests' ;;
+          game-maps)  filter='cat == MapTests && cat == GameMapTests' ;;
+          maps)       filter='cat == MapTests && cat != GameMapTests' ;;
+          *) echo "::error::Unknown suite $SUITE"; exit 1 ;;
+        esac
         dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
-          NUnit.Where="($MAP_FILTER) && ($FILTER)" \
+          NUnit.Where="$filter" \
           NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
-        # VSTest can exit successfully when the filter matches nothing.
-        grep -q '<test-case ' test_results/logs/Content.IntegrationTests.xml
+        # VSTest can exit successfully when no runnable tests matched.
+        grep -q '<test-case .*result="Passed"' test_results/logs/Content.IntegrationTests.xml || {
+          echo "::error::No passing integration tests for $SUITE in the NUnit report."
+          exit 1
+        }
 
     - name: Archive NUnit3 test results
       if: always()
@@ -141,12 +155,8 @@ jobs:
         include:
           - name: Game maps
             suite: game-maps
-            filter: cat == GameMapTests
           - name: Map files
             suite: maps
-            filter: cat != GameMapTests
-    env:
-      MAP_FILTER: cat == MapTests
     steps: *test_steps
 
   renderer:

@@ -26,4 +26,4 @@ runs:
         restore-keys: |
           nuget-v2-${{ runner.os }}-${{ runner.arch }}-
     - shell: bash
-      run: dotnet restore
+      run: dotnet restore -p:RestoreUseStaticGraphEvaluation=true
