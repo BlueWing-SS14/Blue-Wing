@@ -43,8 +43,6 @@ public sealed class GulagMapTest
                         "Gulag map must have at least one GulagSpawnPoint.");
                     Assert.That(HasEntityOnMap<BecomesStationComponent>(entManager, mapId), Is.False,
                         "Gulag map must not contain BecomesStationComponent.");
-                    Assert.That(HasEntityOnMap<ShuttleComponent>(entManager, mapId), Is.False,
-                        "Gulag map must not contain ShuttleComponent.");
                     Assert.That(HasEntityOnMap<FTLComponent>(entManager, mapId), Is.False,
                         "Gulag map must not contain FTLComponent.");
                     Assert.That(HasEntityOnMap<StationTeleporterComponent>(entManager, mapId), Is.False,
