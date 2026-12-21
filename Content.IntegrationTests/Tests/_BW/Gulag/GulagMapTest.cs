@@ -1,5 +1,7 @@
 using Content.Server._BW.Gulag.Components;
 using Content.Shared.Materials;
+using Content.Shared.Mining;
+using Content.Shared.Random;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Station.Components;
 using Content.Shared.StationTeleporter.Components;
@@ -19,6 +21,7 @@ public sealed class GulagMapTest
 {
     private static readonly ResPath GulagMap = new("/Maps/_BW/Gulag/gulag.yml");
     private static readonly ProtoId<TagPrototype> OreTag = "Ore";
+    private static readonly ProtoId<WeightedRandomOrePrototype> GulagOreDistribution = "RandomGulagOreDistributionStandard";
 
     [Test]
     public async Task GulagMapLoads()
@@ -26,6 +29,7 @@ public sealed class GulagMapTest
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var entManager = server.ResolveDependency<IEntityManager>();
+        var protoManager = server.ResolveDependency<IPrototypeManager>();
         var mapLoader = entManager.System<MapLoaderSystem>();
         var mapSystem = entManager.System<SharedMapSystem>();
 
@@ -54,6 +58,33 @@ public sealed class GulagMapTest
                             "GulagOreProcessor must not allow ejecting stored materials.");
                         Assert.That(storage?.Whitelist?.Tags, Does.Contain(OreTag),
                             "GulagOreProcessor MaterialStorageComponent whitelist must include the Ore tag.");
+
+                        Assert.That(entManager.TryGetComponent<GulagOreProcessorComponent>(processorUid, out var processor), Is.True,
+                            "GulagOreProcessor must have a GulagOreProcessorComponent.");
+                        Assert.That(processor!.MaterialTimeReductions, Is.Not.Empty,
+                            "GulagOreProcessor must configure material time reductions.");
+
+                        foreach (var (materialId, secondsPerUnit) in processor.MaterialTimeReductions)
+                        {
+                            Assert.That(double.IsFinite(secondsPerUnit) && secondsPerUnit > 0, Is.True,
+                                $"GulagOreProcessor reduction for material '{materialId}' must be finite and positive.");
+                        }
+
+                        var distribution = protoManager.Index(GulagOreDistribution);
+                        foreach (var oreId in distribution.Weights.Keys)
+                        {
+                            var ore = protoManager.Index<OrePrototype>(oreId);
+                            Assert.That(ore.OreEntity, Is.Not.Null,
+                                $"Gulag ore '{oreId}' must specify an OreEntity.");
+                            var oreEntProto = protoManager.Index(ore.OreEntity!.Value);
+                            Assert.That(oreEntProto.TryGetComponent<PhysicalCompositionComponent>(out var composition, entManager.ComponentFactory), Is.True,
+                                $"Gulag ore entity '{oreEntProto.ID}' must have PhysicalCompositionComponent.");
+                            foreach (var materialId in composition!.MaterialComposition.Keys)
+                            {
+                                Assert.That(processor.MaterialTimeReductions.ContainsKey(materialId), Is.True,
+                                    $"GulagOreProcessor must configure time reduction for material '{materialId}' from ore '{oreId}'.");
+                            }
+                        }
                     }
 
                     Assert.That(spawnPoint, Is.Not.Null,

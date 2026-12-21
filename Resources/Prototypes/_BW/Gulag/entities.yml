@@ -90,5 +90,17 @@
       tags:
       - Ore
   - type: GulagOreProcessor
+    materialTimeReductions:
+      RawIron: 15
+      Coal: 15
+      RawQuartz: 20
+      RawPlasma: 90
+      RawGold: 120
+      RawSilver: 150
+      RawUranium: 180
+      RawBananium: 240
+      RawSalt: 20
+      RawDiamond: 300
+      RawArtifactFragment: 240
   - type: Transform
     anchored: true

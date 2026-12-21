@@ -31,6 +31,7 @@ using Content.Shared.Parallax.Biomes;
 using Content.Shared.Popups;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
+using Content.Shared.Stacks;
 using Content.Shared.Station.Systems;
 using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
@@ -114,7 +115,6 @@ public sealed partial class GulagSystem : EntitySystem
     private readonly Dictionary<EntityUid, HashSet<NetUserId>> _killPenaltyApplied = [];
     private readonly List<EntityCoordinates> _spawnCoordinates = [];
 
-    private double _pointsToTimeRatio;
     private MapId? _activeMap;
     private EntityUid? _mapEntity;
     private EntityUid? _gridEntity;
@@ -133,8 +133,6 @@ public sealed partial class GulagSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-
-        Subs.CVar(_cfg, BWCVars.GulagPointsToTimeRatio, value => _pointsToTimeRatio = value, true);
 
         _userDb.AddOnLoadPlayer(CachePlayerData);
         _userDb.AddOnFinishLoad(OnPlayerDataLoaded);
@@ -632,10 +630,18 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnOreInsertAttempt(Entity<GulagOreProcessorComponent> ent, ref MaterialStorageInsertAttemptEvent args)
     {
-        if (!HasValidPointsRatio() ||
-            !_playerManager.TryGetSessionByEntity(args.User, out var session) ||
+        if (!_playerManager.TryGetSessionByEntity(args.User, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
-            GetPrimaryBan(bans).Id is null)
+            GetPrimaryBan(bans).Id is null ||
+            !TryComp(args.Item, out PhysicalCompositionComponent? composition))
+        {
+            args.Handled = true;
+            args.Cancelled = true;
+            return;
+        }
+
+        var count = TryComp<StackComponent>(args.Item, out var stack) ? stack.Count : 1;
+        if (!TryCalculateTimeReduction(ent, count, composition, out _, out _, out _))
         {
             args.Handled = true;
             args.Cancelled = true;
@@ -644,8 +650,7 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnOreInserted(Entity<GulagOreProcessorComponent> ent, ref MaterialEntityInsertedEvent args)
     {
-        if (!HasValidPointsRatio() ||
-            args.User is not { } user ||
+        if (args.User is not { } user ||
             !_playerManager.TryGetSessionByEntity(user, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
             GetPrimaryBan(bans).Id is not { } banId ||
@@ -655,43 +660,29 @@ public sealed partial class GulagSystem : EntitySystem
             return;
         }
 
-        var points = 0d;
-        var materialsToClear = new List<string>(composition.MaterialComposition.Count);
-        foreach (var (materialId, volumePerItem) in composition.MaterialComposition)
+        if (!TryCalculateTimeReduction(ent, args.Count, composition, out var reductionSecondsTotal, out var materialsToClear, out var errorMessage))
         {
-            var volume = volumePerItem * args.Count;
-            if (volume <= 0)
-                continue;
+            if (errorMessage is not null)
+                Log.Warning($"{errorMessage} (inserted {ToPrettyString(args.Inserted)}).");
 
-            if (!_prototype.TryIndex<MaterialPrototype>(materialId, out var material))
+            foreach (var (materialId, volumePerItem) in composition.MaterialComposition)
             {
-                Log.Warning($"Unknown material prototype '{materialId}' on inserted gulag ore {ToPrettyString(args.Inserted)}.");
-                return;
+                if ((long) volumePerItem * args.Count > 0)
+                    _materialStorage.TrySetMaterialAmount(ent.Owner, materialId, 0, storage);
             }
 
-            var contribution = material.Price * volume;
-            if (!double.IsFinite(contribution))
-            {
-                Log.Warning($"Non-finite gulag ore point value for material '{materialId}' on {ToPrettyString(args.Inserted)}.");
-                return;
-            }
-
-            points += contribution;
-            materialsToClear.Add(materialId);
-        }
-
-        if (!double.IsFinite(points) || points <= 0)
             return;
+        }
 
         foreach (var materialId in materialsToClear)
         {
             _materialStorage.TrySetMaterialAmount(ent.Owner, materialId, 0, storage);
         }
 
-        RequeuePendingReduction(banId, points);
+        RequeuePendingReduction(banId, reductionSecondsTotal);
         ScheduleSentenceReductionFlush(banId);
 
-        var reduction = ConvertPointsToTime(points);
+        var reduction = ConvertSecondsToTime(reductionSecondsTotal);
         var reductionSeconds = (int) Math.Round(reduction.TotalSeconds);
         if (reductionSeconds <= 0)
             return;
@@ -706,6 +697,62 @@ public sealed partial class GulagSystem : EntitySystem
             ent.Owner,
             user,
             PopupType.Medium);
+    }
+
+    private static bool TryCalculateTimeReduction(
+        Entity<GulagOreProcessorComponent> ent,
+        int count,
+        PhysicalCompositionComponent composition,
+        out double totalSeconds,
+        out List<string> materialsToClear,
+        out string? errorMessage)
+    {
+        totalSeconds = 0d;
+        materialsToClear = new List<string>(composition.MaterialComposition.Count);
+        errorMessage = null;
+
+        if (count <= 0)
+        {
+            errorMessage = $"Invalid gulag ore stack count '{count}'";
+            return false;
+        }
+
+        foreach (var (materialId, volumePerItem) in composition.MaterialComposition)
+        {
+            var volume = (long) volumePerItem * count;
+            if (volume <= 0)
+                continue;
+
+            if (!ent.Comp.MaterialTimeReductions.TryGetValue(materialId, out var secondsPerUnit))
+            {
+                errorMessage = $"No fixed gulag sentence reduction configured for material '{materialId}'";
+                return false;
+            }
+
+            if (!double.IsFinite(secondsPerUnit) || secondsPerUnit <= 0)
+            {
+                errorMessage = $"Invalid gulag ore time reduction '{secondsPerUnit}' for material '{materialId}'";
+                return false;
+            }
+
+            var contribution = secondsPerUnit * count;
+            if (!double.IsFinite(contribution) || contribution <= 0)
+            {
+                errorMessage = $"Invalid gulag ore time reduction for material '{materialId}'";
+                return false;
+            }
+
+            totalSeconds += contribution;
+            materialsToClear.Add(materialId);
+        }
+
+        if (!double.IsFinite(totalSeconds) || totalSeconds <= 0)
+        {
+            errorMessage = "Inserted gulag ore produced no valid sentence reduction";
+            return false;
+        }
+
+        return true;
     }
 
     private void OnRoundStarting(RoundStartingEvent ev)
@@ -850,7 +897,7 @@ public sealed partial class GulagSystem : EntitySystem
                         return;
                     }
 
-                    var reduction = ConvertPointsToTime(pendingPoints);
+                    var reduction = ConvertSecondsToTime(pendingPoints);
                     if (reduction <= TimeSpan.Zero)
                         return;
 
@@ -913,7 +960,7 @@ public sealed partial class GulagSystem : EntitySystem
                 }
 
                 if (!_pendingSentenceReductions.TryGetValue(banId, out var remaining) ||
-                    ConvertPointsToTime(remaining) <= TimeSpan.Zero)
+                    ConvertSecondsToTime(remaining) <= TimeSpan.Zero)
                 {
                     return;
                 }
@@ -968,18 +1015,17 @@ public sealed partial class GulagSystem : EntitySystem
         if (activeDbTasks.Length == 0 && pendingSnapshot.Length == 0)
             return;
 
-        var ratio = _pointsToTimeRatio;
         var db = _db;
         var log = Log;
         var deadline = DateTime.UtcNow + ShutdownDrainTimeout;
 
-        if (pendingSnapshot.Length > 0 && double.IsFinite(ratio) && ratio > 0)
+        if (pendingSnapshot.Length > 0)
         {
             var drainTask = Task.Run(async () =>
             {
-                foreach (var (banId, points) in pendingSnapshot)
+                foreach (var (banId, seconds) in pendingSnapshot)
                 {
-                    var reduction = ConvertPointsToTime(points, ratio);
+                    var reduction = ConvertSecondsToTime(seconds);
                     if (reduction <= TimeSpan.Zero)
                         continue;
 
@@ -1316,11 +1362,6 @@ public sealed partial class GulagSystem : EntitySystem
             : null;
     }
 
-    private bool HasValidPointsRatio()
-    {
-        return double.IsFinite(_pointsToTimeRatio) && _pointsToTimeRatio > 0;
-    }
-
     private void NotifySentenceUpdated(ICommonSession session, DateTimeOffset expiration)
     {
         _chat.DispatchServerMessage(
@@ -1636,17 +1677,12 @@ public sealed partial class GulagSystem : EntitySystem
         return Transform(_mapEntity!.Value).Coordinates;
     }
 
-    private TimeSpan ConvertPointsToTime(double points)
+    private static TimeSpan ConvertSecondsToTime(double seconds)
     {
-        return ConvertPointsToTime(points, _pointsToTimeRatio);
-    }
-
-    private static TimeSpan ConvertPointsToTime(double points, double ratio)
-    {
-        if (!double.IsFinite(ratio) || ratio <= 0 || !double.IsFinite(points) || points <= 0)
+        if (!double.IsFinite(seconds) || seconds <= 0)
             return TimeSpan.Zero;
 
-        return RoundToMicroseconds(TimeSpan.FromSeconds(Math.Min(points / ratio, MaxSentenceAdjustment.TotalSeconds)));
+        return RoundToMicroseconds(TimeSpan.FromSeconds(Math.Min(seconds, MaxSentenceAdjustment.TotalSeconds)));
     }
 
     private static TimeSpan RoundToMicroseconds(TimeSpan value)
