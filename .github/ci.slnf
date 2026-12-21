@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "../SpaceStation14.slnx",
+    "projects": [
+      "Content.Client/Content.Client.csproj",
+      "Content.Server/Content.Server.csproj",
+      "Content.Tests/Content.Tests.csproj",
+      "Content.IntegrationTests/Content.IntegrationTests.csproj",
+      "Content.MapRenderer/Content.MapRenderer.csproj"
+    ]
+  }
+}

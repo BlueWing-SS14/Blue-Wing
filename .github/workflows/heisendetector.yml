@@ -22,7 +22,7 @@ jobs:
     - uses: ./.github/actions/restore
 
     - name: Build Project
-      run: dotnet build --configuration DebugOpt --no-restore /m
+      run: dotnet build .github/ci.slnf --configuration DebugOpt --no-restore /m -p:RunAnalyzers=false
 
     # never seen map heisentest and gamerule tests are way too flaky right now to even care
     - name: Run Content.IntegrationTests

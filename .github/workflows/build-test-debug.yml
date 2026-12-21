@@ -46,7 +46,8 @@ jobs:
           !/Resources/
     - uses: ./.github/actions/setup-engine
     - uses: ./.github/actions/restore
-    - run: dotnet build --configuration DebugOpt --no-restore /m
+    # The Release job already runs the analyzers.
+    - run: dotnet build .github/ci.slnf --configuration DebugOpt --no-restore /m -p:RunAnalyzers=false
 
     # tar preserves modes and stores identical hard-linked dependencies only once.
     - name: Pack test binaries
@@ -113,13 +114,15 @@ jobs:
       run: |
         # Gameplay takes game rules plus the heaviest gameplay namespaces to balance Core.
         # Keep both sides of each split together so every test runs exactly once.
-        gameplay='cat == GameRuleTests || namespace =~ /[.](Commands|Damageable|Minds|_Trauma)$/'
+        gameplay='cat == GameRuleTests || namespace =~ /[.](Commands|Damageable|DeviceLinking|Interaction|Minds|_Trauma)$/'
         common='cat != MapTests && cat != EntityTests && cat != PrototypeTests'
+        # Not parallelizable, runs in Prototypes.
+        entity_maps='method == SpawnAndDeleteAllEntitiesOnDifferentMaps'
         case "$SUITE" in
           main)       filter="$common && !($gameplay)" ;;
           gameplay)   filter="$common && ($gameplay)" ;;
-          entities)   filter='cat != MapTests && cat == EntityTests' ;;
-          prototypes) filter='cat != MapTests && cat != EntityTests && cat == PrototypeTests' ;;
+          entities)   filter="cat != MapTests && cat == EntityTests && !($entity_maps)" ;;
+          prototypes) filter="cat != MapTests && (cat != EntityTests && cat == PrototypeTests || $entity_maps)" ;;
           game-maps)  filter='cat == MapTests && cat == GameMapTests' ;;
           maps)       filter='cat == MapTests && cat != GameMapTests' ;;
           *) echo "::error::Unknown suite $SUITE"; exit 1 ;;
@@ -171,7 +174,8 @@ jobs:
     - name: Run Map Renderer
       run: |
         [ -e bin/Content.MapRenderer/runtimes ] || ln -s "$PWD/bin/Content.IntegrationTests/runtimes" bin/Content.MapRenderer/
-        dotnet exec bin/Content.MapRenderer/Content.MapRenderer.dll Dev
+        dotnet exec bin/Content.MapRenderer/Content.MapRenderer.dll --fast Dev
+        test -s Resources/MapImages/Dev/Dev-0.png
 
   # Static names keep required checks available even when the matrices are skipped.
   test-main:
