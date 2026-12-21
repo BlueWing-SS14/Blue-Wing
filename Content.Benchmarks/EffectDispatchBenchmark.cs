@@ -1,11 +1,7 @@
-using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Shared.EntityEffects;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 
@@ -17,22 +13,19 @@ namespace Content.Benchmarks;
 /// New: static Dictionary{{Type, IEntityEffectHandler}} + direct interface call
 /// </summary>
 [Virtual]
-public partial class EffectDispatchBenchmark
+public partial class EffectDispatchBenchmark : GameBenchmark // BW
 {
-    private TestPair _pair = default!;
     private BenchSystem _sys = default!;
 
     [GlobalSetup]
-    public void Setup()
+    public async Task Setup()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup(typeof(BenchSystem).Assembly);
-        _pair = PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null)).GetAwaiter().GetResult();
+        await StartGame(typeof(BenchSystem).Assembly);
 
-        var entMan = _pair.Server.EntMan;
+        var entMan = Pair.Server.EntMan;
         _sys = entMan.System<BenchSystem>();
 
-        _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             var hitUid = entMan.Spawn();
             entMan.AddComponent<DummyComponent>(hitUid);
@@ -41,16 +34,7 @@ public partial class EffectDispatchBenchmark
             var missUid = entMan.Spawn();
             _sys.MissTarget = new(missUid, entMan.GetComponent<TransformComponent>(missUid));
 
-        })
-            .GetAwaiter()
-            .GetResult();
-    }
-
-    [GlobalCleanup]
-    public async Task Cleanup()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
+        });
     }
 
     [Benchmark(Baseline = true)]

@@ -1,13 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Shared.Maps;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -18,20 +14,16 @@ using Robust.Shared.Utility;
 namespace Content.Benchmarks;
 
 [Virtual]
-public class MapLoadBenchmark
+public class MapLoadBenchmark : GameBenchmark // BW
 {
-    private TestPair _pair = default!;
     private MapLoaderSystem _mapLoader = default!;
     private SharedMapSystem _mapSys = default!;
 
     [GlobalSetup]
-    public void Setup()
+    public async Task Setup()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup();
-
-        _pair = PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null)).GetAwaiter().GetResult();
-        var server = _pair.Server;
+        await StartGame();
+        var server = Pair.Server;
 
         Paths = server.ResolveDependency<IPrototypeManager>()
             .EnumeratePrototypes<GameMapPrototype>()
@@ -39,13 +31,6 @@ public class MapLoadBenchmark
 
         _mapLoader = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<MapLoaderSystem>();
         _mapSys = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<SharedMapSystem>();
-    }
-
-    [GlobalCleanup]
-    public async Task Cleanup()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
     }
 
     public static string[] MapsSource { get; } = { "Empty", "Saltern", "Box", "Bagel", "Dev", "CentComm", "Atlas", "Core", "TestTeg", "Packed", "Origin", "Omega", "Cluster", "Reach", "Meta", "Marathon", "Nume", "MeteorArena", "Fland", "Oasis", "Barratry", "Kettle", "Submarine", "Lambda", "Leonid", "Delta", "Amber", "Chloris", "Cog", "Serpentcrest"}; // Trauma - completely changed
@@ -60,7 +45,7 @@ public class MapLoadBenchmark
     public async Task LoadMap()
     {
         var mapPath = new ResPath(Paths[Map]);
-        var server = _pair.Server;
+        var server = Pair.Server;
         await server.WaitPost(() =>
         {
             var success = _mapLoader.TryLoadMap(mapPath, out var map, out _);
@@ -73,7 +58,7 @@ public class MapLoadBenchmark
     [IterationCleanup]
     public void IterationCleanup()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
         server.WaitPost(() => _mapSys.DeleteMap(_mapId))
             .Wait();
     }

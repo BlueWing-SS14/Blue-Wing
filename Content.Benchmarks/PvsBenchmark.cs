@@ -5,12 +5,9 @@
 
 #nullable enable
 using System;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Server.Mind;
 using Content.Shared.Warps;
 using Robust.Shared;
@@ -33,14 +30,13 @@ namespace Content.Benchmarks;
 // This makes the benchmark run noticeably slower.
 
 [Virtual]
-public class PvsBenchmark
+public class PvsBenchmark : GameBenchmark // BW
 {
-    public const string Map = "Maps/box.yml";
+    public const string Map = "Maps/_Trauma/box.yml"; // BW
 
     [Params(1, 8, 80)]
     public int PlayerCount { get; set; }
 
-    private TestPair _pair = default!;
     private IEntityManager _entMan = default!;
     private ICommonSession[] _players = default!;
     private EntityCoordinates[] _spawns = default!;
@@ -49,28 +45,23 @@ public class PvsBenchmark
     private EntityCoordinates[] _locations = default!;
 
     [GlobalSetup]
-    public void Setup()
+    public async Task Setup()
     {
-#if !DEBUG
-        ProgramShared.PathOffset = "../../../../";
-#endif
-        PoolManager.Startup();
-
-        _pair = PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null)).GetAwaiter().GetResult();
-        _entMan = _pair.Server.ResolveDependency<IEntityManager>();
-        _pair.Server.CfgMan.SetCVar(CVars.NetPVS, true);
-        _pair.Server.CfgMan.SetCVar(CVars.ThreadParallelCount, 0);
-        _pair.Server.CfgMan.SetCVar(CVars.NetPvsAsync, false);
+        await StartGame();
+        _entMan = Pair.Server.ResolveDependency<IEntityManager>();
+        Pair.Server.CfgMan.SetCVar(CVars.NetPVS, true);
+        Pair.Server.CfgMan.SetCVar(CVars.ThreadParallelCount, 0);
+        Pair.Server.CfgMan.SetCVar(CVars.NetPvsAsync, false);
         _sys = _entMan.System<SharedTransformSystem>();
 
-        SetupAsync().Wait();
+        await SetupAsync();
     }
 
     private async Task SetupAsync()
     {
         // Spawn the map
-        _pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
-        await _pair.Server.WaitPost(() =>
+        Pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
+        await Pair.Server.WaitPost(() =>
         {
             var path = new ResPath(Map);
             var opts = DeserializationOptions.Default with {InitializeMaps = true};
@@ -87,15 +78,15 @@ public class PvsBenchmark
         Array.Resize(ref _players, PlayerCount);
 
         // Spawn "Players"
-        _players = await _pair.Server.AddDummySessions(PlayerCount);
-        await _pair.Server.WaitPost(() =>
+        _players = await Pair.Server.AddDummySessions(PlayerCount);
+        await Pair.Server.WaitPost(() =>
         {
-            var mind = _pair.Server.System<MindSystem>();
+            var mind = Pair.Server.System<MindSystem>();
             for (var i = 0; i < PlayerCount; i++)
             {
                 var pos = _spawns[i % _spawns.Length];
                 var uid =_entMan.SpawnEntity("MobHuman", pos);
-                _pair.Server.ConsoleHost.ExecuteCommand($"setoutfit {_entMan.GetNetEntity(uid)} CaptainGear");
+                Pair.Server.ConsoleHost.ExecuteCommand($"setoutfit {_entMan.GetNetEntity(uid)} CaptainGear");
                 mind.ControlMob(_players[i].UserId, uid);
             }
         });
@@ -106,8 +97,8 @@ public class PvsBenchmark
         rng.SetSeed(42);
         ShufflePlayers(rng, 100);
 
-        _pair.Server.PvsTick(_players);
-        _pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
 
         var ents = _players.Select(x => x.AttachedEntity!.Value).ToArray();
         _locations = ents.Select(x => _entMan.GetComponent<TransformComponent>(x).Coordinates).ToArray();
@@ -124,7 +115,7 @@ public class PvsBenchmark
 
     private void ShufflePlayers(IRobustRandom rng)
     {
-        _pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
 
         var ents = _players.Select(x => x.AttachedEntity!.Value).ToArray();
         var locations = ents.Select(x => _entMan.GetComponent<TransformComponent>(x).Coordinates).ToArray();
@@ -138,7 +129,7 @@ public class PvsBenchmark
             (locations[k], locations[n]) = (locations[n], locations[k]);
         }
 
-        _pair.Server.WaitPost(() =>
+        Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < PlayerCount; i++)
             {
@@ -146,7 +137,7 @@ public class PvsBenchmark
             }
         }).Wait();
 
-        _pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
     }
 
     /// <summary>
@@ -160,7 +151,7 @@ public class PvsBenchmark
     [Benchmark]
     public void StaticTick()
     {
-        _pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
     }
 
     /// <summary>
@@ -172,13 +163,13 @@ public class PvsBenchmark
     public void CycleTick()
     {
         _cycleOffset = (_cycleOffset + 1) % _players.Length;
-        _pair.Server.WaitPost(() =>
+        Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < PlayerCount; i++)
             {
                 _sys.SetCoordinates(_players[i].AttachedEntity!.Value, _locations[(i + _cycleOffset) % _players.Length]);
             }
         }).Wait();
-        _pair.Server.PvsTick(_players);
+        Pair.Server.PvsTick(_players);
     }
 }

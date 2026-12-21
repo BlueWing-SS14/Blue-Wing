@@ -5,17 +5,13 @@
 
 #nullable enable
 using System;
-using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Configs;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Item;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
@@ -33,11 +29,10 @@ namespace Content.Benchmarks;
 [Virtual]
 [GroupBenchmarksBy(BenchmarkLogicalGroupRule.ByCategory)]
 [CategoriesColumn]
-public class ComponentQueryBenchmark
+public class ComponentQueryBenchmark : GameBenchmark // BW
 {
-    public const string Map = "Maps/saltern.yml";
+    public const string Map = "Maps/_Trauma/saltern.yml"; // BW
 
-    private TestPair _pair = default!;
     private IEntityManager _entMan = default!;
     private EntityQuery<ItemComponent> _itemQuery;
     private EntityQuery<ClothingComponent> _clothingQuery;
@@ -45,26 +40,23 @@ public class ComponentQueryBenchmark
     private EntityUid[] _items = default!;
 
     [GlobalSetup]
-    public void Setup()
+    public async Task Setup()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup(typeof(QueryBenchSystem).Assembly);
-
-        _pair = PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null)).GetAwaiter().GetResult();
-        _entMan = _pair.Server.ResolveDependency<IEntityManager>();
+        await StartGame(typeof(QueryBenchSystem).Assembly);
+        _entMan = Pair.Server.ResolveDependency<IEntityManager>();
 
         _itemQuery = _entMan.GetEntityQuery<ItemComponent>();
         _clothingQuery = _entMan.GetEntityQuery<ClothingComponent>();
         _mapQuery = _entMan.GetEntityQuery<MapComponent>();
 
-        _pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
-        _pair.Server.WaitPost(() =>
+        Pair.Server.ResolveDependency<IRobustRandom>().SetSeed(42);
+        await Pair.Server.WaitPost(() =>
         {
             var map = new ResPath(Map);
             var opts = DeserializationOptions.Default with {InitializeMaps = true};
             if (!_entMan.System<MapLoaderSystem>().TryLoadMap(map, out _, out _, opts))
                 throw new Exception("Map load failed");
-        }).GetAwaiter().GetResult();
+        });
 
         _items = new EntityUid[_entMan.Count<ItemComponent>()];
         var i = 0;
@@ -73,13 +65,6 @@ public class ComponentQueryBenchmark
         {
             _items[i++] = uid;
         }
-    }
-
-    [GlobalCleanup]
-    public async Task Cleanup()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
     }
 
     #region TryComp

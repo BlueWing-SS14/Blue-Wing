@@ -1,9 +1,6 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Server.Destructible;
 using Content.Shared.Destructible; // Trauma
 using Content.Shared.Damage;
@@ -12,7 +9,6 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Maps;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -25,7 +21,7 @@ namespace Content.Benchmarks;
 [Virtual]
 [GcServer(true)]
 [MemoryDiagnoser]
-public class DestructibleBenchmark
+public class DestructibleBenchmark : GameBenchmark // BW
 {
     /// <summary>
     /// Number of destructible entities per prototype to spawn with a <see cref="DestructibleComponent"/>.
@@ -57,7 +53,6 @@ public class DestructibleBenchmark
 
     private DamageSpecifier _damage;
 
-    private TestPair _pair = default!;
     private IEntityManager _entMan = default!;
     private IPrototypeManager _protoMan = default!;
     private IRobustRandom _random = default!;
@@ -69,10 +64,8 @@ public class DestructibleBenchmark
     [GlobalSetup]
     public async Task SetupAsync()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup();
-        _pair = await PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null));
-        var server = _pair.Server;
+        await StartGame();
+        var server = Pair.Server;
 
         _entMan = server.ResolveDependency<IEntityManager>();
         _protoMan = server.ResolveDependency<IPrototypeManager>();
@@ -94,8 +87,8 @@ public class DestructibleBenchmark
     public void IterationSetup()
     {
         var plating = _tileDefMan[TileRef].TileId;
-        var server = _pair.Server;
-        _currentMapData = _pair.CreateTestMap().GetAwaiter().GetResult();
+        var server = Pair.Server;
+        _currentMapData = Pair.CreateTestMap().GetAwaiter().GetResult();
 
         // We make a rectangular grid of destructible entities, and then damage them all simultaneously to stress test the system.
         // Needed for managing the performance of destructive effects and damage application.
@@ -139,7 +132,7 @@ public class DestructibleBenchmark
     [Benchmark]
     public async Task PerformDealDamage()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             _damageable.ApplyDamageToAllEntities(_damageables, _damage);
         });
@@ -148,7 +141,7 @@ public class DestructibleBenchmark
     [Benchmark]
     public async Task PerformTestTriggers()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             _destructible.TestAllTriggers(_destructbiles);
         });
@@ -157,7 +150,7 @@ public class DestructibleBenchmark
     [Benchmark]
     public async Task PerformTestBehaviors()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             _destructible.TestAllBehaviors(_destructbiles);
         });
@@ -168,7 +161,7 @@ public class DestructibleBenchmark
     {
         // We need to nuke the entire map and respawn everything as some destructible effects
         // spawn entities and whatnot.
-        _pair.Server.WaitPost(() =>
+        Pair.Server.WaitPost(() =>
             {
                 _map.QueueDeleteMap(_currentMapData.MapId);
             })
@@ -176,18 +169,11 @@ public class DestructibleBenchmark
 
         // Deletion of entities is often queued (QueueDel) which must be processed by running ticks
         // or else it will grow infinitely and leak memory.
-        _pair.Server.WaitRunTicks(2)
+        Pair.Server.WaitRunTicks(2)
             .GetAwaiter()
             .GetResult();
 
         _destructbiles.Clear();
         _damageables.Clear();
-    }
-
-    [GlobalCleanup]
-    public async Task CleanupAsync()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
     }
 }
