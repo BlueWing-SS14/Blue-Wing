@@ -64,10 +64,12 @@ public sealed class GulagMapTest
                         Assert.That(processor!.MaterialTimeReductions, Is.Not.Empty,
                             "GulagOreProcessor must configure material time reductions.");
 
+                        var configuredMaterials = new HashSet<string>();
                         foreach (var (materialId, secondsPerUnit) in processor.MaterialTimeReductions)
                         {
                             Assert.That(double.IsFinite(secondsPerUnit) && secondsPerUnit > 0, Is.True,
                                 $"GulagOreProcessor reduction for material '{materialId}' must be finite and positive.");
+                            configuredMaterials.Add(materialId.Id);
                         }
 
                         var distribution = protoManager.Index(GulagOreDistribution);
@@ -81,7 +83,7 @@ public sealed class GulagMapTest
                                 $"Gulag ore entity '{oreEntProto.ID}' must have PhysicalCompositionComponent.");
                             foreach (var materialId in composition!.MaterialComposition.Keys)
                             {
-                                Assert.That(processor.MaterialTimeReductions.ContainsKey(materialId), Is.True,
+                                Assert.That(configuredMaterials.Contains(materialId), Is.True,
                                     $"GulagOreProcessor must configure time reduction for material '{materialId}' from ore '{oreId}'.");
                             }
                         }
