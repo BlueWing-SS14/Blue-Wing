@@ -63,8 +63,7 @@ namespace Content.MapRenderer.Painters
             {
                 DummyTicker = false,
                 Connected = true,
-                Destructive = true,
-                Fresh = true,
+                Dirty = true, // BW
                 // Seriously whoever made MapPainter use GameMapPrototype I wish you step on a lego one time.
                 Map = _map is RenderMapPrototype prototype ? prototype.Prototype : PoolManager.TestMap,
             };
@@ -170,8 +169,8 @@ namespace Content.MapRenderer.Painters
             await _pair.RunTicksSync(10);
             await Task.WhenAll(client.WaitIdleAsync(), server.WaitIdleAsync());
 
-            var tilePainter = new TilePainter(client, server);
-            var entityPainter = new GridPainter(client, server);
+            using var tilePainter = new TilePainter(client, server); // BW
+            using var entityPainter = new GridPainter(client, server); // BW
             var xformQuery = sEntityManager.GetEntityQuery<TransformComponent>();
             var xformSystem = sEntityManager.System<SharedTransformSystem>();
 
@@ -223,11 +222,12 @@ namespace Content.MapRenderer.Painters
                 if (grid.LocalAABB.IsEmpty())
                     customOffset = new Vector2(-minX, -minY);
 
-                var gridCanvas = new Image<Rgba32>(w, h);
+                // BW: only valid until the next grid is requested
+                using var gridCanvas = new Image<Rgba32>(w, h);
 
                 await server.WaitPost(() =>
                 {
-                    tilePainter.Run(gridCanvas, uid, grid, customOffset);
+                    tilePainter.Run(gridCanvas, uid, tiles, minX, minY, tileXSize); // BW
                     entityPainter.Run(gridCanvas, uid, grid, customOffset);
 
                     gridCanvas.Mutate(e => e.Flip(FlipMode.Vertical));

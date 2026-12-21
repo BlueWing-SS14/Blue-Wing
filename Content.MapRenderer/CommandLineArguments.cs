@@ -15,6 +15,7 @@ public sealed class CommandLineArguments
 {
     public List<string> Maps { get; set; } = new();
     public OutputFormat Format { get; set; } = OutputFormat.png;
+    public bool Fast { get; set; } // BW
     public bool ExportViewerJson { get; set; } = false;
     public string OutputPath { get; set; } = DirectoryExtensions.MapImages().FullName;
     public bool ArgumentsAreFileNames { get; set; } = false;
@@ -50,6 +51,10 @@ public sealed class CommandLineArguments
                     }
 
                     parsed.Format = format;
+                    break;
+
+                case "--fast": // BW
+                    parsed.Fast = true;
                     break;
 
                 case "--viewer":
@@ -110,6 +115,8 @@ Options:
     --format <png|webp>
         Specifies the format the map images will be exported as.
         Defaults to: png
+    --fast
+        Use faster lossless compression for previews and CI. Files may be larger.
     --viewer
         Causes the map renderer to create the map.json files required for use with the map viewer.
     -o / --output <output path>

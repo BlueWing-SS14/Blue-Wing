@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
@@ -16,7 +15,7 @@ using static Robust.UnitTesting.RobustIntegrationTest;
 
 namespace Content.MapRenderer.Painters
 {
-    public sealed class GridPainter
+    public sealed class GridPainter : IDisposable // BW
     {
         private readonly EntityPainter _entityPainter;
         private readonly DecalPainter _decalPainter;
@@ -25,7 +24,7 @@ namespace Content.MapRenderer.Painters
 
         private readonly IEntityManager _sEntityManager;
 
-        private readonly ConcurrentDictionary<EntityUid, List<EntityData>> _entities;
+        private readonly Dictionary<EntityUid, List<EntityData>> _entities;
         private readonly Dictionary<EntityUid, List<DecalData>> _decals;
 
         public GridPainter(ClientIntegrationInstance client, ServerIntegrationInstance server)
@@ -46,27 +45,27 @@ namespace Content.MapRenderer.Painters
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            if (!_entities.TryGetValue(gridUid, out var entities))
-            {
-                Console.WriteLine($"No entities found on grid {gridUid}");
-                return;
-            }
-
             // Decals are always painted before entities, and are also optional.
             if (_decals.TryGetValue(gridUid, out var decals))
                 _decalPainter.Run(gridCanvas, CollectionsMarshal.AsSpan(decals), customOffset);
 
-
-            _entityPainter.Run(gridCanvas, entities, customOffset);
+            if (_entities.TryGetValue(gridUid, out var entities))
+                _entityPainter.Run(gridCanvas, entities, customOffset);
             Console.WriteLine($"{nameof(GridPainter)} painted grid {gridUid} in {(int) stopwatch.Elapsed.TotalMilliseconds} ms");
         }
 
-        private ConcurrentDictionary<EntityUid, List<EntityData>> GetEntities()
+        public void Dispose()
+        {
+            _entityPainter.Dispose();
+            _decalPainter.Dispose();
+        }
+
+        private Dictionary<EntityUid, List<EntityData>> GetEntities()
         {
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            var components = new ConcurrentDictionary<EntityUid, List<EntityData>>();
+            var components = new Dictionary<EntityUid, List<EntityData>>();
 
             foreach (var serverEntity in _sEntityManager.GetEntities())
             {
@@ -90,7 +89,7 @@ namespace Content.MapRenderer.Painters
                     var (x, y) = TransformLocalPosition(position, grid);
                     var data = new EntityData(serverEntity, sprite, x, y);
 
-                    components.GetOrAdd(transform.GridUid.Value, _ => new List<EntityData>()).Add(data);
+                    components.GetOrNew(transform.GridUid.Value).Add(data);
                 }
             }
 

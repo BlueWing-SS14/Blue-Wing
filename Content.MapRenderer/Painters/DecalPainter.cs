@@ -4,7 +4,6 @@ using System.IO;
 using System.Numerics;
 using Content.Shared.Decals;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Client.Utility;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
@@ -17,18 +16,23 @@ using static Robust.UnitTesting.RobustIntegrationTest;
 
 namespace Content.MapRenderer.Painters;
 
-public sealed class DecalPainter
+public sealed class DecalPainter : IDisposable // BW: cache images
 {
     private readonly IResourceManager _resManager;
 
     private readonly IPrototypeManager _sPrototypeManager;
 
-    private readonly Dictionary<string, SpriteSpecifier> _decalTextures = new();
+    private readonly ImageCache<(string Id, float Angle, Color Tint)> _images = new(8 * 1024 * 1024);
 
     public DecalPainter(ClientIntegrationInstance client, ServerIntegrationInstance server)
     {
         _resManager = client.ResolveDependency<IResourceManager>();
         _sPrototypeManager = server.ResolveDependency<IPrototypeManager>();
+    }
+
+    public void Dispose()
+    {
+        _images.Dispose();
     }
 
     public void Run(Image canvas, Span<DecalData> decals, Vector2 customOffset = default)
@@ -37,14 +41,6 @@ public sealed class DecalPainter
         stopwatch.Start();
 
         decals.Sort(Comparer<DecalData>.Create((x, y) => x.Decal.ZIndex.CompareTo(y.Decal.ZIndex)));
-
-        if (_decalTextures.Count == 0)
-        {
-            foreach (var proto in _sPrototypeManager.EnumeratePrototypes<DecalPrototype>())
-            {
-                _decalTextures.Add(proto.ID, proto.Sprite);
-            }
-        }
 
         foreach (var decal in decals)
         {
@@ -57,49 +53,46 @@ public sealed class DecalPainter
     private void Run(Image canvas, DecalData data, Vector2 customOffset = default)
     {
         var decal = data.Decal;
-        if (!_decalTextures.TryGetValue(decal.Id, out var sprite))
-        {
-            Console.WriteLine($"Decal {decal.Id} did not have an associated prototype.");
-            return;
-        }
+        var tint = decal.Color?.WithAlpha(byte.MaxValue).ConvertImgSharp() ?? Color.White; // remove the encoded color alpha here
+        var alpha = decal.Color?.A ?? 1; // get the alpha separately so we can use it in DrawImage
+        var angle = (float) -decal.Angle.Degrees;
+        var key = (decal.Id, angle, tint);
 
-        Stream stream;
-        if (sprite is SpriteSpecifier.Texture texture)
+        if (!_images.TryGet(key, out var image))
         {
-            stream = _resManager.ContentFileRead(texture.TexturePath);
-        }
-        else if (sprite is SpriteSpecifier.Rsi rsi)
-        {
-            var path = $"{rsi.RsiPath}/{rsi.RsiState}.png";
-            if (!path.StartsWith("/Textures"))
+            if (!_sPrototypeManager.TryIndex<DecalPrototype>(decal.Id, out var prototype))
             {
-                path = $"/Textures/{path}";
+                Console.WriteLine($"Decal {decal.Id} did not have an associated prototype.");
+                return;
             }
 
-            stream = _resManager.ContentFileRead(path);
+            using var stream = OpenTexture(prototype.Sprite);
+            if (stream == null)
+                return;
+
+            image = Image.Load<Rgba32>(stream);
+            image.Mutate(o => o.Rotate(angle));
+            image.Tint(tint);
+            image.Mutate(o => o.Flip(FlipMode.Vertical));
+            _images.Add(key, image);
         }
-        else
-        {
-            // Don't support
-            return;
-        }
-
-        var image = Image.Load<Rgba32>(stream);
-
-        image.Mutate(o => o.Rotate((float) -decal.Angle.Degrees));
-        var coloredImage = new Image<Rgba32>(image.Width, image.Height);
-        Color color = decal.Color?.WithAlpha(byte.MaxValue).ConvertImgSharp() ?? Color.White; // remove the encoded color alpha here
-        var alpha = decal.Color?.A ?? 1; // get the alpha separately so we can use it in DrawImage
-        coloredImage.Mutate(o => o.BackgroundColor(color));
-
-        image.Mutate(o => o
-            .DrawImage(coloredImage, PixelColorBlendingMode.Multiply, PixelAlphaCompositionMode.SrcAtop, 1.0f)
-            .Flip(FlipMode.Vertical));
 
         var pointX = (int) data.X + (int) (customOffset.X * EyeManager.PixelsPerMeter);
         var pointY = (int) data.Y + (int) (customOffset.Y * EyeManager.PixelsPerMeter);
 
         // Woohoo!
         canvas.Mutate(o => o.DrawImage(image, new Point(pointX, pointY), alpha));
+    }
+
+    private Stream? OpenTexture(SpriteSpecifier sprite)
+    {
+        if (sprite is SpriteSpecifier.Texture texture)
+            return _resManager.ContentFileRead(texture.TexturePath);
+
+        if (sprite is not SpriteSpecifier.Rsi rsi)
+            return null;
+
+        var path = $"{rsi.RsiPath}/{rsi.RsiState}.png";
+        return _resManager.ContentFileRead(path.StartsWith("/Textures") ? path : $"/Textures/{path}");
     }
 }
