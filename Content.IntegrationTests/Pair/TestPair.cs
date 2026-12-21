@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+using System.Linq;
 using Content.Client.IoC;
 using Content.Client.Parallax.Managers;
 using Content.IntegrationTests.Tests.Destructible;
@@ -113,6 +114,10 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
         {
             LoadConfigAndUserData = false,
         };
+
+        // BW: not loaded by StartupForTools
+        if (!Manager.ServerAssemblies.Contains(PoolManager.CurrentAssembly))
+            return opts;
 
         opts.BeforeStart += () =>
         {

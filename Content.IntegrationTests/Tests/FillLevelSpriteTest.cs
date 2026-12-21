@@ -16,8 +16,6 @@ namespace Content.IntegrationTests.Tests;
 [Category("PrototypeTests")] // BW
 public sealed class FillLevelSpriteTest : GameTest
 {
-    public override PoolSettings PoolSettings => new() { Connected = true, PreloadClientResources = true };
-
     private static readonly string[] HandStateNames = ["left", "right"];
     private static readonly string[] EquipStateNames = ["back", "suitstorage"];
 
@@ -58,25 +56,33 @@ public sealed class FillLevelSpriteTest : GameTest
                         continue;
 
                     // use CompNames from above
-                    Assert.That(proto.TryComp<SpriteComponent>(spriteName, out var sprite));
+                    Assert.That(proto.HasComp(spriteName), $"{proto.ID} has no SpriteComponent."); // BW
                     if (!proto.HasComp(appearanceName))
                     {
                         Assert.Fail(@$"{proto.ID} has SolutionContainerVisualsComponent but no AppearanceComponent.");
                     }
 
+                    // BW start: resources aren't preloaded, spawning the entity loads its RSIs
+                    var hasFill = !string.IsNullOrEmpty(visuals.FillBaseName) && visuals.MaxFillLevels > 0;
+                    var hasInHands = !string.IsNullOrEmpty(visuals.InHandsFillBaseName) && visuals.InHandsMaxFillLevels > 0;
+                    var hasEquipped = !string.IsNullOrEmpty(visuals.EquippedFillBaseName) && visuals.EquippedMaxFillLevels > 0;
+                    if (!hasFill && !hasInHands && !hasEquipped)
+                        continue;
+
+                    var entity = CSpawn(proto.ID);
+                    var sprite = entMan.GetComponent<SpriteComponent>(entity);
+
                     // Test base sprite fills
-                    if (!string.IsNullOrEmpty(visuals.FillBaseName) && visuals.MaxFillLevels > 0)
+                    if (hasFill)
                     {
-                        var entity = entMan.Spawn(proto.ID);
-                        if (!spriteSystem.LayerMapTryGet(entity, SolutionContainerLayers.Fill, out var fillLayerId, false))
+                        if (!spriteSystem.LayerMapTryGet(entity, SolutionContainerLayers.Fill, out var fillLayerId, false) ||
+                            !spriteSystem.TryGetLayer(entity, fillLayerId, out var fillLayer, false) ||
+                            fillLayer.ActualRsi is not { } rsi)
                         {
-                            Assert.Fail(@$"{proto.ID} has SolutionContainerVisualsComponent but no fill layer map.");
+                            Assert.Fail($"{proto.ID} has SolutionContainerVisualsComponent but no fill layer with an RSI.");
+                            continue;
                         }
-                        if (!spriteSystem.TryGetLayer(entity, fillLayerId, out var fillLayer, false))
-                        {
-                            Assert.Fail(@$"{proto.ID} somehow lost a layer.");
-                        }
-                        var rsi = fillLayer.ActualRsi;
+                        // BW end
 
                         for (var i = 1; i <= visuals.MaxFillLevels; i++)
                         {
@@ -86,8 +92,14 @@ public sealed class FillLevelSpriteTest : GameTest
                         }
                     }
 
+                    if ((hasInHands || hasEquipped) && sprite.BaseRSI == null) // BW
+                    {
+                        Assert.Fail($"{proto.ID} has no base RSI for its fill states.");
+                        continue;
+                    }
+
                     // Test inhand sprite fills
-                    if (!string.IsNullOrEmpty(visuals.InHandsFillBaseName) && visuals.InHandsMaxFillLevels > 0)
+                    if (hasInHands)
                     {
                         var rsi = sprite.BaseRSI;
                         for (var i = 1; i <= visuals.InHandsMaxFillLevels; i++)
@@ -102,7 +114,7 @@ public sealed class FillLevelSpriteTest : GameTest
                     }
 
                     // Test equipped sprite fills
-                    if (!string.IsNullOrEmpty(visuals.EquippedFillBaseName) && visuals.EquippedMaxFillLevels > 0)
+                    if (hasEquipped)
                     {
                         var rsi = sprite.BaseRSI;
                         for (var i = 1; i <= visuals.EquippedMaxFillLevels; i++)

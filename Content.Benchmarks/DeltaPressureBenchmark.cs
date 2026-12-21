@@ -1,13 +1,9 @@
-using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.CCVar;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -27,7 +23,7 @@ namespace Content.Benchmarks;
 [GcServer(true)]
 //[MemoryDiagnoser]
 //[ThreadingDiagnoser]
-public class DeltaPressureBenchmark
+public class DeltaPressureBenchmark : GameBenchmark // BW
 {
     /// <summary>
     /// Number of entities (windows, really) to spawn with a <see cref="DeltaPressureComponent"/>.
@@ -53,7 +49,6 @@ public class DeltaPressureBenchmark
     private readonly EntProtoId _windowProtoId = "Window";
     private readonly EntProtoId _wallProtoId = "WallPlastitaniumIndestructible";
 
-    private TestPair _pair = default!;
     private IEntityManager _entMan = default!;
     private SharedMapSystem _map = default!;
     private IRobustRandom _random = default!;
@@ -67,12 +62,10 @@ public class DeltaPressureBenchmark
     [GlobalSetup]
     public async Task SetupAsync()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup();
-        _pair = await PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null));
-        var server = _pair.Server;
+        await StartGame();
+        var server = Pair.Server;
 
-        var mapdata = await _pair.CreateTestMap();
+        var mapdata = await Pair.CreateTestMap();
 
         _entMan = server.ResolveDependency<IEntityManager>();
         _map = _entMan.System<SharedMapSystem>();
@@ -136,7 +129,7 @@ public class DeltaPressureBenchmark
         // Wait a little bit as well.
         // TODO: Unhardcode command magic string when fixgridatmos is an actual command we can ref and not just
         // a stamp-on in AtmosphereSystem.
-        await _pair.WaitCommand("fixgridatmos " + mapdata.Grid.Owner, 1);
+        await Pair.WaitCommand("fixgridatmos " + mapdata.Grid.Owner, 1);
 
         var uid = mapdata.Grid.Owner;
         _testEnt = new Entity<GridAtmosphereComponent, GasTileOverlayComponent, MapGridComponent, TransformComponent>(
@@ -150,7 +143,7 @@ public class DeltaPressureBenchmark
     [Benchmark]
     public async Task PerformFullProcess()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             while (!_atmospereSystem.RunProcessingStage(_testEnt, AtmosphereProcessingState.DeltaPressure)) { }
         });
@@ -159,16 +152,9 @@ public class DeltaPressureBenchmark
     [Benchmark]
     public async Task PerformSingleRunProcess()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             _atmospereSystem.RunProcessingStage(_testEnt, AtmosphereProcessingState.DeltaPressure);
         });
-    }
-
-    [GlobalCleanup]
-    public async Task CleanupAsync()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
     }
 }

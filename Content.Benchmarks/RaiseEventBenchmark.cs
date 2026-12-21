@@ -1,34 +1,27 @@
 #nullable enable
-using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 
 namespace Content.Benchmarks;
 
 [Virtual]
-public partial class RaiseEventBenchmark
+public partial class RaiseEventBenchmark : GameBenchmark // BW
 {
-    private TestPair _pair = default!;
     private BenchSystem _sys = default!;
 
     [GlobalSetup]
-    public void Setup()
+    public async Task Setup()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup(typeof(BenchSystem).Assembly);
-        _pair = PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null)).GetAwaiter().GetResult();
-        var entMan = _pair.Server.EntMan;
-        var fact = _pair.Server.ResolveDependency<IComponentFactory>();
+        await StartGame(typeof(BenchSystem).Assembly);
+        var entMan = Pair.Server.EntMan;
+        var fact = Pair.Server.ResolveDependency<IComponentFactory>();
         var bus = (EntityEventBus)entMan.EventBus;
         _sys = entMan.System<BenchSystem>();
 
-        _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             var uid = entMan.Spawn();
             _sys.Ent = new(uid, entMan.GetComponent<TransformComponent>(uid));
@@ -77,16 +70,7 @@ public partial class RaiseEventBenchmark
             entMan.AddComponent<BenchSystem.Bench15Component>(id16);
             entMan.AddComponent<BenchSystem.Bench16Component>(id16);
             _sys.Ent16Comps = id16;
-        })
-            .GetAwaiter()
-            .GetResult();
-    }
-
-    [GlobalCleanup]
-    public async Task Cleanup()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
+        });
     }
 
     [Benchmark(Baseline = true)]

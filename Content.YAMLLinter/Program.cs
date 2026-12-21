@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Content.IntegrationTests;
 using Content.IntegrationTests.Utility;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Reflection;
 using Robust.Shared.Serialization.Markdown.Validation;
@@ -20,21 +21,37 @@ namespace Content.YAMLLinter
     {
         private static readonly ExternalTestContext TestContext = new("YAML Linter", Console.Out); // Trauma - doesn't void output...
 
+        // BW: the engine also skips abstract types and [Reflect(false)] when validating static fields
+        private static readonly Type[] TestTypes = typeof(PoolManager).Assembly.GetTypes()
+            .Where(type => !type.IsAbstract && type.GetCustomAttribute<ReflectAttribute>(false)?.Discoverable != false)
+            .ToArray();
+
         private static async Task<int> Main(string[] _)
         {
             GameDataScrounger.NoScrounging = true; // Ugly hack for YAML Linter.
-            PoolManager.Startup();
+            PoolManager.StartupForTools(); // BW
+            try
+            {
+                return await Lint();
+            }
+            finally
+            {
+                PoolManager.Shutdown();
+            }
+        }
+
+        private static async Task<int> Lint() // BW
+        {
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
             var (errors, fieldErrors) = await RunValidation();
 
-            var count = errors.Count + fieldErrors.Count;
+            var count = errors.Values.Sum(nodes => nodes.Count) + fieldErrors.Count; // BW
 
             if (count == 0)
             {
                 Console.WriteLine($"No errors found in {(int) stopwatch.Elapsed.TotalMilliseconds} ms.");
-                PoolManager.Shutdown();
                 return 0;
             }
 
@@ -54,7 +71,6 @@ namespace Content.YAMLLinter
             }
 
             Console.WriteLine($"{count} errors found in {(int) stopwatch.Elapsed.TotalMilliseconds} ms.");
-            PoolManager.Shutdown();
             return -1;
         }
 
@@ -89,6 +105,12 @@ namespace Content.YAMLLinter
                 }
 
                 fieldErrors = protoMan.ValidateStaticFields(prototypes);
+
+                // BW: the integration tests aren't loaded here, so check the prototype IDs in them separately
+                foreach (var type in TestTypes)
+                {
+                    fieldErrors.AddRange(protoMan.ValidateStaticFields(type, prototypes));
+                }
             });
 
             return (yamlErrors, fieldErrors);
@@ -97,26 +119,20 @@ namespace Content.YAMLLinter
         public static async Task<(Dictionary<string, HashSet<ErrorNode>> YamlErrors, List<string> FieldErrors)>
             RunValidation()
         {
-            // <Trauma> - get pair once, get assemblies individually
-            await using var pair = await PoolManager.GetServerClient(testContext: TestContext);
-            var clientAssemblies = GetAssemblies(pair.Client);
-            var serverAssemblies = GetAssemblies(pair.Server);
-            // </Trauma>
-            var serverTypes = serverAssemblies.SelectMany(n => n.GetTypes()).Select(t => t.Name).ToHashSet();
-            var clientTypes = clientAssemblies.SelectMany(n => n.GetTypes()).Select(t => t.Name).ToHashSet();
+            // BW start
+            await using var pair = await PoolManager.GetServerClient(
+                new PoolSettings { NoLoadTestPrototypes = true }, TestContext);
 
+            var client = new ValidationTypes(pair.Client);
+            var server = new ValidationTypes(pair.Server);
             var yamlErrors = new Dictionary<string, HashSet<ErrorNode>>();
 
-            // <Trauma> - do it in parallel bruh
             var serverTask = ValidateInstance(pair.Server);
             var clientTask = ValidateInstance(pair.Client);
             await Task.WhenAll(serverTask, clientTask);
-            await pair.CleanReturnAsync();
-            #pragma warning disable RA0004
-            var serverErrors = serverTask.Result;
-            var clientErrors = clientTask.Result;
-            #pragma warning restore RA0004
-            // </Trauma>
+            var serverErrors = await serverTask;
+            var clientErrors = await clientTask;
+            // BW end
 
             foreach (var (key, val) in serverErrors.YamlErrors)
             {
@@ -130,7 +146,7 @@ namespace Content.YAMLLinter
                 // Include any errors that relate to server-only types
                 foreach (var errorNode in val)
                 {
-                    if (errorNode is FieldNotFoundErrorNode fieldNotFoundNode && !clientTypes.Contains(fieldNotFoundNode.FieldType.Name))
+                    if (errorNode is FieldNotFoundErrorNode fieldNotFoundNode && !client.Recognizes(fieldNotFoundNode.FieldType, server)) // BW
                     {
                         newErrors.Add(errorNode);
                     }
@@ -149,7 +165,7 @@ namespace Content.YAMLLinter
                 foreach (var errorNode in val)
                 {
                     if (errorNode is FieldNotFoundErrorNode fieldNotFoundNode
-                        && !serverTypes.Contains(fieldNotFoundNode.FieldType.Name))
+                        && !server.Recognizes(fieldNotFoundNode.FieldType, client)) // BW
                     {
                         newErrors.Add(errorNode);
                     }
@@ -170,15 +186,23 @@ namespace Content.YAMLLinter
                 .Distinct()
                 .ToList();
 
+            await pair.CleanReturnAsync();
             return (yamlErrors, fieldErrors);
         }
 
-        // <Trauma> - removed GetClientServerAssemblies, moved this out of it
-        private static Assembly[] GetAssemblies(RobustIntegrationTest.IntegrationInstance instance)
+        private sealed class ValidationTypes(RobustIntegrationTest.IntegrationInstance instance) // BW
         {
-            var refl = instance.ResolveDependency<IReflectionManager>();
-            return refl.Assemblies.ToArray();
+            private readonly HashSet<Assembly> _assemblies = instance.ResolveDependency<IReflectionManager>().Assemblies.ToHashSet();
+            private readonly IComponentFactory _components = instance.ResolveDependency<IComponentFactory>();
+
+            public bool Recognizes(Type type, ValidationTypes source)
+            {
+                // The same component can be a different type on each side.
+                if (source._components.TryGetRegistration(type, out var registration))
+                    return _components.TryGetRegistration(registration.Name, out _);
+
+                return _assemblies.Contains(type.Assembly);
+            }
         }
-        // </Trauma>
     }
 }

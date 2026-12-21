@@ -1,13 +1,9 @@
-using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.Server.Atmos;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Reactions;
 using Content.Shared.Atmos;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
@@ -21,10 +17,9 @@ namespace Content.Benchmarks;
 [Virtual]
 [GcServer(true)]
 [MemoryDiagnoser]
-public class GasReactionBenchmark
+public class GasReactionBenchmark : GameBenchmark // BW
 {
     private const int Iterations = 1000;
-    private TestPair _pair = default!;
     private AtmosphereSystem _atmosphereSystem = default!;
 
     // Grid and tile for reactions that need a holder
@@ -50,13 +45,11 @@ public class GasReactionBenchmark
     [GlobalSetup]
     public async Task SetupAsync()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup();
-        _pair = await PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null));
-        var server = _pair.Server;
+        await StartGame();
+        var server = Pair.Server;
 
         // Create test map and grid
-        var mapData = await _pair.CreateTestMap();
+        var mapData = await Pair.CreateTestMap();
         _testGrid = mapData.Grid;
 
         await server.WaitPost(() =>
@@ -157,7 +150,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task PlasmaFireReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -170,7 +163,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task TritiumFireReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -183,7 +176,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task FrezonProductionReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -196,7 +189,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task FrezonCoolantReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -209,7 +202,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task AmmoniaOxygenReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -222,7 +215,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task N2ODecompositionReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -235,7 +228,7 @@ public class GasReactionBenchmark
     [Benchmark]
     public async Task WaterVaporReaction()
     {
-        await _pair.Server.WaitPost(() =>
+        await Pair.Server.WaitPost(() =>
         {
             for (var i = 0; i < Iterations; i++)
             {
@@ -243,12 +236,5 @@ public class GasReactionBenchmark
                 _waterVaporReaction.React(mixture, _testTile, _atmosphereSystem, 1f);
             }
         });
-    }
-
-    [GlobalCleanup]
-    public async Task CleanupAsync()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
     }
 }

@@ -46,22 +46,15 @@ public sealed class TileStackRecursionTest : GameTest
 
     private void Bfs(List<(ProtoId<ContentTileDefinition>, int)> nodes, List<(ProtoId<ContentTileDefinition>, ProtoId<ContentTileDefinition>)> edges, int depthLimit)
     {
-        var root = nodes[0];
-        var queue = new Queue<(ProtoId<ContentTileDefinition>, int)>();
-        queue.Enqueue(root);
-        while (queue.Count != 0)
+        // BW start
+        var adjacent = edges.ToLookup(edge => edge.Item1, edge => edge.Item2);
+        var current = new HashSet<ProtoId<ContentTileDefinition>> { nodes[0].Item1 };
+        for (var depth = 1; current.Count != 0; depth++)
         {
-            var u = queue.Dequeue();
-            //get a list of tiles that can be put on this tile
-            var adj = edges.Where(n => n.Item1 == u.Item1).Select(n => n.Item2);
-            var adjNodes = nodes.Where(n => adj.Contains(n.Item1)).ToList();
-            foreach (var node in adjNodes)
-            {
-                var adjNode = node;
-                adjNode.Item2 = u.Item2 + 1;
-                Assert.That(adjNode.Item2, Is.LessThanOrEqualTo(depthLimit)); //we can doomstack tiles on top of each other. Bad!
-                queue.Enqueue(adjNode);
-            }
+            current = current.SelectMany(tile => adjacent[tile]).ToHashSet();
+            if (current.Count != 0)
+                Assert.That(depth, Is.LessThanOrEqualTo(depthLimit)); //we can doomstack tiles on top of each other. Bad!
         }
+        // BW end
     }
 }

@@ -1,12 +1,8 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
-using Content.IntegrationTests;
-using Content.IntegrationTests.Pair;
 using Content.IntegrationTests.Tests.DeviceNetwork;
 using Content.Server.DeviceNetwork.Systems;
-using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -15,9 +11,8 @@ namespace Content.Benchmarks;
 
 [Virtual]
 [MemoryDiagnoser]
-public class DeviceNetworkingBenchmark
+public class DeviceNetworkingBenchmark : GameBenchmark // BW
 {
-    private TestPair _pair = default!;
     private DeviceNetworkTestSystem _deviceNetTestSystem = default!;
     private DeviceNetworkSystem _deviceNetworkSystem = default!;
     private EntityUid _sourceEntity;
@@ -55,10 +50,8 @@ public class DeviceNetworkingBenchmark
     [GlobalSetup]
     public async Task SetupAsync()
     {
-        ProgramShared.PathOffset = "../../../../";
-        PoolManager.Startup(typeof(DeviceNetworkingBenchmark).Assembly);
-        _pair = await PoolManager.GetServerClient(testContext: new ExternalTestContext("Benchmark", StreamWriter.Null));
-        var server = _pair.Server;
+        await StartGame(typeof(DeviceNetworkingBenchmark).Assembly, typeof(DeviceNetworkTestSystem).Assembly);
+        var server = Pair.Server;
 
         await server.WaitPost(() =>
         {
@@ -77,19 +70,12 @@ public class DeviceNetworkingBenchmark
         });
     }
 
-    [GlobalCleanup]
-    public async Task Cleanup()
-    {
-        await _pair.DisposeAsync();
-        PoolManager.Shutdown();
-    }
-
     [Benchmark(Baseline = true, Description = "Entity Events")]
     public async Task EventSentBaseline()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
 
-        _pair.Server.Post(() =>
+        Pair.Server.Post(() =>
         {
             foreach (var entity in _targetEntities)
             {
@@ -104,9 +90,9 @@ public class DeviceNetworkingBenchmark
     [Benchmark(Description = "Device Net Broadcast No Connection Checks")]
     public async Task DeviceNetworkBroadcastNoConnectionChecks()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
 
-        _pair.Server.Post(() =>
+        Pair.Server.Post(() =>
         {
             var payload = new TestPayload
             {
@@ -124,9 +110,9 @@ public class DeviceNetworkingBenchmark
     [Benchmark(Description = "Device Net Broadcast Wireless Connection Checks")]
     public async Task DeviceNetworkBroadcastWirelessConnectionChecks()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
 
-        _pair.Server.Post(() =>
+        Pair.Server.Post(() =>
         {
             var payload = new TestPayload
             {
@@ -144,9 +130,9 @@ public class DeviceNetworkingBenchmark
     [Benchmark(Description = "Device Net Broadcast No Connection Checks (Class payload)")]
     public async Task DeviceNetworkBroadcastNoConnectionChecksClass()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
 
-        _pair.Server.Post(() =>
+        Pair.Server.Post(() =>
         {
             var payload = new TestPayloadClass
             {
@@ -164,9 +150,9 @@ public class DeviceNetworkingBenchmark
     [Benchmark(Description = "Device Net Broadcast Wireless Connection Checks (Class payload)")]
     public async Task DeviceNetworkBroadcastWirelessConnectionChecksClass()
     {
-        var server = _pair.Server;
+        var server = Pair.Server;
 
-        _pair.Server.Post(() =>
+        Pair.Server.Post(() =>
         {
             var payload = new TestPayloadClass
             {

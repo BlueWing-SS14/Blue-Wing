@@ -66,7 +66,7 @@ public sealed partial class MobStateComponentsSystem : EntitySystem
     {
         if (args.FellAsleep)
             RemComp<AwakeMobComponent>(ent);
-        else // woke up while alive, must be awake
+        else if (!TerminatingOrDeleted(ent)) // BW: also raised on deletion
             EnsureComp<AwakeMobComponent>(ent);
     }
 

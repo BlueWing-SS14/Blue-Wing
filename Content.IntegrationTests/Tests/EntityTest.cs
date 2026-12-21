@@ -444,6 +444,7 @@ namespace Content.IntegrationTests.Tests
             int Count(IEntityManager ent) => ent.EntityCount - ent.Count<AudioComponent>();
             IEnumerable<EntityUid> Entities(IEntityManager entMan) => entMan.GetEntities().Where(e => !entMan.HasComponent<AudioComponent>(e));
 
+            // BW: the messages are lambdas since building the diffs is slow
             await Assert.MultipleAsync(async () =>
             {
                 foreach (var protoId in protoIds)
@@ -465,9 +466,9 @@ namespace Content.IntegrationTests.Tests
                     {
                         await CleanupTransientEntities(pair, serverEntities);
 
-                        Assert.That(Count(server.EntMan), Is.EqualTo(count), $"Server prototype {protoId} failed on deleting itself\n" +
+                        Assert.That(Count(server.EntMan), Is.EqualTo(count), () => $"Server prototype {protoId} failed on deleting itself\n" +
                             BuildDiffString(serverEntities, Entities(server.EntMan), server.EntMan));
-                        Assert.That(Count(client.EntMan), Is.EqualTo(clientCount), $"Client prototype {protoId} failed on deleting itself\n" +
+                        Assert.That(Count(client.EntMan), Is.EqualTo(clientCount), () => $"Client prototype {protoId} failed on deleting itself\n" +
                             $"Expected {clientCount} and found {client.EntMan.EntityCount}.\n" +
                             $"Server count was {count}.\n" +
                             BuildDiffString(clientEntities, Entities(client.EntMan), client.EntMan));
@@ -475,9 +476,9 @@ namespace Content.IntegrationTests.Tests
                     }
 
                     // Check that the number of entities has increased.
-                    Assert.That(Count(server.EntMan), Is.GreaterThan(count), $"Server prototype {protoId} failed on spawning as entity count didn't increase\n" +
+                    Assert.That(Count(server.EntMan), Is.GreaterThan(count), () => $"Server prototype {protoId} failed on spawning as entity count didn't increase\n" +
                         BuildDiffString(serverEntities, Entities(server.EntMan), server.EntMan));
-                    Assert.That(Count(client.EntMan), Is.GreaterThan(clientCount), $"Client prototype {protoId} failed on spawning as entity count didn't increase\n" +
+                    Assert.That(Count(client.EntMan), Is.GreaterThan(clientCount), () => $"Client prototype {protoId} failed on spawning as entity count didn't increase\n" +
                         $"Expected at least {clientCount} and found {client.EntMan.EntityCount}. " +
                         $"Server count was {count}.\n" +
                         BuildDiffString(clientEntities, Entities(client.EntMan), client.EntMan));
@@ -487,9 +488,9 @@ namespace Content.IntegrationTests.Tests
                     await CleanupTransientEntities(pair, serverEntities);
 
                     // Check that the number of entities has gone back to the original value.
-                    Assert.That(Count(server.EntMan), Is.EqualTo(count), $"Server prototype {protoId} failed on deletion: count didn't reset properly\n" +
+                    Assert.That(Count(server.EntMan), Is.EqualTo(count), () => $"Server prototype {protoId} failed on deletion: count didn't reset properly\n" +
                         BuildDiffString(serverEntities, Entities(server.EntMan), server.EntMan));
-                    Assert.That(Count(client.EntMan), Is.EqualTo(clientCount), $"Client prototype {protoId} failed on deletion: count didn't reset properly:\n" +
+                    Assert.That(Count(client.EntMan), Is.EqualTo(clientCount), () => $"Client prototype {protoId} failed on deletion: count didn't reset properly:\n" +
                         $"Expected {clientCount} and found {Count(client.EntMan)}.\n" +
                         $"Server count was {count}.\n" +
                         BuildDiffString(clientEntities, Entities(client.EntMan), client.EntMan));
@@ -506,9 +507,9 @@ namespace Content.IntegrationTests.Tests
         private static async Task CleanupTransientEntities(Pair.TestPair pair, HashSet<EntityUid> baselineEntities)
         {
             var server = pair.Server;
+            var toRemove = new List<EntityUid>(); // BW
             await server.WaitPost(() =>
             {
-                var toRemove = new List<EntityUid>();
                 var query = server.EntMan.AllEntityQueryEnumerator<TimedDespawnComponent>();
                 while (query.MoveNext(out var uid, out _))
                 {
@@ -521,7 +522,9 @@ namespace Content.IntegrationTests.Tests
                     server.EntMan.DeleteEntity(uid);
                 }
             });
-            await pair.RunTicksSync(3);
+
+            if (toRemove.Count > 0) // BW
+                await pair.RunTicksSync(3);
         }
 
         private static string BuildDiffString(IEnumerable<EntityUid> oldEnts, IEnumerable<EntityUid> newEnts, IEntityManager entMan)

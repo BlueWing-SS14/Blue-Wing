@@ -6,23 +6,21 @@ namespace Content.IntegrationTests.Tests.Labels;
 
 public sealed class LabelPrototypeTest : GameTest
 {
-    private static string[] _entitiesWithLabel = GameDataScrounger.EntitiesWithComponent("Label");
-
-    // TODO: inline this slop bruh
     [Test]
     [TestOf(typeof(LabelComponent))]
-    [TestCaseSource(nameof(_entitiesWithLabel))]
+    [RunOnSide(Side.Server)]
     [Description("Ensures entity prototypes do not set LabelComponent.CurrentLabel directly.")]
-    public async Task CurrentLabelNotSetInPrototype(string protoKey)
+    public void CurrentLabelNotSetInPrototype() // BW
     {
-        var pair = Pair;
-        var server = pair.Server;
-        var protoMan = server.ProtoMan;
-
-        var proto = protoMan.Index(protoKey);
-        var comp = (LabelComponent)proto.Components["Label"].Component;
-
-        Assert.That(comp.CurrentLabel, Is.Null.Or.Empty,
-            $"Prototype {proto.ID} sets LabelComponent.CurrentLabel directly. Use LabelComponent.LocalizedLabel instead.");
+        var labels = GameDataScrounger.EntitiesWithComponent("Label");
+        Assert.That(labels, Is.Not.Empty);
+        using var scope = Assert.EnterMultipleScope();
+        foreach (var id in labels)
+        {
+            var proto = SProtoMan.Index(id);
+            var comp = (LabelComponent)proto.Components["Label"].Component;
+            Assert.That(comp.CurrentLabel, Is.Null.Or.Empty,
+                $"Prototype {id} sets LabelComponent.CurrentLabel directly. Use LabelComponent.LocalizedLabel instead.");
+        }
     }
 }

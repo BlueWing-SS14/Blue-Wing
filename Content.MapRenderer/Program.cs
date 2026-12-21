@@ -11,6 +11,7 @@ using Content.Shared.Maps;
 using Robust.Shared.Prototypes;
 using Robust.UnitTesting.Pool;
 using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.Formats.Webp;
 
 namespace Content.MapRenderer
@@ -28,7 +29,19 @@ namespace Content.MapRenderer
 
             var testContext = new ExternalTestContext("Content.MapRenderer", Console.Out);
 
-            PoolManager.Startup();
+            PoolManager.StartupForTools(); // BW
+            try
+            {
+                await SelectAndRenderMaps(arguments, testContext);
+            }
+            finally
+            {
+                PoolManager.Shutdown();
+            }
+        }
+
+        private static async Task SelectAndRenderMaps(CommandLineArguments arguments, ExternalTestContext testContext) // BW
+        {
             if (arguments.Maps.Count == 0)
             {
                 Console.WriteLine("Didn't specify any maps to paint! Loading the map list...");
@@ -41,6 +54,7 @@ namespace Content.MapRenderer
                     .Select(map => map.ID)
                     .ToArray();
 
+                await pair.CleanReturnAsync();
                 Array.Sort(mapIds);
 
                 Console.WriteLine("Map List");
@@ -164,9 +178,11 @@ namespace Content.MapRenderer
                         }
 
                         await Console.Error.WriteLineAsync($"Found no map prototype for file '{toFind}'!");
+                        Environment.ExitCode = 1;
 
                         found: ;
                     }
+                    await pair.CleanReturnAsync();
                 }
             }
             else
@@ -178,7 +194,6 @@ namespace Content.MapRenderer
             }
 
             await Run(arguments, maps, testContext);
-            PoolManager.Shutdown();
         }
 
         private static async Task Run(
@@ -195,81 +210,94 @@ namespace Content.MapRenderer
             {
                 Console.WriteLine($"Painting map {map}");
 
-                await using var painter = new MapPainter(map, testContext);
-                await painter.Initialize();
-                await painter.SetupView(showMarkers: arguments.ShowMarkers);
-
-                var mapViewerData = await painter.GenerateMapViewerData(parallaxOutput);
-
-                var mapShort = map.ShortName;
-                var directory = Path.Combine(arguments.OutputPath, mapShort);
-
-                mapNames.Add(mapShort);
-
-                var i = 0;
+                // BW start: one broken map doesn't stop the others
                 try
                 {
-                    await foreach (var renderedGrid in painter.Paint())
-                    {
-                        var grid = renderedGrid.Image;
-                        Directory.CreateDirectory(directory);
-
-                        var savePath = $"{directory}{Path.DirectorySeparatorChar}{mapShort}-{i}.{arguments.Format}";
-
-                        Console.WriteLine($"Writing grid of size {grid.Width}x{grid.Height} to {savePath}");
-
-                        switch (arguments.Format)
-                        {
-                            case OutputFormat.webp:
-                                var encoder = new WebpEncoder
-                                {
-                                    Method = WebpEncodingMethod.BestQuality,
-                                    FileFormat = WebpFileFormatType.Lossless,
-                                    TransparentColorMode = WebpTransparentColorMode.Preserve
-                                };
-
-                                await grid.SaveAsync(savePath, encoder);
-                                break;
-
-                            default:
-                            case OutputFormat.png:
-                                await grid.SaveAsPngAsync(savePath);
-                                break;
-                        }
-
-                        grid.Dispose();
-
-                        mapViewerData.Grids.Add(new GridLayer(renderedGrid, Path.Combine(mapShort, Path.GetFileName(savePath))));
-                        i++;
-                    }
+                    await RenderMap(arguments, map, parallaxOutput, testContext);
+                    mapNames.Add(map.ShortName);
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine($"Painting map {map} failed due to an internal exception:");
                     Console.WriteLine(ex);
-                    continue;
-                }
-
-                if (arguments.ExportViewerJson)
-                {
-                    var json = JsonSerializer.Serialize(mapViewerData);
-                    await File.WriteAllTextAsync(Path.Combine(directory, "map.json"), json);
-                }
-
-                try
-                {
-                    await painter.CleanReturnAsync();
-                }
-                catch (Exception e)
-                {
-                    Console.WriteLine($"Exception while shutting down painter: {e}");
+                    Environment.ExitCode = 1;
                 }
             }
 
-            var mapNamesString = $"[{string.Join(',', mapNames.Select(s => $"\"{s}\""))}]";
-            Console.WriteLine($@"::set-output name=map_names::{mapNamesString}");
-            Console.WriteLine($"Processed {arguments.Maps.Count} maps.");
-            Console.WriteLine($"It's now safe to manually exit the process (automatic exit in a few moments...)");
+            var output = Environment.GetEnvironmentVariable("GITHUB_OUTPUT");
+            if (!string.IsNullOrEmpty(output))
+                await File.AppendAllTextAsync(output, $"map_names={JsonSerializer.Serialize(mapNames)}{Environment.NewLine}");
+            Console.WriteLine($"Processed {mapNames.Count} of {toRender.Count} maps.");
+            // BW end
+        }
+
+        private static async Task RenderMap( // BW
+            CommandLineArguments arguments,
+            RenderMap map,
+            ParallaxOutput? parallaxOutput,
+            ExternalTestContext testContext)
+        {
+            await using var painter = new MapPainter(map, testContext);
+            await painter.Initialize();
+            await painter.SetupView(showMarkers: arguments.ShowMarkers);
+
+            var mapViewerData = await painter.GenerateMapViewerData(parallaxOutput);
+
+            var mapShort = map.ShortName;
+            var directory = Path.Combine(arguments.OutputPath, mapShort);
+
+            var i = 0;
+            await foreach (var renderedGrid in painter.Paint())
+            {
+                var grid = renderedGrid.Image;
+                Directory.CreateDirectory(directory);
+
+                var savePath = $"{directory}{Path.DirectorySeparatorChar}{mapShort}-{i}.{arguments.Format}";
+
+                Console.WriteLine($"Writing grid of size {grid.Width}x{grid.Height} to {savePath}");
+
+                switch (arguments.Format)
+                {
+                    case OutputFormat.webp:
+                        var encoder = new WebpEncoder
+                        {
+                            Method = arguments.Fast ? WebpEncodingMethod.Fastest : WebpEncodingMethod.BestQuality,
+                            FileFormat = WebpFileFormatType.Lossless,
+                            TransparentColorMode = WebpTransparentColorMode.Preserve
+                        };
+
+                        await grid.SaveAsync(savePath, encoder);
+                        break;
+
+                    default:
+                    case OutputFormat.png:
+                        if (arguments.Fast)
+                            await grid.SaveAsPngAsync(savePath, new PngEncoder { CompressionLevel = PngCompressionLevel.BestSpeed });
+                        else
+                            await grid.SaveAsPngAsync(savePath);
+                        break;
+                }
+
+                mapViewerData.Grids.Add(new GridLayer(renderedGrid, Path.Combine(mapShort, Path.GetFileName(savePath))));
+                i++;
+            }
+
+            if (arguments.ExportViewerJson)
+            {
+                var json = JsonSerializer.Serialize(mapViewerData);
+                await File.WriteAllTextAsync(Path.Combine(directory, "map.json"), json);
+            }
+
+            try
+            {
+                await painter.CleanReturnAsync();
+            }
+            catch (Exception ex)
+            {
+                // The images are already saved, but something logged an error.
+                Console.WriteLine($"Map {map} was painted with errors: {ex}");
+                Environment.ExitCode = 1;
+            }
         }
     }
 }
