@@ -83,6 +83,14 @@ public static partial class PoolManager
     public static void Startup(params Assembly[] extra)
         => Instance.Startup(extra);
 
+    // BW start
+    /// <summary>
+    /// Same as <see cref="Startup"/>, but without the systems and prototypes of the integration tests.
+    /// </summary>
+    public static void StartupForTools(params Assembly[] extra)
+        => Instance.StartupForTools(extra);
+    // BW end
+
     public static void Shutdown() => Instance.Shutdown();
     public static string DeathReport() => Instance.DeathReport();
 }
@@ -99,6 +107,9 @@ public sealed class ContentPoolManager : PoolManager<TestPair>
     }
 
     public override void Startup(params Assembly[] extraAssemblies)
+        => StartupForTools([.. extraAssemblies, PoolManager.CurrentAssembly]); // BW
+
+    public void StartupForTools(Assembly[] extraAssemblies) // BW
     {
         DefaultCvars.AddRange(PoolManager.TestCvars);
 
@@ -106,7 +117,6 @@ public sealed class ContentPoolManager : PoolManager<TestPair>
         PoolManager.DiscoverModules();
         var shared = new List<Assembly>(extraAssemblies);
         shared.AddRange(PoolManager.Shared);
-        shared.Add(PoolManager.CurrentAssembly);
 
         base.Startup(PoolManager.Client.ToArray(),
             PoolManager.Server.ToArray(),

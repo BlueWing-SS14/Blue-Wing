@@ -94,6 +94,8 @@ namespace Content.IntegrationTests.Tests
                         Assert.That(mapSystem.GetTileRef(gridUid, mapGrid, new Vector2i(0, 0)).Tile, Is.EqualTo(new Tile(typeId: 2, flags: 1, variant: 254)));
                     });
                 }
+
+                mapSystem.DeleteMap(newMap); // BW
             });
         }
     }

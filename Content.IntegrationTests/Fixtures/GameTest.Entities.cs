@@ -20,6 +20,9 @@ public abstract partial class GameTest
 
     private async Task CleanUpEntities()
     {
+        if (_serverEntitiesToClean.Count == 0 && _clientEntitiesToClean.Count == 0) // BW
+            return;
+
         await Task.WhenAll(
             Server.WaitAssertion(() =>
             {

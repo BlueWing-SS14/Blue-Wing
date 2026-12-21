@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
+using Content.Trauma.Shared.Entry;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Utility;
@@ -29,9 +30,8 @@ namespace Content.IntegrationTests.Utility;
 ///     public static readonly string[] Maps = GameDataScrounger.PrototypesOfKind&lt;GameMapPrototype&gt;();
 /// </code>
 /// </example>
-public static partial class GameDataScrounger
+public static partial class GameDataScrounger // BW: rewritten to apply partial prototypes
 {
-
     /// <summary>
     /// <para>
     ///     YAML Linter, for Reasons, depends on the entirety of the test suite.
@@ -60,17 +60,31 @@ public static partial class GameDataScrounger
     private static Dictionary<string, List<string>>? _entitiesWithComponentIndex = null;
 
     /// <summary>
-    ///     Entity proto to metadata index.
+    ///     A prototype after all of its partials were applied.
     /// </summary>
-    private static Dictionary<string, EntityMetadata>? _entitiesMetaIndex = null;
-
-    private sealed class EntityMetadata
+    private sealed class PrototypeMetadata(string kind, string id)
     {
-        public required string Id;
-        public required HashSet<string> Components;
-        public required List<string> Parents;
-        public required bool Abstract;
+        public readonly string Kind = kind;
+        public readonly string Id = id;
+        public readonly HashSet<string> Components = new();
+        public readonly List<string> Parents = new();
+        public bool ParentsAreSequence;
+        public bool Abstract;
     }
+
+    /// <summary>
+    ///     A prototype as written in one file. Partials only contain what they change.
+    /// </summary>
+    private sealed record PrototypeEntry(
+        string Kind,
+        string Id,
+        bool? Abstract,
+        ListChange? Parents,
+        ListChange? Components);
+
+    /// <param name="Clear">Discard what was there before.</param>
+    /// <param name="IsSequence">False for a single scalar, like <c>parent: BaseItem</c>.</param>
+    private sealed record ListChange(bool Clear, bool IsSequence, List<(string Value, bool Remove)> Items);
 
     /// <summary>
     ///     Lock used to synchronize access to the prototype index.
@@ -95,7 +109,7 @@ public static partial class GameDataScrounger
     public static string[] PrototypesOfKind(string kind)
     {
         if (NoScrounging)
-            return Array.Empty<string>();
+            return [];
 
         lock (DataLock)
         {
@@ -117,117 +131,140 @@ public static partial class GameDataScrounger
     public static string[] EntitiesWithComponent(string componentId)
     {
         if (NoScrounging)
-            return Array.Empty<string>();
+            return [];
 
         lock (DataLock)
         {
-            if (_entitiesWithComponentIndex is { } index)
-            {
-                return index[componentId].ToArray();
-            }
-            else
-            {
-                // <Trauma> - catch exceptions so they dont just get dropped
-                try
-                {
-                    Scrounge();
-                    return _entitiesWithComponentIndex[componentId].ToArray();
-                }
-                catch (Exception e)
-                {
-                    Logger.ErrorS("scrounger", $"Caught error while scrounging prototypes: {e}");
-                    return [];
-                }
-                // </Trauma>
-            }
+            Scrounge();
+            return _entitiesWithComponentIndex[componentId].ToArray();
         }
     }
 
-    /// <summary>
-    ///     Ensures that the internal indices are initialized and not null.
-    ///     This will not do anything if they're initialized, and will initialize them to be empty if
-    ///     <see cref="NoScrounging"/> is set.
-    /// </summary>
     [MemberNotNull(nameof(_prototypeIndex))]
     [MemberNotNull(nameof(_entitiesWithComponentIndex))]
-    [MemberNotNull(nameof(_entitiesMetaIndex))]
     private static void Scrounge()
     {
-        if (_prototypeIndex is not null && _entitiesWithComponentIndex is not null && _entitiesMetaIndex is not null)
-            return;
-
-        // Initialize regardless of if we actually fill them out.
-        // As we promise they will not be null, and various methods rely on this even if they're mpty.
-        _prototypeIndex = new();
-        _entitiesWithComponentIndex = new();
-        _entitiesMetaIndex = new();
-
-        if (NoScrounging)
+        if (_prototypeIndex != null && _entitiesWithComponentIndex != null)
             return;
 
         var resDir = ContentResources();
-        Assert.That(Directory.Exists($"{resDir}/Prototypes"));
-
         var ignoreList = GetIgnoredPrototypes(resDir);
+        var partialDirs = EntryPoint.PartialDirectories
+            .Select(dir => Path.GetFullPath($"{resDir}{dir}") + Path.DirectorySeparatorChar)
+            .ToArray();
 
-        // Start with our root directory. We use this as a stack of directories to traverse.
-        var explorationStack = new List<string>() { $"{resDir}/Prototypes" };
+        // The engine applies partials last, by directory and then by path.
+        // Sorted to keep the test order stable.
+        var files = Directory.EnumerateFiles($"{resDir}/Prototypes", "*.yml", SearchOption.AllDirectories)
+            .Select(file => Path.GetFullPath(file))
+            .Select(file => (Path: file, PartialIndex: Array.FindIndex(partialDirs, dir => file.StartsWith(dir, StringComparison.Ordinal))))
+            .OrderBy(file => file.PartialIndex)
+            .ThenBy(file => file.Path, StringComparer.Ordinal)
+            .ToArray();
 
-        while (explorationStack.Count > 0)
+        var parsed = files
+            .AsParallel()
+            .AsOrdered()
+            .Select(file => (
+                IsPartial: file.PartialIndex >= 0,
+                Entries: ReadPrototypes(file.Path,
+                    ignoreList.Contains(file.Path) || ignoreList.Contains(Path.GetDirectoryName(file.Path)!)).ToArray()));
+
+        var prototypes = new Dictionary<(string Kind, string Id), PrototypeMetadata>();
+        foreach (var (isPartial, entries) in parsed)
         {
-            // Take a directory off the stack.
-            var dir = explorationStack.Pop();
-
-            var ignoredDir = ignoreList.Contains(Path.GetFullPath(dir));
-
-            explorationStack.AddRange(Directory.EnumerateDirectories(dir));
-
-            foreach (var file in Directory.EnumerateFiles(dir, "*.yml"))
+            foreach (var entry in entries)
             {
-                var ignored = ignoredDir || ignoreList.Contains(Path.GetFullPath(file));
-
-                foreach (var (kind, id) in IndexPrototypesIn(file, ignored))
+                var key = (entry.Kind, entry.Id);
+                if (isPartial)
                 {
-                    // alternate universe where .net has rust's Entry api.
-                    if (!_prototypeIndex.TryGetValue(kind, out var list))
-                    {
-                        _prototypeIndex[kind] = new();
-                        list = _prototypeIndex[kind];
-                    }
-
-                    list.Add(id);
+                    // Not found if it modifies a generated prototype.
+                    if (prototypes.TryGetValue(key, out var original))
+                        Apply(original, entry);
+                    continue;
                 }
+
+                var prototype = new PrototypeMetadata(entry.Kind, entry.Id);
+                Apply(prototype, entry);
+                prototypes[key] = prototype;
             }
         }
 
-        PushInheritanceAndIndex();
+        var byKind = new Dictionary<string, List<string>>();
+        var entities = new Dictionary<string, PrototypeMetadata>();
+        foreach (var prototype in prototypes.Values)
+        {
+            if (!prototype.Abstract)
+                byKind.GetOrNew(prototype.Kind).Add(prototype.Id);
+
+            if (prototype.Kind == EntityKind)
+                entities.Add(prototype.Id, prototype);
+        }
+
+        _entitiesWithComponentIndex = PushInheritanceAndIndex(entities);
+        _prototypeIndex = byKind;
     }
 
+    /// <summary>
+    ///     Merges prototypes like PrototypeManager.CombineMapNode and CombineSeqNode do.
+    /// </summary>
+    private static void Apply(PrototypeMetadata prototype, PrototypeEntry entry)
+    {
+        prototype.Abstract = entry.Abstract ?? prototype.Abstract;
+
+        if (entry.Components is { } components)
+        {
+            if (components.Clear)
+                prototype.Components.Clear();
+
+            foreach (var (component, remove) in components.Items)
+            {
+                if (remove)
+                    prototype.Components.Remove(component);
+                else
+                    prototype.Components.Add(component);
+            }
+        }
+
+        if (entry.Parents is not { } parents)
+            return;
+
+        // Only a scalar replacing another scalar isn't combined.
+        if (parents.Clear || !parents.IsSequence && !prototype.ParentsAreSequence)
+            prototype.Parents.Clear();
+
+        prototype.ParentsAreSequence |= parents.IsSequence;
+        foreach (var (parent, remove) in parents.Items)
+        {
+            if (remove)
+                prototype.Parents.Remove(parent);
+            else
+                prototype.Parents.Add(parent);
+        }
+    }
+
+    private const string EntityKind = "entity";
+    private const string RemoveTag = "!Remove";
+    private const string ClearTag = "!Clear";
     private static readonly YamlScalarNode IdNode = new("id");
     private static readonly YamlScalarNode TypeNode = new("type");
 
-    /// <summary>
-    ///     Indexes all prototypes in a folder, adding them to <see cref="_entitiesMetaIndex"/> as necessary and
-    ///     yielding all (type, id) pairs.
-    /// </summary>
-    /// <param name="file">The file to index.</param>
-    /// <param name="ignored">Whether or not the file is ignored. This treats the entire file as abstract.</param>
-    /// <returns>An enumerator of all prototypes in the file, regardless of kind.</returns>
-    private static IEnumerable<(string type, string id)> IndexPrototypesIn(string file, bool ignored = false)
+    private static IEnumerable<PrototypeEntry> ReadPrototypes(string file, bool ignored)
     {
+        using var reader = File.OpenText(file);
         var stream = new YamlStream();
 
-        stream.Load(File.OpenText(file));
+        stream.Load(reader);
 
         foreach (var document in stream)
         {
-            Assert.That(document.RootNode, Is.AssignableTo<YamlSequenceNode>());
-            var node = (YamlSequenceNode)document.RootNode;
+            if (document.RootNode is not YamlSequenceNode node)
+                throw new InvalidDataException($"Expected a prototype list in {file}.");
 
             foreach (var entry in node.Children)
             {
-                Assert.That(entry, Is.AssignableTo<YamlMappingNode>());
-                var entryMapping = (YamlMappingNode)entry;
+                if (entry is not YamlMappingNode entryMapping)
+                    throw new InvalidDataException($"Expected a prototype mapping in {file} at {entry.Start}.");
 
                 var id = entryMapping[IdNode];
 
@@ -235,94 +272,83 @@ public static partial class GameDataScrounger
                 if (id is YamlMappingNode)
                     continue;
 
-                var type = entryMapping[TypeNode];
-                var @abstract = ignored;
-                if (entryMapping.TryGetNode("abstract", out YamlScalarNode? abstractNode))
-                {
-                    // TODO: This technically will exclude prototypes that use the abstract field for their own stuff,
-                    //       and not for parenting. However no such prototype exists in the game as of writing and solving
-                    //       this is mildly nontrivial.
+                var kind = ((YamlScalarNode) entryMapping[TypeNode]).Value!;
 
-                    // We use exact equality to match what serialization does.
-                    if (abstractNode.Value == "true")
-                        @abstract = true;
+                // TODO: This technically will exclude prototypes that use the abstract field for their own stuff,
+                //       and not for parenting. However no such prototype exists in the game as of writing and solving
+                //       this is mildly nontrivial.
+                // We use exact equality to match what serialization does.
+                bool? isAbstract = null;
+                if (ignored)
+                    isAbstract = true;
+                else if (entryMapping.TryGetNode("abstract", out YamlScalarNode? abstractNode))
+                    isAbstract = abstractNode.Value == "true";
+
+                ListChange? parents = null;
+                ListChange? components = null;
+                if (kind == EntityKind)
+                {
+                    if (entryMapping.TryGetNode("parent", out var parentNode))
+                        parents = ReadList(parentNode, ReadScalar);
+                    if (entryMapping.TryGetNode("components", out var componentsNode))
+                        components = ReadList(componentsNode, ReadComponent);
                 }
 
-                if (!@abstract)
-                    yield return (((YamlScalarNode)type).Value!, ((YamlScalarNode)id).Value!);
-
-                // If we're an entity prototype..
-                if (type is not YamlScalarNode { Value: "entity" })
-                    continue;
-
-                // then do some metadata indexing that's feasible w/o serializationmanager.
-
-                entryMapping.TryGetNode("components", out YamlSequenceNode? components);
-
-                var parents = new List<string>();
-
-                if (entryMapping.TryGetNode("parent", out var parentNode))
-                {
-                    switch (parentNode)
-                    {
-                        case YamlScalarNode scalar:
-                        {
-                            parents.Add(scalar.Value!);
-                            break;
-                        }
-                        case YamlSequenceNode seq:
-                        {
-                            parents.AddRange(seq.Children.Select(x => x.AsString()));
-                            break;
-                        }
-                    }
-                }
-
-
-                // Assemble metadata for this entity prototype w/o needing serializationmanager.
-                var entity = new EntityMetadata()
-                {
-                    Abstract = @abstract,
-                    // <Trauma> - check if type exists first
-                    Components = components?.Children
-                        .Where(x => x is YamlMappingNode map && map.Children.ContainsKey("type"))
-                        .Select(x => x["type"].ToString()).ToHashSet() ?? new(),
-                    // </Trauma>
-                    Parents = parents,
-                    Id = id.AsString(),
-                };
-
-                _entitiesMetaIndex![id.AsString()] = entity;
+                yield return new PrototypeEntry(kind, ((YamlScalarNode) id).Value!, isAbstract, parents, components);
             }
         }
     }
 
-    /// <summary>
-    ///     Iterates through <see cref="_entitiesMetaIndex"/>, filling out <see cref="_entitiesWithComponentIndex"/>
-    ///     as it works and ensuring all inheritance-provided components are found.
-    /// </summary>
-    private static void PushInheritanceAndIndex()
+    private static ListChange ReadList(YamlNode node, Func<YamlNode, (string Value, bool Remove)?> read)
     {
+        var sequence = node as YamlSequenceNode;
+        var items = new List<(string Value, bool Remove)>();
+        foreach (var child in sequence?.Children ?? [node])
+        {
+            if (read(child) is { } item)
+                items.Add(item);
+        }
+
+        return new ListChange(HasTag(node, ClearTag), sequence != null, items);
+    }
+
+    private static (string Value, bool Remove)? ReadScalar(YamlNode node)
+        => node is YamlScalarNode { Value: { Length: > 0 } value } ? (value, HasTag(node, RemoveTag)) : null;
+
+    private static (string Value, bool Remove)? ReadComponent(YamlNode node)
+    {
+        if (node is not YamlMappingNode mapping)
+            return null;
+
+        // Either "- !Remove type: Foo" or "- type: !Remove Foo". Tagged keys can't be looked up.
+        foreach (var (key, value) in mapping.Children)
+        {
+            if (key is YamlScalarNode { Value: "type" } && value is YamlScalarNode { Value: { } type })
+                return (type, HasTag(key, RemoveTag) || HasTag(value, RemoveTag));
+        }
+
+        return null;
+    }
+
+    private static bool HasTag(YamlNode node, string tag)
+        => !node.Tag.IsEmpty && string.Equals(node.Tag.Value, tag, StringComparison.OrdinalIgnoreCase);
+
+    private static Dictionary<string, List<string>> PushInheritanceAndIndex(Dictionary<string, PrototypeMetadata> entities)
+    {
+        var index = new Dictionary<string, List<string>>();
         var visitedEntities = new HashSet<string>();
 
-        foreach (var entity in _entitiesMetaIndex!.Values)
+        foreach (var entity in entities.Values)
         {
-            VisitEntity(entity, visitedEntities);
-
+            VisitEntity(entity, visitedEntities, entities);
             if (entity.Abstract)
-                continue; // We don't index abstract entities here.
+                continue;
 
             foreach (var component in entity.Components)
-            {
-                if (!_entitiesWithComponentIndex!.TryGetValue(component, out var list))
-                {
-                    list = new();
-                    _entitiesWithComponentIndex[component] = list;
-                }
-
-                list.Add(entity.Id);
-            }
+                index.GetOrNew(component).Add(entity.Id);
         }
+
+        return index;
     }
 
     /// <summary>
@@ -330,7 +356,10 @@ public static partial class GameDataScrounger
     /// </summary>
     /// <param name="entity">The entity to 'visit' and gather metadata on.</param>
     /// <param name="visitedEntities">The set of all visited entities.</param>
-    private static void VisitEntity(EntityMetadata entity, in HashSet<string> visitedEntities)
+    /// <param name="entities">Metadata for resolving parent prototypes.</param>
+    private static void VisitEntity(PrototypeMetadata entity,
+        HashSet<string> visitedEntities,
+        Dictionary<string, PrototypeMetadata> entities)
     {
         // Return if we've visited already.
         if (!visitedEntities.Add(entity.Id))
@@ -339,10 +368,10 @@ public static partial class GameDataScrounger
         foreach (var parent in entity.Parents)
         {
             // <Trauma> - skip generated prototypes instead of throwing and breaking the whole thing
-            if (!_entitiesMetaIndex!.TryGetValue(parent, out var parentMeta))
+            if (!entities.TryGetValue(parent, out var parentMeta))
                 continue;
             // </Trauma>
-            VisitEntity(parentMeta, visitedEntities);
+            VisitEntity(parentMeta, visitedEntities, entities);
 
             entity.Components.UnionWith(parentMeta.Components);
         }
@@ -367,7 +396,8 @@ public static partial class GameDataScrounger
         {
             var stream = new YamlStream();
 
-            stream.Load(File.OpenText(path));
+            using var reader = File.OpenText(path);
+            stream.Load(reader);
 
             foreach (var document in stream)
             {

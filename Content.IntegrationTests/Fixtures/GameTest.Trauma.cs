@@ -12,10 +12,10 @@ public abstract partial class GameTest
         => SEntMan.GetEntity(ent);
 
     protected EntityUid SSpawn([ForbidLiteral] EntProtoId id, EntityCoordinates coords)
-        => SEntMan.SpawnAtPosition(id, coords);
+        => SSpawnAtPosition(id, coords); // BW
 
     protected EntityUid CSpawn([ForbidLiteral] EntProtoId id, EntityCoordinates coords)
-        => CEntMan.SpawnAtPosition(id, coords);
+        => CSpawnAtPosition(id, coords); // BW
 
     protected void SDel(EntityUid? uid)
     {

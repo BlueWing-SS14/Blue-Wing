@@ -6,6 +6,17 @@ namespace Content.Trauma.Shared.Entry;
 
 public sealed partial class EntryPoint : GameShared
 {
+    // BW start
+    /// <summary>
+    /// Directories with prototypes that modify existing ones, in the order they are applied.
+    /// </summary>
+    public static readonly string[] PartialDirectories =
+    [
+        "/Prototypes/_Trauma/Partials",
+        "/Prototypes/_BW/Partials",
+    ];
+    // BW end
+
     [Dependency] private IPrototypeManager _proto = default!;
 
     public override void PreInit()
@@ -15,7 +26,9 @@ public sealed partial class EntryPoint : GameShared
 
     public override void Init()
     {
-        _proto.PartialDirectory(new("/Prototypes/_Trauma/Partials"), 1);
-        _proto.PartialDirectory(new("/Prototypes/_BW/Partials"), 2); // BW: load BW partial prototypes
+        for (var i = 0; i < PartialDirectories.Length; i++) // BW
+        {
+            _proto.PartialDirectory(new(PartialDirectories[i]), i + 1);
+        }
     }
 }

@@ -1,11 +1,9 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Utility;
-using YamlDotNet.RepresentationModel;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Shuttles.Components;
@@ -16,31 +14,25 @@ using Content.Shared.Roles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Spawners.Components;
 using Content.Shared.Station.Components;
-using Robust.Shared.Configuration;
-using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
-using Robust.Shared.IoC;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
-using Robust.Shared.Map.Events;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Sequence;
+using Robust.Shared.Serialization.Markdown.Value;
 using Robust.Shared.Utility;
+
 namespace Content.IntegrationTests.Tests
 {
     [TestFixture, Category("MapTests")] // Trauma - only run these in map tests job
     public sealed class PostMapInitTest : GameTest
     {
-        public override PoolSettings PoolSettings => new PoolSettings()
-        {
-            Connected = true,
-            Dirty = true,
-        };
+        public override PoolSettings PoolSettings => new(); // BW
 
-        private const bool SkipTestMaps = true;
-        private const string TestMapsPath = "/Test/"; // Trauma - remove Maps prefix, it no longer uses StartsWith
-        private static readonly ProtoId<EntityCategoryPrototype> DoNotMap = "DoNotMap"; // Trauma
+        // BW: these tests leave stations and other entities behind
+        private static PoolSettings ResetAfterLoad => new() { Dirty = true };
 
         private static readonly string[] NoSpawnMaps =
         {
@@ -102,14 +94,21 @@ namespace Content.IntegrationTests.Tests
             .ToArray();
 
         private static readonly string[] GameMaps = GameDataScrounger.PrototypesOfKind<GameMapPrototype>().Where(x => x != PoolManager.TestMap).ToArray();
-        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml");
-        private static readonly ResPath[] ShuttleMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps/Shuttles", "*.yml");
+        // BW start
+        private static readonly ResPath[] AllMapFiles = GameDataScrounger.FilesInDirectoryInVfs("/Maps", "*.yml")
+            .Where(path => !path.ToString().Contains("/Test/", StringComparison.Ordinal) || IsShuttle(path))
+            .ToArray();
+
+        private static bool IsShuttle(ResPath path) =>
+            path.ToString().StartsWith("/Maps/Shuttles/", StringComparison.Ordinal);
+        // BW end
 
         private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";
 
         /// <summary>
         /// Asserts that specific files have been saved as grids and not maps.
         /// </summary>
+        [PairConfig(nameof(ResetAfterLoad))]
         [Test, TestCaseSource(nameof(Grids))]
         [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.GridFill), false)]
         public async Task GridsLoadableTest(string mapFile)
@@ -120,7 +119,6 @@ namespace Content.IntegrationTests.Tests
             var entManager = server.ResolveDependency<IEntityManager>();
             var mapLoader = entManager.System<MapLoaderSystem>();
             var mapSystem = entManager.System<SharedMapSystem>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
             var path = new ResPath(mapFile);
 
             await server.WaitPost(() =>
@@ -139,117 +137,85 @@ namespace Content.IntegrationTests.Tests
             });
         }
 
+        // BW start
         /// <summary>
-        /// Asserts that shuttles are loadable and have been saved as grids and not maps.
+        /// Asserts that map files are saved before map init, have no DoNotMap entities and are loadable.
+        /// Shuttles must also be saved as grids and not maps.
         /// </summary>
-        [Test]
-        [TestCaseSource(nameof(ShuttleMapFiles))]
+        [Test, TestCaseSource(nameof(AllMapFiles))]
         [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.GridFill), false)]
-        public async Task ShuttlesLoadableTest(ResPath path)
+        [RunOnSide(Side.Server)]
+        public void MapFileTest(ResPath path)
         {
-            var pair = Pair;
-            var server = pair.Server;
+            var loader = Server.System<MapLoaderSystem>();
+            Assert.That(loader.TryReadFile(path, out var data), $"Failed to read {path}");
 
-            var entManager = server.ResolveDependency<IEntityManager>();
-            var mapLoader = entManager.System<MapLoaderSystem>();
-            var mapSystem = entManager.System<SharedMapSystem>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
+            // Loading modifies the data, so check it first.
+            CheckDoNotMap(path, data, SProtoMan);
+            Assert.That(IsPreInit(data), $"Map {path} was saved postmapinit");
 
-            await server.WaitPost(() =>
+            var shuttle = IsShuttle(path);
+            if (!shuttle && SProtoMan.EnumeratePrototypes<GameMapPrototype>().Any(p => p.MapPath == path))
+                return; // Loaded by GameMapsLoadableTest.
+
+            var mapSystem = Server.System<SharedMapSystem>();
+            var baseline = SEntMan.GetEntities().ToHashSet();
+            var options = new MapLoadOptions
             {
-                Assert.Multiple(() =>
-                {
-                    mapSystem.CreateMap(out var mapId);
-                    try
-                    {
-                        Assert.That(mapLoader.TryLoadGrid(mapId, path, out _),
-                            $"Failed to load shuttle {path}, was it saved as a map instead of a grid?");
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Failed to load shuttle {path}, was it saved as a map instead of a grid?",
-                            ex);
-                    }
-                    mapSystem.DeleteMap(mapId);
-                });
-            });
+                DeserializationOptions = { InitializeMaps = true, LogOrphanedGrids = false },
+            };
+            if (shuttle)
+            {
+                mapSystem.CreateMap(out var target);
+                options.MergeMap = target;
+                options.ExpectedCategory = FileCategory.Grid;
+            }
+
+            Assert.That(loader.TryLoadGeneric(data, path.ToString(), out var result, options), $"Failed to load {path}");
+            if (shuttle)
+                Assert.That(result.Grids, Has.Count.EqualTo(1), $"Expected one shuttle grid in {path}");
+
+            foreach (var map in result.Maps)
+                SEntMan.DeleteEntity(map);
+            if (options.MergeMap is { } mergeMap)
+                mapSystem.DeleteMap(mergeMap);
+
+            // Map init can also spawn entities outside of the map.
+            foreach (var uid in SEntMan.GetEntities().Where(uid => !baseline.Contains(uid)).ToArray())
+            {
+                if (SEntMan.EntityExists(uid))
+                    SEntMan.DeleteEntity(uid);
+            }
         }
 
-        [Test]
-        [TestCaseSource(nameof(AllMapFiles))]
-        public async Task NoSavedPostMapInitTest(ResPath map)
+        /// <summary>
+        /// Asserts that <see cref="IsPreInit"/> can tell whether a map was initialized before saving.
+        /// </summary>
+        [Test, RunOnSide(Side.Server)]
+        public void PreInitDetectionTest()
         {
-            var pair = Pair;
-            var server = pair.Server;
-
-            var resourceManager = server.ResolveDependency<IResourceManager>();
-            var protoManager = server.ResolveDependency<IPrototypeManager>();
-            var loader = server.System<MapLoaderSystem>();
-
-            var rootedPath = map.ToRootedPath();
-
-            var isV7Map = false;
-
-            // ReSharper disable once RedundantLogicalConditionalExpressionOperand
-            if (SkipTestMaps && rootedPath.ToString().Contains(TestMapsPath, StringComparison.Ordinal)) // Trauma - StartsWith -> Contains
+            var loader = Server.System<MapLoaderSystem>();
+            var mapSystem = Server.System<SharedMapSystem>();
+            var path = new ResPath($"{nameof(PreInitDetectionTest)}.yml");
+            mapSystem.CreateMap(out var id, runMapInit: false);
+            try
             {
-                return; // We just pass immediately.
-            }
+                SEntMan.Spawn(null, new MapCoordinates(0, 0, id));
+                Assert.That(loader.TrySaveMap(id, path));
+                Assert.That(loader.TryReadFile(path, out var before));
+                Assert.That(IsPreInit(before));
 
-            if (!resourceManager.TryContentFileRead(rootedPath, out var fileStream))
+                mapSystem.InitializeMap(id);
+                Assert.That(loader.TrySaveMap(id, path));
+                Assert.That(loader.TryReadFile(path, out var after));
+                Assert.That(IsPreInit(after), Is.False);
+            }
+            finally
             {
-                Assert.Fail($"Map not found: {rootedPath}");
+                mapSystem.DeleteMap(id);
             }
-
-            using var reader = new StreamReader(fileStream);
-            var yamlStream = new YamlStream();
-
-            yamlStream.Load(reader);
-
-            var root = yamlStream.Documents[0].RootNode;
-            var meta = root["meta"];
-            var version = meta["format"].AsInt();
-
-            // TODO MAP TESTS
-            // Move this to some separate test?
-            CheckDoNotMap(map, root, protoManager);
-
-            if (version >= 7)
-            {
-                isV7Map = true;
-            }
-            else
-            {
-                var postMapInit = meta["postmapinit"].AsBool();
-                Assert.That(postMapInit, Is.False, $"Map {map.Filename} was saved postmapinit");
-            }
-
-            var deps = server.ResolveDependency<IEntitySystemManager>().DependencyCollection;
-            var ev = new BeforeEntityReadEvent();
-            server.EntMan.EventBus.RaiseEvent(EventSource.Local, ev);
-
-            if (isV7Map)
-            {
-                Assert.That(IsPreInit(map, loader, deps, ev.RenamedPrototypes, ev.DeletedPrototypes));
-            }
-
-            // Check that the test actually does manage to catch post-init maps and isn't just blindly passing everything.
-            // To that end, create a new post-init map and try verify it.
-            var mapSys = server.System<SharedMapSystem>();
-            MapId id = default;
-            await server.WaitPost(() => mapSys.CreateMap(out id, runMapInit: false));
-            await server.WaitPost(() => server.EntMan.Spawn(null, new MapCoordinates(0, 0, id)));
-
-            // First check that a pre-init version passes
-            var path = new ResPath($"{nameof(NoSavedPostMapInitTest)}.yml");
-            Assert.That(loader.TrySaveMap(id, path));
-            Assert.That(IsPreInit(path, loader, deps, ev.RenamedPrototypes, ev.DeletedPrototypes));
-
-            // and the post-init version fails.
-            await server.WaitPost(() => mapSys.InitializeMap(id));
-            Assert.That(loader.TrySaveMap(id, path));
-            Assert.That(IsPreInit(path, loader, deps, ev.RenamedPrototypes, ev.DeletedPrototypes), Is.False);
         }
+        // BW end
 
         private bool IsWhitelistedForMap(EntProtoId protoId, ResPath map)
         {
@@ -262,7 +228,7 @@ namespace Content.IntegrationTests.Tests
         /// <summary>
         /// Check that maps do not have any entities that belong to the DoNotMap entity category
         /// </summary>
-        private void CheckDoNotMap(ResPath map, YamlNode node, IPrototypeManager protoManager)
+        private void CheckDoNotMap(ResPath map, MappingDataNode node, IPrototypeManager protoManager) // BW
         {
             foreach (var regex in DoNotMapWhiteListRegexes)
             {
@@ -270,23 +236,23 @@ namespace Content.IntegrationTests.Tests
                     return;
             }
 
-            var yamlEntities = node["entities"];
+            var yamlEntities = node.Get<SequenceDataNode>("entities");
             var dnmCategory = protoManager.Index(DoNotMapCategory);
 
             // Make a set containing all the specific whitelisted proto ids for this map
             HashSet<EntProtoId> unusedExemptions = DoNotMapWhitelistSpecific.TryGetValue(map.ToString(), out var exemptions) ? new(exemptions) : [];
             Assert.Multiple(() =>
             {
-                foreach (var yamlEntity in (YamlSequenceNode)yamlEntities)
+                foreach (var yamlEntity in yamlEntities.Cast<MappingDataNode>())
                 {
-                    var protoId = yamlEntity["proto"].AsString();
+                    var protoId = yamlEntity.Get<ValueDataNode>("proto").Value;
 
                     // This doesn't properly handle prototype migrations, but thats not a significant issue.
                     if (!protoManager.TryIndex(protoId, out var proto))
                         continue;
 
-                    Assert.That(!proto.Categories.Contains(dnmCategory) || IsWhitelistedForMap(protoId, map),
-                        $"\nMap {map} contains entities in the DO NOT MAP category ({proto.Name} {proto.ID})"); // Trauma - add proto.ID
+                    if (proto.Categories.Contains(dnmCategory) && !IsWhitelistedForMap(protoId, map))
+                        Assert.Fail($"Map {map} contains entities in the DO NOT MAP category ({proto.Name} {proto.ID})");
 
                     // The proto id is used on this map, so remove it from the set
                     unusedExemptions.Remove(protoId);
@@ -298,40 +264,36 @@ namespace Content.IntegrationTests.Tests
                 $"Map {map} has DO NOT MAP entities whitelisted that are not present in the map: {string.Join(", ", unusedExemptions)}");
         }
 
-        private bool IsPreInit(ResPath map,
-            MapLoaderSystem loader,
-            IDependencyCollection deps,
-            Dictionary<string, string> renamedPrototypes,
-            HashSet<string> deletedPrototypes)
+        private static bool IsPreInit(MappingDataNode data) // BW
         {
-            if (!loader.TryReadFile(map, out var data))
+            var meta = data.Get<MappingDataNode>("meta");
+            if (meta.Get<ValueDataNode>("format").AsInt() < 7)
+                return !meta.Get<ValueDataNode>("postmapinit").AsBool();
+
+            // Since v7 this is stored on the map entities.
+            var maps = data.Get<SequenceDataNode>("maps").Cast<ValueDataNode>().Select(n => n.AsInt()).ToHashSet();
+            if (maps.Count == 0)
+                return true;
+
+            foreach (var group in data.Get<SequenceDataNode>("entities").Cast<MappingDataNode>())
             {
-                Assert.Fail($"Failed to read {map}");
-                return false;
+                foreach (var entity in group.Get<SequenceDataNode>("entities").Cast<MappingDataNode>())
+                {
+                    if (!maps.Remove(entity.Get<ValueDataNode>("uid").AsInt()))
+                        continue;
+
+                    if (entity.TryGet<ValueDataNode>("mapInit", out var initialized) && initialized.AsBool())
+                        return false;
+                    if (maps.Count == 0)
+                        return true;
+                }
             }
 
-            var reader = new EntityDeserializer(deps,
-                data,
-                DeserializationOptions.Default,
-                renamedPrototypes,
-                deletedPrototypes);
-
-            if (!reader.TryProcessData())
-            {
-                Assert.Fail($"Failed to process {map}");
-                return false;
-            }
-
-            foreach (var mapId in reader.MapYamlIds)
-            {
-                var mapData = reader.YamlEntities[mapId];
-                if (mapData.PostInit)
-                    return false;
-            }
-
-            return true;
+            Assert.Fail($"Missing map entities: {string.Join(", ", maps)}");
+            return false;
         }
 
+        [PairConfig(nameof(ResetAfterLoad))]
         [Test, TestCaseSource(nameof(GameMaps)), Category("GameMapTests")] // BW
         [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.GridFill), false)]
         public async Task GameMapsLoadableTest(string mapProto)
@@ -345,7 +307,6 @@ namespace Content.IntegrationTests.Tests
             var protoManager = server.ResolveDependency<IPrototypeManager>();
             var ticker = entManager.EntitySysManager.GetEntitySystem<ServerGameTicker>();
             var shuttleSystem = entManager.EntitySysManager.GetEntitySystem<ShuttleSystem>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
 
             await server.WaitPost(() =>
             {
@@ -500,75 +461,6 @@ namespace Content.IntegrationTests.Tests
             }
 
             return resultCount;
-        }
-
-        [Test]
-        [TestCaseSource(nameof(AllMapFiles))]
-        [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.GridFill), false)]
-        public async Task NonGameMapsLoadableTest(ResPath mapPath)
-        {
-            var pair = Pair;
-            var server = pair.Server;
-
-            var mapLoader = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<MapLoaderSystem>();
-            var resourceManager = server.ResolveDependency<IResourceManager>();
-            var protoManager = server.ResolveDependency<IPrototypeManager>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
-
-            var gameMaps = protoManager.EnumeratePrototypes<GameMapPrototype>().Select(o => o.MapPath).ToHashSet();
-            if (gameMaps.Contains(mapPath))
-            {
-                // TODO: You might be able to save like, 1-2 seconds of test time if you eliminate these before
-                //       actually needing a pair.
-                return;
-            }
-
-            var rootedPath = mapPath.ToRootedPath();
-
-            if (SkipTestMaps && rootedPath.ToString().Contains(TestMapsPath, StringComparison.Ordinal)) // Trauma - StartsWith -> Contains
-            {
-                return;
-            }
-
-            await server.WaitPost(() =>
-            {
-                Assert.Multiple(() =>
-                {
-                    // This bunch of files contains a random mixture of both map and grid files.
-                    // TODO MAPPING organize files
-                    var opts = MapLoadOptions.Default with
-                    {
-                        DeserializationOptions = DeserializationOptions.Default with
-                        {
-                            InitializeMaps = true,
-                            LogOrphanedGrids = false
-                        }
-                    };
-
-                    HashSet<Entity<MapComponent>> maps;
-
-                    try
-                    {
-                        Assert.That(mapLoader.TryLoadGeneric(mapPath, out maps, out _, opts));
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Failed to load map {mapPath}", ex);
-                    }
-
-                    try
-                    {
-                        foreach (var map in maps)
-                        {
-                            server.EntMan.DeleteEntity(map);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new Exception($"Failed to delete map {mapPath}", ex);
-                    }
-                });
-            });
         }
 
         /// <summary>

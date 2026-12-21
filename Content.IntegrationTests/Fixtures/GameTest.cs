@@ -1,4 +1,5 @@
 #nullable enable
+using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
@@ -38,6 +39,8 @@ namespace Content.IntegrationTests.Fixtures;
 [SuppressMessage("Structure", "NUnit1028:The non-test method is public")]
 public abstract partial class GameTest
 {
+    private static readonly ConcurrentDictionary<Type, (FieldInfo Field, Side Side)[]> DependencyFields = new(); // BW
+
     /// <summary>
     ///     Set if the test manually marks itself dirty.
     /// </summary>
@@ -166,7 +169,7 @@ public abstract partial class GameTest
 
         Pair = await PoolManager.GetServerClient(settings, new NUnitTestContextWrap(testContext, TestContext.Out));
 
-        Task.WaitAll(
+        await Task.WhenAll( // BW
             Server.WaitPost(() => ServerThread = Thread.CurrentThread),
             Client.WaitPost(() => ClientThread = Thread.CurrentThread)
         );
@@ -199,26 +202,32 @@ public abstract partial class GameTest
     /// <param name="target">The object to inject into.</param>
     public void InjectDependencies(object target)
     {
-        foreach (var field in target.GetType().GetAllFields())
+        // BW start: cache the fields
+        var server = Server.EntMan.EntitySysManager.DependencyCollection;
+        // Must be initially connected for this...
+        var client = Client.Session is not null
+            ? Client.EntMan.EntitySysManager.DependencyCollection
+            : Client.InstanceDependencyCollection;
+
+        foreach (var (field, side) in DependencyFields.GetOrAdd(target.GetType(), GetDependencyFields))
         {
-            if (field.GetCustomAttribute<SidedDependencyAttribute>() is { } depAttrib)
-            {
-                // ReSharper disable once ConvertIfStatementToConditionalTernaryExpression
-                if (depAttrib.Side is Side.Server)
-                {
-                    field.SetValue(target, Server.EntMan.EntitySysManager.DependencyCollection.ResolveType(field.FieldType));
-                }
-                else
-                {
-                    // Must be initially connected for this...
-                    if (Client.Session is not null)
-                        field.SetValue(target, Client.EntMan.EntitySysManager.DependencyCollection.ResolveType(field.FieldType));
-                    else
-                        field.SetValue(target, Client.InstanceDependencyCollection.ResolveType(field.FieldType));
-                }
-            }
+            var dependencies = side is Side.Server ? server : client;
+            field.SetValue(target, dependencies.ResolveType(field.FieldType));
         }
     }
+
+    private static (FieldInfo Field, Side Side)[] GetDependencyFields(Type type)
+    {
+        var fields = new List<(FieldInfo, Side)>();
+        foreach (var field in type.GetAllFields())
+        {
+            if (field.GetCustomAttribute<SidedDependencyAttribute>() is { } attribute)
+                fields.Add((field, attribute.Side));
+        }
+
+        return fields.ToArray();
+    }
+    // BW end
 
     /// <summary>
     ///     Primary teardown task for the fixture.
