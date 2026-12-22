@@ -1,56 +1,54 @@
-<controls:FancyWindow  xmlns="https://spacestation14.io"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<!-- BW: relaid as a wall box -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Name="APCMenu"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceCabinet"
     Title="{Loc 'apc-menu-title'}"
     Resizable="False">
-
     <BoxContainer Orientation="Vertical">
-        <BoxContainer Margin="0 5 10 10" Orientation="Vertical">
-            <BoxContainer Margin="0" Orientation="Horizontal">
-                <!-- Sprite View -->
-                <PanelContainer Margin="0" StyleClasses="BackgroundPanelDark" VerticalAlignment="Center">
-                    <SpriteView Name="EntityView" Scale="2 2" SetSize="64 64" OverrideDirection="South" />
-                </PanelContainer>
-                <!-- Data -->
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                    <GridContainer Margin="10 0 0 0" Columns="2">
-                        <!-- Power On/Off -->
-                        <Label Text="{Loc 'apc-menu-breaker-label'}" HorizontalExpand="True"
-                                StyleClasses="highlight" MinWidth="120"/>
-                        <controls:SwitchButton Name="BreakerButton" MinWidth="150"/>
-                        <!--Charging Status-->
-                        <Label Text="{Loc 'apc-menu-external-label'}" StyleClasses="highlight" MinWidth="120" />
-                        <Label Name="ExternalPowerStateLabel" Text="{Loc 'apc-menu-power-state-good'}" />
-                        <!--Battery Power-->
-                        <Label Text="{Loc 'apc-menu-power-label'}" StyleClasses="highlight" MinWidth="120" />
-                        <Label Name="PowerLabel"/>
-                    </GridContainer>
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10" Margin="14 12 14 8">
+            <!-- The breaker -->
+            <PanelContainer StyleClasses="DevicePlate">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="132">
+                    <Label Text="{Loc 'apc-menu-breaker-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                    <PanelContainer StyleClasses="DeviceHazard" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True">
+                        <device:DeviceGuard Name="BreakerGuard" Guarded="False">
+                            <device:DeviceBreaker Name="BreakerButton" />
+                        </device:DeviceGuard>
+                    </PanelContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
+                        <device:DeviceLamp Name="BreakerLamp" />
+                        <Label Name="BreakerLabel" StyleClasses="DeviceMarking" />
+                    </BoxContainer>
                 </BoxContainer>
+            </PanelContainer>
+            <!-- Instruments -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                        <Label Text="{Loc 'apc-menu-power-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                        <device:DeviceDial Name="LoadDial" Unit="{Loc 'bw-device-unit-load'}" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                        <Label Text="{Loc 'bw-device-battery'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                        <device:DeviceDial Name="ChargeDial" DangerTo="0.2" Unit="%" />
+                    </BoxContainer>
+                </BoxContainer>
+                <PanelContainer StyleClasses="DeviceScreen">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                        <device:DeviceField Name="PowerField" Key="{Loc 'apc-menu-power-label'}" />
+                        <device:DeviceField Name="ChargeField" Key="{Loc 'bw-device-battery'}" />
+                        <device:DeviceField Name="ExternalField" Key="{Loc 'apc-menu-external-label'}">
+                            <device:DeviceLamp Name="ExternalLamp" />
+                        </device:DeviceField>
+                    </BoxContainer>
+                </PanelContainer>
             </BoxContainer>
-            <!-- Charge Progress Bar-->
-            <ProgressBar Name="ChargeBar"
-                        HorizontalExpand="True"
-                        MinValue="0"
-                        MaxValue="1"
-                        MinHeight = "25"
-                        Page="0"
-                        Margin="10 10 0 0"
-                        Value="0.5">
-                <Label Name="ChargePercentage" Margin="4 0" Text="0 %" />
-            </ProgressBar>
         </BoxContainer>
-
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'apc-menu-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'apc-menu-flavor-right'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
+        <BoxContainer Orientation="Horizontal" Margin="16 0 16 8">
+            <Label Text="{Loc 'apc-menu-flavor-left'}" StyleClasses="WindowFooterText" HorizontalExpand="True" />
+            <Label Text="{Loc 'apc-menu-flavor-right'}" StyleClasses="WindowFooterText" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>
