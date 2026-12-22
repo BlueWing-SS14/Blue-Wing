@@ -1,31 +1,17 @@
-<Control xmlns="https://spacestation14.io"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+<!-- BW: countdown first, keys below -->
+<Control xmlns="https://spacestation14.io">
     <!-- Controls for calling, recalling and displaying info for the emergency shuttle -->
     <BoxContainer Orientation="Vertical">
-        <Label StyleClasses="FancyWindowTitle" Align="Center"
-            Text="{Loc 'comms-console-shuttle-controls-header'}" />
+        <Control VerticalExpand="True" />
+        <Label Name="CountdownLabel" ReservesSpace="True" Align="Center" StyleClasses="TerminalBig" />
+        <Label Align="Center" StyleClasses="TerminalHint" Text="{Loc 'comms-console-shuttle-status-label'}" />
+        <Control VerticalExpand="True" />
 
-        <!-- This contains some blank `Controls` to act as dummies. This is because the
-            GridContainer will always left-align the children, while we want them centered.
-            The dummy Controls will attempt to take an even amount of space each, which
-            will re-center our real controls -->
-        <BoxContainer>
-            <!-- Row 1: the buttons themselves -->
-            <Control HorizontalExpand="True" />
-            <Button Name="EmergencyShuttleCallButton" VerticalAlignment="Center"
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="EmergencyShuttleCallButton" HorizontalExpand="True" StyleClasses="negative"
                 Text="{Loc 'comms-console-call-button-label'}" />
-            <Control HorizontalExpand="True" />
-
-            <BoxContainer Orientation="Vertical">
-                <Label StyleClasses="LabelSubText" Align="Center"
-                    Text="{Loc 'comms-console-shuttle-status-label'}" />
-                <Label Name="CountdownLabel" ReservesSpace="True" Align="Center"/>
-            </BoxContainer>
-            <Control HorizontalExpand="True" />
-            <Button Name="EmergencyShuttleRecallButton" VerticalAlignment="Center"
+            <Button Name="EmergencyShuttleRecallButton" HorizontalExpand="True"
                 Text="{Loc 'comms-console-recall-button-label'}" />
-            <Control HorizontalExpand="True" />
         </BoxContainer>
     </BoxContainer>
 </Control>
