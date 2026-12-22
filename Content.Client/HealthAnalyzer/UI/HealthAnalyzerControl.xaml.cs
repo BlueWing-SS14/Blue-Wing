@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Atmos;
@@ -67,7 +68,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 : Loc.GetString("health-analyzer-window-scan-mode-inactive")
             : Loc.GetString("health-analyzer-window-entity-unknown-text");
 
-        ScanModeLabel.FontColorOverride = state.ScanMode.HasValue && state.ScanMode.Value ? Color.Green : Color.Red;
+        ScanModeLabel.FontColorOverride = state.ScanMode.HasValue && state.ScanMode.Value ? DevicePalettes.Phosphor : DevicePalettes.Rust; // BW
 
         // Patient Information
 
@@ -76,7 +77,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         NoDataTex.Visible = !SpriteView.Visible;
 
         var name = new FormattedMessage();
-        name.PushColor(Color.White);
+        name.PushColor(DevicePalettes.Text); // BW
         name.AddText(_entityManager.HasComponent<MetaDataComponent>(target.Value)
             ? Identity.Name(target.Value, _entityManager)
             : Loc.GetString("health-analyzer-window-entity-unknown-text"));

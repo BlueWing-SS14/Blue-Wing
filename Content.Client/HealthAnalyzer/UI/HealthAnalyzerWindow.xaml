@@ -2,14 +2,20 @@
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:ui="clr-namespace:Content.Client.HealthAnalyzer.UI"
+    StyleClasses="DeviceHandheld"
     MinWidth="800"
     MinHeight="525"> <!-- Shitmed - increased size from 525x300 -->
+    <!-- BW start: handheld body -->
+    <BoxContainer Orientation="Vertical">
+    <PanelContainer StyleClasses="DeviceBand BandMedical" />
     <ScrollContainer
-        Margin="5 5 5 5"
+        Margin="6 0 6 10"
         ReturnMeasure="True"
         VerticalExpand="True">
 
         <ui:HealthAnalyzerControl
             Name="HealthAnalyzer"/>
     </ScrollContainer>
+    </BoxContainer>
+    <!-- BW end -->
 </controls:FancyWindow>
