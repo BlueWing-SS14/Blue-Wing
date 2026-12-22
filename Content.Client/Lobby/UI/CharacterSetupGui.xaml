@@ -5,11 +5,14 @@
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          VerticalExpand="True">
     <Control>
-        <PanelContainer Name="BackgroundPanel" />
-        <BoxContainer Orientation="Vertical" SeparationOverride="0">
+        <!-- BW: device housing -->
+        <PanelContainer Name="BackgroundPanel" StyleClasses="DeviceHousing" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="0" Margin="4"> <!-- BW: margin keeps the housing bevel visible -->
+            <!-- BW start: title on a nameplate -->
+            <PanelContainer StyleClasses="DeviceNameplate">
             <BoxContainer Orientation="Horizontal" MinSize="0 40">
                 <Label Text="{Loc 'character-setup-gui-character-setup-label'}"
-                       Margin="8 0 0 0" VAlign="Center"
+                       VAlign="Center"
                        StyleClasses="LabelHeadingBigger" />
 
                 <Button Name="StatsButton" HorizontalExpand="True"
@@ -28,13 +31,12 @@
                         Text="{Loc 'character-setup-gui-character-setup-close-button'}"
                         StyleClasses="ButtonBig"/>
             </BoxContainer>
-            <PanelContainer StyleClasses="highlight" MinHeight="2" />
+            </PanelContainer>
+            <!-- BW end -->
             <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="0">
-                <ScrollContainer MinSize="325 0" Margin="5 5 0 0">
+                <ScrollContainer MinSize="285 0" HScrollEnabled="False" Margin="5 5 0 0"> <!-- BW: narrower, leaves room for the preview -->
                     <BoxContainer Name="Characters" Orientation="Vertical" />
                 </ScrollContainer>
-                <PanelContainer MinSize="2 0" StyleClasses="highlight">
-                </PanelContainer>
                 <BoxContainer Name="CharEditor" HorizontalExpand="True" />
             </BoxContainer>
         </BoxContainer>
