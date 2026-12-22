@@ -1,52 +1,35 @@
-<!--
-SPDX-FileCopyrightText: 2021 Alex Evgrashin <aevgrashin@yandex.ru>
-SPDX-FileCopyrightText: 2021 Alexander Evgrashin <evgrashin.adl@gmail.com>
-SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: MIT
--->
-
-<DefaultWindow xmlns="https://spacestation14.io"
-            xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-            Title="{Loc 'nuke-user-interface-title'}"
-            MinSize="256 256"
-            SetSize="256 256">
-    <BoxContainer Orientation="Vertical"
-                  HorizontalExpand="True"
-                  VerticalExpand="True">
-        <!-- First status label -->
-        <!-- BW: status on a phosphor screen -->
-        <PanelContainer Margin="0 0 0 5" StyleClasses="DeviceScreen">
-            <Label Name="FirstStatusLabel" StyleClasses="DeviceReadoutGreen"/>
-        </PanelContainer>
-        <!-- Second status label -->
-        <!-- BW: status on a phosphor screen -->
-        <PanelContainer Margin="0 0 0 5" StyleClasses="DeviceScreen">
-            <Label Name="SecondStatusLabel" StyleClasses="DeviceReadoutGreen"/>
-        </PanelContainer>
-        <BoxContainer Orientation="Horizontal" >
-            <GridContainer Columns="3"
-                           Name="KeypadGrid">
-                <!-- Keypad is filled by code -->
-            </GridContainer>
-            <BoxContainer Orientation="Vertical"
-                          HorizontalExpand="True"
-                          Margin="5 0">
-                <Button Name="EjectButton"
-                        Text="{Loc 'nuke-user-interface-eject-button'}"
-                        Margin="0 0 0 5"
-                        Access="Public"/>
-                <Button Name="AnchorButton"
-                        Text="{Loc 'nuke-user-interface-anchor-button'}"
-                        Margin="0 0 0 5"
-                        Access="Public"/>
-                <Button Name="ArmButton"
-                        Text="{Loc 'nuke-user-interface-arm-button'}"
-                        Access="Public"
-                        StyleClasses="negative"/>
+<!-- BW: relaid as a bomb panel -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceCabinet"
+    Title="{Loc 'nuke-user-interface-title'}"
+    MinSize="330 0" Resizable="False">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceHazard" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 16">
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                    <Label Name="FirstStatusLabel" StyleClasses="DeviceReadoutGreen" />
+                    <Label Name="SecondStatusLabel" StyleClasses="DeviceReadout" />
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <PanelContainer StyleClasses="DevicePlate">
+                    <!-- Keypad is filled by code -->
+                    <GridContainer Name="KeypadGrid" Columns="3" HSeparationOverride="3" VSeparationOverride="3" />
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <Button Name="EjectButton" Access="Public" Text="{Loc 'nuke-user-interface-eject-button'}" />
+                    <Button Name="AnchorButton" Access="Public" Text="{Loc 'nuke-user-interface-anchor-button'}" />
+                    <Control VerticalExpand="True" />
+                    <PanelContainer StyleClasses="DeviceHazard">
+                        <device:DeviceGuard Name="ArmGuard">
+                            <Button Name="ArmButton" Access="Public" Text="{Loc 'nuke-user-interface-arm-button'}" StyleClasses="negative ButtonBig" />
+                        </device:DeviceGuard>
+                    </PanelContainer>
+                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>
