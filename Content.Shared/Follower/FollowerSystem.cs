@@ -185,16 +185,6 @@ public sealed partial class FollowerSystem : EntitySystem
         if (follower == entity || TerminatingOrDeleted(entity))
             return;
 
-        // BW start: Defer follow start to the server so AttemptFollowEvent cannot mispredict on clients
-        if (_netMan.IsClient)
-            return;
-
-        var attemptEv = new AttemptFollowEvent(entity);
-        RaiseLocalEvent(follower, attemptEv);
-        if (attemptEv.Cancelled)
-            return;
-        // BW end
-
         // No recursion for you
         var targetXform = Transform(entity);
         while (targetXform.ParentUid.IsValid())
@@ -464,18 +454,3 @@ public sealed class EntityStoppedFollowingEvent : FollowEvent
     {
     }
 }
-
-// BW start: Event allowing server systems to cancel a follow attempt
-/// <summary>
-/// Raised on an entity before it starts following another entity.
-/// </summary>
-public sealed class AttemptFollowEvent : CancellableEntityEventArgs
-{
-    public readonly EntityUid Target;
-
-    public AttemptFollowEvent(EntityUid target)
-    {
-        Target = target;
-    }
-}
-// BW end

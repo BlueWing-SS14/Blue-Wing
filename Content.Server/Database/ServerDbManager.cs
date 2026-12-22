@@ -159,18 +159,6 @@ namespace Content.Server.Database
             Guid editedBy,
             DateTimeOffset editedAt);
 
-        // BW start: Atomic temporary server ban expiration update
-        /// <summary>
-        /// Updates a temporary server ban's expiration only if it has not changed since it was read.
-        /// </summary>
-        Task<bool> TryEditServerBanExpiration(
-            int id,
-            DateTimeOffset expectedExpiration,
-            DateTimeOffset expiration,
-            Guid? editedBy,
-            DateTimeOffset editedAt);
-        // BW end
-
         /// <summary>
         /// Update ban exemption information for a player.
         /// </summary>
@@ -632,19 +620,6 @@ namespace Content.Server.Database
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.EditBan(id, reason, severity, expiration, editedBy, editedAt));
         }
-
-        // BW start: Atomic temporary server ban expiration update
-        public Task<bool> TryEditServerBanExpiration(
-            int id,
-            DateTimeOffset expectedExpiration,
-            DateTimeOffset expiration,
-            Guid? editedBy,
-            DateTimeOffset editedAt)
-        {
-            DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.TryEditServerBanExpiration(id, expectedExpiration, expiration, editedBy, editedAt));
-        }
-        // BW end
 
         public Task UpdateBanExemption(NetUserId userId, ServerBanExemptFlags flags)
         {

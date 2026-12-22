@@ -22,13 +22,6 @@ public interface IBanManager
     // Trauma - removed obsolete CreateServerBan overload
 
     /// <summary>
-    /// Applies an edited server ban to matching connected players.
-    /// </summary>
-    /// <param name="banId">The id of the edited server ban.</param>
-    Task HandleServerBanChangedAsync(int banId);
-    // BW: Apply edited server bans to connected players
-
-    /// <summary>
     /// Gets a list of prefixed prototype IDs with the player's role bans.
     /// </summary>
     public HashSet<BanRoleDef>? GetRoleBans(NetUserId playerUserId);

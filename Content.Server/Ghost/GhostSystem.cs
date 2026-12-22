@@ -8,7 +8,6 @@ using Robust.Shared.Utility;
 // </Trauma>
 using System.Linq;
 using System.Numerics;
-using Content.Server._BW.Gulag;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking;
@@ -86,7 +85,6 @@ namespace Content.Server.Ghost
         [Dependency] private TagSystem _tag = default!;
         [Dependency] private NameModifierSystem _nameMod = default!;
         [Dependency] private GhostSpriteStateSystem _ghostState = default!;
-        [Dependency] private GulagSystem _gulagSystem = default!; // BW: Block ghost warps for gulagged players
 
         [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
         [Dependency] private EntityQuery<FollowerComponent> _followerQuery = default!;
@@ -286,33 +284,13 @@ namespace Content.Server.Ghost
             return true;
         }
 
-        // BW start: Centralize gulag guard for ghost warp requests
-        private bool TryGetGhostWarpEntity(ICommonSession session, string warningMessage, out EntityUid entity)
-        {
-            if (_gulagSystem.IsUserGulagged(session.UserId))
-            {
-                entity = default;
-                return false;
-            }
-
-            if (!CanGhostWarp(session, out entity))
-            {
-                Log.Warning(warningMessage);
-                return false;
-            }
-
-            return true;
-        }
-        // BW end
-
         private void OnGhostWarpsRequest(GhostWarpsRequestEvent msg, EntitySessionEventArgs args)
         {
-            // BW start: Block ghost warps for gulagged players
-            if (!TryGetGhostWarpEntity(args.SenderSession,
-                    $"User {args.SenderSession.Name} sent a {nameof(GhostWarpsRequestEvent)} without being a ghost.",
-                    out var entity))
+            if (!CanGhostWarp(args.SenderSession, out var entity))
+            {
+                Log.Warning($"User {args.SenderSession.Name} sent a {nameof(GhostWarpsRequestEvent)} without being a ghost.");
                 return;
-            // BW end
+            }
 
             var response = new GhostWarpsResponseEvent(GetPlayerWarps(entity).Concat(GetLocationWarps()).ToList());
             RaiseNetworkEvent(response, args.SenderSession.Channel);
@@ -320,12 +298,11 @@ namespace Content.Server.Ghost
 
         public void GhostWarpRequest(ICommonSession player, NetEntity target)
         {
-            // BW start: Block ghost warps for gulagged players
-            if (!TryGetGhostWarpEntity(player,
-                    $"User {player.Name} tried to warp to {target} without being a ghost.",
-                    out var attached))
+            if (!CanGhostWarp(player, out var attached))
+            {
+                Log.Warning($"User {player.Name} tried to warp to {target} without being a ghost.");
                 return;
-            // BW end
+            }
 
             var realTarget = GetEntity(target);
 
@@ -348,12 +325,11 @@ namespace Content.Server.Ghost
         /// </summary>
         private void OnGhostnadoRequest(GhostnadoRequestEvent msg, EntitySessionEventArgs args)
         {
-            // BW start: Block ghost warps for gulagged players
-            if (!TryGetGhostWarpEntity(args.SenderSession,
-                    $"User {args.SenderSession.Name} tried to ghostnado without being a ghost.",
-                    out var uid))
+            if (!CanGhostWarp(args.SenderSession, out var uid))
+            {
+                Log.Warning($"User {args.SenderSession.Name} tried to ghostnado without being a ghost.");
                 return;
-            // BW end
+            }
 
             if (_followerSystem.GetMostGhostFollowed() is not {} target)
                 return;
@@ -367,12 +343,11 @@ namespace Content.Server.Ghost
         /// </summary>
         private void OnWarpToRandomFollowedRequest(WarpToRandomFollowedRequestEvent msg, EntitySessionEventArgs args)
         {
-            // BW start: Block ghost warps for gulagged players
-            if (!TryGetGhostWarpEntity(args.SenderSession,
-                    $"User {args.SenderSession.Name} tried to warp to a random player with at least one ghost follower without being a ghost.",
-                    out var uid))
+            if (!CanGhostWarp(args.SenderSession, out var uid))
+            {
+                Log.Warning($"User {args.SenderSession.Name} tried to warp to a random player with at least one ghost follower without being a ghost.");
                 return;
-            // BW end
+            }
 
             var following = _followerQuery.CompOrNull(uid)?.Following;
             if (_followerSystem.GetRandomGhostFollowed(except:following) is not {} target)
@@ -386,12 +361,11 @@ namespace Content.Server.Ghost
         /// </summary>
         private void OnWarpToRandomRequest(WarpToRandomRequestEvent msg, EntitySessionEventArgs args)
         {
-            // BW start: Block ghost warps for gulagged players
-            if (!TryGetGhostWarpEntity(args.SenderSession,
-                    $"User {args.SenderSession.Name} tried to warp to a random player without being a ghost.",
-                    out var uid))
+            if (!CanGhostWarp(args.SenderSession, out var uid))
+            {
+                Log.Warning($"User {args.SenderSession.Name} tried to warp to a random player without being a ghost.");
                 return;
-            // BW end
+            }
 
             var following = _followerQuery.CompOrNull(uid)?.Following;
             // select player warps cuz no one wants to warp to places.

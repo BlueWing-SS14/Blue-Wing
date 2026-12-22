@@ -47,7 +47,7 @@ public sealed partial class BanManager
             return;
         }
 
-        await HandleMatchingConnectedPlayers(ban, "ban notification"); // BW: Route temp bans to gulag
+        KickMatchingConnectedPlayers(ban, "ban notification");
     }
 
     private bool CheckBanRateLimit()

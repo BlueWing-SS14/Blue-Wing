@@ -97,7 +97,7 @@ public readonly record struct ConsumeStoredMaterialsEvent(Entity<MaterialStorage
 /// event raised on the materialStorage when a material entity is inserted into it.
 /// </summary>
 [ByRefEvent]
-public readonly record struct MaterialEntityInsertedEvent(EntityUid Inserted, MaterialComponent MaterialComp, int Count, EntityUid? User = null) // Trauma - added Inserted/Count; BW - added User
+public readonly record struct MaterialEntityInsertedEvent(EntityUid Inserted, MaterialComponent MaterialComp, int Count) // Trauma - added Inserted/Count
 {
     public readonly MaterialComponent MaterialComp = MaterialComp;
 }
