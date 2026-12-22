@@ -2,15 +2,16 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: terminal, localized -->
 <circuits:NumberPickerWindow xmlns="https://spacestation14.io"
         xmlns:circuits="using:Content.Factory.Client.Circuits.UI"
         MinSize="300 150"
-        Title="Circuit Constant: Number">
+        Title="{Loc 'bw-terminal-circuit-const-number'}">
     <BoxContainer Orientation="Vertical" Align="Center">
         <BoxContainer Orientation="Horizontal" Align="Center" Margin="8">
-            <Label Text="Value" Margin="8"/>
-            <LineEdit Name="ValueEdit" Text="0" PlaceHolder="Integer or decimal value" MinWidth="60"/>
+            <Label Text="{Loc 'bw-terminal-circuit-value'}" Margin="8"/>
+            <LineEdit Name="ValueEdit" Text="0" PlaceHolder="{Loc 'bw-terminal-circuit-number-hint'}" MinWidth="60"/>
         </BoxContainer>
-        <Button Name="CreateButton" Text="Create" MaxWidth="80"/>
+        <Button Name="CreateButton" Text="{Loc 'bw-terminal-circuit-create'}" HorizontalAlignment="Center"/>
     </BoxContainer>
 </circuits:NumberPickerWindow>

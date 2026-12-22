@@ -32,11 +32,11 @@ public sealed partial class CircuitEditorWindow
 
         NewGatesContainer.AddChild(new Label()
         {
-            Text = "Constants"
+            Text = Loc.GetString("bw-terminal-circuit-constants") // BW
         });
-        AddConstButton<BoolPickerWindow>("Bool");
-        AddConstButton<NumberPickerWindow>("Number");
-        AddConstButton<StringPickerWindow>("String");
+        AddConstButton<BoolPickerWindow>(Loc.GetString("bw-terminal-circuit-bool")); // BW
+        AddConstButton<NumberPickerWindow>(Loc.GetString("bw-terminal-circuit-number")); // BW
+        AddConstButton<StringPickerWindow>(Loc.GetString("bw-terminal-circuit-string")); // BW
 
         foreach (var (cat, list) in gates)
         {
