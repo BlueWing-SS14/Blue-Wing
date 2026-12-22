@@ -5,8 +5,9 @@
          xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
     <parallax:ParallaxControl SpeedX="20"/>
     <Control HorizontalAlignment="Center" VerticalAlignment="Center">
-        <PanelContainer StyleClasses="BackgroundPanel" />
-        <BoxContainer Orientation="Vertical" MinSize="300 200">
+        <!-- BW: device housing -->
+        <PanelContainer StyleClasses="DeviceHousing" />
+        <BoxContainer Orientation="Vertical" MinSize="300 200" Margin="8"> <!-- BW: margin -->
             <BoxContainer Orientation="Horizontal">
                 <Label Margin="8 0 0 0" Text="{Loc 'connecting-title-trauma'}"
                        StyleClasses="LabelHeading" VAlign="Center" /> <!-- Trauma - custom text -->
@@ -68,7 +69,8 @@
         </BoxContainer>
     </Control>
     <!-- Bottom window for tips -->
-    <PanelContainer Name="LoginTips" StyleClasses="BackgroundPanel" Margin="0 10" MaxWidth="600" VerticalExpand="True" VerticalAlignment="Bottom">
+    <!-- BW: device housing -->
+    <PanelContainer Name="LoginTips" StyleClasses="DeviceHousing" Margin="0 10" MaxWidth="600" VerticalExpand="True" VerticalAlignment="Bottom">
         <BoxContainer Orientation="Vertical" VerticalExpand="True">
             <controls:StripeBack>
                 <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
