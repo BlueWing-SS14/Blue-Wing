@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Scanlines behind everything on a console, see TerminalGlass.
+- type: shader
+  id: BWTerminalGlass
+  kind: source
+  path: /Textures/_BW/Shaders/terminal_glass.swsl
