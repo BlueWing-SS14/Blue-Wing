@@ -140,3 +140,11 @@ bw-terminal-circuit-constants = Константы
 bw-terminal-circuit-bool = Логическая
 bw-terminal-circuit-number = Число
 bw-terminal-circuit-string = Строка
+
+bw-terminal-chat-prompt = { $channel }>
+bw-terminal-chat-filter = Фильтр
+bw-terminal-chat-channels = Каналы
+bw-terminal-chat-info = { $talk-key } - говорить, { $cycle-key } - канал
+bw-terminal-chat-info-talk = { $talk-key } - говорить
+bw-terminal-chat-info-cycle = Нажмите сюда, { $cycle-key } - канал
+bw-terminal-chat-info-unbound = Нажмите сюда, чтобы говорить

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.UserInterface.Controls;
+using Content.Client.UserInterface.Systems.Chat.Controls;
+using Content.Client.UserInterface.Systems.Chat.Widgets;
+using Content.Goobstation.UIKit.UserInterface.Controls;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -34,6 +37,7 @@ public sealed class TerminalSheetlet : Sheetlet<TerminalStylesheet>
         AddInputRules(rules, sheet);
         AddTextRules(rules, sheet);
         AddPartRules(rules);
+        AddChatRules(rules, sheet);
         return rules.ToArray();
     }
 
@@ -75,6 +79,14 @@ public sealed class TerminalSheetlet : Sheetlet<TerminalStylesheet>
             Key().Class(TerminalClass.Selected).PseudoNormal().Box(chosen).Modulate(Color.White),
             Key().Class(TerminalClass.Selected).PseudoHovered().Box(chosen).Modulate(Color.White),
             Key().Class(TerminalClass.Selected).PseudoDisabled().Box(chosen).Modulate(Color.White),
+        ]);
+
+        // Lighting up must not resize a small key.
+        var chosenSmall = Outline(TerminalPalette.Line, TerminalPalette.Text, 5, 1);
+        rules.AddRange([
+            Key().Class(TerminalClass.Selected).Class(StyleClass.ButtonSmall).PseudoNormal().Box(chosenSmall).Modulate(Color.White),
+            Key().Class(TerminalClass.Selected).Class(StyleClass.ButtonSmall).PseudoHovered().Box(chosenSmall).Modulate(Color.White),
+            Key().Class(TerminalClass.Selected).Class(StyleClass.ButtonSmall).PseudoDisabled().Box(chosenSmall).Modulate(Color.White),
         ]);
 
         AddKey(rules, StyleClass.Positive, null, false, TerminalPalette.Dim, TerminalPalette.Text, TerminalPalette.Bright);
@@ -212,6 +224,31 @@ public sealed class TerminalSheetlet : Sheetlet<TerminalStylesheet>
             E<Separator>().Prop(Separator.StylePropertyColor, TerminalPalette.Line),
             E<Separator>().Class(StyleClass.LowDivider).Prop(Separator.StylePropertyColor, TerminalPalette.Line),
             E<Separator>().Class(StyleClass.HighDivider).Prop(Separator.StylePropertyColor, TerminalPalette.Dim),
+        ]);
+    }
+
+    private static void AddChatRules(List<StyleRule> rules, TerminalStylesheet sheet)
+    {
+        var input = new StyleBoxFlat(TerminalPalette.GlassField)
+        {
+            BorderColor = TerminalPalette.Dim,
+            BorderThickness = new Thickness(0, 0, 0, 1),
+        };
+
+        input.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
+
+        rules.AddRange([
+            // The opacity setting fades this texture.
+            E<ChatBox>().ParentOf(E<PanelContainer>()).Panel(DeviceSheetlet.Box(sheet, "monitor.png", 16)),
+            E<PanelContainer>().Class(ChatInputBox.StyleClassChatPanel).Panel(input),
+            // The key of an open popup is only half lit, dark text would drown on it.
+            E<PanelContainer>().Class(ChatInputBox.StyleClassChatPanel)
+                .ParentOf(E<BoxContainer>())
+                .ParentOf(Key().Class(TerminalClass.ListKey).PseudoPressed())
+                .ParentOf(E<Label>())
+                .FontColor(TerminalPalette.Bright),
+            // Messages are read at a glance and at length, so they keep the usual font.
+            E<CustomOutputPanel>().Prop("font", sheet.BaseFont.GetFont(12)),
         ]);
     }
 

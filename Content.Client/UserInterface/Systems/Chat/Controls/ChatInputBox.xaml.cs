@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Chat;
 using Content.Shared.Input;
 using Robust.Client.UserInterface.Controls;
@@ -30,8 +31,7 @@ public class ChatInputBox : PanelContainer
         {
             Name = "ChannelSelector",
             ToggleMode = true,
-            StyleClasses = { ChannelSelectorItemButton.StyleClassChatSelectorOptionButton },
-            MinWidth = 75
+            StyleClasses = { TerminalClass.ListKey }, // BW
         };
         Container.AddChild(ChannelSelector);
         Input = new HistoryLineEdit
@@ -45,7 +45,7 @@ public class ChatInputBox : PanelContainer
         FilterButton = new ChannelFilterButton
         {
             Name = "FilterButton",
-            StyleClasses = { StyleClassChatFilterOptionButton }
+            StyleClasses = { TerminalClass.ListKey } // BW
         };
         Container.AddChild(FilterButton);
         AddStyleClass(StyleClassChatPanel);
@@ -59,17 +59,18 @@ public class ChatInputBox : PanelContainer
 
     private static string GetChatboxInfoPlaceholder()
     {
+        // BW: shorter lines, the terminal font is wide
         return (BoundKeyHelper.IsBound(ContentKeyFunctions.FocusChat),
                 BoundKeyHelper.IsBound(ContentKeyFunctions.CycleChatChannelForward)) switch
             {
-                (true, true) => Loc.GetString("hud-chatbox-info",
+                (true, true) => Loc.GetString("bw-terminal-chat-info",
                     ("talk-key", BoundKeyHelper.ShortKeyName(ContentKeyFunctions.FocusChat)),
                     ("cycle-key", BoundKeyHelper.ShortKeyName(ContentKeyFunctions.CycleChatChannelForward))),
-                (true, false) => Loc.GetString("hud-chatbox-info-talk",
+                (true, false) => Loc.GetString("bw-terminal-chat-info-talk",
                     ("talk-key", BoundKeyHelper.ShortKeyName(ContentKeyFunctions.FocusChat))),
-                (false, true) => Loc.GetString("hud-chatbox-info-cycle",
+                (false, true) => Loc.GetString("bw-terminal-chat-info-cycle",
                     ("cycle-key", BoundKeyHelper.ShortKeyName(ContentKeyFunctions.CycleChatChannelForward))),
-                (false, false) => Loc.GetString("hud-chatbox-info-unbound")
+                (false, false) => Loc.GetString("bw-terminal-chat-info-unbound")
             };
     }
 }

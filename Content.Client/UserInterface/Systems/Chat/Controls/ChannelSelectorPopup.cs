@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Chat;
 using Robust.Client.UserInterface.Controls;
 using static Robust.Client.UserInterface.Controls.BaseButton;
@@ -31,15 +32,20 @@ public sealed class ChannelSelectorPopup : Popup
     {
         _channelSelectorHBox = new BoxContainer
         {
-            Orientation = BoxContainer.LayoutOrientation.Horizontal,
-            SeparationOverride = 1
+            Orientation = BoxContainer.LayoutOrientation.Vertical, // BW
         };
 
         _chatUIController = UserInterfaceManager.GetUIController<ChatUIController>();
         _chatUIController.SelectableChannelsChanged += SetChannels;
         SetChannels(_chatUIController.SelectableChannels);
 
-        AddChild(_channelSelectorHBox);
+        // BW start: a menu on the glass instead of a strip of keys
+        AddChild(new PanelContainer
+        {
+            StyleClasses = { TerminalClass.Block },
+            Children = { _channelSelectorHBox },
+        });
+        // BW end
     }
 
     public ChatSelectChannel? FirstChannel
@@ -74,6 +80,9 @@ public sealed class ChannelSelectorPopup : Popup
             if (!_selectorStates.TryGetValue(channel, out var selector))
             {
                 selector = new ChannelSelectorItemButton(channel);
+                selector.AddStyleClass(TerminalClass.ListKey); // BW
+                selector.Label.HorizontalAlignment = HAlignment.Left; // BW
+                selector.Label.Margin = new Thickness(6, 2); // BW
                 _selectorStates.Add(channel, selector);
                 selector.OnPressed += OnSelectorPressed;
             }

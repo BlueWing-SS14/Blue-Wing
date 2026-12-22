@@ -290,6 +290,7 @@ public sealed partial class ChatUIController : UIController
             return;
 
         // BW start: a textured chat panel keeps its texture and only fades
+        chatBox!.Glass.Opacity = opacity;
         // On screen load the panel has not been styled yet and would get the flat fallback below.
         panel.ForceRunStyleUpdate();
         if (panel.TryGetStyleProperty<StyleBox>(PanelContainer.StylePropertyPanel, out var textured)

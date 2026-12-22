@@ -140,3 +140,11 @@ bw-terminal-circuit-constants = Constants
 bw-terminal-circuit-bool = Bool
 bw-terminal-circuit-number = Number
 bw-terminal-circuit-string = String
+
+bw-terminal-chat-prompt = { $channel }>
+bw-terminal-chat-filter = Filter
+bw-terminal-chat-channels = Channels
+bw-terminal-chat-info = { $talk-key } to talk, { $cycle-key } for channel
+bw-terminal-chat-info-talk = { $talk-key } to talk
+bw-terminal-chat-info-cycle = Click to talk, { $cycle-key } for channel
+bw-terminal-chat-info-unbound = Click to talk
