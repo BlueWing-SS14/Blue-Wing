@@ -148,3 +148,17 @@ bw-terminal-chat-info = { $talk-key } - говорить, { $cycle-key } - ка�
 bw-terminal-chat-info-talk = { $talk-key } - говорить
 bw-terminal-chat-info-cycle = Нажмите сюда, { $cycle-key } - канал
 bw-terminal-chat-info-unbound = Нажмите сюда, чтобы говорить
+
+bw-terminal-vending-goods = Товары
+bw-terminal-vending-showcase = Витрина
+bw-terminal-vending-hint = Наведите на товар, чтобы рассмотреть его.
+bw-terminal-vending-hidden = Скрытый запас
+bw-terminal-vending-left = Остаток
+bw-terminal-vending-price = Цена
+bw-terminal-vending-none = нет
+bw-terminal-vending-balance = Баланс
+bw-terminal-vending-status = Состояние
+bw-terminal-vending-ready = Готов
+bw-terminal-vending-ejecting = Выдача
+bw-terminal-vending-denied = Отказ
+bw-terminal-vending-not-found = Ничего не найдено

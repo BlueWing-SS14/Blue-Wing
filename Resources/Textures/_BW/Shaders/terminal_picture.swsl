@@ -13,30 +13,63 @@ uniform highp vec2 fit;
 uniform highp vec2 pixels;
 // 0 stops the lines and the wave.
 uniform highp float motion;
+// Colour of the picture itself, sprites are often grey and painted by their layer.
+uniform highp vec4 tint;
+// 1 draws the picture without the glass, to put more layers over the first one.
+uniform highp float overlay;
+// Below zero the picture is just shown. From 0 to 1 it is drawn as a green see-through figure: a pen goes around the
+// outline, then the inside is filled from the top down.
+uniform highp float drawing;
+// Width of the pen in pixels.
+uniform highp float pen;
 
 const highp vec3 GLASS = vec3(0.045, 0.065, 0.050);
 const highp vec3 GLOW = vec3(0.115, 0.170, 0.125);
 const highp vec3 RIM = vec3(0.212, 0.314, 0.227);
 const highp vec3 DARK = vec3(0.09, 0.15, 0.10);
 const highp vec3 LIT = vec3(0.80, 0.92, 0.75);
+const highp vec3 PEN = vec3(0.58, 0.80, 0.55);
 
 // From the flat quad to the glass: sides bow out, corners are cut off.
 highp vec2 bulge(highp vec2 p) {
     return p * (1.0 + 0.13 * p.yx * p.yx);
 }
 
-// Colour is multiplied by alpha, so that samples can be added up.
-highp vec4 sample_picture(highp vec2 p) {
+// From the screen to the picture.
+highp vec2 to_picture(highp vec2 p) {
     highp vec2 q = bulge(p);
     // The middle is nearer to the viewer than the edges.
     q *= 0.84 + 0.22 * dot(q, q);
-    highp vec2 uv = q / (2.0 * fit) + 0.5;
+    return q / (2.0 * fit) + 0.5;
+}
 
+// Colour is multiplied by alpha, so that samples can be added up.
+highp vec4 sample_uv(highp vec2 uv) {
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)
         return vec4(0.0);
 
-    highp vec4 color = zToSrgb(zTexture(area.xy + uv * area.zw));
+    highp vec4 color = zToSrgb(zTexture(area.xy + uv * area.zw)) * tint;
     return vec4(color.rgb * color.a, color.a);
+}
+
+highp vec4 sample_picture(highp vec2 p) {
+    return sample_uv(to_picture(p));
+}
+
+// Lines of the drawing: x is the outline, y are the borders between colours inside of it.
+highp vec2 sample_lines(highp vec2 p) {
+    highp vec2 uv = to_picture(p);
+    highp vec2 size = pen / (pixels * fit);
+    highp vec4 here = sample_uv(uv);
+    highp vec4 right = sample_uv(uv + vec2(size.x, 0.0));
+    highp vec4 up = sample_uv(uv + vec2(0.0, size.y));
+    highp float around = min(min(right.a, up.a),
+        min(sample_uv(uv - vec2(size.x, 0.0)).a, sample_uv(uv - vec2(0.0, size.y)).a));
+
+    highp float solid = step(0.35, here.a);
+    highp float outline = solid * (1.0 - step(0.35, around));
+    highp float inner = solid * smoothstep(0.10, 0.34, max(distance(here.rgb, right.rgb), distance(here.rgb, up.rgb)));
+    return vec2(outline, inner * (1.0 - outline));
 }
 
 void fragment() {
@@ -56,10 +89,36 @@ void fragment() {
     highp vec4 picture = 0.25 * (sample_picture(p + off) + sample_picture(p - off)
         + sample_picture(p + vec2(off.x, -off.y)) + sample_picture(p + vec2(-off.x, off.y)));
 
-    if (picture.a > 0.0) {
+    highp float cover = picture.a;
+
+    if (drawing >= 0.0) {
+        highp vec2 lines = 0.25 * (sample_lines(p + off) + sample_lines(p - off)
+            + sample_lines(p + vec2(off.x, -off.y)) + sample_lines(p + vec2(-off.x, off.y)));
+
+        // The pen starts at the top and goes around clockwise.
+        highp float turn = fract(atan(p.x, p.y) / 6.2831853 + 1.0);
+        highp float reach = drawing / 0.6 * 1.05;
+        highp float traced = step(turn, reach);
+        highp float tip = traced * smoothstep(0.10, 0.0, reach - turn) * step(drawing, 0.6);
+
+        // The filling follows with a bright front of its own.
+        highp float depth = 0.5 - 0.5 * p.y;
+        highp float level = (drawing - 0.5) / 0.5 * 1.1;
+        highp float filled = smoothstep(0.0, 0.08, level - depth);
+        highp float front = filled * smoothstep(0.16, 0.0, level - depth) * step(drawing, 0.999);
+
+        highp float light = pow(dot(picture.rgb, vec3(0.30, 0.59, 0.11)) / max(picture.a, 0.001), 0.8);
+        highp float body = picture.a * filled * (0.42 + 0.25 * front);
+        highp float stroke = clamp(lines.x * traced * (0.85 + 0.15 * tip) + lines.y * filled * 0.42, 0.0, 1.0);
+
+        highp vec3 ink = mix(mix(DARK, LIT, light), LIT, 0.35 * front);
+        color = mix(mix(color, ink, max(body, overlay)), mix(PEN, LIT, tip), max(stroke, overlay * step(body, 0.001)));
+        cover = max(body, stroke);
+    }
+    else if (picture.a > 0.0) {
         highp vec3 own = picture.rgb / picture.a;
         highp float light = pow(dot(own, vec3(0.30, 0.59, 0.11)), 0.85);
-        color = mix(color, mix(mix(DARK, LIT, light), own, 0.45), picture.a);
+        color = mix(color, mix(mix(DARK, LIT, light), own, 0.45), max(picture.a, overlay));
     }
 
     // The wave is tied to the window, so it runs on from one screen to the next. Leans from cool to warm.
@@ -76,5 +135,5 @@ void fragment() {
 
     color = mix(color, RIM, smoothstep(-2.6 * texel.y, -1.4 * texel.y, edge));
 
-    COLOR = zFromSrgb(vec4(clamp(color, 0.0, 1.0), inside));
+    COLOR = zFromSrgb(vec4(clamp(color, 0.0, 1.0), inside * mix(1.0, cover, overlay)));
 }

@@ -1,0 +1,26 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+              Orientation="Vertical"
+              SeparationOverride="6"
+              SetWidth="236">
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-showcase'}" VerticalExpand="True">
+        <Control>
+            <terminal:TerminalText Name="Hint" Text="{Loc 'bw-terminal-vending-hint'}" VerticalAlignment="Top" />
+            <BoxContainer Name="Item" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <terminal:TerminalPicture Name="Picture" MaxScale="4" Drawn="True" SetHeight="150" />
+                <terminal:TerminalText Name="ItemName" />
+                <Label Name="Hidden" Text="{Loc 'bw-terminal-vending-hidden'}" StyleClasses="TerminalWarning" Visible="False" />
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <terminal:TerminalText Name="Description" VerticalAlignment="Top" />
+                </ScrollContainer>
+                <terminal:TerminalField Name="Value" />
+            </BoxContainer>
+        </Control>
+    </terminal:TerminalSection>
+    <terminal:TerminalSection Name="BalanceSection" Title="{Loc 'bw-terminal-vending-balance'}" Visible="False">
+        <Label Name="Balance" StyleClasses="TerminalBig" HorizontalAlignment="Center" />
+    </terminal:TerminalSection>
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-status'}">
+        <Label Name="Status" StyleClasses="TerminalBig" HorizontalAlignment="Center" />
+    </terminal:TerminalSection>
+</BoxContainer>

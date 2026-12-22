@@ -148,3 +148,17 @@ bw-terminal-chat-info = { $talk-key } to talk, { $cycle-key } for channel
 bw-terminal-chat-info-talk = { $talk-key } to talk
 bw-terminal-chat-info-cycle = Click to talk, { $cycle-key } for channel
 bw-terminal-chat-info-unbound = Click to talk
+
+bw-terminal-vending-goods = Goods
+bw-terminal-vending-showcase = Showcase
+bw-terminal-vending-hint = Point at an item to take a closer look.
+bw-terminal-vending-hidden = Hidden stock
+bw-terminal-vending-left = Left
+bw-terminal-vending-price = Price
+bw-terminal-vending-none = none
+bw-terminal-vending-balance = Balance
+bw-terminal-vending-status = Status
+bw-terminal-vending-ready = Ready
+bw-terminal-vending-ejecting = Vending
+bw-terminal-vending-denied = Denied
+bw-terminal-vending-not-found = Nothing found
