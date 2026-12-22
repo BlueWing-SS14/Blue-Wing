@@ -10,12 +10,14 @@ using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.Ghost;
 using Content.Server.Power.Components;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
+using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -40,6 +42,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private GhostSystem _ghost = default!;
+    [Dependency] private IConfigurationManager _config = default!; // RW
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
 
     // set used to prevent radio feedback loops.
@@ -122,9 +125,13 @@ public sealed partial class RadioSystem : SharedRadioSystem
             speech = _chat.GetSpeechVerb(messageSource, message);
 
         message = _language.ObfuscateSpeech(message, language, messageSource); // Trauma - makes low skill garble languages even for those that can understand it
+        // RW start
+        var allowedEmojiChannels = ChatEmoji.ParseAllowedChannels(_config.GetCVar(CCVars.ChatEmojiAllowedChannels));
+        var filteredMessage = ChatEmoji.ApplyPolicy(message, ChatChannel.Radio, allowedEmojiChannels);
+        // RW end
         var content = escapeMarkup
-            ? FormattedMessage.EscapeText(message)
-            : message;
+            ? FormattedMessage.EscapeText(filteredMessage) // RW
+            : filteredMessage; // RW
 
         // var wrappedMessage = Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
         //     ("color", channel.Color),
@@ -151,6 +158,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         // <Trauma> - language slop
         var obfuscated = _language.ObfuscateSpeech(message, language);
+        obfuscated = ChatEmoji.ApplyPolicy(obfuscated, ChatChannel.Radio, allowedEmojiChannels); // RW
         if (escapeMarkup)
             obfuscated = FormattedMessage.EscapeText(obfuscated);
         var obfuscatedWrapped = _chat.WrapMessage(null, null, channel, messageSource, name, obfuscated, speech, language, null, jobIcon, jobName);

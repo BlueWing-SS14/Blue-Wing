@@ -6,6 +6,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.Interaction;
 using Content.Server.Power.EntitySystems;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Labels.Components;
@@ -18,6 +19,7 @@ using Content.Shared.Speech.Components;
 using Content.Shared.Telephone;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Random;
@@ -40,6 +42,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IReplayRecordingManager _replay = default!;
+    [Dependency] private IConfigurationManager _config = default!; // RW
 
     // Has set used to prevent telephone feedback loops
     private HashSet<(EntityUid, string, Entity<TelephoneComponent>)> _recentChatMessages = new();
@@ -374,9 +377,13 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         else
             speech = _chat.GetSpeechVerb(messageSource, message);
 
+        // RW start
+        var allowedEmojiChannels = ChatEmoji.ParseAllowedChannels(_config.GetCVar(CCVars.ChatEmojiAllowedChannels));
+        var filteredMessage = ChatEmoji.ApplyPolicy(message, ChatChannel.Local, allowedEmojiChannels);
+        // RW end
         var content = escapeMarkup
-            ? FormattedMessage.EscapeText(message)
-            : message;
+            ? FormattedMessage.EscapeText(filteredMessage) // RW
+            : filteredMessage; // RW
 
         var wrappedMessage = Loc.GetString(speech.Bold ? "chat-telephone-message-wrap-bold" : "chat-telephone-message-wrap",
             ("color", Color.White),
@@ -388,7 +395,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
 
         var chat = new ChatMessage(
             ChatChannel.Local,
-            message,
+            filteredMessage, // RW
             wrappedMessage,
             NetEntity.Invalid,
             null);

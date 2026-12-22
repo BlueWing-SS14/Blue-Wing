@@ -1,0 +1,159 @@
+- type: chatCustomEmoji
+  id: agony
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: agony
+
+- type: chatCustomEmoji
+  id: bluewing
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: bluewing
+
+- type: chatCustomEmoji
+  id: bluntnervous
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: bluntnervous
+
+- type: chatCustomEmoji
+  id: bluntstinky
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: bluntstinky
+
+- type: chatCustomEmoji
+  id: bruhnt
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: bruhnt
+
+- type: chatCustomEmoji
+  id: bwe
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: bwe
+
+- type: chatCustomEmoji
+  id: clueless
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: clueless
+
+- type: chatCustomEmoji
+  id: despair
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: despair
+
+- type: chatCustomEmoji
+  id: duraley
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: duraley
+
+- type: chatCustomEmoji
+  id: emodziodnoklass
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: emodziodnoklass
+
+- type: chatCustomEmoji
+  id: fortune
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: fortune
+
+- type: chatCustomEmoji
+  id: gagaga
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: gagaga
+
+- type: chatCustomEmoji
+  id: godo
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: godo
+
+- type: chatCustomEmoji
+  id: gosling
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: gosling
+
+- type: chatCustomEmoji
+  id: halal
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: halal
+
+- type: chatCustomEmoji
+  id: haram
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: haram
+
+- type: chatCustomEmoji
+  id: negativ4ik
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: negativ4ik
+
+- type: chatCustomEmoji
+  id: nerd
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: nerd
+
+- type: chatCustomEmoji
+  id: niceportrait
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: niceportrait
+
+- type: chatCustomEmoji
+  id: ohmygod
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: ohmygod
+
+- type: chatCustomEmoji
+  id: pidoras
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: pidoras
+
+- type: chatCustomEmoji
+  id: pozitiv4ik
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: pozitiv4ik
+
+- type: chatCustomEmoji
+  id: rjakich
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: rjakich
+
+- type: chatCustomEmoji
+  id: shock
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: shock
+
+- type: chatCustomEmoji
+  id: shrekek
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: shrekek
+
+- type: chatCustomEmoji
+  id: sisyphus
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: sisyphus
+
+- type: chatCustomEmoji
+  id: sitting
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: sitting
+
+- type: chatCustomEmoji
+  id: smileface
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: smileface
+
+- type: chatCustomEmoji
+  id: stare
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: stare
+
+- type: chatCustomEmoji
+  id: troll
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: troll
+
+- type: chatCustomEmoji
+  id: watchyobak
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: watchyobak
+
+- type: chatCustomEmoji
+  id: xdd
+  rsiPath: /Textures/_RW/Interface/Chat/custom_emoji.rsi
+  state: xdd

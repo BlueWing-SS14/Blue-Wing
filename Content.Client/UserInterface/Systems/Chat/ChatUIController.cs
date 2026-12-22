@@ -5,6 +5,7 @@ using Content.Trauma.Common.Input;
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
+using Content.Client._RW.UserInterface.Systems.Chat.RichText;
 using Content.Client.Administration.Managers;
 using Content.Client.Chat;
 using Content.Client.Chat.Managers;
@@ -200,6 +201,7 @@ public sealed partial class ChatUIController : UIController
         SubscribeNetworkEvent<DamageForceSayEvent>(OnDamageForceSay);
         _config.OnValueChanged(CCVars.ChatEnableColorName, (value) => { _chatNameColorsEnabled = value; });
         _chatNameColorsEnabled = _config.GetCVar(CCVars.ChatEnableColorName);
+        _config.OnValueChanged(CCVars.ChatEmojiAllowedChannels, OnEmojiAllowedChannelsChanged, true); // RW
 
         _speechBubbleRoot = new LayoutContainer();
 
@@ -464,8 +466,18 @@ public sealed partial class ChatUIController : UIController
 
     private void CreateSpeechBubble(EntityUid entity, SpeechBubbleData speechData)
     {
+        // RW start
+        var bubbleMessage = new ChatMessage(speechData.Message)
+        {
+            WrappedMessage = ChatEmojiRichText.ReplaceEmojiMarkup(
+                speechData.Message.WrappedMessage,
+                IsEmojiAllowed(speechData.Message.Channel),
+                _prototypeManager)
+        };
+        // RW end
+
         var bubble =
-            SpeechBubble.CreateSpeechBubble(speechData.Type, speechData.Message, entity);
+            SpeechBubble.CreateSpeechBubble(speechData.Type, bubbleMessage, entity); // RW
 
         bubble.OnDied += SpeechBubbleDied;
 
@@ -730,7 +742,7 @@ public sealed partial class ChatUIController : UIController
     public void UpdateSelectedChannel(ChatBox box)
     {
         // <Goobstation> - Starlight collective mind port
-        var (prefixChannel, _, radioChannel, collectiveMind) = SplitInputContents(box.ChatInput.Input.Text.ToLower());
+        var (prefixChannel, _, radioChannel, collectiveMind) = SplitInputContents(box.ChatInput.Input.Text.ToLowerInvariant()); // RW
 
         switch (prefixChannel)
         {
@@ -745,6 +757,8 @@ public sealed partial class ChatUIController : UIController
                 break;
         }
         // </Goobstation>
+
+        UpdateEmojiAvailability(box, prefixChannel); // RW
     }
 
     // Goobstation - Starlight collective mind port
@@ -987,6 +1001,7 @@ public sealed partial class ChatUIController : UIController
     public void RegisterChat(ChatBox chat)
     {
         _chats.Add(chat);
+        UpdateSelectedChannel(chat); // RW
     }
 
     public void UnregisterChat(ChatBox chat)
