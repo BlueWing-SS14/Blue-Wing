@@ -1,3 +1,4 @@
+using Content.Server._BW.Gulag;
 using Content.Server.Popups;
 using Content.Shared.Administration;
 using Content.Shared.GameTicking;
@@ -42,6 +43,14 @@ namespace Content.Server.Ghost
                     .PopupEntity(deniedMessage, frozen, frozen);
                 return;
             }
+
+            // BW start: Prevent gulagged players from ghosting
+            if (_entities.System<GulagSystem>().IsUserGulagged(player.UserId))
+            {
+                shell.WriteLine(Loc.GetString("ghost-command-denied"));
+                return;
+            }
+            // BW end
 
             var minds = _entities.System<SharedMindSystem>();
             if (!minds.TryGetMind(player, out var mindId, out var mind))

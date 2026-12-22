@@ -1,0 +1,14 @@
+- type: adminVerb
+  id: AdminSmiteGoodBoy
+  categoryPrototype: Smite
+  name: admin-smite-good-boy-name
+  description: admin-smite-good-boy-description
+  icon:
+    sprite: _BW/Clothing/Neck/lewd_neck.rsi
+    state: shockcollar
+  whitelist:
+    components:
+    - Inventory
+    - HumanoidProfile
+  effects:
+  - !type:GoodBoyCollarEntityEffect

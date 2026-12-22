@@ -387,7 +387,7 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
         _appearance.SetData(receiver, MaterialStorageVisuals.Inserting, true);
         Dirty(receiver, insertingComp);
 
-        var ev = new MaterialEntityInsertedEvent(toInsert, material, multiplier); // Trauma - added toInsert/multiplier
+        var ev = new MaterialEntityInsertedEvent(toInsert, material, multiplier, user); // Trauma - added toInsert/multiplier; BW - added user
         RaiseLocalEvent(receiver, ref ev);
         return true;
     }

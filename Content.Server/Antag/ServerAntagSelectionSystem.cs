@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Linq;
+using Content.Server._BW.Gulag;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.GameTicking.Events;
@@ -27,6 +28,7 @@ public sealed partial class ServerAntagSelectionSystem : AntagSelectionSystem
     [Dependency] private IServerPreferencesManager _pref = default!;
     [Dependency] private GhostRoleSystem _ghostRole = default!;
     [Dependency] private PlayTimeTrackingSystem _playTime = default!;
+    [Dependency] private GulagSystem _gulag = default!; // BW: Exclude gulagged players from antag selection
 
     [SubscribeLocalEvent(after: [typeof(GhostRoleSystem)])] // Trauma - run after ghost role system
     private void OnTakeGhostRole(Entity<GhostRoleAntagSpawnerComponent> ent, ref TakeGhostRoleEvent args)
@@ -116,6 +118,18 @@ public sealed partial class ServerAntagSelectionSystem : AntagSelectionSystem
             yield return antag;
         }
     }
+
+    // BW start: Exclude gulagged players from antag selection
+    public override bool IsSessionValid(ICommonSession player,
+        Entity<AntagSelectionComponent> gameRule,
+        AntagSpecifierPrototype def)
+    {
+        if (_gulag.IsUserGulagged(player.UserId))
+            return false;
+
+        return base.IsSessionValid(player, gameRule, def);
+    }
+    // BW end
 
     public override void SendBriefing(ICommonSession? session, string briefing, Color? briefingColor, SoundSpecifier? briefingSound)
     {

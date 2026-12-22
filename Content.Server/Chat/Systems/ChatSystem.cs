@@ -8,6 +8,7 @@ using Content.Trauma.Common.CollectiveMind;
 using Robust.Shared.Utility;
 // </Trauma>
 using System.Globalization;
+using Content.Server._BW.Gulag;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
@@ -193,6 +194,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!CanSendInGame(message, shell, player))
             return;
 
+        // BW start: Block or punish gulag IC chat attempts
+        if (TryHandleGulagChatMessage(source, player))
+            return;
+        // BW end
+
         ignoreActionBlocker = CheckIgnoreSpeechBlocker(source, ignoreActionBlocker);
 
         // this method is a disaster
@@ -315,6 +321,11 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (player?.AttachedEntity is not { Valid: true } entity || source != entity)
             return;
 
+        // BW start: Block or punish gulag in-game OOC chat attempts
+        if (TryHandleGulagChatMessage(source, player, isInGameOoc: true))
+            return;
+        // BW end
+
         message = SanitizeInGameOOCMessage(message);
 
         var sendType = type;
@@ -347,6 +358,18 @@ public sealed partial class ChatSystem : SharedChatSystem
                 break;
         }
     }
+
+    // BW start: Helper to raise gulag chat attempt event
+    private bool TryHandleGulagChatMessage(EntityUid source, ICommonSession? player, bool isInGameOoc = false)
+    {
+        if (player == null)
+            return false;
+
+        var ev = new GulagChatMessageAttemptEvent(isInGameOoc);
+        RaiseLocalEvent(source, ev);
+        return ev.Cancelled;
+    }
+    // BW end
 }
 
 /// <summary>

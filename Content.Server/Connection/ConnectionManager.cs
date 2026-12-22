@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
+using Content.Server._BW.Gulag;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Connection.IPIntel;
@@ -132,7 +133,10 @@ namespace Content.Server.Connection
 
         private async Task NetMgrOnConnecting(NetConnectingArgs e)
         {
-            var deny = await ShouldDeny(e);
+            // BW start: Collect temporary bans so hits are recorded even when admitted
+            var tempBans = new List<BanDef>();
+            var deny = await ShouldDeny(e, tempBans);
+            // BW end
 
             var addr = e.IP.Address;
             var userId = e.UserId;
@@ -147,8 +151,11 @@ namespace Content.Server.Connection
                 var (reason, msg, banHits) = deny.Value;
 
                 var id = await _db.AddConnectionLogAsync(userId, e.UserName, addr, hwid, trust, reason, serverId);
-                if (banHits is { Count: > 0 })
-                    await _db.AddServerBanHitsAsync(id, banHits);
+                // BW start: Record temporary ban hits even when denied for another reason
+                var hitsToRecord = banHits is { Count: > 0 } ? banHits : tempBans;
+                if (hitsToRecord.Count > 0)
+                    await _db.AddServerBanHitsAsync(id, hitsToRecord);
+                // BW end
 
                 var properties = new Dictionary<string, object>();
                 if (reason == ConnectionDenyReason.Full)
@@ -158,7 +165,11 @@ namespace Content.Server.Connection
             }
             else
             {
-                await _db.AddConnectionLogAsync(userId, e.UserName, addr, hwid, trust, null, serverId);
+                // BW start: Record temporary ban hits when admitting a player to the gulag
+                var id = await _db.AddConnectionLogAsync(userId, e.UserName, addr, hwid, trust, null, serverId);
+                if (tempBans.Count > 0)
+                    await _db.AddServerBanHitsAsync(id, tempBans);
+                // BW end
 
                 if (!ServerPreferencesManager.ShouldStorePrefs(e.AuthType))
                     return;
@@ -208,7 +219,7 @@ namespace Content.Server.Connection
          * TODO: Break this apart into is constituent steps.
          */
         private async Task<(ConnectionDenyReason, string, List<BanDef>? bansHit)?> ShouldDeny(
-            NetConnectingArgs e)
+            NetConnectingArgs e, List<BanDef> tempBans) // BW: Collect active temp ban hits
         {
             // Check if banned.
             var addr = e.IP.Address;
@@ -229,12 +240,27 @@ namespace Content.Server.Connection
             }
 
             var bans = await _db.GetBansAsync(addr, userId, hwId, modernHwid, includeUnbanned: false);
-            if (bans.Count > 0)
+            // BW start: Admit active temp bans only when the gulag map is active
+            var permanentBans = bans.Where(ban => ban.ExpirationTime == null).ToList();
+            if (permanentBans.Count > 0)
             {
-                var firstBan = bans[0];
+                var firstBan = permanentBans[0];
                 var message = firstBan.FormatBanMessage(_cfg, _loc);
                 return (ConnectionDenyReason.Ban, message, bans);
             }
+
+            if (bans.Count > 0)
+            {
+                if (_entityManager.SystemOrNull<GulagSystem>() is not { IsGulagMapActive: true })
+                {
+                    var firstBan = bans[0];
+                    var message = firstBan.FormatBanMessage(_cfg, _loc);
+                    return (ConnectionDenyReason.Ban, message, bans);
+                }
+
+                tempBans.AddRange(bans);
+            }
+            // BW end
 
             if (HasTemporaryBypass(userId))
             {

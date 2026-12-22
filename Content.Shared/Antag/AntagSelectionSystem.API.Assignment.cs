@@ -82,7 +82,7 @@ public abstract partial class AntagSelectionSystem
     /// <param name="def">Antag definition we're checking against.</param>
     /// <returns>True if there is nothing stopping this session from becoming this antagonist.</returns>
     [PublicAPI]
-    public bool IsSessionValid(ICommonSession player,
+    public virtual bool IsSessionValid(ICommonSession player, // BW: Allow server override for gulag checks
         Entity<AntagSelectionComponent> gameRule,
         AntagSpecifierPrototype def)
     {
