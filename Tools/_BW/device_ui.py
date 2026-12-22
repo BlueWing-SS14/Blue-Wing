@@ -1,0 +1,501 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# /// script
+# dependencies = ["pillow>=10"]
+# ///
+"""
+Generates the pixel-art textures of the Blue Wing "device" UI style.
+
+Everything is drawn at 1x and saved doubled with nearest neighbour, so the game can use the textures as plain
+nine-patches without any texture scale. Keys and other tinted parts are greyscale: the stylesheet colours them.
+
+Run from the repository root: uv run Tools/_BW/device_ui.py
+"""
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "Resources/Textures/_BW/Interface/Device"
+HUD_OUT = ROOT / "Resources/Textures/_BW/Interface/DeviceHud"
+SCALE = 2
+
+# Painted surfaces. Keep in sync with DevicePalettes.cs.
+OUTLINE = "#08090A"
+HOUSING, HOUSING_HI, HOUSING_LO, HOUSING_WORN = "#25272A", "#34373A", "#17181A", "#3C3F42"
+SCREW, SCREW_SLOT = "#3E4144", "#141516"
+PLATE, PLATE_HI, PLATE_LO = "#1D1F21", "#2C2E31", "#121314"
+HEADER, HEADER_HI = "#151617", "#2B2D2F"
+SCREEN, SCREEN_LINE, SCREEN_RIM_LO, SCREEN_RIM_HI = "#0B0F0C", "#0E1410", "#050706", "#2E3230"
+WELL = "#0C0D0D"
+# Console glass, see TerminalPalette in TerminalStylesheet.cs.
+GLASS, TERMINAL_DIM, TERMINAL_BRIGHT = "#080B09", "#6F9069", "#C3DFB6"
+AMBER, AMBER_DIM = "#B98F4F", "#6B5530"
+LED_GREEN, LED_RED, LED_AMBER = "#79B06A", "#C0463A", "#D39A45"
+KEY_RED = "#5E2623"
+
+
+def rgba(h, a=255):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+
+
+def grey(v):
+    """Greyscale level for tinted textures, 1.0 = white."""
+    g = max(0, min(255, round(v * 255)))
+    return g, g, g, 255
+
+
+def shade(colour, k):
+    r, g, b, a = rgba(colour) if isinstance(colour, str) else colour
+    f = lambda c: max(0, min(255, round(c * k)))
+    return f(r), f(g), f(b), a
+
+
+def new(w, h, fill=(0, 0, 0, 0)):
+    return Image.new("RGBA", (w, h), rgba(fill) if isinstance(fill, str) else fill)
+
+
+def save(img, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    img.resize((img.width * SCALE, img.height * SCALE), Image.NEAREST).save(OUT / name)
+
+
+# ---------------------------------------------------------------- keys
+
+FACE = 0.78  # the stylesheet divides key colours by this, so a tint lands on the face as is
+
+
+def key(w, h, lip, pressed=False):
+    """
+    A key seen slightly from above: bright top edge, face, bright rim, darker front lip. A pressed key loses
+    one row on top (it sank) and most of its lip.
+    """
+    img = new(w, h)
+    px = img.load()
+    top = 1 if pressed else 0
+    lip = max(1, lip - 1) if pressed else lip
+    face_end = h - 1 - lip  # first lip row
+    for y in range(top, h):
+        for x in range(w):
+            if x in (0, w - 1) and y in (top, h - 1):
+                continue
+            if x in (0, w - 1) or y in (top, h - 1):
+                px[x, y] = rgba(OUTLINE)
+            elif y >= face_end:
+                px[x, y] = grey(0.44 if x in (1, w - 2) else 0.5)
+            elif y == face_end - 1:
+                px[x, y] = grey(0.88)
+            elif y == top + 1:
+                px[x, y] = grey(0.62 if pressed else 1.0)
+            elif x == 1:
+                px[x, y] = grey(0.7 if pressed else 0.9)
+            elif x == w - 2:
+                px[x, y] = grey(0.66)
+            else:
+                px[x, y] = grey(FACE)
+    return img
+
+
+def close_key():
+    img = key(11, 11, 2)
+    tinted = Image.new("RGBA", img.size)
+    tp, sp = tinted.load(), img.load()
+    r, g, b, _ = rgba(KEY_RED)
+    for y in range(img.height):
+        for x in range(img.width):
+            v, _, _, a = sp[x, y]
+            tp[x, y] = (round(r * v / 255 / FACE), round(g * v / 255 / FACE), round(b * v / 255 / FACE), a) if a else (0, 0, 0, 0)
+    d = ImageDraw.Draw(tinted)
+    mark = rgba("#D8C9C0")
+    for i in range(4):
+        d.point([(3 + i, 2 + i), (6 - i, 2 + i)], fill=mark)
+    return tinted
+
+
+# ---------------------------------------------------------------- surfaces
+
+def housing(w=16, h=16):
+    """Window body: dark painted metal with a bevel, worn paint and screws in the lower corners."""
+    img = new(w, h, HOUSING)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=rgba(HOUSING_HI))
+    d.line((1, 1, 1, h - 2), fill=rgba(HOUSING_HI))
+    d.line((1, h - 2, w - 2, h - 2), fill=rgba(HOUSING_LO))
+    d.line((w - 2, 2, w - 2, h - 2), fill=rgba(HOUSING_LO))
+    for x, y in ((2, 1), (3, 1), (1, 3), (w - 3, h - 2), (w - 2, h - 4)):
+        img.putpixel((x, y), rgba(HOUSING_WORN))
+    for sx, sy in ((3, h - 6), (w - 6, h - 6)):
+        screw(img, sx, sy)
+    return img
+
+
+def screw(img, sx, sy):
+    d = ImageDraw.Draw(img)
+    d.rectangle((sx, sy, sx + 2, sy + 2), fill=rgba(SCREW))
+    img.putpixel((sx, sy), shade(SCREW, 1.3))
+    img.putpixel((sx + 1, sy + 1), rgba(SCREW_SLOT))
+    img.putpixel((sx + 2, sy + 2), shade(SCREW, 0.6))
+
+
+def plate(w=8, h=8):
+    """A raised plate inside a window."""
+    img = new(w, h, PLATE)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=rgba(PLATE_HI))
+    d.line((1, 1, 1, h - 2), fill=rgba(PLATE_HI))
+    d.line((1, h - 2, w - 2, h - 2), fill=rgba(PLATE_LO))
+    d.line((w - 2, 2, w - 2, h - 2), fill=rgba(PLATE_LO))
+    return img
+
+
+def header(w=8, h=8):
+    """Title strip: a sunken dark nameplate across the top of a window."""
+    img = new(w, h, HEADER)
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=rgba(OUTLINE))
+    d.line((0, h - 1, w - 1, h - 1), fill=rgba(HEADER_HI))
+    return img
+
+
+def header_alert(w=8, h=8):
+    img = header(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 1, w - 1, h - 2), fill=rgba("#3A1A17"))
+    return img
+
+
+def sunken(fill, w=8, h=8, scanlines=False):
+    """Something set into the panel: dark rim top and left, lit lip bottom and right."""
+    img = new(w, h, fill)
+    d = ImageDraw.Draw(img)
+    if scanlines:
+        for y in range(2, h - 1, 2):
+            d.line((1, y, w - 2, y), fill=rgba(SCREEN_LINE))
+    d.line((0, 0, w - 1, 0), fill=rgba(SCREEN_RIM_LO))
+    d.line((0, 0, 0, h - 1), fill=rgba(SCREEN_RIM_LO))
+    d.line((1, 1, w - 2, 1), fill=shade(fill, 0.6))
+    d.line((0, h - 1, w - 1, h - 1), fill=rgba(SCREEN_RIM_HI))
+    d.line((w - 1, 0, w - 1, h - 1), fill=rgba(SCREEN_RIM_HI))
+    return img
+
+
+def monitor(w=20, h=20, case=3):
+    """A console: a metal case around plain glass. The scanlines on it move, a shader draws them."""
+    img = new(w, h, HOUSING)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=rgba(HOUSING_HI))
+    d.line((1, 1, 1, h - 2), fill=rgba(HOUSING_HI))
+    d.line((1, h - 2, w - 2, h - 2), fill=rgba(HOUSING_LO))
+    d.line((w - 2, 1, w - 2, h - 2), fill=rgba(HOUSING_LO))
+    a, r, b = case, w - 1 - case, h - 1 - case
+    d.rectangle((a, a, r, b), fill=rgba(GLASS), outline=rgba(OUTLINE))
+    d.line((a, b, r, b), fill=rgba(SCREEN_RIM_HI))
+    d.line((r, a, r, b), fill=rgba(SCREEN_RIM_HI))
+    # The corners of the glass are cut, a tube is never a clean rectangle.
+    for x, y in ((a + 1, a + 1), (r - 1, a + 1), (a + 1, b - 1), (r - 1, b - 1)):
+        d.point((x, y), fill=rgba(OUTLINE))
+    return img
+
+
+def check(on, size=8):
+    """A text-mode checkbox: an outlined block, filled when on."""
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, size - 1, size - 1), fill=rgba(GLASS), outline=rgba(TERMINAL_DIM))
+    if on:
+        d.rectangle((2, 2, size - 3, size - 3), fill=rgba(TERMINAL_BRIGHT))
+    return img
+
+
+def frame(w=8, h=8):
+    """Only the rims of a recess, laid over the colour sliders."""
+    img = sunken(WELL, w, h)
+    ImageDraw.Draw(img).rectangle((1, 1, w - 2, h - 2), fill=(0, 0, 0, 0))
+    return img
+
+
+def tooltip(w=6, h=6):
+    img = new(w, h, HEADER)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=rgba(HOUSING_HI))
+    return img
+
+
+def stripe(w=8, h=8):
+    """A dark band with thin rails, used behind big headings."""
+    img = new(w, h, HEADER)
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=rgba(OUTLINE))
+    d.line((0, 1, w - 1, 1), fill=rgba(HOUSING_HI))
+    d.line((0, h - 2, w - 1, h - 2), fill=rgba(OUTLINE))
+    d.line((0, h - 1, w - 1, h - 1), fill=rgba(HOUSING_HI))
+    return img
+
+
+# ---------------------------------------------------------------- indicators
+
+def led(colour, on, size=8):
+    """A lamp in a bezel. The same size as the checkbox it replaces."""
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    d.ellipse((0, 0, size - 1, size - 1), fill=rgba(OUTLINE))
+    d.ellipse((1, 1, size - 2, size - 2), fill=rgba(SCREEN_RIM_HI))
+    lens = rgba(colour) if on else shade(colour, 0.22)
+    d.ellipse((2, 2, size - 3, size - 3), fill=lens)
+    img.putpixel((3, 3), shade(lens, 1.5))
+    return img
+
+
+def segment(colour):
+    """One cell of a bar: lit segment with a dark gap, tiled by the stylesheet."""
+    img = new(3, 15, (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 1, 1, 13), fill=rgba(colour))
+    d.point((0, 1), fill=shade(colour, 1.25))
+    return img
+
+
+def groove(fill=None, w=13, h=13):
+    """Slider groove: transparent around a sunken slot, so the grabber can stand taller than it."""
+    img = new(w, h)
+    slot = sunken(WELL, w, 4)
+    img.alpha_composite(slot, (0, 5))
+    if fill:
+        ImageDraw.Draw(img).rectangle((1, 6, w - 2, 7), fill=rgba(fill))
+    return img
+
+
+def switch_track():
+    img = new(23, 12)
+    img.alpha_composite(sunken("#FFFFFF", 23, 10).convert("RGBA"), (0, 1))
+    # Tinted by the stylesheet: keep the slot light and let the rims stay dark.
+    return img
+
+
+def pda_case(w=20, h=20):
+    """A handheld's shell in grey: the PDA tints it with the owner's job colour."""
+    img = new(w, h)
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            # Rounded corners, two pixels.
+            corner = min(x, w - 1 - x) + min(y, h - 1 - y)
+            if corner < 2 and min(x, w - 1 - x) < 2 and min(y, h - 1 - y) < 2:
+                if (min(x, w - 1 - x), min(y, h - 1 - y)) in ((0, 0), (0, 1), (1, 0)):
+                    continue
+            edge_x, edge_y = min(x, w - 1 - x), min(y, h - 1 - y)
+            if edge_x == 0 or edge_y == 0 or (edge_x == 1 and edge_y == 1):
+                px[x, y] = rgba(OUTLINE)
+            elif y == 1 or x == 1:
+                px[x, y] = grey(0.95)
+            elif y == h - 2 or x == w - 2:
+                px[x, y] = grey(0.5)
+            else:
+                px[x, y] = grey(FACE)
+    for sx, sy in ((3, h - 6), (w - 6, h - 6)):
+        screw_grey(img, sx, sy)
+    return img
+
+
+def screw_grey(img, sx, sy):
+    d = ImageDraw.Draw(img)
+    d.rectangle((sx, sy, sx + 2, sy + 2), fill=grey(0.6))
+    img.putpixel((sx, sy), grey(0.85))
+    img.putpixel((sx + 1, sy + 1), grey(0.25))
+    img.putpixel((sx + 2, sy + 2), grey(0.4))
+
+
+def pda_band(w=6, h=6):
+    """A coloured trim strip across the shell, tinted by the PDA."""
+    img = new(w, h, grey(FACE))
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=grey(0.95))
+    d.line((0, h - 1, w - 1, h - 1), fill=grey(0.55))
+    return img
+
+
+def bezel(w=8, h=8):
+    """The black frame around a handheld's screen."""
+    img = new(w, h, "#0A0B0B")
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=rgba(OUTLINE))
+    d.line((0, 0, 0, h - 1), fill=rgba(OUTLINE))
+    d.line((0, h - 1, w - 1, h - 1), fill=rgba("#3A3D40"))
+    d.line((w - 1, 0, w - 1, h - 1), fill=rgba("#3A3D40"))
+    return img
+
+
+def blank(w=1, h=1):
+    return new(w, h)
+
+
+# ---------------------------------------------------------------- HUD theme
+# The HUD scales its own textures, so these are saved at 1x with the sizes of Textures/Interface/Default.
+
+def save_hud(img, name):
+    path = HUD_OUT / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path)
+
+
+def slot(size=32):
+    """An inventory slot: a dark recess with faint scanlines."""
+    img = new(size, size, "#121314")
+    d = ImageDraw.Draw(img)
+    for y in range(3, size - 2, 2):
+        d.line((2, y, size - 3, y), fill=rgba("#15171A"))
+    d.rectangle((0, 0, size - 1, size - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, size - 2, 1), fill=rgba("#0A0B0B"))
+    d.line((1, 1, 1, size - 2), fill=rgba("#0A0B0B"))
+    d.line((1, size - 2, size - 2, size - 2), fill=rgba(HOUSING_HI))
+    d.line((size - 2, 1, size - 2, size - 2), fill=rgba(HOUSING_HI))
+    return img
+
+
+def slot_highlight(size=32):
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    d.rectangle((1, 1, size - 2, size - 2), outline=rgba(AMBER))
+    for x, y in ((1, 1), (size - 2, 1), (1, size - 2), (size - 2, size - 2)):
+        img.putpixel((x, y), rgba(AMBER_DIM))
+    return img
+
+
+def item_status(highlight):
+    img = plate(16, 16)
+    if highlight:
+        ImageDraw.Draw(img).line((1, 1, 14, 1), fill=rgba(AMBER))
+    return img
+
+
+def tile(alpha):
+    img = sunken("#121314", 16, 16)
+    if alpha < 255:
+        px = img.load()
+        for y in range(16):
+            for x in range(16):
+                r, g, b, _ = px[x, y]
+                px[x, y] = (r, g, b, alpha)
+    return img
+
+
+def frame_pieces():
+    """The storage window border, cut into the nine pieces the storage UI expects."""
+    big = housing(24, 24)
+    # No screws on a storage frame, the pieces repeat.
+    ImageDraw.Draw(big).rectangle((2, 2, 21, 21), fill=rgba(HOUSING))
+    big = big.copy()
+    d = ImageDraw.Draw(big)
+    d.line((1, 1, 22, 1), fill=rgba(HOUSING_HI))
+    d.line((1, 1, 1, 22), fill=rgba(HOUSING_HI))
+    names = {
+        (0, 0): "topLeft", (1, 0): "top", (2, 0): "topRight",
+        (0, 1): "left", (1, 1): "center", (2, 1): "right",
+        (0, 2): "bottomLeft", (1, 2): "bottom", (2, 2): "bottomRight",
+    }
+    for (cx, cy), name in names.items():
+        save_hud(big.crop((cx * 8, cy * 8, cx * 8 + 8, cy * 8 + 8)), f"Storage/piece_{name}.png")
+
+
+def sidebar(name):
+    img = housing(16, 16)
+    ImageDraw.Draw(img).rectangle((2, 2, 13, 13), fill=rgba(HOUSING))
+    d = ImageDraw.Draw(img)
+    if name in ("mid", "bottom", "fat"):
+        d.line((0, 0, 15, 0), fill=rgba(HOUSING))
+        d.line((1, 0, 14, 0), fill=rgba(HOUSING))
+    if name in ("top", "mid", "fat"):
+        d.line((1, 15, 14, 15), fill=rgba(HOUSING))
+        d.line((1, 14, 14, 14), fill=rgba(HOUSING))
+    save_hud(img, f"Storage/sidebar_{name}.png")
+
+
+def slot_icons():
+    """Slot hints from the default theme, repainted from pale blue to ash so they read as stencils."""
+    src = ROOT / "Resources/Textures/Interface/Default/Slots"
+    tint = rgba("#8F877A")
+    names = []
+    for path in sorted(src.glob("*.png")):
+        img = Image.open(path).convert("RGBA")
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                r, g, b, a = px[x, y]
+                if not a:
+                    continue
+                lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255
+                px[x, y] = tuple(round(c * lum) for c in tint[:3]) + (a,)
+        save_hud(img, f"Slots/{path.name}")
+        names.append(path.name)
+    lines = ["# SPDX-License-Identifier: AGPL-3.0-or-later", "", "- files:"]
+    lines += [f"  - {n}" for n in names]
+    lines += [
+        '  license: "CC-BY-NC-SA-3.0"',
+        '  copyright: "Recoloured by Tools/_BW/device_ui.py from Textures/Interface/Default/Slots, taken from goonstation '
+        'at commit e77d85d9c1d93aa32da7702737ceeac2b56738ac, modified by PixelTK, ID slots by YoungThugSS14"',
+        '  source: "https://github.com/goonstation/goonstation"',
+        "",
+    ]
+    (HUD_OUT / "Slots/attributions.yml").write_text("\n".join(lines))
+
+
+def hud():
+    save_hud(slot(), "SlotBackground.png")
+    save_hud(slot_highlight(), "slot_highlight.png")
+    save_hud(item_status(False), "item_status_left.png")
+    save_hud(item_status(True), "item_status_left_highlight.png")
+    save_hud(item_status(False), "item_status_right.png")
+    save_hud(item_status(True), "item_status_right_highlight.png")
+    save_hud(tile(200), "Storage/tile_empty.png")
+    save_hud(tile(255), "Storage/tile_empty_opaque.png")
+    frame_pieces()
+    for name in ("top", "mid", "bottom", "fat"):
+        sidebar(name)
+    slot_icons()
+
+
+def main():
+    save(key(12, 12, 2), "key.png")
+    save(key(12, 12, 2, pressed=True), "key_pressed.png")
+    save(key(8, 8, 1), "key_small.png")
+    save(key(8, 8, 1, pressed=True), "key_small_pressed.png")
+    save(key(7, 13, 2), "grabber.png")
+    save(key(6, 6, 1), "scroll_grabber.png")
+    save(key(11, 12, 2), "thumb.png")
+    save(close_key(), "close.png")
+
+    save(housing(), "housing.png")
+    save(plate(), "plate.png")
+    save(header(), "header.png")
+    save(header_alert(), "header_alert.png")
+    # Screens are tiled and the engine draws every tile separately, so keep this one large. The height without the
+    # rims has to stay a multiple of the scanline step.
+    save(sunken(SCREEN, 64, 64, scanlines=True), "screen.png")
+    save(monitor(), "monitor.png")
+    save(check(False), "check_off.png")
+    save(check(True), "check_on.png")
+    save(frame(), "frame.png")
+    save(sunken(WELL), "well.png")
+    save(tooltip(), "tooltip.png")
+    save(stripe(), "stripe.png")
+
+    save(led(LED_GREEN, False, 10), "led_off.png")
+    save(led(LED_GREEN, True, 10), "led_on.png")
+    save(segment(AMBER_DIM), "segment.png")
+    save(groove(), "groove.png")
+    save(groove(AMBER_DIM), "groove_fill.png")
+    save(switch_track(), "switch_track.png")
+    save(blank(), "blank.png")
+    save(pda_case(), "pda_case.png")
+    save(pda_band(), "pda_band.png")
+    save(bezel(), "bezel.png")
+    hud()
+    print(f"wrote {len(list(OUT.glob('*.png')))} textures to {OUT} and {len(list(HUD_OUT.rglob('*.png')))} to {HUD_OUT}")
+
+
+if __name__ == "__main__":
+    main()
