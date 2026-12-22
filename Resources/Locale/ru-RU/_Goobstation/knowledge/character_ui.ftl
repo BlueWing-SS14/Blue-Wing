@@ -10,4 +10,4 @@ ui-character-info-objectives-label = Цели
 
 ui-character-info-no-profession = Нет должности
 
-ui-character-knowledge-placeholder-text = Навыки не зарегистрированы
+ui-character-knowledge-placeholder-text = У вас нет особых знаний

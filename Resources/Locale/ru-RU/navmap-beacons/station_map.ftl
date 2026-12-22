@@ -1,5 +1,5 @@
 station-map-window-title = Карта станции
-station-map-user-interface-flavor-left = Находитесь только в зонах своего допуска
+station-map-user-interface-flavor-left = Не паникуй
 station-map-user-interface-flavor-right = v1.42
 station-map-filter-placeholder = Поиск по названию
 station-map-unknown-station = Неизвестная станция

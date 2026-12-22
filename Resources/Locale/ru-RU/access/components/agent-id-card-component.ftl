@@ -15,7 +15,7 @@ agent-id-ui-input-name = Имя:
 agent-id-ui-input-job = Должность:
 
 agent-id-ui-os = Nuke#OS ™
-agent-id-ui-os-flavor = Личность установлена. Вопросов не последует.
+agent-id-ui-os-flavor = Когда возникают сомнения, никто не задает вопросов миму.
 # Get your mind out of the gutter.
-agent-id-ui-footer-flavor-left = Удостоверение стандартного образца
+agent-id-ui-footer-flavor-left = Просто обычная ID карта, тут не на что смотреть
 agent-id-ui-footer-flavor-right = v2.0

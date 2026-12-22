@@ -22,6 +22,6 @@ abductor-task-window-subject = Субъект 👽: {$name}
 
 abductor-task-window-species = Вид 👽: {$species}
 
-abductor-task-window-footer = зуббл нуглорп знарп 5.306
+abductor-task-window-footer = 👽👽👽👽 зуббл нуглорп знарп! 👽👽👽 5.306👽
 
 abductor-task-window-inferior = низшая форма жизни ^^^     👽👽

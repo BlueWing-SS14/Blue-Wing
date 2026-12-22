@@ -3,7 +3,7 @@ criminal-records-console-records-list-title = Члены экипажа
 criminal-records-console-select-record-info = Выбрать запись.
 criminal-records-console-no-records = Записи не найдены!
 criminal-records-console-no-record-found = Записи о выбранном сотруднике не найдены.
-criminal-records-console-flavor-left = Отсутствие записи не подтверждает невиновность.
+criminal-records-console-flavor-left = Сперва арест! Затем вопросы.
 criminal-records-console-flavor-right = v2.1
 criminal-records-console-show-all = Все
 
@@ -28,7 +28,7 @@ criminal-records-console-reason-placeholder = Пример: { $placeholder }
 
 criminal-records-console-crime-history = История преступлений
 criminal-records-history-placeholder = Впишите сюда преступление
-criminal-records-no-history = Нарушений не зарегистрировано.
+criminal-records-no-history = У этого сотрудника безупречный послужной список.
 criminal-records-add-history = Добавить
 criminal-records-delete-history = Удалить
 

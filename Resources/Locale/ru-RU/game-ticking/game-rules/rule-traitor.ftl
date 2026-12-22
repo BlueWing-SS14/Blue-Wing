@@ -1,1 +1,1 @@
-rule-traitor-added-announcement = Смена начата. Приступайте к работе.
+rule-traitor-added-announcement = Здравствуйте, экипаж! Хорошей смены!

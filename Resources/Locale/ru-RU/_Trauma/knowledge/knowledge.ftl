@@ -22,8 +22,8 @@ knowledge-construction-name = Конструирование: {$group}
 
 language-curse-pain = Вы слышите сквернословие!
 
-trauma-knowledge-title = Навыки
+trauma-knowledge-title = Вкладка знаний
 
-trauma-character-title = Личное дело
+trauma-character-title = Вкладка персонажа
 
 knowledge-zenkai-boost = Вы наконец что-то поняли — и у вас открывается второе дыхание.

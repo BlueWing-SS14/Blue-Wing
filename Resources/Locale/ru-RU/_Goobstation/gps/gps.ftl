@@ -20,4 +20,4 @@ gps-window-alarm-tooltip = Кнопка тревоги: подсвечивает
 
 gps-window-clear-tooltip = Сбрасывает выбор текущей цели.
 
-gps-window-footer-text = Без включённой видимости поиск владельца не ведётся.
+gps-window-footer-text = Не забудьте включить видимость, чтобы не потеряться!
