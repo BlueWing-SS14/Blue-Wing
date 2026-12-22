@@ -1,42 +1,36 @@
-<!-- Goobstation  start -->
-<controls:FancyWindow xmlns="https://spacestation14.io"
-               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal. The picture shrinks with the window, so it fits smaller screens -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+               xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                xmlns:viewport="clr-namespace:Content.Client.Viewport"
                xmlns:ui="clr-namespace:Content.Client.SurveillanceCamera.UI"
                Title="{Loc 'surveillance-camera-monitor-ui-window'}"
-               Resizable="False"
-               SetSize="1500 780"
-               MinSize="1500 780">
-    <!-- Goobstation  end -->
-    <BoxContainer Orientation="Horizontal">
-        <!-- Goobstation  start -->
-        <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-            <controls:StripeBack>
-                <PanelContainer>
-                    <RichTextLabel Name="StationName" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                </PanelContainer>
-            </controls:StripeBack>
-            <ui:SurveillanceCameraConsoleNavMapControl Name="NavMap" VerticalExpand="True" HorizontalExpand="True" />
-            <BoxContainer Orientation="Vertical">
-                <BoxContainer Orientation="Horizontal" VerticalExpand="True">
-                    <!-- lazy -->
-                    <Button Name="SubnetRefreshButton" Text="{Loc 'surveillance-camera-monitor-ui-refresh-subnets'}" />
-                    <Button Name="CameraRefreshButton" Text="{Loc 'surveillance-camera-monitor-ui-refresh-cameras'}" />
-                    <Button Name="CameraDisconnectButton" Text="{Loc 'surveillance-camera-monitor-ui-disconnect'}" />
+               SetSize="1340 756"
+               MinSize="960 520">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-map'}" HorizontalExpand="True">
+            <ui:SurveillanceCameraConsoleNavMapControl Name="NavMap" />
+        </terminal:TerminalSection>
+        <BoxContainer Orientation="Vertical" SetWidth="620" SeparationOverride="6">
+            <terminal:TerminalText Name="StationName" HorizontalAlignment="Center" />
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-camera-picture'}" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <Control Name="CameraViewBox" VerticalExpand="True" HorizontalExpand="True">
+                        <viewport:ScalingViewport Name="CameraView"
+                                                  VerticalExpand="True"
+                                                  HorizontalExpand="True"
+                                                  MouseFilter="Ignore" />
+                        <TextureRect Name="CameraViewBackground" VerticalExpand="True" HorizontalExpand="True" />
+                    </Control>
+                    <Label Name="CameraStatus" StyleClasses="TerminalValue" ClipText="True" />
                 </BoxContainer>
-                <BoxContainer Orientation="Horizontal">
-                    <Label Name="CameraStatus" />
-                </BoxContainer>
+            </terminal:TerminalSection>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Button Name="SubnetRefreshButton" HorizontalExpand="True" Text="{Loc 'bw-terminal-camera-subnets'}"
+                        ToolTip="{Loc 'surveillance-camera-monitor-ui-refresh-subnets'}" />
+                <Button Name="CameraRefreshButton" HorizontalExpand="True" Text="{Loc 'bw-terminal-camera-cameras'}"
+                        ToolTip="{Loc 'surveillance-camera-monitor-ui-refresh-cameras'}" />
+                <Button Name="CameraDisconnectButton" HorizontalExpand="True" StyleClasses="negative" Text="{Loc 'surveillance-camera-monitor-ui-disconnect'}" />
             </BoxContainer>
-            <!-- Goobstation end -->
         </BoxContainer>
-        <Control VerticalExpand="True" HorizontalExpand="True" Margin="5 5 5 5" Name="CameraViewBox">
-            <viewport:ScalingViewport Name="CameraView"
-                                      VerticalExpand="True"
-                                      HorizontalExpand="True"
-                                      MinSize="770 770"
-                                      MouseFilter="Ignore" />
-            <TextureRect VerticalExpand="True" HorizontalExpand="True" MinSize="770 770" Name="CameraViewBackground" />
-        </Control>
     </BoxContainer>
-</controls:FancyWindow><!-- Goobstation -->
+</terminal:TerminalWindow>
