@@ -1,6 +1,7 @@
 using System.Linq;
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Cargo.Systems;
-using Content.Client.UserInterface.Controls;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
@@ -11,12 +12,13 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility; // BW
 using static Robust.Client.UserInterface.Controls.BaseButton;
 
 namespace Content.Client.Cargo.UI
 {
     [GenerateTypedNameReferences]
-    public sealed partial class CargoConsoleMenu : FancyWindow
+    public sealed partial class CargoConsoleMenu : TerminalWindow // BW: was FancyWindow
     {
         [Dependency] private IGameTiming _timing = default!;
 
@@ -65,10 +67,12 @@ namespace Content.Client.Cargo.UI
             if (entMan.TryGetComponent<CargoOrderConsoleComponent>(owner, out var orderConsole))
             {
                 var accountProto = _protoManager.Index(orderConsole.Account);
-                AccountNameLabel.Text = Loc.GetString("cargo-console-menu-account-name-format",
-                    ("color", accountProto.Color),
+                // BW start: plain label in the console font
+                AccountNameLabel.Text = Loc.GetString("bw-terminal-cargo-account-name",
                     ("name", Loc.GetString(accountProto.Name)),
                     ("code", Loc.GetString(accountProto.Code)));
+                AccountNameLabel.FontColorOverride = TerminalPalette.Readable(accountProto.Color);
+                // BW end
             }
 
             TabContainer.SetTabTitle(0, Loc.GetString("cargo-console-menu-tab-title-orders"));
@@ -100,21 +104,21 @@ namespace Content.Client.Cargo.UI
             };
         }
 
-        private void OnCategoryItemSelected(OptionButton.ItemSelectedEventArgs args)
+        // BW start: categories are a list that is always in view
+        private void OnCategoryItemSelected(ItemList.ItemListSelectedEventArgs args)
         {
-            SetCategoryText(args.Id);
+            var category = args.ItemIndex == 0 ? null : _categoryStrings[args.ItemIndex];
+            if (category == _category)
+                return;
+
+            _category = category;
             PopulateProducts();
         }
+        // BW end
 
         private void OnSearchBarTextChanged(LineEdit.LineEditEventArgs args)
         {
             PopulateProducts();
-        }
-
-        private void SetCategoryText(int id)
-        {
-            _category = id == 0 ? null : _categoryStrings[id];
-            Categories.SelectId(id);
         }
 
         private IEnumerable<CargoProductPrototype> ProductPrototypes
@@ -162,7 +166,7 @@ namespace Content.Client.Cargo.UI
                         ProductName = { Text = prototype.Name },
                         MainButton = { ToolTip = prototype.Description },
                         PointCost = { Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", ModifyCost(prototype.Cost).ToString())) }, // Trauma - use ModifyCost
-                        Icon = { Texture = _spriteSystem.Frame0(prototype.Icon) }
+                        Icon = { Icon = _spriteSystem.RsiStateLike(prototype.Icon) } // BW: small screens
                     };
                     button.MainButton.OnPressed += args =>
                     {
@@ -194,10 +198,14 @@ namespace Content.Client.Cargo.UI
             // Add "All" category at the top of the list
             _categoryStrings.Insert(0, Loc.GetString("cargo-console-menu-populate-categories-all-text"));
 
+            // BW start: keep the chosen category when the station sends an update
             foreach (var str in _categoryStrings)
             {
                 Categories.AddItem(str);
             }
+
+            Categories[Math.Max(0, _category == null ? 0 : _categoryStrings.IndexOf(_category))].Selected = true;
+            // BW end
         }
 
         /// <summary>
@@ -221,6 +229,14 @@ namespace Content.Client.Cargo.UI
                     order.Requester : Loc.GetString("cargo-console-menu-order-row-alerts-requester-unknown");
                 var account = _protoManager.Index(order.Account);
 
+                // BW start: moved out of the initializer
+                var description = Loc.GetString(
+                    "cargo-console-menu-order-row-product-description",
+                    ("orderReason", !string.IsNullOrEmpty(order.Reason)
+                        ? order.Reason
+                        : Loc.GetString("cargo-console-menu-order-row-alerts-reason-absent")));
+                // BW end
+
                 var row = new CargoOrderRow
                 {
                     Order = order,
@@ -239,7 +255,7 @@ namespace Content.Client.Cargo.UI
                         ColorOverride = account.Color
                     },
 
-                    Icon = { Texture = _spriteSystem.Frame0(product) },
+                    Icon = { Icon = _spriteSystem.GetPrototypeIcon(product) }, // BW: small screens
 
                     ProductName =
                     {
@@ -248,20 +264,14 @@ namespace Content.Client.Cargo.UI
                             ("orderRequester", requester),
                             ("accountColor", account.Color),
                             ("account", Loc.GetString(account.Code)))
-                    },
-
-                    Description =
-                    {
-                        Text = !string.IsNullOrEmpty(order.Reason) ?
-                            Loc.GetString(
-                                "cargo-console-menu-order-row-product-description",
-                                ("orderReason", order.Reason))
-                        :
-                            Loc.GetString(
-                                "cargo-console-menu-order-row-product-description",
-                                ("orderReason", Loc.GetString("cargo-console-menu-order-row-alerts-reason-absent")))
-                    }
+                    }, // BW: the description is set below
                 };
+
+                // BW start: console colours. The reason is typed by players, so it is not read as markup
+                row.Title.SetMessage(row.Title.GetMessage() ?? string.Empty, TerminalPalette.Bright);
+                row.ProductName.SetMessage(FormattedMessage.FromMarkupPermissive(row.ProductName.Text ?? string.Empty), TerminalPalette.Text);
+                row.Description.SetMessage(FormattedMessage.FromUnformatted(description), TerminalPalette.Dim);
+                // BW end
 
                 row.Cancel.OnPressed += (args) => { OnOrderCanceled?.Invoke(order); };
 
@@ -270,6 +280,8 @@ namespace Content.Client.Cargo.UI
                 row.Approve.OnPressed += (args) => { OnOrderApproved?.Invoke(order); };
                 Requests.AddChild(row);
             }
+
+            NoRequests.Visible = Requests.ChildCount == 0; // BW
         }
 
         public void PopulateAccountActions()
@@ -313,8 +325,8 @@ namespace Content.Client.Cargo.UI
 
             var balance = _cargoSystem.GetBalanceFromAccount((_station.Value, bankAccount), orderConsole.Account);
             PointsLabel.Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", balance));
-            TransferLimitLabel.Text = Loc.GetString("cargo-console-menu-account-action-transfer-limit",
-                ("limit", (int) (balance * orderConsole.TransferLimit)));
+            TransferLimitLabel.Text = Loc.GetString("cargo-console-menu-points-amount", // BW: the name is a separate label
+                ("amount", (int) (balance * orderConsole.TransferLimit)));
 
             UnlimitedNotifier.Visible = orderConsole.TransferUnbounded;
             AccountActionButton.Disabled = TransferSpinBox.Value <= 0 ||

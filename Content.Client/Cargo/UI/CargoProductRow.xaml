@@ -1,34 +1,32 @@
+<!-- BW: one line of the catalogue, the price is inside the row it belongs to -->
 <BoxContainer xmlns="https://spacestation14.io"
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
     HorizontalExpand="True">
-    <PanelContainer HorizontalExpand="True">
-        <!-- Btn position hardcoded (args.Button.Parent?.Parent type) in CargoConsoleBUI 71 line -->
+    <PanelContainer HorizontalExpand="True" StyleClasses="TerminalRow">
         <Button Name="MainButton"
                 ToolTip=""
                 Access="Public"
-                VerticalExpand="False"
-                StyleClasses="OpenBoth" />
+                StyleClasses="TerminalListKey" />
 
-        <!-- Icon & Name -->
         <BoxContainer Orientation="Horizontal"
                       HorizontalExpand="True"
-                      Margin="4 0">
+                      Margin="4 0 8 0">
 
-            <TextureRect Name="Icon"
+            <terminal:TerminalPicture Name="Icon"
                          Access="Public"
-                         MinSize="32 32"
-                         RectClipContent="True" />
+                         SetSize="44 36"
+                         Margin="0 1 10 1" />
 
             <Label Name="ProductName"
                    Access="Public"
                    HorizontalExpand="True"
                    ClipText="True" />
+
+            <Label Name="PointCost"
+                   Access="Public"
+                   Margin="12 0 0 0"
+                   Align="Right"
+                   StyleClasses="TerminalValue" />
         </BoxContainer>
     </PanelContainer>
-
-    <Label Name="PointCost"
-           Access="Public"
-           MinSize="56 32"
-           Align="Right"
-           Margin="0 0 5 0"
-           HorizontalAlignment="Right"/>
 </BoxContainer>
