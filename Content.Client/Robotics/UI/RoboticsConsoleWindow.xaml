@@ -1,40 +1,52 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal. Units on the left, the selected one on the right -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                     xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                      Title="{Loc 'robotics-console-window-title'}"
-                     MinSize="600 450">
-    <BoxContainer Orientation="Vertical">
-         <!-- List of borgs -->
-        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="10 10 10 10">
-            <Label Name="NoCyborgs" Text="{Loc 'robotics-console-no-cyborgs'}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <ScrollContainer Name="CyborgsContainer" VerticalExpand="True" Visible="False">
-                <!-- Populated when loading state -->
-                <ItemList Name="Cyborgs"/>
-            </ScrollContainer>
-        </BoxContainer>
-
-        <controls:Separator StyleClasses="LowDivider" Margin="0 5 0 5"/>
+                     MinSize="860 460">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+        <!-- List of borgs -->
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-robotics-units'}" SetWidth="320">
+            <Control>
+                <Label Name="NoCyborgs" Text="{Loc 'robotics-console-no-cyborgs'}" StyleClasses="TerminalHint"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <BoxContainer Name="CyborgsContainer" Visible="False">
+                    <!-- Populated when loading state -->
+                    <ItemList Name="Cyborgs" HorizontalExpand="True" />
+                </BoxContainer>
+            </Control>
+        </terminal:TerminalSection>
 
         <!-- Selected borg info -->
-        <Label Name="SelectCyborg" Text="{Loc 'robotics-console-select-cyborg'}" HorizontalAlignment="Center"/>
-        <BoxContainer Name="BorgContainer" Orientation="Vertical" MaxHeight="200" Visible="False">
-            <BoxContainer Margin="5 5 5 5" Orientation="Horizontal">
-                <PanelContainer VerticalExpand="True">
-                    <BoxContainer HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextureRect Name="BorgSprite" TextureScale="4 4"/>
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-robotics-telemetry'}" HorizontalExpand="True">
+            <Control>
+                <Label Name="SelectCyborg" Text="{Loc 'bw-terminal-robotics-select'}" StyleClasses="TerminalHint"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <BoxContainer Name="BorgContainer" Orientation="Vertical" SeparationOverride="4" Visible="False">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="0 0 0 8">
+                        <TextureRect Name="BorgSprite" TextureScale="2 2" />
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                            <Label Name="BorgName" StyleClasses="TerminalBig" ClipText="True" />
+                            <Label Name="BorgModel" StyleClasses="TerminalHint" ClipText="True" />
+                        </BoxContainer>
                     </BoxContainer>
-                </PanelContainer>
-                <PanelContainer VerticalExpand="True" HorizontalExpand="True">
-                    <RichTextLabel Name="BorgInfo"/>
-                </PanelContainer>
-                <!-- TODO: button to open camera window for this borg -->
-            </BoxContainer>
-            <controls:StripeBack>
-                <BoxContainer Name="DangerZone" Margin="5" Orientation="Horizontal" HorizontalExpand="True" HorizontalAlignment="Center" Visible="False">
-                    <Button Name="DisableButton" Text="{Loc 'robotics-console-disable'}" StyleClasses="OpenRight"/>
-                    <Button Name="DestroyButton" Text="{Loc 'robotics-console-destroy'}" StyleClasses="OpenLeft"/>
+                    <terminal:TerminalField Key="{Loc 'bw-terminal-robotics-battery'}">
+                        <terminal:TerminalGauge Name="BorgBattery" />
+                    </terminal:TerminalField>
+                    <terminal:TerminalField Key="{Loc 'bw-terminal-robotics-integrity'}">
+                        <terminal:TerminalGauge Name="BorgIntegrity" />
+                    </terminal:TerminalField>
+                    <terminal:TerminalField Name="BorgBrain" Key="{Loc 'bw-terminal-robotics-brain'}" />
+                    <terminal:TerminalField Name="BorgModules" Key="{Loc 'bw-terminal-robotics-modules'}" />
+                    <!-- TODO: button to open camera window for this borg -->
+
+                    <Control VerticalExpand="True" />
+                    <BoxContainer Name="DangerZone" Orientation="Horizontal" SeparationOverride="4" Visible="False">
+                        <Button Name="DisableButton" HorizontalExpand="True" Text="{Loc 'robotics-console-disable'}" />
+                        <Button Name="DestroyButton" HorizontalExpand="True" Text="{Loc 'robotics-console-destroy'}" />
+                    </BoxContainer>
+                    <Label Name="LockedMessage" Text="{Loc 'robotics-console-locked-message'}" StyleClasses="TerminalWarning" HorizontalAlignment="Center" />
                 </BoxContainer>
-                <Label Name="LockedMessage" Text="{Loc 'robotics-console-locked-message'}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </controls:StripeBack>
-        </BoxContainer>
+            </Control>
+        </terminal:TerminalSection>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>
