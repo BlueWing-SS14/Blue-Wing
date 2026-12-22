@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The default HUD: slots and frames to match the device stylesheet.
+- type: hudTheme
+  id: BWDeviceTheme
+  name: ui-options-hud-theme-device
+  path: /Textures/_BW/Interface/DeviceHud/
+  order: -2
+
+- type: uiTheme
+  id: BWDeviceTheme
+  path: /Textures/_BW/Interface/DeviceHud/
+  colors:
+    whiteText: "#B4AEA2"
+    slotSelectedGold: "#B98F4F"
+    slotColor: "#0C0D0D"
+    slotOutline: "#34373A"
+    slotText: "#34373A"
+    nanoGold: "#B98F4F"
+    goodGreenFore: "#86A77C"
+    concerningOrangeFore: "#B98F4F"
+    dangerousRedFore: "#B05A4E"
+    disabledFore: "#4A4741"
+    _itemstatus_content_margin_right: "#06060404"
+    _itemstatus_content_margin_left: "#04060604"
+    _itemstatus_patch_margin: "#04040404"
