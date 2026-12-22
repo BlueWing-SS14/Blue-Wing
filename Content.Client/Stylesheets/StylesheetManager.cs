@@ -72,7 +72,11 @@ namespace Content.Client.Stylesheets
             SheetNano = new StyleNano(_resCache).Stylesheet; // TODO: REMOVE (obsolete)
             SheetSpace = new StyleSpace(_resCache).Stylesheet; // TODO: REMOVE (obsolete)
 
-            _userInterfaceManager.Stylesheet = SheetNanotrasen;
+            // BW start: device stylesheet is the default
+            // Votes, action tooltips, the connection screen and admin messages ask for the system one, they match too.
+            SheetSystem = Init(new DeviceStylesheet(new BaseStylesheet.NoConfig(), this));
+            _userInterfaceManager.Stylesheet = SheetSystem;
+            // BW end
 
             // warn about unused sheetlets
             if (UnusedSheetlets.Count > 0)
