@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
 using Content.Client.Lathe;
 using Content.Client.Research;
 using Content.Client.Research.UI;
@@ -26,6 +27,7 @@ public sealed partial class FancyTechnologyInfoPanel : Control
         var research = _ent.System<ResearchSystem>();
         Prototype = proto;
 
+        TechnologyNameLabel.TextColor = TerminalPalette.Bright; // BW
         TechnologyNameLabel.Text = Loc.GetString(proto.Name);
         DisciplineTexture.Texture = sprite.Frame0(_proto.Index(proto.Discipline).Icon);
         TechnologyTexture.Texture = sprite.Frame0(proto.Icon);
@@ -44,15 +46,15 @@ public sealed partial class FancyTechnologyInfoPanel : Control
 
         Color? color = availability switch
         {
-            ResearchAvailability.Researched => Color.LimeGreen,
-            ResearchAvailability.PrereqsMet => Color.Crimson,
-            ResearchAvailability.Unavailable => Color.Crimson,
-            _ => null
+            ResearchAvailability.Researched => TerminalPalette.Text, // BW
+            ResearchAvailability.PrereqsMet => TerminalPalette.Red, // BW
+            ResearchAvailability.Unavailable => TerminalPalette.Red, // BW
+            _ => TerminalPalette.Amber // BW: was null
         };
-        TechnologyCostLabel.SetMessage(
-            Loc.GetString("research-console-tech-cost-label", ("cost", proto.Cost)),
-            defaultColor: color
-        );
+        // BW start
+        TechnologyCostLabel.TextColor = color.Value;
+        TechnologyCostLabel.SetMessage(Loc.GetString("research-console-tech-cost-label", ("cost", proto.Cost)));
+        // BW end
 
         ResearchButton.Disabled = !hasAccess || availability != ResearchAvailability.Available;
         ResearchButton.OnPressed += Bought;

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
 using System.Linq;
 
 namespace Content.Goobstation.Client.Research.UI;
@@ -33,12 +34,12 @@ public sealed partial class ResearchesContainerPanel : LayoutContainer
                 if (second.PixelPosition.Y != item.PixelPosition.Y)
                 {
 
-                    handle.DrawLine(startCoords, new(endCoords.X, startCoords.Y), Color.White);
-                    handle.DrawLine(new(endCoords.X, startCoords.Y), endCoords, Color.White);
+                    handle.DrawLine(startCoords, new(endCoords.X, startCoords.Y), TerminalPalette.Faint /* BW: was white */);
+                    handle.DrawLine(new(endCoords.X, startCoords.Y), endCoords, TerminalPalette.Faint /* BW: was white */);
                 }
                 else
                 {
-                    handle.DrawLine(startCoords, endCoords, Color.White);
+                    handle.DrawLine(startCoords, endCoords, TerminalPalette.Faint /* BW: was white */);
                 }
             }
         }

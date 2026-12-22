@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Terminal; // BW
 using System.Linq;
 using Content.Client.Research;
 using Content.Client.UserInterface.Controls;
@@ -14,7 +15,7 @@ using Robust.Shared.Input;
 namespace Content.Goobstation.Client.Research.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class FancyResearchConsoleMenu : FancyWindow
+public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was FancyWindow
 {
     public Action<string>? OnTechnologyCardPressed;
     public Action? OnServerButtonPressed;
@@ -70,9 +71,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         _research = _entity.System<ResearchSystem>();
         _sprite = _entity.System<SpriteSystem>();
         _accessReader = _entity.System<AccessReaderSystem>();
-        StaticSprite.SetFromSpriteSpecifier(new SpriteSpecifier.Rsi(new("_Goobstation/Interface/rnd-static.rsi"), "static"));
-        StaticSprite.DisplayRect.CanShrink = true;
-        StaticSprite.DisplayRect.Stretch = TextureRect.StretchMode.Scale;
+        // BW: no animated noise
 
         ServerButton.OnPressed += _ => OnServerButtonPressed?.Invoke();
         DragContainer.OnKeyBindDown += OnKeybindDown;
@@ -100,6 +99,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
             // Set position for all tech, relating to _position
             LayoutContainer.SetPosition(control, _position + proto.Position * 150 * _zoom);
+            control.SetScale(_zoom); // BW: buying a technology reset the size
             control.SelectAction += SelectTech;
 
             if (tech.Key == CurrentTech)
@@ -131,7 +131,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
                 TextureScale = new Vector2(2, 2),
                 VerticalAlignment = VAlignment.Center
             };
-            var label = new RichTextLabel();
+            var label = new TerminalText { VerticalAlignment = VAlignment.Center }; // BW: was RichTextLabel
             texture.Texture = _sprite.Frame0(discipline.Icon);
             label.SetMessage(Loc.GetString("research-console-tier-percentage", ("perc", tier)));
 
