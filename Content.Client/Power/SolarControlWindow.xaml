@@ -10,34 +10,46 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
+<!-- BW: relaid as a terminal. Output is the headline, the dial has its own frame -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+            xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
             xmlns:power="clr-namespace:Content.Client.Power"
             Title="{Loc 'solar-control-window-title'}"
             Resizable="False">
-    <BoxContainer Orientation="Horizontal">
-        <GridContainer Columns="2">
-            <!--
-                little secret: the reason I put the values
-                in the first column is because otherwise the UI
-                layouter autoresizes the window to be too small
-            -->
+    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+        <BoxContainer Orientation="Vertical" SetWidth="380" SeparationOverride="8">
+            <terminal:TerminalSection Title="{Loc 'solar-control-window-output-power'}">
+                <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="10" Margin="0 10">
+                    <Label Name="OutputPower" StyleClasses="TerminalBig" />
+                    <Label Text="{Loc 'solar-control-window-watts'}" StyleClasses="TerminalBig" />
+                </BoxContainer>
+            </terminal:TerminalSection>
 
-            <Label Text="{Loc 'solar-control-window-output-power'}"/><Label Text=""/>
-            <Label Name="OutputPower"/><Label Text="{Loc 'solar-control-window-watts'}"/>
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-solar-panels'}" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                    <terminal:TerminalField Key="{Loc 'solar-control-window-sun-angle'}">
+                        <Label Name="SunAngle" StyleClasses="TerminalWarning" />
+                        <Label Text="{Loc 'solar-control-window-degrees'}" StyleClasses="TerminalWarning" />
+                    </terminal:TerminalField>
+                    <terminal:TerminalField Key="{Loc 'solar-control-window-panel-angle'}">
+                        <LineEdit Name="PanelRotation" SetWidth="90" />
+                        <Label Text="{Loc 'solar-control-window-degrees'}" Margin="6 0 0 0" />
+                    </terminal:TerminalField>
+                    <terminal:TerminalField Key="{Loc 'solar-control-window-panel-angular-velocity'}">
+                        <Control />
+                    </terminal:TerminalField>
+                    <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right">
+                        <LineEdit Name="PanelVelocity" SetWidth="90" />
+                        <Label Text="{Loc 'solar-control-window-degrees-per-minute'}" Margin="6 0 0 0" />
+                    </BoxContainer>
+                    <Control VerticalExpand="True" />
+                    <Label Text="{Loc 'solar-control-window-press-enter-to-confirm'}" StyleClasses="TerminalHint" />
+                </BoxContainer>
+            </terminal:TerminalSection>
+        </BoxContainer>
 
-            <Label Text="{Loc 'solar-control-window-sun-angle'}"/><Label Text=""/>
-            <Label Name="SunAngle"/><Label Text="{Loc 'solar-control-window-degrees'}"/>
-
-
-            <Label Text="{Loc 'solar-control-window-panel-angle'}"/><Label Text=""/>
-            <LineEdit Name="PanelRotation" HorizontalExpand="True"/><Label Text="{Loc 'solar-control-window-degrees'}"/>
-
-            <Label Text="{Loc 'solar-control-window-panel-angular-velocity'}"/><Label Text=""/>
-            <LineEdit Name="PanelVelocity" HorizontalExpand="True"/><Label Text="{Loc 'solar-control-window-degrees-per-minute'}"/>
-
-
-            <Label Text="{Loc 'solar-control-window-press-enter-to-confirm'}"/><Label Text=""/>
-        </GridContainer>
-        <power:SolarControlNotARadar Name="NotARadar"/>
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-solar-position'}">
+            <power:SolarControlNotARadar Name="NotARadar" />
+        </terminal:TerminalSection>
     </BoxContainer>
-</DefaultWindow>
+</terminal:TerminalWindow>
