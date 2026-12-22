@@ -1,21 +1,20 @@
+<!-- BW: a tray with a window and a label -->
 <PanelContainer xmlns="https://spacestation14.io"
-                HorizontalExpand="True">
-    <BoxContainer Orientation="Horizontal">
-        <TextureRect Name="Icon"
-                     Access="Public"
-                     MinSize="32 32"
-                     RectClipContent="True" />
-        <BoxContainer Orientation="Vertical"
-                      HorizontalExpand="True"
-                      VerticalExpand="False">
-            <Label Name="ProductName"
-                   Access="Public"
-                   HorizontalExpand="True"
-                   ClipText="True"
-                   Margin="4 4 4 4"/>
-        </BoxContainer>
+                HorizontalExpand="True" StyleClasses="DevicePlate" Margin="0 0 0 2">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+        <PanelContainer StyleClasses="DeviceWell" VerticalAlignment="Center">
+            <TextureRect Name="Icon"
+                         Access="Public"
+                         MinSize="32 32"
+                         RectClipContent="True" />
+        </PanelContainer>
+        <Label Name="ProductName"
+               Access="Public"
+               HorizontalExpand="True"
+               ClipText="True" />
         <BoxContainer Name="Content"
                       Orientation="Horizontal"
+                      VerticalAlignment="Center"
                       HorizontalAlignment="Right">
             <!--Here go buttons which added in c#-->
         </BoxContainer>

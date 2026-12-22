@@ -8,22 +8,22 @@
             VerticalAlignment="Center"
             MinSize="32 32"
             />
-        <Label Name="RecipeName" HorizontalExpand="True" />
+        <Label Name="RecipeName" HorizontalExpand="True" ClipText="True" /> <!-- BW: ClipText -->
         <Button
             Name="MoveUp"
-            Margin="0"
+            VerticalAlignment="Center"
             Text="⏶"
             StyleClasses="OpenRight"
             ToolTip="{Loc 'lathe-menu-move-up-tooltip'}"/>
         <Button
             Name="MoveDown"
-            Margin="0"
+            VerticalAlignment="Center"
             Text="⏷"
             StyleClasses="OpenBoth"
             ToolTip="{Loc 'lathe-menu-move-down-tooltip'}"/>
         <Button
             Name="Delete"
-            Margin="0"
+            VerticalAlignment="Center"
             Text="✖"
             ToolTip="{Loc 'lathe-menu-delete-item-tooltip'}"
             StyleClasses="negative OpenLeft" />

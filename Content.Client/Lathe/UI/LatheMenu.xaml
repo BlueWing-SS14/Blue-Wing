@@ -1,173 +1,72 @@
-<controls:FancyWindow
-    xmlns="https://spacestation14.io"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-    xmlns:ui="clr-namespace:Content.Client.Materials.UI"
+<!-- BW: relaid as a workshop machine -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:ui="clr-namespace:Content.Client.Materials.UI"
+    StyleClasses="DeviceMachine"
     Title="{Loc 'lathe-menu-title'}"
-    MinSize="550 450"
-    SetSize="750 500">
-    <BoxContainer
-        Orientation="Horizontal"
-        VerticalExpand="True"
-        HorizontalExpand="True"
-        SeparationOverride="5">
-        <!-- Left Col-->
-        <BoxContainer
-            VerticalExpand="True"
-            HorizontalExpand="True">
-            <BoxContainer
-                Orientation="Vertical"
-                VerticalExpand="True"
-                HorizontalExpand="True"
-                SeparationOverride="5">
-                <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
-                    <LineEdit
-                        Name="SearchBar"
-                        PlaceHolder="{Loc 'lathe-menu-search-designs'}"
-                        HorizontalExpand="True">
-                    </LineEdit>
-                    <OptionButton
-                        Name="FilterOption"
-                        MinWidth="100"
-                        StyleClasses="ButtonSquare"/>
+    MinSize="640 460"
+    SetSize="780 560">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="12" Margin="14 12 14 14">
+            <!-- What the machine can make -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <LineEdit Name="SearchBar" PlaceHolder="{Loc 'lathe-menu-search-designs'}" HorizontalExpand="True" />
+                    <OptionButton Name="FilterOption" MinWidth="110" />
                 </BoxContainer>
-                <BoxContainer Orientation="Vertical"
-                    MinHeight="225"
-                    VerticalExpand="True"
-                    HorizontalExpand="True"
-                    SizeFlagsStretchRatio="4">
-                    <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                            <BoxContainer
-                                Name="RecipeList"
-                                Orientation="Vertical"
-                                HorizontalExpand="True"
-                                VerticalExpand="True"
-                                RectClipContent="True">
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="RecipeList" Orientation="Vertical" HorizontalExpand="True" RectClipContent="True" />
+                    </ScrollContainer>
+                </PanelContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                    <Label Text="{Loc 'lathe-menu-amount'}" StyleClasses="DeviceMarking" />
+                    <LineEdit Name="AmountLineEdit" PlaceHolder="0" Text="1" MinWidth="70" />
+                    <Label Name="RecipeCount" StyleClasses="DeviceMarking" HorizontalExpand="True" Align="Right" />
+                </BoxContainer>
+            </BoxContainer>
+            <!-- What it is doing and what it is fed with -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Label Text="{Loc 'lathe-menu-queue-title'}" StyleClasses="DeviceMarking" HorizontalExpand="True" ClipText="True" />
+                    <!-- Trauma: ResetQueueList -->
+                    <Button Name="ResetQueueList" Text="{Loc 'bw-device-lathe-reset'}" ToolTip="{Loc 'lathe-menu-queue-reset-title'}" Mode="Press" />
+                    <Button Name="ServerListButton" Text="{Loc 'bw-device-lathe-servers'}" ToolTip="{Loc 'lathe-menu-server-list'}" Mode="Press" />
+                </BoxContainer>
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="IdleLabel" Text="{Loc 'bw-device-lathe-idle'}" StyleClasses="DeviceReadoutGreen" />
+                        <BoxContainer Name="FabricatingContainer" Orientation="Horizontal" SeparationOverride="8" Visible="False">
+                            <BoxContainer Name="FabricatingDisplayContainer" MinSize="32 32" VerticalAlignment="Center" />
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                                <Label Text="{Loc 'lathe-menu-fabricating-message'}" StyleClasses="DeviceReadoutGreen" />
+                                <Label Name="NameLabel" StyleClasses="DeviceReadout" ClipText="True" />
                             </BoxContainer>
-                        </ScrollContainer>
-                    </PanelContainer>
-                </BoxContainer>
-                <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
-                    <Label Margin="8 0 8 0" Text="{Loc 'lathe-menu-amount'}" />
-                    <LineEdit
-                        Name="AmountLineEdit"
-                        PlaceHolder="0"
-                        Text="1"
-                        HorizontalExpand="True" />
-                    <Label Name="RecipeCount" Margin="8 0 8 0" MinWidth="90" Align="Right" />
-                </BoxContainer>
-            </BoxContainer>
-        </BoxContainer>
-        <BoxContainer MinWidth="5"/>
-        <!-- Right Col-->
-        <BoxContainer
-            Orientation="Vertical"
-            VerticalExpand="True"
-            HorizontalExpand="True"
-            SeparationOverride="5">
-            <BoxContainer Orientation="Vertical" MinHeight="225">
-                <BoxContainer
-                    Orientation="Horizontal"
-                    Align="End"
-                    HorizontalExpand="True">
-                    <Button
-                        Name="ServerListButton"
-                        Text="{Loc 'lathe-menu-server-list'}"
-                        TextAlign="Center"
-                        Mode="Press">
-                    </Button>
-                </BoxContainer>
-                <!-- <Trauma> - wrap menu queue label in a container, add ResetQueueList. TODO: inject this -->
-                <BoxContainer
-                    Orientation="Horizontal"
-                    Align="Begin"
-                    HorizontalExpand="True">
-                    <Label Text="{Loc 'lathe-menu-queue-title'}" Margin="5 5 5 5" HorizontalAlignment="Left"/>
-                    <Button
-                        Name="ResetQueueList"
-                        Margin="5 5 5 5"
-                        Text="{Loc 'lathe-menu-queue-reset-title'}"
-                        HorizontalAlignment="Right"
-                        Mode="Press">
-                    </Button>
-                </BoxContainer>
-                <!-- </Trauma> -->
-                <BoxContainer
-                    Name="FabricatingContainer"
-                    Orientation="Horizontal"
-                    HorizontalExpand="True"
-                    SizeFlagsStretchRatio="2">
-                    <!-- BW start: the current job is shown on a phosphor screen -->
-                    <PanelContainer
-                        VerticalExpand="True"
-                        HorizontalExpand="True"
-                        SizeFlagsStretchRatio="3"
-                        StyleClasses="DeviceScreen">
-                        <Label
-                            RectClipContent="False"
-                            HorizontalAlignment="Left"
-                            Margin="5 0 0 0"
-                            StyleClasses="DeviceReadoutGreen"
-                            Text="{Loc 'lathe-menu-fabricating-message'}">
-                        </Label>
-                        <BoxContainer Name="FabricatingDisplayContainer"
-                                      HorizontalAlignment="Left"
-                                      Margin="100 0 0 0"/>
-                        <Label
-                            Name="NameLabel"
-                            RectClipContent="True"
-                            HorizontalAlignment="Left"
-                            Margin="130 0 0 0"
-                            StyleClasses="DeviceReadoutGreen">
-                        </Label>
-                        <Button
-                            Name="DeleteFabricating"
-                            Margin="0"
-                            Text="✖"
-                            SetSize="38 32"
-                            HorizontalAlignment="Right"
-                            ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}"
-                            StyleClasses="negative OpenLeft" />
-                    </PanelContainer>
-                    <!-- BW end -->
-                </BoxContainer>
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer
-                        Name="QueueList"
-                        Orientation="Vertical"
-                        HorizontalExpand="True"
-                        VerticalExpand="True"
-                        RectClipContent="True">
-                    </BoxContainer>
-                </ScrollContainer>
-            </BoxContainer>
-            <BoxContainer
-            VerticalExpand="True"
-            HorizontalExpand="True"
-            Orientation="Vertical">
-            <Label Text="{Loc 'lathe-menu-materials-title'}" Margin="5 5 5 5" HorizontalAlignment="Center"/>
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                <BoxContainer
-                    Orientation="Vertical"
-                    VerticalExpand="True"
-                    HorizontalExpand="True">
-                    <ui:MaterialStorageControl Name="MaterialsList" SizeFlagsStretchRatio="8"/>
-                    <!-- <Trauma> -->
-                    <BoxContainer Orientation="Vertical" Name="MiningPointsContainer" Visible="False">
-                        <BoxContainer Orientation="Horizontal">
-                            <Label Name="MiningPointsLabel" HorizontalExpand="True"/>
-                            <Button Name="MiningPointsClaimButton" Text="{Loc 'lathe-menu-mining-points-claim-button'}"/>
+                            <Button Name="DeleteFabricating" Text="✖" VerticalAlignment="Center"
+                                    ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}" StyleClasses="negative" />
                         </BoxContainer>
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="QueueList" Orientation="Vertical" HorizontalExpand="True" RectClipContent="True" />
+                        </ScrollContainer>
                     </BoxContainer>
-                    <!-- </Trauma> -->
-                </BoxContainer>
-            </PanelContainer>
+                </PanelContainer>
+                <Label Text="{Loc 'lathe-menu-materials-title'}" StyleClasses="DeviceMarking" />
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                    <BoxContainer Orientation="Vertical">
+                        <ui:MaterialStorageControl Name="MaterialsList" />
+                        <!-- <Trauma> -->
+                        <BoxContainer Orientation="Vertical" Name="MiningPointsContainer" Visible="False">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                                <Label Name="MiningPointsLabel" StyleClasses="DeviceReadout" HorizontalExpand="True" />
+                                <Button Name="MiningPointsClaimButton" Text="{Loc 'lathe-menu-mining-points-claim-button'}" />
+                            </BoxContainer>
+                        </BoxContainer>
+                        <!-- </Trauma> -->
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
         </BoxContainer>
-        </BoxContainer>
-
     </BoxContainer>
-
 </controls:FancyWindow>

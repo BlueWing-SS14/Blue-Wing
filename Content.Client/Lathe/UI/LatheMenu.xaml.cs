@@ -333,6 +333,7 @@ public sealed partial class LatheMenu : FancyWindow
     public void SetQueueInfo(ProtoId<LatheRecipePrototype>? recipeProto)
     {
         FabricatingContainer.Visible = recipeProto != null;
+        IdleLabel.Visible = recipeProto == null; // BW
         if (recipeProto == null)
             return;
 
