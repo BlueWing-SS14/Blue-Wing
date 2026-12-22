@@ -56,8 +56,8 @@ public sealed partial class EmojiPickerPopup : Popup
         Right = 3
     }
 
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private readonly Dictionary<ChatEmojiCategory, Button> _categoryButtons = new();
     private ButtonGroup _categoryGroup = new(isNoneSetAllowed: false);

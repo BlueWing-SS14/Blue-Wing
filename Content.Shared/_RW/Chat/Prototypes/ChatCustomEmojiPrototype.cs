@@ -4,7 +4,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Chat.Prototypes;
 
-[Prototype("chatCustomEmoji")]
+[Prototype]
 public sealed partial class ChatCustomEmojiPrototype : IPrototype
 {
     [IdDataField]

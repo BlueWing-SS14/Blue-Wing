@@ -29,7 +29,7 @@ namespace Content.Client.Administration.UI.Bwoink
         };
 
         // RW start
-        [Dependency] private readonly IPrototypeManager _emojiPrototypeManager = default!;
+        [Dependency] private IPrototypeManager _emojiPrototypeManager = default!;
         private readonly ChatUIController _chatController;
         // RW end
 

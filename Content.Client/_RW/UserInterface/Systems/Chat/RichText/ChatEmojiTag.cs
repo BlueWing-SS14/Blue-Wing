@@ -8,12 +8,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._RW.UserInterface.Systems.Chat.RichText;
 
-public sealed class ChatEmojiTag : IMarkupTagHandler
+public sealed partial class ChatEmojiTag : IMarkupTagHandler
 {
     private const string AliasAttribute = "alias";
 
-    [Dependency] private readonly IResourceCache _resourceCache = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public string Name => ChatEmojiRichText.EmojiMarkupTag;
 

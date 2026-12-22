@@ -5,7 +5,7 @@ namespace Content.Client.UserInterface.Systems.Chat.Widgets;
 
 public partial class ChatBox
 {
-    [Dependency] private readonly IPrototypeManager _emojiPrototypeManager = default!;
+    [Dependency] private IPrototypeManager _emojiPrototypeManager = default!;
 
     private bool _suppressEmojiAliasRewrite;
 
