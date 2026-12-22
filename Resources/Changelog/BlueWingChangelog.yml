@@ -61,3 +61,10 @@ Entries:
   id: 6
   time: '2026-12-22T05:14:50.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/22
+- author: Kutos
+  changes:
+  - type: Add
+    message: Перенесена система эмодзи для OOC и ахелпа 🟥 🪽
+  id: 7
+  time: '2026-12-22T21:10:48.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/29
