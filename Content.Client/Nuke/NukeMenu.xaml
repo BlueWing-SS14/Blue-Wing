@@ -17,18 +17,14 @@ SPDX-License-Identifier: MIT
                   HorizontalExpand="True"
                   VerticalExpand="True">
         <!-- First status label -->
-        <PanelContainer Margin="0 0 0 5">
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#001c00" />
-            </PanelContainer.PanelOverride>
-            <Label Name="FirstStatusLabel"/>
+        <!-- BW: status on a phosphor screen -->
+        <PanelContainer Margin="0 0 0 5" StyleClasses="DeviceScreen">
+            <Label Name="FirstStatusLabel" StyleClasses="DeviceReadoutGreen"/>
         </PanelContainer>
         <!-- Second status label -->
-        <PanelContainer Margin="0 0 0 5">
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#001c00" />
-            </PanelContainer.PanelOverride>
-            <Label Name="SecondStatusLabel"/>
+        <!-- BW: status on a phosphor screen -->
+        <PanelContainer Margin="0 0 0 5" StyleClasses="DeviceScreen">
+            <Label Name="SecondStatusLabel" StyleClasses="DeviceReadoutGreen"/>
         </PanelContainer>
         <BoxContainer Orientation="Horizontal" >
             <GridContainer Columns="3"

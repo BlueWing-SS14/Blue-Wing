@@ -100,17 +100,17 @@
                     Orientation="Horizontal"
                     HorizontalExpand="True"
                     SizeFlagsStretchRatio="2">
+                    <!-- BW start: the current job is shown on a phosphor screen -->
                     <PanelContainer
                         VerticalExpand="True"
                         HorizontalExpand="True"
-                        SizeFlagsStretchRatio="3">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#408040" />
-                        </PanelContainer.PanelOverride>
+                        SizeFlagsStretchRatio="3"
+                        StyleClasses="DeviceScreen">
                         <Label
                             RectClipContent="False"
                             HorizontalAlignment="Left"
                             Margin="5 0 0 0"
+                            StyleClasses="DeviceReadoutGreen"
                             Text="{Loc 'lathe-menu-fabricating-message'}">
                         </Label>
                         <BoxContainer Name="FabricatingDisplayContainer"
@@ -120,7 +120,8 @@
                             Name="NameLabel"
                             RectClipContent="True"
                             HorizontalAlignment="Left"
-                            Margin="130 0 0 0">
+                            Margin="130 0 0 0"
+                            StyleClasses="DeviceReadoutGreen">
                         </Label>
                         <Button
                             Name="DeleteFabricating"
@@ -131,6 +132,7 @@
                             ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}"
                             StyleClasses="negative OpenLeft" />
                     </PanelContainer>
+                    <!-- BW end -->
                 </BoxContainer>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <BoxContainer
