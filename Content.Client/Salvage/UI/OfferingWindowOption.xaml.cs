@@ -17,8 +17,8 @@ public sealed partial class OfferingWindowOption : PanelContainer
 
     public string? Title
     {
-        get => TitleStripe.Text;
-        set => TitleStripe.Text = value;
+        get => TitleStripe.Title; // BW
+        set => TitleStripe.Title = value; // BW
     }
 
     public event Action<BaseButton.ButtonEventArgs>? ClaimPressed;
@@ -29,7 +29,6 @@ public sealed partial class OfferingWindowOption : PanelContainer
         IoCManager.InjectDependencies(this);
 
         LayoutContainer.SetAnchorPreset(this, LayoutContainer.LayoutPreset.Wide);
-        BigPanel.PanelOverride = new StyleBoxFlat(new Color(30, 30, 34));
 
         ClaimButton.OnPressed += args =>
         {

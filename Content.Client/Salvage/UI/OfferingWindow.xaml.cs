@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Shuttles.BUIStates;
@@ -12,7 +13,7 @@ namespace Content.Client.Salvage.UI;
 /// Generic window for offering multiple selections with a timer.
 /// </summary>
 [GenerateTypedNameReferences]
-public sealed partial class OfferingWindow : FancyWindow,
+public sealed partial class OfferingWindow : TerminalWindow, // BW: was FancyWindow
     IComputerWindow<EmergencyConsoleBoundUserInterfaceState>
 {
     [Dependency] private IGameTiming _timing = default!;
@@ -59,8 +60,6 @@ public sealed partial class OfferingWindow : FancyWindow,
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-
-        ProgressionBar.ForegroundStyleBoxOverride = new StyleBoxFlat(Color.FromHex("#C74EBD"));
     }
 
     public void AddOption(OfferingWindowOption option)
@@ -83,19 +82,19 @@ public sealed partial class OfferingWindow : FancyWindow,
 
             if (remaining < TimeSpan.Zero)
             {
-                ProgressionBar.Value = 1f;
+                ProgressionBar.Level = 1f;
                 ProgressionText.Text = "00:00";
             }
             else
             {
-                ProgressionBar.Value = 1f - (float) (remaining / ProgressionCooldown);
+                ProgressionBar.Level = 1f - (float) (remaining / ProgressionCooldown);
                 ProgressionText.Text = $"{remaining.Minutes:00}:{remaining.Seconds:00}";
             }
         }
 
         if (Claimed)
         {
-            NextOfferBar.Value = 1f;
+            NextOfferBar.Level = 1f;
             NextOfferText.Text = "00:00";
         }
         else
@@ -104,12 +103,12 @@ public sealed partial class OfferingWindow : FancyWindow,
 
             if (remaining < TimeSpan.Zero)
             {
-                NextOfferBar.Value = 1f;
+                NextOfferBar.Level = 1f;
                 NextOfferText.Text = "00:00";
             }
             else
             {
-                NextOfferBar.Value = 1f - (float) (remaining / Cooldown);
+                NextOfferBar.Level = 1f - (float) (remaining / Cooldown);
                 NextOfferText.Text = $"{remaining.Minutes:00}:{remaining.Seconds:00}";
             }
         }

@@ -5,27 +5,15 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
+<!-- BW: relaid as a terminal -->
 <PanelContainer xmlns="https://spacestation14.io"
-                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                 HorizontalExpand="True"
-                Name="BigPanel"
-                Margin="5 0">
-    <BoxContainer Orientation="Vertical"
-                  Margin="5 5">
-        <!-- Title box -->
-        <controls:StripeBack>
-            <Label Name="TitleStripe"
-                   HorizontalAlignment="Center"
-                   Margin="0 5 0 5"/>
-        </controls:StripeBack>
-        <BoxContainer Orientation="Vertical" Name="ContentBox"/>
-        <!-- Buffer so all claim buttons are in the same position -->
-        <Control VerticalExpand="True"/>
-        <Button Name="ClaimButton"
-                HorizontalExpand="True"
-                VerticalAlignment="Bottom"
-                ToggleMode="True"
-                Disabled="True"
-                Text="{Loc 'offering-window-claim'}"/>
-    </BoxContainer>
+                Name="BigPanel">
+    <terminal:TerminalSection Name="TitleStripe">
+        <BoxContainer Orientation="Vertical" SeparationOverride="6">
+            <BoxContainer Name="ContentBox" Orientation="Vertical" VerticalExpand="True" />
+            <Button Name="ClaimButton" ToggleMode="True" Disabled="True" Text="{Loc 'offering-window-claim'}" />
+        </BoxContainer>
+    </terminal:TerminalSection>
 </PanelContainer>
