@@ -31,7 +31,7 @@ public sealed partial class CrewMonitoringNavMapControl : NavMapControl
         {
             PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = BackgroundColor,
+                BackgroundColor = Color.FromHex("#080B09E6"), // BW: was the map background
             },
 
             Margin = new Thickness(5f, 10f),
