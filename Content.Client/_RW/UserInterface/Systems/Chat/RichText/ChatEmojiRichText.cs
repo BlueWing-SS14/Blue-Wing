@@ -32,8 +32,8 @@ public static class ChatEmojiRichText
         Preload = false
     };
 
-    private static readonly Dictionary<EmojiTextureKey, Texture> FilteredTextureCache = new();
-    private static IClyde? _cachedClyde;
+    private static readonly object TextureCacheLock = new();
+    private static readonly List<(WeakReference<IClyde> Clyde, Dictionary<EmojiTextureKey, Texture> Cache)> FilteredTextureCaches = new();
 
     private static readonly Dictionary<char, EmojiMatchPattern[]> DefinitionsByFirstChar =
         BuildDefinitionsByFirstChar();
@@ -209,15 +209,14 @@ public static class ChatEmojiRichText
     {
         if (IoCManager.Instance != null && IoCManager.Instance.TryResolveType<IClyde>(out var clyde))
         {
-            if (!ReferenceEquals(_cachedClyde, clyde))
-            {
-                _cachedClyde = clyde;
-                FilteredTextureCache.Clear();
-            }
-
             var key = new EmojiTextureKey(emoji.TexturePath, emoji.TextureState, pixelSize);
-            if (FilteredTextureCache.TryGetValue(key, out var cached))
-                return cached;
+            Dictionary<EmojiTextureKey, Texture> cache;
+            lock (TextureCacheLock)
+            {
+                cache = GetOrCreateCache(clyde);
+                if (cache.TryGetValue(key, out var cached))
+                    return cached;
+            }
 
             var texturePath = emoji.TexturePath / $"{emoji.TextureState}.png";
             if (resourceCache.TryContentFileRead(texturePath, out var stream))
@@ -249,8 +248,14 @@ public static class ChatEmojiRichText
                                 FilteredLoadParameters);
                         }
 
-                        FilteredTextureCache[key] = loaded;
-                        return loaded;
+                        lock (TextureCacheLock)
+                        {
+                            if (cache.TryGetValue(key, out var existing))
+                                return existing;
+
+                            cache[key] = loaded;
+                            return loaded;
+                        }
                     }
                 }
             }
@@ -264,6 +269,25 @@ public static class ChatEmojiRichText
         }
 
         return resourceCache.GetFallback<TextureResource>().Texture;
+    }
+
+    private static Dictionary<EmojiTextureKey, Texture> GetOrCreateCache(IClyde clyde)
+    {
+        for (var i = FilteredTextureCaches.Count - 1; i >= 0; i--)
+        {
+            if (!FilteredTextureCaches[i].Clyde.TryGetTarget(out var existing))
+            {
+                FilteredTextureCaches.RemoveAt(i);
+                continue;
+            }
+
+            if (ReferenceEquals(existing, clyde))
+                return FilteredTextureCaches[i].Cache;
+        }
+
+        var cache = new Dictionary<EmojiTextureKey, Texture>();
+        FilteredTextureCaches.Add((new WeakReference<IClyde>(clyde), cache));
+        return cache;
     }
 
     private static void AppendRawTextWithEmojiMarkup(
