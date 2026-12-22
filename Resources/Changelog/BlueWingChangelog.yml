@@ -52,3 +52,12 @@ Entries:
   id: 5
   time: '2026-12-22T05:11:51.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/27
+- author: lmoa-svg
+  changes:
+  - type: Add
+    message: >-
+      Добавлена система гулага, позволяющая в изоляции отрабатывать серверную
+      блокировку для сокращения срока бана.
+  id: 6
+  time: '2026-12-22T05:14:50.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/22
