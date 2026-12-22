@@ -1,56 +1,60 @@
-<DefaultWindow xmlns="https://spacestation14.io"
-            MinSize="650 290">
-    <BoxContainer Orientation="Vertical">
-        <!-- Privileged and target IDs, crew manifest button. -->
-        <GridContainer Columns="2">
-            <GridContainer Columns="3" HorizontalExpand="True">
-                <Label Text="{Loc 'id-card-console-window-privileged-id'}" />
-                <Button Name="PrivilegedIdButton" Access="Public"/>
-                <Label Name="PrivilegedIdLabel" />
+<!-- BW: relaid as a terminal. Both cards on the left, what is written on the target one on the right -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+            xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+            MinSize="900 560"
+            SetSize="980 680">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <!-- Cards -->
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-id-cards'}" SetWidth="330">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Label Text="{Loc 'id-card-console-window-privileged-id'}" StyleClasses="TerminalKey" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Button Name="PrivilegedIdButton" Access="Public" MinWidth="100" />
+                        <Label Name="PrivilegedIdLabel" StyleClasses="TerminalValue" HorizontalExpand="True" ClipText="True" />
+                    </BoxContainer>
+                    <Label Text="{Loc 'id-card-console-window-target-id'}" StyleClasses="TerminalKey" Margin="0 4 0 0" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Button Name="TargetIdButton" Access="Public" MinWidth="100" />
+                        <Label Name="TargetIdLabel" StyleClasses="TerminalValue" HorizontalExpand="True" ClipText="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </terminal:TerminalSection>
 
-                <Label Text="{Loc 'id-card-console-window-target-id'}" />
-                <Button Name="TargetIdButton" Access="Public"/>
-                <Label Name="TargetIdLabel" />
-            </GridContainer>
-            <BoxContainer Orientation="Vertical">
-                <Button Name="CrewManifestButton" Access="Public" Text="{Loc 'crew-manifest-button-label'}" />
-            </BoxContainer>
-        </GridContainer>
-        <Control MinSize="0 8" />
-        <!-- Full name and job title editing. -->
-        <GridContainer Columns="3" HSeparationOverride="4">
-            <Label Name="FullNameLabel" Text="{Loc 'id-card-console-window-full-name-label'}" />
-            <LineEdit Name="FullNameLineEdit" HorizontalExpand="True" />
-            <Button Name="FullNameSaveButton" Text="{Loc 'id-card-console-window-save-button'}" Disabled="True" />
+            <!-- Full name, job title and job preset -->
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-id-data'}" HorizontalExpand="True">
+                <GridContainer Columns="3" HSeparationOverride="8" VSeparationOverride="6">
+                    <Label Name="FullNameLabel" Text="{Loc 'id-card-console-window-full-name-label'}" StyleClasses="TerminalKey" />
+                    <LineEdit Name="FullNameLineEdit" HorizontalExpand="True" />
+                    <Button Name="FullNameSaveButton" Text="{Loc 'id-card-console-window-save-button'}" Disabled="True" />
 
-            <Label Name="JobTitleLabel" Text="{Loc 'id-card-console-window-job-title-label'}" />
-            <LineEdit Name="JobTitleLineEdit" HorizontalExpand="True" />
-            <Button Name="JobTitleSaveButton" Text="{Loc 'id-card-console-window-save-button'}" Disabled="True" />
-        </GridContainer>
-        <Control MinSize="0 8" />
-        <!-- Job preset selection, grant/revoke all access buttons. -->
-        <BoxContainer Margin="0 8 0 4">
-            <BoxContainer>
-                <Label Text="{Loc 'id-card-console-window-job-selection-label'}" />
-                <OptionButton Name="JobPresetOptionButton" />
-            </BoxContainer>
-            <Control HorizontalExpand="True"/>
-            <BoxContainer>
-                <Button Name="SelectAllButton" Text="{Loc 'id-card-console-window-select-all-button'}" />
-                <Button Name="DeselectAllButton" Text="{Loc 'id-card-console-window-deselect-all-button'}" />
-            </BoxContainer>
+                    <Label Name="JobTitleLabel" Text="{Loc 'id-card-console-window-job-title-label'}" StyleClasses="TerminalKey" />
+                    <LineEdit Name="JobTitleLineEdit" HorizontalExpand="True" />
+                    <Button Name="JobTitleSaveButton" Text="{Loc 'id-card-console-window-save-button'}" Disabled="True" />
+
+                    <Label Text="{Loc 'bw-terminal-id-preset'}" StyleClasses="TerminalKey" />
+                    <OptionButton Name="JobPresetOptionButton" HorizontalExpand="True"
+                                  ToolTip="{Loc 'id-card-console-window-job-selection-label'}" />
+                    <Control />
+                </GridContainer>
+            </terminal:TerminalSection>
         </BoxContainer>
-        <!-- <Goob> search bar -->
-        <GridContainer Columns="3">
-            <Label Text="{Loc 'id-card-console-window-job-search-label'}" />
-            <TextureRect SetSize="16 16"
-                         Stretch="KeepAspectCentered"
-                         TexturePath="/Textures/Interface/VerbIcons/examine.svg.192dpi.png">
-            </TextureRect>
-            <LineEdit Name="SearchLineEdit" HorizontalExpand="True" />
-        </GridContainer>
-        <!-- </Goob> -->
+
         <!-- Individual access buttons -->
-        <Control Name="AccessLevelControlContainer" />
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-id-access'}" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <!-- Goob: search bar -->
+                    <LineEdit Name="SearchLineEdit" PlaceHolder="{Loc 'id-card-console-window-job-search-label'}" HorizontalExpand="True" />
+                    <Button Name="SelectAllButton" Text="{Loc 'id-card-console-window-select-all-button'}" StyleClasses="positive" />
+                    <Button Name="DeselectAllButton" Text="{Loc 'id-card-console-window-deselect-all-button'}" StyleClasses="negative" />
+                </BoxContainer>
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <Control Name="AccessLevelControlContainer" />
+                </ScrollContainer>
+            </BoxContainer>
+        </terminal:TerminalSection>
+
+        <Button Name="CrewManifestButton" Access="Public" Text="{Loc 'crew-manifest-button-label'}" />
     </BoxContainer>
-</DefaultWindow>
+</terminal:TerminalWindow>
