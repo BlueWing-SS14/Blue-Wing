@@ -1,5 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Small screens with goods on them, see TerminalPicture.
+- type: shader
+  id: BWTerminalPicture
+  kind: source
+  path: /Textures/_BW/Shaders/terminal_picture.swsl
+
 # Scanlines behind everything on a console, see TerminalGlass.
 - type: shader
   id: BWTerminalGlass

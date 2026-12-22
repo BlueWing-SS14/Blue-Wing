@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// A small picture tube with something shown on it. The control draws one quad, everything is worked out here: the
+// bulging glass, its rim, the picture tinted by the phosphor and lines that bend along with the glass.
+
+light_mode unshaded;
+
+// Where the picture is in the texture: corner and size.
+uniform highp vec4 area;
+// Size of the picture as a part of the screen.
+uniform highp vec2 fit;
+// Size of the screen in pixels.
+uniform highp vec2 pixels;
+// 0 stops the lines and the wave.
+uniform highp float motion;
+
+const highp vec3 GLASS = vec3(0.045, 0.065, 0.050);
+const highp vec3 GLOW = vec3(0.115, 0.170, 0.125);
+const highp vec3 RIM = vec3(0.212, 0.314, 0.227);
+const highp vec3 DARK = vec3(0.09, 0.15, 0.10);
+const highp vec3 LIT = vec3(0.80, 0.92, 0.75);
+
+// From the flat quad to the glass: sides bow out, corners are cut off.
+highp vec2 bulge(highp vec2 p) {
+    return p * (1.0 + 0.13 * p.yx * p.yx);
+}
+
+// Colour is multiplied by alpha, so that samples can be added up.
+highp vec4 sample_picture(highp vec2 p) {
+    highp vec2 q = bulge(p);
+    // The middle is nearer to the viewer than the edges.
+    q *= 0.84 + 0.22 * dot(q, q);
+    highp vec2 uv = q / (2.0 * fit) + 0.5;
+
+    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0)
+        return vec4(0.0);
+
+    highp vec4 color = zToSrgb(zTexture(area.xy + uv * area.zw));
+    return vec4(color.rgb * color.a, color.a);
+}
+
+void fragment() {
+    highp vec2 p = UV2 * 2.0 - 1.0;
+    highp vec2 q = bulge(p);
+    highp vec2 texel = 2.0 / pixels;
+    highp float time = TIME * motion;
+
+    // Distance to the edge of the glass, negative inside.
+    highp vec2 corner = abs(q) - 0.72;
+    highp float edge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - 0.28;
+    highp float inside = 1.0 - smoothstep(-texel.y, texel.y * 0.5, edge);
+
+    highp vec3 color = mix(GLOW, GLASS, smoothstep(0.0, 1.1, length(q)));
+
+    highp vec2 off = texel * 0.25;
+    highp vec4 picture = 0.25 * (sample_picture(p + off) + sample_picture(p - off)
+        + sample_picture(p + vec2(off.x, -off.y)) + sample_picture(p + vec2(-off.x, off.y)));
+
+    if (picture.a > 0.0) {
+        highp vec3 own = picture.rgb / picture.a;
+        highp float light = pow(dot(own, vec3(0.30, 0.59, 0.11)), 0.85);
+        color = mix(color, mix(mix(DARK, LIT, light), own, 0.45), picture.a);
+    }
+
+    // The wave is tied to the window, so it runs on from one screen to the next. Leans from cool to warm.
+    highp float wave = sin(FRAGCOORD.x * 0.045 + FRAGCOORD.y * 0.07 + time * 0.9);
+    color *= 1.0 + 0.12 * wave;
+    color *= vec3(1.0 - 0.06 * wave, 1.0, 1.0 + 0.08 * wave);
+
+    highp float line = 0.5 + 0.5 * sin(6.2831853 * (q.y * pixels.y / 8.0 + time * 0.35));
+    color *= mix(0.72, 1.06, line);
+
+    // Glass turns away from the viewer at the sides, light of the room stays on its upper part.
+    color *= 1.0 - 0.45 * smoothstep(0.55, 1.25, length(q));
+    color += 0.05 * smoothstep(0.55, 0.0, length((q - vec2(-0.35, 0.60)) * vec2(0.9, 1.7)));
+
+    color = mix(color, RIM, smoothstep(-2.6 * texel.y, -1.4 * texel.y, edge));
+
+    COLOR = zFromSrgb(vec4(clamp(color, 0.0, 1.0), inside));
+}
