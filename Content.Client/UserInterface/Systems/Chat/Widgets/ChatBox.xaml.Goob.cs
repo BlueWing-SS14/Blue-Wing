@@ -19,9 +19,18 @@ public partial class ChatBox
         }
     }
 
+    // BW start: the line it would merge into is gone after a clear, merging anyway throws
+    private void ResetCoalescence()
+    {
+        _lastLine = null;
+        _lastLineRepeatCount = 0;
+    }
+    // BW end
+
         public void Repopulate()
         {
             Contents.Clear();
+            ResetCoalescence(); // BW
 
             // Goobstation start
             foreach (var child in Contents.Children.ToArray())
@@ -42,6 +51,7 @@ public partial class ChatBox
         private void OnChannelFilter(ChatChannel channel, bool active)
         {
             Contents.Clear();
+            ResetCoalescence(); // BW
 
             // Goobstation start
             foreach (var child in Contents.Children.ToArray())
