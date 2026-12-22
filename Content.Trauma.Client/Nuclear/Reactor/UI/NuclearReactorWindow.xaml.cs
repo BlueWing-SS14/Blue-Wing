@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
 using Content.Shared.Lock;
@@ -12,7 +14,7 @@ namespace Content.Trauma.Client.Nuclear.Reactor.UI;
 /// Client-side UI used to view a nuclear reactor.
 /// </summary>
 [GenerateTypedNameReferences]
-public sealed partial class NuclearReactorWindow : FancyWindow
+public sealed partial class NuclearReactorWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _ent = default!;
     private readonly LockSystem _lock;
@@ -21,10 +23,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
     private readonly Dictionary<Vector2i, StyleBoxFlat> _reactorGrid = [];
     private readonly Dictionary<Vector2i, TextureRect> _reactorRect = [];
     private readonly Dictionary<Vector2i, Button> _reactorButton = [];
-
-    private readonly StyleBoxFlat _temperatureBar = new(Color.Black);
-    private readonly StyleBoxFlat _radiationBar = new(Color.Black);
-    private readonly StyleBoxFlat _powerBar = new(Color.Black);
 
     private ReactorSlotBUIData[] _data = default!;
     private int _width = 0;
@@ -66,10 +64,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         _lock = _ent.System<LockSystem>();
         _partQuery = _ent.GetEntityQuery<ReactorPartComponent>();
 
-        ReactorTempBar.ForegroundStyleBoxOverride = _temperatureBar;
-        ReactorRadsBar.ForegroundStyleBoxOverride = _radiationBar;
-        ReactorThermBar.ForegroundStyleBoxOverride = _powerBar;
-
         ChangeViewButton.OnPressed += _ => OnChangeViewButtonPressed();
         XIncrement.OnPressed += _ => MoveTarget(1, 0);
         XDecrement.OnPressed += _ => MoveTarget(-1, 0);
@@ -106,20 +100,17 @@ public sealed partial class NuclearReactorWindow : FancyWindow
     {
         var comp = _reactor.Comp;
         ReactorTempValue.Text = FormatTemperature(comp.Temperature);
-        ReactorTempBar.Value = comp.Temperature;
-        _temperatureBar.BackgroundColor = GetColor(Atmospherics.T20C, ReactorTempBar.MaxValue * 0.75, comp.Temperature);
+        ReactorTempBar.Level = comp.Temperature / comp.ReactorMeltdownTemp; // BW: gauges pick the colour themselves
 
-        ReactorRadsValue.Text = comp.RadiationLevel <= comp.MaximumRadiation ? Math.Round(comp.RadiationLevel, 1).ToString() : "OVERLOAD";
-        ReactorRadsBar.Value = comp.RadiationLevel;
-        _radiationBar.BackgroundColor = GetColor(0, ReactorRadsBar.MaxValue * 0.5, comp.RadiationLevel);
+        ReactorRadsValue.Text = comp.RadiationLevel <= comp.MaximumRadiation ? Math.Round(comp.RadiationLevel, 1).ToString() : Loc.GetString("bw-terminal-reactor-overload"); // BW
+        ReactorRadsBar.Level = comp.RadiationLevel / comp.MaximumRadiation; // BW
 
         ReactorThermValue.Text = FormatPower(comp.ThermalPower);
-        ReactorThermBar.Value = comp.ThermalPower;
-        _powerBar.BackgroundColor = GetSteppedColor(ReactorThermBar.MaxValue * 0.75, ReactorThermBar.MaxValue, comp.ThermalPower);
+        ReactorThermBar.Level = comp.ThermalPower / comp.MaximumThermalPower; // BW
 
         ControlRodsValue.Text = Math.Round(comp.AvgInsertion * 50, 1).ToString() + "%";
-        ControlRodsActual.Value = comp.AvgInsertion;
-        ControlRodsSet.Value = comp.ControlRodInsertion;
+        ControlRodsActual.Level = comp.AvgInsertion / 2; // BW
+        ControlRodsSet.Level = comp.ControlRodInsertion / 2; // BW
 
         var locktarget = _monitor ?? _reactor.Owner;
         var locked = _lock.IsLocked(_monitor ?? _reactor.Owner);
@@ -133,7 +124,7 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         Shelf.Visible = _monitor == null;
 
         _hasItem = comp.PartSlot.Item != null;
-        ItemName.Text = comp.PartSlot.Item is { } item ? Name(item) : "empty";
+        ItemName.Text = comp.PartSlot.Item is { } item ? Name(item) : Loc.GetString("bw-terminal-reactor-empty"); // BW
         EjectItem.Disabled = !_hasItem;
     }
 
@@ -152,10 +143,6 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         _height = comp.GridHeight;
 
         ReactorGrid.Columns = _width;
-
-        ReactorTempBar.MaxValue = comp.ReactorMeltdownTemp;
-        ReactorRadsBar.MaxValue = comp.MaximumRadiation;
-        ReactorThermBar.MaxValue = comp.MaximumThermalPower;
 
         InitReactorGrid();
     }
@@ -230,11 +217,11 @@ public sealed partial class NuclearReactorWindow : FancyWindow
                         ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-neutron");
                         break;
                     case DisplayModes.Target:
-                        box.BackgroundColor = x == _targetX && y == _targetY ? Color.Yellow : Color.Gray;
+                        box.BackgroundColor = x == _targetX && y == _targetY ? TerminalPalette.Amber : TerminalPalette.Line; // BW: was yellow, grey
                         ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-target");
                         break;
                     case DisplayModes.Fuel:
-                        box.BackgroundColor = Color.InterpolateBetween(Color.Gray, Color.FromHex("#22bbff"), data != null ? (float)GetFuelLevel(data) : 0);
+                        box.BackgroundColor = Color.InterpolateBetween(TerminalPalette.Line, TerminalPalette.Bright, data != null ? (float)GetFuelLevel(data) : 0);
                         ViewLabel.Text = Loc.GetString("comp-nuclear-reactor-ui-view-fuel");
                         break;
                 }
@@ -244,7 +231,7 @@ public sealed partial class NuclearReactorWindow : FancyWindow
                 _reactorRect[pos].TexturePath = $"/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/{icon}.png";
 
                 _reactorButton[pos].ToolTip = data != null
-                    ? $"Fuel Level: {(int)Math.Round(GetFuelLevel(data) * 100)}%"
+                    ? Loc.GetString("bw-terminal-reactor-fuel", ("percent", (int)Math.Round(GetFuelLevel(data) * 100))) // BW
                     : "";
             }
         }
@@ -278,33 +265,20 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         var mid = pointA+((pointB-pointA) / 2);
         Color result;
 
-        // TODO: kys
+        // BW start: same steps in screen colours
         if (value < pointA && pointA > 0)
-            result = Color.InterpolateBetween(Color.DarkBlue, Color.FromHex("#31843E"), (float)(value / pointA));
+            result = Color.InterpolateBetween(TerminalPalette.Glass, TerminalPalette.Line, (float)(value / pointA));
         else if (value >= pointA && value < mid)
-            result = Color.InterpolateBetween(Color.FromHex("#31843E"), Color.FromHex("#BBBB00"), (float)((value - pointA) / (mid - pointA)));
+            result = Color.InterpolateBetween(TerminalPalette.Line, TerminalPalette.Amber, (float)((value - pointA) / (mid - pointA)));
         else if (value >= mid && value < pointB)
-            result = Color.InterpolateBetween(Color.FromHex("#BBBB00"), Color.FromHex("#BB3232"), (float)((value - mid) / (pointB - mid)));
-        else if (value >= pointB && value < pointB * 1.4)
-            result = Color.InterpolateBetween(Color.FromHex("#BB3232"), Color.FromHex("#550000"), (float)((value - pointB) / ((pointB * 1.4) - pointB)));
-        else if (value >= pointB * 1.4)
-            result = Color.FromHex("#550000"); // Death.
+            result = Color.InterpolateBetween(TerminalPalette.Amber, TerminalPalette.Red, (float)((value - mid) / (pointB - mid)));
+        else if (value >= pointB)
+            result = TerminalPalette.Red;
         else
-            result = Color.Black;
+            result = TerminalPalette.Glass;
+        // BW end
 
         return result;
-    }
-
-    private static Color _stepRed = Color.FromHex("#BB3232");
-    private static Color _stepYellow = Color.FromHex("#BBBB00");
-    private static Color _stepBlue = Color.FromHex("#31843E");
-    private static Color GetSteppedColor(double pointA, double pointB, double value)
-    {
-        if (value > pointB)
-            return _stepRed;
-        if (value > pointA)
-            return _stepYellow;
-        return _stepBlue;
     }
 
     private void OnChangeViewButtonPressed()
@@ -330,7 +304,7 @@ public sealed partial class NuclearReactorWindow : FancyWindow
         _hasTarget = part != null;
         TargetName.Text = part != null
             ? Name(part.Value)
-            : "empty";
+            : Loc.GetString("bw-terminal-reactor-empty"); // BW
         var data = _data[index];
         if (data == null)
         {
