@@ -100,14 +100,7 @@ namespace Content.Client.Kitchen.UI
             }
 
             //Set the "micowave light" ui color to indicate if the microwave is busy or not
-            if (cState.IsMicrowaveBusy && cState.ContainedSolids.Length > 0)
-            {
-                _menu.IngredientsPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#947300") };
-            }
-            else
-            {
-                _menu.IngredientsPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#1B1B1E") };
-            }
+            _menu.SetLight(cState.IsMicrowaveBusy && cState.ContainedSolids.Length > 0); // BW
         }
 
         private void RefreshContentsDisplay(EntityUid[] containedSolids)
