@@ -1,0 +1,142 @@
+bw-terminal-cargo-account-name = { $name } [{ $code }]
+bw-terminal-cargo-catalogue = Catalogue
+bw-terminal-cargo-no-requests = No requests
+bw-terminal-cargo-transfer-limit = Transfer limit
+bw-terminal-cargo-action = Action
+bw-terminal-cargo-amount = Amount, $
+
+bw-terminal-comms-shuttle = Evacuation shuttle
+
+bw-terminal-records-file = Personal file
+
+bw-terminal-solar-panels = Panels
+bw-terminal-solar-position = Position
+
+bw-terminal-yes = Yes
+bw-terminal-no = No
+
+bw-terminal-id-cards = Cards
+bw-terminal-id-data = Target card data
+bw-terminal-id-preset = Preset
+bw-terminal-id-access = Access
+
+bw-terminal-records-age = Age
+bw-terminal-records-gender = Gender
+
+bw-terminal-funding-cargo = Cargo share
+bw-terminal-funding-accounts = Other departments
+
+bw-terminal-robotics-units = Cyborgs
+bw-terminal-robotics-telemetry = Telemetry
+bw-terminal-robotics-select = Select a cyborg from the list on the left.
+bw-terminal-robotics-battery = Charge
+bw-terminal-robotics-integrity = Integrity
+bw-terminal-robotics-brain = Brain installed
+bw-terminal-robotics-modules = Modules
+
+bw-terminal-map = Map
+
+bw-terminal-power-grid = Station grid
+bw-terminal-power-cables = Cables by voltage
+
+bw-terminal-atmos-show = Show on the map
+bw-terminal-atmos-silence = Silence this alarm
+
+bw-terminal-camera-picture = Picture
+bw-terminal-camera-subnets = Subnets
+bw-terminal-camera-cameras = Cameras
+
+bw-terminal-teleporters = Teleporters
+
+bw-terminal-shuttle-nav = Navigation
+bw-terminal-shuttle-map = Sector map
+bw-terminal-shuttle-dock = Docking
+bw-terminal-shuttle-dampeners = Drive mode
+bw-terminal-shuttle-radar = Radar
+bw-terminal-shuttle-scan = Scan the sector
+bw-terminal-shuttle-ftl = Pick an FTL point
+
+bw-terminal-iff-signal = Ship signal
+
+bw-terminal-emergency-launch = Time to launch
+bw-terminal-emergency-engines = Engines
+bw-terminal-emergency-authorize = Authorize
+bw-terminal-emergency-repeal = Repeal
+
+bw-terminal-docking-destinations = Destinations
+bw-terminal-docking-launch = Start FTL
+
+bw-terminal-gunnery-server = Server
+bw-terminal-gunnery-select = Selection
+
+bw-terminal-research-tree = Technology tree
+bw-terminal-research-tech = Technology
+bw-terminal-research-servers = Servers
+
+bw-terminal-disk-points = Research points
+bw-terminal-disk-total = On the server
+bw-terminal-disk-cost = Printing a disk
+
+bw-terminal-artifact-object = Object
+bw-terminal-artifact-extract = Extraction
+bw-terminal-artifact-node = Node
+bw-terminal-artifact-graph = Structure
+bw-terminal-artifact-id = ID
+bw-terminal-artifact-class = Class
+bw-terminal-artifact-state = Status
+bw-terminal-artifact-durability = Durability
+bw-terminal-artifact-effect = Effect
+bw-terminal-artifact-trigger = Triggers
+
+bw-terminal-ai-unit = AI unit
+bw-terminal-ai-state = State
+
+bw-terminal-news-hint = No article is open
+
+bw-terminal-sensors = Sensors
+
+bw-terminal-jobs-rank = Rank
+bw-terminal-jobs-available = Available jobs
+
+bw-terminal-genetics-sequencer = Sequencer
+bw-terminal-genetics-storage = Storage
+bw-terminal-genetics-combiner = Combiner
+bw-terminal-genetics-enzymes = Enzymes
+bw-terminal-genetics-disk = Disk
+bw-terminal-genetics-stored = Stored enzymes
+bw-terminal-genetics-sex = Sex
+bw-terminal-genetics-eyes = Eye color
+bw-terminal-genetics-skin = Skin color
+
+bw-terminal-reactor-cell = Cell
+bw-terminal-reactor-shelf = Tray
+bw-terminal-reactor-core = Core
+bw-terminal-reactor-temperature = Temperature
+bw-terminal-reactor-neutrons = Neutrons
+bw-terminal-reactor-radiation = Radiation
+bw-terminal-reactor-spent = Spent
+bw-terminal-reactor-rods-actual = Inserted
+bw-terminal-reactor-rods-set = Target
+bw-terminal-reactor-empty = Empty
+bw-terminal-reactor-overload = OVERLOAD
+bw-terminal-reactor-fuel = Fuel: { $percent }%
+
+bw-terminal-turbine-lamps = Signals
+
+bw-terminal-circuit-title = Circuit editor console
+bw-terminal-circuit-none = No circuit inserted
+bw-terminal-circuit-count = Gates: { $count }
+bw-terminal-circuit-gates = Gates
+bw-terminal-circuit-export = Export
+bw-terminal-circuit-import = Import
+bw-terminal-circuit-clear = Clear
+bw-terminal-circuit-const-bool = Constant: boolean
+bw-terminal-circuit-const-number = Constant: number
+bw-terminal-circuit-const-string = Constant: string
+bw-terminal-circuit-value = Value
+bw-terminal-circuit-create = Create
+bw-terminal-circuit-number-hint = Integer or decimal
+bw-terminal-circuit-constants = Constants
+bw-terminal-circuit-bool = Bool
+bw-terminal-circuit-number = Number
+bw-terminal-circuit-string = String
