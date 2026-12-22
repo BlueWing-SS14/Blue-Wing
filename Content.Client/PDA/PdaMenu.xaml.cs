@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Shared.PDA;
 using Robust.Shared.Utility;
 using Content.Shared.CartridgeLoader;
@@ -172,17 +173,13 @@ namespace Content.Client.PDA
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.Text = stationTime.ToString("hh\\:mm\\:ss"); // BW
 
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
             (_alertLevel, _, _instructions) = _alert.AlertLevelData(state.PdaOwnerInfo.StationAlertLevel);
 
-            StationAlertLevelLabel.SetMarkup(Loc.GetString(
-                "comp-pda-ui-station-alert-level",
-                ("color", alertColor),
-                ("level", _alertLevel)
-            ));
+            StationAlertLevelLabel.Text = _alertLevel; // BW
+            StationAlertLevelLabel.FontColorOverride = TerminalPalette.Readable(alertColor); // BW
             StationAlertLevelInstructions.SetMarkup(Loc.GetString(
                 "comp-pda-ui-station-alert-level-instructions",
                 ("instructions", _instructions))
@@ -329,8 +326,7 @@ namespace Content.Client.PDA
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.Text = stationTime.ToString("hh\\:mm\\:ss"); // BW
         }
     }
 }
