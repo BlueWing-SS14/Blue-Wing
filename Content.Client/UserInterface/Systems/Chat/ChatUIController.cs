@@ -289,6 +289,20 @@ public sealed partial class ChatUIController : UIController
         if (panel is null)
             return;
 
+        // BW start: a textured chat panel keeps its texture and only fades
+        // On screen load the panel has not been styled yet and would get the flat fallback below.
+        panel.ForceRunStyleUpdate();
+        if (panel.TryGetStyleProperty<StyleBox>(PanelContainer.StylePropertyPanel, out var textured)
+            && textured is StyleBoxTexture styleBoxTexture)
+        {
+            panel.PanelOverride = new StyleBoxTexture(styleBoxTexture)
+            {
+                Modulate = styleBoxTexture.Modulate.WithAlpha(opacity),
+            };
+            return;
+        }
+        // BW end
+
         Color color;
         if (panel.PanelOverride is StyleBoxFlat styleBoxFlat)
             color = styleBoxFlat.BackgroundColor;
