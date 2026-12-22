@@ -41,7 +41,7 @@ public sealed partial class GasFilterBoundUserInterface(EntityUid owner, Enum ui
 
         _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
         _window.SetFilterStatus(filter.Enabled);
-        _window.SetTransferRate(filter.TransferRate);
+        _window.SetTransferRate(filter.TransferRate, filter.MaxTransferRate);
 
         if (filter.FilteredGas is { } filtered)
         {

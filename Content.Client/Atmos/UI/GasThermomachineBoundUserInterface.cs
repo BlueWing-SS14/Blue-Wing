@@ -74,6 +74,7 @@ namespace Content.Client.Atmos.UI
             _maxTemp = thermo.MaxTemperature;
             _isHeater = system.IsHeater(thermo);
 
+            _window.SetRange(_isHeater, _minTemp, _maxTemp); // BW
             _window.SetTemperature(thermo.TargetTemperature);
 
             var receiverSys = EntMan.System<PowerReceiverSystem>();

@@ -37,9 +37,11 @@ namespace Content.Client.Atmos.UI
             };
         }
 
-        public void SetTransferRate(float rate)
+        public void SetTransferRate(float rate, float maxRate) // BW: maxRate
         {
             PumpTransferRateInput.Text = rate.ToString(CultureInfo.CurrentCulture);
+            Dial.MaxValue = maxRate; // BW
+            Dial.Value = rate; // BW
         }
 
         public void SetPumpStatus(bool enabled)

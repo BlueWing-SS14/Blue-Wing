@@ -16,7 +16,6 @@ public sealed class GasPressureRegulatorBoundUserInterface(EntityUid owner, Enum
 
         _window = this.CreateWindow<GasPressureRegulatorWindow>();
 
-        _window.SetEntity(Owner);
 
         _window.ThresholdPressureChanged += OnThresholdChanged;
 

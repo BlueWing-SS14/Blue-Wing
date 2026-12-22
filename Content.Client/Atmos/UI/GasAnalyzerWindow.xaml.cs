@@ -1,3 +1,5 @@
+using Content.Client._BW.Device; // BW
+using Content.Client.Stylesheets; // BW
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
@@ -15,7 +17,7 @@ using Direction = Robust.Shared.Maths.Direction;
 namespace Content.Client.Atmos.UI
 {
     [GenerateTypedNameReferences]
-    public sealed partial class GasAnalyzerWindow : DefaultWindow
+    public sealed partial class GasAnalyzerWindow : FancyWindow // BW
     {
         private readonly SharedAtmosphereSystem _atmosphere;
         private NetEntity _currentEntity = NetEntity.Invalid;
@@ -159,13 +161,31 @@ namespace Content.Client.Atmos.UI
                 VerticalExpand = true,
                 HorizontalExpand = true,
                 Margin = new Thickness(4),
-                PanelOverride = new StyleBoxFlat{BorderColor = Color.FromHex("#4f4f4f"), BorderThickness = new Thickness(1)}
+                StyleClasses = { DeviceClass.Screen }, // BW
             };
             var dataContainer = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, VerticalExpand = true, Margin = new Thickness(4)};
 
 
             parent.AddChild(panel);
             panel.AddChild(dataContainer);
+
+            // BW start: pressure and temperature on dials, the exact numbers are below
+            if (gasMix.Pressure > Atmospherics.GasMinMoles)
+            {
+                dataContainer.AddChild(new BoxContainer
+                {
+                    Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                    HorizontalAlignment = HAlignment.Center,
+                    SeparationOverride = 8,
+                    Margin = new Thickness(0, 0, 0, 8),
+                    Children =
+                    {
+                        Dial(gasMix.Pressure, Atmospherics.HazardHighPressure, Loc.GetString("bw-device-unit-pressure"), PressureScale(gasMix.Pressure)),
+                        Dial(gasMix.Temperature, 360, Loc.GetString("bw-device-unit-kelvin"), Atmospherics.T20C * 2),
+                    },
+                });
+            }
+            // BW end
 
             // Volume label
             var volBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
@@ -245,7 +265,7 @@ namespace Content.Client.Atmos.UI
                 dataContainer.AddChild(new Label
                 {
                     Text = Loc.GetString("gas-analyzer-window-no-gas-text"),
-                    FontColorOverride = Color.Gray
+                    FontColorOverride = DevicePalettes.TextDim // BW
                 });
                 // return, everything below is for the fancy gas display stuff
                 return;
@@ -357,5 +377,31 @@ namespace Content.Client.Atmos.UI
 
             dataContainer.AddChild(gasBar);
         }
+
+        // BW start
+        /// <summary>
+        ///     Rooms and pipes are far apart, so the scale is switched to the first one that fits.
+        /// </summary>
+        private static float PressureScale(float pressure)
+        {
+            return pressure switch
+            {
+                <= 200 => 200,
+                <= 1000 => 1000,
+                <= 5000 => 5000,
+                _ => 20000,
+            };
+        }
+
+        /// <summary>
+        ///     The needle starts at the value: the window is rebuilt on every reading and would swing forever.
+        /// </summary>
+        private static DeviceDial Dial(float value, float danger, string unit, float max)
+        {
+            var dial = new DeviceDial { Value = value, MaxValue = max, DangerFrom = danger, Unit = unit };
+            dial.Settle();
+            return dial;
+        }
+        // BW end
     }
 }

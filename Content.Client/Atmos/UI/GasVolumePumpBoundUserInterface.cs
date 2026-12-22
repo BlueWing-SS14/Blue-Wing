@@ -60,7 +60,7 @@ namespace Content.Client.Atmos.UI
 
             _window.Title = Identity.Name(Owner, EntMan);
             _window.SetPumpStatus(pump.Enabled);
-            _window.SetTransferRate(pump.TransferRate);
+            _window.SetTransferRate(pump.TransferRate, pump.MaxTransferRate);
         }
     }
 }
