@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Trauma.Shared.FireControl;
 using Content.Trauma.Shared.ShipGuns;
@@ -7,7 +9,7 @@ using Content.Trauma.Shared.ShipGuns;
 namespace Content.Trauma.Client.FireControl.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class FireControlWindow : FancyWindow
+public sealed partial class FireControlWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entityManager = default!;
 
@@ -155,13 +157,13 @@ public sealed partial class FireControlWindow : FancyWindow
         if (state.Connected)
         {
             ServerStatus.Text = Loc.GetString("gunnery-window-connected");
-            ServerStatus.FontColorOverride = Color.Green;
+            ServerStatus.FontColorOverride = null; // BW: was green
         }
         else
         {
             RefreshButton.Disabled = false;
             ServerStatus.Text = Loc.GetString("gunnery-window-disconnected");
-            ServerStatus.FontColorOverride = Color.Red;
+            ServerStatus.FontColorOverride = TerminalPalette.Red; // BW
         }
 
         UpdateWeaponsList(state);
@@ -234,7 +236,7 @@ public sealed partial class FireControlWindow : FancyWindow
                     Text = controllable.Name,
                     StyleClasses = { "ButtonSquare OpenRight" },
                     HorizontalExpand = true,
-                    Margin = new Thickness(4, 1)
+                    Margin = new Thickness(0, 1) // BW
                 };
 
                 button.OnToggled += _ => OnWeaponSelectionChanged?.Invoke();
