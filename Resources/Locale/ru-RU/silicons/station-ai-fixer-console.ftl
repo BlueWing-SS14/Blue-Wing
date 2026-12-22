@@ -8,7 +8,7 @@ station-ai-fixer-console-repair-successful = Ремонт завершён. ИИ
 station-ai-fixer-console-purge-successful = Очистка завершена. ИИ успешно удалён.
 
 # UI
-station-ai-fixer-console-window = консоль восстановления ИИ
+station-ai-fixer-console-window = Консоль восстановления ИИ
 station-ai-fixer-console-window-no-station-ai = ИИ не обнаружен
 station-ai-fixer-console-window-no-station-ai-status = Ожидание
 station-ai-fixer-console-window-station-ai-online = Онлайн
