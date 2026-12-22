@@ -36,7 +36,7 @@ namespace Content.Client.Voting.UI
                 FollowVoteTarget.OnPressed += _ => AttemptFollowVoteEntity();
             }
 
-            Modulate = Color.White.WithAlpha(0.75f);
+            Modulate = Color.White.WithAlpha(0.9f); // BW: was 0.75, dark keys need more
             _voteButtons = new Button[vote.Entries.Length];
             var group = new ButtonGroup();
 
