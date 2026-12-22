@@ -174,6 +174,16 @@ public partial class NavMapControl : MapGridControl
         ForceNavMapUpdate();
     }
 
+    // BW start
+    public void SetColors(Color walls, Color tiles)
+    {
+        WallColor = walls;
+        TileColor = tiles;
+        BackgroundColor = Color.FromSrgb(tiles.WithAlpha(BackgroundOpacity));
+        ForceNavMapUpdate();
+    }
+    // BW end
+
     public void ForceNavMapUpdate()
     {
         EntManager.TryGetComponent(MapUid, out _navMap);
