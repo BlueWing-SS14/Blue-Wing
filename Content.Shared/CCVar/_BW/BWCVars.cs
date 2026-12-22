@@ -16,4 +16,7 @@ public sealed class BWCVars
 
     public static readonly CVarDef<bool> GraphicsDecals =
         CVarDef.Create("graphics.decals", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> PMMEnabled =
+        CVarDef.Create("pmm.enabled", true, CVar.SERVER | CVar.ARCHIVE);
 }
