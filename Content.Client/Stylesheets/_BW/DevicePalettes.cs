@@ -5,7 +5,7 @@ using Content.Client.Stylesheets.Palette;
 namespace Content.Client.Stylesheets;
 
 /// <summary>
-///     Colours of the device style: worn dark metal, ashen text, dim phosphor and amber lamps.
+///     Colours of the device style: worn dark metal, cold ashen text, dim phosphor and pale steel markings.
 ///     Surface colours must match Tools/_BW/device_ui.py, which bakes them into the textures.
 /// </summary>
 public static class DevicePalettes
@@ -18,24 +18,44 @@ public static class DevicePalettes
     public static readonly Color Screen = Color.FromHex("#0B0F0C");
 
     // Text and lamps.
-    public static readonly Color Text = Color.FromHex("#B4AEA2");
-    public static readonly Color TextDim = Color.FromHex("#918C82");
-    public static readonly Color TextFaint = Color.FromHex("#5E5A52");
+    public static readonly Color Text = Color.FromHex("#AAB1B5");
+    public static readonly Color TextDim = Color.FromHex("#868E93");
+    public static readonly Color TextFaint = Color.FromHex("#555C61");
     /// <summary>Labels of keys that are up in a row where one is latched, like tabs.</summary>
-    public static readonly Color TextSoft = Color.FromHex("#A8A296");
-    public static readonly Color Amber = Color.FromHex("#B98F4F");
-    public static readonly Color AmberDim = Color.FromHex("#6B5530");
+    public static readonly Color TextSoft = Color.FromHex("#9CA4A8");
+    /// <summary>Headings, readouts and labels of latched keys.</summary>
+    public static readonly Color Accent = Color.FromHex("#88AEBB");
+    public static readonly Color AccentDim = Color.FromHex("#456270");
     public static readonly Color Phosphor = Color.FromHex("#86A77C");
     public static readonly Color PhosphorDim = Color.FromHex("#3F5440");
     /// <summary>Secondary text on a screen. <see cref="PhosphorDim"/> is too dark to read, it is for lines and fills.</summary>
     public static readonly Color PhosphorSoft = Color.FromHex("#64805F");
     public static readonly Color Rust = Color.FromHex("#B05A4E");
-    public static readonly Color Selection = Color.FromHex("#3A1A17");
+    public static readonly Color Selection = Color.FromHex("#1B2E37");
+
+    /// <summary>Tint of the glass in an oven door while the lamp inside is on. Over one, the screen itself is dark.</summary>
+    public static readonly Color OvenLight = new(5.4f, 3.3f, 1.7f);
+
+    // Printed scales and paper.
+    public static readonly Color DialInk = Color.FromHex("#16191B");
+    public static readonly Color DialDanger = Color.FromHex("#7C2A21");
+    /// <summary>Office paper under station lights. Tints every sheet, so that none of them glares.</summary>
+    public static readonly Color Paper = Color.FromHex("#C4C7C4");
+    public static readonly Color Ink = Color.FromHex("#16191C");
+    public static readonly Color InkDim = Color.FromHex("#33393E");
+    public static readonly Color InkRed = Color.FromHex("#6A1F19");
+
+    // Department paint, faded.
+    public static readonly Color BandEngineering = Color.FromHex("#7D6130");
+    public static readonly Color BandAtmos = Color.FromHex("#3C6466");
+    public static readonly Color BandMedical = Color.FromHex("#58707C");
+    public static readonly Color BandScience = Color.FromHex("#614C6E");
+    public static readonly Color BandService = Color.FromHex("#55683C");
 
     /// <summary>
     ///     Grey keys. Element colours are the colour of the key face.
     /// </summary>
-    public static readonly ColorPalette Key = Palette("#3C3B37", "#47463F", "#36352F", "#222220", Text, TextDim);
+    public static readonly ColorPalette Key = Palette("#363A3E", "#41464B", "#303438", "#1F2123", Text, TextDim);
 
     /// <summary>
     ///     Window bodies and panels.
@@ -44,7 +64,7 @@ public static class DevicePalettes
 
     public static readonly ColorPalette Good = Palette("#34483A", "#3D5544", "#2F4134", "#1E2620", Phosphor, PhosphorDim);
     public static readonly ColorPalette Bad = Palette("#5E2623", "#6E2D29", "#54211F", "#2A1615", Rust, Color.FromHex("#6E3A33"));
-    public static readonly ColorPalette Lamp = Palette("#6B5530", "#7A6237", "#5E4A2A", "#2E271C", Amber, AmberDim);
+    public static readonly ColorPalette Highlight = Palette("#456270", "#50707F", "#3A5360", "#1E2A30", Accent, AccentDim);
 
     private static ColorPalette Palette(string element, string hovered, string pressed, string disabled, Color text, Color textDark)
     {

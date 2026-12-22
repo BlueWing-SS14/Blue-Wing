@@ -10,6 +10,7 @@ nine-patches without any texture scale. Keys and other tinted parts are greyscal
 
 Run from the repository root: uv run Tools/_BW/device_ui.py
 """
+import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -29,9 +30,13 @@ SCREEN, SCREEN_LINE, SCREEN_RIM_LO, SCREEN_RIM_HI = "#0B0F0C", "#0E1410", "#0507
 WELL = "#0C0D0D"
 # Console glass, see TerminalPalette in TerminalStylesheet.cs.
 GLASS, TERMINAL_DIM, TERMINAL_BRIGHT = "#080B09", "#6F9069", "#C3DFB6"
-AMBER, AMBER_DIM = "#B98F4F", "#6B5530"
+ACCENT, ACCENT_DIM = "#88AEBB", "#456270"
 LED_GREEN, LED_RED, LED_AMBER = "#79B06A", "#C0463A", "#D39A45"
 KEY_RED = "#5E2623"
+# Bodies of the different kinds of equipment, and the parts mounted on them.
+CABINET, MACHINE, HANDHELD, FOLDER, SHEET = "#272B2D", "#22272C", "#2A2D30", "#2A3138", "#858D90"
+DIAL, DIAL_EDGE = "#737B7C", "#525A5C"
+BAKELITE, COPPER = "#111315", "#8A5F3C"
 
 
 def rgba(h, a=255):
@@ -106,7 +111,7 @@ def close_key():
             v, _, _, a = sp[x, y]
             tp[x, y] = (round(r * v / 255 / FACE), round(g * v / 255 / FACE), round(b * v / 255 / FACE), a) if a else (0, 0, 0, 0)
     d = ImageDraw.Draw(tinted)
-    mark = rgba("#D8C9C0")
+    mark = rgba("#CCD0D3")
     for i in range(4):
         d.point([(3 + i, 2 + i), (6 - i, 2 + i)], fill=mark)
     return tinted
@@ -127,6 +132,149 @@ def housing(w=16, h=16):
         img.putpixel((x, y), rgba(HOUSING_WORN))
     for sx, sy in ((3, h - 6), (w - 6, h - 6)):
         screw(img, sx, sy)
+    return img
+
+
+def body(colour, seed, size=64, screws=True, chips=18, scratches=5):
+    """
+    The body of one kind of equipment. Larger than the plain housing, so the wear on it does not repeat at once:
+    paint chipped off along the edges where hands go, and a few faint scratches. Tiled by the stylesheet, the corners
+    are 8 pixels.
+    """
+    rng = random.Random(seed)
+    img = new(size, size, colour)
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    for _ in range(scratches):
+        x, y, n = rng.randint(12, size - 20), rng.randint(12, size - 14), rng.randint(3, 7)
+        d.line((x, y, x + n, y - n // 3), fill=shade(colour, rng.choice((0.93, 1.07))))
+    d.rectangle((0, 0, e, e), outline=rgba(OUTLINE))
+    d.line((1, 1, e - 1, 1), fill=shade(colour, 1.42))
+    d.line((1, 1, 1, e - 1), fill=shade(colour, 1.28))
+    d.line((1, e - 1, e - 1, e - 1), fill=shade(colour, 0.6))
+    d.line((e - 1, 2, e - 1, e - 1), fill=shade(colour, 0.66))
+    for _ in range(chips):
+        # Hands wear the top and the sides, the bottom edge is nearly whole.
+        along, side = rng.randint(2, size - 6), rng.choice((0, 0, 1, 1, 1, 3, 3, 3, 2))
+        depth, n = rng.choice((1, 1, 1, 2)), rng.randint(1, 4)
+        for i in range(n):
+            x, y = [(along + i, depth), (depth, along + i), (along + i, e - depth), (e - depth, along + i)][side]
+            img.putpixel((x, y), shade(colour, 1.75 if i else 1.5))
+    if screws:
+        for sx, sy in ((3, 3), (size - 6, 3), (3, size - 6), (size - 6, size - 6)):
+            screw(img, sx, sy)
+    return img
+
+
+def folder(size=64):
+    """A cardboard folder: soft rubbed edges, no metal."""
+    rng = random.Random(7)
+    img = new(size, size, FOLDER)
+    px = img.load()
+    for _ in range(170):
+        px[rng.randrange(size), rng.randrange(size)] = shade(FOLDER, rng.choice((0.94, 1.06)))
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    d.rectangle((0, 0, e, e), outline=rgba(OUTLINE))
+    d.line((1, 1, e - 1, 1), fill=shade(FOLDER, 1.3))
+    d.line((1, 1, 1, e - 1), fill=shade(FOLDER, 1.18))
+    d.line((1, e - 1, e - 1, e - 1), fill=shade(FOLDER, 0.7))
+    d.line((e - 1, 1, e - 1, e - 1), fill=shade(FOLDER, 0.74))
+    return img
+
+
+def sheet(size=64):
+    """A sheet of old form paper lying in the folder."""
+    rng = random.Random(3)
+    img = new(size, size, SHEET)
+    px = img.load()
+    for _ in range(120):
+        px[rng.randrange(size), rng.randrange(size)] = shade(SHEET, rng.choice((0.96, 1.03)))
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    d.line((0, e, e, e), fill=shade(SHEET, 0.55))
+    d.line((e, 0, e, e), fill=shade(SHEET, 0.62))
+    d.line((0, 0, e, 0), fill=shade(SHEET, 1.12))
+    return img
+
+
+def page(size=32):
+    """A clean office sheet with crop marks in the corners. Nearly white, the paper window tints it."""
+    img = new(size, size, grey(0.98))
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    for x, dx in ((3, 1), (e - 3, -1)):
+        for y, dy in ((3, 1), (e - 3, -1)):
+            d.line((x, y, x + 2 * dx, y), fill=grey(0.62))
+            d.line((x, y, x, y + 2 * dy), fill=grey(0.62))
+    d.line((0, e, e, e), fill=grey(0.55))
+    d.line((e, 0, e, e), fill=grey(0.62))
+    return img
+
+
+def dial(w=16, h=16):
+    """A window with an aged card behind it. The scale and the needle are drawn by the game."""
+    img = new(w, h, DIAL)
+    d = ImageDraw.Draw(img)
+    d.rectangle((2, 2, w - 3, h - 3), outline=rgba(DIAL_EDGE))
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.rectangle((1, 1, w - 2, h - 2), outline=rgba("#0F1011"))
+    d.line((1, h - 1, w - 1, h - 1), fill=rgba(SCREEN_RIM_HI))
+    d.line((w - 1, 1, w - 1, h - 1), fill=rgba(SCREEN_RIM_HI))
+    d.line((2, 2, w - 3, 2), fill=shade(DIAL_EDGE, 0.7))
+    return img
+
+
+def breaker(on):
+    """A knife switch on a bakelite base. The blade stands up when closed and hangs down when open."""
+    w, h = 26, 38
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), fill=rgba(BAKELITE), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=shade(BAKELITE, 2.2))
+    d.line((1, h - 2, w - 2, h - 2), fill=shade(BAKELITE, 0.5))
+    for sx, sy in ((2, 2), (w - 5, 2), (2, h - 5), (w - 5, h - 5)):
+        screw(img, sx, sy)
+    # Clips at the top, hinges in the middle.
+    for x in (8, 15):
+        d.rectangle((x, 6, x + 2, 11), fill=shade(COPPER, 0.62), outline=shade(COPPER, 0.4))
+        d.rectangle((x - 1, 18, x + 3, 21), fill=shade(COPPER, 0.75), outline=shade(COPPER, 0.4))
+    top, bottom = (8, 19) if on else (20, 31)
+    for x in (8, 15):
+        d.rectangle((x, top, x + 2, bottom), fill=rgba(COPPER))
+        d.line((x, top, x, bottom), fill=shade(COPPER, 1.45))
+    # The handle.
+    y = 3 if on else 29
+    d.rectangle((5, y, 20, y + 5), fill=rgba("#6A2A25"), outline=rgba(OUTLINE))
+    d.line((6, y + 1, 19, y + 1), fill=rgba("#9A463D"))
+    d.line((6, y + 4, 19, y + 4), fill=rgba("#431917"))
+    return img
+
+
+def guard(opened):
+    """A see-through red flap over a key, or the same flap swung up."""
+    if opened:
+        img = new(16, 4)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, 15, 3), fill=rgba("#6E2D29"), outline=rgba(OUTLINE))
+        d.line((1, 1, 14, 1), fill=rgba("#A2503F"))
+        return img
+    img = new(16, 16, rgba("#7A2A22", 64))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=rgba(OUTLINE))
+    d.rectangle((1, 1, 14, 14), outline=rgba("#8A3A32", 235))
+    d.line((1, 1, 14, 1), fill=rgba("#B9685A"))
+    d.line((1, 14, 14, 14), fill=rgba("#4C1C19"))
+    return img
+
+
+def hazard(size=8):
+    """Warning stripes, worn to rust and soot."""
+    img = new(size, size)
+    px = img.load()
+    for y in range(size):
+        for x in range(size):
+            px[x, y] = rgba("#7A6237" if (x + y) % size < size // 2 else "#17181A")
     return img
 
 
@@ -359,16 +507,16 @@ def slot(size=32):
 def slot_highlight(size=32):
     img = new(size, size)
     d = ImageDraw.Draw(img)
-    d.rectangle((1, 1, size - 2, size - 2), outline=rgba(AMBER))
+    d.rectangle((1, 1, size - 2, size - 2), outline=rgba(ACCENT))
     for x, y in ((1, 1), (size - 2, 1), (1, size - 2), (size - 2, size - 2)):
-        img.putpixel((x, y), rgba(AMBER_DIM))
+        img.putpixel((x, y), rgba(ACCENT_DIM))
     return img
 
 
 def item_status(highlight):
     img = plate(16, 16)
     if highlight:
-        ImageDraw.Draw(img).line((1, 1, 14, 1), fill=rgba(AMBER))
+        ImageDraw.Draw(img).line((1, 1, 14, 1), fill=rgba(ACCENT))
     return img
 
 
@@ -415,9 +563,9 @@ def sidebar(name):
 
 
 def slot_icons():
-    """Slot hints from the default theme, repainted from pale blue to ash so they read as stencils."""
+    """Slot hints from the default theme, repainted from pale blue to cold ash so they read as stencils."""
     src = ROOT / "Resources/Textures/Interface/Default/Slots"
-    tint = rgba("#8F877A")
+    tint = rgba("#7F8A90")
     names = []
     for path in sorted(src.glob("*.png")):
         img = Image.open(path).convert("RGBA")
@@ -485,11 +633,26 @@ def main():
 
     save(led(LED_GREEN, False, 10), "led_off.png")
     save(led(LED_GREEN, True, 10), "led_on.png")
-    save(segment(AMBER_DIM), "segment.png")
+    save(segment(ACCENT_DIM), "segment.png")
     save(groove(), "groove.png")
-    save(groove(AMBER_DIM), "groove_fill.png")
+    save(groove(ACCENT_DIM), "groove_fill.png")
     save(switch_track(), "switch_track.png")
     save(blank(), "blank.png")
+
+    save(body(CABINET, 11), "body_cabinet.png")
+    save(body(MACHINE, 23, chips=22, scratches=7), "body_machine.png")
+    save(body(HANDHELD, 5, screws=False, chips=12, scratches=3), "body_handheld.png")
+    save(folder(), "body_folder.png")
+    save(sheet(), "sheet.png")
+    save(page(), "page.png")
+    save(dial(), "dial.png")
+    save(breaker(False), "breaker_off.png")
+    save(breaker(True), "breaker_on.png")
+    save(guard(False), "guard.png")
+    save(guard(True), "guard_open.png")
+    save(hazard(), "hazard.png")
+    save(led(LED_AMBER, True, 10), "led_amber.png")
+    save(led(LED_RED, True, 10), "led_red.png")
     save(pda_case(), "pda_case.png")
     save(pda_band(), "pda_band.png")
     save(bezel(), "bezel.png")

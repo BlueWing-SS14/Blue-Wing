@@ -3,13 +3,23 @@
 - files:
   - bezel.png
   - blank.png
+  - body_cabinet.png
+  - body_folder.png
+  - body_handheld.png
+  - body_machine.png
+  - breaker_off.png
+  - breaker_on.png
   - check_off.png
   - check_on.png
   - close.png
+  - dial.png
   - frame.png
   - grabber.png
   - groove.png
   - groove_fill.png
+  - guard.png
+  - guard_open.png
+  - hazard.png
   - header.png
   - header_alert.png
   - housing.png
@@ -17,15 +27,19 @@
   - key_pressed.png
   - key_small.png
   - key_small_pressed.png
+  - led_amber.png
   - led_off.png
   - led_on.png
+  - led_red.png
   - monitor.png
+  - page.png
   - pda_band.png
   - pda_case.png
   - plate.png
   - screen.png
   - scroll_grabber.png
   - segment.png
+  - sheet.png
   - stripe.png
   - switch_track.png
   - thumb.png

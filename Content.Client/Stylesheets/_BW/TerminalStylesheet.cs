@@ -88,7 +88,7 @@ public sealed class TerminalStylesheet : DeviceStylesheet
             return TerminalPalette.Dim;
         if (color == DevicePalettes.TextFaint || color == DevicePalettes.PhosphorDim)
             return TerminalPalette.Faint;
-        return color == DevicePalettes.Amber ? TerminalPalette.Bright : color;
+        return color == DevicePalettes.Accent ? TerminalPalette.Bright : color;
     }
 }
 

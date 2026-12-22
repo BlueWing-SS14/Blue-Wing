@@ -31,7 +31,7 @@ public sealed class DeviceMenuSheetlet : Sheetlet<DeviceStylesheet>
             E<PanelContainer>().Class(ContextMenuPopup.StyleClassContextMenuPopup).Panel(popup),
             Item(ContainerButton.StylePseudoClassNormal, Color.Transparent),
             Item(ContainerButton.StylePseudoClassHover, DevicePalettes.Selection),
-            Item(ContainerButton.StylePseudoClassPressed, Color.FromHex("#54211F")),
+            Item(ContainerButton.StylePseudoClassPressed, Color.FromHex("#25404C")),
             Item(ContainerButton.StylePseudoClassDisabled, Color.Transparent),
 
             E<Button>()
@@ -41,9 +41,9 @@ public sealed class DeviceMenuSheetlet : Sheetlet<DeviceStylesheet>
             E<Button>().Identifier(MainMenuControl.StyleIdentifierMainMenu).Box(key),
             E<Button>().Identifier(MainMenuControl.StyleIdentifierMainMenu).PseudoPressed().Box(keyPressed),
             // Character editor: a locked value lights its padlock.
-            E<TextureButton>().Identifier("RandomizerLockButton").Modulate(DevicePalettes.TextDim),
-            E<TextureButton>().Identifier("RandomizerLockButton").PseudoHovered().Modulate(DevicePalettes.Text),
-            E<TextureButton>().Identifier("RandomizerLockButton").PseudoPressed().Modulate(DevicePalettes.Amber),
+            E<TextureButton>().Identifier("RandomizerLockButton").Modulate(DevicePalettes.InkDim),
+            E<TextureButton>().Identifier("RandomizerLockButton").PseudoHovered().Modulate(DevicePalettes.Ink),
+            E<TextureButton>().Identifier("RandomizerLockButton").PseudoPressed().Modulate(DevicePalettes.InkRed),
             E<BoxContainer>()
                 .Identifier(MainMenuControl.StyleIdentifierMainMenuVBox)
                 .Prop(BoxContainer.StylePropertySeparation, 4),

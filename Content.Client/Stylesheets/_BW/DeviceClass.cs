@@ -25,12 +25,68 @@ public static class DeviceClass
     /// <summary>Small pixel lettering printed on the panel.</summary>
     public const string Marking = "DeviceMarking";
 
-    /// <summary>Amber pixel text, for values on a screen.</summary>
+    /// <summary>Steel pixel text, for values on a screen.</summary>
     public const string Readout = "DeviceReadout";
 
     /// <summary>Green phosphor pixel text.</summary>
     public const string ReadoutGreen = "DeviceReadoutGreen";
 
-    /// <summary>Large amber pixel text.</summary>
+    /// <summary>Large steel pixel text.</summary>
     public const string ReadoutBig = "DeviceReadoutBig";
+
+    /// <summary>Large green phosphor pixel text.</summary>
+    public const string ReadoutGreenBig = "DeviceReadoutGreenBig";
+
+    /// <summary>A button that is a line of a list and not a key.</summary>
+    public const string Row = "DeviceRow";
+
+    /// <summary>A list without a screen of its own, for one that already lies on a screen.</summary>
+    public const string Bare = "DeviceBare";
+
+    // Bodies: what kind of thing the window is. Set on a FancyWindow, the plain housing is used without one.
+
+    /// <summary>A steel wall box: power, valves, pumps, ovens.</summary>
+    public const string Cabinet = "DeviceCabinet";
+
+    /// <summary>A heavy workshop machine.</summary>
+    public const string Machine = "DeviceMachine";
+
+    /// <summary>Something held in the hand.</summary>
+    public const string Handheld = "DeviceHandheld";
+
+    /// <summary>A cardboard folder with paper in it.</summary>
+    public const string Folder = "DeviceFolder";
+
+    /// <summary>A sheet of paper, for what lies in a folder.</summary>
+    public const string Sheet = "DeviceSheet";
+
+    /// <summary>Set on the text field of a sheet that is dark, so that the writing on it is light.</summary>
+    public const string PaperDark = "PaperDark";
+
+    /// <summary>A button that is a paper card.</summary>
+    public const string Card = "DeviceCard";
+
+    /// <summary>Printed text on a sheet.</summary>
+    public const string Ink = "DeviceInk";
+
+    /// <summary>Small print on a sheet, for the names of its fields.</summary>
+    public const string InkDim = "DeviceInkDim";
+
+    /// <summary>A heading printed on a sheet.</summary>
+    public const string InkHeading = "DeviceInkHeading";
+
+    /// <summary>A painted band that tells whose equipment it is. Goes together with one of the classes below.</summary>
+    public const string Band = "DeviceBand";
+
+    public const string BandEngineering = "BandEngineering";
+    public const string BandAtmos = "BandAtmos";
+    public const string BandMedical = "BandMedical";
+    public const string BandScience = "BandScience";
+    public const string BandService = "BandService";
+
+    /// <summary>Darkens the part of a panel that does not work now.</summary>
+    public const string Shade = "DeviceShade";
+
+    /// <summary>Warning stripes around something dangerous.</summary>
+    public const string Hazard = "DeviceHazard";
 }

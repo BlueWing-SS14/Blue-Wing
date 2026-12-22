@@ -29,7 +29,7 @@ public sealed class DevicePdaSheetlet : Sheetlet<DeviceStylesheet>
             E<PanelContainer>()
                 .Class("PdaBackgroundRect")
                 .Panel(shell)
-                .Modulate(DeviceSheetlet.KeyTint(Color.FromHex("#4A4A44"))),
+                .Modulate(DeviceSheetlet.KeyTint(Color.FromHex("#444A4E"))),
             E<PanelContainer>().Class("PdaBackground").Panel(bezel).Modulate(Color.White),
             E<PdaWindow>()
                 .ParentOf(E<PanelContainer>().Class("PdaBackground"))

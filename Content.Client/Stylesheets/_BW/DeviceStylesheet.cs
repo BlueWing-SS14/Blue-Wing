@@ -37,7 +37,7 @@ public class DeviceStylesheet : NanotrasenStylesheet, IButtonConfig
     public override ColorPalette SecondaryPalette => DevicePalettes.Body;
     public override ColorPalette PositivePalette => DevicePalettes.Good;
     public override ColorPalette NegativePalette => DevicePalettes.Bad;
-    public override ColorPalette HighlightPalette => DevicePalettes.Lamp;
+    public override ColorPalette HighlightPalette => DevicePalettes.Highlight;
 
     // The common config makes pressed buttons green; a pressed key keeps its colour and sinks instead.
     ColorPalette IButtonConfig.ButtonPalette => PrimaryPalette;
