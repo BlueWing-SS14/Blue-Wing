@@ -5,25 +5,21 @@ SPDX-FileCopyrightText: 2025 BarryNorfolk <barrynorfolkman@protonmail.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: card for the terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                Margin="10 10 10 0"
-                HorizontalExpand="True">
-    <PanelContainer StyleClasses="AngleRect" HorizontalExpand="True">
-        <BoxContainer Orientation="Vertical"
-                      HorizontalExpand="True">
-            <BoxContainer Orientation="Horizontal">
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                    <RichTextLabel Name="RewardLabel"/>
-                    <RichTextLabel Name="ManifestLabel"/>
-                </BoxContainer>
-                <BoxContainer Orientation="Vertical" MinWidth="120" Margin="0 0 10 0">
-                    <RichTextLabel Name="TimestampLabel" HorizontalAlignment="Right" />
-                    <RichTextLabel Name="IdLabel" HorizontalAlignment="Right" />
-                </BoxContainer>
-            </BoxContainer>
-            <controls:Separator StyleClasses="LowDivider" Margin="5 10 5 10"/>
-            <RichTextLabel Name="NoticeLabel" />
+              xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+              HorizontalExpand="True">
+    <PanelContainer StyleClasses="TerminalBlock" HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="16">
+            <terminal:TerminalText Name="IdLabel" HorizontalExpand="True" />
+            <terminal:TerminalText Name="TimestampLabel" />
+            <terminal:TerminalText Name="RewardLabel" />
         </BoxContainer>
+        <controls:Separator />
+        <terminal:TerminalText Name="ManifestLabel" />
+        <terminal:TerminalText Name="NoticeLabel" />
+    </BoxContainer>
     </PanelContainer>
 </BoxContainer>
