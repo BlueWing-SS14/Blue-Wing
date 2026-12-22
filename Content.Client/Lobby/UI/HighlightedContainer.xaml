@@ -7,5 +7,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <PanelContainer
     xmlns="https://spacestation14.io"
-    StyleClasses="DevicePlate"> <!-- BW: device plate instead of a flat panel -->
+    StyleClasses="DeviceSheet"> <!-- BW: a sheet in the folder instead of a flat panel -->
 </PanelContainer>

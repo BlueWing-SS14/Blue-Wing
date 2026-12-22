@@ -5,8 +5,8 @@
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          VerticalExpand="True">
     <Control>
-        <!-- BW: device housing -->
-        <PanelContainer Name="BackgroundPanel" StyleClasses="DeviceHousing" />
+        <!-- BW: a folder with personal files -->
+        <PanelContainer Name="BackgroundPanel" StyleClasses="DeviceFolder" />
         <BoxContainer Orientation="Vertical" SeparationOverride="0" Margin="4"> <!-- BW: margin keeps the housing bevel visible -->
             <!-- BW start: title on a nameplate -->
             <PanelContainer StyleClasses="DeviceNameplate">
@@ -35,7 +35,7 @@
             <!-- BW end -->
             <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="0">
                 <ScrollContainer MinSize="285 0" HScrollEnabled="False" Margin="5 5 0 0"> <!-- BW: narrower, leaves room for the preview -->
-                    <BoxContainer Name="Characters" Orientation="Vertical" />
+                    <BoxContainer Name="Characters" Orientation="Vertical" SeparationOverride="4" />
                 </ScrollContainer>
                 <BoxContainer Name="CharEditor" HorizontalExpand="True" />
             </BoxContainer>

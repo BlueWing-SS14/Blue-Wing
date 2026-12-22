@@ -14,7 +14,7 @@
                     <ui:HighlightedContainer>
                         <BoxContainer Orientation="Vertical">
                             <BoxContainer Orientation="Horizontal" VerticalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-name-label'}" />
+                                <Label Text="{Loc 'humanoid-profile-editor-name-label'}" StyleClasses="DeviceInk" /> <!-- BW: ink -->
                                 <LineEdit Name="NameEdit" MinSize="270 0" VerticalAlignment="Center" Margin="5 0 0 0" />
                             </BoxContainer>
                             <RichTextLabel Name="WarningLabel" HorizontalExpand="False"
@@ -27,7 +27,7 @@
                 <BoxContainer Orientation="Vertical">
                     <ui:HighlightedContainer>
                         <BoxContainer Orientation="Vertical">
-                            <Label Text="{Loc 'humanoid-profile-editor-randomize'}" HorizontalAlignment="Center"/>
+                            <Label Text="{Loc 'humanoid-profile-editor-randomize'}" HorizontalAlignment="Center" StyleClasses="DeviceInkHeading" /> <!-- BW: ink -->
                             <controls:Separator StyleClasses="LowDivider" Margin="0 10"/>
                             <GridContainer Columns="2" MinWidth="250" HorizontalExpand="True">
                                 <ui:RandomizeLockButton For="Name" LabelText="{Loc 'humanoid-profile-editor-randomize-name-button'}"/>
