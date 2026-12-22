@@ -121,7 +121,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public void ConsumeEntity(EntityUid hungry, EntityUid morsel, EventHorizonComponent eventHorizon, BaseContainer? outerContainer = null)
     {
-        if (EntityManager.IsQueuedForDeletion(morsel)) // already handled, and we're substepping
+        if (EntityManager.IsQueuedForDeletion(hungry) || EntityManager.IsQueuedForDeletion(morsel)) // BW: stop if horizon queued for deletion
             return;
 
         if (HasComp<MindContainerComponent>(morsel)
@@ -143,7 +143,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public bool AttemptConsumeEntity(EntityUid hungry, EntityUid morsel, EventHorizonComponent eventHorizon, BaseContainer? outerContainer = null)
     {
-        if (!CanConsumeEntity(hungry, morsel, eventHorizon))
+        if (EntityManager.IsQueuedForDeletion(hungry) || !CanConsumeEntity(hungry, morsel, eventHorizon)) // BW: stop if horizon queued for deletion
             return false;
 
         ConsumeEntity(hungry, morsel, eventHorizon, outerContainer);
@@ -172,6 +172,11 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
         // TODO: Should be sundries + static-sundries but apparently this is load-bearing for SpawnAndDeleteAllEntitiesInTheSameSpot so go figure.
         foreach (var entity in _lookup.GetEntitiesInRange(uid, range, flags: LookupFlags.Uncontained))
         {
+            // BW start: stop range consume
+            if (EntityManager.IsQueuedForDeletion(uid))
+                return;
+            // BW end
+
             if (entity == uid)
                 continue;
 
@@ -195,6 +200,18 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
 
         foreach (var entity in container.ContainedEntities)
         {
+            // BW start: spare remaining container items
+            if (EntityManager.IsQueuedForDeletion(hungry))
+            {
+                if (outerContainer == container)
+                    return;
+
+                if (entity != hungry)
+                    immune.Add(entity);
+                continue;
+            }
+            // BW end
+
             if (entity == hungry || !AttemptConsumeEntity(hungry, entity, eventHorizon, outerContainer))
                 immune.Add(entity); // The first check keeps singularities an admin smited into a locker from consuming themselves.
                                     // The second check keeps things that have been rendered immune to singularities from being deleted by a singularity eating their container.
@@ -211,7 +228,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
             var target_container = outerContainer;
             while (target_container != null)
             {
-                if (_containerSystem.Insert(entity, target_container))
+                if (!EntityManager.IsQueuedForDeletion(target_container.Owner) && _containerSystem.Insert(entity, target_container)) // BW: skip containers queued for deletion
                     break;
 
                 _containerSystem.TryGetContainingContainer((target_container.Owner, null, null), out target_container);
@@ -248,7 +265,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     /// </summary>
     public void ConsumeTiles(EntityUid hungry, List<(Vector2i, Tile)> tiles, EntityUid gridId, MapGridComponent grid, EventHorizonComponent eventHorizon)
     {
-        if (tiles.Count <= 0)
+        if (tiles.Count <= 0 || EntityManager.IsQueuedForDeletion(hungry)) // BW: skip tiles if deleted
             return;
 
         var ev = new TilesConsumedByEventHorizonEvent(tiles, gridId, grid, hungry, eventHorizon);
@@ -330,6 +347,10 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
 
         if (eventHorizon.ConsumeEntities)
             ConsumeEntitiesInRange(uid, range, null, eventHorizon);
+        // BW start: skip tiles if deleted
+        if (EntityManager.IsQueuedForDeletion(uid))
+            return;
+        // BW end
         if (eventHorizon.ConsumeTiles)
             ConsumeTilesInRange(uid, range, xform, eventHorizon);
     }
@@ -454,7 +475,7 @@ public sealed partial class EventHorizonSystem : SharedEventHorizonSystem
     private void OnEventHorizonContained(EventHorizonContainedEvent args)
     {
         var uid = args.Entity;
-        if (!Exists(uid))
+        if (!Exists(uid) || EntityManager.IsQueuedForDeletion(uid)) // BW: skip if horizon deleted
             return;
         var comp = args.EventHorizon;
         if (comp.BeingConsumedByAnotherEventHorizon)
