@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Input;
 using Content.Trauma.Shared.Genetics.Console;
 using Robust.Shared.Input;
@@ -19,8 +20,8 @@ public sealed partial class GenePuzzle : Control
     private string _bases = string.Empty;
     private string _originalBases = string.Empty;
 
-    public static readonly Color Blue = Color.FromHex("#1c71b1");
-    public static readonly Color Green = Color.FromHex("#1b9638");
+    public static readonly Color Blue = TerminalPalette.Amber; // BW: was blue
+    public static readonly Color Green = TerminalPalette.Bright; // BW: was green
 
     public GenePuzzle()
     {
@@ -81,21 +82,21 @@ public sealed partial class GenePuzzle : Control
 
     private void AddBase(uint i, char b)
     {
-        var button = new Button();
+        var button = new Button { MinWidth = 40 }; // BW: width
         void Cycle(GeneticsCycle cycle)
         {
             if (_busy || !_writable || button.Disabled)
                 return;
 
             b = GeneticsConsoleSystem.CycleBase(b, cycle);
-            button.ModulateSelfOverride = GetColor(b);
+            button.Label.FontColorOverride = GetColor(b); // BW: was the whole key
 
             button.Text = b.ToString();
             OnSetBase?.Invoke(i, cycle);
         }
 
         button.Text = b.ToString();
-        button.ModulateSelfOverride = GetColor(b);
+        button.Label.FontColorOverride = GetColor(b); // BW: was the whole key
         button.Disabled = _originalBases[(int) i] != 'X'; // can't cycle bases that are guaranteed known
         button.OnKeyBindDown += args =>
         {

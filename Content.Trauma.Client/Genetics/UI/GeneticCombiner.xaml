@@ -2,24 +2,26 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
         xmlns:genetics="clr-namespace:Content.Trauma.Client.Genetics.UI"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
         Orientation="Vertical"
-        Align="Center">
-    <genetics:GeneticScanner Name="Scanner"/>
-    <BoxContainer Name="MobContainer" Orientation="Vertical" Visible="False">
-        <controls:NanoHeading Text="{Loc 'genetics-console-sequences'}"/>
-        <BoxContainer Orientation="Horizontal">
-            <genetics:SequenceButtons Name="SequenceButtons"/>
+        Margin="8">
+    <genetics:GeneticScanner Name="Scanner" />
+    <BoxContainer Name="MobContainer" Orientation="Vertical" Visible="False" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <terminal:TerminalSection Title="{Loc 'genetics-console-sequences'}">
+                <genetics:SequenceButtons Name="SequenceButtons" />
+            </terminal:TerminalSection>
             <genetics:SequenceInfo Name="Info">
-                <Button Name="CombineButton" Text="{Loc 'genetics-console-combine-button'}" Disabled="True" MaxWidth="120"/>
+                <Button Name="CombineButton" Text="{Loc 'genetics-console-combine-button'}" Disabled="True" StyleClasses="positive" />
             </genetics:SequenceInfo>
             <BoxContainer Name="NoSequence" Align="Center" HorizontalExpand="True">
-                <Label Text="{Loc 'genetics-console-sequencer-no-sequence-selected'}"/>
+                <Label Text="{Loc 'genetics-console-sequencer-no-sequence-selected'}" StyleClasses="TerminalHint" />
             </BoxContainer>
         </BoxContainer>
-        <Label Name="DiskMutation" Text="{Loc 'genetics-console-disk-empty'}" Align="Center"/>
-        <Label Name="DiskRecipes" Visible="False" Align="Center"/>
+        <Label Name="DiskMutation" Text="{Loc 'genetics-console-disk-empty'}" Align="Center" />
+        <Label Name="DiskRecipes" Visible="False" Align="Center" StyleClasses="TerminalHint" />
     </BoxContainer>
 </BoxContainer>

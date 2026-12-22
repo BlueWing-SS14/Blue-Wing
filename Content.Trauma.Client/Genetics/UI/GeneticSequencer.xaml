@@ -2,30 +2,31 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
         xmlns:genetics="using:Content.Trauma.Client.Genetics.UI"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
         Orientation="Vertical"
         HorizontalExpand="True"
-        VerticalExpand="True">
-    <genetics:GeneticScanner Name="Scanner"/>
-    <BoxContainer Name="MobContainer" Orientation="Vertical" Visible="False">
-    	<BoxContainer Orientation="Horizontal">
-	        <controls:NanoHeading Text="{Loc 'genetics-console-sequences'}"/>
-    		<Button Name="PrintScanButton" Text="{Loc 'genetics-console-print-scan'}" Disabled="True" MaxWidth="160" Margin="4" Visible="False"/>
-		</BoxContainer>
+        VerticalExpand="True"
+        Margin="8">
+    <genetics:GeneticScanner Name="Scanner" />
+    <BoxContainer Name="MobContainer" Orientation="Vertical" Visible="False" VerticalExpand="True" SeparationOverride="8">
         <!-- List of sequences available -->
-        <BoxContainer Orientation="Horizontal">
-            <genetics:SequenceButtons Name="SequenceButtons"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <terminal:TerminalSection Title="{Loc 'genetics-console-sequences'}">
+                <genetics:SequenceButtons Name="SequenceButtons" />
+            </terminal:TerminalSection>
             <!-- Mutation Info -->
             <genetics:SequenceInfo Name="Info">
-                <Button Name="WriteButton" Text="{Loc 'genetics-console-write-mutation'}" Disabled="True" MaxWidth="160"/>
-                <Button Name="PrintSequenceButton" Text="{Loc 'genetics-console-print-sequence'}" Disabled="True" MaxWidth="160" Visible="False"/>
+                <Button Name="WriteButton" Text="{Loc 'genetics-console-write-mutation'}" Disabled="True" />
+                <Button Name="PrintSequenceButton" Text="{Loc 'genetics-console-print-sequence'}" Disabled="True" Visible="False" />
             </genetics:SequenceInfo>
             <BoxContainer Name="NoSequence" Align="Center" HorizontalExpand="True">
-                <Label Text="{Loc 'genetics-console-sequencer-no-sequence-selected'}"/>
+                <Label Text="{Loc 'genetics-console-sequencer-no-sequence-selected'}" StyleClasses="TerminalHint" />
             </BoxContainer>
         </BoxContainer>
-        <genetics:GenePuzzle Name="Puzzle"/>
+        <genetics:GenePuzzle Name="Puzzle" />
+        <Button Name="PrintScanButton" Text="{Loc 'genetics-console-print-scan'}" Disabled="True" HorizontalAlignment="Left" Visible="False" />
     </BoxContainer>
 </BoxContainer>
