@@ -24,7 +24,7 @@ news-write-ui-article-count-text = { $count } { $count ->
     [few] статьи
     *[other] статей
 }
-news-write-ui-footer-text = Система управления новостями Менеджер#Новостей™
+news-write-ui-footer-text = Система управления новостями
 news-write-ui-new-article = Новая статья
 news-write-ui-article-name-label = Заголовок:
 news-write-no-access-popup = Нет доступа

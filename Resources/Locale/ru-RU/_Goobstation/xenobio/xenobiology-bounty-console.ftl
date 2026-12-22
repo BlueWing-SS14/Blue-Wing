@@ -6,6 +6,6 @@ xenobiology-console-reward-label = Награда: [color=purple]{$reward} оч�
 
 xenobiology-console-refresh-label = {"   "}Следующее глобальное обновление: [color=orange]{$time}[/color]
 
-xenobiology-console-flavor-left = Один слайм в день — и врачи далеко.
+xenobiology-console-flavor-left = Образцы являются собственностью корпорации.
 
 xenobiology-console-flavor-right = v6.5
