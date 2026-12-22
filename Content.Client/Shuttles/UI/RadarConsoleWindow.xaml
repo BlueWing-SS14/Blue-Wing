@@ -1,11 +1,9 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                       xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
                       Title="{Loc 'radar-console-window-title'}"
-                      SetSize="648 672"
+                      SetSize="672 706"
                       MinSize="256 256">
-    <ui:ShuttleNavControl Name="RadarScreen"
-                     Margin="4"
-                     HorizontalExpand = "True"
-                     VerticalExpand = "True"/>
-</controls:FancyWindow>
+    <ui:ShuttleNavControl Name="RadarScreen" HorizontalExpand="True" VerticalExpand="True" />
+</terminal:TerminalWindow>
