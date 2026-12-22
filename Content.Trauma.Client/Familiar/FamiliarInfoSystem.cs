@@ -21,7 +21,7 @@ public sealed partial class FamiliarInfoSystem : EntitySystem
         master = FormattedMessage.EscapeText(master);
         var label = new RichTextLabel()
         {
-            Text = $"[bold]{master}[/bold] is your master, serve them faithfully!",
+            Text = Loc.GetString("bw-character-familiar-master", ("master", master)),
             Margin = new Thickness(8, 4)
         };
         args.Controls.Add(label);

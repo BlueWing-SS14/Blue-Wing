@@ -10,6 +10,7 @@ using Content.Shared.Input;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs; // BW
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Client.Player;
@@ -136,17 +137,23 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
 
         UpdateRoleType();
         var job = _prototypeManager.Index(jobId);
-        _window.NameLabel.Text = entityName;
-        _window.SubText.Text = job != null ? Loc.GetString(job.Name) : null;
+        // BW start
+        DepartmentPrototype? department = null;
+        if (job != null)
+            _ent.System<SharedJobSystem>().TryGetPrimaryDepartment(job.ID, out department);
+        _window.SetFile(entityName,
+            job != null ? Loc.GetString(job.Name) : null,
+            department != null ? Loc.GetString(department.Name) : null,
+            job != null ? Loc.GetString(job.Supervisors) : null);
+        // BW end
         _window.Objectives.RemoveAllChildren();
-        _window.ObjectivesLabel.Visible = objectives.Any();
 
         foreach (var (groupId, conditions) in objectives)
         {
             var objectiveControl = new CharacterObjectiveControl
             {
                 Orientation = BoxContainer.LayoutOrientation.Vertical,
-                Modulate = Color.Gray
+                SeparationOverride = 6, // BW
             };
 
 
@@ -166,13 +173,14 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
                 var conditionControl = new ObjectiveConditionsControl();
                 conditionControl.ProgressTexture.Texture = _sprite.Frame0(condition.Icon);
                 conditionControl.ProgressTexture.Progress = condition.Progress;
+                conditionControl.Percent.Text = $"{(int) (condition.Progress * 100)} %"; // BW
                 var titleMessage = new FormattedMessage();
                 var descriptionMessage = new FormattedMessage();
                 titleMessage.AddText(condition.Title);
                 descriptionMessage.AddText(condition.Description);
 
                 conditionControl.Title.SetMessage(titleMessage);
-                conditionControl.Description.SetMessage(descriptionMessage);
+                conditionControl.Description.SetMessage(descriptionMessage, null, DevicePalettes.TextDim); // BW
 
                 objectiveControl.AddChild(conditionControl);
             }
@@ -184,7 +192,7 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
         {
             var briefingControl = new ObjectiveBriefingControl();
             var text = new FormattedMessage();
-            text.PushColor(Color.Yellow);
+            text.PushColor(DevicePalettes.Accent); // BW
             text.AddText(briefing);
             briefingControl.Label.SetMessage(text);
             _window.Objectives.AddChild(briefingControl);
