@@ -46,8 +46,15 @@ namespace Content.Server.Database
 
         Task SetNTShoutout(Guid player, string name);
 
-        Task<List<(string, string)>> GetLobbyMessages();
-        Task<List<string>> GetShoutouts();
+        Task<List<(string Message, string User, int TierId, bool TierAllows)>> GetLobbyMessages(); // BW: return tiers to check them against prototypes
+        Task<List<(string Name, int TierId, bool TierAllows)>> GetShoutouts(); // BW: return tiers to check them against prototypes
+
+        // BW start: Maecenas System
+        Task<MaecenasPersonalSettings?> GetMaecenasPersonal(Guid player, CancellationToken cancel);
+        Task SetPersonalGhost(Guid player, string? ghost);
+        Task SetPersonalOocIcon(Guid player, string? icon);
+        Task SetPersonalGhostCosmetics(Guid player, string? particles, string? hat, string? mask);
+        // BW end
         #endregion
 
         #region Currency

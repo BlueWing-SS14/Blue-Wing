@@ -1,3 +1,4 @@
+using Content.Client.Credits; // BW: Maecenas System
 using Content.Shared.CCVar;
 using Content.Trauma.Common.LinkAccount;
 using Robust.Shared;
@@ -9,6 +10,10 @@ public sealed partial class EscapeUIController
     [Dependency] private ILinkAccountManager _linkAccount = default!;
 
     public Action? OnTogglePatronPerksWindow;
+    // BW start: Maecenas System
+    public Action? OnOpenGhostSelection;
+    public Func<bool>? CanOpenGhostSelection;
+    // BW end
     public Options.UI.EscapeMenu? Window => _escapeWindow;
 
     private void StateEnteredTrauma(Options.UI.EscapeMenu menu)
@@ -31,5 +36,20 @@ public sealed partial class EscapeUIController
             CloseEscapeWindow();
             OnTogglePatronPerksWindow?.Invoke();
         };
+
+        // BW start: Maecenas System
+        menu.CreditsButton.OnPressed += _ =>
+        {
+            CloseEscapeWindow();
+            new CreditsWindow().OpenCentered();
+        };
+
+        menu.GhostSelectionButton.Visible = CanOpenGhostSelection?.Invoke() ?? false;
+        menu.GhostSelectionButton.OnPressed += _ =>
+        {
+            CloseEscapeWindow();
+            OnOpenGhostSelection?.Invoke();
+        };
+        // BW end
     }
 }

@@ -11,7 +11,8 @@ rmc-ui-link-discord-account-already-linked = [bold]Ваш аккаунт уже 
 
 rmc-ui-link-discord-account-open-channel = Открыть канал
 
-rmc-ui-patron-perks = Привилегии патрона
+# BW: Maecenas System
+rmc-ui-patron-perks = Меценат-меню
 
 rmc-ui-lobby-message = Сообщение в лобби
 

@@ -1,0 +1,227 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Converted from the White custom ghosts Reserve had before its PR 558.
+# Anyone can pick these once they have the playtime.
+
+- type: personalGhost
+  id: CustomGhostRed
+  name: custom-ghost-red-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#FF2222"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostGreen
+  name: custom-ghost-green-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#22FF22"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostBlue
+  name: custom-ghost-blue-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#2222FF"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostViolet
+  name: custom-ghost-violet-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#FF44FF"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostPink
+  name: custom-ghost-pink-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#FF88FF"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostYellow
+  name: custom-ghost-yellow-name
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+  color: "#FFFF44"
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 3600 # 1h
+
+- type: personalGhost
+  id: CustomGhostHeart
+  name: custom-ghost-heart-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: heart
+  requirements:
+  - !type:DepartmentTimeRequirement
+    department: Civilian
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostDiscoCat
+  name: custom-ghost-discocat-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: discocat
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 21600 # 6h
+
+- type: personalGhost
+  id: CustomGhostDisappointment
+  name: custom-ghost-disappointment-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: disappointment
+  requirements:
+  - !type:RoleTimeRequirement
+    role: JobClown
+    time: 115200 # 32h
+
+- type: personalGhost
+  id: CustomGhostKing
+  name: custom-ghost-king-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: king
+  requirements:
+  - !type:DepartmentTimeRequirement
+    department: Science
+    time: 28800 # 8h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 28800 # 8h
+  - !type:DepartmentTimeRequirement
+    department: Medical
+    time: 28800 # 8h
+  - !type:DepartmentTimeRequirement
+    department: Command
+    time: 28800 # 8h
+  - !type:DepartmentTimeRequirement
+    department: Cargo
+    time: 28800 # 8h
+
+- type: personalGhost
+  id: CustomGhostBlazeit
+  name: custom-ghost-blazeit-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: blazeit
+  requirements:
+  - !type:RoleTimeRequirement
+    role: JobBotanist
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostRainbow
+  name: custom-ghost-rainbow-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: rainbow
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostKitty
+  name: custom-ghost-kitty-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: kitty
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostIan
+  name: custom-ghost-ian-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: ian
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostFire
+  name: custom-ghost-fire-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: fire
+  requirements:
+  - !type:RoleTimeRequirement
+    role: JobAtmosphericTechnician
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostSkeleton
+  name: custom-ghost-skeleton-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: skeleton
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostFrog
+  name: custom-ghost-frog-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: frog
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostRooster
+  name: custom-ghost-rooster-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: rooster
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostMouse
+  name: custom-ghost-mouse-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: mouse
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400 # 4h
+
+- type: personalGhost
+  id: CustomGhostParrot
+  name: custom-ghost-parrot-name
+  sprite:
+    sprite: _Reserve/Ghosts/simple.rsi
+    state: parrot
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 21600 # 6h

@@ -71,7 +71,7 @@ public sealed partial class LinkAccountSystem : EntitySystem
         if (_nextNTShoutout != null)
         {
             ev.AddLine("\n");
-            ev.AddLine(Loc.GetString("rmc-ui-shoutout-nt", ("name", _nextNTShoutout)));
+            ev.AddLine(Loc.GetString("rmc-ui-shoutout-nt", ("name", FormattedMessage.EscapeText(_nextNTShoutout)))); // BW: the name is player input
         }
     }
 

@@ -9,6 +9,10 @@
     <BoxContainer Orientation="Vertical" SeparationOverride="4" MinWidth="150">
 		<!-- Trauma -->
         <Button Access="Public" Name="PatronPerksButton" Text="{Loc 'rmc-ui-patron-perks'}" StyleClasses="Caution" Visible="False" />
+        <!-- BW start: Maecenas System -->
+        <Button Access="Public" Name="CreditsButton" Text="{Loc 'maecenas-ui-credits-button'}" />
+        <Button Access="Public" Name="GhostSelectionButton" Text="{Loc 'maecenas-ui-ghost-selection-button'}" Visible="False" />
+        <!-- BW end -->
         <changelog:ChangelogButton Access="Public" Name="ChangelogButton"/> <!-- moved from below -->
         <Button Access="Public" Name="SourceCodeButton" Text="{Loc 'ui-escape-source-code'}" />
 		<!-- /Trauma -->

@@ -156,3 +156,33 @@ public sealed class RMCPatronRoundEndNTShoutout
     [StringLength(100), Required]
     public string Name { get; set; } = default!;
 }
+
+// BW start: Maecenas System
+/// <summary>
+/// Cosmetic choices of a player: personal ghost, OOC icon and ghost cosmetics.
+/// Saved for every player, patron or not, so it doesn't touch the patron tables.
+/// </summary>
+[Table("maecenas_personal")]
+public sealed class MaecenasPersonalSettings
+{
+    [Key]
+    public Guid PlayerId { get; set; }
+
+    public Player Player { get; set; } = default!;
+
+    [StringLength(100)]
+    public string? Ghost { get; set; }
+
+    [StringLength(100)]
+    public string? OocIcon { get; set; }
+
+    [StringLength(100)]
+    public string? GhostParticles { get; set; }
+
+    [StringLength(100)]
+    public string? GhostHat { get; set; }
+
+    [StringLength(100)]
+    public string? GhostMask { get; set; }
+}
+// BW end
