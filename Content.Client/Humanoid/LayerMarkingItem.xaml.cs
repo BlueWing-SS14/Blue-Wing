@@ -3,6 +3,7 @@ using Robust.Shared.Timing;
 // </Trauma>
 using System.Linq;
 using Content.Client.Guidebook.Controls;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -168,6 +169,7 @@ public sealed partial class LayerMarkingItem : BoxContainer, ISearchableControl
             ColorsContainer.AddChild(container);
 
             var selector = new ColorSelectorSliders();
+            DeviceColorSliders.Square(selector); // BW
             selector.SelectorType = ColorSelectorSliders.ColorSelectorType.Hsv;
 
             var label = _markingPrototype.Sprites[i] switch
