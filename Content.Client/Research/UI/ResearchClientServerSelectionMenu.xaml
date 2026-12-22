@@ -7,12 +7,15 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
+<!-- BW: terminal -->
+<terminal:TerminalWindow PowersOn="False" xmlns="https://spacestation14.io"
+            xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
             Title="{Loc 'research-client-server-selection-menu-title'}"
             MinSize="300 300"
-            SetSize="300 300">
-    <ItemList Name="Servers"
-              SelectMode="Single">
-        <!-- Servers are added here by code -->
-    </ItemList>
-</DefaultWindow>
+            SetSize="380 320">
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-research-servers'}">
+        <ItemList Name="Servers" SelectMode="Single">
+            <!-- Servers are added here by code -->
+        </ItemList>
+    </terminal:TerminalSection>
+</terminal:TerminalWindow>
