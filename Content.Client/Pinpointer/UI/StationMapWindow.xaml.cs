@@ -59,8 +59,8 @@ public sealed partial class StationMapWindow : TerminalWindow
         foreach (var button in _buttons)
         {
             button.Visible = string.IsNullOrEmpty(newFilter) || (
-                !string.IsNullOrEmpty(button.Label) &&
-                button.Label.Contains(newFilter, StringComparison.OrdinalIgnoreCase)
+                !string.IsNullOrEmpty(button.PlaceName) &&
+                button.PlaceName.Contains(newFilter, StringComparison.OrdinalIgnoreCase)
             );
         };
     }
@@ -157,7 +157,7 @@ public sealed partial class StationMapWindow : TerminalWindow
                 continue;
 
             best = distance;
-            name = button.Label;
+            name = button.PlaceName;
         }
 
         return name;

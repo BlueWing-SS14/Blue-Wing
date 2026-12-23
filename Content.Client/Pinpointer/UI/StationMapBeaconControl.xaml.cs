@@ -12,7 +12,7 @@ namespace Content.Client.Pinpointer.UI;
 public sealed partial class StationMapBeaconControl : Button, IComparable<StationMapBeaconControl>
 {
     public readonly SharedNavMapSystem.NavMapBeacon Beacon;
-    public string? Label => BeaconNameLabel.Text;
+    public string? PlaceName => BeaconNameLabel.Text;
 
     public StationMapBeaconControl(SharedNavMapSystem.NavMapBeacon beacon, string sector)
     {
@@ -48,6 +48,6 @@ public sealed partial class StationMapBeaconControl : Button, IComparable<Statio
         }
 
         // If same color, sort by text
-        return string.Compare(Label, other.Label);
+        return string.Compare(PlaceName, other.PlaceName);
     }
 }

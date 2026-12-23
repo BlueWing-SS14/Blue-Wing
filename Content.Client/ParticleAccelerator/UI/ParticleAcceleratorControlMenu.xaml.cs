@@ -133,7 +133,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
         };
 
         // BW start
-        StrengthLever.Position = value;
+        StrengthLever.Step = value;
         StrengthLever.Limit = maxState == ParticleAcceleratorPowerState.Level3 ? 4 : 3;
         AlarmControl.Visible = StrengthLever.Limit > 3 && enabled && assembled;
         // BW end

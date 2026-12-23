@@ -16,7 +16,7 @@ namespace Content.Client._BW.Device;
 
 /// <summary>
 ///     A lever that stops at numbered positions, zero at the bottom. Click a number or drag the grip. The lever only asks
-///     for a position, the machine moves it by setting <see cref="Position"/>.
+///     for a position, the machine moves it by setting <see cref="Step"/>.
 /// </summary>
 public sealed partial class DeviceLever : Control
 {
@@ -44,7 +44,7 @@ public sealed partial class DeviceLever : Control
     /// <summary>From this position up the marks are red.</summary>
     public int DangerFrom { get; set; } = int.MaxValue;
 
-    public int Position
+    public int Step
     {
         get => _position;
         set => _position = Math.Clamp(value, 0, Positions);
@@ -119,7 +119,7 @@ public sealed partial class DeviceLever : Control
 
         _dragged = null;
         args.Handle();
-        if (chosen == Position)
+        if (chosen == Step)
             return;
 
         UserInterfaceManager.GetUIController<DeviceSoundUIController>().Play(DeviceSound.Breaker);
@@ -130,7 +130,7 @@ public sealed partial class DeviceLever : Control
     {
         base.FrameUpdate(args);
 
-        var target = _dragged ?? Position;
+        var target = _dragged ?? Step;
         _shown = _config.GetCVar(CCVars.ReducedMotion)
             ? target
             : MathHelper.Lerp(_shown, target, Math.Min(1, args.DeltaSeconds * 16));
@@ -150,7 +150,7 @@ public sealed partial class DeviceLever : Control
                 ? DevicePalettes.TextFaint
                 : i >= DangerFrom
                     ? DevicePalettes.Rust
-                    : i == Position ? DevicePalettes.Accent : DevicePalettes.TextDim;
+                    : i == Step ? DevicePalettes.Accent : DevicePalettes.TextDim;
 
             var text = i.ToString();
             var size = handle.GetDimensions(_font, text, scale);
