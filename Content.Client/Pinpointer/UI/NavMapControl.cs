@@ -165,6 +165,7 @@ public partial class NavMapControl : MapGridControl
 
         AddChild(topContainer);
         topPanel.Measure(Vector2Helpers.Infinity);
+        _toolbar = topPanel; // BW
 
         _recenter.OnPressed += args =>
         {
@@ -175,6 +176,17 @@ public partial class NavMapControl : MapGridControl
     }
 
     // BW start
+    private readonly Control _toolbar;
+
+    /// <summary>The built-in line with the zoom and the keys. Off for windows that have keys of their own.</summary>
+    public bool ShowToolbar { set => _toolbar.Visible = value; }
+
+    public bool ShowBeacons
+    {
+        get => _beacons.Pressed;
+        set => _beacons.Pressed = value;
+    }
+
     public void SetColors(Color walls, Color tiles)
     {
         WallColor = walls;
@@ -443,6 +455,12 @@ public partial class NavMapControl : MapGridControl
 
         // Beacons
         if (_beacons.Pressed)
+            DrawBeacons(handle, _navMap, offset); // BW: moved to a method of its own
+    }
+
+    // BW: was the end of Draw
+    protected virtual void DrawBeacons(DrawingHandleScreen handle, NavMapComponent navMap, Vector2 offset)
+    {
         {
             var rectBuffer = new Vector2(5f, 3f);
 
@@ -450,7 +468,7 @@ public partial class NavMapControl : MapGridControl
             var fontSize = (int)Math.Round(1 / WorldRange * DefaultDisplayedRange * UIScale * _targetFontsize, 0);
             var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), fontSize);
 
-            foreach (var beacon in _navMap.Beacons.Values)
+            foreach (var beacon in navMap.Beacons.Values)
             {
                 var position = beacon.Position - offset;
                 position = ScalePosition(position with { Y = -position.Y });

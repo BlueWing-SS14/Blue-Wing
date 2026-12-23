@@ -163,3 +163,27 @@ bw-terminal-vending-ready = Готов
 bw-terminal-vending-ejecting = Выдача
 bw-terminal-vending-denied = Отказ
 bw-terminal-vending-not-found = Ничего не найдено
+
+# Карта станции
+bw-terminal-map-here = Вы здесь
+bw-terminal-map-outside = Вне станции
+bw-terminal-map-target = Выбранное место
+bw-terminal-map-no-target = Не выбрано
+bw-terminal-map-places = Места
+bw-terminal-map-sector = Сектор
+bw-terminal-map-distance = Расстояние
+bw-terminal-map-direction = Направление
+bw-terminal-map-names = Названия
+bw-terminal-map-whole = К центру
+bw-terminal-map-to-me = Ко мне
+bw-terminal-map-zoom = { $value }x
+bw-terminal-map-meters = { $meters } м
+bw-terminal-map-none = Н/Д
+bw-terminal-map-north = Север
+bw-terminal-map-northeast = Северо-восток
+bw-terminal-map-east = Восток
+bw-terminal-map-southeast = Юго-восток
+bw-terminal-map-south = Юг
+bw-terminal-map-southwest = Юго-запад
+bw-terminal-map-west = Запад
+bw-terminal-map-northwest = Северо-запад

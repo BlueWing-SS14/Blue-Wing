@@ -163,3 +163,27 @@ bw-terminal-vending-ready = Ready
 bw-terminal-vending-ejecting = Vending
 bw-terminal-vending-denied = Denied
 bw-terminal-vending-not-found = Nothing found
+
+# Station map
+bw-terminal-map-here = You are here
+bw-terminal-map-outside = Off the station
+bw-terminal-map-target = Chosen place
+bw-terminal-map-no-target = None
+bw-terminal-map-places = Places
+bw-terminal-map-sector = Sector
+bw-terminal-map-distance = Distance
+bw-terminal-map-direction = Direction
+bw-terminal-map-names = Names
+bw-terminal-map-whole = To the middle
+bw-terminal-map-to-me = To me
+bw-terminal-map-zoom = { $value }x
+bw-terminal-map-meters = { $meters } m
+bw-terminal-map-none = N/A
+bw-terminal-map-north = North
+bw-terminal-map-northeast = North-east
+bw-terminal-map-east = East
+bw-terminal-map-southeast = South-east
+bw-terminal-map-south = South
+bw-terminal-map-southwest = South-west
+bw-terminal-map-west = West
+bw-terminal-map-northwest = North-west

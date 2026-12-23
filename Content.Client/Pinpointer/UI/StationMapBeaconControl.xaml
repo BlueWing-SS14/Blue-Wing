@@ -5,22 +5,13 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<Control xmlns="https://spacestation14.io" HorizontalExpand="True">
-    <BoxContainer Name="MainContainer"
-                  Orientation="Horizontal"
-                  HorizontalExpand="True">
-        <PanelContainer Name="ColorPanel"
-                        VerticalExpand="True"
-                        SetWidth="7"
-                        Margin="0 1 0 0" />
-        <Button Name="MainButton"
-                HorizontalExpand="True"
-                VerticalExpand="True"
-                StyleClasses="ButtonSquare"
-                Margin="-1 0 0 0">
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Name="BeaconNameLabel" HorizontalExpand="True" ClipText="True" /> <!-- BW: clip inside the button -->
-            </BoxContainer>
-        </Button>
+<!-- BW: a line of a list with the sector on the right -->
+<Button xmlns="https://spacestation14.io"
+        StyleClasses="TerminalListKey"
+        HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+        <PanelContainer Name="ColorPanel" SetSize="8 8" VerticalAlignment="Center" />
+        <Label Name="BeaconNameLabel" HorizontalExpand="True" ClipText="True" />
+        <Label Name="SectorLabel" />
     </BoxContainer>
-</Control>
+</Button>
