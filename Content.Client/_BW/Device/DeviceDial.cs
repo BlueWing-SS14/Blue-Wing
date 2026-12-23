@@ -17,10 +17,10 @@ namespace Content.Client._BW.Device;
 ///     A needle instrument: an aged card with a printed scale. Shows roughly where a value is, so put the exact number
 ///     next to it. The needle swings to a new value, and past the end of the scale it rests on the stop.
 /// </summary>
-public sealed class DeviceDial : Control
+public sealed partial class DeviceDial : Control
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IResourceCache _cache = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IResourceCache _cache = default!;
 
     /// <summary>Half of the angle the needle covers, from straight up.</summary>
     private const float Sweep = 0.92f;
