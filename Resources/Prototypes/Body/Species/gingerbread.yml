@@ -17,12 +17,8 @@
       Head: OrganGingerbreadHead
       ArmLeft: OrganGingerbreadArmLeft
       ArmRight: OrganGingerbreadArmRight
-      HandRight: OrganGingerbreadHandRight
-      HandLeft: OrganGingerbreadHandLeft
       LegLeft: OrganGingerbreadLegLeft
       LegRight: OrganGingerbreadLegRight
-      FootLeft: OrganGingerbreadFootLeft
-      FootRight: OrganGingerbreadFootRight
       Brain: OrganHumanBrain
       Eyes: OrganHumanEyes
       Tongue: OrganHumanTongue
@@ -94,6 +90,10 @@
     sprite: Mobs/Species/Gingerbread/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Gingerbread/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Gingerbread/parts.rsi
   - type: VisualOrganMarkings
     markingData:

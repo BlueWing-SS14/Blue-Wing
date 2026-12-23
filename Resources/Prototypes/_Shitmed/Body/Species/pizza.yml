@@ -21,6 +21,10 @@
   - type: VisualOrgan
     data:
       sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
+    # <Inky>
+    secondData:
+      sprite: _Shitmed/Mobs/Species/Misc/Pizza/parts.rsi
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       group: None

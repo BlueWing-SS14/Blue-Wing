@@ -6,6 +6,12 @@
   name: mi13 statveka sandevistan
   description: A cybernetic heart implant that drastically improves the user's speed and reflexes for a short duration, at the cost of endurance. Once used by a certain mercenary.
   components:
+  # <Inky>
+  - type: Heart
+    normalRate: 80
+    criticalRate: 460
+    fibrillationCaps: 30,300
+  # </Inky>
   - type: Cybernetics
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/sandevistan.rsi

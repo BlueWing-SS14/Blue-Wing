@@ -381,7 +381,7 @@ public sealed partial class WoundableVisualsSystem : EntitySystem
     {
         var symmetry = bodyPart.Symmetry == BodyPartSymmetry.Left ? "L" : "R";
         // TODO SHITMED: Foot ? Leg : Arm - WHAT THE FUCK!?!?
-        var partType = bodyPart.PartType == BodyPartType.Foot ? "Leg" : "Arm";
+        var partType = bodyPart.PartType == BodyPartType.Leg ? "Leg" : "Arm"; // Inky
         return $"{symmetry}{partType}";
     }
 

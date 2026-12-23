@@ -68,12 +68,8 @@
       Head: OrganHumanHead
       ArmLeft: OrganHumanArmLeft
       ArmRight: OrganHumanArmRight
-      HandRight: OrganHumanHandRight
-      HandLeft: OrganHumanHandLeft
       LegLeft: OrganHumanLegLeft
       LegRight: OrganHumanLegRight
-      FootLeft: OrganHumanFootLeft
-      FootRight: OrganHumanFootRight
       Brain: OrganHumanBrain
       Eyes: OrganHumanEyes
       Tongue: OrganHumanTongue
@@ -152,6 +148,10 @@
     sprite: Mobs/Species/Human/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Human/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Human/parts.rsi
   - type: VisualOrganMarkings
     markingData:

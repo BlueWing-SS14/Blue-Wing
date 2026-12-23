@@ -225,50 +225,7 @@
     category: LegRight
 
 
-- type: entity
-  parent: SurgeryAttachBase
-  id: SurgeryAttachLeftHand
-  name: Attach Left Hand
-  components:
-  - type: SurgeryPartCondition
-    parts: [ Arm ]
-    symmetry: Left
-  - type: SurgeryPartRemovedCondition
-    category: HandLeft
-
-- type: entity
-  parent: SurgeryAttachBase
-  id: SurgeryAttachRightHand
-  name: Attach Right Hand
-  components:
-  - type: SurgeryPartCondition
-    parts: [ Arm ]
-    symmetry: Right
-  - type: SurgeryPartRemovedCondition
-    category: HandRight
-
-- type: entity
-  parent: SurgeryAttachBase
-  id: SurgeryAttachLeftFoot
-  name: Attach Left Foot
-  components:
-  - type: SurgeryPartCondition
-    parts: [ Leg ]
-    symmetry: Left
-  - type: SurgeryPartRemovedCondition
-    category: FootLeft
-
-- type: entity
-  parent: SurgeryAttachBase
-  id: SurgeryAttachRightFoot
-  name: Attach Right Foot
-  components:
-  - type: SurgeryPartCondition
-    parts: [ Leg ]
-    symmetry: Right
-  - type: SurgeryPartRemovedCondition
-    category: FootRight
-
+# Inky - removed hand and foot attaching, they are part of the arms and legs
 - type: entity
   parent: SurgeryAttachBase
   id: SurgeryAttachTail
@@ -337,7 +294,7 @@
       Brain:
       - type: OhioAccent
       - type: RatvarianLanguage
-      #- type: Clumsy # TODO: add system for modifying OrganStatusEffects
+      - type: Lobotomised # Inky
     inverse: true
   - type: SurgeryPartCondition
     parts: [ Head ]
@@ -360,6 +317,6 @@
       Brain:
       - type: OhioAccent
       - type: RatvarianLanguage
-      #- type: Clumsy
+      - type: Lobotomised # Inky
   - type: SurgeryPartCondition
     parts: [ Head ]

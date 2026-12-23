@@ -31,6 +31,7 @@
       soundDeactivate:
         path: /Audio/Items/Defib/defib_safety_off.ogg
     - type: Defibrillator
+      allowDoAfterMovement: false # Inky
       zapHeal:
         types:
           Asphyxiation: -40
@@ -49,12 +50,17 @@
 
 - type: entity
   id: Defibrillator
-  parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
+  parent: [ BaseManualDefibrillator, PowerCellSlotMediumItem ] # Inky
   components:
   - type: MultiHandedItem
   - type: ToggleCellDraw
   - type: PowerCellDraw
     useCharge: 100
+  # <Inky>
+  - type: Defibrillator
+    bpmZapHeal: 90
+    autoStabilisation: false
+  # </Inky>
 
 - type: entity
   id: DefibrillatorEmpty
@@ -74,8 +80,10 @@
 - type: entity
   id: DefibrillatorCompact # This should be a research item at some point # Goobstation - it is.
   parent: [ BaseDefibrillator, PowerCellSlotMediumItem ]
-  name: compact defibrillator
-  description: Now in fun size!
+  # <Inky>
+  name: auto defibrillator
+  description: An automatic defibrillator, capable of stabilising the patient on use. Now in fun size!
+  # </Inky>
   components:
   - type: Sprite
     sprite: Objects/Specific/Medical/defibsmall.rsi
@@ -105,8 +113,14 @@
   id: DefibrillatorSyndicate
   parent: [ DefibrillatorCompact, BaseSyndicateContraband ]
   name: interdyne defibrillator
-  description: Doubles as a self-defense weapon against war-crime inclined tiders.
+  description: Doubles as a self-defense weapon against war-crime inclined tiders. Has lower charge-up rate and auto-stabilises to the BPM of the patient. # Inky
   components:
+  # <Inky>
+  - type: Defibrillator
+    autoStabilisation: true
+    doAfterDuration: 2
+    bpmZapHeal: 45
+  # </Inky>
   - type: Sprite
     sprite: Objects/Specific/Medical/defibsyndi.rsi
     layers:

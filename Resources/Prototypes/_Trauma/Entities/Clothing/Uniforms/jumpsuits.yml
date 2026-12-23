@@ -49,9 +49,7 @@
     coverage:
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     modifiers:
       coefficients:
         Blunt: 0.85

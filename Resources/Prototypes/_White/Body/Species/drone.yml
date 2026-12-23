@@ -12,12 +12,8 @@
       Head: OrganXenomorphHeadDrone
       ArmLeft: OrganXenomorphArmLeft
       ArmRight: OrganXenomorphArmRight
-      HandRight: OrganXenomorphHandRight
-      HandLeft: OrganXenomorphHandLeft
       LegLeft: OrganXenomorphLegLeft
       LegRight: OrganXenomorphLegRight
-      FootLeft: OrganXenomorphFootLeft
-      FootRight: OrganXenomorphFootRight
       # Organs
       Brain: OrganXenomorphBrain
       Eyes: OrganXenomorphEyes

@@ -13,12 +13,8 @@
       Head: OrganAbductorHead
       ArmLeft: OrganAbductorArmLeft
       ArmRight: OrganAbductorArmRight
-      HandRight: OrganAbductorHandRight
-      HandLeft: OrganAbductorHandLeft
       LegLeft: OrganAbductorLegLeft
       LegRight: OrganAbductorLegRight
-      FootLeft: OrganAbductorFootLeft
-      FootRight: OrganAbductorFootRight
       Brain: OrganAbductorBrain
       Eyes: OrganAbductorEyes
       Tongue: OrganAbductorTongue
@@ -98,6 +94,10 @@
     sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Shitmed/Mobs/Species/Abductor/parts.rsi
   - type: WoundableVisuals
     damageGroupColors:

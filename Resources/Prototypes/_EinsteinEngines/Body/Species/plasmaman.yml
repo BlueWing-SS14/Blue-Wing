@@ -52,12 +52,8 @@
       Head: OrganPlasmamanHead
       ArmLeft: OrganPlasmamanArmLeft
       ArmRight: OrganPlasmamanArmRight
-      HandLeft: OrganPlasmamanHandLeft
-      HandRight: OrganPlasmamanHandRight
       LegLeft: OrganPlasmamanLegLeft
       LegRight: OrganPlasmamanLegRight
-      FootLeft: OrganPlasmamanFootLeft
-      FootRight: OrganPlasmamanFootRight
       # Organs
       Brain: OrganPlasmamanBrain
       Eyes: OrganPlasmamanEyes
@@ -117,7 +113,7 @@
     damage:
       types:
         Heat: 2
-    targetParts: Hands
+    targetParts: Arms # Inky
   - type: Speech
     speechVerb: Skeleton
   - type: Vocal
@@ -235,6 +231,10 @@
     sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _EinsteinEngines/Mobs/Species/Plasmaman/parts.rsi
   - type: VisualOrganMarkings
     markingData:

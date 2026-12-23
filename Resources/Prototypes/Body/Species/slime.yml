@@ -68,12 +68,8 @@
       Head: OrganSlimePersonHead
       ArmLeft: OrganSlimePersonArmLeft
       ArmRight: OrganSlimePersonArmRight
-      HandRight: OrganSlimePersonHandRight
-      HandLeft: OrganSlimePersonHandLeft
       LegLeft: OrganSlimePersonLegLeft
       LegRight: OrganSlimePersonLegRight
-      FootLeft: OrganSlimePersonFootLeft
-      FootRight: OrganSlimePersonFootRight
       # <Trauma>
       Tongue: OrganSlimePersonTongue
       # </Trauma>
@@ -148,6 +144,7 @@
   #    Burn:
   #      sprite: Mobs/Effects/burn_damage.rsi
   - type: Bloodstream
+    requiresHeart: false # Inky
     bloodReferenceSolution: # TODO Color slime blood based on their slime color or smth
       reagents:
       - ReagentId: Slime
@@ -232,6 +229,10 @@
     sprite: Mobs/Species/Slime/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Slime/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Slime/parts.rsi
   - type: VisualOrganMarkings
     markingData:

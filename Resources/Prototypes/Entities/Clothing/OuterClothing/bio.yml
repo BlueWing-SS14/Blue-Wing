@@ -13,9 +13,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     modifiers:
       coefficients:
@@ -98,9 +96,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     modifiers:
       coefficients:

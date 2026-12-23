@@ -15,8 +15,6 @@
       Torso: OrganRaptorTorso
       LegLeft: OrganRaptorLegLeft
       LegRight: OrganRaptorLegRight
-      FootLeft: OrganRaptorFootLeft
-      FootRight: OrganRaptorFootRight
       # Organs
       Eyes: OrganLaserEyes
       Lungs: OrganAnimalLungs

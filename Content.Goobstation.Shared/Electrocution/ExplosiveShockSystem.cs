@@ -69,11 +69,11 @@ public sealed partial class ExplosiveShockSystem : EntitySystem
         var target = Transform(uid).ParentUid;
 
         // gloves go under armor so ignore resistances
-        foreach (var part in _part.GetBodyParts(target, BodyPartType.Hand))
-            _damageable.ChangeDamage(part, explosiveShock.HandsDamage, true);
-
         foreach (var part in _part.GetBodyParts(target, BodyPartType.Arm))
+        {
+            _damageable.ChangeDamage(part, explosiveShock.HandsDamage, true); // Inky - hands are part of the arms
             _damageable.ChangeDamage(part, explosiveShock.ArmsDamage, true);
+        }
 
         _stun.TryKnockdown(target, explosiveShock.KnockdownTime, true);
     }

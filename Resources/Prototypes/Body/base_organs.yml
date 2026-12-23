@@ -112,6 +112,10 @@
   name: left arm
   abstract: true
   components:
+  # <Inky>
+  - type: ChildOrgan
+    parents: [ Torso ]
+  # </Inky>
   - type: Organ
     category: ArmLeft
   - type: Sprite
@@ -120,10 +124,16 @@
     layer: enum.HumanoidVisualLayers.LArm
     data:
       state: l_arm
+    # <Inky>
+    secondLayer: enum.HumanoidVisualLayers.LHand
+    secondData:
+      state: l_hand
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       layers:
       - LArm
+      - LHand # Inky
 
 - type: entity
   parent:
@@ -134,6 +144,10 @@
   name: right arm
   abstract: true
   components:
+  # <Inky>
+  - type: ChildOrgan
+    parents: [ Torso ]
+  # </Inky>
   - type: Organ
     category: ArmRight
   - type: Sprite
@@ -142,10 +156,16 @@
     layer: enum.HumanoidVisualLayers.RArm
     data:
       state: r_arm
+    # <Inky>
+    secondLayer: enum.HumanoidVisualLayers.RHand
+    secondData:
+      state: r_hand
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       layers:
       - RArm
+      - RHand # Inky
 
 - type: entity
   parent:
@@ -206,6 +226,10 @@
   name: left leg
   abstract: true
   components:
+  # <Inky>
+  - type: ChildOrgan
+    parents: [ Torso ]
+  # </Inky>
   - type: Organ
     category: LegLeft
   - type: Sprite
@@ -214,10 +238,16 @@
     layer: enum.HumanoidVisualLayers.LLeg
     data:
       state: l_leg
+    # <Inky>
+    secondLayer: enum.HumanoidVisualLayers.LFoot
+    secondData:
+      state: l_foot
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       layers:
       - LLeg
+      - LFoot # Inky
 
 - type: entity
   parent:
@@ -228,6 +258,10 @@
   name: right leg
   abstract: true
   components:
+  # <Inky>
+  - type: ChildOrgan
+    parents: [ Torso ]
+  # </Inky>
   - type: Organ
     category: LegRight
   - type: Sprite
@@ -236,10 +270,16 @@
     layer: enum.HumanoidVisualLayers.RLeg
     data:
       state: r_leg
+    # <Inky>
+    secondLayer: enum.HumanoidVisualLayers.RFoot
+    secondData:
+      state: r_foot
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       layers:
       - RLeg
+      - RFoot # Inky
 
 - type: entity
   parent:

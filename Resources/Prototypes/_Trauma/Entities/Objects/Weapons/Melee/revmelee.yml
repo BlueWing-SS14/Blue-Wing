@@ -335,7 +335,7 @@
       launchForwardsMultiplier: 0
   - type: TriggerOnStepTrigger
   - type: DamageOnTrigger
-    targetPart: Feet
+    targetPart: Legs # Inky
     targetUser: true
     damage:
       types:

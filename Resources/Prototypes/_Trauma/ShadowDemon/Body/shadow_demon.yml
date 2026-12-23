@@ -12,8 +12,6 @@
       Torso: OrganSlaughterDemonTorso
       ArmLeft: OrganSlaughterDemonArmLeft
       ArmRight: OrganSlaughterDemonArmRight
-      HandLeft: OrganSlaughterDemonHandLeft
-      HandRight: OrganSlaughterDemonHandRight
       # Organs
       Heart: OrganShadowDemonHeart
       Lungs: OrganCarpLungs
