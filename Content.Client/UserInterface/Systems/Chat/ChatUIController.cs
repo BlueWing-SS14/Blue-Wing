@@ -757,7 +757,7 @@ public sealed partial class ChatUIController : UIController
     public void UpdateSelectedChannel(ChatBox box)
     {
         // <Goobstation> - Starlight collective mind port
-        var (prefixChannel, _, radioChannel, collectiveMind) = SplitInputContents(box.ChatInput.Input.Text.ToLowerInvariant()); // RW
+        var (prefixChannel, _, radioChannel, collectiveMind) = SplitInputContents(box.ChatInput.Input.Text.ToLowerInvariant(), box.SelectedChannel); // RW, BW: pass the selected channel
 
         switch (prefixChannel)
         {
@@ -777,11 +777,15 @@ public sealed partial class ChatUIController : UIController
     }
 
     // Goobstation - Starlight collective mind port
-    public (ChatSelectChannel chatChannel, string text, RadioChannelPrototype? radioChannel, CollectiveMindPrototype? collectiveMind) SplitInputContents(string text)
+    public (ChatSelectChannel chatChannel, string text, RadioChannelPrototype? radioChannel, CollectiveMindPrototype? collectiveMind) SplitInputContents(string text, ChatSelectChannel selectedChannel = ChatSelectChannel.None) // BW: selectedChannel
     {
         text = text.Trim();
         if (text.Length == 0)
             return (ChatSelectChannel.None, text, null, null); // Goobstation - Starlight collective mind port
+
+        // BW: ":duraley:" is an emoji, not the ":d" radio prefix
+        if (StartsWithEmojiAlias(text, selectedChannel))
+            return (ChatSelectChannel.None, text, null, null);
 
         // We only cut off prefix only if it is not a radio or local channel, which both map to the same /say command
         // because ????????
@@ -825,7 +829,7 @@ public sealed partial class ChatUIController : UIController
         if (string.IsNullOrWhiteSpace(text))
             return;
 
-        (var prefixChannel, text, var _, var _) = SplitInputContents(text); // Goobstation - Starlight collective mind port
+        (var prefixChannel, text, var _, var _) = SplitInputContents(text, channel); // Goobstation - Starlight collective mind port, BW: pass the channel
 
         // Check if message is longer than the character limit
         if (text.Length > MaxMessageLength)

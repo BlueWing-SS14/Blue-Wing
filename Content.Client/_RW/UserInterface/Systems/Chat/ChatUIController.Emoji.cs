@@ -11,7 +11,7 @@ public sealed partial class ChatUIController
 
     public ChatSelectChannel ResolveEffectiveInputChannel(ChatBox box)
     {
-        var prefixChannel = SplitInputContents(box.ChatInput.Input.Text.ToLowerInvariant()).chatChannel;
+        var prefixChannel = SplitInputContents(box.ChatInput.Input.Text.ToLowerInvariant(), box.SelectedChannel).chatChannel;
         return ResolveEffectiveInputChannel(box, prefixChannel);
     }
 
@@ -34,6 +34,19 @@ public sealed partial class ChatUIController
     public bool IsEmojiAllowed(ChatChannel channel)
     {
         return ChatEmoji.IsAllowed(_emojiAllowedChannels, channel);
+    }
+
+    /// <summary>
+    /// Whether the message starts with an emoji alias that must not be read as a radio prefix.
+    /// Local and whispered messages are left alone, the server looks for a radio prefix in them itself.
+    /// </summary>
+    private bool StartsWithEmojiAlias(string text, ChatSelectChannel selectedChannel)
+    {
+        if (selectedChannel is ChatSelectChannel.None or ChatSelectChannel.Local or ChatSelectChannel.Whisper)
+            return false;
+
+        return IsEmojiAllowed(selectedChannel) &&
+               ChatEmoji.TryMatchAlias(text, 0, text.Length, _prototypeManager, out _, out _);
     }
 
     private void UpdateEmojiAvailability(ChatBox box, ChatSelectChannel prefixChannel)
