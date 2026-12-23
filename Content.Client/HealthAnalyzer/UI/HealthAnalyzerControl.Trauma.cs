@@ -7,15 +7,19 @@ using Content.Goobstation.Shared.Disease.Components;
 using Content.Medical.Common.Body;
 using Content.Medical.Common.Traumas;
 using Content.Medical.Common.Wounds;
+using Content.Medical.Shared.Inkymed; // Inky
 using Content.Medical.Shared.Traumas;
 using Content.Medical.Shared.Wounds;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems; // Inky
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Damage; // Inky
 using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Prototypes; // Inky
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -59,18 +63,21 @@ public sealed partial class HealthAnalyzerControl
         _amputationQuery = _entityManager.GetEntityQuery<AmputationTraumaComponent>();
         _boneQuery = _entityManager.GetEntityQuery<BoneComponent>();
 
+        // <Inky>
+        _bodySystem = _entityManager.System<BodySystem>();
+        _brainSystem = _entityManager.System<BrainSystem>();
+        _heartRateSystem = _entityManager.System<HeartRateSystem>();
+        _part = _entityManager.System<CommonBodyPartSystem>();
+        // </Inky>
+
         _bodyPartControls = new Dictionary<ProtoId<OrganCategoryPrototype>, TextureButton>
         {
             { "Head", HeadButton },
             { "Torso", TorsoButton },
             { "ArmLeft", LeftArmButton },
-            { "HandLeft", LeftHandButton },
             { "ArmRight", RightArmButton },
-            { "HandRight", RightHandButton },
             { "LegLeft", LeftLegButton },
-            { "FootLeft", LeftFootButton },
             { "LegRight", RightLegButton },
-            { "FootRight", RightFootButton },
         };
 
         foreach (var (part, button) in _bodyPartControls)
@@ -163,6 +170,8 @@ public sealed partial class HealthAnalyzerControl
         var originalTarget = target; // BW: mob identity
         if (selectedPart != null)
             target = selectedPart.Value;
+        else if (_part.GetBodyParts(target, BodyPartType.Torso).FirstOrNull() is { } torso) // Inky
+            target = torso;
         var isPart = selectedPart != null;
 
         if (!_entityManager.TryGetComponent<DamageableComponent>(target, out var damageable))
@@ -172,14 +181,30 @@ public sealed partial class HealthAnalyzerControl
         PartNameLabel.Visible = isPart;
         DamageLabelHeading.Visible = true;
         DamageLabel.Visible = true;
-        var damage = _damageable.GetAllDamage((target, damageable));
+        // <Inky> - show what the wounds add up to
+        var wounds = isPart
+            ? _wound.GetWoundableWounds(target)
+            : _wound.TryGetBodyWounds(originalTarget, out var bodyWounds) ? bodyWounds : [];
+        var damage = new DamageSpecifier();
+        var damagePerGroup = new Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2>();
+
+        foreach (var wound in wounds)
+        {
+            var woundDamage = wound.Comp.WoundSeverityPoint;
+            var damageType = wound.Comp.DamageType;
+            damage.DamageDict[damageType] = damage.DamageDict.GetValueOrDefault(damageType) + woundDamage;
+
+            if (wound.Comp.DamageGroup is { } group)
+                damagePerGroup[group] = damagePerGroup.GetValueOrDefault(group) + woundDamage;
+        }
+        // </Inky>
         DamageLabel.Text = damage.GetTotal().ToString();
 
         var identity = Identity.Name(originalTarget, _entityManager); // BW: original target
         if (isPart)
             PartNameLabel.Text = Identity.Name(target, _entityManager);
 
-        var damageSortedGroups = _damageable.GetDamagePerGroup((target, damageable))
+        var damageSortedGroups = damagePerGroup // Inky
             .OrderByDescending(damage => damage.Value)
             .ToDictionary(x => x.Key, x => x.Value);
 
@@ -251,6 +276,10 @@ public sealed partial class HealthAnalyzerControl
                 });
             }
         }
+        // <Inky>
+        PopulateHeartConditions(originalTarget, identity);
+        PopulateAirSaturationConditions(originalTarget);
+        // </Inky>
     }
 
     public void PopulateOrgans(EntityUid body)

@@ -40,6 +40,10 @@
     sprite: _Shitmed/Mobs/Aliens/Carps/carp_parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Shitmed/Mobs/Aliens/Carps/carp_parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Shitmed/Mobs/Aliens/Carps/carp_parts.rsi
   - type: VisualOrganMarkings
     markingData:

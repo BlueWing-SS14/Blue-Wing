@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - type: entity
-  parent: OrganCyberneticHandLeft
+  parent: OrganCyberneticArmLeft # Inky - hands are part of the arms
   id: SmartlinkLeftHand
-  name: SmartLink left hand
-  description: A cybernetic left hand that allows its wearer to shoot "smart" bullets from any weapon.
+  name: SmartLink left arm
+  description: A cybernetic left arm that allows its wearer to shoot "smart" bullets from any weapon.
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi
@@ -14,10 +14,10 @@
   - type: SmartLinkArm
 
 - type: entity
-  parent: OrganCyberneticHandRight
+  parent: OrganCyberneticArmRight # Inky - hands are part of the arms
   id: SmartlinkRightHand
-  name: SmartLink right hand
-  description: A cybernetic right hand that allows its wearer to shoot "smart" bullets from any weapon.
+  name: SmartLink right arm
+  description: A cybernetic right arm that allows its wearer to shoot "smart" bullets from any weapon.
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Cybernetics/morpheus/morpheus_main.rsi
@@ -27,10 +27,10 @@
   - type: SmartLinkArm
 
 - type: entity
-  parent: OrganCyberneticHandLeft
+  parent: OrganCyberneticArmLeft # Inky - hands are part of the arms
   id: RecoilAbsorberLeftHand
-  name: recoil absorbing left hand
-  description: A cybernetic left hand that absorbs most of ranged weapons recoil.
+  name: recoil absorbing left arm
+  description: A cybernetic left arm that absorbs most of ranged weapons recoil.
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi
@@ -40,10 +40,10 @@
   - type: RecoilAbsorberArm
 
 - type: entity
-  parent: OrganCyberneticHandRight
+  parent: OrganCyberneticArmRight # Inky - hands are part of the arms
   id: RecoilAbsorberRightHand
-  name: recoil absorbing right hand
-  description: A cybernetic right hand that absorbs most of ranged weapons recoil.
+  name: recoil absorbing right arm
+  description: A cybernetic right arm that absorbs most of ranged weapons recoil.
   components:
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Cybernetics/wardtakahashi/wardtakahashi_main.rsi

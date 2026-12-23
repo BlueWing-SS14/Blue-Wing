@@ -10,6 +10,11 @@
     data:
       sprite: _Trauma/empty.rsi
       state: empty # no sprite since the markings actually control it
+    # <Inky>
+    secondData:
+      sprite: _Trauma/empty.rsi
+      state: empty
+    # </Inky>
   - type: SpeedModifierOrgan
     weightlessAcceleration: 0.5 # 50% faster base acceleration in space/0G
     weightlessModifier: 0.3

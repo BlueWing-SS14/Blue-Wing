@@ -17,6 +17,11 @@
       visible: true
     - state: closed
       map: ["enum.OpenableVisuals.Layer"]
+  # <Inky>
+  - type: Charger
+    chargeRate: 1
+    slotId: ItemCabinet
+  # </Inky>
   - type: ItemSlots
     slots:
       ItemCabinet:

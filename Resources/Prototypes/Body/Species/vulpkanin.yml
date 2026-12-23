@@ -73,12 +73,8 @@
       Tail: OrganVulpkaninTail # Trauma
       ArmLeft: OrganVulpkaninArmLeft
       ArmRight: OrganVulpkaninArmRight
-      HandRight: OrganVulpkaninHandRight
-      HandLeft: OrganVulpkaninHandLeft
       LegLeft: OrganVulpkaninLegLeft
       LegRight: OrganVulpkaninLegRight
-      FootLeft: OrganVulpkaninFootLeft
-      FootRight: OrganVulpkaninFootRight
       Brain: OrganVulpkaninBrain
       Eyes: OrganVulpkaninEyes
       Tongue: OrganVulpkaninTongue
@@ -237,6 +233,10 @@
   components:
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Vulpkanin/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Vulpkanin/parts.rsi
   - type: VisualOrganMarkings
     markingData:

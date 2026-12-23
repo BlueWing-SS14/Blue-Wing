@@ -327,9 +327,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     traumaDeductions:
       Dismemberment: 0.5
@@ -491,9 +489,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     traumaDeductions: # prevents traumas at all (kinda)
       Dismemberment: 1
@@ -607,9 +603,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
     traumaDeductions:

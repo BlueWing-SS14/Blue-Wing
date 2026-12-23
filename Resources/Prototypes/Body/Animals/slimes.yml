@@ -9,3 +9,7 @@
       Torso: OrganSlimesTorso # Shitmed
       Stomach: OrganSlimePersonCore
       Lungs: OrganSlimePersonLungs
+  # <Inky>
+  - type: Bloodstream
+    requiresHeart: false
+  # </Inky>

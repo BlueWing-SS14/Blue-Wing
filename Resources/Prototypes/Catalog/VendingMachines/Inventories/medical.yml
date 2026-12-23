@@ -39,6 +39,7 @@
 - type: vendingMachineInventory
   id: NanoMedPlusInventory
   startingInventory:
+    LifeSupportFlatpack: 1 # Inky
     # Medical Essential Gear
     ClothingBeltMedicalFilled: 2
     # Shared Essential

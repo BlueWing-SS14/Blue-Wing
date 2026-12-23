@@ -76,6 +76,10 @@
         - !type:ReagentCondition
           reagent: Desoxyephedrine
           min: 20
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 5.5
+      # </Inky>
 
 - type: reagent
   id: Ephedrine
@@ -135,6 +139,11 @@
         - !type:ReagentCondition
           reagent: Ephedrine
           min: 30
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 3
+        higherCap: 230
+      # </Inky>
 
 - type: reagent
   id: Pax
@@ -266,6 +275,11 @@
       - !type:Satiate
         satiationType: Thirst
         factor: 1
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 2
+        autoStabilisation: true
+      # </Inky>
 
 - type: reagent
   id: THC
@@ -289,6 +303,15 @@
         effectProto: StatusEffectSeeingRainbow
         time: 16
         type: Add
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: -3
+        lowerCap: 45
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectOpiated
+        type: Add
+        time: 15
+      # </Inky>
 
 - type: reagent
   id: Nicotine
@@ -347,6 +370,15 @@
         effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: -2.5
+        lowerCap: 45
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectOpiated
+        type: Add
+        time: 6
+      # </Inky>
 
 - type: reagent
   id: Bananadine

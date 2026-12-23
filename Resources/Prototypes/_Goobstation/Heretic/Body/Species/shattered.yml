@@ -14,12 +14,8 @@
       Head: OrganShatteredHead
       ArmLeft: OrganShatteredArmLeft
       ArmRight: OrganShatteredArmRight
-      HandLeft: OrganShatteredHandLeft
-      HandRight: OrganShatteredHandRight
       LegLeft: OrganShatteredLegLeft
       LegRight: OrganShatteredLegRight
-      FootLeft: OrganShatteredFootLeft
-      FootRight: OrganShatteredFootRight
       # Organs
       Brain: OrganHumanBrain
   - type: HumanoidProfile
@@ -241,6 +237,10 @@
     sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Goobstation/Heretic/Mobs/Shattered/parts.rsi
   - type: VisualOrganMarkings
     markingData:

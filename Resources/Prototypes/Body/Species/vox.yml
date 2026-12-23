@@ -143,12 +143,8 @@
       Tail: OrganVoxTail # Trauma
       ArmLeft: OrganVoxArmLeft
       ArmRight: OrganVoxArmRight
-      HandRight: OrganVoxHandRight
-      HandLeft: OrganVoxHandLeft
       LegLeft: OrganVoxLegLeft
       LegRight: OrganVoxLegRight
-      FootLeft: OrganVoxFootLeft
-      FootRight: OrganVoxFootRight
       Brain: OrganVoxBrain
       Eyes: OrganVoxEyes
       Tongue: OrganVoxTongue
@@ -276,6 +272,10 @@
   components:
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Vox/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Vox/parts.rsi
   - type: VisualOrganMarkings
     markingData:
@@ -376,6 +376,13 @@
 - type: entity
   parent: [ OrganBaseHeart, OrganVoxInternal, OrganVoxMetabolizer ]
   id: OrganVoxHeart
+  # <Inky>
+  components:
+  - type: Heart
+    normalRate: 110
+    criticalRate: 330
+    fibrillationCaps: 50,220
+  # </Inky>
 
 - type: entity
   parent: [ OrganBaseStomach, OrganVoxInternal, OrganVoxMetabolizer ]

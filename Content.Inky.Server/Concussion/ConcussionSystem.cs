@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Content.Goobstation.Shared.Flashbang;
+using Content.Inky.Common.CCVar;
+using Content.Inky.Common.Concussion;
+using Content.Inky.Shared.Concussion;
+using Content.Server.Ghost;
+using Content.Shared.Alert;
+using Content.Shared.Damage.Components;
+using Content.Shared.EntityEffects;
+using Content.Shared.Explosion;
+using Content.Shared.FixedPoint;
+using Content.Shared.Gibbing;
+using Content.Shared.Inventory;
+using Content.Shared.Mind.Components;
+using Content.Shared.Mobs;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Rejuvenate;
+using Content.Shared.Speech.Components;
+using Content.Trauma.Common.Language.Components;
+using Content.Trauma.Common.Language.Systems;
+using Robust.Server.Audio;
+using Robust.Shared.Audio;
+using Robust.Shared.Configuration;
+using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+
+namespace Content.Inky.Server.Concussion;
+
+public sealed partial class ConcussionSystem : SharedConcussionSystem
+{
+    [Dependency] private CommonLanguageSystem _theTowerOfBabel = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AlertsSystem _alertsSystem = default!;
+
+    private ProtoId<AlertPrototype> _alert = "Concussion";
+
+    #region logic
+    [SubscribeLocalEvent]
+    private void OnMapInit(EntityUid uid, ConcussionThresholdComponent comp, MapInitEvent args)
+        => comp.NextUpdate = _timing.CurTime + comp.UpdateInterval;
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var curTime = _timing.CurTime;
+
+        var eqe = EntityQueryEnumerator<ConcussionThresholdComponent>();
+        while (eqe.MoveNext(out var uid, out var comp))
+        {
+            if (comp.StoredDamage == FixedPoint2.Zero)
+                continue;
+
+            if (curTime < comp.NextUpdate)
+                continue;
+
+            var elapsed = (curTime - (comp.NextUpdate - comp.UpdateInterval)).TotalSeconds;
+            var healing = comp.HealRate * elapsed;
+            comp.StoredDamage = FixedPoint2.Max(FixedPoint2.Zero, comp.StoredDamage - healing);
+
+            UpdateConcussionState(uid, comp);
+            Dirty(uid, comp);
+            comp.NextUpdate = curTime + comp.UpdateInterval;
+        }
+    }
+
+    [SubscribeLocalEvent]
+    private void OnConcussion(EntityUid uid, ConcussionThresholdComponent comp, ConcussionStateChangedEvent args)
+    {
+        _movement.RefreshMovementSpeedModifiers(uid);
+
+        if (args.NewState != ConcussionState.Sane)
+        {
+            EnsureComp<ConcussedComponent>(uid);
+            EnsureComp<SlurredAccentComponent>(uid);
+        }
+        else
+        {
+            RemComp<ConcussedComponent>(uid);
+            RemComp<SlurredAccentComponent>(uid);
+        }
+
+        if (TryComp<LanguageSpeakerComponent>(uid, out var speaker))
+            _theTowerOfBabel.UpdateEntityLanguages((uid, speaker));
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBeforeExplode(EntityUid uid, ConcussionThresholdComponent comp, ref BeforeExplodeEvent args)
+    {
+        if (HasComp<GodmodeComponent>(uid))
+            return;
+
+        var totalDmg = args.Damage.GetTotal();
+        var concussionDmg = totalDmg * 10;
+        AddConcussionDamage(uid, comp, concussionDmg);
+    }
+    #endregion
+    [SubscribeLocalEvent]
+    private void OnRejuvenate(EntityUid uid, ConcussionThresholdComponent comp, RejuvenateEvent ev)
+        => comp.StoredDamage = FixedPoint2.New(1); // to update the overlay
+
+    [SubscribeLocalEvent]
+    private void OnMindRemoved(EntityUid uid, ConcussionThresholdComponent comp, MindRemovedMessage ev)
+        => comp.StoredDamage = FixedPoint2.New(1);
+
+    [SubscribeLocalEvent]
+    private void OnGhostAttempt(EntityUid uid, ConcussionThresholdComponent comp, GhostAttemptHandleEvent ev)
+        => comp.StoredDamage = FixedPoint2.New(1);
+
+    [SubscribeLocalEvent]
+    private void OnFlashbanged(Entity<ConcussionThresholdComponent> ent, ref GetFlashbangedEvent args)
+    {
+        if (args.ConcussionDamage <= 0f)
+            return;
+
+        AddConcussionDamage(ent.Owner, ent.Comp, args.ConcussionDamage);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRefreshSpeed(EntityUid uid, ConcussionThresholdComponent comp, RefreshMovementSpeedModifiersEvent args)
+    {
+        if (!TryComp<ConcussionThresholdComponent>(uid, out var threshold))
+            return;
+
+        if (!comp.SpeedModifierThresholds.TryGetValue(threshold.CurrentState, out var speed))
+            return;
+
+        args.ModifySpeed(speed, speed);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnConcussed(EntityUid uid, ConcussedComponent comp, ComponentInit args)
+        => _alertsSystem.ShowAlert(uid, _alert);
+
+    [SubscribeLocalEvent]
+    private void OnDeConcussed(EntityUid uid, ConcussedComponent comp, ComponentShutdown args)
+        => _alertsSystem.ClearAlert(uid, _alert);
+}

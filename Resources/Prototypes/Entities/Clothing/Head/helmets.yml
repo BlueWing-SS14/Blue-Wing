@@ -56,6 +56,10 @@
   #  slots:
   #  - HeadTop
   #  - HeadSide
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.2
+  # </Inky>
 
 #Basic Helmet (Security Helmet)
 - type: entity
@@ -131,6 +135,10 @@
   #- type: HideLayerClothing    #Goobstation
   #  layers:
   #    Hair: HEAD
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.2
+  # </Inky>
 
 #Syndicate SWAT Helmet
 - type: entity

@@ -21,12 +21,8 @@
       Tail: OrganMonkeyTail
       ArmLeft: OrganMonkeyArmLeft
       ArmRight: OrganMonkeyArmRight
-      HandRight: OrganMonkeyHandRight
-      HandLeft: OrganMonkeyHandLeft
       LegLeft: OrganMonkeyLegLeft
       LegRight: OrganMonkeyLegRight
-      FootLeft: OrganMonkeyFootLeft
-      FootRight: OrganMonkeyFootRight
       Brain: OrganHumanBrain
       Eyes: OrganHumanEyes
       Tongue: OrganHumanTongue
@@ -56,6 +52,10 @@
     sprite: Mobs/Animals/monkey.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Animals/monkey.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Animals/monkey.rsi
   - type: VisualOrganMarkings
     markingData:

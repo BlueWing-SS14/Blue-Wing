@@ -113,9 +113,9 @@
   components:
   - type: AutoSurgeon
     entries:
-    - targetCategory: HandRight
+    - targetCategory: ArmRight # Inky - hands are part of the arms
       newOrganProto: SmartlinkRightHand
-    - targetCategory: HandLeft
+    - targetCategory: ArmLeft # Inky - hands are part of the arms
       newOrganProto: SmartlinkLeftHand
 
 - type: entity

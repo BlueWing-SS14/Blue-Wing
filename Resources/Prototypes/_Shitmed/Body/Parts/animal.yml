@@ -10,6 +10,10 @@
     sprite: _Shitmed/Mobs/Species/Animal/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Shitmed/Mobs/Species/Animal/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Shitmed/Mobs/Species/Animal/parts.rsi
   - type: VisualOrganMarkings
     markingData:

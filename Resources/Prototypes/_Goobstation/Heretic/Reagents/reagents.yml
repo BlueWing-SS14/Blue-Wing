@@ -100,6 +100,12 @@
         damage:
           types:
             Poison: 3
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 5
+        heartRestart: true
+        autoStabilisation: true
+      # </Inky>
   tileReactions:
   - !type:ChangeTileReaction # Rusts tile
 

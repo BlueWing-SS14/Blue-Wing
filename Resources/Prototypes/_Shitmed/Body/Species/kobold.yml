@@ -32,12 +32,8 @@
       Tail: OrganKoboldTail
       ArmLeft: OrganKoboldArmLeft
       ArmRight: OrganKoboldArmRight
-      HandRight: OrganKoboldHandRight
-      HandLeft: OrganKoboldHandLeft
       LegLeft: OrganKoboldLegLeft
       LegRight: OrganKoboldLegRight
-      FootLeft: OrganKoboldFootLeft
-      FootRight: OrganKoboldFootRight
       Brain: OrganReptilianBrain
       Eyes: OrganReptilianEyes
       Tongue: OrganReptilianTongue
@@ -67,6 +63,10 @@
     sprite: Mobs/Animals/kobold.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Animals/kobold.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Animals/kobold.rsi
   - type: VisualOrganMarkings
     markingData:

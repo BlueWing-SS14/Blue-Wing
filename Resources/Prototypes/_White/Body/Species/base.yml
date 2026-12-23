@@ -60,6 +60,10 @@
     sprite: _Shitmed/Mobs/Species/Xenomorph/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Shitmed/Mobs/Species/Xenomorph/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Shitmed/Mobs/Species/Xenomorph/parts.rsi
   - type: VisualOrganMarkings
     markingData:

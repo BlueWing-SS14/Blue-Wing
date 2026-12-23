@@ -41,9 +41,7 @@
     coverage:
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
   - type: ToggleableClothing
@@ -121,9 +119,7 @@
       coverage:
       - Torso
       - Arm
-      - Hand
       - Leg
-      - Foot
       - Tail
       modifiers:
         coefficients:
@@ -489,9 +485,7 @@
     coverage:
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
   - type: ToggleableClothing

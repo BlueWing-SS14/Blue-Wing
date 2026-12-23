@@ -25,12 +25,8 @@
       Head: OrganShadowHead
       ArmLeft: OrganShadowArmLeft
       ArmRight: OrganShadowArmRight
-      HandLeft: OrganShadowHandLeft
-      HandRight: OrganShadowHandRight
       LegLeft: OrganShadowLegLeft
       LegRight: OrganShadowLegRight
-      FootLeft: OrganShadowFootLeft
-      FootRight: OrganShadowFootRight
       # Organs
       Brain: OrganHumanBrain
       Eyes: OrganShadowEyes
@@ -121,6 +117,10 @@
   - type: VisualOrgan
     data:
       sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+    # <Inky>
+    secondData:
+      sprite: _EinsteinEngines/Mobs/Species/Shadow/parts.rsi
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       group: Shadow

@@ -22,9 +22,7 @@
     coverage:
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
     modifiers:

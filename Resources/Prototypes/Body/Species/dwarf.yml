@@ -78,12 +78,8 @@
       Head: OrganDwarfHead
       ArmLeft: OrganDwarfArmLeft
       ArmRight: OrganDwarfArmRight
-      HandRight: OrganDwarfHandRight
-      HandLeft: OrganDwarfHandLeft
       LegLeft: OrganDwarfLegLeft
       LegRight: OrganDwarfLegRight
-      FootLeft: OrganDwarfFootLeft
-      FootRight: OrganDwarfFootRight
       Brain: OrganHumanBrain
       Eyes: OrganDwarfEyes
       Tongue: OrganHumanTongue
@@ -432,3 +428,10 @@
 - type: entity
   parent: [ OrganDwarfMetabolizer, OrganHumanHeart ]
   id: OrganDwarfHeart
+  # <Inky>
+  components:
+  - type: Heart
+    normalRate: 150
+    fibrillationCaps: 40,260
+    criticalRate: 370
+  # </Inky>

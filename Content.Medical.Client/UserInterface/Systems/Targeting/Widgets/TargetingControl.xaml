@@ -14,29 +14,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             Name="TargetDoll"
             Stretch="KeepAspectCentered"
             SetSize="96 96">
-            <!-- BW start -->
+            <!-- BW start: hands, feet and groin are part of the arms, legs and chest; chest goes last to overlap the legs -->
             <TextureButton
                 Name="RightArmButton"
                 Margin="18 33 0 0"
-                SetSize="15 21"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top" />
-            <TextureButton
-                Name="RightHandButton"
-                Margin="18 54 0 0"
-                SetSize="15 15"
+                SetSize="15 36"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <TextureButton
                 Name="LeftArmButton"
                 Margin="60 33 0 0"
-                SetSize="15 21"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top" />
-            <TextureButton
-                Name="LeftHandButton"
-                Margin="60 54 0 0"
-                SetSize="15 15"
+                SetSize="15 36"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <TextureButton
@@ -46,39 +34,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <TextureButton
-                Name="ChestButton"
-                Margin="33 30 0 0"
-                SetSize="27 30"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top" />
-            <TextureButton
                 Name="RightLegButton"
-                Margin="30 60 0 0"
-                SetSize="15 27"
+                Margin="24 60 0 0"
+                SetSize="21 36"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <TextureButton
                 Name="LeftLegButton"
                 Margin="48 60 0 0"
-                SetSize="15 27"
+                SetSize="21 36"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <TextureButton
-                Name="RightFootButton"
-                Margin="24 87 0 0"
-                SetSize="21 9"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top" />
-            <TextureButton
-                Name="LeftFootButton"
-                Margin="48 87 0 0"
-                SetSize="21 9"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top" />
-            <TextureButton
-                Name="GroinButton"
-                Margin="33 60 0 0"
-                SetSize="27 12"
+                Name="ChestButton"
+                Margin="33 30 0 0"
+                SetSize="27 42"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top" />
             <!-- BW end -->

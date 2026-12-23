@@ -9,9 +9,9 @@
   conditions:
   # cant punch with stubs
   - !type:HasOrgan
-    organCategory: HandLeft
+    organCategory: ArmLeft # Inky - hands are part of the arms
   - !type:HasOrgan
-    organCategory: HandRight
+    organCategory: ArmRight # Inky - hands are part of the arms
   userEffects:
   - !type:PlaySoundEffect
     sound: /Audio/Weapons/boxingpunch2.ogg
@@ -66,9 +66,9 @@
   conditions:
   # cant punch with stubs
   - !type:HasOrgan
-    organCategory: HandLeft
+    organCategory: ArmLeft # Inky - hands are part of the arms
   - !type:HasOrgan
-    organCategory: HandRight
+    organCategory: ArmRight # Inky - hands are part of the arms
   userEffects:
   - !type:PlaySoundEffect
     sound: /Audio/Weapons/boxingpunch3.ogg
@@ -96,9 +96,9 @@
   - !type:AnyCondition
     conditions:
     - !type:HasOrgan
-      organCategory: HandLeft
+      organCategory: ArmLeft # Inky - hands are part of the arms
     - !type:HasOrgan
-      organCategory: HandRight
+      organCategory: ArmRight # Inky - hands are part of the arms
   userEffects:
   - !type:PlaySoundEffect
     sound: /Audio/Magic/fireball.ogg

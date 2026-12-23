@@ -132,8 +132,6 @@
     - Torso
     - Leg
     - Arm
-    - Hand
-    - Foot
     - Tail
     traumaDeductions:
       Dismemberment: 0.2

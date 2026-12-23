@@ -18,6 +18,10 @@
     sprite: _Trauma/Mobs/Species/Cat/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Trauma/Mobs/Species/Cat/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Trauma/Mobs/Species/Cat/parts.rsi
 
 ## Parts

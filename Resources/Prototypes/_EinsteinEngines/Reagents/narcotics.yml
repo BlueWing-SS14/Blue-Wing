@@ -29,3 +29,19 @@
         damage:
           types:
             Asphyxiation: 2
+      # <Inky>
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Morphine
+          max: 10.99
+        amount: -3.5
+        lowerCap: 44
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Morphine
+          min: 11
+        amount: -7
+        lowerCap: 0
+      # </Inky>
