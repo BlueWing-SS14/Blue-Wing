@@ -125,7 +125,7 @@
                                Align="Center"/>
                         <!-- Note: This placeholder text should never be visible. -->
                         <RichTextLabel Name="HighTemperatureWarningText"
-                                       Text="Temperature too high."/>
+                                       Text="{Loc 'bw-window-cryo-hot'}"/> <!-- BW -->
                     </BoxContainer>
                 </PanelContainer>
 

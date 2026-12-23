@@ -162,8 +162,8 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         foreach (var gene in _comp.ChemicalBank)
         {
             var data = gene.ChemValue;
-            var foreign = data.Inherent ? "" : " [Foreign]";
-            ChemicalDatabaseList.AddItem($"{gene.ChemID}{foreign}: Min - {data.Min}, Max - {data.Max}, Potency Divisor - {data.PotencyDivisor}");
+            var foreign = data.Inherent ? "" : Loc.GetString("bw-window-plant-foreign");
+            ChemicalDatabaseList.AddItem(Loc.GetString("bw-window-plant-gene", ("name", _proto.Index<Content.Shared.Chemistry.Reagent.ReagentPrototype>(gene.ChemID).LocalizedName), ("foreign", foreign), ("min", data.Min), ("max", data.Max), ("divisor", data.PotencyDivisor)));
         }
 
         var index = _comp.DatabankIndex - (_geneCount + _consumeCount + _exudeCount);
@@ -216,37 +216,37 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         _botany.TryGetPlantComponent<PlantWeedPestComponent>(uid, seed, out var weeds);
 
         PlantName.Text = seed is { } id
-            ? $"Scanned seed: {_proto.Index(id).Name}"
-            : $"Scanned plant: {Name(uid)}";
+            ? Loc.GetString("bw-window-plant-seed", ("value", $"{_proto.Index(id).Name}"))
+            : Loc.GetString("bw-window-plant-plant", ("value", $"{Name(uid)}"));
 
         // Basics
-        PlantYield.Text = $"Yield: {plant.Yield}";
-        Potency.Text = $"Potency: {plant.Potency:F0}%";
+        PlantYield.Text = Loc.GetString("bw-window-plant-yield", ("value", $"{plant.Yield}"));
+        Potency.Text = Loc.GetString("bw-window-plant-potency", ("value", $"{plant.Potency:F0}"));
         var harvestType = harvest?.HarvestRepeat is { } repeat
             ? Loc.GetString($"plant-analyzer-harvest-{repeat}")
-            : "N/A";
-        Repeat.Text = $"Harvest type: {harvestType}";
-        Endurance.Text = $"Endurance: {plant.Endurance:F0}";
-        Chemicals.Text = $"Contained substances: {chemString}";
-        var exudeText = exudeGases.Length == 0 ? "None" : exudeGases.ToString();
-        ExudeGases.Text = $"Emitted gases: {exudeText}";
-        var consumeText = consumeGases.Length == 0 ? "None" : consumeGases.ToString();
-        ConsumeGases.Text = $"Consumed gases: {consumeText}";
-        Lifespan.Text = $"Lifespan: {plant.Lifespan:F1}";
-        Maturation.Text = $"Maturation: {plant.Maturation:F1}";
-        Production.Text = $"Production: {plant.Production:F1}";
-        GrowthStages.Text = $"Growth stages: {plant.GrowthStages}";
+            : Loc.GetString("bw-window-na");
+        Repeat.Text = Loc.GetString("bw-window-plant-harvest", ("value", $"{harvestType}"));
+        Endurance.Text = Loc.GetString("bw-window-plant-endurance", ("value", $"{plant.Endurance:F0}"));
+        Chemicals.Text = Loc.GetString("bw-window-plant-chemicals", ("value", $"{chemString}"));
+        var exudeText = exudeGases.Length == 0 ? Loc.GetString("bw-window-none") : exudeGases.ToString();
+        ExudeGases.Text = Loc.GetString("bw-window-plant-exude", ("value", $"{exudeText}"));
+        var consumeText = consumeGases.Length == 0 ? Loc.GetString("bw-window-none") : consumeGases.ToString();
+        ConsumeGases.Text = Loc.GetString("bw-window-plant-consume", ("value", $"{consumeText}"));
+        Lifespan.Text = Loc.GetString("bw-window-plant-lifespan", ("value", $"{plant.Lifespan:F1}"));
+        Maturation.Text = Loc.GetString("bw-window-plant-maturation", ("value", $"{plant.Maturation:F1}"));
+        Production.Text = Loc.GetString("bw-window-plant-production", ("value", $"{plant.Production:F1}"));
+        GrowthStages.Text = Loc.GetString("bw-window-plant-stages", ("value", $"{plant.GrowthStages}"));
         // Tolerances
-        NutrientUsage.Text = $"Nutrient usage: {growth?.NutrientConsumption ?? 0f:F2}";
-        WaterUsage.Text = $"Water usage: {growth?.WaterConsumption ?? 0f:F2}";
-        ToxinsTolerance.Text = $"Toxins tolerance: {toxins?.ToxinsTolerance:F1}";
-        ToxinUptakeDivisor.Text = $"Toxins resistance: {toxins?.ToxinUptakeDivisor:F1}";
-        LowHeatTolerance.Text = $"Cold tolerance: {atmos?.LowHeatTolerance:F1} K";
-        HighHeatTolerance.Text = $"Heat tolerance: {atmos?.HighHeatTolerance:F1} K";
-        LowPressureTolerance.Text = $"Low pressure tolerance: {atmos?.LowPressureTolerance} kPa";
-        HighPressureTolerance.Text = $"High pressure tolerance: {atmos?.HighPressureTolerance} kPa";
-        PestTolerance.Text = $"Pest tolerance: {weeds?.PestTolerance:F1}";
-        WeedTolerance.Text = $"Weed tolerance: {weeds?.WeedTolerance:F1}";
+        NutrientUsage.Text = Loc.GetString("bw-window-plant-nutrient", ("value", $"{growth?.NutrientConsumption ?? 0f:F2}"));
+        WaterUsage.Text = Loc.GetString("bw-window-plant-water", ("value", $"{growth?.WaterConsumption ?? 0f:F2}"));
+        ToxinsTolerance.Text = Loc.GetString("bw-window-plant-toxins", ("value", $"{toxins?.ToxinsTolerance:F1}"));
+        ToxinUptakeDivisor.Text = Loc.GetString("bw-window-plant-toxin-resistance", ("value", $"{toxins?.ToxinUptakeDivisor:F1}"));
+        LowHeatTolerance.Text = Loc.GetString("bw-window-plant-cold", ("value", $"{atmos?.LowHeatTolerance:F1}"));
+        HighHeatTolerance.Text = Loc.GetString("bw-window-plant-heat", ("value", $"{atmos?.HighHeatTolerance:F1}"));
+        LowPressureTolerance.Text = Loc.GetString("bw-window-plant-low-pressure", ("value", $"{atmos?.LowPressureTolerance}"));
+        HighPressureTolerance.Text = Loc.GetString("bw-window-plant-high-pressure", ("value", $"{atmos?.HighPressureTolerance}"));
+        PestTolerance.Text = Loc.GetString("bw-window-plant-pest", ("value", $"{weeds?.PestTolerance:F1}"));
+        WeedTolerance.Text = Loc.GetString("bw-window-plant-weed", ("value", $"{weeds?.WeedTolerance:F1}"));
 
         // Misc
         StringBuilder mutations = new();
@@ -263,7 +263,7 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
             }
         }
 
-        Traits.Text = $"Mutations: {mutations}";
+        Traits.Text = Loc.GetString("bw-window-plant-mutations", ("value", $"{mutations}"));
 
         StringBuilder speciation = new();
         if (data.MutationPrototypes.Count == 0)
@@ -279,7 +279,7 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
             }
         }
 
-        PlantMutations.Text = $"Possible subtypes: {speciation}";
+        PlantMutations.Text = Loc.GetString("bw-window-plant-subtypes", ("value", $"{speciation}"));
     }
 
     private new string Name(EntityUid? uid)

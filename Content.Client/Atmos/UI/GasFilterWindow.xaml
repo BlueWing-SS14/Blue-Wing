@@ -3,7 +3,7 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
     StyleClasses="DeviceCabinet"
-    MinSize="360 0" Title="Filter">
+    MinSize="360 0" Title="{Loc 'bw-window-filter'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">

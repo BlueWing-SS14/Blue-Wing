@@ -3,7 +3,7 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
     StyleClasses="DeviceCabinet"
-    MinSize="440 0" Resizable="False" Title="Canister">
+    MinSize="440 0" Resizable="False" Title="{Loc 'bw-window-canister'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 14">

@@ -3,7 +3,7 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
     StyleClasses="DeviceCabinet"
-    MinSize="340 0" Resizable="False" Title="Gas Mixer">
+    MinSize="340 0" Resizable="False" Title="{Loc 'bw-window-mixer'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">

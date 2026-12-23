@@ -74,7 +74,7 @@
         <BoxContainer Orientation="Vertical" VerticalExpand="True">
             <controls:StripeBack>
                 <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
-                    <Label Name="LoginTipTitle" Text="Tip" StyleClasses="LabelHeading" Align="Center"/>
+                    <Label Name="LoginTipTitle" Text="{Loc 'bw-window-login-tip'}" StyleClasses="LabelHeading" Align="Center"/> <!-- BW -->
                 </BoxContainer>
             </controls:StripeBack>
             <BoxContainer Orientation="Vertical" Margin="5 5 5 5" >

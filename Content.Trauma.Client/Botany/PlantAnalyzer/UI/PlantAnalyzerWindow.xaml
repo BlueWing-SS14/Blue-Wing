@@ -50,7 +50,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ItemList Name="GeneList" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
             </BoxContainer>
             <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-databank'}" Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                <Button Name="DeleteDatabaseEntryButton" Text="Delete selected" MaxWidth="180" Margin="4"/>
+                <Button Name="DeleteDatabaseEntryButton" Text="{Loc 'bw-window-plant-delete'}" MaxWidth="180" Margin="4"/> <!-- BW -->
                 <TabContainer VerticalExpand="True" HorizontalExpand="True">
 	                <ItemList Name="GeneDatabaseList" TabContainer.TabTitle="Genes" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
 	                <ItemList Name="ConsumeDatabaseList" TabContainer.TabTitle="Consumed Gases" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
