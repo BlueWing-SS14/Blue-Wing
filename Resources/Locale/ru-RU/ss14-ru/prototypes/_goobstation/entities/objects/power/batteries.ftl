@@ -1,2 +1,2 @@
-ent-BatteryDisposable = одноразовая батарея
+ent-BatteryDisposable = Одноразовая батарея
     .desc = Роботы же их едят, да?

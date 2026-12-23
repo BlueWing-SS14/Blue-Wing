@@ -1,4 +1,4 @@
-ent-ConstructShell = оболочка конструкта
+ent-ConstructShell = Оболочка конструкта
     .desc = Пустая оболочка конструкта, ожидающая камня душ, чтобы ожить.
 ent-ConstructBase = { ent-BaseMob }
     .desc = { ent-BaseMob.desc }

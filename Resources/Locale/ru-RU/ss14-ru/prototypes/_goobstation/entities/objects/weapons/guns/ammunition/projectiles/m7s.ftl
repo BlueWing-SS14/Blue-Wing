@@ -1,2 +1,2 @@
-ent-BulletLowCaliber = пуля (5x23 мм)
+ent-BulletLowCaliber = Пуля (5x23 мм)
     .desc = { ent-BaseBullet.desc }

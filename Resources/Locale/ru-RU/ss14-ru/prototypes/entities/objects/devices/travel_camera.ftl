@@ -1,6 +1,6 @@
-ent-TravelCamera = фотоаппарат для путешествий
+ent-TravelCamera = Фотоаппарат для путешествий
     .desc = Одна картинка стоит тысячи слов. В комплекте сверхяркая вспышка и встроенная перезаряжаемая фотоплёнка.
-ent-BasePhotograph = фотография
+ent-BasePhotograph = Фотография
     .desc = { ent-BasePaper.desc }
 ent-PhotographBlack = { ent-BasePhotograph }
     .desc = { ent-BasePhotograph.desc }

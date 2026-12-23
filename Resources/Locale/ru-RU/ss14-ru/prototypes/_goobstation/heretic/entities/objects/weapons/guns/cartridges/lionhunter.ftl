@@ -1,2 +1,2 @@
-ent-CartridgeLionhunter = патрон (.60 охотничий)
+ent-CartridgeLionhunter = Патрон (.60 охотничий)
     .desc = { ent-CartridgeAntiMateriel.desc }

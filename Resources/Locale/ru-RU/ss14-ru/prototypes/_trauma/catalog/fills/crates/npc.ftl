@@ -1,6 +1,6 @@
-ent-CrateNPCMothmaggot = ящик мотыльковых личинок
+ent-CrateNPCMothmaggot = Ящик мотыльковых личинок
     .desc = Ящик с четырьмя отвратительными мотыльковыми личинками. Носители для вынашивания продаются отдельно.
-ent-CrateNPCBunny = ящик кроликов
+ent-CrateNPCBunny = Ящик кроликов
     .desc = Ящик с четырьмя милыми кроликами.
-ent-CrateNPCSnakeGrass = ящик ужей
+ent-CrateNPCSnakeGrass = Ящик ужей
     .desc = Ящик с тремя змеями.

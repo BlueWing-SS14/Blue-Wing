@@ -1,4 +1,4 @@
-ent-OrganIPCBrain = мозг КПБ
+ent-OrganIPCBrain = Мозг КПБ
     .desc = Источник невероятного, бесконечного интеллекта. Хонк.
-ent-OrganIpcEyes = глаза КПБ
+ent-OrganIpcEyes = Глаза КПБ
     .desc = Я тебя вижу!

@@ -1,13 +1,13 @@
 ent-SmallboxItem = { ent-BaseStorageItem }
     .desc = { ent-BaseStorageItem.desc }
-ent-Matchstick = спичка
+ent-Matchstick = Спичка
     .desc = Простая спичка, используемая для поджигания хороших курительных смесей.
 ent-MatchstickSpent = { ent-Matchstick }
     .desc = { ent-Matchstick.desc }
     .suffix = Использованный
-ent-Matchbox = спичечный коробок
+ent-Matchbox = Спичечный коробок
     .desc = Небольшой коробок Почти-Но-Не-Совсем-Плазменных-Премиум-Спичек.
-ent-GorlexMatchbox = спичечный коробок Горлекс
+ent-GorlexMatchbox = Спичечный коробок Горлекс
     .desc = Пневматический спичечный коробок, стилизованный под снаряжение Gorlex Marauders. Содержит 24 спички.
-ent-GorlexMatchstick = спичка
+ent-GorlexMatchstick = Спичка
     .desc = Спичка военного образца, используемая для поджигания как высококачественных курительных изделий, так и гражданских.

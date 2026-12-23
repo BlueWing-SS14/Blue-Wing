@@ -1,4 +1,4 @@
-ent-BaseSign = базовая вывеска
+ent-BaseSign = Базовая вывеска
     .desc = { ent-BaseWallmountMetallic.desc }
 ent-BaseSignIndestructible = { ent-BaseWallmount }
     .desc = { ent-BaseWallmount.desc }

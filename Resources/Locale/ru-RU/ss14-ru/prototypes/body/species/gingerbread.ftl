@@ -1,4 +1,4 @@
-ent-AppearanceGingerbread = внешность пряничного человека
+ent-AppearanceGingerbread = Внешность пряничного человека
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobGingerbread = Урист МакПеченька
     .desc = { ent-AppearanceGingerbread.desc }

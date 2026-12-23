@@ -1,2 +1,2 @@
-ent-PyriteSlimeExtract = экстракт пиритового слайма
+ent-PyriteSlimeExtract = Экстракт пиритового слайма
     .desc = { ent-BaseSlimeExtract.desc }

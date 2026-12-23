@@ -1,8 +1,8 @@
-ent-HereticRuneRitual = руна трансмутации
+ent-HereticRuneRitual = Руна трансмутации
     .desc = Древний рисунок, используемый зловещими личностями для жертвоприношений.
-ent-HereticRuneRitualDrawAnimation = незавершённая руна трансмутации
+ent-HereticRuneRitualDrawAnimation = Незавершённая руна трансмутации
     .desc = Незавершённый древний рисунок, используемый зловещими личностями для жертвоприношений.
 ent-HereticRuneRitualDrawAnimationMorbus = { ent-HereticRuneRitualDrawAnimation }
     .desc = { ent-HereticRuneRitualDrawAnimation.desc }
-ent-HereticRuneRitualAnimation = руна трансмутации
+ent-HereticRuneRitualAnimation = Руна трансмутации
     .desc = вы не должны видеть это описание

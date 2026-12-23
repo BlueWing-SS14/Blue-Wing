@@ -1,4 +1,4 @@
-ent-TongueSpike = шип биомассы
+ent-TongueSpike = Шип биомассы
     .desc = Закалённая биомасса в форме шипа. Очень острый!
-ent-TongueSpikeChem = химический шип
+ent-TongueSpikeChem = Химический шип
     .desc = Закалённая биомасса в форме... чего-то.

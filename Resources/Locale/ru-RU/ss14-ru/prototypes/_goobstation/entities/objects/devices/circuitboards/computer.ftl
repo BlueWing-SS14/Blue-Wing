@@ -1,4 +1,4 @@
-ent-XenobiologyBountyComputerCircuitboard = плата консоли ксенобиологических заказов
+ent-XenobiologyBountyComputerCircuitboard = Плата консоли ксенобиологических заказов
     .desc = Печатная плата компьютера для консоли ксенобиологических заказов.
-ent-VirologyComputerCircuitboard = плата компьютера вирусологии
+ent-VirologyComputerCircuitboard = Плата компьютера вирусологии
     .desc = Печатная плата компьютера для вирусологической консоли.

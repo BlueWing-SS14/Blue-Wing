@@ -1,10 +1,10 @@
-ent-StatusEffectDamageModArmorReactiveRock = изменён модификатор урона
+ent-StatusEffectDamageModArmorReactiveRock = Изменён модификатор урона
     .desc = { ent-MobStatusEffectBase.desc }
-ent-ForcedTrueStealthStatusEffect = камуфляж
+ent-ForcedTrueStealthStatusEffect = Камуфляж
     .desc = { ent-MobStatusEffectBase.desc }
-ent-PointLight10StatusEffect = точечный свет
+ent-PointLight10StatusEffect = Точечный свет
     .desc = { ent-MobStatusEffectBase.desc }
-ent-WhiteHoleStatusEffect = гравитационный колодец
+ent-WhiteHoleStatusEffect = Гравитационный колодец
     .desc = { ent-MobStatusEffectBase.desc }
-ent-BlackHoleStatusEffect = гравитационный колодец
+ent-BlackHoleStatusEffect = Гравитационный колодец
     .desc = { ent-MobStatusEffectBase.desc }

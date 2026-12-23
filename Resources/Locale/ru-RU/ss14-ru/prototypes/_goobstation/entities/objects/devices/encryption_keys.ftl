@@ -1,2 +1,2 @@
-ent-EncryptionKeyFuture = футуристичный ключ шифрования
+ent-EncryptionKeyFuture = Футуристичный ключ шифрования
     .desc = виски эхо... что дальше?

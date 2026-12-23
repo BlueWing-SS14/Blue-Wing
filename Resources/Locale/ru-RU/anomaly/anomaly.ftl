@@ -12,7 +12,7 @@ anomaly-particles-sigma = Сигма-частицы
 
 anomaly-scanner-component-scan-complete = Сканирование завершено!
 
-anomaly-scanner-ui-title = сканер аномалий
+anomaly-scanner-ui-title = Сканер аномалий
 anomaly-scanner-no-anomaly = Нет просканированной аномалии.
 anomaly-scanner-severity-percentage = Текущая опасность: [color=gray]{ $percent }[/color]
 anomaly-scanner-severity-percentage-unknown = Текущая опасность: [color=red]ОШИБКА[/color]
@@ -62,7 +62,7 @@ anomaly-sync-connect-verb-message = Присоединить близлежащ�
 anomaly-sync-disconnect-verb-text = Отсоединить аномалию
 anomaly-sync-disconnect-verb-message = Отсоединить подключённую аномалию от { $machine }.
 
-anomaly-generator-ui-title = генератор аномалий
+anomaly-generator-ui-title = Генератор аномалий
 anomaly-generator-fuel-display = Топливо:
 anomaly-generator-cooldown = Перезарядка: [color=gray]{ $time }[/color]
 anomaly-generator-no-cooldown = Перезарядка: [color=gray]Завершена[/color]

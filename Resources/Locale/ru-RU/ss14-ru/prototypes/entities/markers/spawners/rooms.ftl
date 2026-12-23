@@ -1,4 +1,4 @@
-ent-SpawnPointHeadOfSecurityWeapon = спавнер оружие глава службы безопасности
+ent-SpawnPointHeadOfSecurityWeapon = Спавнер оружие глава службы безопасности
     .desc = { ent-MarkerBase.desc }
-ent-SpawnPointWardenWeapon = спавнер оружие смотритель
+ent-SpawnPointWardenWeapon = Спавнер оружие смотритель
     .desc = { ent-MarkerBase.desc }

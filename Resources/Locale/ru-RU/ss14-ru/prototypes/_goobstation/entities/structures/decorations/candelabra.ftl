@@ -1,4 +1,4 @@
-ent-BaseCandelabra = канделябр
+ent-BaseCandelabra = Канделябр
     .desc = Только не пытайтесь на нём качаться!
-ent-CandelabraLit = канделябр
+ent-CandelabraLit = Канделябр
     .desc = Только не пытайтесь на нём качаться!

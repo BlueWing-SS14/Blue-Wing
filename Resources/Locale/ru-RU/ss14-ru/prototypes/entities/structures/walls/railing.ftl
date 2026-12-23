@@ -1,4 +1,4 @@
-ent-BaseRailing = перила
+ent-BaseRailing = Перила
     .desc = Простые перила, предназначенные для защиты таких идиотов, как вы, от падения.
 ent-Railing = { ent-BaseRailing }
     .desc = { ent-BaseRailing.desc }

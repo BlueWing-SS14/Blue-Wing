@@ -1,12 +1,12 @@
-ent-ServiceEnergyChemDispenser = энергетический пищевой синтезатор
+ent-ServiceEnergyChemDispenser = Энергетический пищевой синтезатор
     .desc = Блюспейс-химический раздатчик, использующий энергию станции для синтеза органических реагентов. Будущее поваров здесь и сейчас.
     .suffix = энергия
 ent-BaseEnergyBarDispenser = { ent-BaseEnergyReagentDispenser }
     .desc = { ent-BaseEnergyReagentDispenser.desc }
     .suffix = Энергия
-ent-EnergyBoozeDispenser = энергетический раздатчик выпивки
+ent-EnergyBoozeDispenser = Энергетический раздатчик выпивки
     .desc = Лучшая мечта пьяницы. Используя силу блюспейса, этот раздатчик использует энергию станции для производства алкогольных напитков! Теперь можно напиваться, не покидая бар для пополнения запасов! Никогда!
     .suffix = { ent-BaseEnergyBarDispenser.suffix }
-ent-EnergySodaDispenser = энергетический раздатчик газировки
+ent-EnergySodaDispenser = Энергетический раздатчик газировки
     .desc = Газировка? У нас есть! Этот блюспейс-раздатчик, используя энергию станции, производит разнообразные безалкогольные напитки для жаждущих и заботящихся о здоровье!
     .suffix = { ent-BaseEnergyBarDispenser.suffix }

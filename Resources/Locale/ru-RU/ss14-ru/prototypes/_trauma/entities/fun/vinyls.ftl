@@ -1,2 +1,2 @@
-ent-VinylDiskTrauma = виниловая пластинка: ТРАВМА
+ent-VinylDiskTrauma = Виниловая пластинка: ТРАВМА
     .desc = { ent-BaseVinylDisk.desc }

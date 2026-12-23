@@ -1,2 +1,2 @@
-ent-TentacleHook = щупальцевый крюк
+ent-TentacleHook = Щупальцевый крюк
     .desc = { "" }

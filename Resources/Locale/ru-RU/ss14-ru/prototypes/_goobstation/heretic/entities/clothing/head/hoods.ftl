@@ -1,4 +1,4 @@
-ent-ClothingHeadHatHoodHeretic = зловещий капюшон
+ent-ClothingHeadHatHoodHeretic = Зловещий капюшон
     .desc = Рваный, покрытый пылью капюшон. Внутри — странные глаза.
 ent-ClothingHeadHatHoodHereticRust = { ent-ClothingHeadHatHoodHeretic }
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
@@ -14,5 +14,5 @@ ent-ClothingHeadHatHoodHereticCosmos = { ent-ClothingHeadHatHoodHeretic }
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
 ent-ClothingHeadHatHoodHereticLock = { ent-ClothingHeadHatHoodHeretic }
     .desc = { ent-ClothingHeadHatHoodHeretic.desc }
-ent-ClothingHeadHatHoodVoidCloakHeretic = капюшон пустоты
+ent-ClothingHeadHatHoodVoidCloakHeretic = Капюшон пустоты
     .desc = Чёрный как смола, не отражающий света. Снаружи — рунические знаки. С каждой вспышкой вы теряете понимание того, что видите.

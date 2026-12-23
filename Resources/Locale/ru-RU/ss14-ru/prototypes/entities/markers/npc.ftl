@@ -1,2 +1,2 @@
-ent-PathfindPoint = точка поиска пути
+ent-PathfindPoint = Точка поиска пути
     .desc = { ent-MarkerBase.desc }

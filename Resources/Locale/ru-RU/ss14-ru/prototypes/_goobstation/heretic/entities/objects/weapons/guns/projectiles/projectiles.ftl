@@ -1,6 +1,6 @@
-ent-ProjectileWaveRust = длань покровителя
+ent-ProjectileWaveRust = Длань покровителя
     .desc = Токсично.
-ent-ProjectileStarBall = звёздный шар
+ent-ProjectileStarBall = Звёздный шар
     .desc = { ent-BaseBullet.desc }
-ent-BulletLionhunter = пуля (.60 охотничья)
+ent-BulletLionhunter = Пуля (.60 охотничья)
     .desc = { ent-BaseBullet.desc }

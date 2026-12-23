@@ -1,2 +1,2 @@
-ent-ReverseBearTrapKey = ключ обратного капкана
+ent-ReverseBearTrapKey = Ключ обратного капкана
     .desc = Ключи для открытия обратного капкана.

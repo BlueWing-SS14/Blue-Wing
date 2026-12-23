@@ -1,12 +1,12 @@
-ent-CrateEmptySpawner = спавнер пустой ящик
+ent-CrateEmptySpawner = Спавнер пустой ящик
     .desc = { ent-MarkerBase.desc }
-ent-CrateFilledSpawner = спавнер полный ящик
+ent-CrateFilledSpawner = Спавнер полный ящик
     .desc = { ent-MarkerBase.desc }
     .suffix = Низкая ценность
-ent-LootSpawnerRandomCrateEngineering = спавнер случайный инженерный ящик
+ent-LootSpawnerRandomCrateEngineering = Спавнер случайный инженерный ящик
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerRandomCrateSecurity = спавнер случайный ящик службы безопасности
+ent-LootSpawnerRandomCrateSecurity = Спавнер случайный ящик службы безопасности
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerRandomLockbox = спавнер случайный ящик с замком
+ent-LootSpawnerRandomLockbox = Спавнер случайный ящик с замком
     .desc = { ent-MarkerBase.desc }
     .suffix = 90%

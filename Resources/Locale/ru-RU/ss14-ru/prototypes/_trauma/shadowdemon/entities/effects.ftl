@@ -1,4 +1,4 @@
-ent-ShadowDemonPhaseIn = прыжок теневого демона
+ent-ShadowDemonPhaseIn = Прыжок теневого демона
     .desc = { "" }
-ent-ShadowDemonPhaseOut = выход из прыжка теневого демона
+ent-ShadowDemonPhaseOut = Выход из прыжка теневого демона
     .desc = { ent-ShadowDemonPhaseIn.desc }

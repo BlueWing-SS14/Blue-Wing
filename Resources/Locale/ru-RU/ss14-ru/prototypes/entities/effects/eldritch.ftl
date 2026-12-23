@@ -1,2 +1,2 @@
-ent-EffectVoidBlink = мерцание пустоты
+ent-EffectVoidBlink = Мерцание пустоты
     .desc = { "" }

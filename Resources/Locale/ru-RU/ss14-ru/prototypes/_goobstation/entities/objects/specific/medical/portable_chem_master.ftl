@@ -1,4 +1,4 @@
-ent-portableChemicalMixer = портативный химический смеситель
+ent-portableChemicalMixer = Портативный химический смеситель
     .desc = Химический манипулятор класса «Тайдер»
-ent-portableChemicalMixerIncomplete = недостроенный портативный химический смеситель
+ent-portableChemicalMixerIncomplete = Недостроенный портативный химический смеситель
     .desc = Недостроенный химический манипулятор класса «Тайдер»

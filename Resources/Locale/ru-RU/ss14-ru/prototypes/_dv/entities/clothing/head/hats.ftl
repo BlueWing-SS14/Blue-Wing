@@ -1,2 +1,2 @@
-ent-ClothingHeadHatLaurelWreath = лавровый венок
+ent-ClothingHeadHatLaurelWreath = Лавровый венок
     .desc = Аве, император!

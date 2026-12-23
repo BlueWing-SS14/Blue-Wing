@@ -1,8 +1,8 @@
-ent-HydroponicsWateringCan = лейка
+ent-HydroponicsWateringCan = Лейка
     .desc = Лучший друг ботаника.
-ent-HydroponicsGoldenWateringCan = золотая лейка
+ent-HydroponicsGoldenWateringCan = Золотая лейка
     .desc = { ent-HydroponicsWateringCan.desc }
-ent-HydroponicsRainbowWateringCan = радужная лейка
+ent-HydroponicsRainbowWateringCan = Радужная лейка
     .desc = { ent-HydroponicsWateringCan.desc }
-ent-HydroponicsWeedWateringCan = лейка с сорняком
+ent-HydroponicsWeedWateringCan = Лейка с сорняком
     .desc = { ent-HydroponicsWateringCan.desc }

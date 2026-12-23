@@ -1,4 +1,4 @@
-ent-EmptyDetonator = капсюль-детонатор
+ent-EmptyDetonator = Капсюль-детонатор
     .desc = Капсюль-детонатор. Требует триггер и кабель.
-ent-WiredDetonator = капсюль-детонатор
+ent-WiredDetonator = Капсюль-детонатор
     .desc = Капсюль-детонатор.

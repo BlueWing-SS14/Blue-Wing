@@ -1,4 +1,4 @@
-ent-WeaponEnergyTurretStationMachineCircuitboardBase = охранная турель (машинная плата)
+ent-WeaponEnergyTurretStationMachineCircuitboardBase = Охранная турель (машинная плата)
     .desc = Печатная плата для охранной турели.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
 ent-WeaponEnergyTurretAIMachineCircuitboard = { ent-WeaponEnergyTurretStationMachineCircuitboardBase }

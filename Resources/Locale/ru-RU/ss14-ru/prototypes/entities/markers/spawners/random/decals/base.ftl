@@ -1,2 +1,2 @@
-ent-DecalSpawnerBase = спавнер декаль
+ent-DecalSpawnerBase = Спавнер декаль
     .desc = { ent-MarkerBase.desc }

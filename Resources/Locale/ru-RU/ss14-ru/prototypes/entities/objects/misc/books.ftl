@@ -1,4 +1,4 @@
-ent-BookBase = книга
+ent-BookBase = Книга
     .desc = Книга в твёрдом переплёте.
 ent-BaseGuidebook = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }

@@ -1,2 +1,2 @@
-ent-GreenSlimeExtract = экстракт зелёного слайма
+ent-GreenSlimeExtract = Экстракт зелёного слайма
     .desc = { ent-BaseSlimeExtract.desc }

@@ -1,2 +1,2 @@
-ent-FoodBurgerChud = бургер «ничего»
+ent-FoodBurgerChud = Бургер «ничего»
     .desc = Бургер на случай, когда ничего не происходит.

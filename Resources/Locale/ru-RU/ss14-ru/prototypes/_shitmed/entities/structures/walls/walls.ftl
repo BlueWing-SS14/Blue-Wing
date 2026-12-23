@@ -1,6 +1,6 @@
-ent-WallAbductorDiagonal = стена шаттла
+ent-WallAbductorDiagonal = Стена шаттла
     .desc = Держит воздух внутри, а кровожадных утилизаторов снаружи.
     .suffix = Диагональный
-ent-WallAbductor = стена шаттла
+ent-WallAbductor = Стена шаттла
     .desc = Держит воздух внутри, а кровожадных утилизаторов снаружи.
     .suffix = Укреплённый, внешний

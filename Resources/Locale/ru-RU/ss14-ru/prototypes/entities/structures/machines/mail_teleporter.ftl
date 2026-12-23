@@ -1,2 +1,2 @@
-ent-CargoMailTeleporter = почтовый телепортер
+ent-CargoMailTeleporter = Почтовый телепортер
     .desc = Периодически телепортирует почту для доставки по станции.

@@ -1,6 +1,6 @@
-ent-ReinforcedPlasmaWindow = плазменное бронеокно
+ent-ReinforcedPlasmaWindow = Плазменное бронеокно
     .desc = { ent-BaseWindowStructure.desc }
-ent-PlasmaReinforcedWindowDirectional = направленное плазменное бронеокно
+ent-PlasmaReinforcedWindowDirectional = Направленное плазменное бронеокно
     .desc = { ent-BaseWindowStructureDirectional.desc }
 ent-ReinforcedPlasmaWindowDiagonal = { ent-ReinforcedPlasmaWindow }
     .desc = { ent-ReinforcedPlasmaWindow.desc }

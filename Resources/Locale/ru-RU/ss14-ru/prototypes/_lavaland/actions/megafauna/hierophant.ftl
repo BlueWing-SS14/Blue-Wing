@@ -1,4 +1,4 @@
-ent-ActionBaseHierophant = действие иерофанта
+ent-ActionBaseHierophant = Действие иерофанта
     .desc = { ent-BaseAction.desc }
 ent-ActionHierophantBox = Расширяющаяся коробка
     .desc = Создаёт расширяющуюся коробку в целевой позиции.

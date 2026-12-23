@@ -1,2 +1,2 @@
-ent-AltarClock = часовой алтарь
+ent-AltarClock = Часовой алтарь
     .desc = Алтарь Ратвара.

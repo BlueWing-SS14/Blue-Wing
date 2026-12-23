@@ -1,8 +1,8 @@
-ent-BaseHardBomb = мегабомба
+ent-BaseHardBomb = Мегабомба
     .desc = Просто говорите и никто не взорвётся.
-ent-TrainingBomb = учебная бомба
+ent-TrainingBomb = Учебная бомба
     .desc = Бомба для чайников, инструкция в комплект не входит.
-ent-SyndicateBomb = бомба Синдиката
+ent-SyndicateBomb = Бомба Синдиката
     .desc = Бомба для оперативников и агентов Синдиката. Настоящее дело, никаких тренировок, приступайте!
 ent-SyndicateBombFake = { ent-SyndicateBomb }
     .desc = { ent-SyndicateBomb.desc }

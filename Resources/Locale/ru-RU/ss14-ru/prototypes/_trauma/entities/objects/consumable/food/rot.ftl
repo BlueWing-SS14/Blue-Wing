@@ -1,2 +1,2 @@
-ent-FoodRot = гнилая жижа
+ent-FoodRot = Гнилая жижа
     .desc = Отвратительно.

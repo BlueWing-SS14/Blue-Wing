@@ -1,4 +1,4 @@
-ent-ClothingHeadsetIAA = гарнитура АВД
+ent-ClothingHeadsetIAA = Гарнитура АВД
     .desc = Гарнитура агента внутренних дел, чтобы услышать последние слова капитана.
-ent-ClothingHeadsetMagistrate = гарнитура магистрата
+ent-ClothingHeadsetMagistrate = Гарнитура магистрата
     .desc = Гарнитура судьи, чтобы услышать последние слова капитана перед казнью.

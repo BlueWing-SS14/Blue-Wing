@@ -1,4 +1,4 @@
-ent-BaseSpaceCash = спесо
+ent-BaseSpaceCash = Спесо
     .desc = Деньги ведь нужны.
 ent-SpaceCash10 = { ent-SpaceCash }
     .desc = { ent-SpaceCash.desc }

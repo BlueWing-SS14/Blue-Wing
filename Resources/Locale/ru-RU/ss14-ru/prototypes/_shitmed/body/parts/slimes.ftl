@@ -1,3 +1,3 @@
-ent-OrganSlimesTorso = тело слайма
+ent-OrganSlimesTorso = Тело слайма
     .desc = { ent-OrganAnimalTorso.desc }
     .suffix = { ent-OrganAnimalTorso.suffix }

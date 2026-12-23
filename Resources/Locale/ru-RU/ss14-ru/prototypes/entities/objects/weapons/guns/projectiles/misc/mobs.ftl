@@ -1,6 +1,6 @@
-ent-WatcherBolt = заряд наблюдателя
+ent-WatcherBolt = Заряд наблюдателя
     .desc = { ent-BaseBullet.desc }
-ent-WatcherBoltMagmawing = заряд наблюдателя-магмакрыла
+ent-WatcherBoltMagmawing = Заряд наблюдателя-магмакрыла
     .desc = { ent-WatcherBolt.desc }
-ent-BasiliskRay = луч василиска
+ent-BasiliskRay = Луч василиска
     .desc = { ent-BaseBullet.desc }

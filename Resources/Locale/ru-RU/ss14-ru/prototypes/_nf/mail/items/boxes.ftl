@@ -1,8 +1,8 @@
-ent-BoxSoapsAssorted = набор образцов ароматного мыла
+ent-BoxSoapsAssorted = Набор образцов ароматного мыла
     .desc = Коробка с разными ароматными мылами. О, лаванда.
 ent-BoxSoapsAssortedOmega = { ent-BoxSoapsAssorted }
     .desc = Коробка с разными ароматными мылами. О, блюспейс.
-ent-BoxBuildABuddyHuman = набор «Собери друга»
+ent-BoxBuildABuddyHuman = Набор «Собери друга»
     .desc = Набор «Собери друга» «Генри Человек». Требуется сборка.
     .suffix = Человек
 ent-BoxBuildABuddyReptilian = { ent-BoxBuildABuddyHuman }

@@ -1,2 +1,2 @@
-ent-Decal = декаль
+ent-Decal = Декаль
     .desc = { "" }

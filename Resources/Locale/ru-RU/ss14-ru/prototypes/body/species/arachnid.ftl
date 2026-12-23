@@ -1,4 +1,4 @@
-ent-AppearanceArachnid = внешность арахнида
+ent-AppearanceArachnid = Внешность арахнида
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobArachnid = Урист МакВеб
     .desc = { ent-AppearanceArachnid.desc }

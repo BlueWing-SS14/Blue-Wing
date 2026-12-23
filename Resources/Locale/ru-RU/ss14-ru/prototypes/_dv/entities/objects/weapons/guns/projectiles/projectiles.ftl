@@ -1,6 +1,6 @@
-ent-BulletEnergyGunLaser = энергетический заряд
+ent-BulletEnergyGunLaser = Энергетический заряд
     .desc = { ent-BaseBullet.desc }
-ent-BulletEnergyGunIon = ионный заряд
+ent-BulletEnergyGunIon = Ионный заряд
     .desc = { ent-BaseBullet.desc }
-ent-BulletEnergyGunMagnum = магнум-заряд
+ent-BulletEnergyGunMagnum = Магнум-заряд
     .desc = { ent-BaseBullet.desc }

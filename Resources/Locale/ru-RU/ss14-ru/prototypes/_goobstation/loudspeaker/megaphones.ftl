@@ -1,10 +1,10 @@
-ent-Megaphone = мегафон
+ent-Megaphone = Мегафон
     .desc = Проверка!
-ent-CargoMegaphone = грузовой мегафон
+ent-CargoMegaphone = Грузовой мегафон
     .desc = Зарабатывайте деньги в тишине и пусть суета шумит. Или что-то вроде того.
-ent-CommandMegaphone = командный мегафон
+ent-CommandMegaphone = Командный мегафон
     .desc = Превращает поверхностную власть в громкую поверхностную власть.
-ent-SecurityMegaphone = мегафон СБ
+ent-SecurityMegaphone = Мегафон СБ
     .desc = Используйте, чтобы подозреваемые знали, что вы за ними. Или чтобы орать на нелюбимых заключённых.
-ent-ClownMegaphone = клоунский мегафон
+ent-ClownMegaphone = Клоунский мегафон
     .desc = Комик должен заявить о своём голосе.

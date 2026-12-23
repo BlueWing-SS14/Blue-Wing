@@ -1,12 +1,12 @@
 ent-BaseFlag = { ent-BaseSign }
     .desc = { ent-BaseSign.desc }
-ent-BlankFlag = пустой флаг
+ent-BlankFlag = Пустой флаг
     .desc = Кусок белой ткани. Определённо не флаг Франции.
-ent-NTFlag = флаг Нанотрейзен
+ent-NTFlag = Флаг Нанотрейзен
     .desc = Слава Нанотрейзен! Подождите, они реально сделали флаг для корпорации?
-ent-SyndieFlag = флаг Синдиката
+ent-SyndieFlag = Флаг Синдиката
     .desc = Пахнет кровью. Смерть Нанотрейзен!
-ent-LGBTQFlag = разноцветный флаг
+ent-LGBTQFlag = Разноцветный флаг
     .desc = Кусок разноцветной ткани.
-ent-PirateFlag = пиратский флаг
+ent-PirateFlag = Пиратский флаг
     .desc = Поднять Весёлого Роджера, ублюдки!

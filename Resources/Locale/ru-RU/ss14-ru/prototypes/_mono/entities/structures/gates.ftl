@@ -1,2 +1,2 @@
-ent-SignalTimerItem = таймер
+ent-SignalTimerItem = Таймер
     .desc = Отправляет сигнал через заданное время после получения сигнала.

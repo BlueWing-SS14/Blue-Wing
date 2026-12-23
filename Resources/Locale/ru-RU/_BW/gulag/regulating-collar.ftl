@@ -1,7 +1,7 @@
-ent-GulagRegulatingCollar = регулирующий ошейник
+ent-GulagRegulatingCollar = Регулирующий ошейник
     .desc = Ошейник, служащий гарантом хорошего поведения рабочих в трудовом лагере.
 
-ent-GulagRegulatingCollarGoodBoy = регулирующий ошейник
+ent-GulagRegulatingCollarGoodBoy = Регулирующий ошейник
     .desc = Неснимаемый ошейник, наказывающий носителя за плохое поведение.
 
 gulag-regulating-collar-harm-warning = ВНИМАНИЕ: НАНЕСЕНИЕ ВРЕДА ДРУГИМ ЗАКЛЮЧЕННЫМ ВЛЕЧЕТ УВЕЛИЧЕНИЕ СРОКА

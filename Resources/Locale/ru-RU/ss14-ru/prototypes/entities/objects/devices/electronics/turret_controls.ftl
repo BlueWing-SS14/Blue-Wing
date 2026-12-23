@@ -1,4 +1,4 @@
-ent-WeaponEnergyTurretStationControlPanelElectronicsBase = микросхема панели управления охранной турелью
+ent-WeaponEnergyTurretStationControlPanelElectronicsBase = Микросхема панели управления охранной турелью
     .desc = Электронная плата, используемая в панели управления охранной турелью.
     .suffix = { ent-BaseElectronics.suffix }
 ent-WeaponEnergyTurretSecurityControlPanelElectronics = { ent-WeaponEnergyTurretStationControlPanelElectronicsBase }

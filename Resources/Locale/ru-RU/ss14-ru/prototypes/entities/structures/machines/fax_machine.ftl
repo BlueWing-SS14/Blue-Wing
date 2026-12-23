@@ -1,11 +1,11 @@
-ent-FaxMachineBase = факс дальнего действия
+ent-FaxMachineBase = Факс дальнего действия
     .desc = Блюспейс-технологии на службе бюрократии.
-ent-FaxMachineCentcom = факс дальнего действия Центком
+ent-FaxMachineCentcom = Факс дальнего действия Центком
     .desc = { ent-FaxMachineBase.desc }
     .suffix = Центком
-ent-FaxMachineSyndie = факс дальнего действия Синдиката
+ent-FaxMachineSyndie = Факс дальнего действия Синдиката
     .desc = { ent-FaxMachineBase.desc }
     .suffix = Синдикат
-ent-FaxMachineCaptain = факс дальнего действия капитана
+ent-FaxMachineCaptain = Факс дальнего действия капитана
     .desc = { ent-FaxMachineBase.desc }
     .suffix = ЯдерныеКоды

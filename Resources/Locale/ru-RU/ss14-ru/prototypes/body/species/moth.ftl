@@ -1,4 +1,4 @@
-ent-AppearanceMoth = внешность ниана
+ent-AppearanceMoth = Внешность ниана
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobMoth = Урист МакФлафф
     .desc = { ent-AppearanceMoth.desc }

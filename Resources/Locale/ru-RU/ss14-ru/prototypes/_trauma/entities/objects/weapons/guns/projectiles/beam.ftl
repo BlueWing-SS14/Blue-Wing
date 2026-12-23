@@ -1,4 +1,4 @@
-ent-BulletTemperatureCryo = крио-луч
+ent-BulletTemperatureCryo = Крио-луч
     .desc = { ent-BulletTemperatureCold.desc }
-ent-BulletTemperaturePyro = горячий луч
+ent-BulletTemperaturePyro = Горячий луч
     .desc = { ent-BulletTemperatureHot.desc }

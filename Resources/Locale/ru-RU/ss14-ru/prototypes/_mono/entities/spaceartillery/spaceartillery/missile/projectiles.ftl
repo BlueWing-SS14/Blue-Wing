@@ -1,8 +1,8 @@
-ent-ShipMissileASM417 = мини-ракета ASM-417
+ent-ShipMissileASM417 = Мини-ракета ASM-417
     .desc = { ent-BaseBulletTrigger.desc }
-ent-ShipMissileASM302 = ракета ASM-302
+ent-ShipMissileASM302 = Ракета ASM-302
     .desc = { ent-BaseBulletTrigger.desc }
-ent-ShipMissileASM501 = ракета ASM-501
+ent-ShipMissileASM501 = Ракета ASM-501
     .desc = { ent-BaseBulletTrigger.desc }
-ent-ShipMissileASM557 = гибридная ЭМИ-ракета ASM-557
+ent-ShipMissileASM557 = Гибридная ЭМИ-ракета ASM-557
     .desc = { ent-BaseBulletTrigger.desc }

@@ -1,12 +1,12 @@
-ent-BaseWeaponCrusher = крушитель
+ent-BaseWeaponCrusher = Крушитель
     .desc = Ранняя версия протокинетического ускорителя.
-ent-WeaponCrusher = топор-крушитель
+ent-WeaponCrusher = Топор-крушитель
     .desc = Ранний дизайн прото-кинетического ускорителя.
-ent-WeaponCrusherGlaive = глефа-крушитель
+ent-WeaponCrusherGlaive = Глефа-крушитель
     .desc = Ранняя версия протокинетического ускорителя в виде глефы. Обеспечивает лучшее исцеление в обмен на уменьшенный урон.
-ent-WeaponCrusherHammer = молот-крушитель
+ent-WeaponCrusherHammer = Молот-крушитель
     .desc = Мощное двуручное оружие, наносящее отбрасывание и больший урон, чем крушитель.
-ent-WeaponCrusherHalberd = алебарда-крушитель
+ent-WeaponCrusherHalberd = Алебарда-крушитель
     .desc = Универсальное оружие, сочетающее мощь крушителя и дальность копья.
 ent-CrusherRandomUpgradesFill = { "" }
     .desc = { "" }

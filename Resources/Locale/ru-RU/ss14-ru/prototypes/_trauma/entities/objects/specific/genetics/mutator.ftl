@@ -1,9 +1,9 @@
-ent-GeneticsMutator = мутатор
+ent-GeneticsMutator = Мутатор
     .desc = Одноразовый инъектор мутагена, предназначенный для воспроизведения определённого гена по всему телу.
     .suffix = Пустой
-ent-GeneticsActivator = активатор
+ent-GeneticsActivator = Активатор
     .desc = Одноразовый инъектор мутагена, способный активировать спящую мутацию без повышения нестабильности.
     .suffix = { ent-GeneticsMutator.suffix }
-ent-GeneticsCleanser = очиститель
+ent-GeneticsCleanser = Очиститель
     .desc = Одноразовый инъектор мутагена, предназначенный для удаления и подавления экспрессии определённого гена в теле.
     .suffix = { ent-GeneticsMutator.suffix }

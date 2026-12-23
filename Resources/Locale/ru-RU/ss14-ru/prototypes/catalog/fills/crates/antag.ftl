@@ -1,6 +1,6 @@
-ent-CratePirateChestCaptain = сундук пиратского капитана
+ent-CratePirateChestCaptain = Сундук пиратского капитана
     .desc = { ent-CratePirate.desc }
     .suffix = Заполненный
-ent-CratePirateChest = сундук пиратского матроса
+ent-CratePirateChest = Сундук пиратского матроса
     .desc = { ent-CratePirate.desc }
     .suffix = Заполненный

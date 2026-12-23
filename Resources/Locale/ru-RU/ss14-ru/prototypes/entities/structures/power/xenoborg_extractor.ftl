@@ -1,4 +1,4 @@
-ent-XenoborgExtractor = экстрактор ксеноборгов
+ent-XenoborgExtractor = Экстрактор ксеноборгов
     .desc = Использует электроэнергию из сети для производства кристаллов ксеноборгов посредством ядерного синтеза.
     .suffix = Не закреплено
 ent-XenoborgExtractorAnchored = { ent-XenoborgExtractor }

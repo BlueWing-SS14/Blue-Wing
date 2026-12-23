@@ -1,2 +1,2 @@
-ent-ClothingUniformJumpsuitRoman = римские доспехи
+ent-ClothingUniformJumpsuitRoman = Римские доспехи
     .desc = Древние римские доспехи. Сделаны из металлических полос и кожаных ремней.

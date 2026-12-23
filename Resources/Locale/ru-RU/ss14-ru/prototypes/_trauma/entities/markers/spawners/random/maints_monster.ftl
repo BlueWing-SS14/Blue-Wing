@@ -1,2 +1,2 @@
-ent-MaintsMonsterSpawner = спавнер техтоннельного монстра
+ent-MaintsMonsterSpawner = Спавнер техтоннельного монстра
     .desc = { ent-MarkerBase.desc }

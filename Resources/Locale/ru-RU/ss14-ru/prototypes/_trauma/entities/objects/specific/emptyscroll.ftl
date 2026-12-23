@@ -1,5 +1,5 @@
-ent-EmptyScroll = пустой свиток
+ent-EmptyScroll = Пустой свиток
     .desc = Кто станет хранить такую бесполезную вещь — на ней даже ничего не написано!
     .suffix = НЕ МАППИТЬ
-ent-ScrollFullRandom = старый свиток
+ent-ScrollFullRandom = Старый свиток
     .desc = Частично заполненный свиток.

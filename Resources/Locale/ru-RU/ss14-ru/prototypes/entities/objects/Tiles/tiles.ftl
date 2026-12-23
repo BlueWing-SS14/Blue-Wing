@@ -1,4 +1,4 @@
-ent-FloorTileItemDarkPlastic = тёмная пластиковая плитка
+ent-FloorTileItemDarkPlastic = Тёмная пластиковая плитка
     .desc = { ent-FloorTileItemDark.desc }
-ent-FloorTileItemWhitePlastic = белая пластиковая плитка
+ent-FloorTileItemWhitePlastic = Белая пластиковая плитка
     .desc = { ent-FloorTileItemWhite.desc }

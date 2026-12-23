@@ -1,6 +1,6 @@
-ent-CartridgeBazookaExp = взрывная ракета «Левиафан»
+ent-CartridgeBazookaExp = Взрывная ракета «Левиафан»
     .desc = Гарантированно испортит кому-нибудь день.
-ent-CartridgeBazookaCon = контузионная ракета «Левиафан»
+ent-CartridgeBazookaCon = Контузионная ракета «Левиафан»
     .desc = Гарантированно испортит кому-нибудь день.
-ent-CartridgeBazookaIncendiary = зажигательная ракета «Левиафан»
+ent-CartridgeBazookaIncendiary = Зажигательная ракета «Левиафан»
     .desc = Гарантированно испортит кому-нибудь день.

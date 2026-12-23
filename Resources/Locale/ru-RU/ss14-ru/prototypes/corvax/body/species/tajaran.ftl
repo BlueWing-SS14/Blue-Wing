@@ -1,4 +1,4 @@
-ent-AppearanceTajaran = внешность таярана
+ent-AppearanceTajaran = Внешность таярана
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobTajaran = Урист МакТаяр
     .desc = { ent-AppearanceTajaran.desc }

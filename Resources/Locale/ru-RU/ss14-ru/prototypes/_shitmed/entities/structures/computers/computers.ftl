@@ -1,8 +1,8 @@
-ent-AbductorConsole = консоль похитителя
+ent-AbductorConsole = Консоль похитителя
     .desc = Компьютер, используемый для слежки за станцией.
-ent-CentCommSectoralConsole = секторальная консоль ЦентКома
+ent-CentCommSectoralConsole = Секторальная консоль ЦентКома
     .desc = Используйте её, чтобы раздражать капитанов всех станций сразу.
-ent-AbductorHumanObservationConsole = консоль наблюдения за людьми
+ent-AbductorHumanObservationConsole = Консоль наблюдения за людьми
     .desc = Используйте для установки пункта назначения телепорта или извлечения людей, помеченных инструментами учёных. Также используется для покупки сменного снаряжения и связи с жилетом агента.
 ent-AbductorHumanObservationConsoleEye = глаз похитителя
     .desc = Наблюдатель похитителя.

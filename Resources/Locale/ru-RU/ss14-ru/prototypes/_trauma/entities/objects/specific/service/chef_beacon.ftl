@@ -1,2 +1,2 @@
-ent-IngredientsBeacon = маяк ингредиентов
+ent-IngredientsBeacon = Маяк ингредиентов
     .desc = Призовите ингредиенты, чтобы начать готовить

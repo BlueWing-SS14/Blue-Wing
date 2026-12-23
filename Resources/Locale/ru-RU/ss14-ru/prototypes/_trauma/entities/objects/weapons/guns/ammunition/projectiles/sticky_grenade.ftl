@@ -1,2 +1,2 @@
-ent-BulletStickyGrenade = липкая граната
+ent-BulletStickyGrenade = Липкая граната
     .desc = { ent-BaseBullet.desc }

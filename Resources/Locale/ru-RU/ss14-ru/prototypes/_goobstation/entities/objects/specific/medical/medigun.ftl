@@ -1,10 +1,10 @@
-ent-MedicalBeamGun = медицинская лучевая пушка
+ent-MedicalBeamGun = Медицинская лучевая пушка
     .desc = Доставляет нестабильные медицинские наниты сфокусированным лучом. Не скрещивайте лучи!
     .suffix = Неограниченный
 ent-MedicalBeamGunBattery = { ent-MedicalBeamGun }
     .desc = { ent-MedicalBeamGun.desc }
     .suffix = Батарея
-ent-MedicalBeamGunSyndicate = медицинская лучевая пушка Синдиката
+ent-MedicalBeamGunSyndicate = Медицинская лучевая пушка Синдиката
     .desc = Доставляет нестабильные медицинские наниты сфокусированным лучом. Не скрещивайте лучи!
     .suffix = Синдикат, неограниченный
 ent-MedicalBeamGunSyndicateBattery = { ent-MedicalBeamGunSyndicate }

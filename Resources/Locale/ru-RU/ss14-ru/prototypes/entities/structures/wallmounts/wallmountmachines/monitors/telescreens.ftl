@@ -1,5 +1,5 @@
-ent-WallmountTelescreen = монитор камер
+ent-WallmountTelescreen = Монитор камер
     .desc = Настенный монитор системы видеонаблюдения. Вы наблюдаете за ними. Возможно.
     .suffix = Настенный
-ent-WallmountTelescreenFrame = каркас монитора камер
+ent-WallmountTelescreenFrame = Каркас монитора камер
     .desc = Наконец-то здесь нормально ловит...

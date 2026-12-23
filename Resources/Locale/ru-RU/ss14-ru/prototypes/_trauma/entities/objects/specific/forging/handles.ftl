@@ -1,12 +1,12 @@
 ent-BaseForgingHandle = { ent-BaseForgeItemNoTemp }
     .desc = { ent-BaseForgeItemNoTemp.desc }
-ent-WoodenHandleUnfinished = недоделанная рукоять
+ent-WoodenHandleUnfinished = Недоделанная рукоять
     .desc = Грубый деревянный шест, используйте нож, чтобы придать ему форму.
-ent-WoodenHandleShort = короткая рукоять
+ent-WoodenHandleShort = Короткая рукоять
     .desc = Небольшая рукоять, подходит для небольшого оружия и инструментов вроде ножей и отвёрток. Можно нарезать на стрелы, если у вас твёрдая рука.
-ent-WoodenHandleMedium = средняя рукоять
+ent-WoodenHandleMedium = Средняя рукоять
     .desc = Средняя рукоять, подходит для оружия среднего размера, например булав и кирок. Можно обрезать до меньших рукоятей.
-ent-WoodenHandleLong = деревянный шест
+ent-WoodenHandleLong = Деревянный шест
     .desc = Длинный деревянный шест, подходит для огромного оружия, вроде алебард и копий. Можно обрезать до меньших рукоятей.
-ent-WoodenArrowShaft = древко стрелы
+ent-WoodenArrowShaft = Древко стрелы
     .desc = Тонкий, но прочный кусок дерева, идеален для самодельных стрел. Можно прикрепить к кованому наконечнику.

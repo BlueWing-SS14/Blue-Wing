@@ -1,4 +1,4 @@
-ent-GeneticsDisk = генетический диск
+ent-GeneticsDisk = Генетический диск
     .desc = Накопительный диск, способный кодировать одну мутацию для использования в консоли генетики. Не подвергать микроволновому излучению.
     .suffix = Пустой
 ent-GeneticsDiskUnstableDna = { ent-GeneticsDisk }

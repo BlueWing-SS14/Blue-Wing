@@ -1,8 +1,8 @@
-ent-BaseSprayPaintUnlimited = баллончик с краской
+ent-BaseSprayPaintUnlimited = Баллончик с краской
     .desc = Баллончик с краской. Злоупотребление растворителями может убить мгновенно!
 ent-BaseSprayPaint = { ent-BaseSprayPaintUnlimited }
     .desc = { ent-BaseSprayPaintUnlimited.desc }
-ent-SprayPaintFunny = смешная краска
+ent-SprayPaintFunny = Смешная краска
     .desc = Банка смешной краски производства Хонк! Ко.
 ent-SprayPaintFunnyYellow = { ent-SprayPaintFunny }
     .desc = { ent-SprayPaintFunny.desc }

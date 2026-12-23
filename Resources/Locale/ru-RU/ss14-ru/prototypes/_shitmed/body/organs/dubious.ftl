@@ -1,4 +1,4 @@
-ent-OrganDubiousBase = загадочная железа
+ent-OrganDubiousBase = Загадочная железа
     .desc = Подозрительная инопланетная железа, заменяет сердце.
 ent-OrganDubiousHealth = { ent-OrganDubiousBase }
     .desc = { ent-OrganDubiousBase.desc }

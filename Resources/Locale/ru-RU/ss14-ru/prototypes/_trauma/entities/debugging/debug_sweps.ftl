@@ -1,3 +1,3 @@
-ent-GreedStick = гиб-палка
+ent-GreedStick = Гиб-палка
     .desc = бей сильно
     .suffix = ОТЛАДКА

@@ -1,8 +1,8 @@
-ent-BaseBlueprint = чертёж
+ent-BaseBlueprint = Чертёж
     .desc = Чертёж какого-то устройства. Его можно поместить в автолат.
-ent-BlueprintFulton = чертёж фултона
+ent-BlueprintFulton = Чертёж фултона
     .desc = Чертёж со схемой фултона. Его можно поместить в автолат.
-ent-BlueprintSeismicCharge = чертёж сейсмического заряда
+ent-BlueprintSeismicCharge = Чертёж сейсмического заряда
     .desc = Чертёж со схемой сейсмического заряда. Его можно поместить в автолат.
-ent-BlueprintDoubleEmergencyTank = чертёж двойного аварийного баллона
+ent-BlueprintDoubleEmergencyTank = Чертёж двойного аварийного баллона
     .desc = Чертёж со схемой двойного аварийного баллона. Его можно поместить в автолат.

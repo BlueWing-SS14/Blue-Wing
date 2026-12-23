@@ -1,9 +1,9 @@
-ent-SpawnVendingMachineRestockFoodDrink = спавнер набор пополнения торгомата
+ent-SpawnVendingMachineRestockFoodDrink = Спавнер набор пополнения торгомата
     .desc = { ent-MarkerBase.desc }
     .suffix = Еда или Напитки
-ent-SpawnVendingMachineRestockFood = спавнер набор пополнения торгомата
+ent-SpawnVendingMachineRestockFood = Спавнер набор пополнения торгомата
     .desc = { ent-MarkerBase.desc }
     .suffix = Еда
-ent-SpawnVendingMachineRestockDrink = спавнер набор пополнения торгомата
+ent-SpawnVendingMachineRestockDrink = Спавнер набор пополнения торгомата
     .desc = { ent-MarkerBase.desc }
     .suffix = Напитки

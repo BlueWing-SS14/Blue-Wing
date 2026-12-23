@@ -1,2 +1,2 @@
-ent-MapText = текст карты
+ent-MapText = Текст карты
     .desc = { ent-MarkerBase.desc }

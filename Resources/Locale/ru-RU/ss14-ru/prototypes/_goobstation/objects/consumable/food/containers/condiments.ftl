@@ -1,4 +1,4 @@
-ent-FoodShakerSaltEmpty = солонка
+ent-FoodShakerSaltEmpty = Солонка
     .desc = Пустая солонка.
-ent-FoodShakerPepperEmpty = перечница
+ent-FoodShakerPepperEmpty = Перечница
     .desc = Пустая перечница.

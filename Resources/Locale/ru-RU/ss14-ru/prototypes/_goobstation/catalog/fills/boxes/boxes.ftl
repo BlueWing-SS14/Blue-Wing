@@ -1,4 +1,4 @@
-ent-BoxReverseBearTrap = упаковка обратного капкана
+ent-BoxReverseBearTrap = Упаковка обратного капкана
     .desc = Коробка, полная совершенно законных вещей.
-ent-BoxAutoinjectorCartidges = коробка картриджей автоинжектора
+ent-BoxAutoinjectorCartidges = Коробка картриджей автоинжектора
     .desc = Коробка с картриджами автоинжектора.

@@ -1,4 +1,4 @@
-ent-BaseAquariumFish = пакет с рыбкой
+ent-BaseAquariumFish = Пакет с рыбкой
     .desc = Вы же хотите, чтобы она выжила? Ну так держите её в пакете с водой!
     .suffix = Корвакс
 ent-AquariumFish1 = { ent-BaseAquariumFish }
@@ -10,9 +10,9 @@ ent-AquariumFish2 = { ent-BaseAquariumFish }
 ent-AquariumFish3 = { ent-BaseAquariumFish }
     .desc = { ent-BaseAquariumFish.desc }
     .suffix = { ent-BaseAquariumFish.suffix }
-ent-Aquarium = аквариум
+ent-Aquarium = Аквариум
     .desc = Стеклянная коробка с искусственным песком, в которой что-то плавает. Одна из попыток корпорации улучшить моральное состояние сотрудников.
     .suffix = Корвакс
-ent-AquariumFilled = аквариум
+ent-AquariumFilled = Аквариум
     .desc = { ent-Aquarium.desc }
     .suffix = Заполненный, Корвакс

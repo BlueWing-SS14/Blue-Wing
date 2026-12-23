@@ -1,3 +1,3 @@
-ent-CigaretteMedical = сигарета
+ent-CigaretteMedical = Сигарета
     .desc = Особо впитывающая химлабораторная сигарета, пахнет странно.
     .suffix = Медицинская

@@ -1,4 +1,4 @@
-ent-ClothingHeadHelmetRoman = шлем легионера
+ent-ClothingHeadHelmetRoman = Шлем легионера
     .desc = С любовью сделанный шлем по образцу римских легионеров. Даёт лёгкую защиту от ударов в ближнем бою!
-ent-ClothingHeadHelmetRomanCenturion = шлем центуриона
+ent-ClothingHeadHelmetRomanCenturion = Шлем центуриона
     .desc = С любовью сделанный шлем по образцу римских центурионов. Даёт лёгкую защиту от ударов в ближнем бою, а сверху у него модный гребень!

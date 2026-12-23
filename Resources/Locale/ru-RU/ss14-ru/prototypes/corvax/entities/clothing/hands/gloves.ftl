@@ -1,4 +1,4 @@
-ent-ClothingHandsGlovesAerostatic = аэростатические перчатки
+ent-ClothingHandsGlovesAerostatic = Аэростатические перчатки
     .desc = Дышащие красные перчатки для профессиональной работы с ручкой и блокнотом.
-ent-ClothingHandsGlovesCentcomNaval = перчатки флота Нанотрейзен
+ent-ClothingHandsGlovesCentcomNaval = Перчатки флота Нанотрейзен
     .desc = Пара высококачественных плотных перчаток, украшенных золотым шитьём, которые выдаются командующим флотом Нанотрейзен.

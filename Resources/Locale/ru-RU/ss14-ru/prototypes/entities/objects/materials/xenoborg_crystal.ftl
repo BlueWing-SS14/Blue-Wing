@@ -1,4 +1,4 @@
-ent-MaterialXenoborgCrystal = кристалл ксеноборгов
+ent-MaterialXenoborgCrystal = Кристалл ксеноборгов
     .desc = Особый кристалл, созданный в результате ядерного синтеза. Используется для создания ксеноборгов.
     .suffix = 10
 ent-MaterialXenoborgCrystal5 = { ent-MaterialXenoborgCrystal }

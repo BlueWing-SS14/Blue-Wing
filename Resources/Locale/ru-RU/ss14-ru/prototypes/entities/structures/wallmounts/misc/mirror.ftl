@@ -1,4 +1,4 @@
-ent-Mirror = зеркало
+ent-Mirror = Зеркало
     .desc = Свет мой, зеркальце, скажи, да всю правду доложи, я ль робастней всех на свете?
 ent-MirrorModern = { ent-Mirror }
     .desc = { ent-Mirror.desc }

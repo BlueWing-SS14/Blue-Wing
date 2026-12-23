@@ -1,2 +1,2 @@
-ent-CartridgeLowCaliber = патрон (5x23 мм)
+ent-CartridgeLowCaliber = Патрон (5x23 мм)
     .desc = { ent-BaseCartridge.desc }

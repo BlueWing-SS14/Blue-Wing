@@ -1,6 +1,6 @@
 ent-BaseMetallicProcGen = { ent-BaseMetallic }
     .desc = { ent-BaseMetallic.desc }
-ent-UnfinishedForgedItem = недоделанная штуковина
+ent-UnfinishedForgedItem = Недоделанная штуковина
     .desc = Завершите, придав форму ударами молота!
 ent-BaseForgedReadyItem = { ent-BaseForgeItem }
     .desc = { ent-BaseForgeItem.desc }

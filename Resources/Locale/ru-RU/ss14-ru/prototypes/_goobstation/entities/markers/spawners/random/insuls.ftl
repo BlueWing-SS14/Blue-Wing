@@ -1,2 +1,2 @@
-ent-RandomInsulsSpawner = спавнер случайных изоперчаток
+ent-RandomInsulsSpawner = Спавнер случайных изоперчаток
     .desc = { ent-MarkerBase.desc }

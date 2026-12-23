@@ -1,3 +1,3 @@
-ent-FoodBoxPizzaBomb = коробка из-под пиццы
+ent-FoodBoxPizzaBomb = Коробка из-под пиццы
     .desc = { ent-FoodBoxPizza.desc }
     .suffix = Бомба

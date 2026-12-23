@@ -1,2 +1,2 @@
-ent-BluespaceTomatoSeeds = пакетик семян синего помидора
+ent-BluespaceTomatoSeeds = Пакетик семян синего помидора
     .desc = { ent-SeedBase.desc }

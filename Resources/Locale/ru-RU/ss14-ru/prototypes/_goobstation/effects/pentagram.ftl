@@ -1,4 +1,4 @@
-ent-Pentagram = пентаграмма
+ent-Pentagram = Пентаграмма
     .desc = Дьявольский призывной круг.
-ent-PentagramHellHand = пентаграмма и рука
+ent-PentagramHellHand = Пентаграмма и рука
     .desc = Дьявольский призывной круг с не менее дьявольской рукой.

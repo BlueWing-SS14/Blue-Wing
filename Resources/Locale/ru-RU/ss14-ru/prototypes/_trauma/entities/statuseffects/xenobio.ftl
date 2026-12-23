@@ -1,4 +1,4 @@
-ent-XenobioExplodeStatusEffect = отложенный взрыв
+ent-XenobioExplodeStatusEffect = Отложенный взрыв
     .desc = { ent-StatusEffectBase.desc }
-ent-XenobioMetalFoamStatusEffect = отложенная металлическая пена
+ent-XenobioMetalFoamStatusEffect = Отложенная металлическая пена
     .desc = { ent-StatusEffectBase.desc }
