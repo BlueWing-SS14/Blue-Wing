@@ -1,7 +1,5 @@
-using Content.Client.UserInterface.Controls;
 using Content.Shared.SmartFridge;
 using Robust.Client.UserInterface;
-using Robust.Shared.Input;
 
 namespace Content.Client.SmartFridge;
 
@@ -32,13 +30,8 @@ public sealed class SmartFridgeBoundUserInterface : BoundUserInterface
         menu.Populate((Owner, fridge));
     }
 
-    private void OnItemSelected(GUIBoundKeyEventArgs args, ListData data)
+    private void OnItemSelected(SmartFridgeListData entry) // BW: a button now
     {
-        if (args.Function != EngineKeyFunctions.UIClick)
-            return;
-
-        if (data is not SmartFridgeListData entry)
-            return;
         SendPredictedMessage(new SmartFridgeDispenseItemMessage(entry.Entry));
     }
 }

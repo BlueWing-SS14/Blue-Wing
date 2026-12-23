@@ -1,24 +1,45 @@
+<!-- BW: relaid as a fridge -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:co="clr-namespace:Content.Client.UserInterface.Controls"
-    MinHeight="450"
-    MinWidth="350"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:fridge="clr-namespace:Content.Client._BW.Fridge"
+    StyleClasses="DeviceEnamel"
+    MinSize="600 480"
+    SetSize="800 600"
     Title="{Loc 'smart-fridge-component-title'}">
-    <BoxContainer Name="MainContainer" Orientation="Vertical">
-        <LineEdit Name="SearchBar" PlaceHolder="{Loc 'smart-fridge-component-search-filter'}" HorizontalExpand="True"  Margin ="4 4"/>
-        <co:SearchListContainer Name="VendingContents" VerticalExpand="True" Margin="4 4"/>
-         <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Name="LeftFlavorLabel" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'vending-machine-flavor-right'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
+    <BoxContainer Orientation="Horizontal" SeparationOverride="14" Margin="16 12 16 14">
+        <!-- The glass door -->
+        <Control HorizontalExpand="True">
+            <ScrollContainer HScrollEnabled="False" Margin="8">
+                <fridge:FridgeShelves Name="Shelves" HorizontalExpand="True" VerticalExpand="True" />
+            </ScrollContainer>
+            <PanelContainer Name="EmptyPanel" StyleClasses="DeviceTag" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Label Text="{Loc 'bw-device-fridge-empty'}" StyleClasses="DeviceInkDim" Margin="6 2" />
+            </PanelContainer>
+            <TextureRect TexturePath="/Textures/_BW/Interface/Device/glare.png" Stretch="Keep" Margin="8"
+                         HorizontalAlignment="Left" VerticalAlignment="Top" MouseFilter="Ignore" />
+            <PanelContainer StyleClasses="DeviceChrome" MouseFilter="Ignore" />
+        </Control>
+
+        <!-- The control panel -->
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" SetWidth="196">
+            <PanelContainer StyleClasses="DeviceScreen" SetHeight="220">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <SpriteView Name="ShownView" SetSize="96 96" Scale="3 3" HorizontalAlignment="Center" />
+                    <RichTextLabel Name="ShownName" HorizontalExpand="True" />
+                    <Control VerticalExpand="True" />
+                    <device:DeviceField Name="ShownAmount" Key="{Loc 'bw-device-fridge-amount'}" />
+                </BoxContainer>
+            </PanelContainer>
+            <LineEdit Name="SearchBar" PlaceHolder="{Loc 'smart-fridge-component-search-filter'}" />
+            <Control VerticalExpand="True" />
+            <PanelContainer StyleClasses="DeviceGrille" SetHeight="32" Margin="8 0" />
+            <!-- A sticker -->
+            <PanelContainer StyleClasses="DeviceTag" Margin="8 0">
+                <RichTextLabel Name="LeftFlavorLabel" StyleClasses="DeviceTag" HorizontalAlignment="Center" Margin="2" />
+            </PanelContainer>
+            <TextureRect TexturePath="/Textures/_BW/Interface/Device/hatch.png" Stretch="Keep" HorizontalAlignment="Center" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

@@ -617,7 +617,7 @@ public sealed class DeviceSheetlet : Sheetlet<DeviceStylesheet>
     /// <summary>
     ///     A body with wear on it, tiled so that the wear keeps its size.
     /// </summary>
-    private static StyleBoxTexture Body(DeviceStylesheet sheet, string texture)
+    internal static StyleBoxTexture Body(DeviceStylesheet sheet, string texture)
     {
         var box = Box(sheet, texture, 16);
         box.Mode = StyleBoxTexture.StretchMode.Tile;

@@ -69,6 +69,7 @@ public sealed partial class LawboardSiliconLawUi : FancyWindow
             LawContainer.AddChild(lawControl);
         }
 
+        EmptyLabel.Visible = sLaws.Count == 0; // BW
         NewLawButton.Disabled = sLaws.Count >= SharedCustomLawboardSystem.MaxLaws;
 
         ProcessLawsChanged();

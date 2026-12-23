@@ -1,64 +1,27 @@
-<BoxContainer
+<!-- BW: a module of a rack -->
+<PanelContainer
     xmlns="https://spacestation14.io"
-    xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Orientation="Vertical">
-    <controls:Separator StyleClasses="LowDivider"/>
-    <BoxContainer>
-        <BoxContainer
-            Orientation="Vertical"
-            VerticalAlignment="Center"
-            Margin="0 0 5 0">
-            <Button
-                Name="MoveUp"
-                Text="{Loc silicon-law-ui-minus-one}"
-                StyleClasses="OpenLeft">
-            </Button>
-            <Label
-                StyleClasses="SiliconLawPositionLabel"
-                Name="PositionText"
-                Align="Center">
-            </Label>
-            <Button
-                Name="MoveDown"
-                Text="{Loc silicon-law-ui-plus-one}"
-                StyleClasses="OpenRight">
-            </Button>
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DevicePlate"
+    HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="2">
+        <!-- Its place in the order -->
+        <BoxContainer Orientation="Vertical" SeparationOverride="2" SetWidth="60">
+            <Button Name="MoveUp" Text="{Loc 'bw-device-law-up'}" ToolTip="{Loc 'bw-device-law-up-tooltip'}" StyleClasses="ButtonSmall" TextAlign="Center" />
+            <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                <Label Name="PositionText" StyleClasses="DeviceReadoutGreenBig" Align="Center" VerticalAlignment="Center" ClipText="True" />
+            </PanelContainer>
+            <Button Name="MoveDown" Text="{Loc 'bw-device-law-down'}" ToolTip="{Loc 'bw-device-law-down-tooltip'}" StyleClasses="ButtonSmall" TextAlign="Center" />
         </BoxContainer>
-        <PanelContainer
-            Margin="0 10 10 0"
-            MinHeight="128"
-            HorizontalExpand="True">
-            <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BackgroundColor="#1B1B1B"></graphics:StyleBoxFlat>
-            </PanelContainer.PanelOverride>
-            <BoxContainer
-                Orientation="Horizontal"
-                SeparationOverride="5">
-                <TextEdit
-                    Name="LawContent"
-                    HorizontalExpand="True"
-                    Editable="True">
-                </TextEdit>
+        <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+            <PanelContainer StyleClasses="DeviceScreen" MinHeight="88" VerticalExpand="True">
+                <TextEdit Name="LawContent" Editable="True" />
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal">
+                <CheckBox Name="Corrupted" Text="{Loc silicon-law-ui-check-corrupted}"
+                          ToolTip="{Loc silicon-law-ui-check-corrupted-tooltip}" HorizontalExpand="True" />
+                <Button Name="Delete" Text="{Loc silicon-law-ui-delete}" StyleClasses="negative" />
             </BoxContainer>
-        </PanelContainer>
-    </BoxContainer>
-    <BoxContainer
-        Orientation="Horizontal"
-        Margin="5 10 5 10">
-        <CheckBox
-            Name="Corrupted"
-            Text="{Loc silicon-law-ui-check-corrupted}"
-            ToolTip="{Loc silicon-law-ui-check-corrupted-tooltip}">
-        </CheckBox>
-        <BoxContainer
-            HorizontalExpand="True"> <!--> This is here just to seperate the two buttons on the UI. I hate this. <!-->
         </BoxContainer>
-        <Button
-            Name="Delete"
-            Text="{Loc silicon-law-ui-delete}"
-            ModulateSelfOverride="Red"
-            Margin="5 0 0 0">
-        </Button>
     </BoxContainer>
-</BoxContainer>
+</PanelContainer>

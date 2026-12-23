@@ -3,22 +3,34 @@
 - files:
   - bezel.png
   - blank.png
+  - board.png
   - body_cabinet.png
+  - body_enamel.png
   - body_folder.png
   - body_handheld.png
+  - body_lacquer.png
   - body_machine.png
+  - body_office.png
   - breaker_off.png
   - breaker_on.png
   - check_off.png
   - check_on.png
+  - chrome.png
   - close.png
+  - cold_wall.png
+  - contacts.png
   - dial.png
+  - fax_sheet.png
+  - feed_slot.png
   - frame.png
+  - glare.png
   - grabber.png
+  - grille.png
   - groove.png
   - groove_fill.png
   - guard.png
   - guard_open.png
+  - hatch.png
   - hazard.png
   - header.png
   - header_alert.png
@@ -31,18 +43,26 @@
   - led_off.png
   - led_on.png
   - led_red.png
+  - lever_knob.png
+  - lever_track.png
   - monitor.png
   - page.png
   - pda_band.png
   - pda_case.png
   - plate.png
+  - rack_rail.png
+  - record.png
+  - record_label.png
   - screen.png
   - scroll_grabber.png
   - segment.png
   - sheet.png
+  - shelf.png
   - stripe.png
   - switch_track.png
+  - tag.png
   - thumb.png
+  - title_strip.png
   - tooltip.png
   - well.png
   license: "CC-BY-SA-3.0"

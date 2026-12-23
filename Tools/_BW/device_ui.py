@@ -10,6 +10,7 @@ nine-patches without any texture scale. Keys and other tinted parts are greyscal
 
 Run from the repository root: uv run Tools/_BW/device_ui.py
 """
+import math
 import random
 from pathlib import Path
 
@@ -135,7 +136,7 @@ def housing(w=16, h=16):
     return img
 
 
-def body(colour, seed, size=64, screws=True, chips=18, scratches=5):
+def body(colour, seed, size=64, screws=True, chips=18, scratches=5, bare=1.75):
     """
     The body of one kind of equipment. Larger than the plain housing, so the wear on it does not repeat at once:
     paint chipped off along the edges where hands go, and a few faint scratches. Tiled by the stylesheet, the corners
@@ -159,7 +160,7 @@ def body(colour, seed, size=64, screws=True, chips=18, scratches=5):
         depth, n = rng.choice((1, 1, 1, 2)), rng.randint(1, 4)
         for i in range(n):
             x, y = [(along + i, depth), (depth, along + i), (along + i, e - depth), (e - depth, along + i)][side]
-            img.putpixel((x, y), shade(colour, 1.75 if i else 1.5))
+            img.putpixel((x, y), shade(colour, bare if i else bare * 6 / 7))
     if screws:
         for sx, sy in ((3, 3), (size - 6, 3), (3, size - 6), (size - 6, size - 6)):
             screw(img, sx, sy)
@@ -477,6 +478,299 @@ def bezel(w=8, h=8):
     return img
 
 
+# ---------------------------------------------------------------- equipment with a face of its own
+
+# Shells of single machines: fax plastic, jukebox lacquer, fridge enamel. Chrome trims two of them.
+OFFICE, LACQUER, ENAMEL = "#363C40", "#2A2022", "#59646A"
+CHROME, VINYL = "#6F7B82", "#0F1011"
+
+
+def lacquer(size=64):
+    """Dark veneer under old varnish. The grain runs across, the edges are rubbed down to the wood."""
+    rng = random.Random(31)
+    img = body(LACQUER, 31, size, screws=False, chips=14, scratches=0)
+    px = img.load()
+    for y in range(3, size - 3):
+        if y % 3 == rng.randint(0, 2):
+            continue
+        x = 3
+        while x < size - 3:
+            n = rng.randint(5, 22)
+            k = rng.choice((0.86, 0.93, 1.0, 1.0, 1.08))
+            for i in range(x, min(size - 3, x + n)):
+                px[i, y] = shade(LACQUER, k)
+            x += n + rng.randint(1, 5)
+    return img
+
+
+def chrome(w=12, h=12):
+    """A thick polished rim around a window, see-through in the middle. Hard bands instead of a gradient."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    for i, k in enumerate((None, 1.45, 1.0, 0.62, None)):
+        c = rgba(OUTLINE) if k is None else shade(CHROME, k)
+        d.rectangle((i, i, w - 1 - i, h - 1 - i), outline=c)
+    # Light comes from above: the lower and the right side show the darker bands first.
+    for i, k in ((1, 0.7), (2, 0.9), (3, 1.25)):
+        d.line((i + 1, h - 1 - i, w - 1 - i, h - 1 - i), fill=shade(CHROME, k))
+        d.line((w - 1 - i, i + 1, w - 1 - i, h - 1 - i), fill=shade(CHROME, k))
+    return img
+
+
+def record(size=92):
+    """A record lying still: grooves and two fixed glints. Only the label turns, the game draws it on top."""
+    img = new(size, size)
+    px = img.load()
+    c = (size - 1) / 2
+    for y in range(size):
+        for x in range(size):
+            dx, dy = x - c, y - c
+            r = math.hypot(dx, dy)
+            if r > c:
+                continue
+            if r > c - 1.2:
+                px[x, y] = rgba("#2A2D30")
+                continue
+            a = abs(math.degrees(math.atan2(dy, dx)))
+            glint = 118 < a < 142 and dy < 0 or 38 < a < 62 and dy > 0
+            core = 125 < a < 135 and dy < 0 or 45 < a < 55 and dy > 0
+            k = 1.0 + (0.55 if int(r) % 3 == 0 else 0)
+            if int(r) in (28, 37):
+                k = 0.45
+            if glint:
+                k += 0.9
+            if core and int(r) % 3:
+                k += 0.8
+            px[x, y] = shade(VINYL, k)
+    return img
+
+
+def record_label(frames=8, size=30):
+    """The paper label in eight positions, one after another. Greyscale, every song tints its own."""
+    img = new(size * frames, size)
+    px = img.load()
+    c = (size - 1) / 2
+    for f in range(frames):
+        turn = 2 * math.pi * f / frames
+        for y in range(size):
+            for x in range(size):
+                dx, dy = x - c, y - c
+                r = math.hypot(dx, dy)
+                if r > c:
+                    continue
+                # Along and across the lettering.
+                u = dx * math.cos(turn) + dy * math.sin(turn)
+                v = -dx * math.sin(turn) + dy * math.cos(turn)
+                k = 0.78
+                if r > c - 1:
+                    k = 0.45
+                elif v < -4 and r > 5:
+                    k = 0.95
+                if -9 < v < -7 and abs(u) < 7 or 5 < v < 6.4 and abs(u) < 8 or 8 < v < 9.4 and abs(u) < 4:
+                    k = 0.3
+                if r < 3.2:
+                    k = 0.55
+                px[f * size + x, y] = grey(k)
+                if r < 1.6:
+                    px[f * size + x, y] = rgba("#0A0B0B")
+    return img
+
+
+def title_strip(size=24):
+    """A typed title card behind the glass of a jukebox: two coloured rules, worn corners."""
+    img = new(size, size, grey(0.8))
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    d.rectangle((0, 0, e, e), outline=rgba(OUTLINE))
+    d.line((1, 1, e - 1, 1), fill=grey(0.95))
+    d.line((1, e - 1, e - 1, e - 1), fill=grey(0.5))
+    for y in (3, e - 3):
+        d.line((1, y, e - 1, y), fill=rgba("#8C4238"))
+    return img
+
+
+def tag(w=10, h=10):
+    """A price tag hanging on the edge of a shelf."""
+    img = new(w, h, grey(0.8))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=grey(1.0))
+    d.line((1, h - 2, w - 2, h - 2), fill=grey(0.5))
+    return img
+
+
+def shelf(w=32, h=10):
+    """A wire shelf seen from slightly above: the bars and the front rail. Tiled across."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    for x in range(1, w, 4):
+        d.line((x, 0, x, 5), fill=shade(CHROME, 0.5))
+        d.line((x + 1, 0, x + 1, 5), fill=shade(CHROME, 0.32))
+    d.line((0, 0, w - 1, 0), fill=shade(CHROME, 0.45))
+    d.rectangle((0, 5, w - 1, 9), fill=shade(CHROME, 0.75))
+    d.line((0, 5, w - 1, 5), fill=shade(CHROME, 1.25))
+    d.line((0, 8, w - 1, 8), fill=shade(CHROME, 0.5))
+    d.line((0, 9, w - 1, 9), fill=rgba(OUTLINE))
+    return img
+
+
+def glare(w=150, h=150):
+    """Two flat reflections across a pane of glass."""
+    img = new(w, h)
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            k = x + y
+            if 74 < k < 104 or 110 < k < 118:
+                px[x, y] = (200, 224, 232, 11)
+    return img
+
+
+def cold_wall(size=32):
+    """The lit back wall inside a fridge: ribbed panels."""
+    img = new(size, size, "#1B2529")
+    d = ImageDraw.Draw(img)
+    for x in range(0, size, 8):
+        d.line((x, 0, x, size - 1), fill=rgba("#141C1F"))
+        d.line((x + 1, 0, x + 1, size - 1), fill=rgba("#223036"))
+    return img
+
+
+def hatch(w=84, h=34):
+    """The flap things fall out behind. Pushed in by hand, the lip under it is worn bright."""
+    img = sunken(WELL, w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((3, 3, w - 4, h - 7), fill=rgba("#23282B"), outline=rgba(OUTLINE))
+    d.line((4, 4, w - 5, 4), fill=rgba("#434B50"))
+    d.line((4, h - 8, w - 5, h - 8), fill=rgba("#15191B"))
+    d.rectangle((w // 2 - 14, h - 14, w // 2 + 13, h - 11), fill=rgba("#0C0D0D"), outline=rgba(OUTLINE))
+    d.line((w // 2 - 13, h - 10, w // 2 + 12, h - 10), fill=rgba("#59646A"))
+    d.line((3, h - 4, w - 4, h - 4), fill=shade(CHROME, 0.8))
+    d.line((3, h - 3, w - 4, h - 3), fill=shade(CHROME, 0.45))
+    return img
+
+
+def grille(size=16):
+    """Holes drilled over a loudspeaker, tiled."""
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    for y in range(0, size, 4):
+        for x in range((y // 4 % 2) * 2, size, 4):
+            d.rectangle((x, y, x + 1, y + 1), fill=rgba("#08090A"))
+            d.line((x, y + 2, x + 1, y + 2), fill=(255, 255, 255, 22))
+    return img
+
+
+def feed_slot(w=24, h=14):
+    """The mouth of a paper feed: a black gap between two rollers of the case."""
+    img = new(w, h, shade(OFFICE, 0.82))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=shade(OFFICE, 1.5))
+    d.line((1, 2, w - 2, 2), fill=shade(OFFICE, 1.15))
+    d.rectangle((3, 5, w - 4, 8), fill=rgba("#050606"))
+    d.line((3, 9, w - 4, 9), fill=shade(OFFICE, 1.7))
+    d.line((1, h - 2, w - 2, h - 2), fill=shade(OFFICE, 0.55))
+    return img
+
+
+def fax_sheet(w=116, h=64):
+    """The top of a form sticking out of the feed: a stamp, a heading and lines nobody reads from here."""
+    rng = random.Random(9)
+    img = new(w, h, grey(0.98))
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=grey(1.0))
+    d.line((0, 0, 0, h - 1), fill=grey(0.7))
+    d.line((w - 1, 0, w - 1, h - 1), fill=grey(0.55))
+    ink = rgba("#4A5157")
+    d.rectangle((8, 7, 15, 14), outline=ink)
+    d.line((10, 12, 13, 9), fill=ink)
+    d.rectangle((21, 8, 70, 9), fill=ink)
+    d.line((21, 12, 54, 12), fill=rgba("#7C848A"))
+    y = 20
+    while y < h:
+        x, end = 8, w - 10 - rng.choice((0, 0, 6, 30))
+        while x < end:
+            n = rng.randint(3, 11)
+            d.line((x, y, min(end, x + n), y), fill=rgba("#7C848A"))
+            x += n + 3
+        y += 4
+    d.ellipse((w - 34, 3, w - 18, 17), outline=rgba("#A0564C"))
+    d.line((w - 31, 10, w - 21, 10), fill=rgba("#A0564C"))
+    return img
+
+
+def lever_track(w=24, h=24):
+    """The slot a lever runs in, with a worn lip."""
+    img = new(w, h, PLATE)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=rgba(PLATE_HI))
+    d.line((1, h - 2, w - 2, h - 2), fill=rgba(PLATE_LO))
+    a, b = w // 2 - 3, w // 2 + 2
+    d.rectangle((a, 5, b, h - 6), fill=rgba("#050606"), outline=rgba(OUTLINE))
+    d.line((b + 1, 5, b + 1, h - 6), fill=rgba(SCREEN_RIM_HI))
+    d.line((a - 1, 5, a - 1, h - 6), fill=rgba("#121314"))
+    return img
+
+
+def lever_knob(w=30, h=16):
+    """The grip of a lever: a ribbed red bar on a steel neck."""
+    red = "#6A2A25"
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((1, 0, w - 2, h - 1), fill=rgba(red), outline=rgba(OUTLINE))
+    d.rectangle((0, 1, w - 1, h - 2), outline=rgba(OUTLINE))
+    d.rectangle((1, 1, w - 2, h - 2), fill=rgba(red))
+    d.line((1, 1, w - 2, 1), fill=rgba("#B0584C"))
+    d.line((1, 2, w - 2, 2), fill=rgba("#8E3D35"))
+    d.rectangle((1, h - 4, w - 2, h - 2), fill=rgba("#431917"))
+    for x in range(6, w - 6, 3):
+        d.line((x, 4, x, h - 6), fill=rgba("#431917"))
+        d.line((x + 1, 4, x + 1, h - 6), fill=rgba("#8E3D35"))
+    return img
+
+
+def rack_rail(w=10, h=16):
+    """The side rail of an equipment rack: square holes, one worn by screws. Tiled down."""
+    img = new(w, h, "#2F3438")
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, 0, h - 1), fill=rgba("#4A5157"))
+    d.line((w - 1, 0, w - 1, h - 1), fill=rgba(OUTLINE))
+    d.line((w - 2, 0, w - 2, h - 1), fill=rgba("#1C1F21"))
+    d.rectangle((3, 5, 6, 9), fill=rgba("#08090A"))
+    d.line((3, 10, 6, 10), fill=rgba("#4A5157"))
+    return img
+
+
+def contacts(w=8, h=12):
+    """The edge connector of a board: tarnished pads on dark laminate. Tiled across."""
+    img = new(w, h, "#17261F")
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=rgba("#2A3F34"))
+    d.rectangle((2, 3, 5, h - 1), fill=shade(COPPER, 0.95))
+    d.line((2, 3, 2, h - 1), fill=shade(COPPER, 1.4))
+    d.line((3, 0, 3, 2), fill=rgba("#2F4A3C"))
+    return img
+
+
+def board(size=48):
+    """Laminate with faint traces under the lacquer, tiled."""
+    rng = random.Random(17)
+    img = new(size, size, "#14201B")
+    d = ImageDraw.Draw(img)
+    for _ in range(9):
+        x, y = rng.randrange(0, size, 4), rng.randrange(0, size, 4)
+        n, m = rng.randrange(8, 28, 4), rng.choice((-8, -4, 4, 8))
+        for ox in (0, size, -size):
+            for oy in (0, size, -size):
+                c = rgba("#1B2C24")
+                d.line((x + ox, y + oy, x + ox + n, y + oy), fill=c)
+                d.line((x + ox + n, y + oy, x + ox + n, y + oy + m), fill=c)
+                d.rectangle((x + ox - 1, y + oy - 1, x + ox + 1, y + oy + 1), fill=rgba("#22382D"))
+    return img
+
+
 def blank(w=1, h=1):
     return new(w, h)
 
@@ -656,6 +950,27 @@ def main():
     save(pda_case(), "pda_case.png")
     save(pda_band(), "pda_band.png")
     save(bezel(), "bezel.png")
+
+    save(body(OFFICE, 41, screws=False, chips=10, scratches=4), "body_office.png")
+    save(lacquer(), "body_lacquer.png")
+    save(body(ENAMEL, 47, screws=False, chips=5, scratches=3, bare=0.6), "body_enamel.png")
+    save(chrome(), "chrome.png")
+    save(record(), "record.png")
+    save(record_label(), "record_label.png")
+    save(title_strip(), "title_strip.png")
+    save(tag(), "tag.png")
+    save(shelf(), "shelf.png")
+    save(glare(), "glare.png")
+    save(cold_wall(), "cold_wall.png")
+    save(hatch(), "hatch.png")
+    save(grille(), "grille.png")
+    save(feed_slot(), "feed_slot.png")
+    save(fax_sheet(), "fax_sheet.png")
+    save(lever_track(), "lever_track.png")
+    save(lever_knob(), "lever_knob.png")
+    save(rack_rail(), "rack_rail.png")
+    save(contacts(), "contacts.png")
+    save(board(), "board.png")
     hud()
     print(f"wrote {len(list(OUT.glob('*.png')))} textures to {OUT} and {len(list(HUD_OUT.rglob('*.png')))} to {HUD_OUT}")
 

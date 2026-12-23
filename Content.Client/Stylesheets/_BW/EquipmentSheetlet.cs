@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using Robust.Client.Graphics;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using static Content.Client.Stylesheets.StylesheetHelpers;
+
+namespace Content.Client.Stylesheets;
+
+/// <summary>
+///     Shells and parts of single machines: the fax, the jukebox, the fridge, the law rack.
+/// </summary>
+[DeviceSheetlet]
+public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
+{
+    public override StyleRule[] GetRules(DeviceStylesheet sheet, object config)
+    {
+        var rules = new List<StyleRule>();
+
+        foreach (var (cls, texture) in new[]
+                 {
+                     (DeviceClass.Office, "body_office.png"),
+                     (DeviceClass.Lacquer, "body_lacquer.png"),
+                     (DeviceClass.Enamel, "body_enamel.png"),
+                 })
+        {
+            rules.Add(E<Content.Client.UserInterface.Controls.FancyWindow>().Class(cls)
+                .ParentOf(E<PanelContainer>().Class(StyleClass.BackgroundPanel))
+                .Panel(DeviceSheetlet.Body(sheet, texture)));
+        }
+
+        var chrome = DeviceSheetlet.Box(sheet, "chrome.png", 10);
+
+        var strip = DeviceSheetlet.Box(sheet, "title_strip.png", 10);
+        strip.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
+        strip.SetContentMarginOverride(StyleBox.Margin.Vertical, 9);
+
+        var tag = DeviceSheetlet.Box(sheet, "tag.png", 4);
+        tag.Modulate = DevicePalettes.Paper;
+        tag.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
+        tag.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
+
+        rules.AddRange([
+            E<PanelContainer>().Class(DeviceClass.Chrome).Panel(chrome),
+            E<PanelContainer>().Class(DeviceClass.Tag).Panel(tag),
+            E<RichTextLabel>().Class(DeviceClass.Tag).Font(sheet.BaseFont.GetFont(9)),
+            E<PanelContainer>().Class(DeviceClass.Grille).Panel(Tiled(sheet, "grille.png")),
+            E<PanelContainer>().Class(DeviceClass.RackRail).Panel(Tiled(sheet, "rack_rail.png")),
+            E<PanelContainer>().Class(DeviceClass.Board).Panel(Tiled(sheet, "board.png")),
+            E<PanelContainer>().Class(DeviceClass.Contacts).Panel(Tiled(sheet, "contacts.png")),
+
+            // Cards lie in the shade of the cabinet, the chosen one is under the lamp.
+            Key(DeviceClass.TitleStrip).Box(strip),
+            Key(DeviceClass.TitleStrip).PseudoPressed().Box(strip),
+            Key(DeviceClass.TitleStrip).PseudoNormal().Prop(Control.StylePropertyModulateSelf, new Color(0.63f, 0.64f, 0.65f)),
+            Key(DeviceClass.TitleStrip).PseudoHovered().Prop(Control.StylePropertyModulateSelf, new Color(0.76f, 0.77f, 0.78f)),
+            Key(DeviceClass.TitleStrip).PseudoPressed().Prop(Control.StylePropertyModulateSelf, new Color(0.92f, 0.93f, 0.94f)),
+            Key(DeviceClass.TitleStrip).PseudoDisabled().Prop(Control.StylePropertyModulateSelf, new Color(0.4f, 0.41f, 0.42f)),
+
+            Key(DeviceClass.ShelfItem).Box(new StyleBoxFlat(Color.Transparent)),
+            Key(DeviceClass.ShelfItem).PseudoHovered().Box(new StyleBoxFlat(DevicePalettes.Accent.WithAlpha(0.1f))),
+            Key(DeviceClass.ShelfItem).PseudoPressed().Box(new StyleBoxFlat(DevicePalettes.Accent.WithAlpha(0.18f))),
+        ]);
+
+        foreach (var state in new[]
+                 {
+                     ContainerButton.StylePseudoClassNormal,
+                     ContainerButton.StylePseudoClassHover,
+                     ContainerButton.StylePseudoClassPressed,
+                     ContainerButton.StylePseudoClassDisabled,
+                 })
+        {
+            rules.Add(Key(DeviceClass.ShelfItem).Pseudo(state).Prop(Control.StylePropertyModulateSelf, Color.White));
+        }
+
+        return rules.ToArray();
+    }
+
+    private static MutableSelectorElement Key(string cls)
+    {
+        return E<ContainerButton>().Class(ContainerButton.StyleClassButton).Class(cls);
+    }
+
+    private static StyleBoxTexture Tiled(DeviceStylesheet sheet, string texture)
+    {
+        var box = DeviceSheetlet.Box(sheet, texture, 0);
+        box.Mode = StyleBoxTexture.StretchMode.Tile;
+        return box;
+    }
+}

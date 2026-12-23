@@ -54,6 +54,39 @@ public static class DeviceClass
     /// <summary>Something held in the hand.</summary>
     public const string Handheld = "DeviceHandheld";
 
+    /// <summary>The plastic shell of office equipment.</summary>
+    public const string Office = "DeviceOffice";
+
+    /// <summary>Lacquered wood, for a jukebox.</summary>
+    public const string Lacquer = "DeviceLacquer";
+
+    /// <summary>White enamel gone grey, for a fridge. Letter it with the ink classes, light text does not read on it.</summary>
+    public const string Enamel = "DeviceEnamel";
+
+    /// <summary>A polished rim around a window in a body.</summary>
+    public const string Chrome = "DeviceChrome";
+
+    /// <summary>A button that is a typed title card behind glass.</summary>
+    public const string TitleStrip = "DeviceTitleStrip";
+
+    /// <summary>A button that is a thing standing on a shelf.</summary>
+    public const string ShelfItem = "DeviceShelfItem";
+
+    /// <summary>A paper tag on the edge of a shelf.</summary>
+    public const string Tag = "DeviceTag";
+
+    /// <summary>Holes over a loudspeaker.</summary>
+    public const string Grille = "DeviceGrille";
+
+    /// <summary>The side rail of an equipment rack.</summary>
+    public const string RackRail = "DeviceRackRail";
+
+    /// <summary>A bare circuit board.</summary>
+    public const string Board = "DeviceBoard";
+
+    /// <summary>The edge connector of a circuit board.</summary>
+    public const string Contacts = "DeviceContacts";
+
     /// <summary>A cardboard folder with paper in it.</summary>
     public const string Folder = "DeviceFolder";
 
