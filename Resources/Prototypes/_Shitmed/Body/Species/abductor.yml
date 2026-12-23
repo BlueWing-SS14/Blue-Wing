@@ -38,6 +38,7 @@
   id: MobAbductor
   name: Urist McAlien
   components:
+  - type: BreathingImmunity # Inky
   - type: Absorbable
   - type: WraithAbsorbable
   - type: Bloodstream

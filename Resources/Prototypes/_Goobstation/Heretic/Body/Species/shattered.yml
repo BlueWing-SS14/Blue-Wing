@@ -40,6 +40,7 @@
   - MobNightVision
   id: MobShattered
   components:
+  - type: BreathingImmunity # Inky
   - type: FootprintOwner
   - type: StunVisuals
   - type: FireVisuals
