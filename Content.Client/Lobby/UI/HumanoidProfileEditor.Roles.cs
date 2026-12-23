@@ -305,7 +305,11 @@ public sealed partial class HumanoidProfileEditor
             ("humanoid-profile-editor-antag-preference-no-button", 1)
         };
 
-        AntagList.AddChild(new Label { Text = Loc.GetString("humanoid-profile-editor-antag-roll-before-jobs") }); // Trauma
+        // <Trauma>
+        var rollNote = new RichTextLabel { MaxWidth = 700, HorizontalAlignment = HAlignment.Left }; // BW: wraps
+        rollNote.SetMessage(Loc.GetString("humanoid-profile-editor-antag-roll-before-jobs"));
+        AntagList.AddChild(rollNote);
+        // </Trauma>
 
         foreach (var antag in _prototypeManager.EnumeratePrototypes<AntagPrototype>().OrderBy(a => Loc.GetString(a.Name)))
         {
