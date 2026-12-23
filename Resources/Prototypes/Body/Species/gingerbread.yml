@@ -39,6 +39,7 @@
   id: MobGingerbread
   name: Urist McCookie
   components:
+  - type: BreathingImmunity # Inky
   - type: Butcherable
     spawned:
     - id: FoodBakedCookie

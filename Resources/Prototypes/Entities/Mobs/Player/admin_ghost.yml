@@ -110,6 +110,7 @@
   - type: BypassInteractionChecks
   - type: ExplosionResistance
     damageCoefficient: 0
+  - type: Targeting # Inky
   - type: GluedImmune
   - type: LubedImmune
   - type: ShowNewPlayerIcon

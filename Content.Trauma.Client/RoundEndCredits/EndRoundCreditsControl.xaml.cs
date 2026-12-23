@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Client.GameTicking;
+using Content.Client.Resources; // BW
 using Content.Shared.GameTicking;
 using Content.Shared.Roles;
 using Robust.Client.ResourceManagement;
@@ -15,10 +16,15 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
     private ClientGameTicker _ticker;
 
     private static readonly ResPath Logo = new("/Textures/Logo/logo.png");
-    private static readonly ResPath Pixellari = new("/Fonts/_Trauma/Pixellari.ttf");
-    private static readonly ResPath GrandPixel = new("/Fonts/_Trauma/Grand9K_Pixel.ttf");
+    // BW start: upstream credits fonts have no cyrillic
+    private static readonly ResPath[] CreditsFonts =
+    [
+        new("/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"),
+        new("/Fonts/NotoSans/NotoSans-Regular.ttf"),
+    ];
+    // BW end
 
-    private const int SmallFontSize = 10;
+    private const int SmallFontSize = 12; // BW: 10 -> 12, pixellari is blurry at 10
     private const int NormalFontSize = 16;
     private const int BigFontSize = 24;
     private const int HeaderFontSize = 42;
@@ -40,9 +46,9 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
             break;
         }
 
-        var headerFont = new VectorFont(cache.GetResource<FontResource>(Pixellari), HeaderFontSize);
-        var bigFont = new VectorFont(cache.GetResource<FontResource>(Pixellari), BigFontSize);
-        var playerNameFont = new VectorFont(cache.GetResource<FontResource>(GrandPixel), SmallFontSize);
+        var headerFont = cache.GetFont(CreditsFonts, HeaderFontSize); // BW
+        var bigFont = cache.GetFont(CreditsFonts, BigFontSize); // BW
+        var playerNameFont = cache.GetFont(CreditsFonts, SmallFontSize); // BW
 
         var texture = cache.GetResource<TextureResource>(Logo);
 
@@ -117,12 +123,12 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
 
     public void AddKojimaBox(IResourceCache cache)
     {
-        var normalFont = new VectorFont(cache.GetResource<FontResource>(Pixellari), NormalFontSize);
-        var bigFont = new VectorFont(cache.GetResource<FontResource>(Pixellari), BigFontSize);
+        var normalFont = cache.GetFont(CreditsFonts, NormalFontSize); // BW
+        var bigFont = cache.GetFont(CreditsFonts, BigFontSize); // BW
         MainCreditVBox.AddChild(MakeKojimaBox(normalFont, bigFont));
     }
 
-    private BoxContainer MakePlayerInfoBox(RoundEndMessageEvent.RoundEndPlayerInfo playerInfo, VectorFont font, Color color, bool fullInfo = false, bool addSprite = true)
+    private BoxContainer MakePlayerInfoBox(RoundEndMessageEvent.RoundEndPlayerInfo playerInfo, Font font, Color color, bool fullInfo = false, bool addSprite = true)
     {
         var box = new BoxContainer
         {
@@ -161,7 +167,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return box;
     }
 
-    private BoxContainer MakeDepartmentContainer(DepartmentPrototype department, VectorFont fontHeader, VectorFont smallFont, RoundEndMessageEvent.RoundEndPlayerInfo[] players, bool debug)
+    private BoxContainer MakeDepartmentContainer(DepartmentPrototype department, Font fontHeader, Font smallFont, RoundEndMessageEvent.RoundEndPlayerInfo[] players, bool debug)
     {
         var text = new Label
         {
@@ -207,7 +213,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return boxV;
     }
 
-    private BoxContainer? MakeAntagBox(RoundEndMessageEvent.RoundEndPlayerInfo[] players, VectorFont smallfont, VectorFont headerFont, AntagPrototype antag, IResourceCache cache)
+    private BoxContainer? MakeAntagBox(RoundEndMessageEvent.RoundEndPlayerInfo[] players, Font smallfont, Font headerFont, AntagPrototype antag, IResourceCache cache)
     {
         var boxH = new GridContainer
         {
@@ -265,7 +271,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return playersInSection ? boxV : null;
     }
 
-    private BoxContainer MakeKojimaBox(VectorFont directorFont, VectorFont kojimaFont)
+    private BoxContainer MakeKojimaBox(Font directorFont, Font kojimaFont)
     {
         var vBox = new BoxContainer
         {
@@ -291,7 +297,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return vBox;
     }
 
-    private BoxContainer MakeFamousLastWordsBox(VectorFont font)
+    private BoxContainer MakeFamousLastWordsBox(Font font)
     {
         var box = new BoxContainer
         {
@@ -308,7 +314,7 @@ public sealed partial class EndRoundCreditsControl : ScrollContainer
         return box;
     }
 
-    private BoxContainer MakeLastWordsBox(VectorFont font, RoundEndMessageEvent.RoundEndPlayerInfo[] players)
+    private BoxContainer MakeLastWordsBox(Font font, RoundEndMessageEvent.RoundEndPlayerInfo[] players)
     {
         var box = new BoxContainer
         {
