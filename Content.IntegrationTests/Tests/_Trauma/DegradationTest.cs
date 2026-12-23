@@ -26,6 +26,9 @@ namespace Content.IntegrationTests.Tests._Trauma;
 #pragma warning disable RA0002 // the chance and charges are random otherwise
 public sealed class DegradationTest : InteractionTest
 {
+    private static readonly EntProtoId Turbulence = "DegradationTurbulence";
+    private static readonly ProtoId<EntityTablePrototype> EventsTable = "DegradationEventsTable";
+
     private const string StationId = "DegradationTestStation";
 
     protected override string PlayerPrototype => "MobHuman"; // has to count as crew
@@ -131,7 +134,7 @@ public sealed class DegradationTest : InteractionTest
 
         await Server.WaitPost(() =>
         {
-            _ticker.StartGameRule("DegradationTurbulence", out var rule);
+            _ticker.StartGameRule(Turbulence, out var rule);
             Assert.That(rule, Is.Not.Null);
             // the first start only begins the delay after the announcement
             _ticker.StartGameRule(rule!.Value);
@@ -153,7 +156,7 @@ public sealed class DegradationTest : InteractionTest
     {
         await SetupStation();
         var ids = new List<EntProtoId>();
-        await Server.WaitPost(() => ids.AddRange(_table.GetSpawns(_proto.Index<EntityTablePrototype>("DegradationEventsTable").Table)));
+        await Server.WaitPost(() => ids.AddRange(_table.GetSpawns(_proto.Index<EntityTablePrototype>(EventsTable).Table)));
         Assert.That(ids, Has.Count.EqualTo(7));
 
         foreach (var id in ids)
