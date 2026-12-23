@@ -119,20 +119,10 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             AlertsContainer.RemoveAllChildren();
 
         if (state.Unrevivable == true)
-            AlertsContainer.AddChild(new RichTextLabel
-            {
-                Text = Loc.GetString("health-analyzer-window-entity-unrevivable-text"),
-                Margin = new Thickness(0, 4),
-                MaxWidth = 300
-            });
+            AlertsContainer.AddChild(CreateReadout(Loc.GetString("health-analyzer-window-entity-unrevivable-text"))); // BW
 
         if (state.Bleeding.Count > 0)
-            AlertsContainer.AddChild(new RichTextLabel
-            {
-                Text = Loc.GetString("health-analyzer-window-entity-bleeding-text"),
-                Margin = new Thickness(0, 4),
-                MaxWidth = 300
-            });
+            AlertsContainer.AddChild(CreateReadout(Loc.GetString("health-analyzer-window-entity-bleeding-text"))); // BW
 
         // Damage Groups
 

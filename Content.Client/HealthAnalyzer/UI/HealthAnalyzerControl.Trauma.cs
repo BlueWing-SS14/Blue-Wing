@@ -134,6 +134,7 @@ public sealed partial class HealthAnalyzerControl
             SpriteView.SetEntity(SetupIcon(state.Body, state.Bleeding));
 
         PartView.Visible = SpriteView.Visible;
+        PopulatePulse(target, humanoid); // BW
 
         var bloodLevelLow = !float.IsNaN(state.BloodLevel) &&
                             _entityManager.TryGetComponent<BloodstreamComponent>(target, out var bloodstream) &&
@@ -227,11 +228,7 @@ public sealed partial class HealthAnalyzerControl
             });
 
         if (bloodLevelLow)
-            ConditionsListContainer.AddChild(new RichTextLabel
-            {
-                Text = Loc.GetString("condition-body-low-blood", ("entity", identity)),
-                Margin = new Thickness(0, 4),
-            });
+            ConditionsListContainer.AddChild(CreateReadout(Loc.GetString("condition-body-low-blood", ("entity", identity)))); // BW
 
         foreach (var bleeding in state.Bleeding)
         {

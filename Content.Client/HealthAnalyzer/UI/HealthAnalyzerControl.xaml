@@ -48,9 +48,18 @@
                     </BoxContainer>
                     <TextureRect Name="NoDataTex" Access="Public" SetSize="96 96" Visible="false" Stretch="KeepAspectCentered" TexturePath="/Textures/Interface/Misc/health_analyzer_out_of_range.png"/>
                     <BoxContainer Margin="5 0 0 0" Orientation="Vertical" VerticalAlignment="Top">
-                        <RichTextLabel Name="NameLabel" SetWidth="150" />
+                        <RichTextLabel Name="NameLabel" SetWidth="150" HorizontalAlignment="Left" /> <!-- BW: the pulse below is wider -->
                         <Label Name="SpeciesLabel" VerticalAlignment="Top" StyleClasses="LabelSubText" />
                         <Label Name="PartNameLabel" VerticalAlignment="Bottom" StyleClasses="LabelSubText"/> <!-- Shitmed -->
+                        <!-- BW start: heart monitor -->
+                        <BoxContainer Name="PulseView" Visible="False" Orientation="Horizontal" SeparationOverride="8" Margin="0 4 0 0">
+                            <AnimatedTextureRect Name="PulseTexture" SetSize="48 48" MouseFilter="Ignore"/>
+                            <BoxContainer Orientation="Vertical" VerticalAlignment="Center">
+                                <Label Text="{Loc 'health-analyzer-window-entity-bpm-text'}" StyleClasses="DeviceMarking"/>
+                                <Label Name="BpmLabel" StyleClasses="DeviceReadoutGreenBig"/>
+                            </BoxContainer>
+                        </BoxContainer>
+                        <!-- BW end -->
                     </BoxContainer>
                     <Label Margin="0 0 5 0" HorizontalExpand="True" HorizontalAlignment="Right" VerticalExpand="True"
                        VerticalAlignment="Top" Name="ScanModeLabel"
@@ -71,10 +80,6 @@
                     <Label Name="DamageLabelHeadingVital" StyleClasses="DeviceMarking" Text="{Loc 'health-analyzer-window-entity-damage-vital-text'}"/>
                     <Label Name="DamageLabelVital" StyleClasses="DeviceReadout" />
                     <!-- </Goob> -->
-                    <!-- inkymed -->
-                    <Label Text="{Loc 'health-analyzer-window-entity-bpm-text'}" />
-                    <Label Name="BpmLabel"/>
-                    <!-- /inkymed -->
                 </GridContainer>
             </BoxContainer>
 

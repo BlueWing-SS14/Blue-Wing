@@ -96,40 +96,9 @@ public sealed partial class DefibrillatorHeartSystem : EntitySystem
 
     private void SetMonitorState(Entity<ManualDefibrillatorComponent> ent, float bpm)
     {
-        var pulse = GetPulseState(bpm);
+        var pulse = HeartRateSystem.GetPulseState(bpm);
         ent.Comp.PulseState = pulse;
         _manualDefibrillator.UpdateUi(ent);
-    }
-
-    private static ProtoId<PulseStatePrototype> GetPulseState(float bpm)
-    {
-        return bpm switch
-        {
-            <= 0f => "Pulse0",
-            <= 20f => "Pulse20",
-            <= 30f => "Pulse30",
-            <= 40f => "Pulse40",
-            <= 50f => "Pulse50",
-            <= 60f => "Pulse60",
-            <= 70f => "Pulse70",
-            <= 80f => "Pulse80",
-            <= 100f => "Pulse100",
-            <= 120f => "Pulse120",
-            <= 140f => "Pulse140",
-            <= 160f => "Pulse160",
-            <= 180f => "Pulse180",
-            <= 200f => "Pulse200",
-            <= 220f => "Pulse220",
-            <= 240f => "Pulse240",
-            <= 260f => "Pulse260",
-            <= 280f => "Pulse280",
-            <= 300f => "Pulse300",
-            <= 360f => "Pulse360",
-            <= 400f => "Pulse400",
-            <= 450f => "Pulse450",
-            <= 999f => "Pulse450",
-            _ => "Pulse3000", // todo inkymed
-        };
     }
 
     private void OnFibbed(EntityUid target, BodyComponent body, ref TargetDefibrillatedEvent args)
