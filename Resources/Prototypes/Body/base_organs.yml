@@ -133,6 +133,7 @@
     markingData:
       layers:
       - LArm
+      - LHand # Inky
 
 - type: entity
   parent:
@@ -164,6 +165,7 @@
     markingData:
       layers:
       - RArm
+      - RHand # Inky
 
 - type: entity
   parent:
@@ -245,6 +247,7 @@
     markingData:
       layers:
       - LLeg
+      - LFoot # Inky
 
 - type: entity
   parent:
@@ -276,6 +279,7 @@
     markingData:
       layers:
       - RLeg
+      - RFoot # Inky
 
 - type: entity
   parent:

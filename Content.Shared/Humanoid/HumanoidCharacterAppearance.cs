@@ -197,6 +197,20 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
 
                 var actualMarkings = appearance.Markings.GetValueOrDefault(organ)?.ShallowClone() ?? new();
 
+                // BW start: markings saved on organs the species no longer has (hands, feet) go to the organ with their layer
+                foreach (var (oldOrgan, oldMarkings) in appearance.Markings)
+                {
+                    if (organs.ContainsKey(oldOrgan))
+                        continue;
+
+                    foreach (var (layer, layerMarkings) in oldMarkings)
+                    {
+                        if (organData.Value.Layers.Contains(layer))
+                            actualMarkings.TryAdd(layer, new List<Marking>(layerMarkings));
+                    }
+                }
+                // BW end
+
                 markingManager.EnsureValidColors(actualMarkings);
                 markingManager.EnsureValidGroupAndSex(actualMarkings, organData.Value.Group, sex);
                 markingManager.EnsureValidLayers(actualMarkings, organData.Value.Layers);
