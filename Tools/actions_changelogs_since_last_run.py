@@ -229,13 +229,13 @@ def truncate_to_limit(text: str, limit: int) -> str:
     return text[: limit - len(TRUNCATION_SUFFIX)].rstrip() + TRUNCATION_SUFFIX
 
 
-def create_change_line(emoji: str, message: str, url: str | None) -> str:
+def create_change_line(emoji: str, message: str, url: str | None, heading: str = "") -> str:  # Blue Wing - heading
     if url is None:
-        prefix = f"{emoji} - "
+        prefix = f"{heading}{emoji} - "
         suffix = "\n"
     else:
         pr_number = urllib.parse.urlparse(url).path.rstrip("/").split("/")[-1]
-        prefix = f"{emoji} - "
+        prefix = f"{heading}{emoji} - "
         suffix = f" ([#{pr_number}]({url}))\n"
 
     available_message_length = DISCORD_SPLIT_LIMIT - len(prefix) - len(suffix)
@@ -259,7 +259,8 @@ def changelog_entries_to_message_lines(entries: Iterable[ChangelogEntry]) -> lis
             if url and not url.strip():
                 url = None
 
-            for change in entry["changes"]:
+            section = None  # Blue Wing
+            for i, change in enumerate(entry["changes"]):
                 emoji = TYPES_TO_EMOJI.get(change["type"], "❓")
                 message = change["message"]
 
@@ -267,7 +268,15 @@ def changelog_entries_to_message_lines(entries: Iterable[ChangelogEntry]) -> lis
                 if EXPERIMENTAL_LABEL in labels:
                     emoji = f"{emoji}{EXPERIMENTAL_EMOJI}"
 
-                message_lines.append(create_change_line(emoji, message, url))
+                # <Blue Wing> - section headings, one link per PR
+                heading = ""
+                if change.get("section") != section:
+                    section = change.get("section")
+                    heading = f"### {section}\n" if section else "\n"
+
+                link = url if i == len(entry["changes"]) - 1 else None
+                message_lines.append(create_change_line(emoji, message, link, heading))
+                # </Blue Wing>
 
     return message_lines
 
