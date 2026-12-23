@@ -26,8 +26,8 @@ DISCORD_SPLIT_LIMIT = 2000
 DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL")
 TRUNCATION_SUFFIX = " [...]"
 
-# Blue Wing - if set, compare against this local file instead of the last publish run
-OLD_CHANGELOG_FILE = os.environ.get("OLD_CHANGELOG_FILE")
+# Blue Wing - role to ping in the first message
+DISCORD_ROLE_ID = os.environ.get("DISCORD_ROLE_ID")
 
 CHANGELOG_FILE = "Resources/Changelog/BlueWingChangelog.yml"  # Blue Wing
 
@@ -48,8 +48,6 @@ def main():
         # to debug this script locally, you can use
         # a separate local file as the old changelog
         last_changelog_stream = DEBUG_CHANGELOG_FILE_OLD.read_text(encoding="utf-8-sig")
-    elif OLD_CHANGELOG_FILE:  # Blue Wing
-        last_changelog_stream = Path(OLD_CHANGELOG_FILE).read_text(encoding="utf-8-sig")
     else:
         # when running this normally in a GitHub actions workflow,
         # it will get the old changelog from the GitHub API
@@ -61,6 +59,15 @@ def main():
 
     diff = diff_changelog(last_changelog, cur_changelog)
     message_lines = changelog_entries_to_message_lines(diff)
+
+    # <Blue Wing>
+    if not message_lines:
+        print("No new changelog entries, skipping discord send")
+        return
+
+    if DISCORD_ROLE_ID:
+        message_lines.insert(0, f"<@&{DISCORD_ROLE_ID}>\n")
+    # </Blue Wing>
 
     if DEBUG:
         dump_debug_markdown(message_lines)
@@ -76,7 +83,7 @@ def get_most_recent_workflow(
     # <Trauma> - sort it to fix dogshit github api change
     past_runs = list(get_past_runs(sess, workflow_run))
     past_runs.sort(key=lambda r: r["created_at"], reverse=True)
-    return past_runs[0]
+    return past_runs[0] if past_runs else None  # Blue Wing - no runs yet
     # </Trauma>
 
 
@@ -110,6 +117,10 @@ def get_past_runs(sess: requests.Session, current_run: Any) -> Iterable[Any]:
             if run["id"] == current_run["id"] or run["status"] != "completed" or run["created_at"] >= now:
                 continue
 
+            # Blue Wing - failed runs didn't send everything, runs from other branches have a different changelog
+            if run["conclusion"] != "success" or run["head_branch"] != current_run["head_branch"]:
+                continue
+
             yield run
 
         next_url = resp.links.get("next", {}).get("url")
@@ -131,13 +142,33 @@ def get_last_changelog() -> str:
     session.headers["X-GitHub-Api-Version"] = "2022-11-28"
 
     most_recent = get_most_recent_workflow(session, github_repository, github_run)
-    last_sha = most_recent["head_commit"]["id"]
-    print(f"Last successful publish job was {most_recent['id']}: {last_sha}")
+    # <Blue Wing>
+    if most_recent is None:
+        last_sha = get_workflow_added_sha(session, github_repository, github_run)
+        print(f"No successful publish jobs yet, using the commit that added the workflow: {last_sha}")
+    else:
+        last_sha = most_recent["head_commit"]["id"]
+        print(f"Last successful publish job was {most_recent['id']}: {last_sha}")
+    # </Blue Wing>
     last_changelog_stream = get_last_changelog_by_sha(
         session, last_sha, github_repository
     )
 
     return last_changelog_stream
+
+
+# Blue Wing
+def get_workflow_added_sha(
+    sess: requests.Session, github_repository: str, github_run: str
+) -> str:
+    """
+    Get the oldest commit that touched the current workflow, everything before it was already sent.
+    """
+    run = get_current_run(sess, github_repository, github_run)
+    params = {"path": run["path"].split("@")[0], "sha": run["head_sha"], "per_page": 100}
+    resp = sess.get(f"{GITHUB_API_URL}/repos/{github_repository}/commits", params=params)
+    resp.raise_for_status()
+    return resp.json()[-1]["sha"]
 
 
 def get_last_changelog_by_sha(
@@ -170,19 +201,19 @@ def diff_changelog(
     return (e for e in cur["Entries"] if e["id"] not in old_entry_ids)
 
 
-def get_discord_body(content: str):
+def get_discord_body(content: str, ping: bool = False):
     return {
         "content": content,
-        # Do not allow any mentions.
-        "allowed_mentions": {"parse": []},
+        # Do not allow any mentions. Blue Wing - except the updates role
+        "allowed_mentions": {"parse": [], "roles": [DISCORD_ROLE_ID] if ping and DISCORD_ROLE_ID else []},
         # SUPPRESS_EMBEDS
         "flags": 1 << 2,
     }
 
 
-def send_discord_webhook(lines: list[str]):
+def send_discord_webhook(lines: list[str], ping: bool = False):
     content = "".join(lines)
-    body = get_discord_body(content)
+    body = get_discord_body(content, ping)
 
     response = requests.post(DISCORD_WEBHOOK_URL, json=body)
     response.raise_for_status()
@@ -198,13 +229,13 @@ def truncate_to_limit(text: str, limit: int) -> str:
     return text[: limit - len(TRUNCATION_SUFFIX)].rstrip() + TRUNCATION_SUFFIX
 
 
-def create_change_line(emoji: str, message: str, url: str | None) -> str:
+def create_change_line(emoji: str, message: str, url: str | None, heading: str = "") -> str:  # Blue Wing - heading
     if url is None:
-        prefix = f"{emoji} - "
+        prefix = f"{heading}{emoji} - "
         suffix = "\n"
     else:
         pr_number = urllib.parse.urlparse(url).path.rstrip("/").split("/")[-1]
-        prefix = f"{emoji} - "
+        prefix = f"{heading}{emoji} - "
         suffix = f" ([#{pr_number}]({url}))\n"
 
     available_message_length = DISCORD_SPLIT_LIMIT - len(prefix) - len(suffix)
@@ -228,7 +259,8 @@ def changelog_entries_to_message_lines(entries: Iterable[ChangelogEntry]) -> lis
             if url and not url.strip():
                 url = None
 
-            for change in entry["changes"]:
+            section = None  # Blue Wing
+            for i, change in enumerate(entry["changes"]):
                 emoji = TYPES_TO_EMOJI.get(change["type"], "❓")
                 message = change["message"]
 
@@ -236,7 +268,15 @@ def changelog_entries_to_message_lines(entries: Iterable[ChangelogEntry]) -> lis
                 if EXPERIMENTAL_LABEL in labels:
                     emoji = f"{emoji}{EXPERIMENTAL_EMOJI}"
 
-                message_lines.append(create_change_line(emoji, message, url))
+                # <Blue Wing> - section headings, one link per PR
+                heading = ""
+                if change.get("section") != section:
+                    section = change.get("section")
+                    heading = f"### {section}\n" if section else "\n"
+
+                link = url if i == len(entry["changes"]) - 1 else None
+                message_lines.append(create_change_line(emoji, message, link, heading))
+                # </Blue Wing>
 
     return message_lines
 
@@ -301,13 +341,10 @@ def send_message_lines(message_lines: list[str]):
     """Join a list of message lines into chunks that are each below Discord's message length limit, and send them."""
     chunks = split_message_lines(message_lines)
 
-    for chunk_lines in chunks[:-1]:
-        print("Split changelog and sending to discord")
-        send_discord_webhook(chunk_lines)
-
-    if chunks:
-        print("Sending final changelog to discord")
-        send_discord_webhook(chunks[-1])
+    # Blue Wing - only the first message pings
+    for i, chunk_lines in enumerate(chunks):
+        print(f"Sending changelog to discord ({i + 1}/{len(chunks)})")
+        send_discord_webhook(chunk_lines, ping=i == 0)
 
 
 if __name__ == "__main__":

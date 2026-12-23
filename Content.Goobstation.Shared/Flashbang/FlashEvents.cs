@@ -8,4 +8,7 @@ namespace Content.Goobstation.Shared.Flashbang;
 public record struct GetFlashbangedEvent(float ProtectionRange) : IInventoryRelayEvent
 {
     public SlotFlags TargetSlots => SlotFlags.EARS | SlotFlags.HEAD;
+
+    // inky - concussions
+    public float ConcussionDamage;
 }

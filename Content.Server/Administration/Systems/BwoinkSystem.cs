@@ -17,6 +17,7 @@ using Content.Server.GameTicking;
 using Content.Server.Players.RateLimiting;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Content.Shared.Chat;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Players.RateLimiting;
@@ -681,15 +682,19 @@ namespace Content.Server.Administration.Systems
             // </Trauma>
         {
             var senderAHelpAdmin = senderAdmin?.HasFlag(AdminFlags.Adminhelp) ?? false;
+            // RW start
+            var allowedEmojiChannels = ChatEmoji.ParseAllowedChannels(_config.GetCVar(CCVars.ChatEmojiAllowedChannels));
+            var filteredText = ChatEmoji.ApplyPolicy(input.Text, ChatChannel.Admin, allowedEmojiChannels);
+            // RW end
             string messageText;
 
             if (forAdmin)
             {
-                messageText = await GenerateNameLinks(input.Text);
+                messageText = await GenerateNameLinks(filteredText); // RW
             }
             else
             {
-                messageText = FormattedMessage.EscapeText(input.Text);
+                messageText = FormattedMessage.EscapeText(filteredText); // RW
             }
 
             var adminPrefix = "";

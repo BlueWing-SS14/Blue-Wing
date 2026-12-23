@@ -26,6 +26,11 @@
     <ProjectReference Include="../Content.Medical.Client/Content.Medical.Client.csproj" />
     <ProjectReference Include="../Content.Medical.Server/Content.Medical.Server.csproj" />
     <!-- /Trauma -->
+    <!-- Inky -->
+    <ProjectReference Include="..\Content.Inky.Client\Content.Inky.Client.csproj" />
+    <ProjectReference Include="..\Content.Inky.Server\Content.Inky.Server.csproj" />
+    <ProjectReference Include="..\Content.Inky.Shared\Content.Inky.Shared.csproj" />
+    <!-- Inky -->
     <ProjectReference Include="..\Content.Client\Content.Client.csproj" />
     <ProjectReference Include="..\Content.Server\Content.Server.csproj" />
     <ProjectReference Include="..\Content.Shared\Content.Shared.csproj" />

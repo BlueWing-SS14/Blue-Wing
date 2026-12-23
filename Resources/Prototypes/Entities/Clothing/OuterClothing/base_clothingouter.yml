@@ -175,8 +175,6 @@
     - ArmRight
     - LegLeft
     - LegRight
-    - FootLeft
-    - FootRight
   - type: CosmicTransmutable
     transmuteTo: ClothingOuterHardsuitCosmicCult
   # </Trauma>
@@ -219,9 +217,7 @@
     coverage: # Shitmed
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
     traumaDeductions: # having a suit on saves your limbs

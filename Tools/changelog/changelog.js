@@ -44,6 +44,7 @@ const HeaderRegex = /^\s*(?::cl:|🆑) *([\p{L}0-9_\-() ,.]+)?\s+(.+)/imsu; // :
 const LineRegex = /\r?\n/;
 const CategoryRegex = /^([a-zA-Z]+)\s*:/;
 const EntryRegex = /^ *[*-]? *(add|remove|tweak|fix):\s*([^\n\r]+)\s*$/im; // * or - followed by change type [0] and change message [1]
+const SectionRegex = /^#{1,6}\s+(.+?)\s*$/; // Blue Wing - "### Name" groups the entries below it, shown in discord
 const CommentRegex = /<!--.*?-->/gs; // HTML comments
 
 // Main function
@@ -135,6 +136,7 @@ async function main() {
 function getChanges(body) {
     const entries = {};
     let category = MainCategory;
+    let section = null; // Blue Wing
     let empty = true;
 
     for (const line of body.split(LineRegex)) {
@@ -154,6 +156,14 @@ function getChanges(body) {
     		continue;
     	}
 
+    	// <Blue Wing>
+    	const matchedSection = SectionRegex.exec(line);
+    	if (matchedSection !== null) {
+    		section = matchedSection[1];
+    		continue;
+    	}
+    	// </Blue Wing>
+
     	const match = EntryRegex.exec(line);
     	if (match === null) {
     		console.log("Invalid line in changelog:", line);
@@ -161,7 +171,7 @@ function getChanges(body) {
     	}
 
         (entries[category] ??= [])
-        	.push({ type: match[1].toLowerCase(), message: match[2].trim() });
+        	.push({ type: match[1].toLowerCase(), message: match[2].trim(), ...(section && { section }) }); // Blue Wing - section
         empty = false;
     }
 

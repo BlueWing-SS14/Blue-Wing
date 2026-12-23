@@ -1,0 +1,25 @@
+- type: weightedRandomEntity
+  id: PostManifestMassacreWeapons
+  weights:
+    WeaponRifleAk: 1
+    WeaponRifleM90: 1
+    WeaponRifleLecter: 1
+    WeaponSubMachineGunC20r: 1
+    WeaponSubMachineGunDrozd: 1
+    WeaponSubMachineGunWt550: 1
+    WeaponShotgunBulldog: 1
+    WeaponShotgunEnforcer: 1
+    WeaponShotgunDoubleBarreled: 1
+    WeaponShotgunKammerer: 1
+    WeaponShotgunSawn: 1
+    WeaponRevolverDeckard: 1
+    WeaponRevolverInspector: 1
+    WeaponRevolverPython: 1
+    WeaponRevolverMateba: 1
+    WeaponLightMachineGunL6: 1
+    WeaponPistolViper: 1
+    WeaponPistolCobra: 1
+    WeaponPistolMk58: 1
+    WeaponPistolN1984: 1
+    WeaponSniperMosin: 1
+    WeaponSniperHristov: 1

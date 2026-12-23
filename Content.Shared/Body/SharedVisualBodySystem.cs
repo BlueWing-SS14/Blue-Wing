@@ -91,8 +91,14 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
     // Trauma - made public
     public virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement)
     {
+        SetOrganMarkings(ent, markings, displacement, ent.Comp.HideableLayers);
+    }
+
+    protected virtual void SetOrganMarkings(Entity<VisualOrganMarkingsComponent> ent, Dictionary<HumanoidVisualLayers, List<Marking>> markings, Dictionary<HumanoidVisualLayers, DisplacementData> displacement, HashSet<Enum> hideability)
+    {
         ent.Comp.Markings = markings;
         ent.Comp.MarkingsDisplacement = displacement.ShallowClone();
+        ent.Comp.HideableLayers = hideability;
         Dirty(ent);
     }
 
@@ -101,10 +107,13 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!TryComp<VisualOrganComponent>(args.Args.Organ, out var other))
             return;
 
-        if (!other.Layer.Equals(ent.Comp.Layer))
-            return;
+        // inkymed edit
+        if (other.Layer.Equals(ent.Comp.Layer))
+            SetOrganAppearance(ent, other.Data, other.Displacement);
 
-        SetOrganAppearance(ent, other.Data, other.Displacement);
+        if (other.SecondData != null && other.SecondLayer != null && other.SecondLayer.Equals(ent.Comp.SecondLayer))
+            SetOrganSecondAppearance(ent, other.SecondData);
+        // /inkymed edit
     }
 
     private void OnMarkingsOrganCopyAppearance(Entity<VisualOrganMarkingsComponent> ent, ref BodyRelayedEvent<OrganCopyAppearanceEvent> args)
@@ -115,7 +124,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.MarkingData.Layers.SetEquals(ent.Comp.MarkingData.Layers))
             return;
 
-        SetOrganMarkings(ent, other.Markings, other.MarkingsDisplacement);
+        SetOrganMarkings(ent, other.Markings, other.MarkingsDisplacement, other.HideableLayers);
     }
 
     private void OnVisualOrganApplyProfile(Entity<VisualOrganComponent> ent, ref BodyRelayedEvent<ApplyOrganProfileDataEvent> args)
@@ -137,10 +146,23 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         else
             SetOrganColor(ent, ent.Comp.Profile.SkinColor);
 
+        // inkymed
+        if (ent.Comp.SecondLayer != null)
+            SetOrganSecondColor(ent, ent.Comp.Profile.SkinColor);
+        // /inkymed
+
         if (ent.Comp.SexStateOverrides is { } overrides && overrides.TryGetValue(data.Sex, out var state))
         {
             ent.Comp.Data.State = state;
             SetOrganAppearance(ent, ent.Comp.Data, ent.Comp.Displacement);
+
+            // inkymed
+            if (ent.Comp.SecondLayer != null && ent.Comp.SecondData != null)
+            {
+                ent.Comp.SecondData.State = state;
+                SetOrganSecondAppearance(ent, ent.Comp.SecondData);
+            }
+            // /inkymed
         }
     }
 

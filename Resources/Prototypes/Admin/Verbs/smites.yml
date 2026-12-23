@@ -696,8 +696,8 @@
   effects:
   - !type:RemoveOrgans
     categories:
-    - HandLeft
-    - HandRight
+    - ArmLeft # Inky - hands are part of the arms
+    - ArmRight # Inky
   - !type:PopupMessage
     messages: [ admin-smite-remove-hands-self ]
     type: Local
@@ -721,8 +721,8 @@
   effects:
   - !type:RemoveOrgans
     categories:
-    - HandLeft
-    - HandRight
+    - ArmLeft # Inky - hands are part of the arms
+    - ArmRight # Inky
     maxCount: 1
   - !type:PopupMessage
     messages: [ admin-smite-remove-hands-self ]

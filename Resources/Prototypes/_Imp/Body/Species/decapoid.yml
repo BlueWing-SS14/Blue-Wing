@@ -110,12 +110,8 @@
       Head: OrganDecapoidHead
       ArmRight: OrganDecapoidArmRight
       ArmLeft: OrganDecapoidArmLeft
-      HandRight: OrganDecapoidHandRight
-      HandLeft: OrganDecapoidHandLeft
       LegRight: OrganDecapoidLegRight
       LegLeft: OrganDecapoidLegLeft
-      FootRight: OrganDecapoidFootRight
-      FootLeft: OrganDecapoidFootLeft
       Lungs: OrganDecapoidLungs
       Stomach: OrganDecapoidStomach
       Brain: OrganDecapoidBrain
@@ -237,6 +233,10 @@
   - type: VisualOrgan
     data:
       sprite: _Impstation/Mobs/Species/Decapoid/parts.rsi
+    # <Inky>
+    secondData:
+      sprite: _Impstation/Mobs/Species/Decapoid/parts.rsi
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       group: Decapoid
@@ -345,6 +345,13 @@
 - type: entity
   id: OrganDecapoidHeart
   parent: [OrganBaseHeart, OrganDecapoid]
+  # <Inky>
+  components:
+  - type: Heart
+    normalRate: 125
+    criticalRate: 310
+    fibrillationCaps: 70,250
+  # </Inky>
 
 - type: entity
   id: OrganDecapoidLiver

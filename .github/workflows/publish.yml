@@ -69,7 +69,7 @@ jobs:
       env:
         PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
 
-    # Blue Wing - discord changelog is sent by changelog.yml when a PR is merged
+    # Blue Wing - discord changelog is sent daily by changelog-discord.yml
 
     - name: Publish changelog (RSS)
       continue-on-error: true

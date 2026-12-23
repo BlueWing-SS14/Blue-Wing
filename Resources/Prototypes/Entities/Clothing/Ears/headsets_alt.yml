@@ -10,6 +10,10 @@
   - type: Clothing
     equippedPrefix: alt
   - type: FlashSoundSuppression # Goobstation
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.4
+  # </Inky>
 
 - type: entity
   parent: [ClothingHeadsetAltLoudspeaker, BaseCommandContraband] # Goobstation

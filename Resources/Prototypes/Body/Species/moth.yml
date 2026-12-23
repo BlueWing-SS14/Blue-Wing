@@ -120,12 +120,8 @@
       Wings: OrganMothWings # Trauma
       ArmLeft: OrganMothArmLeft
       ArmRight: OrganMothArmRight
-      HandRight: OrganMothHandRight
-      HandLeft: OrganMothHandLeft
       LegLeft: OrganMothLegLeft
       LegRight: OrganMothLegRight
-      FootLeft: OrganMothFootLeft
-      FootRight: OrganMothFootRight
       Brain: OrganMothBrain
       Eyes: OrganMothEyes
       Tongue: OrganMothTongue
@@ -235,6 +231,10 @@
   components:
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: Mobs/Species/Moth/parts.rsi
+    secondData:
+      # </Inky>
       sprite: Mobs/Species/Moth/parts.rsi
   - type: VisualOrganMarkings
     markingData:
@@ -319,6 +319,13 @@
 - type: entity
   parent: [ OrganBaseHeart, OrganMothInternal, OrganAnimalMetabolizer ]
   id: OrganMothHeart
+  # <Inky>
+  components:
+  - type: Heart
+    normalRate: 65
+    criticalRate: 265
+    fibrillationCaps: 35,165
+  # </Inky>
 
 - type: entity
   parent: [ OrganBaseStomach, OrganMothInternal, OrganMothMetabolizer ]

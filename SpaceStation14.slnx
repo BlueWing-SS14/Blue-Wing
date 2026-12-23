@@ -61,6 +61,12 @@
   <Project Path="Content.Medical.Client/Content.Medical.Client.csproj" />
   <Project Path="Content.Medical.Common/Content.Medical.Common.csproj" />
   <!-- </Trauma> -->
+  <!-- <Inky> -->
+  <Project Path="Content.Inky.Client/Content.Inky.Client.csproj" />
+  <Project Path="Content.Inky.Common/Content.Inky.Common.csproj" />
+  <Project Path="Content.Inky.Server/Content.Inky.Server.csproj" />
+  <Project Path="Content.Inky.Shared/Content.Inky.Shared.csproj" />
+  <!-- </Inky> -->
   <Project Path="Content.Tests/Content.Tests.csproj" />
   <Project Path="Content.Tools/Content.Tools.csproj" />
   <Project Path="Content.YAMLLinter/Content.YAMLLinter.csproj" />

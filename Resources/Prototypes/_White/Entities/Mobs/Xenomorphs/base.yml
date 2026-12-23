@@ -11,6 +11,7 @@
   id: BaseMobXenomorph
   abstract: true
   components:
+  - type: BreathingImmunity # Inky
   - type: LanguageHivemind
     language: XenoHivemind
   - type: Xenomorph
@@ -96,6 +97,7 @@
         layer:
         - MobLayer
   - type: Bloodstream
+    requiresHeart: false # Inky
     bloodReferenceSolution:
       reagents:
       - ReagentId: FluorosulfuricAcid

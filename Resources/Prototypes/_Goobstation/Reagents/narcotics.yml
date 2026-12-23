@@ -87,6 +87,26 @@
       - !type:Emote # Now a bunch of emotes
         emote: Scream
         probability: 0.05
+      # <Inky>
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Fentanyl
+          max: 1.99
+        amount: -5.5
+        lowerCap: 33
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Fentanyl
+          min: 2
+        amount: -9
+        lowerCap: 0
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectOpiated
+        type: Add
+        time: 3
+      # </Inky>
 
 - type: reagent
   id: BlindToxin
@@ -160,6 +180,10 @@
       - !type:Emote
         emote: Gasp
         probability: 0.1
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: -3
+      # </Inky>
 
 - type: reagent
   id: MouseBites
@@ -284,6 +308,22 @@
         - !type:ReagentCondition
           reagent: Heroin
           min: 10.5
+      # <Inky>
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Heroin
+          max: 3.99
+        amount: -3.5
+        lowerCap: 44
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Heroin
+          min: 4
+        amount: -7
+        lowerCap: 0
+      # </Inky>
 
 - type: reagent
   id: NitrosylPlasmide

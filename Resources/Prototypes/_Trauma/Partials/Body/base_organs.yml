@@ -129,8 +129,12 @@
   components:
   - type: BodyPart
     symmetry: Left
-    slots:
-    - HandLeft
+  # <Inky>
+  - type: HandOrgan
+    handID: left
+    data:
+      location: Left
+  # </Inky>
 
 - type: entity
   parent: !Clear
@@ -142,8 +146,12 @@
   components:
   - type: BodyPart
     symmetry: Right
-    slots:
-    - HandRight
+  # <Inky>
+  - type: HandOrgan
+    handID: right
+    data:
+      location: Right
+  # </Inky>
 
 - type: entity
   parent: !Clear

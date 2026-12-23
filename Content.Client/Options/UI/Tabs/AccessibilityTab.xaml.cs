@@ -1,4 +1,5 @@
 // <Trauma>
+using Content.Inky.Common.CCVar; // Inky
 using Content.Trauma.Common.CCVar;
 // </Trauma>
 using Content.Shared.CCVar;
@@ -44,6 +45,7 @@ public sealed partial class AccessibilityTab : Control
         Control.AddOptionPercentSlider(TraumaCVars.VisionGrainScale, VisionGrainScaleSlider);
         Control.AddOptionPercentSlider(BWCVars.VisionDarknessScale, VisionDarknessScaleSlider); // BW: vision darkness scale slider
         // </Trauma>
+        Control.AddOptionCheckBox(InkyCVars.ConcussionSound, ConcussionNoise); // Inky
 
         Control.AddOptionCheckBox(CCVars.AccessibilityClientCensorNudity, CensorNudityCheckBox);
 

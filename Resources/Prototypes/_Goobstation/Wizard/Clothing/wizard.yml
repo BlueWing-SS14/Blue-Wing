@@ -65,9 +65,7 @@
     coverage: # full coverage, idk, magic
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     - Tail
     - Wings
     traumaDeductions: # prevents traumas at all (kinda)
@@ -313,9 +311,7 @@
     coverage:
     - Torso
     - Arm
-    - Hand
     - Leg
-    - Foot
     modifiers:
       coefficients:
         Blunt: 0.45

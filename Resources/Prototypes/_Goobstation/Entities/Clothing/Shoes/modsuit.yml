@@ -36,10 +36,6 @@
     tags:
     - PlasmamanSafe
     - WhitelistChameleon
-  - type: IgniteFromGasImmunity
-    parts:
-    - FootLeft
-    - FootRight
 
 - type: entity
   parent: ClothingShoesModsuitBase

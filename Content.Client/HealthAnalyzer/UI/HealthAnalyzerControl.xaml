@@ -25,26 +25,22 @@
                             <!-- <Shitmed> - targeting doll (holy shit fuck you mocho) -->
                             <PanelContainer Name="PartView" SetSize="57 96" Margin="18 0 0 0" VerticalAlignment="Center" HorizontalAlignment="Left">
                                 <PanelContainer SetSize="15 33" Margin="4 0 0 0" HorizontalAlignment="Left">
-                                    <TextureButton Name="RightArmButton" MinSize="15 25" StyleClasses="TargetDollButtonRightArm" VerticalAlignment="Top"/>
-                                    <TextureButton Name="RightHandButton" MinSize="15 15" VerticalAlignment="Bottom" StyleClasses="TargetDollButtonRightHand"/>
+                                    <TextureButton Name="RightArmButton" MinSize="15 33" StyleClasses="TargetDollButtonRightArm" VerticalAlignment="Top"/> <!-- Inky - arm with hand -->
                                 </PanelContainer>
                                 <PanelContainer SetSize="43 75" Margin="0 0 0 0" VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <TextureButton Name="HeadButton" MinSize="28 23" VerticalAlignment="Top" HorizontalAlignment="Center" StyleClasses="TargetDollButtonHead"/>
                                     <TextureButton Name="TorsoButton" SetSize="28 45" Margin="0 18 0 0" VerticalAlignment="Top" HorizontalAlignment="Center" StyleClasses="TargetDollButtonChest"/>
                                     <PanelContainer MinSize="38 30" VerticalAlignment="Bottom" HorizontalAlignment="Center">
                                         <PanelContainer MinSize="20 30" VerticalAlignment="Bottom" HorizontalAlignment="Right">
-                                            <TextureButton Name="LeftLegButton" MinSize="15 28" VerticalAlignment="Top" HorizontalAlignment="Left" StyleClasses="TargetDollButtonLeftLeg"/>
-                                            <TextureButton Name="LeftFootButton" MinSize="20 10" VerticalAlignment="Bottom" StyleClasses="TargetDollButtonLeftFoot"/>
+                                            <TextureButton Name="LeftLegButton" MinSize="20 30" VerticalAlignment="Top" HorizontalAlignment="Left" StyleClasses="TargetDollButtonLeftLeg"/> <!-- Inky - leg with foot -->
                                         </PanelContainer>
                                         <PanelContainer MinSize="20 30" VerticalAlignment="Bottom" HorizontalAlignment="Left">
-                                            <TextureButton Name="RightLegButton" MinSize="15 28" VerticalAlignment="Top" HorizontalAlignment="Right" StyleClasses="TargetDollButtonRightLeg"/>
-                                            <TextureButton Name="RightFootButton" MinSize="20 10" VerticalAlignment="Bottom" HorizontalAlignment="Center" StyleClasses="TargetDollButtonRightFoot"/>
+                                            <TextureButton Name="RightLegButton" MinSize="20 30" VerticalAlignment="Top" HorizontalAlignment="Right" StyleClasses="TargetDollButtonRightLeg"/> <!-- Inky - leg with foot -->
                                         </PanelContainer>
                                     </PanelContainer>
                                 </PanelContainer>
                                 <PanelContainer SetSize="15 33" Margin="0 0 4 0" HorizontalAlignment="Right">
-                                    <TextureButton Name="LeftArmButton" MinSize="15 25" StyleClasses="TargetDollButtonLeftArm" VerticalAlignment="Top"/>
-                                    <TextureButton Name="LeftHandButton" MinSize="15 15" VerticalAlignment="Bottom" StyleClasses="TargetDollButtonLeftHand"/>
+                                    <TextureButton Name="LeftArmButton" MinSize="15 33" StyleClasses="TargetDollButtonLeftArm" VerticalAlignment="Top"/> <!-- Inky - arm with hand -->
                                 </PanelContainer>
                             </PanelContainer>
                             <!-- </Shitmed> -->
@@ -75,6 +71,10 @@
                     <Label Name="DamageLabelHeadingVital" StyleClasses="DeviceMarking" Text="{Loc 'health-analyzer-window-entity-damage-vital-text'}"/>
                     <Label Name="DamageLabelVital" StyleClasses="DeviceReadout" />
                     <!-- </Goob> -->
+                    <!-- inkymed -->
+                    <Label Text="{Loc 'health-analyzer-window-entity-bpm-text'}" />
+                    <Label Name="BpmLabel"/>
+                    <!-- /inkymed -->
                 </GridContainer>
             </BoxContainer>
 

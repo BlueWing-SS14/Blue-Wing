@@ -458,6 +458,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.5
+  # </Inky>
 
 #Chief Medical Officer's Hardsuit
 - type: entity
@@ -638,6 +642,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.2
+  # </Inky>
 
 #Blood-red Medic Hardsuit
 - type: entity
@@ -698,6 +706,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.35
+  # </Inky>
 
 #Syndicate Commander Hardsuit
 - type: entity
@@ -744,6 +756,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.35
+  # </Inky>
 
 #Cybersun Juggernaut Hardsuit
 - type: entity
@@ -788,6 +804,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.8
+  # </Inky>
 
 #Wizard Hardsuit
 - type: entity
@@ -837,6 +857,10 @@
     tags:
     - CorgiWearable
     - WhitelistChameleon
+  # <Inky>
+  - type: ConcussionResistance
+    resistance: 0.9
+  # </Inky>
 
 #Organic Space Suit
 - type: entity

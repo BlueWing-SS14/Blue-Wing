@@ -5,6 +5,12 @@
   parent: [ OrganHumanHeart, BaseSyndicateContraband ]
   id: OrganSyndicateHeart
   components:
+  # <Inky>
+  - type: Heart
+    normalRate: 80
+    criticalRate: 400
+    fibrillationCaps: 30,280
+  # </Inky>
   - type: Sprite
     layers:
     - state: icon
@@ -45,6 +51,12 @@
   name: jumpstarter heart
   description: A next-gen combat circulatory core that injects a large amount of omnizine into the user's bloodstream when they are critically injured, saving them from death. Highly illegal.
   components:
+  # <Inky>
+  - type: Heart
+    normalRate: 80
+    criticalRate: 460
+    fibrillationCaps: 30,300
+  # </Inky>
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/jumpstarter_heart.rsi
   - type: OrganComponents

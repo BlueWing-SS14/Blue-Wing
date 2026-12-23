@@ -35,3 +35,18 @@ group-solution-unknown = Неизвестно
 group-solution-contents = {$reagent}: {$quantity}
 
 condition-body-part-bleeding = • {$entity}: кровотечение ({$part}).
+
+# <Inky>
+health-analyzer-window-entity-bpm-text = Пульс:
+health-analyzer-window-entity-bpm-value-text = { $bpm } уд/мин
+health-analyzer-window-entity-bpm-stopped-text = Нет пульса
+
+condition-heart-fibrillating = • [color=orange]{ $entity }: фибрилляция сердца![/color]
+condition-heart-stopped = • [color=red]{ $entity }: сердце остановилось.[/color]
+
+condition-brain-oxygen-Unstable = • [color=yellow]Пациенту не хватает воздуха.[/color]
+condition-brain-oxygen-Dangerous = • [color=orange]Мозгу пациента сильно не хватает кислорода.[/color]
+condition-brain-oxygen-Critical = • [color=red]Мозг пациента начинает умирать от нехватки кислорода.[/color]
+condition-brain-oxygen-Fatal = • [color=red]Кислород не поступает в мозг пациента.[/color]
+condition-body-asphyxiation-severe = • [color=red]У пациента тяжёлая гипоксемия.[/color]
+# </Inky>

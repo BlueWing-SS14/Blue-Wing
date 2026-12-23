@@ -17,8 +17,6 @@
     - Arm
     - Leg
     - Tail
-    - Hand
-    - Foot
     traumaDeductions:
       Dismemberment: 0.25
       OrganDamage: 0.25

@@ -13,12 +13,8 @@
       Head: OrganBananaMenHead
       ArmLeft: OrganBananaMenArmLeft
       ArmRight: OrganBananaMenArmRight
-      HandRight: OrganBananaMenHandRight
-      HandLeft: OrganBananaMenHandLeft
       LegLeft: OrganBananaMenLegLeft
       LegRight: OrganBananaMenLegRight
-      FootLeft: OrganBananaMenFootLeft
-      FootRight: OrganBananaMenFootRight
       Brain: OrganBananaMenBrain
       Eyes: OrganBananaMenEyes
       Tongue: OrganBananaMenTongue
@@ -80,6 +76,10 @@
     sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Goobstation/Mobs/Species/BananaMen/parts.rsi
   - type: VisualOrganMarkings
     markingData:

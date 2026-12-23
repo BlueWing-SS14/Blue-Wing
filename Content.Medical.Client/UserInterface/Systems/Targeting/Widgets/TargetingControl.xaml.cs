@@ -22,15 +22,15 @@ public sealed partial class TargetingControl : UIWidget
             // TODO: ADD EYE AND MOUTH TARGETING
             { TargetBodyPart.Head, HeadButton },
             { TargetBodyPart.Chest, ChestButton },
-            { TargetBodyPart.Groin, GroinButton },
+            // { TargetBodyPart.Groin, GroinButton }, inkymed
             { TargetBodyPart.LeftArm, LeftArmButton },
-            { TargetBodyPart.LeftHand, LeftHandButton },
+            // { TargetBodyPart.LeftHand, LeftHandButton }, inkymed
             { TargetBodyPart.RightArm, RightArmButton },
-            { TargetBodyPart.RightHand, RightHandButton },
+            // { TargetBodyPart.RightHand, RightHandButton }, inkymed
             { TargetBodyPart.LeftLeg, LeftLegButton },
-            { TargetBodyPart.LeftFoot, LeftFootButton },
+            // { TargetBodyPart.LeftFoot, LeftFootButton }, inkymed
             { TargetBodyPart.RightLeg, RightLegButton },
-            { TargetBodyPart.RightFoot, RightFootButton },
+            // { TargetBodyPart.RightFoot, RightFootButton }, inkymed
         };
 
         // BW start
@@ -77,16 +77,11 @@ public sealed partial class TargetingControl : UIWidget
             _parts = new Dictionary<TargetBodyPart, PartRenderInfo>
             {
                 { TargetBodyPart.Head, LoadPart(resCache, "head", new UIBox2(11, 3, 20, 10), new UIBox2(10, 2, 21, 11)) },
-                { TargetBodyPart.Chest, LoadPart(resCache, "torso", new UIBox2(11, 10, 20, 20), new UIBox2(10, 9, 21, 21)) },
-                { TargetBodyPart.Groin, LoadPart(resCache, "groin", new UIBox2(11, 20, 20, 24), new UIBox2(10, 19, 21, 25)) },
-                { TargetBodyPart.RightArm, LoadPart(resCache, "rightarm", new UIBox2(7, 11, 11, 19), new UIBox2(6, 10, 12, 20)) },
-                { TargetBodyPart.RightHand, LoadPart(resCache, "righthand", new UIBox2(7, 18, 11, 22), new UIBox2(6, 17, 12, 23)) },
-                { TargetBodyPart.LeftArm, LoadPart(resCache, "leftarm", new UIBox2(20, 11, 24, 19), new UIBox2(19, 10, 25, 20)) },
-                { TargetBodyPart.LeftHand, LoadPart(resCache, "lefthand", new UIBox2(20, 18, 24, 22), new UIBox2(19, 17, 25, 23)) },
-                { TargetBodyPart.RightLeg, LoadPart(resCache, "rightleg", new UIBox2(11, 20, 15, 29), new UIBox2(10, 19, 16, 30)) },
-                { TargetBodyPart.RightFoot, LoadPart(resCache, "rightfoot", new UIBox2(9, 29, 15, 32), new UIBox2(8, 28, 16, 32)) },
-                { TargetBodyPart.LeftLeg, LoadPart(resCache, "leftleg", new UIBox2(16, 20, 20, 29), new UIBox2(15, 19, 21, 30)) },
-                { TargetBodyPart.LeftFoot, LoadPart(resCache, "leftfoot", new UIBox2(16, 29, 22, 32), new UIBox2(15, 28, 23, 32)) },
+                { TargetBodyPart.Chest, LoadPart(resCache, "torso", new UIBox2(11, 10, 20, 24), new UIBox2(10, 9, 21, 25)) },
+                { TargetBodyPart.RightArm, LoadPart(resCache, "rightarm", new UIBox2(7, 11, 11, 23), new UIBox2(6, 10, 12, 23)) },
+                { TargetBodyPart.LeftArm, LoadPart(resCache, "leftarm", new UIBox2(20, 11, 24, 23), new UIBox2(19, 10, 25, 23)) },
+                { TargetBodyPart.RightLeg, LoadPart(resCache, "rightleg", new UIBox2(9, 20, 15, 32), new UIBox2(8, 19, 16, 32)) },
+                { TargetBodyPart.LeftLeg, LoadPart(resCache, "leftleg", new UIBox2(16, 20, 22, 32), new UIBox2(15, 19, 23, 32)) },
             };
         }
 

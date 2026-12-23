@@ -70,6 +70,9 @@
                                  ToolTip="{Loc 'ui-options-vision-darkness-scale-tooltip'}" />
                 <!-- BW end -->
                 <!-- </Trauma> -->
+                <!-- <Inky> -->
+                <CheckBox Name="ConcussionNoise" Text="{Loc 'concussion-setting-noise'}" />
+                <!-- </Inky> -->
                 <ui:OptionColorSlider Name="HighlightsColorSlider"
                     Title="{Loc 'ui-options-highlights-color'}"
                     Example="{Loc 'ui-options-highlights-color-example'}"/>

@@ -1,0 +1,31 @@
+name: Discord Changelog
+
+concurrency:
+  group: changelog-discord
+
+on:
+  workflow_dispatch:
+  schedule:
+  - cron: '0 9 * * *' # 12:00 MSK
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /Resources/Changelog/
+          /Tools/actions_changelogs_since_last_run.py
+
+    - name: Publish changelog (Discord)
+      run: Tools/actions_changelogs_since_last_run.py
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        DISCORD_WEBHOOK_URL: ${{ secrets.CHANGELOG_DISCORD_WEBHOOK }}
+        DISCORD_ROLE_ID: "1581382592601661660"

@@ -28,12 +28,8 @@
       Head: OrganShadowlingHead
       ArmLeft: OrganShadowlingArmLeft
       ArmRight: OrganShadowlingArmRight
-      HandLeft: OrganShadowlingHandLeft
-      HandRight: OrganShadowlingHandRight
       LegLeft: OrganShadowlingLegLeft
       LegRight: OrganShadowlingLegRight
-      FootLeft: OrganShadowlingFootLeft
-      FootRight: OrganShadowlingFootRight
       # Organs
       Brain: OrganHumanBrain
       Eyes: OrganHumanEyes
@@ -98,6 +94,10 @@
   - type: VisualOrgan
     data:
       sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+    # <Inky>
+    secondData:
+      sprite: _EinsteinEngines/Mobs/Species/Shadowling/parts.rsi
+    # </Inky>
   - type: VisualOrganMarkings
     markingData:
       group: Shadowling

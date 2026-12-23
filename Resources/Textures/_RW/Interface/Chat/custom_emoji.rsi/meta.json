@@ -1,0 +1,107 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "kutos0 (Discord)",
+    "size": {
+        "x": 72,
+        "y": 72
+    },
+    "states": [
+        {
+            "name": "agony"
+        },
+        {
+            "name": "bluewing"
+        },
+        {
+            "name": "bluntnervous"
+        },
+        {
+            "name": "bluntstinky"
+        },
+        {
+            "name": "bruhnt"
+        },
+        {
+            "name": "bwe"
+        },
+        {
+            "name": "clueless"
+        },
+        {
+            "name": "despair"
+        },
+        {
+            "name": "duraley"
+        },
+        {
+            "name": "emodziodnoklass"
+        },
+        {
+            "name": "fortune"
+        },
+        {
+            "name": "gagaga"
+        },
+        {
+            "name": "godo"
+        },
+        {
+            "name": "gosling"
+        },
+        {
+            "name": "halal"
+        },
+        {
+            "name": "haram"
+        },
+        {
+            "name": "negativ4ik"
+        },
+        {
+            "name": "nerd"
+        },
+        {
+            "name": "niceportrait"
+        },
+        {
+            "name": "ohmygod"
+        },
+        {
+            "name": "pidoras"
+        },
+        {
+            "name": "pozitiv4ik"
+        },
+        {
+            "name": "rjakich"
+        },
+        {
+            "name": "shock"
+        },
+        {
+            "name": "shrekek"
+        },
+        {
+            "name": "sisyphus"
+        },
+        {
+            "name": "sitting"
+        },
+        {
+            "name": "smileface"
+        },
+        {
+            "name": "stare"
+        },
+        {
+            "name": "troll"
+        },
+        {
+            "name": "watchyobak"
+        },
+        {
+            "name": "xdd"
+        }
+    ]
+}

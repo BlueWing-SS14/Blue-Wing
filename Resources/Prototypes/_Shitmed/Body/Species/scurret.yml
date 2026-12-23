@@ -13,12 +13,8 @@
       Head: OrganScurretHead
       ArmLeft: OrganScurretArmLeft
       ArmRight: OrganScurretArmRight
-      HandRight: OrganScurretHandRight
-      HandLeft: OrganScurretHandLeft
       LegLeft: OrganScurretLegLeft
       LegRight: OrganScurretLegRight
-      FootLeft: OrganScurretFootLeft
-      FootRight: OrganScurretFootRight
       Brain: OrganAnimalBrain
       Eyes: OrganAnimalEyes
       Tongue: OrganAnimalTongue
@@ -47,6 +43,10 @@
     sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
   - type: VisualOrgan
     data:
+      # <Inky>
+      sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
+    secondData:
+      # </Inky>
       sprite: _Shitmed/Mobs/Species/Scurret/parts.rsi
   - type: VisualOrganMarkings
     markingData:

@@ -1,3 +1,4 @@
+using Content.Client._RW.UserInterface.Systems.Chat.RichText;
 using Robust.Client.UserInterface.RichText; // Trauma
 using System.Numerics;
 using Content.Shared.CCVar;
@@ -30,6 +31,7 @@ namespace Content.Client.Chat.UI
             typeof(HeadingTag),
             typeof(ItalicTag),
             typeof(FontTag),
+            typeof(ChatEmojiTag), // RW
         ];
         // </Trauma>
 

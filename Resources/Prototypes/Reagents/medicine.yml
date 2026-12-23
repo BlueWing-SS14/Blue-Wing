@@ -17,6 +17,11 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectWoozy
         time: 20.0
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 4
+        higherCap: 165
+      # </Inky>
 
 - type: reagent
   id: Dylovene
@@ -172,6 +177,14 @@
           reagent: Bicaridine
           min: 12 # Trauma - Was 15
       - !type:Drunk
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 4.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: Bicaridine
+          min: 15
+      # </Inky>
 
 - type: reagent
   id: Cryoxadone
@@ -267,6 +280,14 @@
         - !type:ReagentCondition
           reagent: Dermaline
           min: 10
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 4.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: Dermaline
+          min: 10
+      # </Inky>
 
 - type: reagent
   id: Dexalin
@@ -293,6 +314,14 @@
           types:
             Asphyxiation: 3
             Cold: 1
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: -2
+        conditions:
+        - !type:ReagentCondition
+          reagent: Dexalin
+          min: 20
+      # </Inky>
 
 - type: reagent
   id: DexalinPlus
@@ -326,6 +355,14 @@
           types:
             Asphyxiation: 5
             Cold: 3
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: -2
+        conditions:
+        - !type:ReagentCondition
+          reagent: DexalinPlus
+          min: 25
+      # </Inky>
 
 # this ones a doozy
 - type: reagent
@@ -414,6 +451,12 @@
       - !type:ModifyStatusEffect
         effectProto: EpinephrineStatusEffect
       # </Goob>
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 2
+        heartRestart: true
+        autoStabilisation: true
+      # </Inky>
 
 - type: reagent
   id: Hyronalin
@@ -919,6 +962,13 @@
           Toxin: -2
           Airloss: -2
           Brute: -2
+      # <Inky>
+      - !type:ModifyHeartRate
+        amount: 5
+        heartRestart: true
+        autoStabilisation: true
+      # </Inky>
+
 
 - type: reagent
   id: Ultravasculine
