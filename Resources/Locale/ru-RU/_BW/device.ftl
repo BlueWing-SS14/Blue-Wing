@@ -1,24 +1,29 @@
 # Детали приборов
 bw-device-guard = Поднять крышку
 bw-device-on = Включено
-bw-device-off = Выключено
+bw-device-tripped = Перегрузка
+bw-device-moles = { $amount } моль
+bw-device-kelvins = В кельвинах:
+bw-device-limit = Предел { POWERWATTS($power) }
+bw-device-drum-hint = Щёлкните по числу, чтобы набрать его на клавиатуре
 bw-device-battery = Батарея
 bw-device-unit-load = Вт
 bw-device-unit-pressure = кПа
 bw-device-unit-rate = л/с
 bw-device-unit-kelvin = К
 bw-device-unit-celsius = °C
-bw-device-celsius = { $value } °C
 
 # Атмос
 bw-device-canister = Канистра
-bw-device-port = Порт:
+bw-device-port-connected = Порт подключён
 bw-device-tank-none = Баллона нет
 bw-device-release-pressure = Выпускное давление, кПа
 bw-device-valve = Выпускной клапан
 bw-device-valve-open = Открыть
 bw-device-valve-close = Закрыть
 bw-device-output-pressure = Выходное давление
+bw-device-threshold = Порог, кПа
+bw-device-flow = Поток, л/с
 bw-device-transfer-rate = Скорость подачи
 bw-device-temperature = Температура
 bw-device-thermostat = Термостат
@@ -26,6 +31,10 @@ bw-device-power-level = Мощность
 bw-device-node-primary = Основной порт, %
 bw-device-node-side = Боковой порт, %
 bw-device-filtering = Фильтруется
+bw-device-tank-pressure = В баллоне
+bw-device-mask = Маска подключена
+bw-device-mask-connect = Подключить маску
+bw-device-mask-disconnect = Отключить маску
 
 # Станок
 bw-device-lathe-idle = Простаивает
@@ -71,8 +80,7 @@ bw-device-fax-busy = Идёт передача
 
 # Музыкальный автомат
 bw-device-jukebox-playing = Играет
-bw-device-jukebox-paused = Пауза
-bw-device-jukebox-stopped = Остановлен
+bw-device-jukebox-length = Длится { $time }
 
 # Умный холодильник
 bw-device-fridge-amount = Остаток
@@ -84,12 +92,9 @@ bw-device-fridge-remove = Снять
 bw-device-pa-strength = Мощность
 bw-device-pa-power = Главный рубильник
 bw-device-pa-supply = Обеспеченность
-bw-device-pa-draw = Потребление
-bw-device-pa-receive = Подаётся
-bw-device-pa-watts = { $watts } Вт
-bw-device-pa-none = Н/Д
+bw-device-pa-draw = Потребление, Вт
+bw-device-pa-receive = Подаётся, Вт
 bw-device-pa-alarm = Сбой ограничителя
-bw-device-pa-unknown = Нет данных
 bw-device-pa-assembled = Сборка завершена
 bw-device-pa-incomplete = Не хватает частей
 

@@ -13,12 +13,8 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="5">
                         <Label Text="{Loc 'bw-device-canister'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                         <device:DeviceDial Name="CanisterDial" MaxValue="9000" DangerFrom="7200" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
-                        <Label Name="CanisterPressureLabel" StyleClasses="DeviceReadout" HorizontalAlignment="Center" />
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center" VerticalExpand="True" VerticalAlignment="Bottom">
-                            <Label Text="{Loc 'bw-device-port'}" StyleClasses="DeviceMarking" />
-                            <device:DeviceLamp Name="PortLamp" />
-                            <Label Name="PortStatusLabel" StyleClasses="DeviceMarking" />
-                        </BoxContainer>
+                        <device:DeviceDrum Name="CanisterDrum" Digits="6" />
+                        <device:DeviceSign Name="PortLamp" Text="{Loc 'bw-device-port-connected'}" HorizontalAlignment="Center" VerticalExpand="True" VerticalAlignment="Bottom" />
                     </BoxContainer>
                 </PanelContainer>
                 <!-- The tank in the slot -->
@@ -26,7 +22,7 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="5">
                         <Label Name="TankLabelLabel" Text="{Loc 'bw-device-tank-none'}" StyleClasses="DeviceMarking" Align="Center" ClipText="True" />
                         <device:DeviceDial Name="TankDial" MaxValue="3000" DangerFrom="2400" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
-                        <Label Name="TankPressureLabel" StyleClasses="DeviceReadout" HorizontalAlignment="Center" />
+                        <device:DeviceDrum Name="TankDrum" Digits="6" />
                         <Button Name="TankEjectButton" Text="{Loc comp-gas-canister-ui-holding-tank-eject}" />
                     </BoxContainer>
                 </PanelContainer>
@@ -36,7 +32,7 @@
                 <BoxContainer Orientation="Vertical" SeparationOverride="8">
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                         <Label Text="{Loc 'bw-device-release-pressure'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
-                        <FloatSpinBox Name="ReleasePressure" MinWidth="170" Align="Center" />
+                        <device:DeviceDrum Name="ReleasePressure" Digits="4" Decimals="1" Editable="True" />
                     </BoxContainer>
                     <Slider Name="ReleasePressureSlider" HorizontalExpand="True" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="10">

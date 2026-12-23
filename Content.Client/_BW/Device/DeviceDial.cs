@@ -14,8 +14,8 @@ using Robust.Shared.Timing;
 namespace Content.Client._BW.Device;
 
 /// <summary>
-///     A needle instrument: an aged card with a printed scale. Shows roughly where a value is, so put the exact number
-///     next to it. The needle swings to a new value, and past the end of the scale it rests on the stop.
+///     A needle instrument: an aged card with a printed scale. Shows roughly where a value is, the exact number goes on
+///     a <see cref="DeviceDrum"/> next to it, never on a digital readout. The needle swings to a new value, and past the end of the scale it rests on the stop.
 /// </summary>
 public sealed partial class DeviceDial : Control
 {

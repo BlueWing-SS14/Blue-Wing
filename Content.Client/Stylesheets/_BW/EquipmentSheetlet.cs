@@ -56,6 +56,7 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
             Key(DeviceClass.TitleStrip).PseudoHovered().Prop(Control.StylePropertyModulateSelf, new Color(0.76f, 0.77f, 0.78f)),
             Key(DeviceClass.TitleStrip).PseudoPressed().Prop(Control.StylePropertyModulateSelf, new Color(0.92f, 0.93f, 0.94f)),
             Key(DeviceClass.TitleStrip).PseudoDisabled().Prop(Control.StylePropertyModulateSelf, new Color(0.4f, 0.41f, 0.42f)),
+            E<PanelContainer>().Class(DeviceClass.TitleStrip).Panel(strip).Prop(Control.StylePropertyModulateSelf, new Color(0.8f, 0.81f, 0.82f)),
 
             Key(DeviceClass.ShelfItem).Box(new StyleBoxFlat(Color.Transparent)),
             Key(DeviceClass.ShelfItem).PseudoHovered().Box(new StyleBoxFlat(DevicePalettes.Accent.WithAlpha(0.1f))),

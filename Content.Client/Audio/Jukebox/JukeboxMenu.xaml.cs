@@ -1,5 +1,6 @@
 // <BW>
 using System.Linq;
+using Content.Client._BW.Device;
 using Content.Client.Stylesheets;
 using Robust.Shared.Utility;
 // </BW>
@@ -205,6 +206,7 @@ public sealed partial class JukeboxMenu : FancyWindow
     {
         SetSelectedSongText(name);
         PlaybackSlider.MaxValue = length;
+        SongLength.Text = length > 0 ? Loc.GetString("bw-device-jukebox-length", ("time", $@"{TimeSpan.FromSeconds(length):mm\:ss}")) : string.Empty; // BW
         PlaybackSlider.SetValueWithoutEvent(0);
     }
 
@@ -219,21 +221,15 @@ public sealed partial class JukeboxMenu : FancyWindow
 
         PlaybackSlider.Disabled = _lockTimer > 0f;
 
-        if (_entManager.TryGetComponent(_audio, out AudioComponent? audio))
-        {
-            DurationLabel.Text = $@"{TimeSpan.FromSeconds(audio.PlaybackPosition):mm\:ss} / {_audioSystem.GetAudioLength(audio.FileName):mm\:ss}";
-        }
-        else
-        {
-            DurationLabel.Text = $"00:00 / 00:00";
-        }
+        // BW start: a counter instead of a label
+        _entManager.TryGetComponent(_audio, out AudioComponent? audio);
+        var played = (int) (audio?.PlaybackPosition ?? 0);
+        MinutesDrum.Value = played / 60;
+        SecondsDrum.Value = played % 60;
 
-        // BW start
         Turntable.Progress = audio != null && PlaybackSlider.MaxValue > 0 ? audio.PlaybackPosition / PlaybackSlider.MaxValue : null;
         Turntable.Playing = _audioSystem.IsPlaying(_audio, audio);
-        StateLabel.Text = Loc.GetString(Turntable.Playing
-            ? "bw-device-jukebox-playing"
-            : audio != null ? "bw-device-jukebox-paused" : "bw-device-jukebox-stopped");
+        PlayingLamp.State = Turntable.Playing ? DeviceLampState.Green : DeviceLampState.Off;
         // BW end
 
         if (PlaybackSlider.Grabbed)
@@ -255,7 +251,7 @@ public sealed partial class JukeboxMenu : FancyWindow
     {
         // BW start: artist and title apart
         var (artist, title) = SplitName(text ?? string.Empty);
-        SongName.SetMessage(FormattedMessage.FromUnformatted(string.IsNullOrEmpty(title) ? "---" : title), defaultColor: DevicePalettes.Accent);
+        SongName.SetMessage(FormattedMessage.FromUnformatted(string.IsNullOrEmpty(title) ? "---" : title), defaultColor: DevicePalettes.Ink);
         SongArtist.Text = artist;
         // BW end
     }

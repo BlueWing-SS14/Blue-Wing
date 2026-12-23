@@ -226,6 +226,20 @@ def dial(w=16, h=16):
     return img
 
 
+def drum(w=10, h=16):
+    """Shadows over a numbered drum of a counter: it turns away at the top and the bottom. The numbers are drawn by the game."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    for i, alpha in enumerate((190, 120, 60)):
+        d.line((0, i, w - 1, i), fill=(0, 0, 0, alpha))
+        d.line((0, h - 1 - i, w - 1, h - 1 - i), fill=(0, 0, 0, alpha))
+    d.line((0, 3, w - 1, 3), fill=(255, 255, 255, 16))
+    # The gap to the next drum.
+    d.line((w - 1, 0, w - 1, h - 1), fill=(0, 0, 0, 200))
+    d.line((0, 0, 0, h - 1), fill=(255, 255, 255, 14))
+    return img
+
+
 def breaker(on):
     """A knife switch on a bakelite base. The blade stands up when closed and hangs down when open."""
     w, h = 26, 38
@@ -940,6 +954,7 @@ def main():
     save(sheet(), "sheet.png")
     save(page(), "page.png")
     save(dial(), "dial.png")
+    save(drum(), "drum.png")
     save(breaker(False), "breaker_off.png")
     save(breaker(True), "breaker_on.png")
     save(guard(False), "guard.png")

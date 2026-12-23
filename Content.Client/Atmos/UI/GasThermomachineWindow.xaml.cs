@@ -13,18 +13,12 @@ public sealed partial class GasThermomachineWindow : FancyWindow
 {
     [Dependency] private IEntityManager _entManager = default!;
 
-    public FloatSpinBox TemperatureSpinbox;
-
     public EntityUid Entity;
 
     public GasThermomachineWindow()
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
-
-        SpinboxHBox.AddChild(
-            TemperatureSpinbox = new FloatSpinBox(.1f, 2) { MinWidth = 150, HorizontalExpand = true }
-            );
     }
 
     public void SetActive(bool active)
@@ -41,15 +35,17 @@ public sealed partial class GasThermomachineWindow : FancyWindow
         Dial.MaxValue = MathF.Max(600, max);
         Dial.DangerFrom = heater ? max : float.PositiveInfinity;
         Dial.DangerTo = heater ? float.NegativeInfinity : min;
+        TemperatureDrum.MinValue = heater ? Atmospherics.TCMB : min;
+        TemperatureDrum.MaxValue = heater ? max : float.PositiveInfinity;
     }
     // BW end
 
     public void SetTemperature(float temperature)
     {
-        TemperatureSpinbox.Value = temperature;
         // BW start
         Dial.Value = temperature;
-        CelsiusLabel.Text = Loc.GetString("bw-device-celsius", ("value", MathF.Round(temperature - Atmospherics.T0C, 1)));
+        TemperatureDrum.Value = temperature;
+        CelsiusDrum.Value = temperature - Atmospherics.T0C;
         // BW end
     }
 

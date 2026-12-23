@@ -13,7 +13,7 @@
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-output-pressure'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <device:DeviceDial Name="Dial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
-                <FloatSpinBox Name="PumpPressureOutputInput" MinWidth="190" />
+                <device:DeviceDrum Name="PumpPressureOutputInput" Digits="4" Decimals="1" Editable="True" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                     <Button Name="SetMaxPressureButton" Text="{Loc comp-gas-pump-ui-pump-set-max}" HorizontalExpand="True" />
                     <Button Name="SetOutputPressureButton" Text="{Loc comp-gas-pump-ui-pump-set-rate}" HorizontalExpand="True" Disabled="True" />

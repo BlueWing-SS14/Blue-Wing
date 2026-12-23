@@ -29,22 +29,21 @@ namespace Content.Client.Atmos.UI
 
             ToggleStatusButton.OnToggled += _ => ToggleStatusButtonPressed?.Invoke(ToggleStatusButton.Pressed);
 
-            FilterTransferRateInput.OnTextChanged += _ => SetFilterRate.Disabled = false;
+            FilterTransferRateInput.OnValueChanged += _ => SetFilterRate.Disabled = false;
             SetFilterRate.OnPressed += _ =>
             {
-                FilterTransferRateChanged?.Invoke(FilterTransferRateInput.Text);
+                FilterTransferRateChanged?.Invoke(FilterTransferRateInput.Value.ToString(CultureInfo.InvariantCulture)); // BW: drums
                 SetFilterRate.Disabled = true;
             };
 
-            SelectGasButton.OnPressed += _ => SelectGasPressed?.Invoke();
 
-            GasList.OnItemSelected += GasListOnItemSelected;
-            GasList.OnItemDeselected += GasListOnItemDeselected;
         }
 
         public void SetTransferRate(float rate, float maxRate) // BW: maxRate
         {
-            FilterTransferRateInput.Text = rate.ToString(CultureInfo.CurrentCulture);
+            // BW: drums
+            FilterTransferRateInput.MaxValue = maxRate;
+            FilterTransferRateInput.Value = rate;
             Dial.MaxValue = maxRate; // BW
             Dial.Value = rate; // BW
         }
@@ -54,48 +53,47 @@ namespace Content.Client.Atmos.UI
             ToggleStatusButton.Pressed = enabled;
         }
 
+        // BW start: latching keys instead of a list with a confirm button
+        private readonly Dictionary<string, Button> _gasKeys = new();
+
         public void SetGasFiltered(string? id, string name)
         {
             CurrentGasId = id;
-            CurrentGas.Value = name; // BW
-            GasList.ClearSelected();
-            SelectGasButton.Disabled = true;
+            foreach (var (gas, key) in _gasKeys)
+            {
+                key.Pressed = gas == (id ?? string.Empty);
+            }
         }
 
         public void PopulateGasList(IEnumerable<GasPrototype> gases)
         {
-            GasList.Add(new ItemList.Item(GasList)
-            {
-                Metadata = null,
-                Text = Loc.GetString("comp-gas-filter-ui-filter-gas-none")
-            });
+            AddGasKey(null, Loc.GetString("comp-gas-filter-ui-filter-gas-none"));
 
             foreach (var gas in gases)
             {
-                var gasName = Loc.GetString(gas.Name);
-                GasList.Add(GetGasItem(gas.ID, gasName, GasList));
+                AddGasKey(gas.ID, Loc.GetString(gas.Name));
             }
         }
 
-        private static ItemList.Item GetGasItem(string id, string name, ItemList itemList)
+        private void AddGasKey(string? id, string name)
         {
-            return new(itemList)
+            var key = new Button
             {
-                Metadata = id,
-                Text = name
+                Text = name,
+                ToggleMode = true,
+                Group = _buttonGroup,
+                HorizontalExpand = true,
+                MinWidth = 130,
             };
+            key.OnPressed += _ =>
+            {
+                SelectedGas = id;
+                if (id != CurrentGasId)
+                    SelectGasPressed?.Invoke();
+            };
+            _gasKeys[id ?? string.Empty] = key;
+            GasKeys.AddChild(key);
         }
-
-        private void GasListOnItemSelected(ItemList.ItemListSelectedEventArgs obj)
-        {
-            SelectedGas = (string) obj.ItemList[obj.ItemIndex].Metadata!;
-            if(SelectedGas != CurrentGasId) SelectGasButton.Disabled = false;
-        }
-
-        private void GasListOnItemDeselected(ItemList.ItemListDeselectedEventArgs obj)
-        {
-            SelectedGas = CurrentGasId;
-            SelectGasButton.Disabled = true;
-        }
+        // BW end
     }
 }

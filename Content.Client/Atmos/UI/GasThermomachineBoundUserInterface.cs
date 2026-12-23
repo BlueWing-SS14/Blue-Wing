@@ -37,7 +37,7 @@ namespace Content.Client.Atmos.UI
             _window = this.CreateWindow<GasThermomachineWindow>();
 
             _window.ToggleStatusButton.OnToggled += _ => OnToggleStatusButtonPressed();
-            _window.TemperatureSpinbox.OnValueChanged += _ => OnTemperatureChanged(_window.TemperatureSpinbox.Value);
+            _window.TemperatureDrum.OnCommitted += OnTemperatureChanged; // BW
             _window.Entity = Owner;
             Update();
         }
@@ -57,8 +57,7 @@ namespace Content.Client.Atmos.UI
             actual = Math.Max(actual, Atmospherics.TCMB);
             if (!MathHelper.CloseTo(actual, value, 0.09))
             {
-                _window?.SetTemperature(actual);
-                return;
+                _window?.SetTemperature(actual); // BW: the drums do not raise the event again, so no return here
             }
 
             SendPredictedMessage(new GasThermomachineChangeTemperatureMessage(actual));

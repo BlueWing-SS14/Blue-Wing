@@ -21,6 +21,7 @@ public sealed partial class SpaceHeaterWindow : FancyWindow // BW
     public float MinTemp;
     public float MaxTemp;
 
+    public RadioOptions<int> ModeSelector; // BW: keys instead of a drop-down
     public RadioOptions<int> PowerLevelSelector;
 
     public SpaceHeaterWindow()
@@ -28,6 +29,12 @@ public sealed partial class SpaceHeaterWindow : FancyWindow // BW
         RobustXamlLoader.Load(this);
 
         // Add the Mode selector list
+        // BW start
+        ModeSelectorHBox.AddChild(ModeSelector = new RadioOptions<int>(RadioOptionsLayout.Horizontal));
+        ModeSelector.FirstButtonStyle = "OpenRight";
+        ModeSelector.LastButtonStyle = "OpenLeft";
+        ModeSelector.ButtonStyle = "OpenBoth";
+        // BW end
         foreach (var value in Enum.GetValues<SpaceHeaterMode>())
         {
             ModeSelector.AddItem(Loc.GetString($"comp-space-heater-mode-{value}"), (int)value);
@@ -42,9 +49,6 @@ public sealed partial class SpaceHeaterWindow : FancyWindow // BW
         {
             PowerLevelSelector.AddItem(Loc.GetString($"comp-space-heater-ui-{value}-power-consumption"), (int)value);
         }
-
-        // Only allow temperature increment/decrement of TemperatureChangeDelta
-        Thermostat.Editable = false;
     }
 
     public void SetActive(bool active)
@@ -59,7 +63,7 @@ public sealed partial class SpaceHeaterWindow : FancyWindow // BW
         Dial.MaxValue = MathF.Max(MaxTemp, targetTemperature) - Atmospherics.T0C;
         Dial.Value = targetTemperature - Atmospherics.T0C;
         // BW end
-        Thermostat.SetText($"{targetTemperature - Atmospherics.T0C} °C");
+        Thermostat.Value = targetTemperature - Atmospherics.T0C; // BW
 
         IncreaseTempRange.Disabled = targetTemperature + TemperatureChangeDelta > MaxTemp;
         DecreaseTempRange.Disabled = targetTemperature - TemperatureChangeDelta < MinTemp;

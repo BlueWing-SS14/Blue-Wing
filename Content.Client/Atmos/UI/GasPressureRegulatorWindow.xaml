@@ -13,38 +13,27 @@
                 <BoxContainer Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True">
                     <Label Text="{Loc gas-pressure-regulator-ui-inlet}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                     <device:DeviceDial Name="InletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
+                    <device:DeviceDrum Name="InletDrum" Digits="5" />
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True">
                     <Label Text="{Loc gas-pressure-regulator-ui-outlet}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                     <device:DeviceDial Name="OutletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
+                    <device:DeviceDrum Name="OutletDrum" Digits="5" />
                 </BoxContainer>
             </BoxContainer>
-            <PanelContainer StyleClasses="DeviceScreen">
-                <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                    <device:DeviceField Key="{Loc gas-pressure-regulator-ui-inlet}">
-                        <Label Name="InletPressureLabel" StyleClasses="DeviceReadout" />
-                        <Label Text="{Loc gas-pressure-regulator-ui-pressure-unit}" StyleClasses="DeviceMarking" />
-                    </device:DeviceField>
-                    <device:DeviceField Key="{Loc gas-pressure-regulator-ui-outlet}">
-                        <Label Name="OutletPressureLabel" StyleClasses="DeviceReadout" />
-                        <Label Text="{Loc gas-pressure-regulator-ui-pressure-unit}" StyleClasses="DeviceMarking" />
-                    </device:DeviceField>
-                    <device:DeviceField Key="{Loc gas-pressure-regulator-ui-target}">
-                        <Label Name="TargetPressureLabel" StyleClasses="DeviceReadout" />
-                        <Label Text="{Loc gas-pressure-regulator-ui-pressure-unit}" StyleClasses="DeviceMarking" />
-                    </device:DeviceField>
-                    <device:DeviceField Key="{Loc gas-pressure-regulator-ui-flow}">
-                        <Label Name="CurrentFlowLabel" StyleClasses="DeviceReadout" />
-                        <Label Text="{Loc gas-pressure-regulator-ui-flow-rate-unit}" StyleClasses="DeviceMarking" />
-                    </device:DeviceField>
-                </BoxContainer>
-            </PanelContainer>
             <PanelContainer StyleClasses="DevicePlate">
                 <BoxContainer Orientation="Vertical" SeparationOverride="5">
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                        <LineEdit Name="ThresholdInput" HorizontalExpand="True" />
-                        <Button Name="SetThresholdButton" Text="{Loc gas-pressure-regulator-ui-set-threshold}" Disabled="True" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                            <Label Text="{Loc 'bw-device-threshold'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                            <device:DeviceDrum Name="ThresholdInput" Digits="5" Decimals="1" Editable="True" />
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                            <Label Text="{Loc 'bw-device-flow'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                            <device:DeviceDrum Name="FlowDrum" Digits="4" Decimals="1" VerticalExpand="True" />
+                        </BoxContainer>
                     </BoxContainer>
+                    <Button Name="SetThresholdButton" Text="{Loc gas-pressure-regulator-ui-set-threshold}" Disabled="True" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="1">
                         <Button Name="Subtract1000Button" Text="{Loc gas-pressure-regulator-ui-subtract-1000}" HorizontalExpand="True" StyleClasses="OpenBoth" />
                         <Button Name="Subtract100Button" Text="{Loc gas-pressure-regulator-ui-subtract-100}" HorizontalExpand="True" StyleClasses="OpenBoth" />

@@ -26,34 +26,23 @@ namespace Content.Client.Power.APC.UI
         {
             var castState = (ApcBoundInterfaceState) state;
 
-            // BW start: instruments instead of labels and a coloured bar
+            // BW start: dials, drums and lamps instead of labels and a coloured bar
             BreakerButton.Pressed = castState.MainBreaker;
             // Cutting the power needs two clicks, giving it back only one.
             BreakerGuard.Guarded = castState.MainBreaker;
-            BreakerLabel.Text = Loc.GetString(castState.MainBreaker ? "bw-device-on" : "bw-device-off");
-            BreakerLamp.State = castState.Tripped ? DeviceLampState.Red
-                : castState.MainBreaker ? DeviceLampState.Green
-                : DeviceLampState.Off;
+            BreakerLamp.State = castState.MainBreaker ? DeviceLampState.Green : DeviceLampState.Off;
+            TrippedLamp.State = castState.Tripped ? DeviceLampState.Red : DeviceLampState.Off;
 
             LoadDial.MaxValue = Math.Max(castState.MaxLoad, 1) * 1.25f;
             LoadDial.DangerFrom = castState.MaxLoad;
-            LoadDial.Value = castState.Power;
-            PowerField.Value = castState.Tripped
-                ? Loc.GetString("apc-menu-power-state-label-tripped")
-                : Loc.GetString("apc-menu-power-state-label-text", ("power", castState.Power), ("maxLoad", castState.MaxLoad));
-            PowerField.ValueColor = castState.Tripped ? DevicePalettes.Rust : null;
+            LimitLabel.Text = Loc.GetString("bw-device-limit", ("power", castState.MaxLoad));
+            LoadDial.Value = LoadDrum.Value = castState.Power;
+            ChargeDial.Value = ChargeDrum.Value = castState.Charge * 100;
 
-            ChargeDial.Value = castState.Charge;
-            ChargeField.Value = castState.Charge.ToString("P0");
-            ChargeField.ValueColor = castState.Charge <= ChargeDial.DangerTo ? DevicePalettes.Rust : null;
-
-            (ExternalField.Value, ExternalLamp.State) = castState.ApcExternalPower switch
-            {
-                ApcExternalPowerState.None => (Loc.GetString("apc-menu-power-state-none"), DeviceLampState.Red),
-                ApcExternalPowerState.Low => (Loc.GetString("apc-menu-power-state-low"), DeviceLampState.Amber),
-                ApcExternalPowerState.Good => (Loc.GetString("apc-menu-power-state-good"), DeviceLampState.Green),
-                _ => throw new ArgumentOutOfRangeException(),
-            };
+            var external = castState.ApcExternalPower;
+            ExternalNone.State = external == ApcExternalPowerState.None ? DeviceLampState.Red : DeviceLampState.Off;
+            ExternalLow.State = external == ApcExternalPowerState.Low ? DeviceLampState.Amber : DeviceLampState.Off;
+            ExternalGood.State = external == ApcExternalPowerState.Good ? DeviceLampState.Green : DeviceLampState.Off;
             // BW end
         }
 

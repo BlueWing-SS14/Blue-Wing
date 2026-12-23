@@ -15,13 +15,12 @@
                 <device:DeviceDial Name="Dial" MaxValue="100" Unit="{Loc 'bw-device-unit-celsius'}" HorizontalAlignment="Center" />
                 <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="2">
                     <Button Name="DecreaseTempRange" Access="Public" Text="{Loc comp-space-heater-ui-decrease-temperature-range}" MinWidth="36" />
-                    <LineEdit Name="Thermostat" MinWidth="90" />
+                    <device:DeviceDrum Name="Thermostat" Digits="3" Signed="True" Margin="6 0" />
                     <Button Name="IncreaseTempRange" Access="Public" Text="{Loc comp-space-heater-ui-increase-temperature-range}" MinWidth="36" />
                 </BoxContainer>
-                <device:DeviceField Key="{Loc comp-space-heater-ui-mode}">
-                    <OptionButton Name="ModeSelector" Access="Public" />
-                </device:DeviceField>
-                <Label Text="{Loc 'bw-device-power-level'}" StyleClasses="DeviceMarking" />
+                <Label Text="{Loc comp-space-heater-ui-mode}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                <BoxContainer Name="ModeSelectorHBox" HorizontalAlignment="Center" />
+                <Label Text="{Loc 'bw-device-power-level'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <BoxContainer Name="PowerLevelSelectorHBox" Access="Public" HorizontalAlignment="Center" />
             </BoxContainer>
         </BoxContainer>

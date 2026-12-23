@@ -13,8 +13,14 @@
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-temperature'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <device:DeviceDial Name="Dial" MaxValue="600" Unit="{Loc 'bw-device-unit-kelvin'}" HorizontalAlignment="Center" />
-                <BoxContainer Name="SpinboxHBox" Orientation="Horizontal" />
-                <Label Name="CelsiusLabel" StyleClasses="DeviceReadout" HorizontalAlignment="Center" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
+                    <device:DeviceDrum Name="TemperatureDrum" Access="Public" Digits="4" Decimals="2" Editable="True" />
+                    <Label Text="{Loc 'bw-device-unit-kelvin'}" StyleClasses="DeviceMarking" MinWidth="20" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
+                    <device:DeviceDrum Name="CelsiusDrum" Digits="4" Decimals="1" Signed="True" />
+                    <Label Text="{Loc 'bw-device-unit-celsius'}" StyleClasses="DeviceMarking" MinWidth="20" />
+                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>

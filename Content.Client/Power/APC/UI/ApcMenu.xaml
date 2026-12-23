@@ -12,14 +12,15 @@
             <PanelContainer StyleClasses="DevicePlate">
                 <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="132">
                     <Label Text="{Loc 'apc-menu-breaker-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                    <Label Name="LimitLabel" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                     <PanelContainer StyleClasses="DeviceHazard" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True">
                         <device:DeviceGuard Name="BreakerGuard" Guarded="False">
                             <device:DeviceBreaker Name="BreakerButton" />
                         </device:DeviceGuard>
                     </PanelContainer>
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
-                        <device:DeviceLamp Name="BreakerLamp" />
-                        <Label Name="BreakerLabel" StyleClasses="DeviceMarking" />
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalAlignment="Center">
+                        <device:DeviceSign Name="BreakerLamp" Text="{Loc 'bw-device-on'}" />
+                        <device:DeviceSign Name="TrippedLamp" Text="{Loc 'bw-device-tripped'}" />
                     </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
@@ -29,19 +30,22 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="3">
                         <Label Text="{Loc 'apc-menu-power-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                         <device:DeviceDial Name="LoadDial" Unit="{Loc 'bw-device-unit-load'}" />
+                        <device:DeviceDrum Name="LoadDrum" Digits="6" />
                     </BoxContainer>
                     <BoxContainer Orientation="Vertical" SeparationOverride="3">
                         <Label Text="{Loc 'bw-device-battery'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                        <device:DeviceDial Name="ChargeDial" DangerTo="0.2" Unit="%" />
+                        <device:DeviceDial Name="ChargeDial" DangerTo="20" MaxValue="100" Unit="%" />
+                        <device:DeviceDrum Name="ChargeDrum" Digits="3" />
                     </BoxContainer>
                 </BoxContainer>
-                <PanelContainer StyleClasses="DeviceScreen">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                        <device:DeviceField Name="PowerField" Key="{Loc 'apc-menu-power-label'}" />
-                        <device:DeviceField Name="ChargeField" Key="{Loc 'bw-device-battery'}" />
-                        <device:DeviceField Name="ExternalField" Key="{Loc 'apc-menu-external-label'}">
-                            <device:DeviceLamp Name="ExternalLamp" />
-                        </device:DeviceField>
+                <PanelContainer StyleClasses="DevicePlate">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Text="{Loc 'apc-menu-external-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="14" HorizontalAlignment="Center">
+                            <device:DeviceSign Name="ExternalNone" Text="{Loc 'apc-menu-power-state-none'}" />
+                            <device:DeviceSign Name="ExternalLow" Text="{Loc 'apc-menu-power-state-low'}" />
+                            <device:DeviceSign Name="ExternalGood" Text="{Loc 'apc-menu-power-state-good'}" />
+                        </BoxContainer>
                     </BoxContainer>
                 </PanelContainer>
             </BoxContainer>

@@ -19,11 +19,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <PanelContainer StyleClasses="DeviceBand BandEngineering" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="16 12 16 10" VerticalExpand="True">
 
-            <!-- The assembly on the screen -->
+            <!-- The assembly on a plate, parts that are missing are grey -->
             <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                <PanelContainer StyleClasses="DeviceScreen" SetWidth="216" VerticalExpand="True">
+                <PanelContainer StyleClasses="DeviceWell" SetWidth="216" VerticalExpand="True">
                     <BoxContainer Orientation="Vertical">
-                        <Label Name="StatusStateLabel" StyleClasses="DeviceReadoutGreen" Align="Center" />
                         <GridContainer Columns="3" VSeparationOverride="0" HSeparationOverride="0"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True">
                             <Control/>
@@ -41,6 +40,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         </GridContainer>
                     </BoxContainer>
                 </PanelContainer>
+                <device:DeviceSign Name="AssembledLamp" Text="{Loc 'bw-device-pa-assembled'}" />
+                <device:DeviceSign Name="IncompleteLamp" Text="{Loc 'bw-device-pa-incomplete'}" />
                 <Button Name="ScanButton" Text="{Loc 'particle-accelerator-control-menu-scan-parts-button'}" TextAlign="Center" />
             </BoxContainer>
 
@@ -59,10 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <device:DeviceBreaker Name="PowerBreaker" />
                         <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
                             <Label Text="{Loc 'bw-device-pa-power'}" StyleClasses="DeviceMarking" />
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                                <device:DeviceLamp Name="PowerLamp" />
-                                <Label Name="PowerLabel" StyleClasses="DeviceReadout" VerticalAlignment="Center" />
-                            </BoxContainer>
+                            <device:DeviceSign Name="PowerLamp" Text="{Loc 'bw-device-on'}" />
                         </BoxContainer>
                     </BoxContainer>
                 </PanelContainer>
@@ -70,8 +68,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
                         <Label Text="{Loc 'bw-device-pa-supply'}" StyleClasses="DeviceMarking" Align="Center" />
                         <device:DeviceDial Name="SupplyDial" Unit="%" MaxValue="150" DangerTo="99" HorizontalAlignment="Center" />
-                        <device:DeviceField Name="DrawField" Key="{Loc 'bw-device-pa-draw'}" />
-                        <device:DeviceField Name="ReceiveField" Key="{Loc 'bw-device-pa-receive'}" />
+                        <device:DeviceField Key="{Loc 'bw-device-pa-draw'}">
+                            <device:DeviceDrum Name="DrawDrum" Digits="5" />
+                        </device:DeviceField>
+                        <device:DeviceField Key="{Loc 'bw-device-pa-receive'}">
+                            <device:DeviceDrum Name="ReceiveDrum" Digits="5" />
+                        </device:DeviceField>
                     </BoxContainer>
                 </PanelContainer>
                 <!-- Lit when the limiter has been cut -->
@@ -80,7 +82,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                             <device:DeviceLamp Name="AlarmLamp" State="Red" />
                             <BoxContainer Orientation="Vertical">
-                                <Label Text="{Loc 'bw-device-pa-alarm'}" StyleClasses="DeviceReadout" />
+                                <Label Text="{Loc 'bw-device-pa-alarm'}" StyleClasses="DeviceMarking" />
                                 <Label Text="{Loc 'particle-accelerator-control-menu-service-manual-reference'}" StyleClasses="LabelSubText" />
                             </BoxContainer>
                         </BoxContainer>

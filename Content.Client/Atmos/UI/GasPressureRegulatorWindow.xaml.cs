@@ -15,26 +15,23 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
     {
         RobustXamlLoader.Load(this);
 
-        ThresholdInput.OnTextChanged += _ => SetThresholdButton.Disabled = false;
+        ThresholdInput.OnValueChanged += _ => SetThresholdButton.Disabled = false;
         SetThresholdButton.OnPressed += _ =>
         {
-            ThresholdPressureChanged?.Invoke(ThresholdInput.Text ??= "");
+            ThresholdPressureChanged?.Invoke(ThresholdInput.Value.ToString(CultureInfo.InvariantCulture)); // BW: drums
             SetThresholdButton.Disabled = true;
         };
 
         SetToCurrentPressureButton.OnPressed += _ =>
         {
-            if (InletPressureLabel.Text != null)
-            {
-                ThresholdInput.Text = InletPressureLabel.Text;
-            }
+            ThresholdInput.Value = float.Round(InletDrum.Value); // BW
 
             SetThresholdButton.Disabled = false;
         };
 
         ZeroThresholdButton.OnPressed += _ =>
         {
-            ThresholdInput.Text = "0";
+            ThresholdInput.Value = 0; // BW
             SetThresholdButton.Disabled = false;
         };
 
@@ -48,23 +45,21 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
 
         void AdjustThreshold(float adjustment)
         {
-            if (float.TryParse(ThresholdInput.Text, out var currentValue))
-            {
-                ThresholdInput.Text = (currentValue + adjustment).ToString(CultureInfo.CurrentCulture);
-                SetThresholdButton.Disabled = false;
-            }
+            // BW: drums
+            ThresholdInput.Value = Math.Max(0, ThresholdInput.Value + adjustment);
+            SetThresholdButton.Disabled = false;
         }
     }
 
     public event Action<string>? ThresholdPressureChanged;
 
     /// <summary>
-    /// Sets the current threshold pressure label. This is not setting the threshold input box.
+    /// Marks where the valve opens on the inlet dial. This is not setting the drums.
     /// </summary>
     /// <param name="threshold"> Threshold to set.</param>
     public void SetThresholdPressureLabel(float threshold)
     {
-        TargetPressureLabel.Text = threshold.ToString(CultureInfo.CurrentCulture);
+        InletDial.DangerFrom = threshold; // BW: dials instead of labels
     }
 
     /// <summary>
@@ -74,7 +69,7 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
     /// <param name="input">The threshold pressure value to autofill into the input field.</param>
     public void SetThresholdPressureInput(float input)
     {
-        ThresholdInput.Text = input.ToString(CultureInfo.CurrentCulture);
+        ThresholdInput.Value = input; // BW
     }
 
     /// <summary>
@@ -85,16 +80,10 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
     /// <param name="flowRate">The current flow rate through the valve.</param>
     public void UpdateInfo(float inletPressure, float outletPressure, float flowRate)
     {
-        // BW start: dials instead of bars, the red part of the inlet scale is where the valve opens
-        if (float.TryParse(TargetPressureLabel.Text, out var target))
-            InletDial.DangerFrom = target;
-
-        InletDial.Value = inletPressure;
-        OutletDial.Value = outletPressure;
+        // BW start: dials and drums, the red part of the inlet scale is where the valve opens
+        InletDial.Value = InletDrum.Value = inletPressure;
+        OutletDial.Value = OutletDrum.Value = outletPressure;
+        FlowDrum.Value = flowRate;
         // BW end
-
-        InletPressureLabel.Text = float.Round(inletPressure).ToString(CultureInfo.CurrentCulture);
-        OutletPressureLabel.Text = float.Round(outletPressure).ToString(CultureInfo.CurrentCulture);
-        CurrentFlowLabel.Text = float.IsNaN(flowRate) ? "0" : flowRate.ToString(CultureInfo.CurrentCulture);
     }
 }

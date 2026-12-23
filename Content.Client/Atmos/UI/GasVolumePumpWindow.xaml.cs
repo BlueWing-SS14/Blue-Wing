@@ -23,23 +23,25 @@ namespace Content.Client.Atmos.UI
 
             ToggleStatusButton.OnToggled += _ => ToggleStatusButtonPressed?.Invoke(ToggleStatusButton.Pressed);
 
-            PumpTransferRateInput.OnTextChanged += _ => SetTransferRateButton.Disabled = false;
+            PumpTransferRateInput.OnValueChanged += _ => SetTransferRateButton.Disabled = false;
             SetTransferRateButton.OnPressed += _ =>
             {
-                PumpTransferRateChanged?.Invoke(PumpTransferRateInput.Text ??= "");
+                PumpTransferRateChanged?.Invoke(PumpTransferRateInput.Value.ToString(CultureInfo.InvariantCulture)); // BW: drums
                 SetTransferRateButton.Disabled = true;
             };
 
             SetMaxRateButton.OnPressed += _ =>
             {
-                PumpTransferRateInput.Text = Atmospherics.MaxTransferRate.ToString(CultureInfo.CurrentCulture);
+                PumpTransferRateInput.Value = PumpTransferRateInput.MaxValue; // BW
                 SetTransferRateButton.Disabled = false;
             };
         }
 
         public void SetTransferRate(float rate, float maxRate) // BW: maxRate
         {
-            PumpTransferRateInput.Text = rate.ToString(CultureInfo.CurrentCulture);
+            // BW: drums
+            PumpTransferRateInput.MaxValue = maxRate;
+            PumpTransferRateInput.Value = rate;
             Dial.MaxValue = maxRate; // BW
             Dial.Value = rate; // BW
         }

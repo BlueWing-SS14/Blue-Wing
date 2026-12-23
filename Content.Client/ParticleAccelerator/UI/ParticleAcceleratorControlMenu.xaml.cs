@@ -10,7 +10,6 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
-using Robust.Shared.Noise;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Client.Player;
@@ -25,9 +24,6 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 
     private readonly AccessReaderSystem _accessReader;
 
-    private readonly FastNoiseLite _drawNoiseGenerator;
-
-    private float _time;
     private int _lastDraw;
     private int _lastReceive;
 
@@ -45,14 +41,9 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
         IoCManager.InjectDependencies(this);
 
         _accessReader = _entityManager.System<AccessReaderSystem>();
-        _drawNoiseGenerator = new();
-        _drawNoiseGenerator.SetFractalType(FastNoiseLite.FractalType.FBm);
-        _drawNoiseGenerator.SetFrequency(0.5f);
-
         MouseFilter = MouseFilterMode.Stop;
 
         // BW start: a lever and a knife switch
-        StatusStateLabel.Text = Loc.GetString("bw-device-pa-unknown");
         StrengthLever.DangerFrom = 4;
         StrengthLever.OnPositionSelected += PowerStateChanged;
         PowerBreaker.OnToggled += args => OnOverallState?.Invoke(args.Pressed);
@@ -111,8 +102,8 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
             uiState.Enabled,
             uiState.WirePowerBlock);
         // BW start
-        StatusStateLabel.Text = Loc.GetString(uiState.Assembled ? "bw-device-pa-assembled" : "bw-device-pa-incomplete");
-        StatusStateLabel.FontColorOverride = uiState.Assembled ? null : DevicePalettes.Rust;
+        AssembledLamp.State = uiState.Assembled ? DeviceLampState.Green : DeviceLampState.Off;
+        IncompleteLamp.State = uiState.Assembled ? DeviceLampState.Off : DeviceLampState.Red;
         // BW end
         UpdatePowerState(uiState.State, uiState.Enabled, uiState.Assembled, uiState.MaxLevel);
         UpdatePreview(uiState);
@@ -151,7 +142,6 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
         PowerBreaker.Pressed = enabled;
         PowerBreaker.Disabled = cantUse;
         PowerLamp.State = enabled ? DeviceLampState.Green : DeviceLampState.Off;
-        PowerLabel.Text = Loc.GetString(enabled ? "bw-device-on" : "bw-device-off");
         StrengthLever.Disabled = cantUse || !enabled;
         // BW end
     }
@@ -171,26 +161,15 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
     {
         base.FrameUpdate(args);
 
-        // BW start: numbers and a dial of how much of the draw is covered
+        // BW start: drums and a dial of how much of the draw is covered
         if (!_assembled)
         {
-            DrawField.Value = ReceiveField.Value = Loc.GetString("bw-device-pa-none");
-            SupplyDial.Value = 0;
+            DrawDrum.Value = ReceiveDrum.Value = SupplyDial.Value = 0;
             return;
         }
 
-        _time += args.DeltaSeconds;
-
-        var watts = 0;
-        if (_lastDraw != 0)
-        {
-            var val = _drawNoiseGenerator.GetNoise(_time, 0f);
-            watts = (int) (_lastDraw + val * 5);
-        }
-
-        DrawField.Value = Loc.GetString("bw-device-pa-watts", ("watts", $"{watts:##,##0}"));
-        ReceiveField.Value = Loc.GetString("bw-device-pa-watts", ("watts", $"{_lastReceive:##,##0}"));
-        ReceiveField.ValueColor = _lastReceive < _lastDraw ? DevicePalettes.Rust : null;
+        DrawDrum.Value = _lastDraw;
+        ReceiveDrum.Value = _lastReceive;
         SupplyDial.Value = _lastDraw > 0 ? _lastReceive * 100f / _lastDraw : 0;
         // BW end
     }

@@ -1,24 +1,29 @@
 # Parts of devices
 bw-device-guard = Lift the cover
 bw-device-on = On
-bw-device-off = Off
+bw-device-tripped = Overload
+bw-device-moles = { $amount } mol
+bw-device-kelvins = In kelvins:
+bw-device-limit = Limit { POWERWATTS($power) }
+bw-device-drum-hint = Click the number to type it in
 bw-device-battery = Battery
 bw-device-unit-load = W
 bw-device-unit-pressure = kPa
 bw-device-unit-rate = L/s
 bw-device-unit-kelvin = K
 bw-device-unit-celsius = °C
-bw-device-celsius = { $value } °C
 
 # Atmos
 bw-device-canister = Canister
-bw-device-port = Port:
+bw-device-port-connected = Port connected
 bw-device-tank-none = No tank
 bw-device-release-pressure = Release pressure, kPa
 bw-device-valve = Release valve
 bw-device-valve-open = Open
 bw-device-valve-close = Close
 bw-device-output-pressure = Output pressure
+bw-device-threshold = Threshold, kPa
+bw-device-flow = Flow, L/s
 bw-device-transfer-rate = Transfer rate
 bw-device-temperature = Temperature
 bw-device-thermostat = Thermostat
@@ -26,6 +31,10 @@ bw-device-power-level = Power level
 bw-device-node-primary = Primary port, %
 bw-device-node-side = Side port, %
 bw-device-filtering = Filtering
+bw-device-tank-pressure = In the tank
+bw-device-mask = Mask connected
+bw-device-mask-connect = Connect the mask
+bw-device-mask-disconnect = Disconnect the mask
 
 # Lathe
 bw-device-lathe-idle = Idle
@@ -71,8 +80,7 @@ bw-device-fax-busy = Transmitting
 
 # Jukebox
 bw-device-jukebox-playing = Playing
-bw-device-jukebox-paused = Paused
-bw-device-jukebox-stopped = Stopped
+bw-device-jukebox-length = Runs { $time }
 
 # Smart fridge
 bw-device-fridge-amount = In stock
@@ -84,12 +92,9 @@ bw-device-fridge-remove = Take off
 bw-device-pa-strength = Strength
 bw-device-pa-power = Main breaker
 bw-device-pa-supply = Supply
-bw-device-pa-draw = Draw
-bw-device-pa-receive = Received
-bw-device-pa-watts = { $watts } W
-bw-device-pa-none = N/A
+bw-device-pa-draw = Draw, W
+bw-device-pa-receive = Received, W
 bw-device-pa-alarm = Limiter failure
-bw-device-pa-unknown = No data
 bw-device-pa-assembled = Assembly complete
 bw-device-pa-incomplete = Parts missing
 

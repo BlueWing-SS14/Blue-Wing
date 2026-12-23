@@ -13,23 +13,27 @@
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-output-pressure'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <device:DeviceDial Name="Dial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
-                <LineEdit Name="MixerPressureOutputInput" />
+                <device:DeviceDrum Name="MixerPressureOutputInput" Digits="4" Decimals="1" Editable="True" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                     <Button Name="SetMaxPressureButton" Text="{Loc comp-gas-mixer-ui-mixer-max}" HorizontalExpand="True" />
                     <Button Name="SetOutputPressureButton" Text="{Loc comp-gas-mixer-ui-mixer-set}" HorizontalExpand="True" Disabled="True" />
                 </BoxContainer>
-                <PanelContainer StyleClasses="DevicePlate">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
-                        <device:DeviceField Key="{Loc 'bw-device-node-primary'}">
-                            <LineEdit Name="MixerNodeOneInput" MinWidth="76" />
-                        </device:DeviceField>
-                        <device:DeviceField Key="{Loc 'bw-device-node-side'}">
-                            <LineEdit Name="MixerNodeTwoInput" MinWidth="76" />
-                        </device:DeviceField>
-                        <Button Name="SetMixerPercentageButton" Text="{Loc comp-gas-mixer-ui-mixer-set}" Disabled="True" />
-                    </BoxContainer>
-                </PanelContainer>
             </BoxContainer>
         </BoxContainer>
+        <PanelContainer StyleClasses="DevicePlate" Margin="14 0 14 14">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                        <Label Text="{Loc 'bw-device-node-primary'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                        <device:DeviceDrum Name="MixerNodeOneInput" Digits="3" Decimals="2" MaxValue="100" Editable="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                        <Label Text="{Loc 'bw-device-node-side'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                        <device:DeviceDrum Name="MixerNodeTwoInput" Digits="3" Decimals="2" MaxValue="100" Editable="True" />
+                    </BoxContainer>
+                </BoxContainer>
+                <Button Name="SetMixerPercentageButton" Text="{Loc comp-gas-mixer-ui-mixer-set}" Disabled="True" />
+            </BoxContainer>
+        </PanelContainer>
     </BoxContainer>
 </controls:FancyWindow>

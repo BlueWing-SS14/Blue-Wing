@@ -22,7 +22,7 @@ namespace Content.Client.Atmos.UI
                 _maxPressure = value;
                 Dial.MaxValue = value; // BW
 
-                PumpPressureOutputInput.Value = MathF.Min(value, PumpPressureOutputInput.Value);
+                PumpPressureOutputInput.MaxValue = value; // BW
             }
         }
 
@@ -38,7 +38,6 @@ namespace Content.Client.Atmos.UI
 
             SetOutputPressureButton.OnPressed += _ =>
             {
-                PumpPressureOutputInput.Value = Math.Clamp(PumpPressureOutputInput.Value, 0f, _maxPressure);
                 PumpOutputPressureChanged?.Invoke(PumpPressureOutputInput.Value);
                 SetOutputPressureButton.Disabled = true;
             };

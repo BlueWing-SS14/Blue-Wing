@@ -25,40 +25,46 @@ namespace Content.Client.Atmos.UI
 
             ToggleStatusButton.OnToggled += _ => ToggleStatusButtonPressed?.Invoke(ToggleStatusButton.Pressed);
 
-            MixerPressureOutputInput.OnTextChanged += _ => SetOutputPressureButton.Disabled = false;
+            MixerPressureOutputInput.OnValueChanged += _ => SetOutputPressureButton.Disabled = false;
             SetOutputPressureButton.OnPressed += _ =>
             {
-                MixerOutputPressureChanged?.Invoke(MixerPressureOutputInput.Text ??= "");
+                MixerOutputPressureChanged?.Invoke(MixerPressureOutputInput.Value.ToString(CultureInfo.InvariantCulture)); // BW: drums
                 SetOutputPressureButton.Disabled = true;
             };
 
             SetMaxPressureButton.OnPressed += _ =>
             {
-                MixerPressureOutputInput.Text = Atmospherics.MaxOutputPressure.ToString(CultureInfo.CurrentCulture);
+                MixerPressureOutputInput.Value = Atmospherics.MaxOutputPressure; // BW
                 SetOutputPressureButton.Disabled = false;
             };
 
-            MixerNodeOneInput.OnTextChanged += _ =>
+            MixerNodeOneInput.OnValueChanged += value =>
             {
+                MixerNodeTwoInput.Value = 100 - value; // BW: the two are geared together
                 SetMixerPercentageButton.Disabled = false;
                 NodeOneLastEdited = true;
             };
-            MixerNodeTwoInput.OnTextChanged += _ =>
+            MixerNodeTwoInput.OnValueChanged += value =>
             {
+                MixerNodeOneInput.Value = 100 - value; // BW
                 SetMixerPercentageButton.Disabled = false;
                 NodeOneLastEdited = false;
             };
 
             SetMixerPercentageButton.OnPressed += _ =>
             {
-                MixerNodePercentageChanged?.Invoke(NodeOneLastEdited ? MixerNodeOneInput.Text ??= "" : MixerNodeTwoInput.Text ??= "");
+                // BW: drums
+                var node = NodeOneLastEdited ? MixerNodeOneInput : MixerNodeTwoInput;
+                MixerNodePercentageChanged?.Invoke(node.Value.ToString(CultureInfo.InvariantCulture));
                 SetMixerPercentageButton.Disabled = true;
             };
         }
 
         public void SetOutputPressure(float pressure)
         {
-            MixerPressureOutputInput.Text = pressure.ToString(CultureInfo.CurrentCulture);
+            // BW: drums
+            MixerPressureOutputInput.MaxValue = Atmospherics.MaxOutputPressure;
+            MixerPressureOutputInput.Value = pressure;
             Dial.MaxValue = Atmospherics.MaxOutputPressure; // BW
             Dial.Value = pressure; // BW
         }
@@ -66,10 +72,10 @@ namespace Content.Client.Atmos.UI
         public void SetNodePercentages(float nodeOne)
         {
             nodeOne *= 100.0f;
-            MixerNodeOneInput.Text = nodeOne.ToString("0.##", CultureInfo.CurrentCulture);
+            MixerNodeOneInput.Value = nodeOne; // BW
 
             float nodeTwo = 100.0f - nodeOne;
-            MixerNodeTwoInput.Text = nodeTwo.ToString("0.##", CultureInfo.CurrentCulture);
+            MixerNodeTwoInput.Value = nodeTwo; // BW
         }
 
         public void SetMixerStatus(bool enabled)

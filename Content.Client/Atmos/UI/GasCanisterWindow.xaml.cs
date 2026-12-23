@@ -36,12 +36,12 @@ namespace Content.Client.Atmos.UI
             TankEjectButton.OnPressed += _ => TankEjectButtonPressed?.Invoke();
             ReleasePressureSlider.OnKeyBindUp += OnReleasePressureSliderReleased;
             ReleasePressureSlider.OnValueChanged += OnReleasePressureSliderChanged;
-            ReleasePressure.OnValueChanged += OnReleasePressureChanged;
+            ReleasePressure.OnCommitted += OnReleasePressureChanged;
         }
 
-        private void OnReleasePressureChanged(FloatSpinBox.FloatSpinBoxEventArgs args)
+        private void OnReleasePressureChanged(float pressure) // BW: drums
         {
-            var value = Math.Clamp(args.Value, ReleasePressureSlider.MinValue, ReleasePressureSlider.MaxValue);
+            var value = Math.Clamp(pressure, ReleasePressureSlider.MinValue, ReleasePressureSlider.MaxValue);
 
             ReleasePressureSlider.SetValueWithoutEvent(value);
             ReleasePressureSet?.Invoke(value);
@@ -68,20 +68,12 @@ namespace Content.Client.Atmos.UI
         public void SetCanisterPressure(float pressure)
         {
             CanisterDial.Value = pressure; // BW
-            CanisterPressureLabel.Text = Loc.GetString("comp-gas-canister-ui-pressure", ("pressure", Math.Round(pressure)));
+            CanisterDrum.Value = pressure; // BW
         }
 
         public void SetPortStatus(bool status)
         {
             PortLamp.State = status ? DeviceLampState.Green : DeviceLampState.Off; // BW
-            if (status)
-            {
-                PortStatusLabel.Text = Loc.GetString("comp-gas-canister-ui-port-connected");
-            }
-            else
-            {
-                PortStatusLabel.Text = Loc.GetString("comp-gas-canister-ui-port-disconnected");
-            }
         }
 
         public void SetTankLabel(string? label)
@@ -100,13 +92,17 @@ namespace Content.Client.Atmos.UI
         public void SetTankPressure(float pressure)
         {
             TankDial.Value = pressure; // BW
-            TankPressureLabel.Text = Loc.GetString("comp-gas-canister-ui-pressure", ("pressure", Math.Round(pressure)));
+            TankDrum.Value = pressure; // BW
         }
 
         public void SetReleasePressureRange(float min, float max)
         {
             ReleasePressureSlider.MinValue = min;
             ReleasePressureSlider.MaxValue = max;
+            // BW start
+            ReleasePressure.MinValue = min;
+            ReleasePressure.MaxValue = max;
+            // BW end
         }
 
         public void SetReleasePressure(float pressure)
@@ -114,8 +110,11 @@ namespace Content.Client.Atmos.UI
             if (MathHelper.CloseTo(pressure, ReleasePressure.Value))
                 return;
 
-            if(!ReleasePressureSlider.Grabbed)
-                ReleasePressureSlider.SetValueWithoutEvent(pressure);
+            // BW: the drums follow the hand
+            if (ReleasePressureSlider.Grabbed)
+                return;
+
+            ReleasePressureSlider.SetValueWithoutEvent(pressure);
             ReleasePressure.Value = pressure;
         }
 

@@ -42,9 +42,9 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
         SendMessage(new SpaceHeaterChangeTemperatureMessage(changeAmount));
     }
 
-    private void OnModeChanged(OptionButton.ItemSelectedEventArgs args)
+    private void OnModeChanged(RadioOptionItemSelectedEventArgs<int> args) // BW
     {
-        _window?.ModeSelector.SelectId(args.Id);
+        _window?.ModeSelector.Select(args.Id); // BW
         SendMessage(new SpaceHeaterChangeModeMessage((SpaceHeaterMode)args.Id));
     }
 
@@ -65,7 +65,7 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
             return;
 
         _window.SetActive(cast.Enabled);
-        _window.ModeSelector.SelectId((int)cast.Mode);
+        _window.ModeSelector.Select((int)cast.Mode); // BW
         _window.PowerLevelSelector.Select((int)cast.PowerLevel);
 
         _window.MinTemp = cast.MinTemperature;
