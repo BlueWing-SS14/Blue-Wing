@@ -19,8 +19,8 @@
         <BoxContainer Name="CryoSection"
                       VerticalExpand="True"
                       Orientation="Vertical"
-                      MinWidth="250"
-                      MaxWidth="250">
+                      MinWidth="350"
+                      MaxWidth="350"> <!-- BW: 350 instead of 250, fits the russian buttons -->
 
             <!-- Flavor text -->
             <BoxContainer Orientation="Horizontal"

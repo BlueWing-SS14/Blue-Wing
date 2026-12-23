@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 StyleClasses="ButtonSquare"
                 Margin="-1 0 0 0">
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Name="BeaconNameLabel" />
+                <Label Name="BeaconNameLabel" HorizontalExpand="True" ClipText="True" /> <!-- BW: clip inside the button -->
             </BoxContainer>
         </Button>
     </BoxContainer>

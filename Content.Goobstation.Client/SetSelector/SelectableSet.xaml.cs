@@ -13,7 +13,7 @@ public sealed partial class SelectableSet : Control
 
         Icon.Texture = spriteSystem.Frame0(set.Sprite);
         SetName.Text = Loc.GetString(set.Name);
-        SetDescription.Text = Loc.GetString(set.Description);
+        SetDescription.SetMessage(Loc.GetString(set.Description)); // BW: wraps
         SetButton.Text = Loc.GetString(set.Selected ? "set-selector-button-deselect" : "set-selector-button-select");
         SetButton.ModulateSelfOverride = set.Selected ? new Color(40, 84, 35) : new Color(68, 75, 103);
     }
