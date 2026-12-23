@@ -24,6 +24,9 @@ public sealed partial class ChangelingTest : GameTest
     private static EntProtoId Fleshmend = "StatusEffectFleshmend";
     private static EntProtoId Urist = "MobHuman";
 
+    // BW: the gamerule outlives the test and keeps the player as its antag, don't share it with other tests
+    public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
+
     [SidedDependency(Side.Server)] private AntagVerbSystem _smite = default!;
     [SidedDependency(Side.Server)] private DamageableSystem _damage = default!;
     [SidedDependency(Side.Server)] private SharedActionsSystem _actions = default!;
