@@ -332,10 +332,11 @@ public sealed partial class StationMapView : NavMapControl
         at = new Vector2(MathF.Round(at.X), MathF.Round(at.Y));
         var gap = 12 * UIScale;
         var faint = TerminalPalette.Amber.WithAlpha(0.35f);
-        handle.DrawRect(new UIBox2(0, at.Y, at.X - gap, at.Y + Line), faint);
-        handle.DrawRect(new UIBox2(at.X + gap, at.Y, PixelWidth, at.Y + Line), faint);
-        handle.DrawRect(new UIBox2(at.X, 0, at.X + Line, at.Y - gap), faint);
-        handle.DrawRect(new UIBox2(at.X, at.Y + gap, at.X + Line, PixelHeight), faint);
+        // The map can be dragged until the mark is at the edge or past it, a line has no length there.
+        handle.DrawRect(new UIBox2(0, at.Y, Math.Max(0, at.X - gap), at.Y + Line), faint);
+        handle.DrawRect(new UIBox2(Math.Min(PixelWidth, at.X + gap), at.Y, PixelWidth, at.Y + Line), faint);
+        handle.DrawRect(new UIBox2(at.X, 0, at.X + Line, Math.Max(0, at.Y - gap)), faint);
+        handle.DrawRect(new UIBox2(at.X, Math.Min(PixelHeight, at.Y + gap), at.X + Line, PixelHeight), faint);
 
         // A diamond made of rows, like everything else on this screen.
         var cell = MathF.Max(1, MathF.Round(2 * UIScale));
