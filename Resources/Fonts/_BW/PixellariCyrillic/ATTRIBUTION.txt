@@ -1,0 +1,3 @@
+Pixellari by Zacchary Dempsey-Plante, Cyrillic glyphs by YuRaNnNzZZ.
+Licensed under the SIL Open Font License 1.1, see LICENSE.txt.
+Source: https://github.com/YuRaNnNzZZ/PixellariCyrillic
