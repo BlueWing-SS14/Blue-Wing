@@ -1,7 +1,7 @@
 - type: alert
   id: Fibrillations
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: fibrillations
   name: alerts-fibr-name
   description: alerts-fibr-desc
@@ -9,7 +9,7 @@
 - type: alert
   id: HeartStop
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: heartstop
   name: alerts-heartstop-name
   description: alerts-heartstop-desc
@@ -17,7 +17,7 @@
 - type: alert
   id: Lobotomy
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: lobotomy
   name: alerts-lobotomy-name
   description: alerts-lobotomy-desc
@@ -25,7 +25,7 @@
 - type: alert
   id: BrainOxygenUnstable
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: lung-oxy
   name: alerts-brain-oxygen-unstable-name
   description: alerts-brain-oxygen-unstable-desc
@@ -33,7 +33,7 @@
 - type: alert
   id: BrainOxygenDangerous
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: lung-oxy-severe
   name: alerts-brain-oxygen-dangerous-name
   description: alerts-brain-oxygen-dangerous-desc
@@ -41,7 +41,7 @@
 - type: alert
   id: BrainOxygenCritical
   icons:
-  - sprite: /Textures/_Inky/Interface/Inkymed/alerts.rsi
+  - sprite: /Textures/_BW/Interface/Alerts/inkymed.rsi # BW
     state: lung-oxy-max
   name: alerts-brain-oxygen-critical-name
   description: alerts-brain-oxygen-critical-desc
