@@ -26,19 +26,6 @@ public sealed partial class EmojiPickerPopup : Popup
     private const float EmojiButtonSize = 42f;
     private const float ResizeMargin = 8f;
 
-    private static readonly StyleBoxFlat EmojiButtonStyleBox = new()
-    {
-        BackgroundColor = Color.White,
-        ContentMarginLeftOverride = 2f,
-        ContentMarginRightOverride = 2f,
-        ContentMarginTopOverride = 2f,
-        ContentMarginBottomOverride = 2f,
-        PaddingLeft = 1f,
-        PaddingRight = 1f,
-        PaddingTop = 1f,
-        PaddingBottom = 1f
-    };
-
     private DragMode _currentDrag = DragMode.None;
     private Vector2 _dragOffsetTopLeft;
     private Vector2 _dragOffsetBottomRight;
@@ -119,7 +106,7 @@ public sealed partial class EmojiPickerPopup : Popup
         {
             MinSize = new Vector2(EmojiButtonSize),
             ToolTip = $":{emoji.Alias}:",
-            StyleBoxOverride = EmojiButtonStyleBox
+            StyleClasses = { TerminalClass.ListKey } // BW
         };
 
         emojiButton.AddChild(ChatEmojiRichText.CreatePickerTextureRect(_resourceCache, emoji));
@@ -199,7 +186,8 @@ public sealed partial class EmojiPickerPopup : Popup
             {
                 Group = _categoryGroup,
                 MinSize = new Vector2(32f),
-                ToolTip = GetCategoryName(category)
+                ToolTip = GetCategoryName(category),
+                StyleClasses = { TerminalClass.ListKey } // BW
             };
 
             button.AddChild(

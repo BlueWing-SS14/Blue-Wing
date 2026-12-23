@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Client._RW.UserInterface.Systems.Chat.Controls;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
@@ -11,7 +12,7 @@ public partial class ChatInputBox
         EmojiButton = new EmojiPickerButton
         {
             Name = "EmojiButton",
-            StyleClasses = { StyleClassChatFilterOptionButton }
+            StyleClasses = { TerminalClass.ListKey } // BW
         };
         EmojiButton.OnEmojiPicked += InsertEmoji;
         Container.AddChild(EmojiButton);

@@ -143,6 +143,7 @@ bw-terminal-circuit-string = Строка
 
 bw-terminal-chat-prompt = { $channel }>
 bw-terminal-chat-filter = Фильтр
+bw-terminal-chat-emoji = :)
 bw-terminal-chat-channels = Каналы
 bw-terminal-chat-info = { $talk-key } - говорить, { $cycle-key } - канал
 bw-terminal-chat-info-talk = { $talk-key } - говорить
