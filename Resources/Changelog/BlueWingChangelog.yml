@@ -146,3 +146,14 @@ Entries:
   id: 8
   time: '2026-12-23T04:03:35.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/30
+- author: AwareFoxy
+  changes:
+  - type: Fix
+    message: В титрах в конце раунда снова видны русские буквы.
+  - type: Fix
+    message: У куклы состояния тела снова есть кисти и стопы.
+  - type: Fix
+    message: Абдукторы, расколотые и пряничные человечки больше не задыхаются.
+  id: 9
+  time: '2026-12-23T07:51:25.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/31
