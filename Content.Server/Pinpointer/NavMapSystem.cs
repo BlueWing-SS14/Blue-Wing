@@ -167,6 +167,13 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
             component.Text = Loc.GetString(component.DefaultText);
             Dirty(uid, component);
         }
+        // BW start: names on maps are in English
+        else if (component.Text != null)
+        {
+            component.Text = Content.Trauma.Common.Localizations.PlaceNames.Localize(component.Text);
+            Dirty(uid, component);
+        }
+        // BW end
 
         UpdateNavMapBeaconData(uid, component);
     }

@@ -170,6 +170,8 @@ public sealed partial class FaxSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, FaxMachineComponent component, MapInitEvent args)
     {
+        component.FaxName = Content.Trauma.Common.Localizations.PlaceNames.Localize(component.FaxName); // BW: names on maps are in English
+
         // Load all faxes on map in cache each other to prevent taking same name by user created fax
         Refresh(uid, component);
     }
