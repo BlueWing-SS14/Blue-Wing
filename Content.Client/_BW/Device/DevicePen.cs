@@ -42,6 +42,28 @@ public readonly struct DevicePen(DrawingHandleScreen handle, float scale)
     }
 
     /// <summary>
+    ///     A filled circle with its middle at a point.
+    /// </summary>
+    public void Disc(float x, float y, float radius, Color color)
+    {
+        for (var row = -MathF.Floor(radius); row <= radius; row++)
+        {
+            var half = MathF.Round(MathF.Sqrt((radius + 0.5f) * (radius + 0.5f) - row * row));
+            Rect(x - half, y + row, half * 2, 1, color);
+        }
+    }
+
+    /// <summary>
+    ///     A round flat part with a dark outline.
+    /// </summary>
+    public void RoundPart(float x, float y, float radius, Color color, Color light)
+    {
+        Disc(x, y, radius, DevicePalettes.Outline);
+        Disc(x, y, radius - 1, light);
+        Disc(x, y + 1, radius - 2, color);
+    }
+
+    /// <summary>
     ///     A stepped line of squares.
     /// </summary>
     public void Line(Vector2 from, Vector2 to, float width, Color color)

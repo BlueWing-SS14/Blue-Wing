@@ -2,17 +2,24 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:atmos="clr-namespace:Content.Client._BW.Atmos"
     StyleClasses="DeviceCabinet"
     MinSize="310 0" Resizable="False" Title="{Loc 'bw-window-volume-pump'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
-            <PanelContainer StyleClasses="DevicePlate" VerticalAlignment="Top">
-                <device:DeviceBreaker Name="ToggleStatusButton" />
-            </PanelContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
+                    <device:DeviceBreaker Name="ToggleStatusButton" />
+                </PanelContainer>
+                <Control VerticalExpand="True" />
+                <atmos:PipeScheme Kind="VolumePump" />
+                <Control VerticalExpand="True" />
+                <device:MakerPlate Name="Plate" />
+            </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-transfer-rate'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <device:DeviceDial Name="Dial" MaxValue="200" Unit="{Loc 'bw-device-unit-rate'}" HorizontalAlignment="Center" />
+                <device:DeviceDial Name="Dial" MaxValue="200" Numbers="True" Wedge="True" SetSize="204 114" Unit="{Loc 'bw-device-unit-rate'}" HorizontalAlignment="Center" />
                 <device:DeviceDrum Name="PumpTransferRateInput" Digits="4" Decimals="1" Editable="True" />
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                     <Button Name="SetMaxRateButton" Text="{Loc comp-gas-pump-ui-pump-set-max}" HorizontalExpand="True" />

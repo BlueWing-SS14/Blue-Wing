@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Client.Power.Components;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos; // BW
@@ -32,7 +33,13 @@ public sealed partial class GasThermomachineWindow : FancyWindow
     /// </summary>
     public void SetRange(bool heater, float min, float max)
     {
-        Dial.MaxValue = MathF.Max(600, max);
+        // Round numbers on the scale.
+        Dial.MaxValue = MathF.Ceiling(MathF.Max(600, max) / 600) * 600;
+        Badge.Heater = Fins.Copper = heater;
+        Plate.SetLines(
+            Loc.GetString(heater ? "bw-device-heater-model" : "bw-device-freezer-model"),
+            heater ? Loc.GetString("bw-device-heater-max", ("temperature", (int) max)) : Loc.GetString("bw-device-freezer-min", ("temperature", (int) min)),
+            MakerPlate.Serial(_entManager, Entity));
         Dial.DangerFrom = heater ? max : float.PositiveInfinity;
         Dial.DangerTo = heater ? float.NegativeInfinity : min;
         TemperatureDrum.MinValue = heater ? Atmospherics.TCMB : min;

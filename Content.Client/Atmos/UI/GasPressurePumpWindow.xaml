@@ -2,6 +2,7 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:atmos="clr-namespace:Content.Client._BW.Atmos"
     StyleClasses="DeviceCabinet"
     MinSize="310 0" Resizable="False" Title="{Loc 'bw-window-pressure-pump'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
@@ -11,7 +12,9 @@
                 <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
                     <device:DeviceBreaker Name="ToggleStatusButton" />
                 </PanelContainer>
-                <Control VerticalExpand="True" />
+                <Control VerticalExpand="True" MinHeight="8" />
+                <atmos:PipeScheme Kind="Pump" />
+                <Control VerticalExpand="True" MinHeight="8" />
                 <PanelContainer StyleClasses="DeviceMakerPlate">
                     <BoxContainer Orientation="Vertical">
                         <Label Text="{Loc 'bw-device-pump-model'}" StyleClasses="DeviceEngraving" Align="Center" />

@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Shared.Atmos.Piping.Portable.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -25,11 +26,12 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
         _window = this.CreateWindow<SpaceHeaterWindow>();
 
         _window.ToggleStatusButton.OnToggled += _ => OnToggleStatusButtonPressed();
-        _window.IncreaseTempRange.OnPressed += _ => OnTemperatureRangeChanged(_window.TemperatureChangeDelta);
-        _window.DecreaseTempRange.OnPressed += _ => OnTemperatureRangeChanged(-_window.TemperatureChangeDelta);
-        _window.ModeSelector.OnItemSelected += OnModeChanged;
-
-        _window.PowerLevelSelector.OnItemSelected += OnPowerLevelChange;
+        // BW start
+        _window.OnMode += mode => SendMessage(new SpaceHeaterChangeModeMessage(mode));
+        _window.OnPowerLevel += level => SendMessage(new SpaceHeaterChangePowerLevelMessage(level));
+        _window.OnTemperature += OnTemperatureRangeChanged;
+        _window.SetPlate(MakerPlate.Serial(EntMan, Owner));
+        // BW end
     }
 
     private void OnToggleStatusButtonPressed()
@@ -40,18 +42,6 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
     private void OnTemperatureRangeChanged(float changeAmount)
     {
         SendMessage(new SpaceHeaterChangeTemperatureMessage(changeAmount));
-    }
-
-    private void OnModeChanged(RadioOptionItemSelectedEventArgs<int> args) // BW
-    {
-        _window?.ModeSelector.Select(args.Id); // BW
-        SendMessage(new SpaceHeaterChangeModeMessage((SpaceHeaterMode)args.Id));
-    }
-
-    private void OnPowerLevelChange(RadioOptionItemSelectedEventArgs<int> args)
-    {
-        _window?.PowerLevelSelector.Select(args.Id);
-        SendMessage(new SpaceHeaterChangePowerLevelMessage((SpaceHeaterPowerLevel)args.Id));
     }
 
     /// <summary>
@@ -65,8 +55,7 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
             return;
 
         _window.SetActive(cast.Enabled);
-        _window.ModeSelector.Select((int)cast.Mode); // BW
-        _window.PowerLevelSelector.Select((int)cast.PowerLevel);
+        _window.SetKeys(cast.Mode, cast.PowerLevel); // BW
 
         _window.MinTemp = cast.MinTemperature;
         _window.MaxTemp = cast.MaxTemperature;

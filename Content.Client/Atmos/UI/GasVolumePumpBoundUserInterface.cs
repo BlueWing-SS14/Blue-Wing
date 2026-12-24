@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Localizations;
@@ -31,6 +32,7 @@ namespace Content.Client.Atmos.UI
             if (EntMan.TryGetComponent(Owner, out GasVolumePumpComponent? pump))
             {
                 _maxTransferRate = pump.MaxTransferRate;
+                _window.SetPlate(pump.MaxTransferRate, MakerPlate.Serial(EntMan, Owner)); // BW
             }
 
             _window.ToggleStatusButtonPressed += OnToggleStatusButtonPressed;

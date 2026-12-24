@@ -58,7 +58,9 @@ namespace Content.Client.Atmos.UI
 
         public void SetOutputPressure(float pressure)
         {
-            PumpPressureOutputInput.Value = pressure;
+            // BW: a number that has not been set yet stays
+            if (SetOutputPressureButton.Disabled)
+                PumpPressureOutputInput.Value = pressure;
             Dial.Value = pressure; // BW
         }
 

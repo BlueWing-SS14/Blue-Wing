@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Client.Atmos.EntitySystems;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Piping.Trinary.Components;
@@ -24,6 +25,10 @@ public sealed partial class GasFilterBoundUserInterface(EntityUid owner, Enum ui
 
         _window = this.CreateWindow<GasFilterWindow>();
         _window.PopulateGasList(_atmosphere.Gases);
+        // BW start: the mirrored machine is another prototype
+        if (EntMan.TryGetComponent(Owner, out GasFilterComponent? machine))
+            _window.SetMachine(EntMan.GetComponent<MetaDataComponent>(Owner).EntityPrototype?.ID.Contains("Flipped") == true, machine.MaxTransferRate, MakerPlate.Serial(EntMan, Owner));
+        // BW end
 
         _window.ToggleStatusButtonPressed += OnToggleStatusButtonPressed;
         _window.FilterTransferRateChanged += OnFilterTransferRatePressed;

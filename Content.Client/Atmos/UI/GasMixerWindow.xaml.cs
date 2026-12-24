@@ -41,15 +41,27 @@ namespace Content.Client.Atmos.UI
             MixerNodeOneInput.OnValueChanged += value =>
             {
                 MixerNodeTwoInput.Value = 100 - value; // BW: the two are geared together
+                Ruler.Share = value; // BW
                 SetMixerPercentageButton.Disabled = false;
                 NodeOneLastEdited = true;
             };
             MixerNodeTwoInput.OnValueChanged += value =>
             {
                 MixerNodeOneInput.Value = 100 - value; // BW
+                Ruler.Share = 100 - value; // BW
                 SetMixerPercentageButton.Disabled = false;
                 NodeOneLastEdited = false;
             };
+
+            // BW start
+            Ruler.OnMoved += share =>
+            {
+                MixerNodeOneInput.Value = share;
+                MixerNodeTwoInput.Value = 100 - share;
+                SetMixerPercentageButton.Disabled = false;
+                NodeOneLastEdited = true;
+            };
+            // BW end
 
             SetMixerPercentageButton.OnPressed += _ =>
             {
@@ -64,22 +76,32 @@ namespace Content.Client.Atmos.UI
         {
             // BW: drums
             MixerPressureOutputInput.MaxValue = Atmospherics.MaxOutputPressure;
-            MixerPressureOutputInput.Value = pressure;
+            if (SetOutputPressureButton.Disabled) // a number that has not been set yet stays
+                MixerPressureOutputInput.Value = pressure;
             Dial.MaxValue = Atmospherics.MaxOutputPressure; // BW
             Dial.Value = pressure; // BW
         }
 
         public void SetNodePercentages(float nodeOne)
         {
+            Ruler.Applied = nodeOne * 100; // BW
             // BW: a new mixture is being set, news from the server would turn only one of the drums back
             if (!SetMixerPercentageButton.Disabled)
                 return;
 
             nodeOne *= 100.0f;
             MixerNodeOneInput.Value = nodeOne; // BW
+            Ruler.Share = nodeOne; // BW
 
             float nodeTwo = 100.0f - nodeOne;
             MixerNodeTwoInput.Value = nodeTwo; // BW
+        }
+
+        // BW
+        public void SetMachine(bool mirrored, string serial)
+        {
+            Scheme.Mirrored = mirrored;
+            Plate.SetLines(Loc.GetString("bw-device-mixer-model"), Loc.GetString("bw-device-pump-max", ("pressure", (int) Atmospherics.MaxOutputPressure)), serial);
         }
 
         public void SetMixerStatus(bool enabled)

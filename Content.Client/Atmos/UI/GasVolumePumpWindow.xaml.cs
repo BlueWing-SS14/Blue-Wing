@@ -41,9 +41,16 @@ namespace Content.Client.Atmos.UI
         {
             // BW: drums
             PumpTransferRateInput.MaxValue = maxRate;
-            PumpTransferRateInput.Value = rate;
+            if (SetTransferRateButton.Disabled) // a number that has not been set yet stays
+                PumpTransferRateInput.Value = rate;
             Dial.MaxValue = maxRate; // BW
             Dial.Value = rate; // BW
+        }
+
+        // BW
+        public void SetPlate(float maxRate, string serial)
+        {
+            Plate.SetLines(Loc.GetString("bw-device-volume-pump-model"), Loc.GetString("bw-device-max-rate", ("rate", (int) maxRate)), serial);
         }
 
         public void SetPumpStatus(bool enabled)

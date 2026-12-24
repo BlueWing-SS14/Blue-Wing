@@ -38,6 +38,12 @@ public sealed partial class DeviceKnob : Control
     /// <summary>Numbers are printed at every such value and at both ends.</summary>
     public int Step { get; set; } = 5;
 
+    /// <summary>The end of the scale is marked red: the limit of the machine.</summary>
+    public bool RedEnd { get; set; } = true;
+
+    /// <summary>How far apart the clicks are.</summary>
+    public int Click { get; set; } = 1;
+
     /// <summary>
     ///     Setting it raises no events and leaves the knob alone while somebody holds it.
     /// </summary>
@@ -89,7 +95,7 @@ public sealed partial class DeviceKnob : Control
             return;
 
         var angle = Math.Clamp(MathF.Atan2(way.X, -way.Y), -Sweep, Sweep);
-        Turn((int) MathF.Round(MathHelper.Lerp(MinValue, MaxValue, (angle + Sweep) / (Sweep * 2))));
+        Turn(MinValue + Click * (int) MathF.Round((MaxValue - MinValue) / (float) Click * (angle + Sweep) / (Sweep * 2)));
     }
 
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
@@ -127,7 +133,7 @@ public sealed partial class DeviceKnob : Control
         if (args.Delta.Y == 0)
             return;
 
-        Turn(_value + Math.Sign(args.Delta.Y));
+        Turn(_value + Math.Sign(args.Delta.Y) * Click);
         args.Handle();
     }
 
@@ -147,16 +153,16 @@ public sealed partial class DeviceKnob : Control
 
         var pen = new DevicePen(handle, UIScale);
         var center = new Vector2(MathF.Round(Center.X / DevicePen.Cell), Center.Y / DevicePen.Cell);
-        for (var value = MinValue; value <= MaxValue; value++)
+        for (var value = MinValue; value <= MaxValue; value += Click)
         {
             var printed = value == MinValue || value == MaxValue || value % Step == 0;
             var angle = Angle(value);
             var way = new Vector2(MathF.Sin(angle), -MathF.Cos(angle));
-            pen.Line(center + way * 17, center + way * (printed ? 21 : 18.5f), 1, value == MaxValue ? DevicePalettes.Rust : DevicePalettes.TextDim);
+            pen.Line(center + way * 17, center + way * (printed ? 21 : 18.5f), 1, RedEnd && value == MaxValue ? DevicePalettes.Rust : DevicePalettes.TextDim);
 
             // Numbers too close to the last one would run into it.
             if (printed && (value == MaxValue || MaxValue - value >= Step / 2f))
-                pen.Text(_font, value.ToString(), center.X + way.X * 27, center.Y + way.Y * 26, value == MaxValue ? DevicePalettes.Rust : DevicePalettes.ShellInk);
+                pen.Text(_font, value.ToString(), center.X + way.X * 27, center.Y + way.Y * 26, RedEnd && value == MaxValue ? DevicePalettes.Rust : DevicePalettes.ShellInk);
         }
 
         var light = _dragged ? 1.2f : 1f;

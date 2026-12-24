@@ -7,21 +7,27 @@
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
-            <PanelContainer StyleClasses="DevicePlate" VerticalAlignment="Top">
-                <device:DeviceBreaker Name="ToggleStatusButton" Access="Public" />
-            </PanelContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="10" MinWidth="112">
+                <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
+                    <device:DeviceBreaker Name="ToggleStatusButton" Access="Public" />
+                </PanelContainer>
+                <!-- The heat exchanger is behind the slots -->
+                <device:DeviceFins Copper="True" VerticalExpand="True" />
+                <device:DeviceFins Copper="True" VerticalExpand="True" />
+                <device:MakerPlate Name="Plate" />
+            </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-thermostat'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <device:DeviceDial Name="Dial" MaxValue="100" Unit="{Loc 'bw-device-unit-celsius'}" HorizontalAlignment="Center" />
+                <device:DeviceKnob Name="Knob" RedEnd="False" Click="5" Step="10" />
                 <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="2">
                     <Button Name="DecreaseTempRange" Access="Public" Text="{Loc comp-space-heater-ui-decrease-temperature-range}" MinWidth="36" />
                     <device:DeviceDrum Name="Thermostat" Digits="3" Signed="True" Margin="6 0" />
                     <Button Name="IncreaseTempRange" Access="Public" Text="{Loc comp-space-heater-ui-increase-temperature-range}" MinWidth="36" />
                 </BoxContainer>
                 <Label Text="{Loc comp-space-heater-ui-mode}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <BoxContainer Name="ModeSelectorHBox" HorizontalAlignment="Center" />
+                <BoxContainer Name="ModeKeys" Orientation="Horizontal" SeparationOverride="3" />
                 <Label Text="{Loc 'bw-device-power-level'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <BoxContainer Name="PowerLevelSelectorHBox" Access="Public" HorizontalAlignment="Center" />
+                <BoxContainer Name="PowerKeys" Orientation="Horizontal" SeparationOverride="3" />
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>

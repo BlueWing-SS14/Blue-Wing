@@ -53,6 +53,12 @@ public sealed partial class DeviceDial : Control
     /// <summary>A brass pointer on the rim of the scale, for a threshold or a rating. None by default.</summary>
     public float? Mark { get; set; }
 
+    /// <summary>Whether the big marks have numbers under them. Needs a bigger dial than the usual one.</summary>
+    public bool Numbers { get; set; }
+
+    /// <summary>The line of the scale gets thicker towards its end, as on flow meters.</summary>
+    public bool Wedge { get; set; }
+
     /// <summary>What is printed inside the scale at the start of its red end.</summary>
     public string? DangerText { get; set; }
 
@@ -136,30 +142,31 @@ public sealed partial class DeviceDial : Control
             var value = MinValue + at * (MaxValue - MinValue);
             var danger = value >= DangerFrom || value <= DangerTo;
             var color = danger ? DevicePalettes.DialDanger : DevicePalettes.DialInk;
-            Plot(handle, cell, pivot, at, radius, radius + (danger ? 2 : 0), color);
+            Plot(handle, cell, pivot, at, radius, radius + (danger ? 2 : 0) + (Wedge ? MathF.Floor(at * 5) : 0), color);
 
             if (i % 3 != 0)
                 continue;
 
             var major = i / 3 % 5 == 0;
             Plot(handle, cell, pivot, at, radius - (major ? 5 : 2), radius, color);
+
+            if (major && Numbers)
+                Print(handle, cell, pivot, at, radius - 13, MathF.Round(value).ToString(), color);
         }
 
         if (DangerText is { } text && float.IsFinite(DangerFrom))
         {
-            var angle = MathHelper.Lerp(-Sweep, Sweep, Fraction(DangerFrom));
-            var at = (pivot + new Vector2(MathF.Sin(angle), -MathF.Cos(angle)) * (radius - 13)) * cell;
-            var bounds = handle.GetDimensions(_font, text, UIScale);
-            handle.DrawString(_font, new Vector2(MathF.Round(at.X - bounds.X / 2), MathF.Round(at.Y - bounds.Y / 2)), text, UIScale, DevicePalettes.DialDanger);
+            Print(handle, cell, pivot, Fraction(DangerFrom), radius - 13, text, DevicePalettes.DialDanger);
         }
 
         if (Mark is { } mark)
         {
-            // Rests at the end of the scale when it is set beyond it.
+            // Rests at the end of the scale and shows its red side when it is set beyond it.
             var at = Fraction(mark);
+            var beyond = mark > MaxValue || mark < MinValue;
             Plot(handle, cell, pivot, at, radius + 1, radius + 4, DevicePalettes.Outline);
-            Plot(handle, cell, pivot, at - 0.012f, radius - 2, radius + 4, DevicePalettes.CopperDark);
-            Plot(handle, cell, pivot, at + 0.012f, radius - 2, radius + 4, DevicePalettes.Copper);
+            Plot(handle, cell, pivot, at - 0.012f, radius - 2, radius + 4, beyond ? DevicePalettes.HandleRed : DevicePalettes.CopperDark);
+            Plot(handle, cell, pivot, at + 0.012f, radius - 2, radius + 4, beyond ? DevicePalettes.HandleRedLight : DevicePalettes.Copper);
         }
 
         Plot(handle, cell, pivot, _position, 0, radius - 1, DevicePalettes.DialDanger);
@@ -167,6 +174,14 @@ public sealed partial class DeviceDial : Control
         // The cap over the axle.
         handle.DrawRect(Box(pivot.X - 3, pivot.Y - 1, 7, 3, cell), DevicePalettes.DialInk);
         handle.DrawRect(Box(pivot.X - 2, pivot.Y - 2, 5, 1, cell), DevicePalettes.DialInk);
+    }
+
+    private void Print(DrawingHandleScreen handle, float cell, Vector2 pivot, float at, float distance, string text, Color color)
+    {
+        var angle = MathHelper.Lerp(-Sweep, Sweep, at);
+        var middle = (pivot + new Vector2(MathF.Sin(angle), -MathF.Cos(angle)) * distance) * cell;
+        var bounds = handle.GetDimensions(_font, text, UIScale);
+        handle.DrawString(_font, new Vector2(MathF.Round(middle.X - bounds.X / 2), MathF.Round(middle.Y - bounds.Y / 2)), text, UIScale, color);
     }
 
     /// <summary>

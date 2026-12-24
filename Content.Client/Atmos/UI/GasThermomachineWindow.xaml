@@ -2,25 +2,37 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:atmos="clr-namespace:Content.Client._BW.Atmos"
     StyleClasses="DeviceCabinet"
     MinSize="310 0" Resizable="False" Title="{Loc comp-gas-thermomachine-ui-title-freezer}">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
-            <PanelContainer StyleClasses="DevicePlate" VerticalAlignment="Top">
-                <device:DeviceBreaker Name="ToggleStatusButton" Access="Public" />
-            </PanelContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
+                    <device:DeviceBreaker Name="ToggleStatusButton" Access="Public" />
+                </PanelContainer>
+                <Control VerticalExpand="True" />
+                <atmos:ThermoBadge Name="Badge" />
+                <Control VerticalExpand="True" />
+                <device:MakerPlate Name="Plate" />
+            </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-temperature'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <device:DeviceDial Name="Dial" MaxValue="600" Unit="{Loc 'bw-device-unit-kelvin'}" HorizontalAlignment="Center" />
-                <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
-                    <device:DeviceDrum Name="TemperatureDrum" Access="Public" Digits="4" Decimals="2" Editable="True" />
-                    <Label Text="{Loc 'bw-device-unit-kelvin'}" StyleClasses="DeviceMarking" MinWidth="20" />
+                <device:DeviceDial Name="Dial" MaxValue="600" Numbers="True" SetSize="204 114" Unit="{Loc 'bw-device-unit-kelvin'}" HorizontalAlignment="Center" />
+                <!-- One temperature in two units -->
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Center">
+                    <device:DeviceBracket Margin="0 30" />
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                        <device:DeviceField Key="{Loc 'bw-device-target-kelvin'}">
+                            <device:DeviceDrum Name="TemperatureDrum" Access="Public" Digits="4" Decimals="2" Editable="True" />
+                        </device:DeviceField>
+                        <device:DeviceField Key="{Loc 'bw-device-target-celsius'}">
+                            <device:DeviceDrum Name="CelsiusDrum" Digits="4" Decimals="1" Signed="True" />
+                        </device:DeviceField>
+                    </BoxContainer>
                 </BoxContainer>
-                <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
-                    <device:DeviceDrum Name="CelsiusDrum" Digits="4" Decimals="1" Signed="True" />
-                    <Label Text="{Loc 'bw-device-unit-celsius'}" StyleClasses="DeviceMarking" MinWidth="20" />
-                </BoxContainer>
+                <device:DeviceFins Name="Fins" MinHeight="28" />
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>

@@ -2,10 +2,12 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:atmos="clr-namespace:Content.Client._BW.Atmos"
     StyleClasses="DeviceCabinet"
     MinSize="440 0" Resizable="False" Title="{Loc 'bw-window-canister'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
+        <atmos:CanisterPaint Name="Paint" />
         <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 14">
             <BoxContainer Orientation="Horizontal" SeparationOverride="10">
                 <!-- The canister -->
@@ -21,8 +23,13 @@
                 <PanelContainer StyleClasses="DevicePlate" HorizontalExpand="True">
                     <BoxContainer Orientation="Vertical" SeparationOverride="5">
                         <Label Name="TankLabelLabel" Text="{Loc 'bw-device-tank-none'}" StyleClasses="DeviceMarking" Align="Center" ClipText="True" />
-                        <device:DeviceDial Name="TankDial" MaxValue="3000" DangerFrom="2400" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
-                        <device:DeviceDrum Name="TankDrum" Digits="6" />
+                        <!-- Shut while there is nothing to measure -->
+                        <device:DeviceShutter Name="TankShutter" Text="{Loc 'bw-device-tank-none'}">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                                <device:DeviceDial Name="TankDial" MaxValue="3000" DangerFrom="2400" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
+                                <device:DeviceDrum Name="TankDrum" Digits="6" />
+                            </BoxContainer>
+                        </device:DeviceShutter>
                         <Button Name="TankEjectButton" Text="{Loc comp-gas-canister-ui-holding-tank-eject}" />
                     </BoxContainer>
                 </PanelContainer>
@@ -30,6 +37,7 @@
             <!-- The valve -->
             <PanelContainer StyleClasses="DevicePlate">
                 <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                    <atmos:CanisterScheme Name="Scheme" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                         <Label Text="{Loc 'bw-device-release-pressure'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
                         <device:DeviceDrum Name="ReleasePressure" Digits="4" Decimals="1" Editable="True" />
