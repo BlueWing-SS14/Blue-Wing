@@ -219,6 +219,11 @@ namespace Content.Server.GameTicking
             var bev = new PlayerBeforeSpawnEvent(player, character, jobId, lateJoin, station);
             RaiseLocalEvent(bev);
 
+            // BW start: Handlers can refuse the spawn
+            if (bev.Blocked)
+                return;
+            // BW end
+
             // Do nothing, something else has handled spawning this player for us!
             if (bev.Handled)
             {

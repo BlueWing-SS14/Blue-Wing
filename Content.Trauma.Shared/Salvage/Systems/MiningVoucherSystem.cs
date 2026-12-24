@@ -68,7 +68,7 @@ public sealed partial class MiningVoucherSystem : EntitySystem
         {
             foreach (var item in items)
             {
-                if (TryComp<MiningVoucherComponent>(item, out var voucherComp))
+                if (TryComp<MiningVoucherComponent>(item, out var voucherComp) && !EntityManager.IsQueuedForDeletion(item)) // BW: skip used vouchers
                 {
                     voucher = item;
                     Redeem(ent, (voucher.Value, voucherComp), index, args.Actor);
@@ -83,6 +83,13 @@ public sealed partial class MiningVoucherSystem : EntitySystem
         if (_net.IsClient) // wut da hell
             return;
 
+        // BW start: Use up the voucher before spawning anything
+        if (TerminatingOrDeleted(voucher) || EntityManager.IsQueuedForDeletion(voucher))
+            return;
+
+        QueueDel(voucher);
+        // BW end
+
         var kit = ProtoMan.Index(ent.Comp.Kits[index]);
         var xform = Transform(ent);
         foreach (var id in kit.Content)
@@ -91,6 +98,5 @@ public sealed partial class MiningVoucherSystem : EntitySystem
         }
 
         _audio.PlayPredicted(voucher.Comp.RedeemSound, ent, user);
-        QueueDel(voucher);
     }
 }

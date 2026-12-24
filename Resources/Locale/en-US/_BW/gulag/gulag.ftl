@@ -15,6 +15,8 @@ gulag-ban-time-changed =
             }
     }
 
+gulag-ore-no-credit = Your ban is not tied to your account, so it cannot be worked off.
+
 gulag-chat-join-message = Welcome to the server. Because of your violations, you can work off your ban through labor. When connecting during an active round, you will be sent to the correctional labor camp, where mining ore shortens your time. Killing another prisoner adds one day. Good luck.
 gulag-ooc-blocked = You cannot use OOC chat while serving a gulag sentence.
 

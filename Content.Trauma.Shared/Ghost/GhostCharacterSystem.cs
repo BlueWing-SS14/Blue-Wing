@@ -11,6 +11,7 @@ namespace Content.Trauma.Shared.Ghost;
 /// </summary>
 public sealed partial class GhostCharacterSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!; // BW
     [Dependency] private ISharedPlayerManager _player = default!;
 
     [ViewVariables(VVAccess.ReadWrite)] // use vvwrite probably
@@ -23,7 +24,12 @@ public sealed partial class GhostCharacterSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn);
         SubscribeNetworkEvent<GhostCharacterSetSlotMessage>(OnSetSlot);
         SubscribeNetworkEvent<GhostCharacterLoadDataMessage>(OnLoadData);
-        SubscribeAllEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        // BW start: Don't let clients wipe the server's data
+        if (_net.IsClient)
+            SubscribeNetworkEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        else
+            SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        // BW end
 
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
     }

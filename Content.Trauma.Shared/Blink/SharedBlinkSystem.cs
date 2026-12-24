@@ -3,6 +3,8 @@
 using System.Linq;
 using Content.Goobstation.Common.BlockTeleport;
 using Content.Trauma.Shared.Standing;
+using Content.Shared.ActionBlocker;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
@@ -16,7 +18,9 @@ namespace Content.Trauma.Shared.Blink;
 
 public abstract partial class SharedBlinkSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _blocker = default!; // BW
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedHandsSystem _hands = default!; // BW
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -51,6 +55,14 @@ public abstract partial class SharedBlinkSystem : EntitySystem
 
         var user = args.SenderSession.AttachedEntity.Value;
 
+        // BW start: Only blink with a held item in a valid direction
+        var weapon = GetEntity(msg.Weapon);
+        if (!_hands.IsHolding(user, weapon) ||
+            !_blocker.CanAttack(user) ||
+            !float.IsFinite(msg.Direction.LengthSquared())) // also catches finite vectors that overflow
+            return;
+        // BW end
+
         var ev = new TeleportAttemptEvent();
         RaiseLocalEvent(user, ref ev);
         if (ev.Cancelled)
@@ -58,8 +70,6 @@ public abstract partial class SharedBlinkSystem : EntitySystem
 
         if (!TryComp(user, out TransformComponent? xform))
             return;
-
-        var weapon = GetEntity(msg.Weapon);
 
         if (!TryComp(weapon, out BlinkComponent? blink) || !blink.IsActive ||
             !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))

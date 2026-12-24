@@ -42,6 +42,9 @@ public sealed partial class DeathMatchRuleSystem : GameRuleSystem<DeathMatchRule
 
     private void OnBeforeSpawn(PlayerBeforeSpawnEvent ev)
     {
+        if (ev.Handled || ev.Blocked) // BW
+            return;
+
         var query = EntityQueryEnumerator<DeathMatchRuleComponent, RespawnTrackerComponent, PointManagerComponent, GameRuleComponent>();
         while (query.MoveNext(out var uid, out var dm, out var tracker, out var point, out var rule))
         {

@@ -169,6 +169,20 @@ namespace Content.Server.Database
             DateTimeOffset expiration,
             Guid? editedBy,
             DateTimeOffset editedAt);
+
+        /// <summary>
+        /// Stores a pending gulag credit. Safe to repeat with the same ID.
+        /// </summary>
+        /// <returns>False if the ban no longer exists.</returns>
+        Task<bool> AddGulagCredit(Guid id, int banId, NetUserId userId, double seconds);
+
+        Task<List<int>> GetBansWithPendingGulagCredits();
+
+        /// <summary>
+        /// Applies all pending gulag credits of a ban in one transaction, each credit at most once.
+        /// Credits from players the ban doesn't list by user ID are discarded.
+        /// </summary>
+        Task<GulagCreditResult> ApplyGulagCredits(int banId, bool allowSharedBans);
         // BW end
 
         /// <summary>

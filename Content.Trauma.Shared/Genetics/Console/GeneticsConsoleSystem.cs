@@ -120,7 +120,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     {
         if (GetWorkableMob(ent.Owner) is not {} mob ||
             _genome.GetSequence(mob, args.Sequence) is not {} sequence ||
-            args.Index > sequence.Bases.Length)
+            args.Index >= sequence.Bases.Length) // BW: >=
             return;
 
         // chud language can't just set a char directly
@@ -323,14 +323,14 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     private void OnPrint(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsolePrintMessage args)
     {
         var now = _timing.CurTime;
-        var i = (int) args.Print;
         if (now < ent.Comp.NextPrint ||
-            i >= ent.Comp.Prints.Count ||
+            args.Print >= ent.Comp.Prints.Count || // BW: check before the cast, it can go negative
             _disk.GetDisk(ent.Owner) is not {} disk ||
             disk.Comp.Mutation is not {} mutation ||
             !ProtoMan.Resolve(mutation, out var mutationProto))
             return;
 
+        var i = (int) args.Print; // BW: moved below the check
         var user = args.Actor;
         var cost = ent.Comp.Prints[i].Cost;
         if (mutationProto.TryComp<MutationCostComponent>(_costName, out var costComp))

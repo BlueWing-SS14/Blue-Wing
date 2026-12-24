@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
@@ -7,6 +8,7 @@ using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Rules;
 using Content.Server.KillTracking;
 using Content.Server.Materials;
 using Content.Server.Mind;
@@ -73,6 +75,7 @@ public sealed partial class GulagSystem : EntitySystem
     private static readonly TimeSpan BaseRetryBackoff = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan MaxRetryBackoff = TimeSpan.FromMinutes(2);
     private static readonly TimeSpan ShutdownDrainTimeout = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan ShutdownRetryDelay = TimeSpan.FromMilliseconds(250);
     private const int MaxDbEditRetries = 3;
 
     [Dependency] private IAdminManager _adminManager = default!;
@@ -106,10 +109,10 @@ public sealed partial class GulagSystem : EntitySystem
     private readonly Dictionary<ICommonSession, ulong> _sessionCacheVersions = [];
     private readonly Dictionary<ICommonSession, CancellationTokenSource> _sessionLoadCts = [];
     private readonly Dictionary<int, HashSet<ICommonSession>> _cachedBanSessions = [];
-    private readonly Dictionary<int, double> _pendingSentenceReductions = [];
-    private readonly Dictionary<int, Task> _activeReductionFlushes = [];
-    private readonly HashSet<Task> _activeReductionDbTasks = [];
-    private readonly Dictionary<int, RetryState> _reductionRetryState = [];
+    private readonly Dictionary<int, Queue<UnsavedCredit>> _unsavedCredits = [];
+    private readonly Dictionary<int, Task> _activeCreditFlushes = [];
+    private readonly HashSet<Task> _activeCreditSaves = [];
+    private readonly Dictionary<int, RetryState> _creditRetryState = [];
     private readonly Dictionary<int, BanLockEntry> _banDbLocks = [];
     private readonly Dictionary<NetUserId, TimeSpan> _pendingDeadRespawns = [];
     private readonly Dictionary<EntityUid, HashSet<NetUserId>> _killPenaltyApplied = [];
@@ -119,6 +122,7 @@ public sealed partial class GulagSystem : EntitySystem
     private EntityUid? _mapEntity;
     private EntityUid? _gridEntity;
     private TimeSpan _nextSafeguardUpdate;
+    private TimeSpan? _nextCreditRecovery = TimeSpan.Zero;
     private bool _shuttingDown;
 
     private bool IsMapLoaded =>
@@ -140,7 +144,7 @@ public sealed partial class GulagSystem : EntitySystem
 
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
-        SubscribeLocalEvent<PlayerBeforeSpawnEvent>(OnPlayerBeforeSpawn);
+        SubscribeLocalEvent<PlayerBeforeSpawnEvent>(OnPlayerBeforeSpawn, before: [typeof(DeathMatchRuleSystem)]);
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<KillReportedEvent>(OnKillReported);
 
@@ -168,13 +172,13 @@ public sealed partial class GulagSystem : EntitySystem
 
         _sessionLoadCts.Clear();
 
-        DrainPendingReductionsOnShutdown();
+        SaveCreditsOnShutdown();
 
         _cachedTemporaryBans.Clear();
         _sessionCacheVersions.Clear();
         _cachedBanSessions.Clear();
-        _reductionRetryState.Clear();
-        _activeReductionDbTasks.Clear();
+        _creditRetryState.Clear();
+        _activeCreditSaves.Clear();
         _pendingDeadRespawns.Clear();
         _killPenaltyApplied.Clear();
         _spawnCoordinates.Clear();
@@ -201,8 +205,14 @@ public sealed partial class GulagSystem : EntitySystem
 
         var curTime = _timing.CurTime;
 
-        if (_reductionRetryState.Count > 0)
-            ProcessPendingReductionRetries(curTime);
+        if (_nextCreditRecovery is { } recovery && curTime >= recovery)
+        {
+            _nextCreditRecovery = null;
+            _ = RecoverPendingCreditsAsync();
+        }
+
+        if (_creditRetryState.Count > 0)
+            ProcessCreditRetries(curTime);
 
         if (_pendingDeadRespawns.Count > 0)
             ProcessPendingDeadRespawns(curTime);
@@ -425,7 +435,18 @@ public sealed partial class GulagSystem : EntitySystem
             return;
 
         if (TrySendToGulag(ev.Player, ev.Profile))
+        {
             ev.Handled = true;
+            return;
+        }
+
+        // The ban may have run out in the meantime.
+        if (!IsUserGulagged(ev.Player.UserId, out var bans))
+            return;
+
+        ev.Blocked = true;
+        Log.Warning($"Disconnecting {ev.Player.Name} ({ev.Player.UserId}): banned and could not be sent to the gulag.");
+        ev.Player.Channel.Disconnect(GetPrimaryBan(bans).FormatBanMessage(_cfg, Loc));
     }
 
     private void OnPlayerAttached(PlayerAttachedEvent ev)
@@ -632,9 +653,16 @@ public sealed partial class GulagSystem : EntitySystem
     {
         if (!_playerManager.TryGetSessionByEntity(args.User, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
-            GetPrimaryBan(bans).Id is null ||
             !TryComp(args.Item, out PhysicalCompositionComponent? composition))
         {
+            args.Handled = true;
+            args.Cancelled = true;
+            return;
+        }
+
+        if (GetCreditableBan(session.UserId, bans) is null)
+        {
+            _popup.PopupEntity(Loc.GetString("gulag-ore-no-credit"), ent.Owner, args.User, PopupType.Medium);
             args.Handled = true;
             args.Cancelled = true;
             return;
@@ -653,7 +681,7 @@ public sealed partial class GulagSystem : EntitySystem
         if (args.User is not { } user ||
             !_playerManager.TryGetSessionByEntity(user, out var session) ||
             !IsSessionGulagged(session, out var bans) ||
-            GetPrimaryBan(bans).Id is not { } banId ||
+            GetCreditableBan(session.UserId, bans)?.Id is not { } banId ||
             !TryComp(args.Inserted, out PhysicalCompositionComponent? composition) ||
             !TryComp(ent, out MaterialStorageComponent? storage))
         {
@@ -679,11 +707,25 @@ public sealed partial class GulagSystem : EntitySystem
             _materialStorage.TrySetMaterialAmount(ent.Owner, materialId, 0, storage);
         }
 
-        RequeuePendingReduction(banId, reductionSecondsTotal);
-        ScheduleSentenceReductionFlush(banId);
+        if (!_unsavedCredits.TryGetValue(banId, out var unsaved))
+        {
+            unsaved = new Queue<UnsavedCredit>();
+            _unsavedCredits[banId] = unsaved;
+        }
 
-        var reduction = ConvertSecondsToTime(reductionSecondsTotal);
-        var reductionSeconds = (int) Math.Round(reduction.TotalSeconds);
+        unsaved.Enqueue(new UnsavedCredit(Guid.NewGuid(), banId, session.UserId, reductionSecondsTotal, ent.Owner, user));
+        ScheduleCreditFlush(banId);
+    }
+
+    /// <summary>
+    /// Tells the player about their credit, only call this once it is stored.
+    /// </summary>
+    private void AcknowledgeCredit(UnsavedCredit credit)
+    {
+        if (TerminatingOrDeleted(credit.Processor) || TerminatingOrDeleted(credit.User))
+            return;
+
+        var reductionSeconds = (int) Math.Round(Math.Min(credit.Seconds, MaxSentenceAdjustment.TotalSeconds));
         if (reductionSeconds <= 0)
             return;
 
@@ -694,8 +736,8 @@ public sealed partial class GulagSystem : EntitySystem
                 "gulag-ban-time-changed",
                 ("minutes", reductionMinutes),
                 ("seconds", remainingSeconds)),
-            ent.Owner,
-            user,
+            credit.Processor,
+            credit.User,
             PopupType.Medium);
     }
 
@@ -796,7 +838,12 @@ public sealed partial class GulagSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
-        _ = FlushAllPendingSentenceReductionsAsync(force: true);
+        foreach (var banId in _unsavedCredits.Keys.ToArray())
+        {
+            ScheduleCreditFlush(banId, force: true);
+        }
+
+        _nextCreditRecovery = TimeSpan.Zero;
 
         _activeMap = null;
         _mapEntity = null;
@@ -807,164 +854,77 @@ public sealed partial class GulagSystem : EntitySystem
         _nextSafeguardUpdate = TimeSpan.Zero;
     }
 
-    private Task ScheduleSentenceReductionFlush(int banId, bool force = false)
+    private void ScheduleCreditFlush(int banId, bool force = false)
     {
-        if (_shuttingDown)
-            return Task.CompletedTask;
-
-        if (_activeReductionFlushes.TryGetValue(banId, out var existing))
-            return existing;
+        if (_shuttingDown || _activeCreditFlushes.ContainsKey(banId))
+            return;
 
         if (!force &&
-            _reductionRetryState.TryGetValue(banId, out var retry) &&
+            _creditRetryState.TryGetValue(banId, out var retry) &&
             _timing.CurTime < retry.NextRetryAt)
         {
-            return Task.CompletedTask;
+            return;
         }
 
-        var task = RunReductionFlushAsync(banId);
+        var task = RunCreditFlushAsync(banId);
         if (!task.IsCompleted)
-            _activeReductionFlushes[banId] = task;
-
-        return task;
+            _activeCreditFlushes[banId] = task;
     }
 
-    private async Task RunReductionFlushAsync(int banId)
+    private async Task RunCreditFlushAsync(int banId)
     {
         try
         {
-            await FlushPendingReductionsForBanAsync(banId);
+            await FlushCreditsForBanAsync(banId);
         }
         finally
         {
-            _activeReductionFlushes.Remove(banId);
+            _activeCreditFlushes.Remove(banId);
         }
     }
 
-    private async Task FlushAllPendingSentenceReductionsAsync(bool force = true)
-    {
-        var seenTasks = new HashSet<Task>();
-        var attemptedBanIds = new HashSet<int>();
-        while (true)
-        {
-            var batch = new List<Task>();
-
-            foreach (var (banId, activeTask) in _activeReductionFlushes)
-            {
-                if (seenTasks.Add(activeTask))
-                {
-                    attemptedBanIds.Add(banId);
-                    batch.Add(activeTask);
-                }
-            }
-
-            foreach (var banId in _pendingSentenceReductions.Keys.ToArray())
-            {
-                if (attemptedBanIds.Contains(banId) && _reductionRetryState.ContainsKey(banId))
-                    continue;
-
-                var task = ScheduleSentenceReductionFlush(banId, force);
-                attemptedBanIds.Add(banId);
-                if (!task.IsCompleted && seenTasks.Add(task))
-                    batch.Add(task);
-            }
-
-            if (batch.Count == 0)
-                return;
-
-            await Task.WhenAll(batch);
-        }
-    }
-
-    private async Task FlushPendingReductionsForBanAsync(int banId)
+    private async Task FlushCreditsForBanAsync(int banId)
     {
         var lockEntry = AcquireBanLock(banId);
         var entered = false;
         try
         {
-            while (!_shuttingDown)
+            await lockEntry.Lock.WaitAsync();
+            entered = true;
+
+            do
             {
-                await lockEntry.Lock.WaitAsync();
-                entered = true;
+                GulagCreditResult result;
                 try
                 {
-                    if (!_pendingSentenceReductions.TryGetValue(banId, out var pendingPoints) ||
-                        !double.IsFinite(pendingPoints) ||
-                        pendingPoints <= 0)
-                    {
-                        _pendingSentenceReductions.Remove(banId);
-                        _reductionRetryState.Remove(banId);
-                        return;
-                    }
-
-                    var reduction = ConvertSecondsToTime(pendingPoints);
-                    if (reduction <= TimeSpan.Zero)
+                    await SaveCreditsAsync(banId);
+                    if (_shuttingDown)
                         return;
 
-                    _pendingSentenceReductions.Remove(banId);
-
-                    try
-                    {
-                        var dbTask = ApplySentenceReductionDbAsync(_db, banId, reduction);
-                        if (!dbTask.IsCompleted)
-                            _activeReductionDbTasks.Add(dbTask);
-
-                        ReductionDbResult result;
-                        try
-                        {
-                            result = await dbTask;
-                        }
-                        finally
-                        {
-                            _activeReductionDbTasks.Remove(dbTask);
-                        }
-
-                        if (result.BanInactive)
-                        {
-                            _reductionRetryState.Remove(banId);
-                            if (!_shuttingDown)
-                                await RefreshTemporaryBanAsync(banId);
-                        }
-                        else if (result.Applied)
-                        {
-                            _reductionRetryState.Remove(banId);
-                            if (!_shuttingDown && result.UpdatedBan is { } updatedBan)
-                                UpdateCachedTemporaryBan(updatedBan);
-                        }
-                        else
-                        {
-                            if (!_shuttingDown)
-                            {
-                                RequeuePendingReduction(banId, pendingPoints);
-                                ScheduleReductionRetryBackoff(banId);
-                                await RefreshTemporaryBanAsync(banId);
-                            }
-                            return;
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        if (!_shuttingDown)
-                        {
-                            RequeuePendingReduction(banId, pendingPoints);
-                            ScheduleReductionRetryBackoff(banId);
-                        }
-                        Log.Error($"Failed to reduce gulag sentence for ban {banId}: {e}");
-                        return;
-                    }
+                    result = await ApplyCreditsAsync(banId);
                 }
-                finally
+                catch (Exception e)
                 {
-                    lockEntry.Lock.Release();
-                    entered = false;
-                }
-
-                if (!_pendingSentenceReductions.TryGetValue(banId, out var remaining) ||
-                    ConvertSecondsToTime(remaining) <= TimeSpan.Zero)
-                {
+                    // Safe to retry even if the write went through, credits are only applied once.
+                    ScheduleCreditRetry(banId);
+                    Log.Error($"Failed to reduce gulag sentence for ban {banId}: {e}");
                     return;
                 }
+
+                if (_shuttingDown)
+                    return;
+
+                if (result.Status == GulagCreditStatus.Conflict)
+                    ScheduleCreditRetry(banId);
+                else
+                    _creditRetryState.Remove(banId);
+
+                await UpdateCacheAfterCreditAsync(banId, result);
+
+                if (result.Status == GulagCreditStatus.Conflict)
+                    return;
             }
+            while (!_shuttingDown && _unsavedCredits.ContainsKey(banId));
         }
         finally
         {
@@ -972,141 +932,184 @@ public sealed partial class GulagSystem : EntitySystem
         }
     }
 
-    private static async Task<ReductionDbResult> ApplySentenceReductionDbAsync(
-        IServerDbManager db,
-        int banId,
-        TimeSpan reduction)
+    private async Task SaveCreditsAsync(int banId)
     {
-        for (var attempt = 0; attempt < MaxDbEditRetries; attempt++)
+        while (!_shuttingDown && _unsavedCredits.TryGetValue(banId, out var unsaved))
         {
-            var ban = await db.GetBanAsync(banId).ConfigureAwait(false);
-            if (ban is null ||
-                !IsActiveTemporaryBan(ban) ||
-                ban.ExpirationTime is not { } expiration)
+            var credit = unsaved.Peek();
+            var task = _db.AddGulagCredit(credit.Id, banId, credit.UserId, credit.Seconds);
+            _activeCreditSaves.Add(task);
+
+            bool saved;
+            try
             {
-                return new ReductionDbResult(Applied: false, BanInactive: true, UpdatedBan: null);
+                saved = await task;
+            }
+            finally
+            {
+                _activeCreditSaves.Remove(task);
             }
 
-            var now = DateTimeOffset.UtcNow;
-            var newExpiration = expiration - reduction;
-            if (newExpiration < now)
-                newExpiration = now;
+            if (_shuttingDown)
+                return;
 
-            if (await db.TryEditServerBanExpiration(
-                    banId,
-                    expiration,
-                    newExpiration,
-                    editedBy: null,
-                    now).ConfigureAwait(false))
+            unsaved.Dequeue();
+            if (unsaved.Count == 0)
+                _unsavedCredits.Remove(banId);
+
+            if (saved)
+                AcknowledgeCredit(credit);
+        }
+    }
+
+    private async Task<GulagCreditResult> ApplyCreditsAsync(int banId)
+    {
+        var allowShared = _cfg.GetCVar(BWCVars.GulagCreditSharedBans);
+        var result = new GulagCreditResult(GulagCreditStatus.Conflict);
+        for (var attempt = 0; attempt < MaxDbEditRetries && result.Status == GulagCreditStatus.Conflict; attempt++)
+        {
+            result = await _db.ApplyGulagCredits(banId, allowShared);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Runs after the credit is committed, so a failure here must never cause a credit retry.
+    /// </summary>
+    private async Task UpdateCacheAfterCreditAsync(int banId, GulagCreditResult result)
+    {
+        try
+        {
+            if (result.Expiration is { } expiration)
             {
-                return new ReductionDbResult(Applied: true, BanInactive: false, UpdatedBan: WithExpiration(ban, newExpiration));
+                if (GetCachedBan(banId) is { } ban)
+                    UpdateCachedTemporaryBan(WithExpiration(ban, expiration));
+            }
+            else
+            {
+                await RefreshTemporaryBanAsync(banId);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to update cached gulag ban {banId} after a sentence reduction: {e}");
+        }
+    }
+
+    private BanDef? GetCachedBan(int banId)
+    {
+        if (!_cachedBanSessions.TryGetValue(banId, out var sessions))
+            return null;
+
+        foreach (var session in sessions)
+        {
+            if (_cachedTemporaryBans.TryGetValue(session, out var bans) &&
+                bans.Find(ban => ban.Id == banId) is { } ban)
+            {
+                return ban;
             }
         }
 
-        return new ReductionDbResult(Applied: false, BanInactive: false, UpdatedBan: null);
+        return null;
     }
 
-    private void DrainPendingReductionsOnShutdown()
+    /// <summary>
+    /// Applies credits that were stored but not applied, e.g. because the server was shut down.
+    /// </summary>
+    private async Task RecoverPendingCreditsAsync()
     {
-        var activeDbTasks = _activeReductionDbTasks.ToArray();
-        var pendingSnapshot = _pendingSentenceReductions.ToArray();
-        _pendingSentenceReductions.Clear();
+        try
+        {
+            foreach (var banId in await _db.GetBansWithPendingGulagCredits())
+            {
+                ScheduleCreditFlush(banId);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to recover pending gulag credits: {e}");
+            _nextCreditRecovery = _timing.CurTime + MaxRetryBackoff;
+        }
+    }
 
-        if (activeDbTasks.Length == 0 && pendingSnapshot.Length == 0)
+    /// <summary>
+    /// Stores the credits that are still only in memory. They get applied on the next startup.
+    /// </summary>
+    private void SaveCreditsOnShutdown()
+    {
+        var credits = _unsavedCredits.Values.SelectMany(queue => queue).ToArray();
+        var activeSaves = _activeCreditSaves.ToArray();
+        _unsavedCredits.Clear();
+
+        if (credits.Length == 0)
             return;
 
         var db = _db;
         var log = Log;
         var deadline = DateTime.UtcNow + ShutdownDrainTimeout;
+        var saved = new ConcurrentDictionary<Guid, byte>();
 
-        if (pendingSnapshot.Length > 0)
+        var saveTask = Task.Run(async () =>
         {
-            var drainTask = Task.Run(async () =>
+            try
             {
-                foreach (var (banId, seconds) in pendingSnapshot)
-                {
-                    var reduction = ConvertSecondsToTime(seconds);
-                    if (reduction <= TimeSpan.Zero)
-                        continue;
+                await Task.WhenAll(activeSaves).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                // Those credits are in the snapshot too, saving them again is harmless.
+            }
 
+            foreach (var credit in credits)
+            {
+                while (DateTime.UtcNow < deadline)
+                {
                     try
                     {
-                        await ApplySentenceReductionDbAsync(db, banId, reduction).ConfigureAwait(false);
+                        await db.AddGulagCredit(credit.Id, credit.BanId, credit.UserId, credit.Seconds).ConfigureAwait(false);
+                        saved.TryAdd(credit.Id, 0);
+                        break;
                     }
                     catch (Exception e)
                     {
-                        log.Error($"Failed to flush gulag sentence reduction for ban {banId} during shutdown: {e}");
+                        log.Error($"Failed to save gulag credit {credit.Id} during shutdown: {e}");
+                        await Task.Delay(ShutdownRetryDelay).ConfigureAwait(false);
                     }
                 }
-            });
-
-            try
-            {
-                var remaining = deadline - DateTime.UtcNow;
-                if (remaining <= TimeSpan.Zero || !drainTask.Wait(remaining))
-                    log.Warning("Timed out waiting for pending gulag sentence reductions to flush during shutdown.");
             }
-            catch (Exception e)
-            {
-                log.Error($"Error while draining pending gulag sentence reductions during shutdown: {e}");
-            }
-        }
+        });
 
-        if (activeDbTasks.Length > 0)
+        saveTask.Wait(ShutdownDrainTimeout);
+
+        foreach (var credit in credits)
         {
-            try
-            {
-                var remaining = deadline - DateTime.UtcNow;
-                if (remaining <= TimeSpan.Zero || !Task.WhenAll(activeDbTasks).Wait(remaining))
-                    log.Warning($"Timed out waiting for {activeDbTasks.Length} in-flight gulag sentence reduction DB operation(s) during shutdown.");
-            }
-            catch (Exception e)
-            {
-                log.Error($"Error while waiting for in-flight gulag sentence reduction DB operations during shutdown: {e}");
-            }
+            if (!saved.ContainsKey(credit.Id))
+                log.Error($"Gulag credit {credit.Id} was not confirmed as saved: ban {credit.BanId}, user {credit.UserId}, {credit.Seconds} seconds.");
         }
     }
 
-    private void ProcessPendingReductionRetries(TimeSpan curTime)
+    private void ProcessCreditRetries(TimeSpan curTime)
     {
-        foreach (var (banId, retry) in _reductionRetryState.ToArray())
+        foreach (var (banId, retry) in _creditRetryState.ToArray())
         {
-            if (!_pendingSentenceReductions.TryGetValue(banId, out var points) ||
-                !double.IsFinite(points) ||
-                points <= 0)
-            {
-                _pendingSentenceReductions.Remove(banId);
-                _reductionRetryState.Remove(banId);
-                continue;
-            }
-
-            if (curTime < retry.NextRetryAt || _activeReductionFlushes.ContainsKey(banId))
-                continue;
-
-            ScheduleSentenceReductionFlush(banId, force: true);
+            if (curTime >= retry.NextRetryAt)
+                ScheduleCreditFlush(banId, force: true);
         }
     }
 
-    private void ScheduleReductionRetryBackoff(int banId)
+    private void ScheduleCreditRetry(int banId)
     {
         if (_shuttingDown)
             return;
 
-        var retryCount = _reductionRetryState.TryGetValue(banId, out var existing)
+        var retryCount = _creditRetryState.TryGetValue(banId, out var existing)
             ? existing.RetryCount + 1
             : 1;
 
         var multiplier = 1 << Math.Min(retryCount - 1, 5);
         var delay = TimeSpan.FromTicks(Math.Min(BaseRetryBackoff.Ticks * multiplier, MaxRetryBackoff.Ticks));
-        _reductionRetryState[banId] = new RetryState(_timing.CurTime + delay, retryCount);
-    }
-
-    private void RequeuePendingReduction(int banId, double points)
-    {
-        if (!double.IsFinite(points) || points <= 0)
-            return;
-
-        _pendingSentenceReductions[banId] = _pendingSentenceReductions.GetValueOrDefault(banId) + points;
+        _creditRetryState[banId] = new RetryState(_timing.CurTime + delay, retryCount);
     }
 
     private void ProcessPendingDeadRespawns(TimeSpan curTime)
@@ -1379,6 +1382,22 @@ public sealed partial class GulagSystem : EntitySystem
         return ban.Unban is null &&
                ban.ExpirationTime is { } expiration &&
                expiration > DateTimeOffset.UtcNow;
+    }
+
+    /// <summary>
+    /// Gets the ban the player can work off. Matching a ban only by IP or HWID is not enough,
+    /// since it may belong to someone else.
+    /// </summary>
+    private BanDef? GetCreditableBan(NetUserId userId, IReadOnlyList<BanDef> bans)
+    {
+        var allowShared = _cfg.GetCVar(BWCVars.GulagCreditSharedBans);
+        var creditable = bans
+            .Where(ban => ban.Id is not null &&
+                          ban.UserIds.Contains(userId) &&
+                          (allowShared || ban.UserIds.Length == 1))
+            .ToList();
+
+        return creditable.Count > 0 ? GetPrimaryBan(creditable) : null;
     }
 
     private static BanDef GetPrimaryBan(IReadOnlyList<BanDef> bans)
@@ -1677,14 +1696,6 @@ public sealed partial class GulagSystem : EntitySystem
         return Transform(_mapEntity!.Value).Coordinates;
     }
 
-    private static TimeSpan ConvertSecondsToTime(double seconds)
-    {
-        if (!double.IsFinite(seconds) || seconds <= 0)
-            return TimeSpan.Zero;
-
-        return RoundToMicroseconds(TimeSpan.FromSeconds(Math.Min(seconds, MaxSentenceAdjustment.TotalSeconds)));
-    }
-
     private static TimeSpan RoundToMicroseconds(TimeSpan value)
     {
         var clamped = value > MaxSentenceAdjustment ? MaxSentenceAdjustment : value;
@@ -1719,7 +1730,13 @@ public sealed partial class GulagSystem : EntitySystem
             args.Cancel();
     }
 
-    private readonly record struct ReductionDbResult(bool Applied, bool BanInactive, BanDef? UpdatedBan);
+    private sealed record UnsavedCredit(
+        Guid Id,
+        int BanId,
+        NetUserId UserId,
+        double Seconds,
+        EntityUid Processor,
+        EntityUid User);
 
     private readonly record struct RetryState(TimeSpan NextRetryAt, int RetryCount);
 
