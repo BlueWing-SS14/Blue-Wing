@@ -1,2 +1,2 @@
-ent-XenobioSlimeBabySpawner = спавнер случайного ксенобио-слайма Т1
+ent-XenobioSlimeBabySpawner = Спавнер случайного ксенобио-слайма Т1
     .desc = { ent-MarkerBase.desc }

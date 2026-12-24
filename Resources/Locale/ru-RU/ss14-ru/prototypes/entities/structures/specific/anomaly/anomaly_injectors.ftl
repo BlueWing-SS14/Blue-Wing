@@ -1,4 +1,4 @@
-ent-BaseAnomalyInjector = аномалия-инъектор
+ent-BaseAnomalyInjector = Аномалия-инъектор
     .desc = { ent-MarkerBase.desc }
 ent-AnomalyTrapPyroclastic = { ent-BaseAnomalyInjector }
     .desc = { ent-BaseAnomalyInjector.desc }

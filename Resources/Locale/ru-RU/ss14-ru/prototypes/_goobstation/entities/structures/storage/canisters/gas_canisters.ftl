@@ -1,10 +1,10 @@
-ent-BZCanister = баллон БЗ
+ent-BZCanister = Баллон БЗ
     .desc = { ent-GasCanister.desc }
-ent-HealiumCanister = баллон хелиума
+ent-HealiumCanister = Баллон хелиума
     .desc = { ent-GasCanister.desc }
-ent-NitriumCanister = баллон нитриума
+ent-NitriumCanister = Баллон нитриума
     .desc = { ent-GasCanister.desc }
-ent-PluoxiumCanister = баллон плуоксиума
+ent-PluoxiumCanister = Баллон плуоксиума
     .desc = { ent-GasCanister.desc }
 ent-BZCanisterBroken = { ent-GasCanisterBrokenBase }
     .desc = { ent-GasCanisterBrokenBase.desc }

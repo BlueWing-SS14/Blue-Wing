@@ -1,8 +1,8 @@
-ent-DropPodPlayer = десантная капсула экипажа
+ent-DropPodPlayer = Десантная капсула экипажа
     .desc = { ent-SpawnSupplyEmpty.desc }
-ent-SpawnPointGeneticist = точка появления генетика
+ent-SpawnPointGeneticist = Точка появления генетика
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }
-ent-SpawnPointRancher = точка появления фермера
+ent-SpawnPointRancher = Точка появления фермера
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }

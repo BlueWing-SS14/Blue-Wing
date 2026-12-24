@@ -1,4 +1,4 @@
-ent-BoxReagentGrenades = коробка гранат со смазкой и клеем
+ent-BoxReagentGrenades = Коробка гранат со смазкой и клеем
     .desc = Коробка, полная гранат со смазкой и клеем.
-ent-SyndicateLollypopBundle = коробка леденцов
+ent-SyndicateLollypopBundle = Коробка леденцов
     .desc = Коробка, полная конфет Донк Ко. Что же там внутри?

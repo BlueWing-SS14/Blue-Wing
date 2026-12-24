@@ -2,27 +2,43 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a circuit board in a programmer -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="using:Content.Client.UserInterface.Controls"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
+    StyleClasses="DeviceMachine"
     Title="{Loc custom-lawboard-ui-title}"
-    MinSize="600 400"
+    MinSize="520 360"
+    SetSize="620 640"
 >
-    <BoxContainer Orientation="Vertical">
-        <BoxContainer Orientation="Horizontal" Align="End" Margin="0 15 0 0">
-            <Button Name="NewLawButton" Text="{Loc silicon-law-ui-new-law}" MaxSize="256 64" StyleClasses="OpenRight"></Button>
-            <Button Name="Save" Text="{Loc silicon-law-ui-save}" MaxSize="256 64" Access="Public" StyleClasses="OpenLeft"></Button>
-        </BoxContainer>
-    </BoxContainer>
-    <BoxContainer Orientation="Vertical" Margin="4 60 0 0">
-        <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
-            <PanelContainer VerticalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#80808005" />
-                </PanelContainer.PanelOverride>
-                <BoxContainer Orientation="Vertical" Name="LawContainer" Access="Public" VerticalExpand="True" />
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 10 14 12">
+        <BoxContainer Orientation="Vertical" VerticalExpand="True">
+            <PanelContainer StyleClasses="DeviceBoard" VerticalExpand="True">
+                <!-- One screen, soldered to the board -->
+                <PanelContainer StyleClasses="DeviceScreen" Margin="12 12 12 14">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                        <Control VerticalExpand="True">
+                            <Label Name="EmptyLabel" Text="{Loc 'bw-device-law-empty'}" StyleClasses="DeviceReadoutGreen"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ScrollContainer HScrollEnabled="False">
+                                <BoxContainer Name="LawContainer" Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True" Access="Public" />
+                            </ScrollContainer>
+                        </Control>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" MinHeight="24">
+                            <Label Name="CountLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                            <screen:ScreenKey Name="StatusMark" Active="True" MouseFilter="Ignore" Visible="False" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
             </PanelContainer>
-        </ScrollContainer>
+            <!-- Plugged into the machine by its edge -->
+            <PanelContainer StyleClasses="DeviceContacts" SetHeight="24" Margin="32 0" />
+            <PanelContainer StyleClasses="DeviceWell" SetHeight="14" Margin="16 0" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="NewLawButton" Text="{Loc silicon-law-ui-new-law}" StyleClasses="ButtonBig" HorizontalExpand="True" TextAlign="Center" />
+            <Button Name="Save" Text="{Loc silicon-law-ui-save}" StyleClasses="ButtonBig positive" HorizontalExpand="True" TextAlign="Center" Access="Public" />
+        </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

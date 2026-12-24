@@ -1,10 +1,10 @@
-ent-ClothingOuterCultArmor = закалённая броня истинных нар-сийцев
+ent-ClothingOuterCultArmor = Закалённая броня истинных нар-сийцев
     .desc = Тяжелобронированный экзокостюм воинов культа Нар'Си. Выдерживает жёсткий вакуум.
-ent-ClothingHeadHelmetCultArmor = закалённый шлем истинных нар-сийцев
+ent-ClothingHeadHelmetCultArmor = Закалённый шлем истинных нар-сийцев
     .desc = Тяжелобронированный шлем воинов культа Нар'Си. Выдерживает жёсткий вакуум.
-ent-ClothingOuterRobesCultTrue = одеяние флагеллянта
+ent-ClothingOuterRobesCultTrue = Одеяние флагеллянта
     .desc = Пропитанные кровью одеяния, напитанные тёмной магией; позволяют двигаться с нечеловеческой скоростью.
-ent-ClothingHeadHatHoodCultHoodTrue = капюшон флагеллянта
+ent-ClothingHeadHatHoodCultHoodTrue = Капюшон флагеллянта
     .desc = Пропитанный кровью капюшон, напитанный тёмной магией.
-ent-ClothingEyeCultBlindfold = повязка фанатика
+ent-ClothingEyeCultBlindfold = Повязка фанатика
     .desc = Пусть Нар'Си ведёт вас сквозь тьму и укроет от света

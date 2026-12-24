@@ -1,12 +1,12 @@
 ent-BaseKey = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-VehicleKeySecway = ключи от секвея
+ent-VehicleKeySecway = Ключи от секвея
     .desc = Ключи от будущего.
-ent-VehicleKeySyndicateSegway = ключи от сегвея Синдиката
+ent-VehicleKeySyndicateSegway = Ключи от сегвея Синдиката
     .desc = Выполнены по образцу культового дизайна ЕМАГ.
-ent-VehicleKeyATV = ключи от вездехода
+ent-VehicleKeyATV = Ключи от вездехода
     .desc = Думаете, это всего один ключ? На самом деле ключей от вездехода тут два.
-ent-VehicleKeyJanicart = ключи от машины уборщика
+ent-VehicleKeyJanicart = Ключи от машины уборщика
     .desc = Интересный дизайн.
-ent-VehicleKeyForklift = ключи от погрузчика
+ent-VehicleKeyForklift = Ключи от погрузчика
     .desc = Ключи от подъёмника!

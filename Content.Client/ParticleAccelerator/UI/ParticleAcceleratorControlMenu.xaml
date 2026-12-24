@@ -6,186 +6,92 @@ SPDX-FileCopyrightText: 2025 c4llv07e <igor@c4llv07e.xyz>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a control box of a machine -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:ui="clr-namespace:Content.Client.ParticleAccelerator.UI"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:power="clr-namespace:Content.Client._BW.Power"
+    StyleClasses="DeviceMachine"
     Title="{Loc 'particle-accelerator-control-menu-device-version-label'}"
-    MinSize="320 120">
+    Resizable="False"
+    MinSize="640 500">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="16 12 16 10" VerticalExpand="True">
 
-    <!-- Main Container -->
-    <BoxContainer Orientation="Vertical"
-        VerticalExpand="True">
-
-        <!-- Sub-Main container -->
-        <BoxContainer Orientation="Horizontal"
-            VerticalExpand="True"
-            HorizontalExpand="True">
-
-            <!-- Info part -->
-            <BoxContainer Orientation="Vertical"
-                HorizontalExpand="True"
-                Margin="8">
-
-                <!-- Info -->
-                <BoxContainer Orientation="Vertical"
-                    SeparationOverride="4">
-
-                    <!-- Status -->
-                    <BoxContainer Orientation="Horizontal">
-                        <RichTextLabel Name="StatusLabel" HorizontalExpand="True"/>
-                        <Control MinWidth="8"/>
-                        <RichTextLabel Name="StatusStateLabel"/>
-                    </BoxContainer>
-
-                    <!-- Power -->
-                    <BoxContainer Orientation="Horizontal">
-                        <RichTextLabel Name="PowerLabel"
-                            HorizontalExpand="True"
-                            VerticalAlignment="Center"/>
-
-                        <Control MinWidth="8"/>
-
-                        <Button Name="OffButton"
-                            ToggleMode="False"
-                            Text="{Loc 'particle-accelerator-control-menu-off-button'}"
-                            StyleClasses="OpenRight"/>
-
-                        <Button Name="OnButton"
-                            ToggleMode="False"
-                            Text="{Loc 'particle-accelerator-control-menu-on-button'}"
-                            StyleClasses="OpenLeft"/>
-                    </BoxContainer>
-
-                    <!-- Strenght -->
-                    <BoxContainer Orientation="Horizontal">
-                        <RichTextLabel Name="StrengthLabel"
-                            HorizontalExpand="True"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Center"/>
-
-                        <Control MinWidth="8"/>
-
-                        <SpinBox Name="StateSpinBox" Value="0"/>
-                    </BoxContainer>
-
-                    <!-- Power -->
-                    <BoxContainer Orientation="Horizontal">
-                        <RichTextLabel Name="DrawLabel" HorizontalExpand="True"/>
-                        <Control MinWidth="8"/>
-                        <RichTextLabel Name="DrawValueLabel"/>
-                    </BoxContainer>
-                </BoxContainer>
-
-                <Control MinHeight="8" VerticalExpand="True"/> <!-- Filler -->
-
-                <!-- Alarm -->
-                <BoxContainer Name="AlarmControl"
-                    Orientation="Vertical"
-                    VerticalAlignment="Center"
-                    Visible="False">
-
-                    <controls:StripeBack Margin="-8 0">
-                        <BoxContainer Orientation="Vertical">
-                            <RichTextLabel Name="BigAlarmLabel"
-                                HorizontalAlignment="Center"/>
-
-                            <RichTextLabel Name="BigAlarmLabelTwo"
-                                HorizontalAlignment="Center"/>
-                        </BoxContainer>
-                    </controls:StripeBack>
-
-                    <Label Text="{Loc 'particle-accelerator-control-menu-service-manual-reference'}"
-                        HorizontalAlignment="Center"
-                        StyleClasses="LabelSubText"/>
-                </BoxContainer>
+            <!-- The assembly drawing on a steel plate -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <power:AcceleratorPlan Name="Plan" />
+                <Control VerticalExpand="True" />
+                <device:DeviceSign Name="AssembledLamp" Text="{Loc 'bw-device-pa-assembled'}" />
+                <device:DeviceSign Name="IncompleteLamp" Text="{Loc 'bw-device-pa-incomplete'}" />
+                <Button Name="ScanButton" Text="{Loc 'particle-accelerator-control-menu-scan-parts-button'}" TextAlign="Center" />
             </BoxContainer>
 
-            <controls:Separator StyleClasses="LowDivider" Margin="0 -8" HorizontalAlignment="Right" Orientation="Vertical" MinHeight="2"/>
+            <!-- The lever -->
+            <PanelContainer StyleClasses="DevicePlate">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <Label Text="{Loc 'bw-device-pa-strength'}" StyleClasses="DeviceMarking" Align="Center" />
+                    <device:DeviceLever Name="StrengthLever" VerticalExpand="True" HorizontalAlignment="Center" Margin="8 0" />
+                </BoxContainer>
+            </PanelContainer>
 
-            <!-- PA Visual part -->
-            <BoxContainer Orientation="Vertical"
-                VerticalAlignment="Center"
-                Margin="8">
-
-                <PanelContainer Name="BackPanel"
-                    HorizontalAlignment="Center">
-
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxTexture Modulate="#202023"
-                            PatchMarginBottom="8"
-                            PatchMarginLeft="8"
-                            PatchMarginRight="8"
-                            PatchMarginTop="8"/>
-                    </PanelContainer.PanelOverride>
-
-                    <BoxContainer Orientation="Vertical"
-                        SeparationOverride="6"
-                        VerticalExpand="True"
-                        VerticalAlignment="Stretch"
-                        HorizontalExpand="True"
-                        HorizontalAlignment="Center">
-
-                        <!-- PA Visualisation -->
-                        <GridContainer Columns="3"
-                            VSeparationOverride="0"
-                            HSeparationOverride="0"
-                            HorizontalAlignment="Center">
-
-                            <Control/>
-                            <ui:PASegmentControl Name="EndCapTexture" BaseState="end_cap"/>
-                            <Control/>
-                            <ui:PASegmentControl Name="ControlBoxTexture" BaseState="control_box" DefaultVisible="True"/>
-                            <ui:PASegmentControl Name="FuelChamberTexture" BaseState="fuel_chamber"/>
-                            <Control/>
-                            <Control/>
-                            <ui:PASegmentControl Name="PowerBoxTexture" BaseState="power_box"/>
-                            <Control/>
-                            <ui:PASegmentControl Name="EmitterStarboardTexture" BaseState="emitter_starboard"/>
-                            <ui:PASegmentControl Name="EmitterForeTexture" BaseState="emitter_fore"/>
-                            <ui:PASegmentControl Name="EmitterPortTexture" BaseState="emitter_port"/>
-                        </GridContainer>
-
-                        <Button Name="ScanButton"
-                            Text="{Loc 'particle-accelerator-control-menu-scan-parts-button'}"
-                            HorizontalAlignment="Center"/>
+            <!-- Power -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True" MinWidth="250">
+                <PanelContainer StyleClasses="DevicePlate">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="14" Margin="4">
+                        <device:DeviceBreaker Name="PowerBreaker" />
+                        <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
+                            <Label Text="{Loc 'bw-device-pa-power'}" StyleClasses="DeviceMarking" />
+                            <device:DeviceSign Name="PowerLamp" Text="{Loc 'bw-device-on'}" />
+                        </BoxContainer>
                     </BoxContainer>
+                </PanelContainer>
+                <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
+                        <Label Text="{Loc 'bw-device-pa-supply'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <device:DeviceDial Name="SupplyDial" Unit="%" MaxValue="150" DangerTo="99" HorizontalAlignment="Center" />
+                        <!-- One frame for what is drawn, what comes and what is missing -->
+                        <PanelContainer StyleClasses="DeviceNameplate">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="4">
+                                <device:DeviceField Key="{Loc 'bw-device-pa-draw'}">
+                                    <device:DeviceDrum Name="DrawDrum" Digits="5" />
+                                </device:DeviceField>
+                                <device:DeviceField Key="{Loc 'bw-device-pa-receive'}">
+                                    <device:DeviceDrum Name="ReceiveDrum" Digits="5" />
+                                </device:DeviceField>
+                                <device:DeviceField Key="{Loc 'bw-device-pa-shortage'}">
+                                    <device:DeviceShutter Name="ShortageShutter" Text="{Loc 'bw-device-pa-enough'}">
+                                        <device:DeviceDrum Name="ShortageDrum" Digits="5" />
+                                    </device:DeviceShutter>
+                                </device:DeviceField>
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                </PanelContainer>
+                <!-- Lit when the limiter has been cut -->
+                <PanelContainer Name="AlarmControl" StyleClasses="DeviceHazard" Visible="False">
+                    <PanelContainer StyleClasses="DeviceNameplate">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <device:DeviceLamp Name="AlarmLamp" State="Red" />
+                            <BoxContainer Orientation="Vertical">
+                                <Label Text="{Loc 'bw-device-pa-alarm'}" StyleClasses="DeviceMarking" />
+                                <Label Text="{Loc 'particle-accelerator-control-menu-service-manual-reference'}" StyleClasses="LabelSubText" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </PanelContainer>
                 </PanelContainer>
             </BoxContainer>
         </BoxContainer>
 
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical"
-            VerticalAlignment="Bottom">
-
-            <controls:StripeBack>
-                <Label Text="{Loc 'particle-accelerator-control-menu-check-containment-field-warning'}"
-                    HorizontalAlignment="Center"
-                    StyleClasses="LabelSubText"
-                    Margin="0 4"/>
-            </controls:StripeBack>
-
-            <BoxContainer Orientation="Horizontal"
-                Margin="12 0 6 2"
-                VerticalAlignment="Bottom">
-
-                <!-- Footer title -->
-                <Label Text="{Loc 'particle-accelerator-control-menu-flavor-left'}"
-                    StyleClasses="WindowFooterText" />
-
-                <!-- Version -->
-                <Label Text="{Loc 'particle-accelerator-control-menu-flavor-right'}"
-                    StyleClasses="WindowFooterText"
-                    HorizontalAlignment="Right"
-                    HorizontalExpand="True"
-                    Margin="0 0 4 0" />
-
-                <TextureRect StyleClasses="NTLogoDark"
-                    Stretch="KeepAspectCentered"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Right"
-                    SetSize="19 19"/>
-            </BoxContainer>
+        <PanelContainer StyleClasses="DeviceHazard" Margin="16 0">
+            <PanelContainer StyleClasses="DeviceNameplate">
+                <Label Text="{Loc 'particle-accelerator-control-menu-check-containment-field-warning'}" StyleClasses="DeviceMarking" Align="Center" />
+            </PanelContainer>
+        </PanelContainer>
+        <BoxContainer Orientation="Horizontal" Margin="16 6 16 8">
+            <Label Text="{Loc 'particle-accelerator-control-menu-flavor-left'}" StyleClasses="WindowFooterText" HorizontalExpand="True" ClipText="True" />
+            <Label Text="{Loc 'particle-accelerator-control-menu-flavor-right'}" StyleClasses="WindowFooterText" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

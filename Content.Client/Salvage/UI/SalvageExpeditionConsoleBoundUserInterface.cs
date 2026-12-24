@@ -64,7 +64,8 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
             // Details
             offering.AddContent(new Label()
             {
-                Text = Loc.GetString("salvage-expedition-window-difficulty")
+                Text = Loc.GetString("salvage-expedition-window-difficulty"),
+                StyleClasses = { TerminalClass.Key }, // BW
             });
 
             var difficultyColor = difficultyProto.Color;
@@ -72,7 +73,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
             offering.AddContent(new Label
             {
                 Text = Loc.GetString("salvage-expedition-difficulty-Moderate"),
-                FontColorOverride = difficultyColor,
+                FontColorOverride = TerminalPalette.Readable(difficultyColor), // BW
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
             });
@@ -80,6 +81,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
             offering.AddContent(new Label
             {
                 Text = Loc.GetString("salvage-expedition-difficulty-players"),
+                StyleClasses = { TerminalClass.Key }, // BW
                 HorizontalAlignment = Control.HAlignment.Left,
             });
 
@@ -88,13 +90,14 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
                 Text = difficultyProto.RecommendedPlayers.ToString(),
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
-                StyleClasses = { StyleClass.LabelKeyText },
+                StyleClasses = { TerminalClass.Value },
             });
 
             // Details
             offering.AddContent(new Label
             {
-                Text = Loc.GetString("salvage-expedition-window-hostiles")
+                Text = Loc.GetString("salvage-expedition-window-hostiles"),
+                StyleClasses = { TerminalClass.Key }, // BW
             });
 
             var faction = mission.Faction;
@@ -106,7 +109,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
                         : Loc.GetString(_protoManager.Index<SalvageFactionPrototype>(faction).Description),
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
-                StyleClasses = { StyleClass.LabelKeyText },
+                StyleClasses = { TerminalClass.Value },
             });
 
             string LogAndReturnDefaultFactionDescription(string faction)
@@ -119,7 +122,8 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
             // Duration
             offering.AddContent(new Label
             {
-                Text = Loc.GetString("salvage-expedition-window-duration")
+                Text = Loc.GetString("salvage-expedition-window-duration"),
+                StyleClasses = { TerminalClass.Key }, // BW
             });
 
             offering.AddContent(new Label
@@ -127,13 +131,14 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
                 Text = mission.Duration.ToString(),
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
-                StyleClasses = { StyleClass.LabelKeyText },
+                StyleClasses = { TerminalClass.Value },
             });
 
             // Biome
             offering.AddContent(new Label
             {
-                Text = Loc.GetString("salvage-expedition-window-biome")
+                Text = Loc.GetString("salvage-expedition-window-biome"),
+                StyleClasses = { TerminalClass.Key }, // BW
             });
 
             var biome = mission.Biome;
@@ -145,7 +150,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
                         : Loc.GetString(_protoManager.Index<SalvageBiomeModPrototype>(biome).Description),
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
-                StyleClasses = { StyleClass.LabelKeyText },
+                StyleClasses = { TerminalClass.Value },
             });
 
             string LogAndReturnDefaultBiomDescription(string biome)
@@ -157,7 +162,8 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
             // Modifiers
             offering.AddContent(new Label
             {
-                Text = Loc.GetString("salvage-expedition-window-modifiers")
+                Text = Loc.GetString("salvage-expedition-window-modifiers"),
+                StyleClasses = { TerminalClass.Key }, // BW
             });
 
             var mods = mission.Modifiers;
@@ -167,7 +173,7 @@ public sealed partial class SalvageExpeditionConsoleBoundUserInterface : BoundUs
                 Text = string.Join("\n", mods.Select(o => "- " + o)).TrimEnd(),
                 HorizontalAlignment = Control.HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
-                StyleClasses = { StyleClass.LabelKeyText },
+                StyleClasses = { TerminalClass.Value },
             });
 
             offering.ClaimPressed += args =>

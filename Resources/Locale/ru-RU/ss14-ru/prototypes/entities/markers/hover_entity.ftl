@@ -1,2 +1,2 @@
-ent-hoverentity = наведение на сущность
+ent-hoverentity = Наведение на сущность
     .desc = { "" }

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Device;
 using Content.Goobstation.Shared.SetSelector;
 
 namespace Content.Goobstation.Client.SetSelector;
 
 [GenerateTypedNameReferences]
-public sealed partial class SelectableSet : Control
+public sealed partial class SelectableSet : PanelContainer // BW: was a Control
 {
     public SelectableSet(SelectableSetInfo set, SpriteSystem spriteSystem)
     {
@@ -13,8 +14,11 @@ public sealed partial class SelectableSet : Control
 
         Icon.Texture = spriteSystem.Frame0(set.Sprite);
         SetName.Text = Loc.GetString(set.Name);
-        SetDescription.Text = Loc.GetString(set.Description);
-        SetButton.Text = Loc.GetString(set.Selected ? "set-selector-button-deselect" : "set-selector-button-select");
-        SetButton.ModulateSelfOverride = set.Selected ? new Color(40, 84, 35) : new Color(68, 75, 103);
+        SetDescription.SetMessage(Loc.GetString(set.Description)); // BW: wraps
+        SetButton.Text = Loc.GetString(set.Selected ? "bw-device-kit-taken" : "bw-device-kit-take"); // BW: without brackets, the lamp shows it
+        // BW start: a latched key and a lamp instead of coloured buttons
+        SetButton.Pressed = set.Selected;
+        Lamp.State = set.Selected ? DeviceLampState.Green : DeviceLampState.Off;
+        // BW end
     }
 }

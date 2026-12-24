@@ -1,4 +1,4 @@
-ent-MedicalHyposprayEmpty = медицинский гипоспрей
+ent-MedicalHyposprayEmpty = Медицинский гипоспрей
     .desc = Стерильный инъектор для быстрого введения лекарств пациентам. Эта серийная версия питается от присоединённого флакона.
     .suffix = Пустой
 ent-MedicalHyposprayFilled = { ent-MedicalHyposprayEmpty }

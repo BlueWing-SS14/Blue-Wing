@@ -15,17 +15,14 @@ public sealed partial class GeneralRecord : Control
     {
         RobustXamlLoader.Load(this);
         RecordName.Text = record.Name;
-        Age.Text = Loc.GetString("general-station-record-console-record-age", ("age", record.Age.ToString()));
-        Title.Text = Loc.GetString("general-station-record-console-record-title",
-            ("job", record.JobTitle));
-        var species = Loc.GetString(prototypeManager.Index<SpeciesPrototype>(record.Species).Name);
-        Species.Text = Loc.GetString("general-station-record-console-record-species", ("species", species));
-        Gender.Text = Loc.GetString("general-station-record-console-record-gender",
-            ("gender", record.Gender.ToString()));
-        Fingerprint.Text = Loc.GetString("general-station-record-console-record-fingerprint",
-            ("fingerprint", record.Fingerprint ?? Loc.GetString("generic-not-available-shorthand")));
-        Dna.Text = Loc.GetString("general-station-record-console-record-dna",
-            ("dna", record.DNA ?? Loc.GetString("generic-not-available-shorthand")));
+        // BW start: values only, the names of the fields are in the layout
+        Age.Value = record.Age.ToString();
+        Title.Value = record.JobTitle;
+        Species.Value = Loc.GetString(prototypeManager.Index<SpeciesPrototype>(record.Species).Name);
+        Gender.Value = record.Gender.ToString();
+        Fingerprint.Value = record.Fingerprint ?? Loc.GetString("generic-not-available-shorthand");
+        Dna.Value = record.DNA ?? Loc.GetString("generic-not-available-shorthand");
+        // BW end
 
         if (canDelete && id != null)
         {

@@ -1,28 +1,35 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+                      MinSize="860 440"
                       Title="{Loc 'cargo-funding-alloc-console-menu-title'}">
-    <BoxContainer Orientation="Vertical"
-                  VerticalExpand="True"
-                  HorizontalExpand="True"
-                  Margin="10 5 10 10">
-        <TableContainer Columns="2" HorizontalExpand="True" VerticalExpand="True">
-            <RichTextLabel Name="PrimaryCutLabel" Text="{Loc 'cargo-funding-alloc-console-label-primary-cut'}"/>
-            <SpinBox Name="PrimaryCut"/>
-            <RichTextLabel Name="LockboxCutLabel" Text="{Loc 'cargo-funding-alloc-console-label-lockbox-cut'}"/>
-            <SpinBox Name="LockboxCut"/>
-        </TableContainer>
-        <Label Name="HelpLabel" HorizontalAlignment="Center" StyleClasses="LabelSubText" Margin="0 10"/>
-        <PanelContainer VerticalExpand="True" HorizontalExpand="True" VerticalAlignment="Top" MaxHeight="250" StyleClasses="PanelDeep">
-            <TableContainer Name="EntriesContainer" Columns="4" HorizontalExpand="True" VerticalExpand="True" Margin="5 0">
-                <RichTextLabel Text="{Loc 'cargo-funding-alloc-console-label-account'}" HorizontalAlignment="Center"/>
-                <RichTextLabel Text="{Loc 'cargo-funding-alloc-console-label-code'}" HorizontalAlignment="Center"/>
-                <RichTextLabel Text="{Loc 'cargo-funding-alloc-console-label-balance'}" HorizontalAlignment="Center"/>
-                <RichTextLabel Text="{Loc 'cargo-funding-alloc-console-label-cut'}" HorizontalAlignment="Center"/>
-            </TableContainer>
-        </PanelContainer>
-        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="5 0">
-            <Button Name="SaveButton" Text="{Loc 'cargo-funding-alloc-console-button-save'}"  Disabled="True"/>
-            <RichTextLabel Name="SaveAlertLabel" HorizontalExpand="True" HorizontalAlignment="Right" Visible="False"/>
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-funding-cargo'}">
+            <GridContainer Columns="2" HSeparationOverride="12" VSeparationOverride="6">
+                <terminal:TerminalText Name="PrimaryCutLabel" HorizontalExpand="True" VerticalAlignment="Center"
+                                       Text="{Loc 'cargo-funding-alloc-console-label-primary-cut'}" />
+                <SpinBox Name="PrimaryCut" MinWidth="250" />
+                <terminal:TerminalText Name="LockboxCutLabel" HorizontalExpand="True" VerticalAlignment="Center"
+                                       Text="{Loc 'cargo-funding-alloc-console-label-lockbox-cut'}" />
+                <SpinBox Name="LockboxCut" MinWidth="250" />
+            </GridContainer>
+        </terminal:TerminalSection>
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-funding-accounts'}" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <terminal:TerminalText Name="HelpLabel" HorizontalExpand="True" />
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <GridContainer Name="EntriesContainer" Columns="4" HSeparationOverride="16" VSeparationOverride="4" HorizontalExpand="True">
+                        <terminal:TerminalText Text="{Loc 'cargo-funding-alloc-console-label-account'}" />
+                        <terminal:TerminalText Text="{Loc 'cargo-funding-alloc-console-label-code'}" />
+                        <terminal:TerminalText Text="{Loc 'cargo-funding-alloc-console-label-balance'}" />
+                        <terminal:TerminalText Text="{Loc 'cargo-funding-alloc-console-label-cut'}" />
+                    </GridContainer>
+                </ScrollContainer>
+            </BoxContainer>
+        </terminal:TerminalSection>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+            <Button Name="SaveButton" StyleClasses="positive" Text="{Loc 'cargo-funding-alloc-console-button-save'}" Disabled="True" />
+            <terminal:TerminalText Name="SaveAlertLabel" HorizontalExpand="True" VerticalAlignment="Center" Visible="False" />
         </BoxContainer>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

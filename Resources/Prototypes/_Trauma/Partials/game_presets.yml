@@ -3,6 +3,7 @@
 - type: gamePreset
   id: AllAtOnce
   rules:
+  - DegradationEventScheduler
   - Thief
   - HereticRoundstart
   - BlobGameMode
@@ -18,6 +19,7 @@
 - type: gamePreset
   id: AllerAtOnce
   rules:
+  - DegradationEventScheduler
   - BasicAntagEventScheduler
   - ModerateAntagEventScheduler
   - Thief
@@ -41,6 +43,7 @@
 - type: gamePreset
   id: Traitor
   rules:
+  - DegradationEventScheduler
   - !Remove SubGamemodesRuleNoWizard
   - SubGamemodesRule
   - BasicAntagEventScheduler
@@ -49,6 +52,7 @@
 - type: gamePreset
   id: Nukeops
   rules:
+  - DegradationEventScheduler
   - !Remove SubGamemodesRuleNoWizard
   - BasicAntagEventScheduler
   - ModerateAntagEventScheduler
@@ -56,6 +60,7 @@
 - type: gamePreset
   id: Revolutionary
   rules:
+  - DegradationEventScheduler
   - !Remove SubGamemodesRuleNoWizard
   - SubGamemodesRule
   - BasicAntagEventScheduler
@@ -66,6 +71,7 @@
   alias:
   - wiz
   rules:
+  - DegradationEventScheduler
   - BasicAntagEventScheduler
   - ModerateAntagEventScheduler
   - SleepersOnWizardDeath
@@ -73,6 +79,7 @@
 - type: gamePreset
   id: Xenoborgs
   rules:
+  - DegradationEventScheduler
   - !Remove MeteorSwarmScheduler
   - !Remove SubGamemodesRuleNoWizardNoXenoborg
   - SubGamemodesRuleNoXenoborg
@@ -82,11 +89,83 @@
 - type: gamePreset
   id: Zombie
   rules:
+  - DegradationEventScheduler
   - BasicAntagEventScheduler
   - ModerateAntagEventScheduler
 
 - type: gamePreset
   id: Zombieteors
   rules:
+  - DegradationEventScheduler
   - BasicAntagEventScheduler
   - ModerateAntagEventScheduler
+
+- type: gamePreset
+  id: Survival
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: KesslerSyndrome
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Extended
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Dynamic
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Changeling
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Traitorling
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: NukeTraitor
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: NukeLing
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: RevTraitor
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: RevLing
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Blob
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Honkops
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: Xenomorphs
+  rules:
+  - DegradationEventScheduler
+
+- type: gamePreset
+  id: CosmicCult
+  rules:
+  - DegradationEventScheduler

@@ -18,27 +18,20 @@ public sealed partial class StackFilterWindow : FancyWindow
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
-        MinEdit.OnTextChanged += _ =>
-        {
-            MinConfirmButton.Disabled = !int.TryParse(MinEdit.Text, out var min) || min < 1;
-        };
-
+        // BW start: numbers are on drums
+        MinEdit.OnValueChanged += _ => MinConfirmButton.Disabled = false;
         MinConfirmButton.OnPressed += _ =>
         {
-            if (int.TryParse(MinEdit.Text, out var min))
-                OnSetMin?.Invoke(min);
+            MinConfirmButton.Disabled = true;
+            OnSetMin?.Invoke((int) MinEdit.Value);
         };
-
-        SizeEdit.OnTextChanged += _ =>
-        {
-            SizeConfirmButton.Disabled = !int.TryParse(SizeEdit.Text, out var size) || size < 0;
-        };
-
+        SizeEdit.OnValueChanged += _ => SizeConfirmButton.Disabled = false;
         SizeConfirmButton.OnPressed += _ =>
         {
-            if (int.TryParse(SizeEdit.Text, out var size))
-                OnSetSize?.Invoke(size);
+            SizeConfirmButton.Disabled = true;
+            OnSetSize?.Invoke((int) SizeEdit.Value);
         };
+        // BW end
     }
 
     public void SetEntity(EntityUid uid)
@@ -46,9 +39,7 @@ public sealed partial class StackFilterWindow : FancyWindow
         if (!_entMan.TryGetComponent<StackFilterComponent>(uid, out var comp))
             return;
 
-        var min = comp.Min;
-        MinEdit.Text = min.ToString();
-        var size = comp.Size;
-        SizeEdit.Text = size.ToString();
+        MinEdit.Value = comp.Min; // BW
+        SizeEdit.Value = comp.Size; // BW
     }
 }

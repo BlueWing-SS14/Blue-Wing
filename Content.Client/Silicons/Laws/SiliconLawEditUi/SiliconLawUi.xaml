@@ -6,46 +6,27 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a rack -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    StyleClasses="DeviceMachine"
     Title="{Loc silicon-law-ui-title}"
-    MinSize="300 225"
-    SetSize="450 525">
-    <!-->
-    this shit does not layout properly unless I put the horizontal boxcontainer inside of a vertical one
-    ????
-    <!-->
-    <BoxContainer
-        Orientation="Vertical">
-        <BoxContainer
-            Orientation="Horizontal"
-            Align="Center">
-            <Button
-                Name="NewLawButton"
-                Text="{Loc silicon-law-ui-new-law}"
-                MaxSize="256 64"
-                StyleClasses="OpenRight">
-            </Button>
-            <Button
-                Name="Save"
-                Text="{Loc silicon-law-ui-save}"
-                MaxSize="256 64"
-                Access="Public"
-                StyleClasses="OpenLeft">
-            </Button>
+    MinSize="480 320"
+    SetSize="600 620">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 10 14 12">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="4">
+            <PanelContainer StyleClasses="DeviceRackRail" SetWidth="20" />
+            <PanelContainer StyleClasses="DeviceWell" HorizontalExpand="True">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="LawContainer" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" Access="Public" />
+                </ScrollContainer>
+            </PanelContainer>
+            <PanelContainer StyleClasses="DeviceRackRail" SetWidth="20" />
         </BoxContainer>
-    </BoxContainer>
-    <BoxContainer
-        Orientation="Vertical"
-        Margin="4 31 5 5">
-        <ScrollContainer
-            HorizontalExpand="True"
-            VerticalExpand="True">
-            <BoxContainer
-                Orientation="Vertical"
-                Name="LawContainer"
-                Access="Public" />
-        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="NewLawButton" Text="{Loc silicon-law-ui-new-law}" StyleClasses="ButtonBig" HorizontalExpand="True" TextAlign="Center" />
+            <Button Name="Save" Text="{Loc silicon-law-ui-save}" StyleClasses="ButtonBig positive" HorizontalExpand="True" TextAlign="Center" Access="Public" />
+        </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

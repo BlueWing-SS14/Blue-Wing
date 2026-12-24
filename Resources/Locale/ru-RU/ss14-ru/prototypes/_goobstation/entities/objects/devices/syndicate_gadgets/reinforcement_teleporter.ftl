@@ -1,2 +1,2 @@
-ent-ReinforcementRadioSyndicateSyndiRoach = радио подкрепления синдитараканов
+ent-ReinforcementRadioSyndicateSyndiRoach = Радио подкрепления синдитараканов
     .desc = Вызывает преданно обученного мотылька-таракана с микробомбой для помощи вам.

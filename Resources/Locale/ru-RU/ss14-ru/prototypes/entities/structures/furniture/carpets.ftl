@@ -1,4 +1,4 @@
-ent-CarpetBase = ковёр
+ent-CarpetBase = Ковёр
     .desc = Приятная поверхность для ходьбы.
 ent-Carpet = { ent-CarpetBase }
     .desc = { ent-CarpetBase.desc }
@@ -30,7 +30,7 @@ ent-CarpetCyan = { ent-CarpetBase }
 ent-CarpetWhite = { ent-CarpetBase }
     .desc = { ent-CarpetBase.desc }
     .suffix = Белый
-ent-CarpetChapel = ковёр храма
+ent-CarpetChapel = Ковёр храма
     .desc = { ent-BaseStructure.desc }
-ent-CarpetCard = картонный "ковёр"
+ent-CarpetCard = Картонный "ковёр"
     .desc = Даже линолеум лучше.

@@ -25,14 +25,7 @@ public sealed partial class ArticleEditorPanel : Control
     {
         RobustXamlLoader.Load(this);
 
-        ButtonPublish.StyleClasses.Add(StyleClass.ButtonOpenLeft);
         ButtonPublish.StyleClasses.Add(StyleClass.Positive);
-
-        ContentField.GetChild(0).Margin = new Thickness(9, 3);
-        // Customize scrollbar width and margin. This is not possible in xaml
-        var scrollbar = ContentField.GetChild(1);
-        scrollbar.SetWidth = 6f;
-        scrollbar.Margin = new Thickness(9, 0, 2 , 0);
 
         RichTextInfoLabel.TooltipSupplier = sender =>
         {

@@ -1,10 +1,10 @@
-ent-BaseBlueprintDatachip = чип данных
+ent-BaseBlueprintDatachip = Чип данных
     .desc = Чип данных, можно вставить в сборщик микроэлектроники для создания новой полезной технологии.
-ent-DataChipAIBoard = чип данных (плата обхода ИИ)
+ent-DataChipAIBoard = Чип данных (плата обхода ИИ)
     .desc = { ent-BaseBlueprintDatachip.desc }
-ent-DataChipReflectivePlate = чип данных (отражающая пластина)
+ent-DataChipReflectivePlate = Чип данных (отражающая пластина)
     .desc = { ent-BaseBlueprintDatachip.desc }
-ent-DataChipFakeMindshield = чип данных (поддельная защита разума)
+ent-DataChipFakeMindshield = Чип данных (поддельная защита разума)
     .desc = { ent-BaseBlueprintDatachip.desc }
-ent-DataChipShieldRipper = чип данных (взломщик защиты разума)
+ent-DataChipShieldRipper = Чип данных (взломщик защиты разума)
     .desc = { ent-BaseBlueprintDatachip.desc }

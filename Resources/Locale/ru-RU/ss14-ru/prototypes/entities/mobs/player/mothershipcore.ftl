@@ -1,6 +1,6 @@
-ent-MothershipCore = ядро материнского корабля
+ent-MothershipCore = Ядро материнского корабля
     .desc = Разумная машина, способная производить ксеноборгов. Без неё ксеноборги обречены.
-ent-ActionXenoborgControlMonitor = консоль управления ксеноборгами
+ent-ActionXenoborgControlMonitor = Консоль управления ксеноборгами
     .desc = Посмотрите консоль управления ксеноборгами
-ent-ActionXenoborgCameraMonitor = монитор камер ксеноборгов
+ent-ActionXenoborgCameraMonitor = Монитор камер ксеноборгов
     .desc = Посмотрите монитор камер ксеноборгов

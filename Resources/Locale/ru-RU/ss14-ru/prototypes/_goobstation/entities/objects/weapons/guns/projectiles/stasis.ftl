@@ -1,2 +1,2 @@
-ent-BulletStasis = стазисный заряд
+ent-BulletStasis = Стазисный заряд
     .desc = { ent-BaseBullet.desc }

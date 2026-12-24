@@ -1,2 +1,2 @@
-ent-clientsideclone = клонкливента
+ent-clientsideclone = Клонкливента
     .desc = { "" }

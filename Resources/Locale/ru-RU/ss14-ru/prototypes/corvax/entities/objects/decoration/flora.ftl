@@ -1,5 +1,5 @@
-ent-NewYearTree0 = большая ель
+ent-NewYearTree0 = Большая ель
     .desc = Ель, излучающая волшебную ауру.
-ent-NewYearTree1 = новогодняя ёлка
+ent-NewYearTree1 = Новогодняя ёлка
     .desc = Ты был хорошим мальчиком?
     .suffix = Даёт подарки

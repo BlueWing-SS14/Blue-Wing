@@ -1,2 +1,2 @@
-ent-MailSpamLetter = спам письмо
+ent-MailSpamLetter = Спам письмо
     .desc = Даже космос на защищён от нежелательной почты.

@@ -1,12 +1,12 @@
-ent-DecapoidClawItem = клешня декапода
+ent-DecapoidClawItem = Клешня декапода
     .desc = Большая клешня. Не очень годится для тонкой работы, но очень сильная и очень острая.
     .suffix = Несъёмный
-ent-ClothingNeckDecapoidVaporizer = испаритель
+ent-ClothingNeckDecapoidVaporizer = Испаритель
     .desc = Шейный дыхательный аппарат для Декаподов. Увлажняет жабры, если они есть. Также работает как переводчик мыслей в голос.
-ent-DecapoidVaporTank = паровой бак
+ent-DecapoidVaporTank = Паровой бак
     .desc = Чужая конструкция из двух баков. Меньший бак принимает воду и преобразует её в пар, который хранится в большем. Вмещает 5 л газа и 30 ед. жидкости.
     .suffix = Заполненный
-ent-EmergencyVaporTank = аварийный бак с водяным паром
+ent-EmergencyVaporTank = Аварийный бак с водяным паром
     .desc = Легко переносимый бак на экстренный случай. Содержит очень мало водяного пара, рассчитан только на выживание. Вмещает 0,66 л газа.
 ent-BoxSurvivalSlotsVapor = { ent-BoxSurvivalSlots }
     .desc = { ent-BoxSurvivalSlots.desc }

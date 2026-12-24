@@ -5,15 +5,11 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<PanelContainer xmlns="https://spacestation14.io"
-                HorizontalExpand="True"
-                StyleClasses="PanelLight"
-                Margin="5 5 5 0">
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="5 5 0 5">
-        <TextureButton Name="RemoveButton" VerticalAlignment="Top" HorizontalAlignment="Left" Scale="0.5 0.5"/>
-        <SpriteView Name="ModuleView" Margin="0 0 5 0"/>
-        <BoxContainer RectClipContent="True" HorizontalExpand="True">
-            <Label Name="ModuleName" HorizontalExpand="True" HorizontalAlignment="Center"/>
-        </BoxContainer>
-    </BoxContainer>
-</PanelContainer>
+<!-- BW: relaid as a place on a screen -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+              Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True" Margin="0 2 6 2">
+    <SpriteView Name="ModuleView" SetSize="32 32" />
+    <RichTextLabel Name="ModuleName" HorizontalExpand="True" VerticalAlignment="Center" />
+    <screen:ScreenKey Name="RemoveButton" Text="{Loc 'bw-device-mech-remove'}" VerticalAlignment="Center" />
+</BoxContainer>

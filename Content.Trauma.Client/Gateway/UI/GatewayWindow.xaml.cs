@@ -24,6 +24,7 @@ public sealed partial class GatewayWindow : FancyWindow,
 
     private NetEntity? _current;
     private TimeSpan _nextReady;
+    private readonly List<Button> _buttons = new();
 
     public GatewayWindow()
     {
@@ -56,73 +57,33 @@ public sealed partial class GatewayWindow : FancyWindow,
             return;
         }
 
-        var now = _timing.CurTime;
-
+        _buttons.Clear();
         foreach (var dest in _destinations)
         {
             var ent = dest.Entity;
-            var name = dest.Name;
+            var here = ent == NetOwner;
+            var open = ent == _current;
 
-            var box = new BoxContainer()
+            var button = new Button
             {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                Margin = new Thickness(5f, 5f),
-            };
-
-            // HOW DO I ALIGN THESE GOODER
-            var nameLabel = new RichTextLabel()
-            {
+                Text = Loc.GetString(here ? "bw-device-gateway-here" : open ? "bw-device-gateway-open" : "gateway-window-open-portal"),
+                Disabled = true,
+                MinWidth = 160,
                 VerticalAlignment = VAlignment.Center,
-                SetWidth = 156f,
             };
+            button.OnPressed += _ => OpenPortal?.Invoke(ent);
+            if (!here && !open)
+                _buttons.Add(button);
 
-            nameLabel.SetMessage(name);
-            box.AddChild(nameLabel);
-            // Buffer
-            box.AddChild(new Control()
+            var name = new RichTextLabel { HorizontalExpand = true, VerticalAlignment = VAlignment.Center };
+            name.SetMessage(dest.Name);
+            Container.AddChild(new PanelContainer
             {
-                HorizontalExpand = true,
-            });
-
-            bool Pressable() => ent == _current || ent == NetOwner;
-
-            var openButton = new Button()
-            {
-                Text = Loc.GetString("gateway-window-open-portal"),
-                Pressed = Pressable(),
-                ToggleMode = true,
-                Disabled = now < _nextReady || Pressable(),
-                HorizontalAlignment = HAlignment.Right,
-                Margin = new Thickness(10f, 0f, 0f, 0f),
-                SetHeight = 32f,
-            };
-
-            openButton.OnPressed += args =>
-            {
-                OpenPortal?.Invoke(ent);
-            };
-
-            if (Pressable())
-            {
-                openButton.AddStyleClass(StyleClass.Negative);
-            }
-
-            var buttonContainer = new BoxContainer()
-            {
-                SetSize = new Vector2(128f, 40f),
-            };
-            buttonContainer.AddChild(openButton);
-
-            box.AddChild(buttonContainer);
-
-            Container.AddChild(new PanelContainer()
-            {
-                PanelOverride = new StyleBoxFlat(new Color(30, 30, 34)),
-                Margin = new Thickness(10f, 5f),
+                StyleClasses = { DeviceClass.Plate },
                 Children =
                 {
-                    box
-                }
+                    new BoxContainer { Margin = new Thickness(8, 4), SeparationOverride = 8, Children = { name, button } },
+                },
             });
         }
     }
@@ -135,27 +96,31 @@ public sealed partial class GatewayWindow : FancyWindow,
             return;
 
         _nextReady = comp.NextReady;
+        var now = _timing.CurTime;
+        foreach (var button in _buttons)
+        {
+            button.Disabled = now < _nextReady;
+        }
 
         // if its not going to close then show it as empty
         if (_current == null)
         {
-            NextReadyBar.Value = 1f;
-            NextCloseText.Text = "00:00";
+            NextReadyBar.Level = 1f;
+            NextCloseText.Value = Loc.GetString("bw-device-gateway-ready");
             return;
         }
 
-        var now = _timing.CurTime;
         if (now >= _nextReady)
         {
-            NextReadyBar.Value = 1f;
-            NextCloseText.Text = "00:00";
+            NextReadyBar.Level = 1f;
+            NextCloseText.Value = Loc.GetString("bw-device-gateway-ready");
         }
         else
         {
             var cooldown = comp.Cooldown;
             var remaining = _nextReady - now;
-            NextReadyBar.Value = 1f - (float) (remaining.TotalSeconds / cooldown.TotalSeconds);
-            NextCloseText.Text = $"{remaining.Minutes:00}:{remaining.Seconds:00}";
+            NextReadyBar.Level = 1f - (float) (remaining.TotalSeconds / cooldown.TotalSeconds);
+            NextCloseText.Value = $"{remaining.Minutes:00}:{remaining.Seconds:00}";
         }
     }
 }

@@ -1,14 +1,14 @@
-ent-SpyCrewMonitor = шпионский монитор
+ent-SpyCrewMonitor = Шпионский монитор
     .desc = Шпионское устройство, способное подключаться к серверам мониторинга экипажа.
 ent-SpyCrewMonitorEmpty = { ent-SpyCrewMonitor }
     .desc = { ent-SpyCrewMonitor.desc }
     .suffix = Пустой
-ent-SyndiCrewMonitor = монитор экипажа Синдиката
+ent-SyndiCrewMonitor = Монитор экипажа Синдиката
     .desc = Синдикатская версия монитора экипажа, перехватывающая информацию с сервера.
 ent-SyndiCrewMonitorEmpty = { ent-SyndiCrewMonitor }
     .desc = { ent-SyndiCrewMonitor.desc }
     .suffix = Пустой
-ent-BorgCrewMonitor = встроенный монитор экипажа
+ent-BorgCrewMonitor = Встроенный монитор экипажа
     .desc = Встроенный монитор экипажа для поиска членов экипажа для спасения.
 ent-HandheldCrewMonitor = { ent-BaseHandheldCrewMonitor }
     .desc = { ent-BaseHandheldCrewMonitor.desc }

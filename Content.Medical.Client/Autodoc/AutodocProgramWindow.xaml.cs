@@ -44,6 +44,8 @@ public sealed partial class AutodocProgramWindow : FancyWindow
         _program = program;
         _sawmill = _logMan.GetSawmill("autodoc-ui");
 
+        ProgramTitle.Text = program.Title; // BW
+
         OnClose += () => _addStep?.Close();
 
         SafetyButton.OnPressed += _ =>
@@ -76,7 +78,7 @@ public sealed partial class AutodocProgramWindow : FancyWindow
                 var index = _selected ?? program.Steps.Count;
                 OnAddStep?.Invoke(step, index);
                 _selected = null;
-                RemoveButton.Disabled = true;
+                RemoveStepButton.Disabled = true; // BW: it was the key that removes the program
                 program.Steps.Insert(index, step);
                 UpdateSteps();
             };

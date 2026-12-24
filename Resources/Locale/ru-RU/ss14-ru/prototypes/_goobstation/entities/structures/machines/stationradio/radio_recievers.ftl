@@ -1,2 +1,2 @@
-ent-StationRadioReceiver = станционное радио
+ent-StationRadioReceiver = Станционное радио
     .desc = Слушайте главные хиты местного радио вашей станции.

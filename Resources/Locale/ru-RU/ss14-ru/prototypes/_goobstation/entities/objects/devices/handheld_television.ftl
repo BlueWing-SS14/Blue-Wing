@@ -1,2 +1,2 @@
-ent-BaseHandheldTelevision = портативный телевизор
+ent-BaseHandheldTelevision = Портативный телевизор
     .desc = Наконец-то нормальный приём в этих краях...

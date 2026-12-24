@@ -2,6 +2,7 @@
 using Content.Trauma.Common.Cargo;
 // </Trauma>
 using Content.Client.Cargo.UI;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -71,7 +72,7 @@ namespace Content.Client.Cargo.BUI
                     return;
 
                 description.Clear();
-                description.PushColor(Color.White); // Rich text default color is grey
+                description.PushColor(TerminalPalette.Text); // BW: was white. // Rich text default color is grey
                 if (row.MainButton.ToolTip != null)
                     description.AddText(row.MainButton.ToolTip);
 

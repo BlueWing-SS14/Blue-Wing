@@ -1,4 +1,4 @@
-ent-SpawnPointXenoborg = ксеноборг
+ent-SpawnPointXenoborg = Ксеноборг
     .desc = { ent-MarkerBase.desc }
-ent-SpawnPointMothershipCore = ядро материнского корабля
+ent-SpawnPointMothershipCore = Ядро материнского корабля
     .desc = { ent-MarkerBase.desc }

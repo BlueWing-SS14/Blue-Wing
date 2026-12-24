@@ -1,4 +1,4 @@
-ent-AppearanceShadowling = внешность тенелинга
+ent-AppearanceShadowling = Внешность тенелинга
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobShadowling = Урист Мак-Слинг
     .desc = { ent-AppearanceShadowling.desc }

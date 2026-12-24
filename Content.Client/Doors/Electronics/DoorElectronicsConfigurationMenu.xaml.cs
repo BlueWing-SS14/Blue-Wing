@@ -20,6 +20,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : FancyWindow
     {
         RobustXamlLoader.Load(this);
         AccessLevelControlContainer.AddChild(_buttonsList);
+        _buttonsList.Columns = 3; // BW: the names are long
     }
 
     public void Reset(IPrototypeManager protoManager, List<ProtoId<AccessLevelPrototype>> accessLevels)
@@ -28,6 +29,7 @@ public sealed partial class DoorElectronicsConfigurationMenu : FancyWindow
 
         foreach (var button in _buttonsList.ButtonsList.Values)
         {
+            button.OnPressed += _ => UpdateCount(); // BW
             button.OnPressed += _ => OnAccessChanged?.Invoke(_buttonsList.ButtonsList.Where(x => x.Value.Pressed).Select(x => x.Key).ToList());
         }
     }
@@ -35,5 +37,16 @@ public sealed partial class DoorElectronicsConfigurationMenu : FancyWindow
     public void UpdateState(DoorElectronicsConfigurationState state)
     {
         _buttonsList.UpdateState(state.AccessList);
+        UpdateCount(); // BW
     }
+
+    // BW start
+    private void UpdateCount()
+    {
+        var count = _buttonsList.ButtonsList.Values.Count(x => x.Pressed);
+        CountLabel.Text = count == 0
+            ? Loc.GetString("bw-device-access-any")
+            : Loc.GetString("bw-device-access-count", ("count", count));
+    }
+    // BW end
 }

@@ -1,2 +1,2 @@
-ent-NanoChatCartridge = картридж НаноЧата
+ent-NanoChatCartridge = Картридж НаноЧата
     .desc = Позволяет писать сообщения другим людям!

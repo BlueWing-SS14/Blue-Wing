@@ -1,4 +1,4 @@
-ent-ForgedCrowbar = монтировка
+ent-ForgedCrowbar = Монтировка
     .desc = { ent-Crowbar.desc }
-ent-ForgedWrench = гаечный ключ
+ent-ForgedWrench = Гаечный ключ
     .desc = { ent-Wrench.desc }

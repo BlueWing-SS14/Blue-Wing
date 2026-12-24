@@ -1,2 +1,2 @@
-ent-HoloprojectorMedical = проектор голобарьера
+ent-HoloprojectorMedical = Проектор голобарьера
     .desc = Создаёт прочный, но хрупкий голографический барьер.

@@ -1,4 +1,4 @@
-ent-MeteorRock = метеоритная порода
+ent-MeteorRock = Метеоритная порода
     .desc = То, что осталось от метеорита.
 ent-MeteorRockCoal = { ent-MeteorRock }
     .desc = { ent-MeteorRock.desc }

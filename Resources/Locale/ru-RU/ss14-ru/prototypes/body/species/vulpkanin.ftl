@@ -1,4 +1,4 @@
-ent-AppearanceVulpkanin = внешность вульпканина
+ent-AppearanceVulpkanin = Внешность вульпканина
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobVulpkanin = Урист МакВульп
     .desc = { ent-AppearanceVulpkanin.desc }

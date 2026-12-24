@@ -1,0 +1,187 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Управление
+
+  <Box>Клавиши можно поменять в любой момент:</Box>
+  <Box Orientation="Vertical"><CommandButton Text="ui-options-tab-controls" Command="options 2"/></Box>
+
+  ## Интерфейс
+  Над чатом справа стоят все [bold]кнопки меню[/bold], под каждой подписана её клавиша.
+  Посмотрите, что они делают, особенно меню эмоций.
+  Кнопка [color=red]помощи администратора[/color] ([italic]ahelp[/italic]) станет [color=red][bold]красной[/bold][/color], если вам пишет администратор.
+
+  ### Панель действий
+  Слева вверху находится [bold]панель действий[/bold]: здесь [color=cyan]действия[/color] персонажа, общие и те, что даёт снаряжение.
+  Наведите на них курсор, чтобы узнать, что они делают.
+
+  Действия вызываются и [color=yellow][bold]цифровыми клавишами[/bold][/color].
+  Значки можно менять местами [bold]перетаскиванием[/bold], а если утащить значок в сторону, он временно уберётся.
+
+  ### Состояния
+  Слева от чата [bold]столбиком[/bold] показано состояние персонажа.
+  Что значит каждый значок, тоже видно по наведению.
+
+  На некоторые можно нажать.
+  Например, если вы [color=orangered]загорелись[/color], появится значок огня.
+  Нажмите на него [color=yellow][bold][keybind="Use"][/bold][/color], чтобы [color=cyan]упасть и покататься[/color].
+  Так же [color=cyan]выбираются из наручников[/color].
+
+  ### Инвентарь
+  Внизу находится [bold]инвентарь[/bold] со снаряжением и хранением:
+  - [color=cyan]одежда[/color] — открывается клавишей [color=yellow][bold][keybind="OpenInventoryMenu"][/bold][/color]: глаза, голова, шея, лицо, уши, тело, верхняя одежда, руки и обувь,
+  - [bold]КПК[/bold] — в нём лежат ID-карта и ручка,
+  - [bold]пояс[/bold] — для поясов с инструментами и джетпаков,
+  - [bold]спина[/bold] — обычно для сумок и рюкзаков, но поместятся и крупное оружие, и большой баллон,
+  - [bold]руки[/bold] — через них проходит всё, что вы берёте,
+  - [bold]карманы[/bold] — для мелочей, которые нужны быстро,
+  - [bold]хранение костюма[/bold] — работает, только если надеты скафандр или броня.
+  Рассчитано на баллоны и джетпаки, но подойдёт и для оружия.
+
+  [italic]У негуманоидных видов слоты могут немного отличаться.[/italic]
+
+  ## Движение
+  Персонаж ходит клавишами [color=yellow][bold][keybind="MoveUp"][/bold][/color][color=yellow][bold][keybind="MoveLeft"][/bold][/color][color=yellow][bold][keybind="MoveDown"][/bold][/color][color=yellow][bold][keybind="MoveRight"][/bold][/color].
+
+  На скорость влияют вещи в руках и ваше состояние. Удерживайте [color=yellow][bold][keybind="Walk"][/bold][/color], чтобы идти [color=cyan]шагом[/color]:
+  так медленнее, зато вы не [color=cyan]поскользнётесь[/color] на банановой кожуре или луже.
+  \n[italic]В настройках управления шаг можно сделать [bolditalic]переключателем[/bolditalic].[/italic]
+
+  ### Выход в космос
+  В [color=#EB2D3A]невесомости[/color] можно двигаться, хоть и хуже обычного, пока вы дотягиваетесь до какой-нибудь конструкции.
+
+  Если вас унесло от станции в открытый [color=#EB2D3A]космос[/color], вспомните законы движения: [bold]бросайте[/bold] предметы в противоположную сторону.
+
+  ## Руки
+  Руки персонажа показаны [bold]слотами рук[/bold] внизу экрана.
+  - Одна рука всегда [color=cyan]активна[/color].
+  - [color=cyan]Сменить[/color] руку: [color=yellow][bold][keybind="SwapHands"][/bold][/color].
+  - [color=cyan]Взять[/color] предмет в пустую активную руку: [color=yellow][bold][keybind="Use"][/bold][/color].
+  - Той же [color=yellow][bold][keybind="Use"][/bold][/color] предмет из активной руки [color=cyan]кладут[/color] куда-либо или [color=cyan]применяют[/color] к чему-то или кому-то, смотря по ситуации.
+  - Следите, какая рука активна, чтобы случайно не применить лишнего.
+
+  [bold]Перетаскиванием предметы не передаются.[/bold]
+
+  ### Положить и бросить
+  [color=yellow][bold][keybind="Drop"][/bold][/color] [color=cyan]кладёт[/color] предмет из руки в пределах досягаемости.
+  \n[color=yellow][bold][keybind="ThrowItemInHand"][/bold][/color] [color=cyan]бросает[/color] его в сторону курсора.
+
+  ### Тащить и толкать
+  Тащить можно всё, что двигается: предметы, оборудование, существ и других игроков. Нужна свободная рука.
+  - [color=yellow][bold][keybind="TryPullObject"][/bold][/color], чтобы [color=cyan]потащить[/color].
+  - [color=yellow][bold][keybind="MovePulledObject"][/bold][/color], чтобы [color=cyan]подтолкнуть[/color] к курсору то, что тащите.
+  - [color=yellow][bold][keybind="ReleasePulledObject"][/bold][/color] или повторное нажатие на тот же объект, чтобы [color=cyan]отпустить[/color].
+
+  Отпустить можно и клавишей [color=yellow][bold][keybind="Drop"][/bold][/color], если тащите активной рукой.
+
+  ## Взаимодействия
+  В игре [bold]шесть[/bold] видов взаимодействий, и все зависят от ситуации.
+
+  ### Обычное и альтернативное
+  [color=yellow][bold][keybind="Use"][/bold][/color] — [color=cyan]обычное взаимодействие[/color].
+  Оно зависит от того, что у вас в руке и на что вы нажали.
+
+  Можно нажать на [bold]стол[/bold], чтобы положить на него предмет, [bold]использовать[/bold] что-нибудь пустой рукой, а чаще всего — применить предмет к существу или к другому предмету.
+
+  Иногда можно сразу [color=cyan]поменять предметы[/color], нажав на машину с предметом в руке.
+  Например, с мензуркой в руке нажмите на машину, в которой стоит другая. С баллонами и канистрами это тоже работает.
+
+  У некоторых предметов есть [color=cyan]альтернативное взаимодействие[/color]: [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color] [bold]запирает[/bold] шкафчики, [bold]вынимает[/bold] батареи и другие детали.
+
+  ### Активация
+  Даже с занятыми руками можно открыть контейнер: это [color=cyan]активация[/color], [color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color].
+  Она [bold]открывает контейнеры[/bold], не поднимая их, [bold]открывает двери[/bold], не применяя предмет в руке, и [bold]передёргивает затвор[/bold].
+
+  [color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color] на существе открывает [color=cyan]окно обыска[/color]: видно, что на нём надето, и можно попробовать это снять или украсть.
+
+  ### В руке
+  Многие предметы можно [color=cyan]использовать прямо в руке[/color]: [bold]открыть[/bold] бутылку, [bold]взять двумя руками[/bold] тяжёлое оружие, [bold]передёрнуть[/bold] затвор, [bold]переключить[/bold] шприц между забором и уколом.
+
+  Можно нажать [color=yellow][bold][keybind="Use"][/bold][/color] или [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color] на активную руку, но лучше запомнить клавиши: [color=yellow][bold][keybind="ActivateItemInHand"][/bold][/color] — [color=cyan]обычное[/color], [color=yellow][bold][keybind="AltActivateItemInHand"][/bold][/color] — [color=cyan]альтернативное[/color] использование в руке.
+
+  ### Перетаскивание
+  Один объект можно «применить» к другому, перетащив его мышью с зажатой [color=yellow][bold][keybind="Use"][/bold][/color]. (Не путайте с тем, чтобы [italic]тащить[/italic].)
+
+  Так можно:
+  - [color=cyan]Посадить[/color] кого-нибудь на стул, уложить на кровать, в криокапсулу или в мусоропровод.
+
+  - [color=cyan]Залезть[/color] на стол. То же делает [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color] по столу.
+
+  - Открыть [color=cyan]окно обыска[/color], перетащив другого на себя. То же делает [color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color], как сказано выше.
+
+  - [color=cyan]Перелить[/color] содержимое ёмкости (тележки уборщика, ведра, мензурки) в другую ёмкость, слив или машину. Сначала поставьте ёмкость на пол: из инвентаря не получится.
+
+  ### Указать
+  [color=yellow][bold][keybind="Point"][/bold][/color] [color=cyan]показывает[/color] на место: там ненадолго появится стрелка, которую видят все.
+
+  ### Коротко
+  Основные взаимодействия:
+  - [bolditalic]обычное[/bolditalic] ([color=yellow][bold][keybind="Use"][/bold][/color]),
+  - [italic]альтернативное[/italic] ([color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color]),
+  - [bold]активация[/bold] ([color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color]),
+  - [bolditalic]в руке[/bolditalic] ([color=yellow][bold][keybind="ActivateItemInHand"][/bold][/color]),
+  - [italic]альтернативное в руке[/italic] ([color=yellow][bold][keybind="AltActivateItemInHand"][/bold][/color]),
+  - перетаскивание.
+
+  Заучивать их не нужно. Обычно всё понятно само, а у большинства предметов есть только одно-два взаимодействия.
+
+  [bold]С предметами внутри контейнеров тоже можно взаимодействовать.[/bold]
+
+  ## Контекстное меню
+  Нажмите [color=yellow][bold][keybind="UIRightClick"/][/bold][/color] на любом объекте, и откроется [color=cyan]контекстное меню[/color] с дополнительными действиями.
+  В нём можно, например:
+  - [bold]перелить всё содержимое[/bold] ёмкости в руке в другую,
+  - [bold]разделить стопку[/bold] на готовые доли,
+  - выбрать точный [bold]объём переливания[/bold] для препаратов,
+  - посмотреть, [bold]как разобрать[/bold] объект.
+
+  [color=yellow][bold][keybind="UIRightClick"/][/bold][/color] на куче предметов открывает [color=cyan]список объектов[/color]: все, что лежат друг на друге. С каждым можно взаимодействовать как обычно.
+
+  ### Осмотр
+  Если непонятно, что перед вами, [color=cyan]осмотрите[/color] это: [color=yellow][bold][keybind="ExamineEntity"][/bold][/color].
+  Предметы из списка объектов тоже можно осматривать.
+
+  Кроме описания внизу справа бывают значки:
+  - знак вопроса ведёт в нужный раздел руководства,
+  - молния показывает характеристики предмета,
+  - сердце показывает здоровье существа,
+  - и другие.
+
+  ## Инвентарь и одежда
+  Надеть или снять вещь можно, нажав [color=yellow][bold][keybind="Use"][/bold][/color] на нужный слот.
+
+  Проще всего [color=cyan]надеть[/color] одежду, [color=cyan]использовав[/color] её в активной руке: [color=yellow][bold][keybind="ActivateItemInHand"][/bold][/color].
+  С некоторыми вещами это не работает, их придётся [color=cyan]надеть вручную[/color] в нужный слот.
+
+  [bold]У некоторой одежды есть карманы, и она работает как контейнер.[/bold]
+
+  ### Стопки
+  Чтобы разделить стопку [color=cyan]пополам[/color], нажмите [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color].
+
+  ### Спина и пояс
+  Сумка и пояс открываются клавишей [color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color] или маленьким значком [bold]справа внизу[/bold] на слоте.
+  Есть и отдельные клавиши: [color=yellow][bold][keybind="OpenBackpack"][/bold][/color] и [color=yellow][bold][keybind="OpenBelt"][/bold][/color].
+
+  ### Быстрая укладка
+  Предметы можно [color=cyan]быстро перекладывать[/color] между активной рукой и слотом. Если в слоте контейнер, предмет [color=cyan]уйдёт[/color] в него или [color=cyan]вернётся[/color] в руку последний уложенный (он отмечен золотой звездой).
+
+  - [color=yellow][bold][keybind="SmartEquipBackpack"][/bold][/color] — спина.
+  - [color=yellow][bold][keybind="SmartEquipBelt"][/bold][/color] — пояс.
+  - [color=yellow][bold][keybind="SmartEquipPocket1"][/bold][/color], [color=yellow][bold][keybind="SmartEquipPocket2"][/bold][/color] и [color=yellow][bold][keybind="SmartEquipSuitStorage"][/bold][/color] — левый карман, правый карман и хранение костюма.
+
+  ### Порядок в сумке
+  [color=cyan]Перекладывайте[/color] предметы, перетаскивая их с [color=yellow][bold][keybind="MoveStoredItem"][/bold][/color].
+  Пока тащите, их можно [color=cyan]поворачивать[/color]: [color=yellow][bold][keybind="RotateStoredItem"][/bold][/color].
+
+  [color=yellow][bold][keybind="SaveItemLocation"][/bold][/color] на предмете в контейнере [color=cyan]запоминает[/color] его место, и он всегда будет ложиться туда же.
+  Запомненные места видно при [color=yellow][bold]наведении[/bold][/color] на предмет.
+
+  ## Камера
+  [color=cyan]Приблизить[/color] и отдалить: [color=yellow][bold][keybind="ZoomIn"][/bold][/color] и [color=yellow][bold][keybind="ZoomOut"][/bold][/color], вернуть обратно: [color=yellow][bold][keybind="ResetZoom"][/bold][/color].
+  \n[color=cyan]Повернуть[/color]: [color=yellow][bold][keybind="CameraRotateLeft"][/bold][/color] и [color=yellow][bold][keybind="CameraRotateRight"][/bold][/color], вернуть обратно: [color=yellow][bold][keybind="CameraReset"][/bold][/color].
+  \n[italic]Карты обычно рассчитаны на поворот камеры по умолчанию.[/italic]
+
+  Подробнее об управлении рассказано на [color=cyan]вики[/color].
+</Document>

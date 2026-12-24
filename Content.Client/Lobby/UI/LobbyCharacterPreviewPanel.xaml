@@ -10,15 +10,28 @@
         </controls:NanoHeading>
         <BoxContainer Name="Loaded" Orientation="Vertical"
                       Visible="False">
-            <Label Name="Summary" HorizontalAlignment="Center" Margin="3 3"/>
-            <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center">
-                <profile:ProfilePreviewSpriteView Name="ProfilePreviewSpriteView"
-                                                  OverrideDirection="South"
-                                                  Scale="4 4"
-                                                  MaxSize="112 112"
-                                                  Stretch="Fill"
-                                                  Access="Public" />
-            </BoxContainer>
+            <!-- BW start: a personal file with a photo -->
+            <PanelContainer StyleClasses="DeviceFolder">
+                <PanelContainer StyleClasses="DeviceSheet">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="14">
+                        <PanelContainer StyleClasses="DeviceWell" VerticalAlignment="Center">
+                            <BoxContainer Name="ViewBox" Orientation="Horizontal">
+                                <profile:ProfilePreviewSpriteView Name="ProfilePreviewSpriteView"
+                                                                  OverrideDirection="South"
+                                                                  Scale="4 4"
+                                                                  MaxSize="112 112"
+                                                                  Stretch="Fill"
+                                                                  Access="Public" />
+                            </BoxContainer>
+                        </PanelContainer>
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                            <Label Text="{Loc 'bw-device-file'}" StyleClasses="DeviceInkHeading" />
+                            <Label Name="Summary" StyleClasses="DeviceInk" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </PanelContainer>
+            <!-- BW end -->
             <controls:VSpacer/>
             <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
                 <Button Name="CharacterSetup" Text="{Loc 'lobby-character-preview-panel-character-setup-button'}"

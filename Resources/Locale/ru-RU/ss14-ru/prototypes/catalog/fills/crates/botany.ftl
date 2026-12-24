@@ -1,12 +1,12 @@
-ent-CrateHydroponicsSeedsExotic = ящик экзотических семян
+ent-CrateHydroponicsSeedsExotic = Ящик экзотических семян
     .desc = Мечта любого практикующего ботаника. Содержит много экзотических семян. Чтобы открыть, необходим уровень доступа Гидропоника.
     .suffix = { ent-CrateHydroSecure.suffix }
-ent-CrateHydroponicsSeedsMedicinal = ящик лекарственных семян
+ent-CrateHydroponicsSeedsMedicinal = Ящик лекарственных семян
     .desc = Мечта любого начинающего химика. Сила медицины у вас под рукой! Чтобы открыть, необходим уровень доступа Гидропоника.
     .suffix = { ent-CrateHydroSecure.suffix }
-ent-CrateHydroponicsTools = ящик снаряжения для гидропоники
+ent-CrateHydroponicsTools = Ящик снаряжения для гидропоники
     .desc = Припасы для выращивания превосходного сада! Содержит несколько спреев с химикатами для растений, топорик, грабли, косу, несколько пар кожаных перчаток и ботанический фартук.
-ent-CrateHydroponicsSeeds = ящик семян
+ent-CrateHydroponicsSeeds = Ящик семян
     .desc = Большие дела начинаются с малого. Содержит двадцать пять различных пакетов семян.
-ent-CrateHydroponicsTray = ящик с гидропонным лотком
+ent-CrateHydroponicsTray = Ящик с гидропонным лотком
     .desc = Содержит упаковку гидропонного лотка.

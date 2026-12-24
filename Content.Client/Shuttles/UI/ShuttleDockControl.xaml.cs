@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
 using Content.Shared.Shuttles.BUIStates;
@@ -380,7 +381,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                 {
                     HorizontalAlignment = HAlignment.Center,
                     VerticalAlignment = VAlignment.Center,
-                    PanelOverride = new StyleBoxFlat(new Color(30, 30, 34, 200)),
+                    PanelOverride = new StyleBoxFlat(TerminalPalette.Glass.WithAlpha(0.8f)), // BW: was grey
                     Children =
                     {
                         container,

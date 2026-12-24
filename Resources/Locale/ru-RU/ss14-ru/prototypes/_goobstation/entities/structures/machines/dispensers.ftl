@@ -4,6 +4,6 @@ ent-BaseEnergyReagentDispenser = { ent-SmallConstructibleMachine }
 ent-BaseEnergyReagentDispenserAnimated = { ent-BaseEnergyReagentDispenser }
     .desc = { ent-BaseEnergyReagentDispenser.desc }
     .suffix = { ent-BaseEnergyReagentDispenser.suffix }
-ent-EnergyChemDispenser = энергетический химический раздатчик
+ent-EnergyChemDispenser = Энергетический химический раздатчик
     .desc = Блюспейс-химический раздатчик, использующий энергию станции для синтеза реагентов. Будущее здесь и сейчас.
     .suffix = { ent-BaseEnergyReagentDispenserAnimated.suffix }

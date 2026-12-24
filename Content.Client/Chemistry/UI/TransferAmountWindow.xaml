@@ -10,18 +10,18 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
-            Title="{Loc 'ui-transfer-amount-title'}"
-            Resizable="False">
-
-    <BoxContainer Orientation="Vertical" SeparationOverride="4" MinSize="240 80">
-        <BoxContainer Orientation="Horizontal">
-            <LineEdit Name="AmountLineEdit" Access="Public" HorizontalExpand="True" PlaceHolder="{Loc 'ui-transfer-amount-line-edit-placeholder'}"/>
+<!-- BW: a drum instead of a text field -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'ui-transfer-amount-title'}" SetWidth="350" Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <device:DeviceDrum Name="AmountDrum" Access="Public" Digits="4" Editable="True" HorizontalAlignment="Center" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="16">
+            <Label Name="MinimumAmount" Access="Public" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+            <Label Name="MaximumAmount" Access="Public" StyleClasses="DeviceMarking" />
         </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-          <Label Name="MinimumAmount" Access="Public" HorizontalExpand="True" />
-          <Label Name="MaximumAmount" Access="Public" />
-        </BoxContainer>
-        <Button Name="ApplyButton" Access="Public" Text="{Loc 'ui-transfer-amount-apply'}"/>
+        <Button Name="ApplyButton" Access="Public" Text="{Loc 'ui-transfer-amount-apply'}" StyleClasses="positive" />
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

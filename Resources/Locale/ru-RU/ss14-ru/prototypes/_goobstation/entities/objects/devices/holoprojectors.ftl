@@ -1,2 +1,2 @@
-ent-HoloprojectorSecurityAdvanced = продвинутый проектор голобарьеров
+ent-HoloprojectorSecurityAdvanced = Продвинутый проектор голобарьеров
     .desc = Продвинутый проектор барьеров, способный создавать более прочные и надёжные барьеры.

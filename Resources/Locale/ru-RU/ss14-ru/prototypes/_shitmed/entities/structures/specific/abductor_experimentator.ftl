@@ -1,2 +1,2 @@
-ent-AbductorExperimentator = капсула возврата
+ent-AbductorExperimentator = Капсула возврата
     .desc = Устройство, отправляющее субъекта обратно туда, откуда его забрали.

@@ -1,4 +1,4 @@
-ent-BaseReinforcementBeacon = маяк подкрепления
+ent-BaseReinforcementBeacon = Маяк подкрепления
     .desc = Маяк подкрепления, установленный членом командования Нанотрейзен; его можно уничтожить, чтобы подкрепление не прибыло.
 ent-ReinforcementBeaconDetective = { ent-BaseReinforcementBeacon }
     .desc = { ent-BaseReinforcementBeacon.desc }

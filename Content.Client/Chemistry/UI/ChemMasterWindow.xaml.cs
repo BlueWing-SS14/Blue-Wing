@@ -9,6 +9,8 @@ using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Linq;
+using Content.Client._BW.Device; // BW
+using Content.Client._BW.Screen; // BW
 using System.Numerics;
 using Content.Shared.FixedPoint;
 using Robust.Client.Graphics;
@@ -43,6 +45,10 @@ namespace Content.Client.Chemistry.UI
             IoCManager.InjectDependencies(this);
 
             _sprite = _entityManager.System<SpriteSystem>();
+            // BW start: the answer of the server takes a moment, the line tells the new action at once
+            BufferTransferButton.OnPressed += _ => SetDrain(false);
+            BufferDiscardButton.OnPressed += _ => SetDrain(true);
+            // BW end
 
             // Pill type selection buttons, in total there are 20 pills.
             // Pill rsi file should have states named as pill1, pill2, and so on.
@@ -243,13 +249,24 @@ namespace Content.Client.Chemistry.UI
         /// <param name="state">State data for the dispenser.</param>
         private void UpdatePanelInfo(ChemMasterBoundUserInterfaceState state)
         {
-            BufferTransferButton.Pressed = state.Mode == ChemMasterMode.Transfer;
-            BufferDiscardButton.Pressed = state.Mode == ChemMasterMode.Discard;
+            // BW start
+            BufferTransferButton.Active = state.Mode == ChemMasterMode.Transfer;
+            BufferDiscardButton.Active = state.Mode == ChemMasterMode.Discard;
+            _drain = state.Mode == ChemMasterMode.Discard;
+            _free = state.InputContainerInfo is { } input ? (input.MaxVolume - input.CurrentVolume).Float() : null;
+            InputName.Text = state.InputContainerInfo?.DisplayName ?? Loc.GetString("chem-master-window-container-label");
+            InputVolume.Text = state.InputContainerInfo is { } glass
+                ? Loc.GetString("bw-device-chem-volume", ("current", glass.CurrentVolume), ("max", glass.MaxVolume), ("free", $"{_free:0.##}"))
+                : string.Empty;
+            BufferVolume.Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", state.BufferCurrentVolume ?? FixedPoint2.Zero));
+            _rows.Clear();
+            // BW end
 
             BuildContainerUI(InputContainerInfo, state.InputContainerInfo, true);
             BuildContainerUI(OutputContainerInfo, state.OutputContainerInfo, false);
 
             BufferInfo.Children.Clear();
+            UpdateFlow(); // BW
 
             // This has to happen here due to people possibly
             // setting sorting before putting any chemicals
@@ -266,25 +283,10 @@ namespace Content.Client.Chemistry.UI
 
             if (!state.BufferReagents.Any())
             {
-                BufferInfo.Children.Add(new Label { Text = Loc.GetString("chem-master-window-buffer-empty-text") });
+                BufferInfo.Children.Add(new Label { Text = Loc.GetString("chem-master-window-buffer-empty-text"), StyleClasses = { DeviceClass.ReadoutGreen } });
 
                 return;
             }
-
-            var bufferHBox = new BoxContainer
-            {
-                Orientation = LayoutOrientation.Horizontal
-            };
-            BufferInfo.AddChild(bufferHBox);
-
-            var bufferLabel = new Label { Text = $"{Loc.GetString("chem-master-window-buffer-label")} " };
-            bufferHBox.AddChild(bufferLabel);
-            var bufferVol = new Label
-            {
-                Text = $"{state.BufferCurrentVolume}u",
-                StyleClasses = { StyleClass.LabelWeak }
-            };
-            bufferHBox.AddChild(bufferVol);
 
             // This sets up the needed data for sorting later in a list
             // Its done this way to not repeat having to use same code twice (once for sorting
@@ -326,7 +328,61 @@ namespace Content.Client.Chemistry.UI
             {
                 BufferInfo.Children.Add(BuildReagentRow(reagent.color, rowCount++, reagent.name, reagent.reagentId, reagent.quantity, true, true));
             }
+
+            UpdateFlow(); // BW
         }
+
+        // BW start
+        private bool _drain;
+        private float? _free;
+
+        private sealed record RowInfo(PanelContainer Panel, Color Back, string Name, FixedPoint2 Quantity);
+        private readonly Dictionary<(ReagentId Reagent, bool Buffer), RowInfo> _rows = new();
+        private (ReagentId Reagent, bool Buffer, ChemMasterReagentAmount Amount)? _pointed;
+
+        private void SetDrain(bool drain)
+        {
+            _drain = drain;
+            BufferTransferButton.Active = !drain;
+            BufferDiscardButton.Active = drain;
+            UpdateFlow();
+        }
+
+        /// <summary>
+        ///     Shows what a press on the amount under the pointer will really do: no more than there is, and no more than fits.
+        /// </summary>
+        private void UpdateFlow()
+        {
+            RowInfo? chosen = null;
+            if (_pointed is { } key)
+                _rows.TryGetValue((key.Reagent, key.Buffer), out chosen);
+
+            foreach (var row in _rows.Values)
+            {
+                ((StyleBoxFlat) row.Panel.PanelOverride!).BackgroundColor = row == chosen ? DevicePalettes.PhosphorDim : row.Back;
+            }
+
+            if (chosen == null || _pointed is not { } pointed)
+            {
+                Flow.Direction = _drain ? ScreenFlow.Way.Drain : ScreenFlow.Way.Both;
+                FlowText.Text = Loc.GetString(_drain ? "bw-device-chem-flow-drain" : "bw-device-chem-flow-both");
+                FlowText.FontColorOverride = _drain ? DevicePalettes.Rust : null;
+                return;
+            }
+
+            Flow.Direction = _drain ? ScreenFlow.Way.Drain : pointed.Buffer ? ScreenFlow.Way.Up : ScreenFlow.Way.Down;
+            var amount = FixedPoint2.Min(pointed.Amount.GetFixedPoint(), chosen.Quantity);
+            if (!_drain && pointed.Buffer)
+                amount = FixedPoint2.Min(amount, FixedPoint2.New(_free ?? 0));
+
+            var stuck = amount <= FixedPoint2.Zero;
+            FlowText.Text = stuck
+                ? Loc.GetString(_free == null ? "bw-device-chem-flow-nowhere" : "bw-device-chem-flow-full")
+                : Loc.GetString(_drain ? "bw-device-chem-plan-drain" : pointed.Buffer ? "bw-device-chem-plan-beaker" : "bw-device-chem-plan-buffer",
+                    ("name", chosen.Name), ("amount", amount));
+            FlowText.FontColorOverride = _drain || stuck ? DevicePalettes.Rust : null;
+        }
+        // BW end
 
         private void BuildContainerUI(Control control, ContainerInfo? info, bool addReagentButtons)
         {
@@ -342,6 +398,7 @@ namespace Content.Client.Chemistry.UI
             }
 
             // Name of the container and its fill status (Ex: 44/100u)
+            if (control != InputContainerInfo) // BW: the beaker has it in the head
             control.Children.Add(new BoxContainer
             {
                 Orientation = LayoutOrientation.Horizontal,
@@ -386,8 +443,8 @@ namespace Content.Client.Chemistry.UI
         private Control BuildReagentRow(Color reagentColor, int rowCount, string name, ReagentId reagent, FixedPoint2 quantity, bool isBuffer, bool addReagentButtons)
         {
             //Colors rows and sets fallback for reagentcolor to the same as background, this will hide colorPanel for entities hopefully
-            var rowColor1 = Color.FromHex("#1B1B1E");
-            var rowColor2 = Color.FromHex("#202025");
+            var rowColor1 = Color.Transparent; // BW
+            var rowColor2 = DevicePalettes.PhosphorDim.WithAlpha(0.2f); // BW
             var currentRowColor = (rowCount % 2 == 1) ? rowColor1 : rowColor2;
             if ((reagentColor == default(Color))|(!addReagentButtons))
             {
@@ -402,15 +459,10 @@ namespace Content.Client.Chemistry.UI
                 Orientation = LayoutOrientation.Horizontal,
                 Children =
                 {
-                    new Label { Text = $"{name}: " },
-                    new Label
-                    {
-                        Text = $"{quantity}u",
-                        StyleClasses = { StyleClass.LabelWeak }
-                    },
-
-                    // Padding
-                    new Control { HorizontalExpand = true },
+                    // BW start
+                    new Label { Text = name, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true, ToolTip = name, MouseFilter = MouseFilterMode.Pass },
+                    new Label { Text = $"{quantity}", StyleClasses = { DeviceClass.ReadoutGreen }, Margin = new Thickness(6, 0) },
+                    // BW end
                     // Colored panels for reagents
                     new PanelContainer
                     {
@@ -429,14 +481,39 @@ namespace Content.Client.Chemistry.UI
             // Add the reagent buttons after the color panel
             foreach (var reagentTransferButton in reagentButtonConstructors)
             {
+                // BW start: small doses, large doses, everything
+                var button = reagentTransferButton;
+                button.OnMouseEntered += _ =>
+                {
+                    _pointed = (reagent, isBuffer, button.Amount);
+                    UpdateFlow();
+                };
+                button.OnMouseExited += _ =>
+                {
+                    if (_pointed != (reagent, isBuffer, button.Amount))
+                        return;
+
+                    _pointed = null;
+                    UpdateFlow();
+                };
+                if (reagentTransferButton.Amount is ChemMasterReagentAmount.U30 or ChemMasterReagentAmount.All)
+                    rowContainer.AddChild(new Control { MinWidth = 8 });
+                if (reagentTransferButton.Amount == ChemMasterReagentAmount.All)
+                    reagentTransferButton.MinWidth = 64;
+                // BW end
                 rowContainer.AddChild(reagentTransferButton);
             }
             //Apply panencontainer to allow for striped rows
-            return new PanelContainer
+            // BW start: the row under the pointer is lit
+            var row = new PanelContainer
             {
                 PanelOverride = new StyleBoxFlat(currentRowColor),
                 Children = { rowContainer }
             };
+            if (addReagentButtons)
+                _rows[(reagent, isBuffer)] = new RowInfo(row, currentRowColor, name, quantity);
+            return row;
+            // BW end
         }
 
         public string LabelLine

@@ -16,5 +16,5 @@ ent-OmnizineChemistryVial = { ent-ChemistryEmptyVial }
 ent-ProcenylLazideChemistryVial = { ent-ChemistryEmptyVial }
     .desc = { ent-ChemistryEmptyVial.desc }
     .suffix = проценил азид
-ent-BluespaceChemistryVial = блюспейс-пузырёк
+ent-BluespaceChemistryVial = Блюспейс-пузырёк
     .desc = Внутри он длиннее!

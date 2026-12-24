@@ -10,7 +10,7 @@ namespace Content.Client.Chemistry.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ReagentCardControl : Control
 {
-    public ItemStorageLocation StorageLocation { get; }
+    public ItemStorageLocation StorageLocation { get; private set; } // BW
     public Action<ItemStorageLocation>? OnPressed;
     public Action<ItemStorageLocation>? OnEjectButtonPressed;
 
@@ -18,16 +18,21 @@ public sealed partial class ReagentCardControl : Control
     {
         RobustXamlLoader.Load(this);
 
-        StorageLocation = item.StorageLocation;
-        ColorPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = item.ReagentColor };
-        ReagentNameLabel.Text = item.ReagentLabel;
-        FillLabel.Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", item.Quantity));;
+        Set(item); // BW
         EjectButtonIcon.Text = Loc.GetString("reagent-dispenser-window-eject-container-button");
-
-        if (item.Quantity == 0.0)
-            MainButton.Disabled = true;
 
         MainButton.OnPressed += args => OnPressed?.Invoke(StorageLocation);
         EjectButton.OnPressed += args => OnEjectButtonPressed?.Invoke(StorageLocation);
     }
+
+    // BW start
+    public void Set(ReagentInventoryItem item)
+    {
+        StorageLocation = item.StorageLocation;
+        ColorPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = item.ReagentColor };
+        ReagentNameLabel.Text = item.ReagentLabel;
+        FillLabel.Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", item.Quantity));
+        MainButton.Disabled = item.Quantity <= 0;
+    }
+    // BW end
 }

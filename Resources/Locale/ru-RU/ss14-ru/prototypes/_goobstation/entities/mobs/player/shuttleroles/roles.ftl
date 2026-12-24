@@ -1,2 +1,2 @@
-ent-RandomHumanoidVisitorAlien = роль призрака посетившего инопланетянина
+ent-RandomHumanoidVisitorAlien = Роль призрака посетившего инопланетянина
     .desc = { "" }

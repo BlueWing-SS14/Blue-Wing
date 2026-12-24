@@ -1,2 +1,2 @@
-ent-MothroachCube = таракамолий кубик
+ent-MothroachCube = Таракамолий кубик
     .desc = { ent-RehydratableAnimalCube.desc }

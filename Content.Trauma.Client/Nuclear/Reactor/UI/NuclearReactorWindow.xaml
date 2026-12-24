@@ -2,152 +2,118 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        MinSize="690 445" Title="Nuclear Reactor">
-    <BoxContainer Orientation="Vertical" Margin="5 5 5 5" SeparationOverride="10">
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
+        SetSize="960 620"
+        MinSize="900 560">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
         <!--Main Content-->
-        <BoxContainer Name="MainContent" Orientation="Horizontal" VerticalExpand="True" Margin="4">
+        <BoxContainer Name="MainContent" Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
+            <!--Left Panel-->
+            <BoxContainer Name="LeftPanel" Orientation="Vertical" SetWidth="230" SeparationOverride="8">
+                <!--Target info, insert/remove controls-->
+                <terminal:TerminalSection Name="TargetData" Title="{Loc 'bw-terminal-reactor-cell'}" VerticalExpand="True">
+                    <BoxContainer Name="Controls" Orientation="Vertical" SeparationOverride="4">
+                        <GridContainer Name="ControlGrid" Columns="3" HorizontalAlignment="Center" Margin="0 0 0 6">
+                            <Control/>
+                            <Button Name="YDecrement" Disabled="True">
+                                <TextureRect SetSize="16 16" TextureScale="0.5 0.5" HorizontalAlignment="Center"
+                                             TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_up.png"/>
+                            </Button>
+                            <Control/>
+                            <Button Name="XDecrement" Disabled="True">
+                                <TextureRect SetSize="16 16" TextureScale="0.5 0.5" HorizontalAlignment="Center"
+                                             TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_left.png"/>
+                            </Button>
+                            <Label Name="TargetPos" Text="0,0" StyleClasses="TerminalValue" MinWidth="50" Align="Center"/>
+                            <Button Name="XIncrement">
+                                <TextureRect SetSize="16 16" TextureScale="0.5 0.5" HorizontalAlignment="Center"
+                                             TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_right.png"/>
+                            </Button>
+                            <Control/>
+                            <Button Name="YIncrement">
+                                <TextureRect SetSize="16 16" TextureScale="0.5 0.5" HorizontalAlignment="Center"
+                                             TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_down.png"/>
+                            </Button>
+                        </GridContainer>
+                        <Label Name="TargetName" StyleClasses="TerminalTitle" ClipText="True"/>
+                        <terminal:TerminalField Name="TargetTemperatureGrid" Key="{Loc 'bw-terminal-reactor-temperature'}">
+                            <Button Name="TargetTemperature" Text="20 C"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Name="TargetNRadiationGrid" Key="{Loc 'bw-terminal-reactor-neutrons'}">
+                            <Label Name="TargetNRadiation" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Name="TargetRadiationGrid" Key="{Loc 'bw-terminal-reactor-radiation'}">
+                            <Label Name="TargetRadiation" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Name="TargetSpentGrid" Key="{Loc 'bw-terminal-reactor-spent'}">
+                            <Label Name="TargetSpent" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <Control VerticalExpand="True"/>
+                        <Button Name="SwapPart" Text="{Loc 'comp-nuclear-reactor-ui-insert-button'}"/>
+                        <Label Name="SwapPartLock" Text="{Loc 'comp-nuclear-reactor-ui-locked'}" StyleClasses="TerminalWarning" Visible="False" Align="Center"/>
+                    </BoxContainer>
+                </terminal:TerminalSection>
 
-			<!--Left Panel-->
-			<BoxContainer Name="LeftPanel" Orientation="Vertical">
-
-				<!--Insert/remove controls-->
-			    <BoxContainer Name="Controls" Orientation="Vertical">
-					<GridContainer Name="ControlGrid" Columns="3" Margin="2 2 2 2">
-						<PanelContainer/>
-						<Button Name="YDecrement" Disabled="true">
-							<TextureRect SetSize="16 16" TextureScale="0.5 0.5" Margin="0 2 0 2"
-								TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_up.png"/>
-						</Button>
-						<PanelContainer/>
-						<Button Name="XDecrement" Disabled="true">
-							<TextureRect SetSize="16 16" TextureScale="0.5 0.5" Margin="0 2 0 2"
-								TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_left.png"/>
-						</Button>
-						<Label Name="TargetPos" Text="0,0" StyleClasses="LabelKeyText" HorizontalExpand="True" HorizontalAlignment="Center"/>
-						<Button Name="XIncrement">
-							<TextureRect SetSize="16 16" TextureScale="0.5 0.5" Margin="0 2 0 2"
-								TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_right.png"/>
-						</Button>
-						<PanelContainer/>
-						<Button Name="YIncrement">
-							<TextureRect SetSize="16 16" TextureScale="0.5 0.5" Margin="0 2 0 2"
-								TexturePath="/Textures/_FarHorizons/Structures/Power/Generation/FissionGenerator/reactor_part_inserted/arrow_down.png"/>
-						</Button>
-					</GridContainer>
-					<controls:StripeBack>
-						<Button Name="SwapPart" Text="{Loc comp-nuclear-reactor-ui-insert-button}"/>
-						<Label Name="SwapPartLock" Text="{Loc comp-nuclear-reactor-ui-locked}" Visible="false" HorizontalAlignment="Center" VerticalAlignment="Center" />
-					</controls:StripeBack>
-			    </BoxContainer>
-
-				<PanelContainer SetHeight="2" VerticalAlignment="Top" SetWidth="150" Margin="2 5" />
-
-				<!--Target info-->
-				<BoxContainer Name="TargetData" Orientation="Vertical" VerticalExpand="True">
-					<BoxContainer Name="TargetInfo" Orientation="Vertical">
-						<Label Name="TargetName" Text="Rod" ClipText="True"/>
-						<GridContainer Name="TargetTemperatureGrid" Columns="2" Margin="2 2 2 2">
-							<Label Text="T: " StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-							<Button Name="TargetTemperature" Text="20C" HorizontalAlignment="Right"/>
-						</GridContainer>
-						<GridContainer Name="TargetNRadiationGrid" Columns="2" Margin="2 2 2 2">
-							<Label Text="N: " StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-							<Label Name="TargetNRadiation" Text="0" HorizontalAlignment="Right"/>
-						</GridContainer>
-						<GridContainer Name="TargetRadiationGrid" Columns="2" Margin="2 2 2 2">
-							<Label Text="R: " StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-							<Label Name="TargetRadiation" Text="0" HorizontalAlignment="Right"/>
-						</GridContainer>
-						<GridContainer Name="TargetSpentGrid" Columns="2" Margin="2 2 2 2">
-							<Label Text="S: " StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-							<Label Name="TargetSpent" Text="0" HorizontalAlignment="Right"/>
-						</GridContainer>
-					</BoxContainer>
-				</BoxContainer>
-
-				<!--"Shelf"-->
-				<BoxContainer Name="Shelf" Orientation="Vertical">
-					<Button Name="EjectItem" Text="{Loc comp-nuclear-reactor-ui-eject-button}" />
-					<Label Name="ItemName" Text="empty" ClipText="True"/>
-				</BoxContainer>
-			</BoxContainer>
+                <!--"Shelf"-->
+                <terminal:TerminalSection Name="Shelf" Title="{Loc 'bw-terminal-reactor-shelf'}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="ItemName" ClipText="True" StyleClasses="TerminalValue"/>
+                        <Button Name="EjectItem" Text="{Loc 'comp-nuclear-reactor-ui-eject-button'}"/>
+                    </BoxContainer>
+                </terminal:TerminalSection>
+            </BoxContainer>
 
             <!--Reactor display-->
-            <PanelContainer Name="GridVisuals" StyleClasses="Inset" HorizontalExpand="True" Margin="5 5 5 5">
-                <BoxContainer Orientation="Vertical">
-					<Button Name="ChangeViewButton" Text="{Loc comp-nuclear-reactor-ui-view-change}"/>
-                    <Label Name="ViewLabel" Text="{Loc comp-nuclear-reactor-ui-view-temp}" StyleClasses="LabelKeyText" />
-                    <GridContainer Name="ReactorGrid" Columns="7" VerticalExpand="True" Margin="2 2 2 2"/>
+            <terminal:TerminalSection Name="GridVisuals" Title="{Loc 'bw-terminal-reactor-core'}" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <BoxContainer Orientation="Horizontal">
+                        <Label Name="ViewLabel" Text="{Loc 'comp-nuclear-reactor-ui-view-temp'}" StyleClasses="TerminalTitle" ClipText="True" HorizontalExpand="True"/>
+                        <Button Name="ChangeViewButton" Text="{Loc 'comp-nuclear-reactor-ui-view-change'}"/>
+                    </BoxContainer>
+                    <GridContainer Name="ReactorGrid" Columns="7" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"/>
                 </BoxContainer>
-            </PanelContainer>
+            </terminal:TerminalSection>
 
-			<!--Right Panel-->
-			<BoxContainer Name="RightPanel" Orientation="Vertical">
-				<Label Name="StatusPanelLabel" Text="{Loc comp-nuclear-reactor-ui-status-panel}" StyleClasses="LabelKeyText" />
-
-				<BoxContainer Name="StatusIndicators" Orientation="Vertical">
-					<BoxContainer Name="ReactorTemp" Orientation="Horizontal" HorizontalExpand="True">
-						<Label Name="ReactorTempLabel" Text="{Loc comp-nuclear-reactor-ui-reactor-temp}" StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-						<Label Name="ReactorTempValue" Text="20C" HorizontalAlignment="Right"/>
-					</BoxContainer>
-					<ProgressBar Name="ReactorTempBar" MaxValue="2000" SetSize="150 5" Margin="5" />
-
-					<PanelContainer SetHeight="2" VerticalAlignment="Top" SetWidth="200" Margin="2 5" />
-
-					<BoxContainer Name="ReactorRads" Orientation="Horizontal">
-						<Label Name="ReactorRadsLabel" Text="{Loc comp-nuclear-reactor-ui-reactor-rads}" StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-						<Label Name="ReactorRadsValue" Text="0" HorizontalAlignment="Right"/>
-					</BoxContainer>
-					<ProgressBar Name="ReactorRadsBar" MaxValue="50" SetSize="150 5" Margin="5" />
-
-					<PanelContainer SetHeight="2" VerticalAlignment="Top" SetWidth="200" Margin="2 5" />
-
-					<BoxContainer Name="ReactorTherm" Orientation="Horizontal" HorizontalExpand="True">
-						<Label Name="ReactorThermLabel" Text="{Loc comp-nuclear-reactor-ui-reactor-therm}" StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-						<Label Name="ReactorThermValue" Text="0" HorizontalAlignment="Right"/>
-					</BoxContainer>
-					<ProgressBar Name="ReactorThermBar" MaxValue="10000000" SetSize="150 5" Margin="5" />
-
-					<PanelContainer SetHeight="2" VerticalAlignment="Top" SetWidth="200" Margin="2 5" />
-
-
-					<BoxContainer Name="ControlRodsText" Orientation="Horizontal">
-						<Label Name="ControlRodsLabel" Text="{Loc comp-nuclear-reactor-ui-reactor-control}" StyleClasses="StatusFieldTitle"  HorizontalExpand="True"/>
-						<Label Name="ControlRodsValue" Text="100%" HorizontalAlignment="Right"/>
-					</BoxContainer>
-					<BoxContainer Name="ControlRods" Orientation="Horizontal">
-						<ProgressBar Name="ControlRodsActual" MaxValue="2" SetSize="5 100" Margin="5" Vertical="True" />
-						<ProgressBar Name="ControlRodsSet" MaxValue="2" SetSize="5 100" Margin="5" Vertical="True" />
-						<controls:StripeBack>
-							<BoxContainer Name="ControlRodsButtons" Orientation="Vertical">
-								<Button Name="ControlRodsInsertLarge" Text="+ +"/>
-								<Button Name="ControlRodsInsert" Text=" + "/>
-								<Button Name="ControlRodsRemove" Text=" - "/>
-								<Button Name="ControlRodsRemoveLarge" Text="- -"/>
-							</BoxContainer>
-							<Label Name="ControlRodsLock" Text="{Loc comp-nuclear-reactor-ui-locked}" Visible="false" HorizontalAlignment="Center" VerticalAlignment="Center" />
-						</controls:StripeBack>
-					</BoxContainer>
-
-				</BoxContainer>
-
-			</BoxContainer>
-
-        </BoxContainer>
-
-        <!--Footer-->
-        <BoxContainer Name="Footer" Orientation="Vertical">
-            <PanelContainer StyleClasses="LowDivider" />
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc comp-nuclear-reactor-ui-footer-left}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc comp-nuclear-reactor-ui-footer-right}" StyleClasses="WindowFooterText"
-                       HorizontalAlignment="Right" HorizontalExpand="True" Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                             VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19" />
+            <!--Right Panel-->
+            <BoxContainer Name="RightPanel" Orientation="Vertical" SetWidth="300" SeparationOverride="8">
+                <terminal:TerminalSection Title="{Loc 'comp-nuclear-reactor-ui-status-panel'}" VerticalExpand="True">
+                    <BoxContainer Name="StatusIndicators" Orientation="Vertical" SeparationOverride="4">
+                        <terminal:TerminalField Key="{Loc 'comp-nuclear-reactor-ui-reactor-temp'}">
+                            <Label Name="ReactorTempValue" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalGauge Name="ReactorTempBar" Low="0" High="0.5" Cells="24" HorizontalAlignment="Right" Margin="0 0 0 8"/>
+                        <terminal:TerminalField Key="{Loc 'comp-nuclear-reactor-ui-reactor-rads'}">
+                            <Label Name="ReactorRadsValue" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalGauge Name="ReactorRadsBar" Low="0" High="0.5" Cells="24" HorizontalAlignment="Right" Margin="0 0 0 8"/>
+                        <terminal:TerminalField Key="{Loc 'comp-nuclear-reactor-ui-reactor-therm'}">
+                            <Label Name="ReactorThermValue" StyleClasses="TerminalValue"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalGauge Name="ReactorThermBar" Low="0" High="0.75" Cells="24" HorizontalAlignment="Right" Margin="0 0 0 8"/>
+                    </BoxContainer>
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'comp-nuclear-reactor-ui-reactor-control'}">
+                    <BoxContainer Name="ControlRods" Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="ControlRodsValue" StyleClasses="TerminalBig" Align="Center"/>
+                        <terminal:TerminalField Key="{Loc 'bw-terminal-reactor-rods-actual'}">
+                            <terminal:TerminalGauge Name="ControlRodsActual" Low="0" Cells="10"/>
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Key="{Loc 'bw-terminal-reactor-rods-set'}">
+                            <terminal:TerminalGauge Name="ControlRodsSet" Low="0" Cells="10"/>
+                        </terminal:TerminalField>
+                        <BoxContainer Name="ControlRodsButtons" Orientation="Horizontal" SeparationOverride="4">
+                            <Button Name="ControlRodsRemoveLarge" Text="--" HorizontalExpand="True"/>
+                            <Button Name="ControlRodsRemove" Text="-" HorizontalExpand="True"/>
+                            <Button Name="ControlRodsInsert" Text="+" HorizontalExpand="True"/>
+                            <Button Name="ControlRodsInsertLarge" Text="++" HorizontalExpand="True"/>
+                        </BoxContainer>
+                        <Label Name="ControlRodsLock" Text="{Loc 'comp-nuclear-reactor-ui-locked'}" StyleClasses="TerminalWarning" Visible="False" Align="Center"/>
+                    </BoxContainer>
+                </terminal:TerminalSection>
             </BoxContainer>
         </BoxContainer>
+        <terminal:TerminalFooter Name="Footer" Left="{Loc 'comp-nuclear-reactor-ui-footer-left'}" Right="{Loc 'comp-nuclear-reactor-ui-footer-right'}"/>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

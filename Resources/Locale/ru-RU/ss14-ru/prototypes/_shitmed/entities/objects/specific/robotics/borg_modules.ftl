@@ -1,4 +1,4 @@
-ent-BorgModuleSurgery = хирургический модуль киборга
+ent-BorgModuleSurgery = Хирургический модуль киборга
     .desc = { ent-BaseBorgModuleMedical.desc }
-ent-BorgModuleAdvancedSurgery = продвинутый хирургический модуль киборга
+ent-BorgModuleAdvancedSurgery = Продвинутый хирургический модуль киборга
     .desc = { ent-BaseBorgModuleMedical.desc }

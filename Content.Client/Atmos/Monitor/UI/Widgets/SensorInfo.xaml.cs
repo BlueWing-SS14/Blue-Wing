@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Client.Message;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.EntitySystems;
@@ -36,7 +37,8 @@ public sealed partial class SensorInfo : BoxContainer
 
         _address = address;
 
-        SensorAddress.Title = Loc.GetString("air-alarm-ui-window-listing-title", ("address", _address), ("state", dataPayload.AlarmState));
+        _alarm = dataPayload.AlarmState; // BW
+        UpdateBWState(); // BW
 
         AlarmStateLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-alarm-state-indicator",
                     ("color", AirAlarmWindow.ColorForAlarm(dataPayload.AlarmState)),
@@ -107,12 +109,36 @@ public sealed partial class SensorInfo : BoxContainer
         };
     }
 
+    // BW start: a numbered channel with its state beside the address
+    public int Number;
+    private readonly Label _state = new() { StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalAlignment = HAlignment.Right, VerticalAlignment = VAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+
+    public void SetNumber(int number, Action<int, string, bool> opened)
+    {
+        Number = number;
+        SensorAddress.Title = $"{number:D2}  {_address}";
+        SensorAddress.AddChild(_state);
+        SensorAddress.OnToggled += args => opened(number, _address, args.Pressed);
+        UpdateBWState();
+    }
+
+    private AtmosAlarmType _alarm;
+
+    private void UpdateBWState()
+    {
+        SensorAddress.Title = $"{Number:D2}  {_address}";
+        _state.Text = AirAlarmWindow.StatusName(_alarm);
+        _state.FontColorOverride = AirAlarmWindow.ColorForAlarm(_alarm);
+    }
+    // BW end
+
     public void ChangeData(AtmosMonitorData dataPayload)
     {
         IoCManager.InjectDependencies(this);
         var atmosphereSystem = _entMan.System<SharedAtmosphereSystem>();
 
-        SensorAddress.Title = Loc.GetString("air-alarm-ui-window-listing-title", ("address", _address), ("state", dataPayload.AlarmState));
+        _alarm = dataPayload.AlarmState; // BW
+        UpdateBWState(); // BW
 
         AlarmStateLabel.SetMarkup(Loc.GetString("air-alarm-ui-window-alarm-state-indicator",
                     ("color", AirAlarmWindow.ColorForAlarm(dataPayload.AlarmState)),

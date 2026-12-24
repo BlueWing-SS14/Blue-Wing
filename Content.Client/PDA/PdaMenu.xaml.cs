@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Shared.PDA;
 using Robust.Shared.Utility;
 using Content.Shared.CartridgeLoader;
@@ -141,13 +142,13 @@ namespace Content.Client.PDA
             if (state.PdaOwnerInfo.ActualOwnerName != null)
             {
                 _pdaOwner = state.PdaOwnerInfo.ActualOwnerName;
-                PdaOwnerLabel.SetMarkup(Loc.GetString("comp-pda-ui-owner",
-                    ("actualOwnerName", FormattedMessage.RemoveMarkupPermissive(_pdaOwner))));
-                PdaOwnerLabel.Visible = true;
+                PdaOwnerLabel.Value = FormattedMessage.RemoveMarkupPermissive(_pdaOwner); // BW
+                PdaOwnerLabel.ValueColor = DevicePalettes.Phosphor; // BW
+                PdaOwnerButton.Visible = true; // BW
             }
             else
             {
-                PdaOwnerLabel.Visible = false;
+                PdaOwnerButton.Visible = false; // BW
             }
 
 
@@ -156,13 +157,15 @@ namespace Content.Client.PDA
                 _owner = state.PdaOwnerInfo.IdOwner ?? Loc.GetString("comp-pda-ui-unknown");
                 _jobTitle = state.PdaOwnerInfo.JobTitle ?? Loc.GetString("comp-pda-ui-unassigned");
 
-                IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui",
-                    ("owner", FormattedMessage.RemoveMarkupPermissive(_owner)),
-                    ("jobTitle", FormattedMessage.RemoveMarkupPermissive(_jobTitle))));
+                // BW start
+                IdInfoLabel.Value = $"{FormattedMessage.RemoveMarkupPermissive(_owner)}, {FormattedMessage.RemoveMarkupPermissive(_jobTitle)}";
+                IdInfoLabel.ValueColor = DevicePalettes.Phosphor;
+                // BW end
             }
             else
             {
-                IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui-blank"));
+                IdInfoLabel.Value = Loc.GetString("bw-device-pda-no-card"); // BW
+                IdInfoLabel.ValueColor = DevicePalettes.Rust; // BW
             }
 
             _stationName = state.StationName ?? Loc.GetString("comp-pda-ui-unknown");
@@ -172,17 +175,13 @@ namespace Content.Client.PDA
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.Text = stationTime.ToString("hh\\:mm\\:ss"); // BW
 
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
             (_alertLevel, _, _instructions) = _alert.AlertLevelData(state.PdaOwnerInfo.StationAlertLevel);
 
-            StationAlertLevelLabel.SetMarkup(Loc.GetString(
-                "comp-pda-ui-station-alert-level",
-                ("color", alertColor),
-                ("level", _alertLevel)
-            ));
+            StationAlertLevelLabel.Text = _alertLevel; // BW
+            StationAlertLevelLabel.FontColorOverride = TerminalPalette.Readable(alertColor); // BW
             StationAlertLevelInstructions.SetMarkup(Loc.GetString(
                 "comp-pda-ui-station-alert-level-instructions",
                 ("instructions", _instructions))
@@ -329,8 +328,7 @@ namespace Content.Client.PDA
 
             var stationTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
 
-            StationTimeLabel.SetMarkup(Loc.GetString("comp-pda-ui-station-time",
-                ("time", stationTime.ToString("hh\\:mm\\:ss"))));
+            StationTimeLabel.Text = stationTime.ToString("hh\\:mm\\:ss"); // BW
         }
     }
 }

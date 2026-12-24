@@ -1,4 +1,4 @@
-ent-BananiumSword = бананиевый энергетический меч
+ent-BananiumSword = Бананиевый энергетический меч
     .desc = Очень громкий и скользкий меч с лучом из чистого концентрированного бананиума. Цели без галош поскальзываются на нём, как на масле.
 ent-EnergySwordDoubleRed = { ent-EnergySwordDouble }
     .desc = { ent-EnergySwordDouble.desc }

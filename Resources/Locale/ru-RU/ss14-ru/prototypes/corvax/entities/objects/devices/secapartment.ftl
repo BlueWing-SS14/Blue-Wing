@@ -1,4 +1,4 @@
-ent-SecApartmentTabletUnpowered = портативный планшет SecApartment
+ent-SecApartmentTabletUnpowered = Портативный планшет SecApartment
     .desc = Утверждённое Нанотрейзен устройство для организации и координации действий персонала службы безопасности на объектах корпорации.
 ent-SecApartmentTablet = { ent-SecApartmentTabletUnpowered }
     .desc = { ent-SecApartmentTabletUnpowered.desc }

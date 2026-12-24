@@ -1,8 +1,8 @@
-ent-BulletTurret = пуля (.22 короткая)
+ent-BulletTurret = Пуля (.22 короткая)
     .desc = { ent-BaseBullet.desc }
 ent-BaseBulletKinetic = { ent-BaseBullet }
     .desc = { ent-BaseBullet.desc }
-ent-BulletPistolSilverBig = пуля (.50 серебряная)
+ent-BulletPistolSilverBig = Пуля (.50 серебряная)
     .desc = { ent-BaseBullet.desc }
-ent-BulletFaithHeal = благословенный выстрел
+ent-BulletFaithHeal = Благословенный выстрел
     .desc = { ent-BaseBullet.desc }

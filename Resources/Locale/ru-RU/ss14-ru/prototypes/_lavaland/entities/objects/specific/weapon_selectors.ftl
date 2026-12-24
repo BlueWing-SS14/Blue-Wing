@@ -1,4 +1,4 @@
-ent-UndeterminedWeaponShaftMiner = селектор оружия шахтёра
+ent-UndeterminedWeaponShaftMiner = Селектор оружия шахтёра
     .desc = Маленький пульт с блюспейс-технологией, сбрасывающий оружие на ваш выбор.
-ent-UndeterminedWeaponSalvageSpecialist = селектор оружия утилизатора-специалиста
+ent-UndeterminedWeaponSalvageSpecialist = Селектор оружия утилизатора-специалиста
     .desc = Маленький пульт с блюспейс-технологией, сбрасывающий оружие на ваш выбор.

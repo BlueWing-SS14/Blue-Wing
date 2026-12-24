@@ -8,5 +8,5 @@ ent-SpaceWhaleSegment = { ent-MobSpaceLeviathanSegmentBase }
 ent-SpaceLeviathanDespawn = { ent-SpaceLeviathan }
     .desc = { ent-SpaceLeviathan.desc }
     .suffix = исчезает
-ent-SpaceLeviathanMobCaller = призыватель мобов (космический левиафан)
+ent-SpaceLeviathanMobCaller = Призыватель мобов (космический левиафан)
     .desc = { "" }

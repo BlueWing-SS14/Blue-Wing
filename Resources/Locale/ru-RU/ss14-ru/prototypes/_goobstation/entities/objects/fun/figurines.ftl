@@ -1,4 +1,4 @@
-ent-ToyFigurineDevil = фигурка демона
+ent-ToyFigurineDevil = Фигурка демона
     .desc = Фигурка демона в свежесшитом костюме.
-ent-ToyFigurineBrigmedic = фигурка бригмедика
+ent-ToyFigurineBrigmedic = Фигурка бригмедика
     .desc = Фигурка бригмедика с боевой аптечкой, готового отра... лечить заключённых.

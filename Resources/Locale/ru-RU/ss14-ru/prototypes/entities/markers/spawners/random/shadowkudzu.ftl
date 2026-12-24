@@ -1,2 +1,2 @@
-ent-ShadowKudzuLootSpawner = спавнер лут теневая кудзу
+ent-ShadowKudzuLootSpawner = Спавнер лут теневая кудзу
     .desc = { ent-MarkerBase.desc }

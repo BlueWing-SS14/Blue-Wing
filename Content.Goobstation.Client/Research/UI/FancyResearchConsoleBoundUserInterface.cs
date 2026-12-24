@@ -51,6 +51,7 @@ public sealed class FancyResearchConsoleBoundUserInterface : BoundUserInterface
 
         _consoleMenu?.UpdatePanels(rState.Researches);
         _consoleMenu?.UpdateInformationPanel(rState.Points);
+        _consoleMenu?.UpdateSummary(rState.ServerName); // BW
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -68,5 +69,6 @@ public sealed class FancyResearchConsoleBoundUserInterface : BoundUserInterface
             _consoleMenu.UpdatePanels(castState.Researches);
         if (_consoleMenu.Points != castState.Points)
             _consoleMenu.UpdateInformationPanel(castState.Points);
+        _consoleMenu.UpdateSummary(castState.ServerName); // BW
     }
 }

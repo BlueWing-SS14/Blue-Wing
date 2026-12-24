@@ -1,0 +1,33 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<!-- BW: stands in the info section until a technology is chosen -->
+<Control xmlns="https://spacestation14.io"
+         xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
+         VerticalExpand="True"
+         HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="12">
+        <BoxContainer Orientation="Vertical">
+            <Label Name="ServerName" StyleClasses="TerminalBig" ClipText="True" />
+            <terminal:TerminalField Name="Researched" Key="{Loc 'bw-terminal-research-researched'}" />
+            <terminal:TerminalField Name="Available" Key="{Loc 'bw-terminal-research-available'}" />
+        </BoxContainer>
+        <terminal:TerminalSection Name="DisciplineSection" Title="{Loc 'bw-terminal-research-disciplines'}">
+            <BoxContainer Name="Disciplines" Orientation="Vertical" SeparationOverride="8" />
+        </terminal:TerminalSection>
+        <!-- What the frames in the tree mean, or the technology under the pointer -->
+        <terminal:TerminalSection Name="HintSection" Title="{Loc 'bw-terminal-research-legend'}">
+            <BoxContainer Orientation="Vertical">
+                <BoxContainer Name="Legend" Orientation="Vertical" SeparationOverride="6" />
+                <BoxContainer Name="Technology" Orientation="Vertical" SeparationOverride="4" Visible="False">
+                    <terminal:TerminalText Name="TechnologyName" />
+                    <terminal:TerminalField Name="Cost" Key="{Loc 'bw-terminal-research-cost'}" />
+                    <terminal:TerminalField Name="State" Key="{Loc 'bw-terminal-research-state'}" />
+                    <Label Name="PrerequisitesHead" Text="{Loc 'bw-terminal-research-prerequisites'}" Margin="0 4 0 0" />
+                    <BoxContainer Name="Prerequisites" Orientation="Vertical" />
+                </BoxContainer>
+            </BoxContainer>
+        </terminal:TerminalSection>
+    </BoxContainer>
+</Control>

@@ -1,4 +1,4 @@
-ent-BoozeDispenserEmpty = раздатчик алкоголя
+ent-BoozeDispenserEmpty = Раздатчик алкоголя
     .desc = Дозатор спиртных напитков. Имеет один слот для ёмкостей.
     .suffix = Пустой
 ent-BoozeDispenser = { ent-BoozeDispenserEmpty }

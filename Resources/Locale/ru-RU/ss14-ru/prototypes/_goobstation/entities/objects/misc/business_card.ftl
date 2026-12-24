@@ -1,4 +1,4 @@
-ent-CentralCommandBusinessCard = визитка ЦентКома
+ent-CentralCommandBusinessCard = Визитка ЦентКома
     .desc = Зелёная карточка с логотипом Нанотрейзен. На обороте что-то написано.
-ent-TunnelClownBusinessCard = визитка туннельного клоуна
+ent-TunnelClownBusinessCard = Визитка туннельного клоуна
     .desc = { ent-CentralCommandBusinessCard.desc }

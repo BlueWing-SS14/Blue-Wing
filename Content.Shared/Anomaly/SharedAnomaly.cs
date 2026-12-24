@@ -104,6 +104,9 @@ public sealed class AnomalyScannerUserInterfaceState : BoundUserInterfaceState
 
     public TimeSpan? NextPulseTime;
 
+    /// <summary>BW: the same value by value, null when nothing is scanned.</summary>
+    public Content.Shared._BW.Anomaly.AnomalyReading? Reading;
+
     public AnomalyScannerUserInterfaceState(FormattedMessage message, TimeSpan? nextPulseTime)
     {
         Message = message;

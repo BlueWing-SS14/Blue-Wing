@@ -1,72 +1,77 @@
 <!-- Trauma - Made window bigger to accommodate more categories -->
-<DefaultWindow
+<!-- BW: relaid as a handheld set -->
+<controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    StyleClasses="DeviceHandheld"
     Title="{Loc 'store-ui-default-title'}"
-    MinSize="512 517"
-    SetSize="512 517">
-    <BoxContainer Orientation="Vertical">
-        <BoxContainer Orientation="Vertical" VerticalExpand="True">
-            <BoxContainer Margin="4,4,4,4" Orientation="Horizontal">
-                <RichTextLabel
-                    Name="BalanceInfo"
-                    HorizontalAlignment="Left"
-                    Access="Public"
-                    HorizontalExpand="True" />
-                <Button
-                    Name="WithdrawButton"
-                    MinWidth="64"
-                    HorizontalAlignment="Right"
-                    Text="{Loc 'store-ui-default-withdraw-text'}" />
-                <Button
-                    Name="RefundButton"
-                    MinWidth="64"
-                    HorizontalAlignment="Right"
-                    Text="{Loc 'store-ui-refund-text'}" />
-            </BoxContainer>
-            <LineEdit Name="SearchBar" Margin="4" PlaceHolder="{Loc 'window-search-bar-placeholder'}" HorizontalExpand="True"/>
-                <PanelContainer VerticalExpand="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#000000FF" />
-                </PanelContainer.PanelOverride>
-                <BoxContainer Orientation="Horizontal" VerticalExpand="True">
-                    <PanelContainer VerticalExpand="True">
-                        <PanelContainer.PanelOverride>
-                            <gfx:StyleBoxFlat BackgroundColor="#80808005" />
-                        </PanelContainer.PanelOverride>
-                        <BoxContainer Name="CategoryListContainer" Orientation="Vertical">
-                            <!--  Category buttons are added here by code  -->
-                        </BoxContainer>
-                    </PanelContainer>
-                    <ScrollContainer
-                        Name="StoreListingsScroll"
-                        HScrollEnabled="False"
-                        HorizontalExpand="True"
-                        MinSize="100 256"
-                        SizeFlagsStretchRatio="2"
-                        VerticalExpand="True">
-                        <BoxContainer
-                            Name="StoreListingsContainer"
-                            MinSize="100 256"
-                            Orientation="Vertical"
-                            SizeFlagsStretchRatio="2"
-                            VerticalExpand="True">
-                            <!--  Listings are added here by code  -->
-                        </BoxContainer>
-                    </ScrollContainer>
-                </BoxContainer>
+    MinSize="800 480"
+    SetSize="980 600">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 10 14 10">
+        <!-- Money on the display, keys that move it on the right -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <PanelContainer StyleClasses="DeviceScreen" HorizontalExpand="True" MinHeight="46">
+                <Label Name="BalanceInfo" StyleClasses="DeviceReadoutGreenBig" VerticalAlignment="Center" ClipText="True" Access="Public" />
             </PanelContainer>
+            <Button Name="WithdrawButton" MinWidth="110" TextAlign="Center" Text="{Loc 'store-ui-default-withdraw-text'}" />
+            <Button Name="RefundButton" MinWidth="110" TextAlign="Center" StyleClasses="negative" Text="{Loc 'store-ui-refund-text'}" />
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalExpand="True">
+            <!-- Sections, the open one is in reverse -->
+            <PanelContainer StyleClasses="DeviceScreen" SetWidth="210">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="CategoryListContainer" Orientation="Vertical" HorizontalExpand="True">
+                        <!--  Category lines are added here by code  -->
+                    </BoxContainer>
+                </ScrollContainer>
+            </PanelContainer>
+
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                <LineEdit Name="SearchBar" PlaceHolder="{Loc 'window-search-bar-placeholder'}" />
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="SectionLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                        <ScrollContainer Name="StoreListingsScroll" HScrollEnabled="False" VerticalExpand="True">
+                            <BoxContainer Name="StoreListingsContainer" Orientation="Vertical" HorizontalExpand="True">
+                                <!--  Listings are added here by code  -->
+                            </BoxContainer>
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <!-- What is chosen, and the key that buys it -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" SetWidth="340">
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <Label Name="NothingChosen" Text="{Loc 'bw-device-store-hint'}" StyleClasses="DeviceMarking"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <BoxContainer Name="Chosen" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <TextureRect Name="ChosenTexture" SetSize="96 96" Stretch="KeepAspectCentered" />
+                            <RichTextLabel Name="ChosenName" HorizontalExpand="True" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                            <RichTextLabel Name="ChosenDescription" VerticalAlignment="Top" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </PanelContainer>
+                <!-- The sum and the key that agrees to it -->
+                <PanelContainer StyleClasses="DevicePlate">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="6">
+                        <PanelContainer Name="ChosenMoneyPanel" StyleClasses="DeviceScreen" Visible="False">
+                            <BoxContainer Name="ChosenMoney" Orientation="Vertical" SeparationOverride="2" Margin="4 0" />
+                        </PanelContainer>
+                        <Button Name="BuyButton" StyleClasses="positive ButtonBig" TextAlign="Center" Text="{Loc 'bw-device-store-buy'}" Disabled="True" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
         </BoxContainer>
 
         <!-- Footer -->
-        <BoxContainer Orientation="Vertical" Name="TraitorFooter">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'store-ui-traitor-flavor'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'store-ui-traitor-warning'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-            </BoxContainer>
+        <BoxContainer Name="TraitorFooter" Orientation="Horizontal" SeparationOverride="12">
+            <Label Text="{Loc 'store-ui-traitor-flavor'}" StyleClasses="WindowFooterText" />
+            <Label Text="{Loc 'store-ui-traitor-warning'}" StyleClasses="WindowFooterText" HorizontalExpand="True" Align="Right" ClipText="True" />
         </BoxContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

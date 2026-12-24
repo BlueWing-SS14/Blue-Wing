@@ -1,4 +1,4 @@
-ent-MultiWand = палочка волшебника
+ent-MultiWand = Палочка волшебника
     .desc = По-видимому, палочка, используемая волшебником.
     .suffix = НЕ МАППИТЬ
 ent-MultiWandWizard = { ent-MultiWand }

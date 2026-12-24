@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Client.CartridgeLoader;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
@@ -31,6 +32,7 @@ namespace Content.Client.PDA
         private void CreateMenu()
         {
             _menu = this.CreateWindowCenteredLeft<PdaMenu>();
+            _menu.SerialLabel.Text = MakerPlate.Serial(EntMan, Owner); // BW
 
             _menu.FlashLightToggleButton.OnToggled += _ =>
             {

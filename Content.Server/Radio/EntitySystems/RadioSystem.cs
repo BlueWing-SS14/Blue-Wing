@@ -2,6 +2,7 @@
 using Content.Goobstation.Shared.Radio;
 using Content.Trauma.Common.Language;
 using Content.Trauma.Common.Language.Systems;
+using Content.Trauma.Common.Radio;
 using Content.Shared.Chat.RadioIconsEvents;
 using Content.Shared.Whitelist;
 // </Trauma>
@@ -129,6 +130,14 @@ public sealed partial class RadioSystem : SharedRadioSystem
         var allowedEmojiChannels = ChatEmoji.ParseAllowedChannels(_config.GetCVar(CCVars.ChatEmojiAllowedChannels));
         var filteredMessage = ChatEmoji.ApplyPolicy(message, ChatChannel.Radio, allowedEmojiChannels);
         // RW end
+        // <Trauma> - faulty telecoms; message itself has to stay the same for _messages
+        if (!channel.LongRange && !_exemptQuery.HasComp(radioSource))
+        {
+            var distortEv = new DistortRadioMessageEvent(Transform(radioSource).MapID, channel.ID, filteredMessage);
+            RaiseLocalEvent(ref distortEv);
+            filteredMessage = distortEv.Message;
+        }
+        // </Trauma>
         var content = escapeMarkup
             ? FormattedMessage.EscapeText(filteredMessage) // RW
             : filteredMessage; // RW

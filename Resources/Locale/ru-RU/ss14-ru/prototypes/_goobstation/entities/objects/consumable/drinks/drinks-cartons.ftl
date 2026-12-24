@@ -1,9 +1,9 @@
 ent-DrinkCartonBaseSmallFull = { ent-DrinkCartonBaseFull }
     .desc = { ent-DrinkCartonBaseFull.desc }
     .suffix = { ent-DrinkCartonBaseFull.suffix }
-ent-DrinkMilkCartonMini = мини-молоко
+ent-DrinkMilkCartonMini = Мини-молоко
     .desc = Непрозрачная белая жидкость, вырабатываемая молочными железами млекопитающих.
     .suffix = { ent-DrinkCartonBaseFull.suffix }
-ent-DrinkMilkCartonMiniChocolate = мини-шоколадное молоко
+ent-DrinkMilkCartonMiniChocolate = Мини-шоколадное молоко
     .desc = Молочный напиток со вкусом шоколада.
     .suffix = { ent-DrinkCartonBaseFull.suffix }

@@ -20,21 +20,12 @@ public sealed partial class PressureFilterWindow : FancyWindow
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
 
-        MinEdit.OnTextChanged += _ => UpdateButtons();
-
-        MinConfirmButton.OnPressed += _ =>
-        {
-            if (float.TryParse(MinEdit.Text, out var min))
-                OnSetMin?.Invoke(min);
-        };
-
-        MaxEdit.OnTextChanged += _ => UpdateButtons();
-
-        MaxConfirmButton.OnPressed += _ =>
-        {
-            if (float.TryParse(MaxEdit.Text, out var max))
-                OnSetMax?.Invoke(max);
-        };
+        // BW start: numbers are on drums
+        MinEdit.OnValueChanged += _ => UpdateButtons();
+        MaxEdit.OnValueChanged += _ => UpdateButtons();
+        MinConfirmButton.OnPressed += _ => OnSetMin?.Invoke(MinEdit.Value);
+        MaxConfirmButton.OnPressed += _ => OnSetMax?.Invoke(MaxEdit.Value);
+        // BW end
 
         OnSetMin += min => { _min = min; UpdateButtons(); };
         OnSetMax += max => { _max = max; UpdateButtons(); };
@@ -47,14 +38,15 @@ public sealed partial class PressureFilterWindow : FancyWindow
 
         _min = comp.Min;
         _max = comp.Max;
-        MinEdit.Text = _min.ToString();
-        MaxEdit.Text = _max.ToString();
+        MinEdit.Value = _min; // BW
+        MaxEdit.Value = _max; // BW
         UpdateButtons();
     }
 
     private void UpdateButtons()
     {
-        MinConfirmButton.Disabled = !float.TryParse(MinEdit.Text, out var min) || min < 0f || min > _max || min == _min;
-        MaxConfirmButton.Disabled = !float.TryParse(MaxEdit.Text, out var max) || max < _min || max == _max;
+        // BW: a drum cannot show more than its digits
+        MinConfirmButton.Disabled = MinEdit.Value > _max || MathHelper.CloseTo(MinEdit.Value, MinEdit.Limit(_min));
+        MaxConfirmButton.Disabled = MaxEdit.Value < _min || MathHelper.CloseTo(MaxEdit.Value, MaxEdit.Limit(_max));
     }
 }

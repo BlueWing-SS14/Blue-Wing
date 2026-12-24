@@ -14,56 +14,32 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
                xmlns:ui="clr-namespace:Content.Client.Medical.CrewMonitoring"
-               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+               xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                Title="{Loc crew-monitoring-ui-title}"
-               Resizable="False"
-               SetSize="1210 700"
-               MinSize="1210 700">
-    <BoxContainer Orientation="Vertical">
-        <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
-            <ui:CrewMonitoringNavMapControl Name="NavMap" HorizontalExpand="True" VerticalExpand="True" Margin="5 20"/>
-            <BoxContainer Orientation="Vertical" Margin="0 0 10 0">
-                <controls:StripeBack>
-                    <PanelContainer>
-                        <Label Name="StationName" Text="{Loc crew-monitoring-ui-no-station-label}" Align="Center" Margin="0 5 0 3"/>
-                    </PanelContainer>
-                </controls:StripeBack>
-
-                <LineEdit Name="SearchLineEdit" HorizontalExpand="True"
-                          PlaceHolder="{Loc crew-monitoring-ui-filter-line-placeholder}" />
-
-                <ScrollContainer Name="SensorScroller"
-                                 VerticalExpand="True"
-                                 SetWidth="520"
-                                 Margin="8, 8, 8, 8">
-                    <BoxContainer Name="SensorsTable"
-                                   Orientation="Vertical"
-                                   HorizontalExpand="True"
-                                   Margin="0 0 10 0">
-                        <!-- Table rows are filled by code -->
-                    </BoxContainer>
-                    <Label  Name="NoServerLabel"
-                            Text="{Loc crew-monitoring-ui-no-server-label}"
-                            StyleClasses="LabelHeading"
-                            FontColorOverride="Red"
-                            HorizontalAlignment="Center"
-                            Visible="false"/>
-                </ScrollContainer>
-            </BoxContainer>
+               SetSize="1240 756"
+               MinSize="1000 480">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-map'}" HorizontalExpand="True">
+                <ui:CrewMonitoringNavMapControl Name="NavMap" />
+            </terminal:TerminalSection>
+            <terminal:TerminalSection Title="{Loc 'criminal-records-console-records-list-title'}" SetWidth="520">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Label Name="StationName" Text="{Loc crew-monitoring-ui-no-station-label}" ClipText="True" />
+                    <LineEdit Name="SearchLineEdit" PlaceHolder="{Loc crew-monitoring-ui-filter-line-placeholder}" />
+                    <Label Name="NoServerLabel" Text="{Loc crew-monitoring-ui-no-server-label}" Visible="False"
+                           StyleClasses="TerminalDanger" Align="Center" Margin="0 12 0 0" />
+                    <ScrollContainer Name="SensorScroller" VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="SensorsTable" Orientation="Vertical" HorizontalExpand="True">
+                            <!-- Table rows are filled by code -->
+                        </BoxContainer>
+                    </ScrollContainer>
+                </BoxContainer>
+            </terminal:TerminalSection>
         </BoxContainer>
-
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc crew-monitoring-ui-flavor-left-label}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc crew-monitoring-ui-flavor-right-label}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
-        </BoxContainer>
+        <terminal:TerminalFooter Left="{Loc crew-monitoring-ui-flavor-left-label}" Right="{Loc crew-monitoring-ui-flavor-right-label}" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

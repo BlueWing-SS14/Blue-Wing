@@ -1,3 +1,5 @@
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Lock;
 using Content.Shared.Silicons.StationAi;
@@ -11,7 +13,7 @@ using System.Numerics;
 namespace Content.Client.Silicons.StationAi;
 
 [GenerateTypedNameReferences]
-public sealed partial class StationAiFixerConsoleWindow : FancyWindow
+public sealed partial class StationAiFixerConsoleWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -32,10 +34,10 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
 
     private readonly Dictionary<StationAiState, Color> _statusColors = new()
     {
-        [StationAiState.Empty] = Color.FromHex("#464966"),
-        [StationAiState.Occupied] = Color.FromHex("#3E6C45"),
-        [StationAiState.Rebooting] = Color.FromHex("#A5762F"),
-        [StationAiState.Dead] = Color.FromHex("#BB3232"),
+        [StationAiState.Empty] = TerminalPalette.Dim, // BW
+        [StationAiState.Occupied] = TerminalPalette.Bright, // BW
+        [StationAiState.Rebooting] = TerminalPalette.Amber, // BW
+        [StationAiState.Dead] = TerminalPalette.Red, // BW
     };
 
     public StationAiFixerConsoleWindow()
@@ -52,16 +54,6 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
         EjectButton.OnButtonDown += _ => OnSendStationAiFixerConsoleMessage(StationAiFixerConsoleAction.Eject);
         RepairButton.OnButtonDown += _ => OnSendStationAiFixerConsoleMessage(StationAiFixerConsoleAction.Repair);
         PurgeButton.OnButtonDown += _ => OnOpenConfirmationDialog();
-
-        CancelButton.Label.HorizontalAlignment = HAlignment.Left;
-        EjectButton.Label.HorizontalAlignment = HAlignment.Left;
-        RepairButton.Label.HorizontalAlignment = HAlignment.Left;
-        PurgeButton.Label.HorizontalAlignment = HAlignment.Left;
-
-        CancelButton.Label.Margin = new Thickness(40, 0, 0, 0);
-        EjectButton.Label.Margin = new Thickness(40, 0, 0, 0);
-        RepairButton.Label.Margin = new Thickness(40, 0, 0, 0);
-        PurgeButton.Label.Margin = new Thickness(40, 0, 0, 0);
     }
 
     public void OnSendStationAiFixerConsoleMessage(StationAiFixerConsoleAction action)
@@ -144,10 +136,7 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
             _currentPortrait = portrait;
         }
 
-        StationAiStatus.PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = statusColor,
-        };
+        StationAiStatusLabel.FontColorOverride = statusColor; // BW: was the panel under it
 
         // Update buttons
         EjectButton.Disabled = !stationAiHolderInserted;
@@ -172,7 +161,7 @@ public sealed partial class StationAiFixerConsoleWindow : FancyWindow
         var units = remainingTimeSpan.TotalSeconds > 60 ? Loc.GetString("generic-minutes") : Loc.GetString("generic-seconds");
         ActionProgressEtaLabel.Text = Loc.GetString("station-ai-fixer-console-window-action-progress-eta", ("time", (int)time), ("units", units));
 
-        ActionProgressBar.Value = 1f - (float)remainingTimeSpan.Divide(fullTimeSpan);
+        ActionProgressBar.Level = 1f - (float)remainingTimeSpan.Divide(fullTimeSpan);
     }
 
     private string GetStationAiName(EntityUid? uid)

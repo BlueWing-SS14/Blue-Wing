@@ -30,7 +30,7 @@ public sealed partial class HumanoidProfileEditor
             .Where(o => o.RoundStart &&
                         (o.SpeciesWhitelist is null ||
                          o.SpeciesWhitelist.Contains(Profile.Species)))
-            .OrderBy(o => o.Name)
+            .OrderBy(GetBarkName) // BW
             .ToList();
 
         BarkVoiceButton.Clear();
@@ -42,7 +42,7 @@ public sealed partial class HumanoidProfileEditor
             if (bark == Profile.BarkVoice)
                 selectedBarkId = i;
 
-            BarkVoiceButton.AddItem(bark.Name, i);
+            BarkVoiceButton.AddItem(GetBarkName(bark), i); // BW
         }
 
         if (selectedBarkId == -1)
@@ -59,5 +59,11 @@ public sealed partial class HumanoidProfileEditor
 
         var ev = new PreviewBarkEvent(Profile.BarkVoice);
         _entManager.EventBus.RaiseEvent(EventSource.Local, ref ev);
+    }
+
+    // BW: prototypes only have English names
+    private static string GetBarkName(BarkPrototype bark)
+    {
+        return Loc.TryGetString($"bw-bark-{bark.ID.ToLowerInvariant()}", out var name) ? name : bark.Name;
     }
 }

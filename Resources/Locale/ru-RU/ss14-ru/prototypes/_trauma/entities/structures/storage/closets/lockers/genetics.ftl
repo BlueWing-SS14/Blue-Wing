@@ -1,2 +1,2 @@
-ent-LockerGeneticist = шкафчик генетика
+ent-LockerGeneticist = Шкафчик генетика
     .desc = { ent-LockerScientist.desc }

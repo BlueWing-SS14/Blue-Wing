@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Shared.Atmos.Piping.Trinary.Components;
 using Content.Shared.Localizations;
 using JetBrains.Annotations;
@@ -19,6 +20,8 @@ public sealed class GasMixerBoundUserInterface(EntityUid owner, Enum uiKey) : Bo
         base.Open();
 
         _window = this.CreateWindow<GasMixerWindow>();
+        // BW: the mirrored machine is another prototype
+        _window.SetMachine(EntMan.GetComponent<MetaDataComponent>(Owner).EntityPrototype?.ID.Contains("Flipped") == true, MakerPlate.Serial(EntMan, Owner));
 
         _window.ToggleStatusButtonPressed += OnToggleStatusButtonPressed;
         _window.MixerOutputPressureChanged += OnMixerOutputPressurePressed;

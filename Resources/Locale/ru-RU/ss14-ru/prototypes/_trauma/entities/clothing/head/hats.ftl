@@ -1,6 +1,6 @@
 ent-ClothingHeadHatArmoredBeret = { "" }
     .desc = { "" }
-ent-ClothingHeadHatBeretSergeant = берет сержанта
+ent-ClothingHeadHatBeretSergeant = Берет сержанта
     .desc = Берет сотрудника СБ, повидавшего больше всех. Обязательно отдавайте ему честь: вероятно, именно благодаря ему вы сегодня живы.
-ent-ClothingHeadHatRancher = шляпа фермера
+ent-ClothingHeadHatRancher = Шляпа фермера
     .desc = ИИИИИИИИ-ХААААААА!!!!!!!

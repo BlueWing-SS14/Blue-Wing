@@ -1,6 +1,6 @@
-ent-GrenadeMPAPERS = снаряд МП-АПЕРС (40 мм)
+ent-GrenadeMPAPERS = Снаряд МП-АПЕРС (40 мм)
     .desc = { ent-BaseGrenade.desc }
-ent-GrenadeTeargas = снаряд со слезоточивым газом (40 мм)
+ent-GrenadeTeargas = Снаряд со слезоточивым газом (40 мм)
     .desc = { ent-BaseGrenade.desc }
-ent-CartridgeRocketSingularityBuster = реактивная противосингулярная граната
+ent-CartridgeRocketSingularityBuster = Реактивная противосингулярная граната
     .desc = Боеголовка с большим количеством античастиц. При попадании в сингулярность античастицы высвобождаются и разрушают её. Гарантия аннулируется, если ракета попадёт во что-то кроме сингулярности или теслы.

@@ -1,0 +1,36 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+              Orientation="Vertical"
+              SeparationOverride="6"
+              SetWidth="236">
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-showcase'}" VerticalExpand="True">
+        <Control>
+            <!-- Before anything is pointed at: the machine and its stock -->
+            <BoxContainer Name="Idle" Orientation="Vertical" SeparationOverride="6">
+                <terminal:TerminalPicture Name="MachinePicture" MaxScale="4" Drawn="True" SetHeight="136" />
+                <terminal:TerminalField Name="Summary" Visible="False" />
+                <BoxContainer Name="SoldOut" Orientation="Vertical" Visible="False">
+                    <Label Text="{Loc 'bw-terminal-vending-sold-out'}" StyleClasses="TerminalWarning" />
+                    <BoxContainer Name="SoldOutList" Orientation="Vertical" />
+                </BoxContainer>
+                <Control VerticalExpand="True" />
+                <terminal:TerminalText Name="Hint" Text="{Loc 'bw-terminal-vending-hint'}" />
+            </BoxContainer>
+            <BoxContainer Name="Item" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <terminal:TerminalPicture Name="Picture" MaxScale="4" Drawn="True" SetHeight="150" />
+                <terminal:TerminalText Name="ItemName" />
+                <Label Name="Hidden" Text="{Loc 'bw-terminal-vending-hidden'}" StyleClasses="TerminalWarning" Visible="False" />
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <terminal:TerminalText Name="Description" VerticalAlignment="Top" />
+                </ScrollContainer>
+                <terminal:TerminalField Name="Value" />
+            </BoxContainer>
+        </Control>
+    </terminal:TerminalSection>
+    <terminal:TerminalSection Name="BalanceSection" Title="{Loc 'bw-terminal-vending-balance'}" Visible="False">
+        <Label Name="Balance" StyleClasses="TerminalBig" HorizontalAlignment="Center" />
+    </terminal:TerminalSection>
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-status'}">
+        <Label Name="Status" StyleClasses="TerminalBig" HorizontalAlignment="Center" />
+    </terminal:TerminalSection>
+</BoxContainer>

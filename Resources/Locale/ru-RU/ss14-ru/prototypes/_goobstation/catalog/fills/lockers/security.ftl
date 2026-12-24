@@ -1,4 +1,4 @@
-ent-GunSafeLauncherNonLethal = сейф с гранатомётом для подавления бунтов
+ent-GunSafeLauncherNonLethal = Сейф с гранатомётом для подавления бунтов
     .desc = { ent-GunSafeBaseSecure.desc }
     .suffix = { ent-GunSafeBaseSecure.suffix }
 ent-LockerDetectiveFilledHardsuit = { ent-LockerDetective }

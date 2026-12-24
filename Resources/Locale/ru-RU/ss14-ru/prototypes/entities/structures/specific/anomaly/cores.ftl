@@ -1,4 +1,4 @@
-ent-BaseAnomalyCore = ядро аномалии
+ent-BaseAnomalyCore = Ядро аномалии
     .desc = Ядро уничтоженного непостижимого объекта.
 ent-BaseAnomalyInertCore = { ent-BaseAnomalyCore }
     .desc = { ent-BaseAnomalyCore.desc }

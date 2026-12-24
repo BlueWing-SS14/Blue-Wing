@@ -25,4 +25,14 @@ public sealed class ChannelSelectorItemButton : Button
         if (prefix != default)
             Text = Loc.GetString("hud-chatbox-select-name-prefixed", ("name", Text), ("prefix", prefix));
     }
+
+    // BW start
+    public void SetSelected(bool selected)
+    {
+        if (selected)
+            AddStyleClass(TerminalClass.Selected);
+        else
+            RemoveStyleClass(TerminalClass.Selected);
+    }
+    // BW end
 }

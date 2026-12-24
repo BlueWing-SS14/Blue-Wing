@@ -1,3 +1,5 @@
+using System.Numerics; // BW
+using Content.Client.Stylesheets; // BW
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
@@ -16,6 +18,8 @@ public abstract class ChatPopupButton<TPopup> : Button
     private readonly IGameTiming _gameTiming;
 
     public readonly TPopup Popup;
+
+    private const float PopupGap = 6; // BW
 
     private uint _frameLastPopupChanged;
 
@@ -47,10 +51,35 @@ public abstract class ChatPopupButton<TPopup> : Button
 
     protected abstract UIBox2 GetPopupPosition();
 
+    // BW start
+    /// <summary>
+    ///     A place for the popup under the button, or above it when there is no room below.
+    /// </summary>
+    protected UIBox2 PlacePopup(bool alignRight)
+    {
+        // A closed popup is unstyled and measures as empty, its contents do not.
+        Popup.ForceRunStyleUpdate();
+        var content = Popup.GetChild(0);
+        content.Measure(Vector2Helpers.Infinity);
+        var size = content.DesiredSize;
+        var left = alignRight ? GlobalPosition.X + Width - size.X : GlobalPosition.X;
+        var top = GlobalPosition.Y + Height + PopupGap;
+        if (top + size.Y > UserInterfaceManager.ModalRoot.Height)
+            top = GlobalPosition.Y - size.Y - PopupGap;
+
+        return UIBox2.FromDimensions(new Vector2(left, top), size);
+    }
+    // BW end
+
     private void OnButtonToggled(ButtonToggledEventArgs args)
     {
         if (args.Pressed)
         {
+            // BW start: popups open outside of the chat and miss its stylesheet
+            if (Popup.Stylesheet == null
+                && IoCManager.Resolve<IStylesheetManager>().TryGetStylesheet(TerminalStylesheet.Name, out var sheet))
+                Popup.Stylesheet = sheet;
+            // BW end
             Popup.Open(GetPopupPosition());
         }
         else

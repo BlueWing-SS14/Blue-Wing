@@ -1,4 +1,4 @@
-ent-AppearanceAbductor = внешность похитителя
+ent-AppearanceAbductor = Внешность похитителя
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobAbductor = Урист Мак-Инопланетянин
     .desc = { ent-AppearanceAbductor.desc }
@@ -47,7 +47,7 @@ ent-OrganAbductorBrain = { ent-OrganBaseBrain }
 ent-OrganAbductorEyes = { ent-OrganBaseEyes }
     .desc = { ent-OrganBaseEyes.desc }
     .suffix = { ent-OrganAbductorInternal.suffix }
-ent-OrganAbductorTongue = суперлингвальная матрица
+ent-OrganAbductorTongue = Суперлингвальная матрица
     .desc = Загадочная структура, позволяющая мгновенно общаться между пользователями. Довольно впечатляюще, пока не нужно что-нибудь съесть.
     .suffix = { ent-OrganAbductorInternal.suffix }
 ent-OrganAbductorAppendix = { ent-OrganBaseAppendix }

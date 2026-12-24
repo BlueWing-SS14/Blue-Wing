@@ -1,6 +1,6 @@
-ent-MolotovHellFire = адский огонь
+ent-MolotovHellFire = Адский огонь
     .desc = { ent-MolotovFire.desc }
-ent-MolotovGlitchFire = глитч-огонь
+ent-MolotovGlitchFire = Глитч-огонь
     .desc = { ent-MolotovFire.desc }
-ent-MolotovHolyFire = святой огонь
+ent-MolotovHolyFire = Святой огонь
     .desc = { ent-MolotovFire.desc }

@@ -1,4 +1,4 @@
-ent-PaperAcquisitionSlip = квитанция о приобретении
+ent-PaperAcquisitionSlip = Квитанция о приобретении
     .desc = Квитанция с деталями заказа. Её можно отдать в отдел снабжения, чтобы завершить заказ.
 ent-PaperAcquisitionSlipMedical = { ent-PaperAcquisitionSlip }
     .desc = { ent-PaperAcquisitionSlip.desc }

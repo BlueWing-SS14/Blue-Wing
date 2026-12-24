@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Screen; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Medical.Shared.Autodoc;
 using Content.Shared.Administration;
@@ -115,7 +116,7 @@ public sealed partial class AutodocWindow : FancyWindow
         AbortButton.Disabled = !active;
         foreach (var button in Programs.Children)
         {
-            ((Button) button).Disabled = active;
+            ((BaseButton) button).Disabled = active; // BW
         }
 
         if (!active)
@@ -142,11 +143,11 @@ public sealed partial class AutodocWindow : FancyWindow
         Programs.RemoveAllChildren();
         for (int i = 0; i < comp.Programs.Count; i++)
         {
-            var button = new Button()
-            {
-                Text = comp.Programs[i].Title
-            };
+            // BW start: a line of the screen, its steps are shown beside it
+            var button = new ScreenKey { Text = $"{i + 1:00}  {comp.Programs[i].Title}", ToolTip = comp.Programs[i].Title, Clip = true };
             var index = i;
+            button.OnMouseEntered += _ => _shown = index;
+            // BW end
             button.OnPressed += _ => OpenProgram(index);
             button.Disabled = _active;
             Programs.AddChild(button);
@@ -187,7 +188,7 @@ public sealed partial class AutodocWindow : FancyWindow
         window.OnRemoveProgram += () =>
         {
             OnRemoveProgram?.Invoke(index);
-            Programs.RemoveChild(index);
+            _programCount = -1; // BW: the rest is numbered anew
         };
         window.OnAddStep += (step, stepIndex) => OnAddStep?.Invoke(index, step, stepIndex);
         window.OnRemoveStep += step => OnRemoveStep?.Invoke(index, step);
@@ -213,5 +214,73 @@ public sealed partial class AutodocWindow : FancyWindow
 
         UpdateActive();
         UpdatePrograms();
+        UpdateScreen(); // BW
     }
+
+    // BW start
+    [Dependency] private IPrototypeManager _proto = default!;
+    private readonly List<ProgramStep> _steps = new();
+    private int _shown;
+    private (AutodocProgram? Program, int Shown, int Count, int Programs, int Step, bool Patient)? _drawn;
+
+    /// <summary>
+    ///     The running program and its step, or what the program under the pointer consists of.
+    /// </summary>
+    private void UpdateScreen()
+    {
+        if (!_entMan.TryGetComponent<AutodocComponent>(_owner, out var comp))
+            return;
+
+        _entMan.TryGetComponent<ActiveAutodocComponent>(_owner, out var active);
+        var patient = _autodoc.GetPatient((_owner, comp)) != null;
+        _shown = Math.Clamp(_shown, 0, Math.Max(0, comp.Programs.Count - 1));
+        var shown = active?.CurrentProgram ?? _shown;
+        var program = shown >= 0 && shown < comp.Programs.Count ? comp.Programs[shown] : null;
+        var count = program?.Steps.Count ?? 0;
+
+        // Called every frame, and hardly ever is there anything new.
+        var state = (program, shown, count, Programs.ChildCount, active?.ProgramStep ?? -1, patient);
+        if (_drawn == state)
+            return;
+
+        _drawn = state;
+        NoPrograms.Visible = comp.Programs.Count == 0;
+        ProgramsHead.Text = Loc.GetString("bw-device-autodoc-programs", ("count", comp.Programs.Count), ("max", comp.MaxPrograms));
+        PatientText.Text = Loc.GetString(patient ? "bw-device-autodoc-patient" : "bw-device-autodoc-no-patient");
+        StateSign.Text = Loc.GetString(active != null ? "bw-device-autodoc-running" : "bw-device-autodoc-idle");
+        StateText.Text = active != null && program != null
+            ? Loc.GetString("bw-device-autodoc-step", ("name", program.Title), ("step", Math.Min(active.ProgramStep + 1, count)), ("total", count))
+            : string.Empty;
+
+        Link.List = ProgramsView;
+        Link.Program = null;
+        for (var i = 0; i < Programs.ChildCount; i++)
+        {
+            var key = (ScreenKey) Programs.GetChild(i);
+            key.Active = i == shown;
+            if (i == shown)
+                Link.Program = key;
+        }
+
+        StepsHead.Text = program == null ? string.Empty : Loc.GetString("bw-device-autodoc-steps", ("count", count));
+        while (_steps.Count < count)
+        {
+            var step = new ProgramStep();
+            _steps.Add(step);
+            Steps.AddChild(step);
+        }
+
+        for (var i = 0; i < _steps.Count; i++)
+        {
+            _steps[i].Visible = i < count;
+            if (i >= count)
+                continue;
+
+            _steps[i].Set(i + 1, program!.Steps[i].Title(_proto), active == null ? ProgramStep.StepState.Listed
+                : i < active.ProgramStep ? ProgramStep.StepState.Done
+                : i == active.ProgramStep ? ProgramStep.StepState.Present
+                : ProgramStep.StepState.Waiting);
+        }
+    }
+    // BW end
 }

@@ -1,4 +1,4 @@
-ent-LockerOldAISat = шкаф
+ent-LockerOldAISat = Шкаф
     .desc = { ent-LockerSyndicate.desc }
     .suffix = шкаф пустотный скафандр NTSRA
 ent-LockerSyndicateShipGearBasic = { ent-LockerSyndicate }

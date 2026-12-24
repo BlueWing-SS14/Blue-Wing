@@ -1,4 +1,4 @@
-ent-DiseaseVocalParasitesBase = голосовые паразиты
+ent-DiseaseVocalParasitesBase = Голосовые паразиты
     .desc = Паразит, прикреплённый к голосовым связкам носителя.
 ent-DiseaseVocalParasitesSolCommon = { ent-DiseaseVocalParasitesBase }
     .desc = { ent-DiseaseVocalParasitesBase.desc }

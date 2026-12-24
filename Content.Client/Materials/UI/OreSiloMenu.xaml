@@ -1,33 +1,37 @@
+<!-- BW: relaid as a stock terminal -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                      xmlns:ui="clr-namespace:Content.Client.Materials.UI"
+                     StyleClasses="DeviceMachine"
                      Title="{Loc 'ore-silo-ui-title'}"
-                     MinSize="400 260"
-                     SetSize="400 460">
-    <BoxContainer Orientation="Vertical"
-                  HorizontalExpand="True"
-                  VerticalExpand="True"
-                  Margin="10 10 10 10">
-        <BoxContainer VerticalExpand="True"
-                      HorizontalExpand="True"
-                      Orientation="Vertical"
-                      SizeFlagsStretchRatio="3">
-            <Label Text="{Loc 'ore-silo-ui-label-clients'}" Margin="5 5 5 5" HorizontalAlignment="Center" StyleClasses="LabelKeyText"/>
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                <ItemList Name="ClientList" SelectMode="Button" VerticalExpand="True"/>
+                     MinSize="480 480"
+                     SetSize="570 580">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="12" Margin="16 14 16 16" VerticalExpand="True">
+            <!-- As high as its list, up to seven machines, the rest is for the materials -->
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <BoxContainer Orientation="Horizontal" Margin="4 0">
+                        <Label Text="{Loc 'bw-device-silo-machines'}" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" />
+                        <Label Name="ClientCount" StyleClasses="DeviceReadoutGreen" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                        <Label Name="StateHead" Text="{Loc 'bw-device-silo-state'}" StyleClasses="DeviceMarking" />
+                        <Label Text="{Loc 'bw-device-silo-machine'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                        <Label Name="PlaceHead" Text="{Loc 'bw-device-silo-place'}" StyleClasses="DeviceMarking" />
+                    </BoxContainer>
+                    <ScrollContainer HScrollEnabled="False" ReturnMeasure="True" MaxHeight="190">
+                        <BoxContainer Orientation="Vertical">
+                            <BoxContainer Name="ClientList" Orientation="Vertical" SeparationOverride="2" />
+                            <Label Name="NoClients" Text="{Loc 'bw-device-silo-none'}" StyleClasses="DeviceMarking" Margin="8 4" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </BoxContainer>
             </PanelContainer>
-        </BoxContainer>
-        <BoxContainer VerticalExpand="True"
-                      HorizontalExpand="True"
-                      Orientation="Vertical"
-                      SizeFlagsStretchRatio="2">
-            <Label Text="{Loc 'ore-silo-ui-label-mats'}" Margin="5 5 5 5" HorizontalAlignment="Center" StyleClasses="LabelKeyText"/>
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                <BoxContainer
-                    Orientation="Vertical"
-                    VerticalExpand="True"
-                    HorizontalExpand="True">
-                    <ui:MaterialStorageControl Name="Materials"/>
+            <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical">
+                    <ui:MaterialStorageControl Name="Materials" Compare="True" />
                 </BoxContainer>
             </PanelContainer>
         </BoxContainer>

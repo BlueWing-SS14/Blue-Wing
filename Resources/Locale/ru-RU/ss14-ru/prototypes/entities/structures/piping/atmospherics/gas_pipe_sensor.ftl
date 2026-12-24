@@ -1,4 +1,4 @@
-ent-GasPipeSensor = датчик газовой трубы
+ent-GasPipeSensor = Датчик газовой трубы
     .desc = Предоставляет информацию о состоянии газа в присоединённом трубопроводе.
 ent-GasPipeSensorAlt1 = { ent-GasPipeSensor }
     .desc = { ent-GasPipeSensor.desc }

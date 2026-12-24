@@ -18,7 +18,6 @@ public sealed class AirAlarmBoundUserInterface : BoundUserInterface
         base.Open();
 
         _window = this.CreateWindow<AirAlarmWindow>();
-        _window.SetEntity(Owner);
 
         _window.AtmosDeviceDataChanged += OnDeviceDataChanged;
 		_window.AtmosDeviceDataCopied += OnDeviceDataCopied;

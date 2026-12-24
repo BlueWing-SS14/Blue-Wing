@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Based on Ephemeral Space's station degradation, MIT
+
+- type: entity
+  parent: BaseGameRule
+  id: DegradationEventScheduler
+  components:
+  - type: BasicStationEventScheduler
+    minimumTimeUntilFirstEvent: 630
+    maximumSpanUntilFirstEvent: 420
+    minMaxEventTiming:
+      min: 180
+      max: 600
+    scheduledGameRules: !type:NestedSelector
+      tableId: DegradationEventsTable
+
+- type: entityTable
+  id: DegradationEventsTable
+  table: !type:AllSelector
+    children:
+    - id: DegradationAirlocks
+    - id: DegradationLights
+    - id: DegradationMice
+    - id: DegradationAnnouncements
+    - id: DegradationGravity
+    - id: DegradationTelecoms
+    - id: DegradationTurbulence
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseDegradationEvent
+  components:
+  - type: StationEvent
+    earliestStart: 0
+    reoccurrenceDelay: 0
+    occursDuringRoundEnd: false
+    weight: 3
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationAirlocks
+  components:
+  - type: StationEvent
+    weight: 50
+  - type: AirlockFailureRule
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationLights
+  components:
+  - type: StationEvent
+    weight: 40
+  - type: LightFailureRule
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationMice
+  components:
+  - type: StationEvent
+    weight: 40
+    duration: 155 # has to be longer than the spawn delay
+  - type: VentSwarmRule
+    table: !type:GroupSelector
+      rolls: 5,8
+      children:
+      - id: MobMouse
+      - id: MobMouse1
+      - id: MobMouse2
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationAnnouncements
+  components:
+  - type: AnnouncementFailureRule
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationGravity
+  components:
+  - type: GravityFailureRule
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationTelecoms
+  components:
+  - type: TelecomsFailureRule
+
+- type: entity
+  parent: BaseDegradationEvent
+  id: DegradationTurbulence
+  components:
+  - type: GameRule
+    delay: # time to find a chair after the announcement
+      min: 5
+      max: 15
+  - type: StationEvent
+    weight: 15
+    duration: 40 # has to be longer than every jerk together
+  - type: TurbulenceRule

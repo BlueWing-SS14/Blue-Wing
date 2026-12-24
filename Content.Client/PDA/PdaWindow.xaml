@@ -34,7 +34,8 @@ SPDX-License-Identifier: MIT
         </Control>
         <!--Footer-->
         <BoxContainer Orientation="Horizontal" SetHeight="28">
-            <Label Text="{Loc 'comp-pda-ui-footer'}" StyleClasses="PdaWindowFooterText" Margin="32 0 0 6"/>
+            <Label Text="{Loc 'comp-pda-ui-footer'}" StyleClasses="PdaWindowFooterText" Margin="32 0 0 6" HorizontalExpand="True"/>
+            <Label Name="SerialLabel" Access="Public" StyleClasses="PdaWindowFooterText" Margin="0 0 32 6"/> <!-- BW -->
         </BoxContainer>
     </BoxContainer>
 </pda:PdaWindow>

@@ -1,10 +1,10 @@
-ent-CentcomAgentSkirt = юбка агента ЦентКома
+ent-CentcomAgentSkirt = Юбка агента ЦентКома
     .desc = Юбка юридической команды ЦентКома. Пахнет жжёным кофе.
-ent-ClothingUniformJumpskirtNanotrasenRepresentative = юбка представителя Нанотрейзен
+ent-ClothingUniformJumpskirtNanotrasenRepresentative = Юбка представителя Нанотрейзен
     .desc = Чёрная юбка, которую носят чиновники.
-ent-ClothingUniformSkirtMailCarrier = комбинезон-юбка почтальона
+ent-ClothingUniformSkirtMailCarrier = Комбинезон-юбка почтальона
     .desc = Враг собак повсюду.
-ent-ClothingUniformJumpskirtReporter = платье репортёра
+ent-ClothingUniformJumpskirtReporter = Платье репортёра
     .desc = Экстравагантное чёрное платье, призванное привлекать внимание как можно большего числа людей.
-ent-ClothingUniformJumpskirtCommandMaid = униформа командной горничной
+ent-ClothingUniformJumpskirtCommandMaid = Униформа командной горничной
     .desc = Стильная форма горничной, специально разработанная для элитных Командных Горничных. Сочетает профессионализм с долей элегантности.

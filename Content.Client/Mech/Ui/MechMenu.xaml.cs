@@ -1,3 +1,5 @@
+using Content.Client._BW.Screen; // BW
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Fragments;
 using Content.Shared.Mech.Components;
@@ -33,23 +35,28 @@ public sealed partial class MechMenu : FancyWindow
             return;
 
         var integrityPercent = mechComp.Integrity / mechComp.MaxIntegrity;
-        IntegrityDisplayBar.Value = integrityPercent.Float();
-        IntegrityDisplay.Text = Loc.GetString("mech-integrity-display", ("amount", (integrityPercent*100).Int()));
+        // BW start
+        IntegrityDisplayBar.Level = integrityPercent.Float();
+        IntegrityDisplay.Value = $"{(integrityPercent * 100).Int()}%";
+        IntegrityDisplay.ValueColor = integrityPercent < 0.25f ? DevicePalettes.Rust : DevicePalettes.Phosphor;
 
         if (mechComp.MaxEnergy != 0f)
         {
             var energyPercent = mechComp.Energy / mechComp.MaxEnergy;
-            EnergyDisplayBar.Value = energyPercent.Float();
-            EnergyDisplay.Text = Loc.GetString("mech-energy-display", ("amount", (energyPercent*100).Int()));
+            EnergyDisplayBar.Level = energyPercent.Float();
+            EnergyDisplay.Value = $"{(energyPercent * 100).Int()}%";
+            EnergyDisplay.ValueColor = energyPercent < 0.25f ? DevicePalettes.Rust : DevicePalettes.Phosphor;
         }
         else
         {
-            EnergyDisplayBar.Value = 0f;
-            EnergyDisplay.Text = Loc.GetString("mech-energy-missing");
+            EnergyDisplayBar.Level = 0f;
+            EnergyDisplay.Value = Loc.GetString("bw-device-mech-no-energy");
+            EnergyDisplay.ValueColor = DevicePalettes.Rust;
         }
 
-        SlotDisplay.Text = Loc.GetString("mech-slot-display",
-            ("amount", mechComp.MaxEquipmentAmount - mechComp.EquipmentContainer.ContainedEntities.Count));
+        SlotDisplay.Value = Loc.GetString("bw-device-slots-used", ("count", mechComp.EquipmentContainer.ContainedEntities.Count), ("max", mechComp.MaxEquipmentAmount));
+        SlotDisplay.ValueColor = DevicePalettes.Phosphor;
+        // BW end
     }
 
     public void UpdateEquipmentView()
@@ -58,6 +65,7 @@ public sealed partial class MechMenu : FancyWindow
             return;
 
         EquipmentControlContainer.Children.Clear();
+        var number = 0; // BW
         foreach (var ent in mechComp.EquipmentContainer.ContainedEntities)
         {
             if (!_ent.TryGetComponent<MetaDataComponent>(ent, out var metaData))
@@ -70,7 +78,14 @@ public sealed partial class MechMenu : FancyWindow
 
             control.OnRemoveButtonPressed += () => OnRemoveButtonPressed?.Invoke(ent);
 
-            EquipmentControlContainer.AddChild(control);
+            EquipmentControlContainer.AddChild(new ScreenSlot(++number, control)); // BW: the places are numbered
         }
+
+        // BW start: the free places
+        while (number < mechComp.MaxEquipmentAmount)
+        {
+            EquipmentControlContainer.AddChild(new ScreenSlot(++number, null));
+        }
+        // BW end
     }
 }

@@ -17,7 +17,7 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
     private const float OreSiloPreloadRangeSquared = 225f; // ~1 screen
 
     private readonly HashSet<Entity<OreSiloClientComponent>> _clientLookup = new();
-    private readonly HashSet<(NetEntity, string, string)> _clientInformation = new();
+    private readonly HashSet<OreSiloClientEntry> _clientInformation = new();
     private readonly HashSet<EntityUid> _silosToAdd = new();
     private readonly HashSet<EntityUid> _silosToRemove = new();
 
@@ -47,13 +47,7 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
             var name = Identity.Name(client, EntityManager);
             var beacon = _navMap.GetNearestBeaconString(client.Owner, onlyName: true);
 
-            var txt = Loc.GetString("ore-silo-ui-itemlist-entry",
-                ("name", name),
-                ("beacon", beacon),
-                ("linked", ent.Comp.Clients.Contains(client)),
-                ("inRange", true));
-
-            _clientInformation.Add((netEnt, txt, beacon));
+            _clientInformation.Add(new OreSiloClientEntry(netEnt, name, beacon, ent.Comp.Clients.Contains(client), true)); // BW
         }
 
         // Get all clients of this silo, including those out of range.
@@ -64,13 +58,7 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
             var beacon = _navMap.GetNearestBeaconString(client, onlyName: true);
             var inRange = CanTransmitMaterials((ent, ent, xform), client);
 
-            var txt = Loc.GetString("ore-silo-ui-itemlist-entry",
-                ("name", name),
-                ("beacon", beacon),
-                ("linked", ent.Comp.Clients.Contains(client)),
-                ("inRange", inRange));
-
-            _clientInformation.Add((netEnt, txt, beacon));
+            _clientInformation.Add(new OreSiloClientEntry(netEnt, name, beacon, ent.Comp.Clients.Contains(client), inRange)); // BW
         }
 
         _userInterface.SetUiState(ent.Owner, OreSiloUiKey.Key, new OreSiloBuiState(_clientInformation));

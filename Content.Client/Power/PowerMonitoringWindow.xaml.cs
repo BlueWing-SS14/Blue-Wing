@@ -1,3 +1,5 @@
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Pinpointer.UI;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Power;
@@ -13,7 +15,7 @@ using System.Linq;
 namespace Content.Client.Power;
 
 [GenerateTypedNameReferences]
-public sealed partial class PowerMonitoringWindow : FancyWindow
+public sealed partial class PowerMonitoringWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entManager = default!;
     private readonly SpriteSystem _spriteSystem;
@@ -27,7 +29,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
 
     private Dictionary<PowerMonitoringConsoleGroup, (SpriteSpecifier.Texture, Color)> _groupBlips = new()
     {
-        { PowerMonitoringConsoleGroup.Generator, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_circle.png")), Color.Purple) },
+        { PowerMonitoringConsoleGroup.Generator, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_circle.png")), Color.FromHex("#D080D8")) }, // BW: was purple, dark on dark
         { PowerMonitoringConsoleGroup.SMES, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_hexagon.png")), Color.OrangeRed) },
         { PowerMonitoringConsoleGroup.Substation, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_square.png")), Color.Yellow) },
         { PowerMonitoringConsoleGroup.APC, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_triangle.png")), Color.LimeGreen) },
@@ -123,11 +125,11 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         TotalLoads.Text = Loc.GetString("power-monitoring-window-value", ("value", totalLoads));
 
         // 10+% of station power is being drawn from batteries
-        TotalBatteryUsage.FontColorOverride = (totalSources * 0.1111f) < totalBatteryUsage ? new Color(180, 0, 0) : Color.White;
+        TotalBatteryUsage.FontColorOverride = (totalSources * 0.1111f) < totalBatteryUsage ? TerminalPalette.Red : null; // BW
 
         // Station generator and battery output is less than the current demand
         TotalLoads.FontColorOverride = (totalSources + totalBatteryUsage) < totalLoads &&
-            !MathHelper.CloseToPercent(totalSources + totalBatteryUsage, totalLoads, 0.1f) ? new Color(180, 0, 0) : Color.White;
+            !MathHelper.CloseToPercent(totalSources + totalBatteryUsage, totalLoads, 0.1f) ? TerminalPalette.Red : null; // BW
 
         // Update system warnings
         UpdateWarningLabel(console.Flags);

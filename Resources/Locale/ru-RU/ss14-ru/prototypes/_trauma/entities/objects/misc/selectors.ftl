@@ -1,2 +1,2 @@
-ent-UndeterminedSelectorBoxingRiggedRadial = селектор боксёрских перчаток
+ent-UndeterminedSelectorBoxingRiggedRadial = Селектор боксёрских перчаток
     .desc = Маленький пульт с блюспейс-технологией, сбрасывающий пару подстроенных боксёрских перчаток на ваш выбор.

@@ -4,5 +4,5 @@ ent-BoxBaseSmall = { ent-BoxBase }
     .desc = { ent-BoxBase.desc }
 ent-BoxBaseHug = { ent-BaseBoxSurvival }
     .desc = { ent-BaseBoxSurvival.desc }
-ent-ToteBase = коробочка печатных плат
+ent-ToteBase = Коробочка печатных плат
     .desc = Коробочка для переноски печатных плат.

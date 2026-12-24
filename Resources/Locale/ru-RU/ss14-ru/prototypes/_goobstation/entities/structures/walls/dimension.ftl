@@ -1,2 +1,2 @@
-ent-WallDimension = стена измерения
+ent-WallDimension = Стена измерения
     .desc = { ent-BaseStructure.desc }

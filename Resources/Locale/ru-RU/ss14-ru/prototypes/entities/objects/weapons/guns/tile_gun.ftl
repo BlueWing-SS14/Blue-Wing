@@ -1,4 +1,4 @@
-ent-WeaponTileGun = плиткострел
+ent-WeaponTileGun = Плиткострел
     .desc = Странное оружие, стреляющее плитками. Стреляйте в них полом!
 ent-WeaponTileGunEmpty = { ent-WeaponTileGun }
     .desc = { ent-WeaponTileGun.desc }

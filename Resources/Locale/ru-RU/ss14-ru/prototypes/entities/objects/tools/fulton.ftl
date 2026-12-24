@@ -1,10 +1,10 @@
-ent-FultonBeacon = маяк фултона
+ent-FultonBeacon = Маяк фултона
     .desc = Маяк для получения эвакуированных фултонами вещей.
-ent-Fulton = фултон
+ent-Fulton = Фултон
     .desc = Используется для эвакуации контейнеров, предметов или насильственной вербовки людей на вашу оперативную базу.
     .suffix = Полный
-ent-Fulton1 = фултон
+ent-Fulton1 = Фултон
     .desc = { ent-Fulton.desc }
     .suffix = Один
-ent-FultonEffect = эффект фултона
+ent-FultonEffect = Эффект фултона
     .desc = { "" }

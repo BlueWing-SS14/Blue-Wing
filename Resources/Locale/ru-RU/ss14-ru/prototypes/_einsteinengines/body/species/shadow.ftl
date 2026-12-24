@@ -1,4 +1,4 @@
-ent-AppearanceShadow = внешность тени
+ent-AppearanceShadow = Внешность тени
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobShadow = Урист Мак-Тень
     .desc = { ent-AppearanceShadow.desc }

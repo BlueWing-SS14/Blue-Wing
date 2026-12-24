@@ -1,4 +1,4 @@
-ent-StatusEffectClumsyAll = неуклюжость
+ent-StatusEffectClumsyAll = Неуклюжость
     .desc = { ent-StatusEffectBase.desc }
 ent-StatusEffectClumsyClown = { ent-StatusEffectClumsyAll }
     .desc = { ent-StatusEffectClumsyAll.desc }

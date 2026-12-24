@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using System.Diagnostics.CodeAnalysis;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.IdentityManagement;
@@ -15,7 +17,7 @@ namespace Content.Trauma.Client.Nuclear.Turbine.UI;
 /// Client-side UI used to control a turbine.
 /// </summary>
 [GenerateTypedNameReferences]
-public sealed partial class TurbineWindow : FancyWindow
+public sealed partial class TurbineWindow : TerminalWindow // BW: was FancyWindow
 {
     // Dependencies
     [Dependency] private IEntityManager _ent = default!;
@@ -24,18 +26,20 @@ public sealed partial class TurbineWindow : FancyWindow
     #region Variables
     //Colors for the RPM meter. (lit)
     private static readonly Color[] _speedColors = [
-        Color.FromHex("#BB3232"),
-        Color.FromHex("#BB3232"),
-        Color.FromHex("#BB3232"),
-        Color.FromHex("#C49438"),
-        Color.FromHex("#C49438"),
-        Color.FromHex("#C49438"),
-        Color.FromHex("#B3BF28"),
-        Color.FromHex("#B3BF28"),
-        Color.FromHex("#B3BF28"),
-        Color.FromHex("#6FC938"),
-        Color.FromHex("#C49438"),
-        Color.FromHex("#BB3232"),
+        // BW start: screen colours
+        TerminalPalette.Red,
+        TerminalPalette.Red,
+        TerminalPalette.Red,
+        TerminalPalette.Amber,
+        TerminalPalette.Amber,
+        TerminalPalette.Amber,
+        TerminalPalette.Amber,
+        TerminalPalette.Amber,
+        TerminalPalette.Amber,
+        TerminalPalette.Bright,
+        TerminalPalette.Amber,
+        TerminalPalette.Red,
+        // BW end
     ];
 
     //Colors for the RPM meter. (unlit)

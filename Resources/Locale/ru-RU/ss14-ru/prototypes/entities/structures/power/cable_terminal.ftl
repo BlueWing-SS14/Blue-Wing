@@ -1,4 +1,4 @@
-ent-CableTerminal = кабельный терминал
+ent-CableTerminal = Кабельный терминал
     .desc = На красных кабелях вы видите небольшое предупреждение. "ПОДКЛЮЧИТЬ КРАСНЫМ К АККУМУЛЯТОРУ ДЛЯ ЕГО ЗАРЯДКИ".
 ent-CableTerminalUncuttable = { ent-CableTerminal }
     .desc = { ent-CableTerminal.desc }

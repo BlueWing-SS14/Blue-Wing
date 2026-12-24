@@ -1,4 +1,4 @@
-ent-LavalandEquipmentAncientArmor = доспех предшественников
+ent-LavalandEquipmentAncientArmor = Доспех предшественников
     .desc = Древний доспех, полностью сделанный из прочных пластин голиафа.
-ent-LavalandEquipmentAncientArmorHood = шлем предшественников
+ent-LavalandEquipmentAncientArmorHood = Шлем предшественников
     .desc = Бронированный шлем, напоминающий какого-то языческого бога. Прорези для глаз закрыты прочной смолой. Похоже, внутри трудно дышать.

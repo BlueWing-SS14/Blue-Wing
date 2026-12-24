@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Terminal; // BW
+using Content.Client._BW.Vending; // BW
 using Content.Client.UserInterface.Controls;
+using Content.Client.VendingMachines.UI; // BW
 using Content.Trauma.Shared.VendingMachines;
 using Content.Shared.Stacks;
 using Robust.Client.Player;
@@ -10,7 +13,7 @@ using Robust.Shared.Input;
 namespace Content.Trauma.Client.VendingMachines.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class ShopVendorWindow : FancyWindow
+public sealed partial class ShopVendorWindow : TerminalWindow // BW
 {
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IEntityManager _entMan = default!;
@@ -24,10 +27,8 @@ public sealed partial class ShopVendorWindow : FancyWindow
     public event Action<int>? OnItemSelected;
 
     private EntityUid _owner;
-    private readonly StyleBoxFlat _style = new() { BackgroundColor = new Color(70, 73, 102) };
-    private readonly StyleBoxFlat _styleBroke = new() { BackgroundColor = Color.FromHex("#303133") };
-    private readonly List<ListContainerButton> _buttons = new();
-    private uint _balance = 1;
+    private readonly List<(ListContainerButton Button, VendingMachineItem Item)> _buttons = new(); // BW
+    private uint? _balance; // BW: null until the first update
 
     public ShopVendorWindow()
     {
@@ -44,11 +45,13 @@ public sealed partial class ShopVendorWindow : FancyWindow
             if (args.Function == EngineKeyFunctions.UIClick)
                 OnItemSelected?.Invoke(((ShopVendorListingData) data).Index);
         };
+        SearchBar.OnTextChanged += _ => EmptyLabel.Visible = VendingContents.Data.Count == 0; // BW: after the list has filtered itself
     }
 
     public void SetEntity(EntityUid owner)
     {
         _owner = owner;
+        Showcase.SetMachine(_entMan, owner); // BW
 
         if (!_entMan.TryGetComponent<ShopVendorComponent>(owner, out var comp))
             return;
@@ -66,17 +69,54 @@ public sealed partial class ShopVendorWindow : FancyWindow
 
         _balance = balance;
 
-        BalanceLabel.Text = Loc.GetString("shop-vendor-balance", ("points", balance));
+        Showcase.SetBalance(balance); // BW
 
         // disable items that are too expensive to buy
-        foreach (var button in _buttons)
+        foreach (var (button, item) in _buttons)
         {
+            // BW start
             if (button.Data is ShopVendorListingData data)
-                button.Disabled = data.Cost > balance;
-
-            button.StyleBoxOverride = button.Disabled ? _styleBroke : _style;
+                UpdateItem(button, item, data);
+            // BW end
         }
+
+        UpdateSummary(); // BW
     }
+
+    // BW start
+    /// <summary>The stock never runs out here, so it counts what there is enough money for.</summary>
+    private void UpdateSummary()
+    {
+        if (!_entMan.TryGetComponent<ShopVendorComponent>(_owner, out var comp))
+            return;
+
+        var listings = _proto.Index(comp.Pack).Listings;
+        var affordable = 0;
+        foreach (var listing in listings)
+        {
+            if (listing.Cost <= (_balance ?? 0))
+                affordable++;
+        }
+
+        Showcase.SetSummary(Loc.GetString("bw-terminal-vending-affordable"), affordable, listings.Count, []);
+    }
+
+    private void UpdateItem(ListContainerButton button, VendingMachineItem item, ShopVendorListingData data)
+    {
+        button.Disabled = data.Cost > (_balance ?? 0);
+        item.SetValue(data.Cost.ToString(), !button.Disabled);
+    }
+
+    private void UpdateStatus()
+    {
+        if (!_entMan.TryGetComponent<ShopVendorComponent>(_owner, out var comp))
+            return;
+
+        Showcase.SetStatus(comp.Denying ? VendingStatus.Denied
+            : comp.Ejecting != null ? VendingStatus.Ejecting
+            : VendingStatus.Ready);
+    }
+    // BW end
 
     private void UpdateBalance()
     {
@@ -100,17 +140,21 @@ public sealed partial class ShopVendorWindow : FancyWindow
         if (data is not ShopVendorListingData cast)
             return;
 
-        _buttons.Add(button);
-        button.AddChild(new ShopVendorItem(cast.ItemId, cast.Text, cast.Cost));
-
-        button.ToolTip = cast.Text;
-        button.Disabled = cast.Cost > _balance;
-        button.StyleBoxOverride = button.Disabled ? _styleBroke : _style;
+        // BW start
+        _buttons.RemoveAll(entry => entry.Button.Disposed);
+        var item = new VendingMachineItem(button, cast.ItemId, cast.Text);
+        _buttons.Add((button, item));
+        UpdateItem(button, item, cast);
+        button.OnMouseEntered += _ => Showcase.ShowItem(_proto.Index(cast.ItemId),
+            cast.Text,
+            Loc.GetString("bw-terminal-vending-price"),
+            cast.Cost.ToString());
+        button.OnMouseExited += _ => Showcase.ShowSummary();
+        // BW end
     }
 
     public void Populate(List<ShopListing> listings)
     {
-        var longestEntry = string.Empty;
         var listData = new List<ShopVendorListingData>();
         for (var i = 0; i < listings.Count; i++)
         {
@@ -128,13 +172,6 @@ public sealed partial class ShopVendorWindow : FancyWindow
 
         _buttons.Clear();
         VendingContents.PopulateList(listData);
-        SetSizeAfterUpdate(longestEntry.Length, listings.Count);
-    }
-
-    private void SetSizeAfterUpdate(int longestEntryLength, int contentCount)
-    {
-        SetSize = new Vector2(Math.Clamp((longestEntryLength + 2) * 12, 250, 400),
-            Math.Clamp(contentCount * 50, 150, 350));
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -142,6 +179,7 @@ public sealed partial class ShopVendorWindow : FancyWindow
         base.FrameUpdate(args);
 
         UpdateBalance();
+        UpdateStatus(); // BW
     }
 }
 

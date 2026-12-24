@@ -1,20 +1,24 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<!-- BW: relaid as a handheld scanner -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="{Loc 'node-scan-display-title'}"
-    MinSize="305 180"
-    SetSize="305 180"
-    Resizable="False"
-    >
-    <BoxContainer Orientation="Vertical" >
-        <controls:StripeBack>
-            <Label Name="NodeScannerState" HorizontalAlignment="Center" StyleClasses="LabelSubText" Margin="4 0 0 4" />
-        </controls:StripeBack>
-        <BoxContainer Orientation="Horizontal">
-            <Label Name="NoActiveNodeDataLabel" Text="{Loc 'node-scan-no-data'}" Margin="45 25 0 0" MinHeight="47" />
-            <GridContainer Name="ActiveNodesList" Columns="4" Rows="2" Visible="True" MinHeight="72" />
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'node-scan-display-title'}" SetSize="420 250" Resizable="False">
+    <PanelContainer StyleClasses="DeviceScreen" Margin="14 12 14 14">
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="6">
+            <screen:ScreenKey Name="NodeScannerState" MouseFilter="Ignore" />
+            <Label Name="ArtifactStateLabel" StyleClasses="DeviceReadoutGreen" HorizontalAlignment="Center" />
+            <Label Text="{Loc 'bw-device-node-active'}" StyleClasses="DeviceMarking" />
+            <Control VerticalExpand="True">
+                <Label Name="NoActiveNodeDataLabel" Text="{Loc 'bw-device-node-none'}" StyleClasses="DeviceReadoutGreen"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <GridContainer Name="ActiveNodesList" Columns="5" HSeparationOverride="6" VSeparationOverride="6" />
+            </Control>
         </BoxContainer>
-        <controls:StripeBack>
-            <Label Name="ArtifactStateLabel" HorizontalAlignment="Center" StyleClasses="LabelSubText" Margin="4 0 0 4" />
-        </controls:StripeBack>
-    </BoxContainer>
+    </PanelContainer>
 </controls:FancyWindow>

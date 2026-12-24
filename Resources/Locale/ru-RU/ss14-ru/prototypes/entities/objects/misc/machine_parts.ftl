@@ -1,5 +1,5 @@
-ent-BaseStockPart = запчасть станка
+ent-BaseStockPart = Запчасть станка
     .desc = Что?
-ent-MicroManipulatorStockPart = модульная машинная часть
+ent-MicroManipulatorStockPart = Модульная машинная часть
     .desc = Базовая машинная часть, используемая при строительстве разнообразных устройств.
     .suffix = Уровень 1

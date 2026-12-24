@@ -1,2 +1,2 @@
-ent-CigPackBaseSoft = мягкая пачка сигарет
+ent-CigPackBaseSoft = Мягкая пачка сигарет
     .desc = { ent-CigPackBase.desc }

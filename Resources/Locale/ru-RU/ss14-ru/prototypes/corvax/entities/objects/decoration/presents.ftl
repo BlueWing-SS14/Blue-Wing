@@ -1,4 +1,4 @@
-ent-BasePresentBox = декоративный подарок
+ent-BasePresentBox = Декоративный подарок
     .desc = Красивая обёртка, разочаровывающая пустота внутри.
 ent-BigPresentBox = { ent-BasePresentBox }
     .desc = { ent-BasePresentBox.desc }

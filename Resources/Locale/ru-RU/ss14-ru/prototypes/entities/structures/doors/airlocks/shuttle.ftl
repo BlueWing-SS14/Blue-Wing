@@ -1,10 +1,10 @@
-ent-AirlockShuttle = стыковочный шлюз
+ent-AirlockShuttle = Стыковочный шлюз
     .desc = Необходим для соединения двух космических кораблей вместе.
     .suffix = Стыковочный
 ent-AirlockGlassShuttle = { ent-AirlockShuttle }
     .desc = { ent-AirlockShuttle.desc }
     .suffix = Стекло, стыковка
-ent-AirlockShuttleAssembly = каркас стыковочного шлюза
+ent-AirlockShuttleAssembly = Каркас стыковочного шлюза
     .desc = Незавершённая конструкция, необходимая для соединения двух космических кораблей вместе.
     .suffix = Стыковка
 ent-AirlockGlassShuttleSyndicate = { ent-AirlockGlassShuttle }

@@ -1,6 +1,6 @@
-ent-WeaponStaffChange = посох изменения
+ent-WeaponStaffChange = Посох изменения
     .desc = Артефакт, извергающий сверкающие заряды энергии, заставляющие саму форму цели перестраиваться.
-ent-WeaponStaffChaos = посох хаоса
+ent-WeaponStaffChaos = Посох хаоса
     .desc = Артефакт, извергающий заряды хаотичной магии, способные сделать что угодно.
-ent-WeaponStaffSlipping = посох скольжения
+ent-WeaponStaffSlipping = Посох скольжения
     .desc = Артефакт, извергающий... бананы?

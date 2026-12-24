@@ -22,6 +22,7 @@ public sealed class VendingMachineBoundUserInterface(EntityUid owner, Enum uiKey
 
         _menu = this.CreateWindowCenteredLeft<VendingMachineMenu>();
         _menu.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+        _menu.SetMachine(Owner); // BW
         _menu.OnItemSelected += OnItemSelected;
         Refresh();
     }

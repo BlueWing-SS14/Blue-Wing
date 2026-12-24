@@ -68,7 +68,7 @@ namespace Content.Client.Actions.UI
                     StyleClasses = { StyleClass.TooltipDesc }
                 };
 
-                if (!FormattedMessage.TryFromMarkup("[color=#635c5c]" + requires + "[/color]", out var markup))
+                if (!FormattedMessage.TryFromMarkup("[color=#868E93]" + requires + "[/color]", out var markup)) // BW: lighter grey
                     return;
 
                 requiresLabel.SetMessage(markup);

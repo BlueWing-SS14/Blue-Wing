@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client.Stylesheets; // BW
 using Content.Client.Shuttles.Systems;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
@@ -81,7 +82,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         _physicsQuery = EntManager.GetEntityQuery<PhysicsComponent>();
 
-        _font = new VectorFont(cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSans-Regular.ttf"), 10);
+        _font = TerminalStylesheet.CreateFont(cache, 12); // BW: was Noto Sans 10
     }
 
     public void SetMap(MapId mapId, Vector2 offset, bool recentering = false)

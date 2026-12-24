@@ -1,4 +1,4 @@
-ent-RadiationCollector = коллектор радиации
+ent-RadiationCollector = Коллектор радиации
     .desc = Устройство, которое накапливает радиацию и превращает её в энергию. Для функционирования должен быть заполнен газообразной плазмой.
     .suffix = Пустой баллон
 ent-RadiationCollectorNoTank = { ent-RadiationCollector }

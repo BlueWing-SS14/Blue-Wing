@@ -124,6 +124,7 @@ public abstract partial class SharedRotaryPhoneSystem : EntitySystem
 
         _phoneNumbers.Add(numberToAdd);
         ent.Comp.PhoneNumber = numberToAdd;
+        Dirty(ent); // BW: the number is written on the dial
     }
 
     private void OnDestruction(Entity<RotaryPhoneHolderComponent> ent, ref DestructionEventArgs args)

@@ -1,2 +1,2 @@
-ent-DiseaseGutWorms = кишечные черви
+ent-DiseaseGutWorms = Кишечные черви
     .desc = Пищевые паразиты заражают субъекта.

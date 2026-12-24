@@ -1,6 +1,6 @@
-ent-ClothingBeltChampion = пояс чемпиона
+ent-ClothingBeltChampion = Пояс чемпиона
     .desc = Доказывает всем, что вы сильнейший!
-ent-ClothingBeltSuspendersRed = красные подтяжки
+ent-ClothingBeltSuspendersRed = Красные подтяжки
     .desc = Для поддержания штанов.
-ent-ClothingBeltSuspendersBlack = чёрные подтяжки
+ent-ClothingBeltSuspendersBlack = Чёрные подтяжки
     .desc = { ent-ClothingBeltSuspendersRed.desc }

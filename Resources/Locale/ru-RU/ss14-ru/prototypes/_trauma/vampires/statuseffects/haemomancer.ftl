@@ -1,6 +1,6 @@
-ent-BloodTendrilSlowdown = замедление от кровавого щупальца
+ent-BloodTendrilSlowdown = Замедление от кровавого щупальца
     .desc = { ent-MobStatusEffectDebuff.desc }
-ent-BloodPuddleStatusEffect = кровавая лужа
+ent-BloodPuddleStatusEffect = Кровавая лужа
     .desc = { ent-StatusEffectBase.desc }
-ent-BloodBringerRiteStatusEffect = обряд кровавого вестника
+ent-BloodBringerRiteStatusEffect = Обряд кровавого вестника
     .desc = { ent-MobStatusEffectBase.desc }

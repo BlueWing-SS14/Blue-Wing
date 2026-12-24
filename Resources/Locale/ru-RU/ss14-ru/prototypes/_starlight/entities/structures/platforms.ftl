@@ -1,4 +1,4 @@
-ent-CMPlatformBase = платформа
+ent-CMPlatformBase = Платформа
     .desc = Приподнятая поверхность. Погодите, это же незаконно!
 ent-CMPlatform = { ent-CMPlatformBase }
     .desc = { ent-CMPlatformBase.desc }

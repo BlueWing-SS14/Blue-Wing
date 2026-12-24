@@ -1,2 +1,2 @@
-ent-CeruleanSlimeExtract = экстракт лазурного слайма
+ent-CeruleanSlimeExtract = Экстракт лазурного слайма
     .desc = { ent-BaseSlimeExtract.desc }

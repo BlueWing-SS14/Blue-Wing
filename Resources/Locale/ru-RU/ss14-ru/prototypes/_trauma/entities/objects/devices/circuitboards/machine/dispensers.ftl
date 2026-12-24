@@ -1,9 +1,9 @@
-ent-EnergyFoodSynthesizerMachineCircuitboard = плата энергетического пищевого синтезатора
+ent-EnergyFoodSynthesizerMachineCircuitboard = Плата энергетического пищевого синтезатора
     .desc = Машинная печатная плата для энергетического пищевого синтезатора.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-EnergyBoozeDispenserMachineCircuitboard = плата энергетического раздатчика выпивки
+ent-EnergyBoozeDispenserMachineCircuitboard = Плата энергетического раздатчика выпивки
     .desc = Машинная печатная плата для энергетического пищевого синтезатора.
     .suffix = { ent-EnergyFoodSynthesizerMachineCircuitboard.suffix }
-ent-EnergySodaDispenserMachineCircuitboard = плата энергетического раздатчика газировки
+ent-EnergySodaDispenserMachineCircuitboard = Плата энергетического раздатчика газировки
     .desc = Машинная печатная плата для энергетического пищевого синтезатора.
     .suffix = { ent-EnergyFoodSynthesizerMachineCircuitboard.suffix }

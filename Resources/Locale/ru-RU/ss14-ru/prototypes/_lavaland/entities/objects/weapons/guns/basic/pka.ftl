@@ -1,8 +1,8 @@
-ent-WeaponProtoKineticShotgun = прото-кинетический дробовик
+ent-WeaponProtoKineticShotgun = Прото-кинетический дробовик
     .desc = Выпускает веер кинетических зарядов малого урона, вдвое менее эффективных для добычи.
-ent-WeaponProtoKineticRepeater = прото-кинетический репитер
+ent-WeaponProtoKineticRepeater = Прото-кинетический репитер
     .desc = Выпускает шквал кинетических зарядов среднего урона на малой дальности.
-ent-WeaponProtoKineticPistol = прото-кинетический пистолет
+ent-WeaponProtoKineticPistol = Прото-кинетический пистолет
     .desc = Стреляет кинетическими зарядами малого урона, имеет повышенную вместимость модов.
 ent-WeaponProtoKineticAcceleratorSpace = { ent-WeaponProtoKineticAccelerator }
     .desc = { ent-WeaponProtoKineticAccelerator.desc }

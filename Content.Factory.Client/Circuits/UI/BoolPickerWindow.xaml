@@ -2,15 +2,16 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: terminal, localized -->
 <circuits:BoolPickerWindow xmlns="https://spacestation14.io"
         xmlns:circuits="using:Content.Factory.Client.Circuits.UI"
         MinSize="300 150"
-        Title="Circuit Constant: Boolean">
+        Title="{Loc 'bw-terminal-circuit-const-bool'}">
     <BoxContainer Orientation="Vertical" Align="Center">
         <BoxContainer Orientation="Horizontal" Align="Center" Margin="8">
-            <Label Text="Value" Margin="6"/>
-            <Button Name="ToggleButton" Text="true" ToggleMode="True" Pressed="True" MaxWidth="60"/>
+            <Label Text="{Loc 'bw-terminal-circuit-value'}" Margin="6"/>
+            <Button Name="ToggleButton" Text="{Loc 'bw-device-circuit-true'}" ToggleMode="True" Pressed="True" MinWidth="80"/>
         </BoxContainer>
-        <Button Name="CreateButton" Text="Create" MaxWidth="80"/>
+        <Button Name="CreateButton" Text="{Loc 'bw-terminal-circuit-create'}" HorizontalAlignment="Center"/>
     </BoxContainer>
 </circuits:BoolPickerWindow>

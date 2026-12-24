@@ -3,6 +3,6 @@ ent-AppearanceXenomorphDrone = { ent-AppearanceXenomorphBase }
 ent-OrganXenomorphHeadDrone = { ent-OrganXenomorphHead }
     .desc = { ent-OrganXenomorphHead.desc }
     .suffix = дрон ксеноморфа
-ent-OrganXenomorphPlasmaVesselLarge = большой плазменный сосуд
+ent-OrganXenomorphPlasmaVesselLarge = Большой плазменный сосуд
     .desc = { ent-OrganXenomorphPlasmaVessel.desc }
     .suffix = { ent-OrganXenomorphPlasmaVessel.suffix }

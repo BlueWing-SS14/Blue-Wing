@@ -2,62 +2,81 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a handheld analyzer -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:controls="using:Content.Client.UserInterface.Controls"
-    Title="{Loc 'plant-analyzer-interface-title'}"
-    MinSize="500 500">
-    <!-- Margin="left,top,right,bottom" -->
-    <GridContainer Rows="3" Name="GridCont" Margin="10 5 10 5" VerticalAlignment="Stretch" HorizontalExpand="True" VerticalExpand="True">
-        <BoxContainer Name="Top">
-            <Label Name="NoData" Text="{Loc 'plant-analyzer-window-no-seed-information-text'}" Margin="10 0 0 0"/>
-        </BoxContainer>
-        <TabContainer Name="Tabs" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" HorizontalExpand="True" VerticalExpand="True">
-            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-scan'}" Orientation="Horizontal" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                <BoxContainer Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                    <Label Name="PlantName" Margin="0 5 0 5"/>
-                    <Label Name="PlantYield" Margin="0 5 0 5"/>
-                    <Label Name="Potency" Margin="0 5 0 5"/>
-                    <Label Name="Repeat" Margin="0 5 0 5"/>
-                    <Label Name="Chemicals" Margin="0 5 0 5"/>
-                    <Label Name="ConsumeGases" Margin="0 5 0 5" />
-                    <Label Name="ExudeGases" Margin="0 5 0 5" />
-                    <Label Name="Lifespan" Margin="0 5 0 5"/>
-                    <Label Name="Maturation" Margin="0 5 0 5"/>
-                    <Label Name="Production" Margin="0 5 0 5"/>
-                    <Label Name="GrowthStages" Margin="0 5 0 5"/>
-                    <Label Name="Endurance" Margin="0 5 0 5"/>
-                </BoxContainer>
-                <BoxContainer Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                    <Label Name="NutrientUsage" Margin="0 5 0 5"/>
-                    <Label Name="WaterUsage" Margin="0 5 0 5"/>
-                    <Label Name="ToxinsTolerance" Margin="0 5 0 5"/>
-                    <Label Name="ToxinUptakeDivisor" Margin="0 5 0 5"/>
-                    <Label Name="LowHeatTolerance" Margin="0 5 0 5"/>
-                    <Label Name="HighHeatTolerance" Margin="0 5 0 5"/>
-                    <Label Name="LowPressureTolerance" Margin="0 5 0 5"/>
-                    <Label Name="HighPressureTolerance" Margin="0 5 0 5"/>
-                    <Label Name="PestTolerance" Margin="0 5 0 5"/>
-                    <Label Name="WeedTolerance" Margin="0 5 0 5"/>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'plant-analyzer-interface-title'}" MinSize="420 420" SetSize="500 660">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6 2">
+                <Label Name="NoData" Text="{Loc 'plant-analyzer-window-no-seed-information-text'}" StyleClasses="DeviceMarking" />
+                <Label Name="PlantName" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                <!-- How it grows, from its own sprites -->
+                <BoxContainer Name="StagesBox" Orientation="Vertical" SeparationOverride="2" Visible="False">
+                    <screen:PlantStages Name="Stages" />
+                    <Label Name="StageLabel" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 </BoxContainer>
             </BoxContainer>
-            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-mutations'}" Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                <Label Name="PlantMutations" Margin="0 5 0 5"/>
-                <Label Name="Traits" Margin="0 5 0 5"/>
-                <Label Name="ExtraInfo" Margin="0 5 0 5"/>
+        </PanelContainer>
+        <TabContainer Name="Tabs" VerticalExpand="True">
+            <PanelContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-scan'}" StyleClasses="DeviceScreen">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="ScanData" Orientation="Vertical" SeparationOverride="2" Margin="6" Visible="False">
+                        <Label Text="{Loc 'plant-analyzer-window-tab-basics'}" StyleClasses="DeviceReadoutGreen" Margin="0 0 0 0" />
+                        <device:DeviceField Name="PlantYield" Key="{Loc 'bw-window-plant-yield'}" />
+                        <device:DeviceField Name="Potency" Key="{Loc 'bw-window-plant-potency'}" />
+                        <device:DeviceField Name="Repeat" Key="{Loc 'bw-window-plant-harvest'}" />
+                        <device:DeviceField Name="Lifespan" Key="{Loc 'bw-window-plant-lifespan'}" />
+                        <device:DeviceField Name="Maturation" Key="{Loc 'bw-window-plant-maturation'}" />
+                        <device:DeviceField Name="Production" Key="{Loc 'bw-window-plant-production'}" />
+                        <device:DeviceField Name="GrowthStages" Key="{Loc 'bw-window-plant-stages'}" />
+                        <device:DeviceField Name="Endurance" Key="{Loc 'bw-window-plant-endurance'}" />
+                        <Label Text="{Loc 'plant-analyzer-window-tab-tolerances'}" StyleClasses="DeviceReadoutGreen" Margin="0 8 0 0" />
+                        <device:DeviceField Name="NutrientUsage" Key="{Loc 'bw-window-plant-nutrient'}" />
+                        <device:DeviceField Name="WaterUsage" Key="{Loc 'bw-window-plant-water'}" />
+                        <device:DeviceField Name="ToxinsTolerance" Key="{Loc 'bw-window-plant-toxins'}" />
+                        <device:DeviceField Name="ToxinUptakeDivisor" Key="{Loc 'bw-window-plant-toxin-resistance'}" />
+                        <device:DeviceField Name="LowHeatTolerance" Key="{Loc 'bw-window-plant-cold'}" />
+                        <device:DeviceField Name="HighHeatTolerance" Key="{Loc 'bw-window-plant-heat'}" />
+                        <device:DeviceField Name="LowPressureTolerance" Key="{Loc 'bw-window-plant-low-pressure'}" />
+                        <device:DeviceField Name="HighPressureTolerance" Key="{Loc 'bw-window-plant-high-pressure'}" />
+                        <device:DeviceField Name="PestTolerance" Key="{Loc 'bw-window-plant-pest'}" />
+                        <device:DeviceField Name="WeedTolerance" Key="{Loc 'bw-window-plant-weed'}" />
+                        <Label Text="{Loc 'bw-window-plant-exchange'}" StyleClasses="DeviceReadoutGreen" Margin="0 8 0 0" />
+                        <Label Text="{Loc 'bw-window-plant-chemicals'}" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                        <RichTextLabel Name="Chemicals" HorizontalExpand="True" />
+                        <Label Text="{Loc 'bw-window-plant-consume'}" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                        <RichTextLabel Name="ConsumeGases" HorizontalExpand="True" />
+                        <Label Text="{Loc 'bw-window-plant-exude'}" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                        <RichTextLabel Name="ExudeGases" HorizontalExpand="True" />
+                    </BoxContainer>
+                </ScrollContainer>
+            </PanelContainer>
+            <PanelContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-mutations'}" StyleClasses="DeviceScreen">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="MutationData" Orientation="Vertical" SeparationOverride="2" Margin="6" Visible="False">
+                        <Label Text="{Loc 'bw-window-plant-subtypes'}" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                        <RichTextLabel Name="PlantMutations" HorizontalExpand="True" />
+                        <Label Text="{Loc 'bw-window-plant-mutations'}" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                        <RichTextLabel Name="Traits" HorizontalExpand="True" />
+                    </BoxContainer>
+                </ScrollContainer>
+            </PanelContainer>
+            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-extractor'}" Orientation="Vertical">
+                <ItemList Name="GeneList" SelectMode="Single" VerticalExpand="True" />
             </BoxContainer>
-            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-extractor'}" Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                <ItemList Name="GeneList" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
-            </BoxContainer>
-            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-databank'}" Orientation="Vertical" VerticalAlignment="Stretch" Margin="10 0 5 0">
-                <Button Name="DeleteDatabaseEntryButton" Text="Delete selected" MaxWidth="180" Margin="4"/>
-                <TabContainer VerticalExpand="True" HorizontalExpand="True">
-	                <ItemList Name="GeneDatabaseList" TabContainer.TabTitle="Genes" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
-	                <ItemList Name="ConsumeDatabaseList" TabContainer.TabTitle="Consumed Gases" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
-	                <ItemList Name="ExudeDatabaseList" TabContainer.TabTitle="Emitted Gases" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
-	                <ItemList Name="ChemicalDatabaseList" TabContainer.TabTitle="Chemicals" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
+            <BoxContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-databank'}" Orientation="Vertical" SeparationOverride="6">
+                <TabContainer VerticalExpand="True">
+                    <ItemList Name="GeneDatabaseList" TabContainer.TabTitle="{Loc 'bw-window-plant-bank-genes'}" SelectMode="Single" VerticalExpand="True" />
+                    <ItemList Name="ConsumeDatabaseList" TabContainer.TabTitle="{Loc 'bw-window-plant-bank-consume'}" SelectMode="Single" VerticalExpand="True" />
+                    <ItemList Name="ExudeDatabaseList" TabContainer.TabTitle="{Loc 'bw-window-plant-bank-exude'}" SelectMode="Single" VerticalExpand="True" />
+                    <ItemList Name="ChemicalDatabaseList" TabContainer.TabTitle="{Loc 'bw-window-plant-bank-chemicals'}" SelectMode="Single" VerticalExpand="True" />
                 </TabContainer>
+                <Button Name="DeleteDatabaseEntryButton" Text="{Loc 'bw-window-plant-delete'}" StyleClasses="negative" />
             </BoxContainer>
         </TabContainer>
-    </GridContainer>
+    </BoxContainer>
 </controls:FancyWindow>

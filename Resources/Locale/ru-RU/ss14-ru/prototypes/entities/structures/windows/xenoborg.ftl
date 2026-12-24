@@ -1,2 +1,2 @@
-ent-XenoborgWindow = мехадермическое окно
+ent-XenoborgWindow = Мехадермическое окно
     .desc = { ent-PlastitaniumWindow.desc }

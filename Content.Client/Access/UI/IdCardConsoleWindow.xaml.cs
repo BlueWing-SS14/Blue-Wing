@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using System.Linq;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
@@ -14,7 +15,7 @@ using static Content.Shared.Access.Components.IdCardConsoleComponent;
 namespace Content.Client.Access.UI
 {
     [GenerateTypedNameReferences]
-    public sealed partial class IdCardConsoleWindow : DefaultWindow
+    public sealed partial class IdCardConsoleWindow : TerminalWindow // BW: was DefaultWindow
     {
         [Dependency] private IConfigurationManager _cfgManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -107,6 +108,13 @@ namespace Content.Client.Access.UI
             JobPresetOptionButton.OnItemSelected += SelectJobPreset;
             _accessButtons.Populate(accessLevels, prototypeManager);
             AccessLevelControlContainer.AddChild(_accessButtons);
+            // BW start: even columns across the whole section
+            _accessButtons.HorizontalAlignment = HAlignment.Stretch;
+            foreach (var button in _accessButtons.ButtonsList.Values)
+            {
+                button.HorizontalExpand = true;
+            }
+            // BW end
 
             foreach (var (id, button) in _accessButtons.ButtonsList)
             {

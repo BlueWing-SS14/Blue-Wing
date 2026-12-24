@@ -1,4 +1,4 @@
-ent-BaseTranslatorImplanter = имплантер переводчика
+ent-BaseTranslatorImplanter = Имплантер переводчика
     .desc = { ent-BaseImplantOnlyImplanter.desc }
 ent-BasicGalaticCommonTranslatorImplanter = { ent-BaseTranslatorImplanter }
     .desc = { ent-BaseTranslatorImplanter.desc }

@@ -7,45 +7,58 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:ui="clr-namespace:Content.Client.Pinpointer.UI"
-                      Title="{Loc 'station-map-window-title'}"
-                      Resizable="False"
-                      SetSize="868 748"
-                      MinSize="868 748">
-    <BoxContainer Orientation="Vertical">
-        <!-- Station name -->
-        <controls:StripeBack>
-            <PanelContainer>
-                <Label Name="StationName" Text="{Loc 'station-map-unknown-station'}" StyleClasses="LabelBig" Align="Center"/>
-            </PanelContainer>
-        </controls:StripeBack>
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                         xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+                         xmlns:map="clr-namespace:Content.Client._BW.Map"
+                         Title="{Loc 'station-map-window-title'}"
+                         Resizable="False"
+                         SetSize="1040 800"
+                         MinSize="1040 800">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
+            <terminal:TerminalSection Name="MapSection" Title="{Loc 'station-map-unknown-station'}">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <map:StationMapView Name="NavMapScreen" MinWidth="648" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                        <Button Name="ZoomOutButton" Text="-" SetWidth="44" TextAlign="Center" />
+                        <Label Name="ZoomLabel" StyleClasses="TerminalValue" MinWidth="56" Align="Center" />
+                        <Button Name="ZoomInButton" Text="+" SetWidth="44" TextAlign="Center" />
+                        <Control HorizontalExpand="True" />
+                        <Button Name="NamesButton" Text="{Loc 'bw-terminal-map-names'}" ToggleMode="True" Pressed="True" />
+                        <Button Name="WholeButton" Text="{Loc 'bw-terminal-map-whole'}" />
+                        <Button Name="HereButton" Text="{Loc 'bw-terminal-map-to-me'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </terminal:TerminalSection>
 
-        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Top">
-            <ui:NavMapControl Name="NavMapScreen"/>
-
-            <BoxContainer Orientation="Vertical" SetWidth="200">
-                <!-- Search bar -->
-                <LineEdit Name="FilterBar" PlaceHolder="{Loc 'station-map-filter-placeholder'}" Margin="0 0 10 10" HorizontalExpand="True"/>
-
-                <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
-                    <!-- Beacon Buttons (filled by code) -->
-                    <BoxContainer Name="BeaconButtons" Orientation="Vertical" HorizontalExpand="True" />
-                </ScrollContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+                <terminal:TerminalSection Name="HereSection" Title="{Loc 'bw-terminal-map-here'}">
+                    <BoxContainer Orientation="Vertical">
+                        <Label Name="HereName" StyleClasses="TerminalBig" ClipText="True" />
+                        <terminal:TerminalField Name="HereNearest" Key="{Loc 'bw-terminal-map-nearest'}" />
+                        <terminal:TerminalField Name="HereDistance" Key="{Loc 'bw-terminal-map-distance'}" />
+                    </BoxContainer>
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-map-target'}">
+                    <BoxContainer Orientation="Vertical">
+                        <Label Name="TargetName" StyleClasses="TerminalBig" ClipText="True" />
+                        <terminal:TerminalField Name="TargetSector" Key="{Loc 'bw-terminal-map-sector'}" />
+                        <terminal:TerminalField Name="TargetDistance" Key="{Loc 'bw-terminal-map-distance'}" />
+                        <terminal:TerminalField Name="TargetDirection" Key="{Loc 'bw-terminal-map-direction'}" />
+                    </BoxContainer>
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-map-places'}" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <LineEdit Name="FilterBar" PlaceHolder="{Loc 'station-map-filter-placeholder'}" />
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <!-- Beacon Buttons (filled by code) -->
+                            <BoxContainer Name="BeaconButtons" Orientation="Vertical" HorizontalExpand="True" />
+                        </ScrollContainer>
+                    </BoxContainer>
+                </terminal:TerminalSection>
             </BoxContainer>
         </BoxContainer>
-
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 0 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'station-map-user-interface-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'station-map-user-interface-flavor-right'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 2 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
-        </BoxContainer>
+        <terminal:TerminalFooter Left="{Loc 'station-map-user-interface-flavor-left'}" Right="{Loc 'station-map-user-interface-flavor-right'}" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

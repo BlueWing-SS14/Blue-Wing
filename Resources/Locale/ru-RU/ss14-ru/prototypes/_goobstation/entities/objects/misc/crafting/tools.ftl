@@ -1,4 +1,4 @@
-ent-BaseWoodenHandle = деревянная рукоять
+ent-BaseWoodenHandle = Деревянная рукоять
     .desc = Обычная деревянная рукоять, которую можно использовать в крафте.
-ent-WoodenHandleHammer = рукоять молота
+ent-WoodenHandleHammer = Рукоять молота
     .desc = { ent-BaseWoodenHandle.desc }

@@ -1,5 +1,7 @@
+using Content.Client._BW.Terminal; // BW
 using System.Collections.Generic;
 using System.Linq;
+using Content.Client.Stylesheets; // BW
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Cargo.Components;
@@ -16,7 +18,7 @@ using Robust.Shared.Timing;
 namespace Content.Client.Cargo.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class FundingAllocationMenu : FancyWindow
+public sealed partial class FundingAllocationMenu : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entityManager = default!;
@@ -36,7 +38,7 @@ public sealed partial class FundingAllocationMenu : FancyWindow
 
     private readonly HashSet<Control> _addedControls = new();
     private readonly List<SpinBox> _spinBoxes = new();
-    private readonly Dictionary<ProtoId<CargoAccountPrototype>, RichTextLabel> _balanceLabels = new();
+    private readonly Dictionary<ProtoId<CargoAccountPrototype>, Label> _balanceLabels = new(); // BW: was RichTextLabel
 
     public FundingAllocationMenu()
     {
@@ -133,35 +135,33 @@ public sealed partial class FundingAllocationMenu : FancyWindow
         {
             var accountProto = _prototypeManager.Index(account);
 
-            var accountNameLabel = new RichTextLabel
+            // BW start: plain labels in the console font
+            var accountNameLabel = new Label
             {
-                Modulate = accountProto.Color,
-                Margin = new Thickness(0, 0, 10, 0)
+                Text = Loc.GetString(accountProto.Name),
+                FontColorOverride = TerminalPalette.Readable(accountProto.Color),
+                HorizontalExpand = true,
+                ClipText = true,
             };
-            accountNameLabel.SetMarkup($"[bold]{Loc.GetString(accountProto.Name)}[/bold]");
             EntriesContainer.AddChild(accountNameLabel);
 
-            var codeLabel = new RichTextLabel
+            var codeLabel = new Label
             {
-                Text = $"[font=\"Monospace\"]{Loc.GetString(accountProto.Code)}[/font]",
-                HorizontalAlignment = HAlignment.Center,
-                Margin = new Thickness(5, 0),
+                Text = Loc.GetString(accountProto.Code),
             };
             EntriesContainer.AddChild(codeLabel);
 
-            var balanceLabel = new RichTextLabel
+            var balanceLabel = new Label
             {
                 Text = Loc.GetString("cargo-console-menu-points-amount", ("amount", balance)),
-                HorizontalExpand = true,
-                HorizontalAlignment = HAlignment.Center,
-                Margin = new Thickness(5, 0),
+                StyleClasses = { TerminalClass.Value },
             };
+            // BW end
             EntriesContainer.AddChild(balanceLabel);
 
             var box = new SpinBox
             {
-                HorizontalAlignment = HAlignment.Center,
-                HorizontalExpand = true,
+                MinWidth = 250, // BW: was centered
                 Value = (int) (bank.RevenueDistribution[account] * 100),
                 IsValid = val => val is >= 0 and <= 100,
             };

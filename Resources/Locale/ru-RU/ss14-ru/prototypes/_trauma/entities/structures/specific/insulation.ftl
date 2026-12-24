@@ -1,2 +1,2 @@
-ent-WallInsulation = изоляция
+ent-WallInsulation = Изоляция
     .desc = Звукоизоляция.

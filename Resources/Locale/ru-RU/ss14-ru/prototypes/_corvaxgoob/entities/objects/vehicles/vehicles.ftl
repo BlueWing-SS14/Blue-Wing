@@ -1,2 +1,2 @@
-ent-VehicleSkeletonMotorcycle = скелетный мотоцикл
+ent-VehicleSkeletonMotorcycle = Скелетный мотоцикл
     .desc = Кость до мозга костей.

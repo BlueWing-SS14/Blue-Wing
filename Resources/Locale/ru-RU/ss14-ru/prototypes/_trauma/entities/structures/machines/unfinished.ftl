@@ -1,6 +1,6 @@
-ent-RevUnfinishedMachine = стальная конструкция
+ent-RevUnfinishedMachine = Стальная конструкция
     .desc = Большая масса стали, обработанная в какую-то машину. Только безумец знает, что это может быть!
-ent-RevUnfinishedTurret = основание турели
+ent-RevUnfinishedTurret = Основание турели
     .desc = Кусок стали на треноге, не особо внушительный.
 ent-RevUnfinishedTurretBarrel = { ent-RevUnfinishedTurret }
     .desc = Самодельная противопехотная турель. Ей всё ещё нужно больше доработки, но держите глаза подальше от её ствола.

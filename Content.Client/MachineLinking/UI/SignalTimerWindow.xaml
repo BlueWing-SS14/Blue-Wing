@@ -1,23 +1,39 @@
-<!--
-SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: MIT
--->
-
-<DefaultWindow xmlns="https://spacestation14.io"
-            Title="{Loc signal-timer-menu-title}">
-    <BoxContainer Orientation="Vertical" SeparationOverride="4" MinSize="200 100"> <!-- Goob: changed to MinSize instead of MinWidth -->
-        <BoxContainer Name="TextEdit" Orientation="Horizontal">
-            <Label Name="CurrentLabel" Text="{Loc signal-timer-menu-label}" />
-            <LineEdit Name="CurrentTextEdit" MinWidth="160" /> <!-- Goob: increased MinWidth -->
+<!-- BW: relaid as a small wall timer -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+    StyleClasses="DeviceCabinet"
+    Title="{Loc signal-timer-menu-title}" MinSize="300 0" Resizable="False">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
+                    <BoxContainer Orientation="Horizontal">
+                        <screen:ScreenKey Name="SetSign" Text="{Loc 'bw-device-timer-set'}" MouseFilter="Ignore" HorizontalExpand="True" />
+                        <Control MinWidth="6" />
+                        <screen:ScreenKey Name="CountSign" Text="{Loc 'bw-device-timer-count'}" MouseFilter="Ignore" HorizontalExpand="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalAlignment="Center">
+                        <Label Name="TimeLabel" StyleClasses="DeviceReadoutGreenBig" />
+                        <Label Name="UnitLabel" StyleClasses="DeviceMarking" VerticalAlignment="Bottom" />
+                    </BoxContainer>
+                    <!-- What is left of the delay -->
+                    <device:DeviceSegments Name="LeftBar" />
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Name="TextEdit" Orientation="Horizontal" SeparationOverride="8">
+                <Label Name="CurrentLabel" Text="{Loc signal-timer-menu-label}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                <LineEdit Name="CurrentTextEdit" MinWidth="160" />
+            </BoxContainer>
+            <BoxContainer Name="DelayEdit" Orientation="Horizontal" SeparationOverride="8">
+                <Label Name="CurrentDelay" Text="{Loc bw-device-timer-delay}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                <!-- Mono: Changed from integer MM:SS to float seconds -->
+                <!-- BW: written the same way as on the display -->
+                <screen:SecondsEntry Name="CurrentDelayEdit" MinWidth="160" />
+            </BoxContainer>
+            <Button Name="StartTimer" Text="{Loc signal-timer-menu-start}" StyleClasses="ButtonBig" />
         </BoxContainer>
-        <BoxContainer Name="DelayEdit" Orientation="Horizontal">
-            <Label Name="CurrentDelay" Text="{Loc signal-timer-menu-delay}" />
-            <!-- Mono: Changed from integer MM:SS to float seconds -->
-            <FloatSpinBox Name="CurrentDelayEdit" MinWidth="160" /> <!-- Goob: increased MinWidth -->
-            <Label Text="s" />
-        </BoxContainer>
-        <Button Name="StartTimer" Text="{Loc signal-timer-menu-start}" />
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

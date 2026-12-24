@@ -1,5 +1,5 @@
-ent-LootSpawnerIndustrialFluff = спавнер промышленные штуки
+ent-LootSpawnerIndustrialFluff = Спавнер промышленные штуки
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerIndustrial = спавнер промышленный лут
+ent-LootSpawnerIndustrial = Спавнер промышленный лут
     .desc = { ent-MarkerBase.desc }
     .suffix = Инструменты + Материалы

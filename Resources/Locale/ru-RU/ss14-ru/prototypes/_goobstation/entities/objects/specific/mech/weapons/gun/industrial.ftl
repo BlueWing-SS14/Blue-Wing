@@ -1,3 +1,3 @@
-ent-WeaponMechIndustrialKineticAccelerator = протокинетический пускатель
+ent-WeaponMechIndustrialKineticAccelerator = Протокинетический пускатель
     .desc = Стреляет кинетическими зарядами огромного урона на средней дальности.
     .suffix = Оружие меха, пушка, промышленное, кинетический ускоритель

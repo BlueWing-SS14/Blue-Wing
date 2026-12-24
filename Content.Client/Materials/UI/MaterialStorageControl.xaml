@@ -1,11 +1,19 @@
 <ScrollContainer xmlns="https://spacestation14.io"
               SizeFlagsStretchRatio="8"
+              HScrollEnabled="False"
               HorizontalExpand="True"
               VerticalExpand="True">
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
+        <!-- BW: heads of the columns -->
+        <BoxContainer Name="Head" Orientation="Horizontal" SeparationOverride="8" Margin="4 0" Visible="False">
+            <Label Text="{Loc 'bw-device-material-name'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+            <Label Text="{Loc 'bw-device-material-left'}" StyleClasses="DeviceMarking" />
+            <Label Name="EjectHead" Text="{Loc 'bw-device-material-eject'}" StyleClasses="DeviceMarking" Align="Center" />
+        </BoxContainer>
         <BoxContainer Name="MaterialList" Orientation="Vertical" VerticalExpand="True">
             <Label Name="NoMatsLabel" Text="{Loc 'lathe-menu-no-materials-message'}" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"/>
         </BoxContainer>
+        <Label Name="CompareLabel" Text="{Loc 'bw-device-silo-compare'}" StyleClasses="DeviceMarking" Margin="4 4 4 0" Visible="False" /> <!-- BW -->
         <Label Name="SiloLinkedLabel" Text="{Loc 'lathe-menu-silo-linked-message'}" StyleClasses="LabelSubText" Visible="False" HorizontalAlignment="Center"/>
     </BoxContainer>
 </ScrollContainer>

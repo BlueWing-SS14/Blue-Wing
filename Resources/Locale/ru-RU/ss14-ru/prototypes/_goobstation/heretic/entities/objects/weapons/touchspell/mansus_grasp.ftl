@@ -1,4 +1,4 @@
-ent-TouchSpellMansus = хватка Мансуса
+ent-TouchSpellMansus = Хватка Мансуса
     .desc = Сила Древних Богов, направленная через вашу хватку.
 ent-TouchSpellMansusAsh = { ent-TouchSpellMansus }
     .desc = { ent-TouchSpellMansus.desc }

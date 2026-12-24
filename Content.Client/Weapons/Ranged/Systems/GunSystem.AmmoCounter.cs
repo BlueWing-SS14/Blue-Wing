@@ -304,7 +304,7 @@ public sealed partial class GunSystem
                             }),
                             (_noMagazineLabel = new Label
                             {
-                                Text = "No Magazine!",
+                                Text = Robust.Shared.Localization.Loc.GetString("bw-window-no-magazine"), // BW
                                 StyleClasses = {StyleClass.ItemStatus}
                             })
                         }

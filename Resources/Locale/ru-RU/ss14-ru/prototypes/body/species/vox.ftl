@@ -1,4 +1,4 @@
-ent-AppearanceVox = внешность вокса
+ent-AppearanceVox = Внешность вокса
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobVox = Уристистист МакВокс
     .desc = { ent-AppearanceVox.desc }

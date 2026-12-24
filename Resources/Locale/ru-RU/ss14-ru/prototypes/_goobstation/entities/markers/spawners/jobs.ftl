@@ -1,4 +1,4 @@
-ent-SpawnPointNanotrasenRepresentative = представитель Нанотрейзен
+ent-SpawnPointNanotrasenRepresentative = Представитель Нанотрейзен
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }
 ent-SpawnPointRoboticist = Точка появления робототехника
@@ -7,6 +7,6 @@ ent-SpawnPointRoboticist = Точка появления робототехни�
 ent-SpawnPointRadioHost = Точка появления радиоведущего
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }
-ent-SpawnPointVirologist = вирусолог
+ent-SpawnPointVirologist = Вирусолог
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }

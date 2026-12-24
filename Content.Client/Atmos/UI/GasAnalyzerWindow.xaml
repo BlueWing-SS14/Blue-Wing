@@ -6,13 +6,19 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
+<!-- BW: a handheld with a screen -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+               StyleClasses="DeviceHandheld"
                MinSize="270 420"
-               SetSize="360 420" Title="{Loc 'gas-analyzer-window-name'}">
-    <BoxContainer Orientation="Vertical" Margin="5 5 5 5">
-        <BoxContainer Name="CTopBox" Orientation="Horizontal"/>
+               SetSize="380 470" Title="{Loc 'gas-analyzer-window-name'}">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandAtmos" Margin="0 0 0 8" />
+        <PanelContainer Name="CTopBox" StyleClasses="DeviceScreen" VerticalExpand="True" Margin="16 4 16 12" Visible="False">
+            <Label Text="{Loc 'bw-device-sample-none'}" StyleClasses="DeviceReadoutGreen" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </PanelContainer>
         <!-- Gas Mix Data, Populated by function -->
-        <TabContainer Name="CTabContainer" VerticalExpand="True" Margin="1 1 1 2">
+        <TabContainer Name="CTabContainer" VerticalExpand="True" Margin="12 0 12 8">
             <!-- Scanned device mix data -->
             <ScrollContainer VerticalExpand="True">
                 <BoxContainer HorizontalExpand="True" VerticalExpand="True" Orientation="Vertical">
@@ -50,5 +56,11 @@ SPDX-License-Identifier: MIT
                 </BoxContainer>
             </ScrollContainer>
         </TabContainer>
+        <!-- The model and the hole the air is drawn through -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="16 0 16 14">
+            <Label Text="{Loc 'bw-device-analyzer-model'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+            <Label Text="{Loc 'bw-device-analyzer-inlet'}" StyleClasses="DeviceMarking" />
+            <PanelContainer StyleClasses="DeviceGrille" MinSize="48 16" VerticalAlignment="Center" />
+        </BoxContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

@@ -1,6 +1,6 @@
 ent-BloodBoilProjectile = Концентрированная кровь
     .desc = Oh no.
-ent-BloodBoltProjectile = кровавый заряд
+ent-BloodBoltProjectile = Кровавый заряд
     .desc = { ent-BaseBullet.desc }
-ent-ProjectileGauntletEcho = эхо перчатки
+ent-ProjectileGauntletEcho = Эхо перчатки
     .desc = { ent-BaseBullet.desc }

@@ -7,120 +7,85 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
                xmlns:ui="clr-namespace:Content.Client.Power"
-               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+               xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                Title="{Loc 'power-monitoring-window-title'}"
-               Resizable="False"
-               SetSize="1120 750"
-               MinSize="1120 750">
-    <BoxContainer Orientation="Vertical">
-        <!-- Main display -->
-        <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
+               SetSize="1180 784"
+               MinSize="1000 560">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
             <!-- Nav map -->
-            <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                <ui:PowerMonitoringConsoleNavMapControl Name="NavMap" Margin="5 5" VerticalExpand="True" HorizontalExpand="True">
-
-                    <!-- System warning -->
-                    <PanelContainer Name="SystemWarningPanel"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Top"
-                                    HorizontalExpand="True"
-                                    Margin="0 48 0 0"
-                                    Visible="False">
-                        <RichTextLabel Name="SystemWarningLabel" Margin="12 8 12 8"/>
-                    </PanelContainer>
-
-
-                </ui:PowerMonitoringConsoleNavMapControl>
-
-                <!-- Nav map legend -->
-                <BoxContainer Orientation="Horizontal" Margin="0 10 0 10">
-                    <TextureRect Stretch="KeepAspectCentered"
-                                 TexturePath="/Textures/Interface/NavMap/beveled_circle.png"
-                                 Modulate="#800080"
-                                 SetSize="16 16"
-                                 Margin="20 0 5 0"/>
-                    <Label Text="{Loc 'power-monitoring-window-label-sources'}"/>
-                    <TextureRect Stretch="KeepAspectCentered"
-                                 TexturePath="/Textures/Interface/NavMap/beveled_hexagon.png"
-                                 SetSize="16 16"
-                                 Modulate="#ff4500"
-                                 Margin="20 0 5 0"/>
-                    <Label Text="{Loc 'power-monitoring-window-label-smes'}"/>
-                    <TextureRect Stretch="KeepAspectCentered"
-                                 TexturePath="/Textures/Interface/NavMap/beveled_square.png"
-                                 SetSize="16 16"
-                                 Modulate="#ffff00"
-                                 Margin="20 0 5 0"/>
-                    <Label Text="{Loc 'power-monitoring-window-label-substation'}"/>
-                    <TextureRect Stretch="KeepAspectCentered"
-                                 TexturePath="/Textures/Interface/NavMap/beveled_triangle.png"
-                                 SetSize="16 16"
-                                 Modulate="#32cd32"
-                                 Margin="20 0 5 0"/>
-                    <Label Text="{Loc 'power-monitoring-window-label-apc'}"/>
-                </BoxContainer>
-            </BoxContainer>
-
-            <!-- Power status -->
-            <BoxContainer Orientation="Vertical" VerticalExpand="True" SetWidth="440" Margin="0 0 10 10">
-
-                <!-- Station name -->
-                <controls:StripeBack>
-                    <PanelContainer>
-                        <RichTextLabel Name="StationName" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 5 0 3"/>
-                    </PanelContainer>
-                </controls:StripeBack>
-
-                <!-- Power overview -->
-                <GridContainer Columns="2">
-                    <Label StyleClasses="highlight" Text="{Loc 'power-monitoring-window-total-sources'}"/>
-                    <Label Name="TotalSources" Text="?" Margin="10 0 0 0"/>
-                    <Label StyleClasses="highlight" Text="{Loc 'power-monitoring-window-total-battery-usage'}"/>
-                    <Label Name="TotalBatteryUsage" Text="?" Margin="10 0 0 0"/>
-                    <Label StyleClasses="highlight" Text="{Loc 'power-monitoring-window-total-loads'}"/>
-                    <Label Name="TotalLoads" Text="?" Margin="10 0 0 0"/>
-                </GridContainer>
-
-                <!-- Loads / Sources (entries added by C# code) -->
-                <TabContainer Name="MasterTabContainer" VerticalExpand="True" HorizontalExpand="True" Margin="0 10 0 0">
-                    <ScrollContainer HorizontalExpand="True" Margin="8, 8, 8, 8">
-                        <BoxContainer Name="SourcesList" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="0 0 10 0"/>
-                    </ScrollContainer>
-                    <ScrollContainer HorizontalExpand="True" Margin="8, 8, 8, 8">
-                        <BoxContainer Name="SMESList" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="0 0 10 0"/>
-                    </ScrollContainer>
-                    <ScrollContainer HorizontalExpand="True" Margin="8, 8, 8, 8">
-                        <BoxContainer Name="SubstationList" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="0 0 10 0"/>
-                    </ScrollContainer>
-                    <ScrollContainer HorizontalExpand="True" Margin="8, 8, 8, 8">
-                        <BoxContainer Name="ApcList" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="0 0 10 0"/>
-                    </ScrollContainer>
-                </TabContainer>
-
-                <!-- Cable network toggles -->
-                <BoxContainer Orientation="Vertical" Margin="0 10 0 0">
-                    <Label Text="{Loc 'power-monitoring-window-show-cable-networks'}" Margin="0 0 0 5"/>
-                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                        <CheckBox Name="ShowHVCable" Text="{Loc 'power-monitoring-window-show-hv-cable'}" Pressed="True" Margin="0 0 0 0"/>
-                        <CheckBox Name="ShowMVCable" Text="{Loc 'power-monitoring-window-show-mv-cable'}" Pressed="True" Margin="10 0 0 0"/>
-                        <CheckBox Name="ShowLVCable" Text="{Loc 'power-monitoring-window-show-lv-cable'}" Pressed="True" Margin="10 0 0 0"/>
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-map'}" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <ui:PowerMonitoringConsoleNavMapControl Name="NavMap" VerticalExpand="True" HorizontalExpand="True">
+                        <!-- System warning -->
+                        <PanelContainer Name="SystemWarningPanel"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Top"
+                                        Margin="0 48 0 0"
+                                        StyleClasses="TerminalBlock"
+                                        Visible="False">
+                            <terminal:TerminalText Name="SystemWarningLabel" Margin="12 8" />
+                        </PanelContainer>
+                    </ui:PowerMonitoringConsoleNavMapControl>
+                    <!-- Nav map legend -->
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <TextureRect Stretch="KeepAspectCentered" SetSize="16 16" Modulate="#d080d8"
+                                     TexturePath="/Textures/Interface/NavMap/beveled_circle.png" />
+                        <Label Text="{Loc 'power-monitoring-window-label-sources'}" Margin="0 0 10 0" />
+                        <TextureRect Stretch="KeepAspectCentered" SetSize="16 16" Modulate="#ff4500"
+                                     TexturePath="/Textures/Interface/NavMap/beveled_hexagon.png" />
+                        <Label Text="{Loc 'power-monitoring-window-label-smes'}" Margin="0 0 10 0" />
+                        <TextureRect Stretch="KeepAspectCentered" SetSize="16 16" Modulate="#ffff00"
+                                     TexturePath="/Textures/Interface/NavMap/beveled_square.png" />
+                        <Label Text="{Loc 'power-monitoring-window-label-substation'}" Margin="0 0 10 0" />
+                        <TextureRect Stretch="KeepAspectCentered" SetSize="16 16" Modulate="#32cd32"
+                                     TexturePath="/Textures/Interface/NavMap/beveled_triangle.png" />
+                        <Label Text="{Loc 'power-monitoring-window-label-apc'}" Margin="0 0 10 0" />
                     </BoxContainer>
                 </BoxContainer>
-            </BoxContainer>
-        </BoxContainer>
+            </terminal:TerminalSection>
 
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'power-monitoring-window-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'power-monitoring-window-flavor-right'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
+            <BoxContainer Orientation="Vertical" SetWidth="460" SeparationOverride="8">
+                <terminal:TerminalText Name="StationName" HorizontalAlignment="Center" />
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-power-grid'}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <terminal:TerminalField Key="{Loc 'power-monitoring-window-total-sources'}">
+                            <Label Name="TotalSources" Text="?" StyleClasses="TerminalValue" />
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Key="{Loc 'power-monitoring-window-total-battery-usage'}">
+                            <Label Name="TotalBatteryUsage" Text="?" StyleClasses="TerminalValue" />
+                        </terminal:TerminalField>
+                        <terminal:TerminalField Key="{Loc 'power-monitoring-window-total-loads'}">
+                            <Label Name="TotalLoads" Text="?" StyleClasses="TerminalValue" />
+                        </terminal:TerminalField>
+                    </BoxContainer>
+                </terminal:TerminalSection>
+                <TabContainer Name="MasterTabContainer" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="SourcesList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="SMESList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="SubstationList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="ApcList" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                </TabContainer>
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-power-cables'}">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="18">
+                        <CheckBox Name="ShowHVCable" Text="{Loc 'power-monitoring-window-show-hv-cable'}" Pressed="True" />
+                        <CheckBox Name="ShowMVCable" Text="{Loc 'power-monitoring-window-show-mv-cable'}" Pressed="True" />
+                        <CheckBox Name="ShowLVCable" Text="{Loc 'power-monitoring-window-show-lv-cable'}" Pressed="True" />
+                    </BoxContainer>
+                </terminal:TerminalSection>
             </BoxContainer>
         </BoxContainer>
+        <terminal:TerminalFooter Left="{Loc 'power-monitoring-window-flavor-left'}" Right="{Loc 'power-monitoring-window-flavor-right'}" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

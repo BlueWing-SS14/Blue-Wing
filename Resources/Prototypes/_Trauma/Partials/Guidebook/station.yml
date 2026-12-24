@@ -2,6 +2,7 @@
 
 - type: guideEntry
   id: SS14
+  text: "/ServerInfo/_BW/Guidebook/SpaceStation14.xml" # Blue Wing - in Russian
   children:
   - !Remove SpaceLaw # moved under sec
   - CounterAttack

@@ -19,6 +19,9 @@ namespace Content.Client.Lobby.UI
         private bool _manuallyCollapsed;
         private bool _manuallyExpanded;
         private bool _fitCheckQueued;
+        private const float MinRightPanelWidth = 500f;
+        private float _rightPanelWidth = float.NaN;
+        private bool _widthUpdateQueued;
         // BW end
         public LobbyGui()
         {
@@ -47,7 +50,8 @@ namespace Content.Client.Lobby.UI
             };
             // BW end
 
-            CharacterSetupState.OnResized += QueueFitCheck; // BW start: the setup gets its real desired size only after it is laid out
+            CharacterSetupState.OnResized += QueueFitCheck; // BW: the setup gets its real desired size only after it is laid out
+            LeftSideTop.OnResized += QueueRightPanelWidthUpdate; // BW
         }
 
         public void SwitchState(LobbyGuiState state)
@@ -63,10 +67,12 @@ namespace Content.Client.Lobby.UI
                     _manuallyCollapsed = false;
                     _manuallyExpanded = false;
                     TogglePanel(true);
+                    QueueRightPanelWidthUpdate();
                     // BW end
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
+                    RightSide.SetWidth = _rightPanelWidth; // BW: the setup collapses the panel instead of shrinking it
                     _manuallyExpanded = false; // BW: re-evaluate the fit on every entry
 
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
@@ -87,6 +93,36 @@ namespace Content.Client.Lobby.UI
 
             if (CharacterSetupState.Visible)
                 UpdateRightPanelForSetup();
+            else
+                QueueRightPanelWidthUpdate();
+        }
+
+        /// <summary>
+        /// Sets the preferred width of the right panel. It gets narrower when the top left panel would end up under it.
+        /// </summary>
+        public void SetRightPanelWidth(float width)
+        {
+            _rightPanelWidth = width;
+            RightSide.SetWidth = width;
+            QueueRightPanelWidthUpdate();
+        }
+
+        private void QueueRightPanelWidthUpdate()
+        {
+            if (_widthUpdateQueued)
+                return;
+
+            _widthUpdateQueued = true;
+            UserInterfaceManager.DeferAction(() =>
+            {
+                _widthUpdateQueued = false;
+
+                if (!DefaultState.Visible || float.IsNaN(_rightPanelWidth) || Width <= 0 || LeftSideTop.DesiredSize.X <= 0)
+                    return;
+
+                var free = Width - LeftSideTop.DesiredSize.X - LayoutHorizontalOverhead;
+                RightSide.SetWidth = Math.Clamp(free, MathF.Min(MinRightPanelWidth, _rightPanelWidth), _rightPanelWidth);
+            });
         }
 
         private void QueueFitCheck()

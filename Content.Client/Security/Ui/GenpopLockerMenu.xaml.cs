@@ -1,4 +1,3 @@
-using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access.Components;
 using Content.Shared.CCVar;
@@ -23,10 +22,6 @@ public sealed partial class GenpopLockerMenu : FancyWindow
 
 
         Title = entMan.GetComponent<MetaDataComponent>(owner).EntityName;
-
-        NameLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-name"));
-        SentenceLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-sentence"));
-        CrimeLabel.SetMarkup(Loc.GetString("genpop-locker-ui-label-crime"));
 
         SentenceEdit.Text = "5";
         CrimeEdit.Text = Loc.GetString("genpop-prisoner-id-crime-default");

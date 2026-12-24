@@ -1,6 +1,6 @@
-ent-ChairBarber = парикмахерское кресло
+ent-ChairBarber = Парикмахерское кресло
     .desc = { ent-SeatBase.desc }
-ent-BarberSignPole = парикмахерский столб
+ent-BarberSignPole = Парикмахерский столб
     .desc = Гипнотизирует.
-ent-BarberSignThesnip = щёлк
+ent-BarberSignThesnip = Щёлк
     .desc = Надеемся, это не медицинская практика...

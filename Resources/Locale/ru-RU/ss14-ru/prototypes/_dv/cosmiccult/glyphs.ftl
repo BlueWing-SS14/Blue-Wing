@@ -1,4 +1,4 @@
-ent-CosmicGlyphBase = базовый глиф
+ent-CosmicGlyphBase = Базовый глиф
     .desc = Странный нездешний знак.
 ent-CosmicGlyphTruth = Глиф Истины
     .desc = { ent-CosmicGlyphBase.desc }

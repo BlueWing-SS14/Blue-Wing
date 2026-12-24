@@ -12,10 +12,6 @@ namespace Content.Client.Disposal.Unit
     [GenerateTypedNameReferences]
     public sealed partial class DisposalUnitWindow : FancyWindow
     {
-        // Values for managing the pressure bar
-        private TimeSpan _fullPressure;
-        private float _pressurePerSecond;
-
         public event Action<DisposalUnitUiButton>? OnTogglePower;
         public event Action<DisposalUnitUiButton>? OnEject;
         public event Action<DisposalUnitUiButton>? OnEngage;
@@ -25,51 +21,26 @@ namespace Content.Client.Disposal.Unit
         {
             RobustXamlLoader.Load(this);
 
-            Power.OnPressed += args => TogglePower(args.Button.Pressed);
-            Eject.OnPressed += _ => BeginEject();
-            Engage.OnPressed += _ => BeginEngage();
-            Routing.OnPressed += _ => ChangeRouting();
-        }
-
-        protected override void FrameUpdate(FrameEventArgs args)
-        {
-            base.FrameUpdate(args);
-            PressureBar.UpdatePressure(_fullPressure, _pressurePerSecond);
+            // BW start: the controls are on a panel shared with the mailing unit
+            Panel.Engage.Text = Loc.GetString("bw-device-disposal-flush");
+            Panel.Power.OnPressed += _ => OnTogglePower?.Invoke(DisposalUnitUiButton.Power);
+            Panel.Eject.OnPressed += _ => BeginEject();
+            Panel.Engage.OnPressed += _ => BeginEngage();
+            Panel.Routing.OnPressed += _ => ChangeRouting();
+            // BW end
         }
 
         public void Populate(bool powered, bool engaged, DisposalsPressureState disposalState, TimeSpan fullPressure, float pressurePerSecond)
         {
-            ToggleUnitStateText(powered);
-            UnitState.Text = Loc.GetString($"disposal-unit-state-{disposalState}");
-
-            _fullPressure = fullPressure;
-            _pressurePerSecond = pressurePerSecond;
-
-            Power.Pressed = powered;
-            Engage.Pressed = engaged;
+            Panel.Populate(powered, engaged, disposalState, fullPressure, pressurePerSecond); // BW
         }
 
         public void PopulateRouting(bool editable, bool accessible)
         {
-            Routing.Visible = editable;
+            Panel.Routing.Visible = editable;
 
-            Routing.Disabled = !accessible;
-            Routing.ToolTip = accessible ? null : Loc.GetString("generic-no-access");
-        }
-
-        /// <summary>
-        /// This trick is used to hide power being unpredicted so the UI feels responsive.
-        /// </summary>
-        private void ToggleUnitStateText(bool powered)
-        {
-            UnitState.Visible = powered;
-            UnitStateUnpowered.Visible = !powered;
-        }
-
-        private void TogglePower(bool powered)
-        {
-            ToggleUnitStateText(powered);
-            OnTogglePower?.Invoke(DisposalUnitUiButton.Power);
+            Panel.Routing.Disabled = !accessible;
+            Panel.Routing.ToolTip = accessible ? null : Loc.GetString("generic-no-access");
         }
 
         private void BeginEject()

@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Message;
 using Content.Client.Pinpointer.UI;
 using Content.Client.Stylesheets.Palette;
@@ -19,7 +20,7 @@ using System.Linq;
 namespace Content.Client.Atmos.Consoles;
 
 [GenerateTypedNameReferences]
-public sealed partial class AtmosAlertsComputerWindow : FancyWindow
+public sealed partial class AtmosAlertsComputerWindow : TerminalWindow // BW: was FancyWindow
 {
     private readonly IEntityManager _entManager;
     private readonly SpriteSystem _spriteSystem;
@@ -267,7 +268,7 @@ public sealed partial class AtmosAlertsComputerWindow : FancyWindow
         // If no alerts are active, display a message
         if (MasterTabContainer.CurrentTab == 0 && activeAlarmCount == 0)
         {
-            var label = new RichTextLabel()
+            var label = new TerminalText() // BW: was RichTextLabel
             {
                 HorizontalExpand = true,
                 VerticalExpand = true,

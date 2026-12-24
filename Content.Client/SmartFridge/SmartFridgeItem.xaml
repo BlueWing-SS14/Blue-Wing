@@ -1,22 +1,13 @@
-<BoxContainer xmlns="https://spacestation14.io"
-            Orientation="Horizontal"
-            HorizontalExpand="True"
-            SeparationOverride="4">
-    <SpriteView
-            Name="EntityView"
-            Margin="4 0 0 0"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            MinSize="32 32"
-            />
-    <Label Name="NameLabel"
-            SizeFlagsStretchRatio="3"
-            HorizontalExpand="True"
-            ClipText="True"/>
-    <TextureButton Name="RemoveButton"
-                   StyleClasses="CrossButtonRed"
-                   VerticalAlignment="Center"
-                   Margin="0 0 10 0"
-                   Scale="0.75 0.75"
-                   Visible="True" />
-</BoxContainer>
+<!-- BW: a place on the plan of the fridge -->
+<ContainerButton xmlns="https://spacestation14.io"
+                 StyleClasses="button DeviceShelfItem">
+    <Control>
+        <SpriteView Name="EntityView" SetSize="64 64" Scale="2 2" HorizontalAlignment="Center" VerticalAlignment="Top" />
+        <BoxContainer Orientation="Vertical" VerticalAlignment="Bottom" SetHeight="38" Margin="4 0" RectClipContent="True">
+            <Label Name="NameLabel" StyleClasses="DeviceReadoutGreen" Align="Center" ClipText="True" />
+            <Label Name="AmountLabel" StyleClasses="DeviceMarking" Align="Center" />
+        </BoxContainer>
+        <Button Name="RemoveButton" Text="{Loc 'bw-device-fridge-remove'}" StyleClasses="ButtonSmall negative"
+                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 34 0 0" Visible="False" />
+    </Control>
+</ContainerButton>

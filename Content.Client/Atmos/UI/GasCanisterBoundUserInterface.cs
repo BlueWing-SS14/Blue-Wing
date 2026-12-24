@@ -65,6 +65,7 @@ namespace Content.Client.Atmos.UI
             var canisterLabel = Identity.Name(Owner, EntMan);
             var tankLabel = component.GasTankSlot.Item != null ? Identity.Name(component.GasTankSlot.Item.Value, EntMan) : null;
 
+            _window.SetEntities(EntMan, Owner, component.GasTankSlot.Item); // BW
             _window.SetCanisterLabel(canisterLabel);
             _window.SetCanisterPressure(cast.CanisterPressure);
             _window.SetPortStatus(cast.PortStatus);

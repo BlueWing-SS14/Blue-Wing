@@ -1,2 +1,2 @@
-ent-FoodMealSerakaCap = шляпка сераки
+ent-FoodMealSerakaCap = Шляпка сераки
     .desc = Маленькие, глубоко ароматные грибы, изначально родом из Тизиры.

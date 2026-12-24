@@ -1,6 +1,6 @@
-ent-SpawnerRandomMobLavaland = спавнер тяжёлых мобов Лаваленда
+ent-SpawnerRandomMobLavaland = Спавнер тяжёлых мобов Лаваленда
     .desc = { ent-MarkerBase.desc }
     .suffix = Лаваленд
-ent-SpawnerRandomLightMobLavaland = спавнер лёгких мобов Лаваленда
+ent-SpawnerRandomLightMobLavaland = Спавнер лёгких мобов Лаваленда
     .desc = { ent-MarkerBase.desc }
     .suffix = Лаваленд

@@ -1,2 +1,2 @@
-ent-PortableScreenTimer = портативный таймер
+ent-PortableScreenTimer = Портативный таймер
     .desc = Крутой деревянный таймер для отсчёта времени.

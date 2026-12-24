@@ -1,4 +1,4 @@
-ent-GarlandsOff = гирлянды
+ent-GarlandsOff = Гирлянды
     .desc = Неработающие висюльки. Может, они включатся, когда что-то произойдёт?
     .suffix = Выключены
 ent-Garlands = { ent-GarlandsOff }

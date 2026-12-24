@@ -1,4 +1,4 @@
-ent-StationTeleporter = телепортатор
+ent-StationTeleporter = Телепортатор
     .desc = Вершина блюспейс технологий. Гигантский телепорт, позволяющий перемещаться на огромные расстояния в мгновение ока.
     .suffix = Неизвестные координаты, Без автоподключения
 ent-StationTeleporterNanotrasen = { ent-StationTeleporter }

@@ -12,6 +12,6 @@ ent-OrganGoliathInternal = { ent-OrganGoliath }
 ent-OrganGoliathTorso = { ent-OrganBaseTorso }
     .desc = { ent-OrganBaseTorso.desc }
     .suffix = { ent-OrganGoliathExternal.suffix }
-ent-OrganGoliathHeart = сердце голиафа
+ent-OrganGoliathHeart = Сердце голиафа
     .desc = { ent-OrganAnimalHeart.desc }
     .suffix = { ent-OrganAnimalHeart.suffix }

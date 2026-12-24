@@ -3,15 +3,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <Button xmlns="https://spacestation14.io"
-        MinHeight="30" >
+        xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
+        StyleClasses="DeviceRow"
+        MinHeight="30" > <!-- BW: a line of a list -->
     <BoxContainer Orientation="Horizontal" Margin="5 0">
         <TextureRect Name="EntryIcon"
                      VerticalAlignment="Center"
                      Stretch="KeepAspectCentered"
-                     MinSize="30 30"/>
+                     SetSize="30 30"/>
         <Label Name="NameableLabel"
                VerticalAlignment="Center"
                Margin="5 0 0 0"
+               HorizontalExpand="True"
+               ClipText="True"
                Text="Gps Entry"/>
+        <!-- BW: the same corners as on the map -->
+        <screen:TargetMark Name="Mark" Access="Public" Visible="False" Margin="4 0" />
     </BoxContainer>
 </Button>

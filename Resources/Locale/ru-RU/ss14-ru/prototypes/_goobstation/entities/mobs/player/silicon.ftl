@@ -1,4 +1,4 @@
-ent-HelpimovCircuitBoard = плата законов (Помогимов)
+ent-HelpimovCircuitBoard = Плата законов (Помогимов)
     .desc = Электронная плата с набором законов «Помогимов».
     .suffix = { ent-BaseSiliconLawboard.suffix }
 ent-PlayerBorgDerelictSyndicateAssaultBattery = { ent-BorgChassisDerelictSyndicateAssault }

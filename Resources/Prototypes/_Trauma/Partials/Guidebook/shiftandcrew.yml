@@ -2,5 +2,6 @@
 
 - type: guideEntry
   id: Jobs
+  text: "/ServerInfo/_BW/Guidebook/Jobs.xml" # Blue Wing - in Russian
   children:
   - Civilian

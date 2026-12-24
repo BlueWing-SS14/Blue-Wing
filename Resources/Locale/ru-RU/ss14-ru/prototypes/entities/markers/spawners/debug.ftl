@@ -1,3 +1,3 @@
-ent-SpawnMobHuman = спавнер Урист
+ent-SpawnMobHuman = Спавнер Урист
     .desc = { ent-MarkerBase.desc }
     .suffix = ОТЛАДКА

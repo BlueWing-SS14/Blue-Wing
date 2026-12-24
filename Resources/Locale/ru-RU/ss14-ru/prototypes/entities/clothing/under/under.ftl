@@ -1,2 +1,2 @@
-ent-ClothingUnderSocksBee = носки с пчёлами
+ent-ClothingUnderSocksBee = Носки с пчёлами
     .desc = Заставь их гудеть!

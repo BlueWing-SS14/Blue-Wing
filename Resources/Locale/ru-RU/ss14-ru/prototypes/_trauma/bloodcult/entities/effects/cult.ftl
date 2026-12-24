@@ -1,4 +1,4 @@
-ent-CultTileSpawnEffect = эффект культовой плитки
+ent-CultTileSpawnEffect = Эффект культовой плитки
     .desc = { "" }
 ent-CultTeleportInEffect = Телепорт внутрь
     .desc = { "" }

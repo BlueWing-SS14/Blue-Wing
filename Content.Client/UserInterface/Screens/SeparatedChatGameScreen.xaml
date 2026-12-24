@@ -26,10 +26,8 @@
             </BoxContainer>
             <alerts:AlertsUI Name="Alerts" Access="Protected" />
         </LayoutContainer>
-        <PanelContainer Name="SeparatedChatPanel" MinWidth="300">
-            <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BackgroundColor="#2B2C3B" />
-            </PanelContainer.PanelOverride>
+        <!-- BW: the side column is a device plate -->
+        <PanelContainer Name="SeparatedChatPanel" MinWidth="300" StyleClasses="DevicePlate">
 
             <!-- <Goob> - custom separated hud -->
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
@@ -37,7 +35,7 @@
                     <menuBar:GameTopMenuBar Name="TopBar" HorizontalExpand="True" Access="Public" />
                     <SplitContainer State="Auto" VerticalExpand="True" Orientation="Vertical">
                         <BoxContainer Name="UserActionsPlaceholder" VerticalExpand="False" HorizontalExpand="True" Orientation="Vertical" Access="Public"/>
-                        <chat:ChatBox StyleClasses="ChatOutput" VerticalExpand="True" HorizontalExpand="True" Name="Chat" Access="Protected" MinSize="0 0"/>
+                        <chat:ChatBox StyleClasses="ChatOutput" VerticalExpand="True" HorizontalExpand="True" Name="Chat" Access="Protected" MinSize="0 0" ShowChannels="True"/> <!-- BW: ShowChannels -->
                     </SplitContainer>
                 </BoxContainer>
             </BoxContainer>

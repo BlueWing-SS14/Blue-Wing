@@ -2,14 +2,23 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid, the reagents are on a screen -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        Title="{Loc 'plumbing-filter-window-title'}"
-        SetSize="280 350"
-        Margin="4 0">
-    <BoxContainer Orientation="Vertical">
-        <LineEdit Name="SearchBar" PlaceHolder="{Loc 'admin-add-reagent-window-search-placeholder'}" HorizontalExpand="True" Margin="0 4"/>
-        <ItemList Name="ReagentList" SelectMode="Single" VerticalExpand="True" Margin="0 4"/>
-        <Button Name="SelectButton" HorizontalExpand="True" Margin="0 4" Text="{Loc 'plumbing-filter-window-default'}"/>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceCabinet"
+    Title="{Loc 'plumbing-filter-window-title'}" SetSize="340 480">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen">
+            <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="4">
+                <Label Text="{Loc 'bw-device-plumbing-now'}" StyleClasses="DeviceMarking" />
+                <Label Name="CurrentLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                <Label Text="{Loc 'bw-device-plumbing-next'}" StyleClasses="DeviceMarking" />
+                <Label Name="SelectedLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+            </BoxContainer>
+        </PanelContainer>
+        <LineEdit Name="SearchBar" PlaceHolder="{Loc 'admin-add-reagent-window-search-placeholder'}" HorizontalExpand="True" />
+        <ItemList Name="ReagentList" SelectMode="Single" VerticalExpand="True" />
+        <Button Name="SelectButton" StyleClasses="positive" HorizontalExpand="True" />
     </BoxContainer>
 </controls:FancyWindow>

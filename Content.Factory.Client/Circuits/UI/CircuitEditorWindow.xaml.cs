@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Factory.Shared.Circuits;
 using Robust.Client.ResourceManagement;
@@ -9,7 +11,7 @@ using Robust.Shared.Timing;
 namespace Content.Factory.Client.Circuits.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class CircuitEditorWindow : FancyWindow
+public sealed partial class CircuitEditorWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IResourceCache _cache = default!;
@@ -32,8 +34,8 @@ public sealed partial class CircuitEditorWindow : FancyWindow
     private Vector2 MousePos => UserInterfaceManager.MousePositionScaled.Position;
 
     private static readonly ResPath TexturePath = new("/Textures/_Factory/Interface/circuits_grid.png");
-    private static readonly Color LinkingColor = new(0.9f, 0.4f, 0.4f, 0.9f);
-    private static readonly Color LinkedColor = new(0.9f, 0.9f, 0.4f, 0.9f);
+    private static readonly Color LinkingColor = TerminalPalette.Red; // BW
+    private static readonly Color LinkedColor = TerminalPalette.Amber; // BW
     private static readonly Vector2 Center = new(500f, 500f);
     // nfi why this makes it centered...
     private static readonly Vector2 ScrollBias = new(30f, 30f);
@@ -51,7 +53,8 @@ public sealed partial class CircuitEditorWindow : FancyWindow
         GatesPanel.PanelOverride = new StyleBoxTexture()
         {
             Texture = _cache.GetResource<TextureResource>(TexturePath).Texture,
-            Mode = StyleBoxTexture.StretchMode.Tile
+            Mode = StyleBoxTexture.StretchMode.Tile,
+            Modulate = TerminalPalette.Dim, // BW
         };
 
         ClearButton.OnPressed += _ =>
@@ -99,7 +102,7 @@ public sealed partial class CircuitEditorWindow : FancyWindow
         if (_data is { } data)
         {
             if (_timing.IsFirstTimePredicted) // don't spam update it when adding gates
-                GateCountLabel.Text = $"{data.Gates.Count} gates total";
+                GateCountLabel.Text = Loc.GetString("bw-terminal-circuit-count", ("count", data.Gates.Count)); // BW
             for (var i = 0; i < data.Gates.Count; i++)
             {
                 var index = i; // dogshit language :)
@@ -123,7 +126,7 @@ public sealed partial class CircuitEditorWindow : FancyWindow
         }
         else
         {
-            GateCountLabel.Text = "No circuit inserted!";
+            GateCountLabel.Text = Loc.GetString("bw-terminal-circuit-none"); // BW
             _linking = null;
         }
 

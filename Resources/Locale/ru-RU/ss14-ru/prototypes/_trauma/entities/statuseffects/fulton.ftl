@@ -1,2 +1,2 @@
-ent-BeingFultonedStatusEffect = прикреплён фултон
+ent-BeingFultonedStatusEffect = Прикреплён фултон
     .desc = { ent-StatusEffectSpeed.desc }

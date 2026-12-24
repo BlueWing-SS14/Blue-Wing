@@ -1,4 +1,4 @@
-ent-MagazinePistolCaselessRiflePoison = магазин пистолета (.25 безгильзовый, токсин)
+ent-MagazinePistolCaselessRiflePoison = Магазин пистолета (.25 безгильзовый, токсин)
     .desc = 10-зарядный магазин для пистолета «Кобра». Предназначен для ядовитых боеприпасов.
-ent-MagazinePistolCaselessRifleTranquilizer = магазин пистолета (.25 безгильзовый, транквилизатор)
+ent-MagazinePistolCaselessRifleTranquilizer = Магазин пистолета (.25 безгильзовый, транквилизатор)
     .desc = 10-зарядный магазин для пистолета «Кобра». Предназначен для транквилизаторных боеприпасов.

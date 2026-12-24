@@ -1,2 +1,2 @@
-ent-CosmicBorgChantry = пустая часовня
+ent-CosmicBorgChantry = Пустая часовня
     .desc = Её поверхность бурлит неистовым зловещим светом.

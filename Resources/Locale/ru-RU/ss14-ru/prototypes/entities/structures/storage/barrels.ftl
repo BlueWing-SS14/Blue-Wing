@@ -1,6 +1,6 @@
-ent-BaseBarrelChem = химическая бочка
+ent-BaseBarrelChem = Химическая бочка
     .desc = Маленькая металлическая бочка. Как по-тропически.
-ent-BaseBarrelChemRadioactive = радиоактивная бочка
+ent-BaseBarrelChemRadioactive = Радиоактивная бочка
     .desc = Похоже, она протекает. Не думаю, что вы захотите долго находиться возле неё.
 ent-BarrelChemEmpty = { ent-BaseBarrelChem }
     .desc = { ent-BaseBarrelChem.desc }

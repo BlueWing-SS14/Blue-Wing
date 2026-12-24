@@ -1,7 +1,7 @@
 ent-BaseDemon = демон
     .desc = Он явился из ада.
     .suffix = { ent-MobSpaceBasic.suffix }
-ent-DemonAcid = демоническая кислотная слюна
+ent-DemonAcid = Демоническая кислотная слюна
     .desc = { ent-BaseBullet.desc }
 ent-MinorDemonGuy = извращённый клоун
     .desc = Что бывает, когда клоун слишком много раз бросит пирог в священников. У действий есть последствия.

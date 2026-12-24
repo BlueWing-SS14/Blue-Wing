@@ -1,4 +1,4 @@
-ent-XenomorphEgg = яйцо ксеноморфа
+ent-XenomorphEgg = Яйцо ксеноморфа
     .desc = Большое пятнистое яйцо.
 ent-XenomorphEggGrown = { ent-XenomorphEgg }
     .desc = { ent-XenomorphEgg.desc }
