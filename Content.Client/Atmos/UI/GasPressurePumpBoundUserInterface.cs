@@ -24,6 +24,7 @@ public sealed class GasPressurePumpBoundUserInterface(EntityUid owner, Enum uiKe
 
         _window.ToggleStatusButtonPressed += OnToggleStatusButtonPressed;
         _window.PumpOutputPressureChanged += OnPumpOutputPressurePressed;
+        _window.SetSerial(Math.Abs(EntMan.GetNetEntity(Owner).Id)); // BW
         Update();
     }
 

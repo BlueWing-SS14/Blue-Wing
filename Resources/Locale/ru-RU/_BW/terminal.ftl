@@ -72,6 +72,13 @@ bw-terminal-gunnery-select = Выбор
 bw-terminal-research-tree = Дерево технологий
 bw-terminal-research-tech = Технология
 bw-terminal-research-servers = Серверы
+bw-terminal-research-server = Исследовательский сервер
+bw-terminal-research-no-server = Не подключён
+bw-terminal-research-researched = Изучено технологий
+bw-terminal-research-available = Доступно исследований
+bw-terminal-research-count = { $count } из { $total }
+bw-terminal-research-disciplines = Дисциплины
+bw-terminal-research-to-summary = К сводке
 
 bw-terminal-disk-points = Очки исследований
 bw-terminal-disk-total = На сервере

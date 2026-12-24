@@ -7,9 +7,19 @@
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
-            <PanelContainer StyleClasses="DevicePlate" VerticalAlignment="Top">
-                <device:DeviceBreaker Name="ToggleStatusButton" />
-            </PanelContainer>
+            <BoxContainer Orientation="Vertical">
+                <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
+                    <device:DeviceBreaker Name="ToggleStatusButton" />
+                </PanelContainer>
+                <Control VerticalExpand="True" />
+                <PanelContainer StyleClasses="DeviceMakerPlate">
+                    <BoxContainer Orientation="Vertical">
+                        <Label Text="{Loc 'bw-device-pump-model'}" StyleClasses="DeviceEngraving" Align="Center" />
+                        <Label Name="PlatePressure" StyleClasses="DeviceEngraving" Align="Center" />
+                        <Label Name="PlateSerial" StyleClasses="DeviceEngraving" Align="Center" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-output-pressure'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <device:DeviceDial Name="Dial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />

@@ -1,0 +1,20 @@
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<!-- BW: stands in the info section until a technology is chosen -->
+<Control xmlns="https://spacestation14.io"
+         xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
+         VerticalExpand="True"
+         HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="12">
+        <BoxContainer Orientation="Vertical">
+            <Label Name="ServerName" StyleClasses="TerminalBig" ClipText="True" />
+            <terminal:TerminalField Name="Researched" Key="{Loc 'bw-terminal-research-researched'}" />
+            <terminal:TerminalField Name="Available" Key="{Loc 'bw-terminal-research-available'}" />
+        </BoxContainer>
+        <terminal:TerminalSection Name="DisciplineSection" Title="{Loc 'bw-terminal-research-disciplines'}">
+            <BoxContainer Name="Disciplines" Orientation="Vertical" SeparationOverride="8" />
+        </terminal:TerminalSection>
+    </BoxContainer>
+</Control>

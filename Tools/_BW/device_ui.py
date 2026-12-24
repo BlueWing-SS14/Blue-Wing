@@ -39,6 +39,7 @@ KEY_RED = "#5E2623"
 CABINET, MACHINE, HANDHELD, SLATE, FOLDER, SHEET = "#474B50", "#414A52", "#505357", "#2A2D30", "#2A3138", "#858D90"
 SHELL_PLATE, SHELL_RIM = "#36393D", "#1A1C1F"
 DIAL, DIAL_EDGE = "#737B7C", "#525A5C"
+MAKER_PLATE = "#7F8583"
 BAKELITE, COPPER = "#111315", "#8A5F3C"
 
 
@@ -638,6 +639,25 @@ def tag(w=10, h=10):
     return img
 
 
+def maker_plate(size=24):
+    """A brushed metal plate with a rivet in every corner. The letters are drawn by the game."""
+    img = new(size, size, MAKER_PLATE)
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    for y in range(2, e - 1):
+        d.line((2, y, e - 2, y), fill=shade(MAKER_PLATE, (1.0, 1.04, 0.97, 1.02)[y % 4]))
+    d.rectangle((0, 0, e, e), outline=rgba(OUTLINE))
+    d.line((1, 1, e - 1, 1), fill=shade(MAKER_PLATE, 1.25))
+    d.line((1, 1, 1, e - 1), fill=shade(MAKER_PLATE, 1.15))
+    d.line((1, e - 1, e - 1, e - 1), fill=shade(MAKER_PLATE, 0.65))
+    d.line((e - 1, 2, e - 1, e - 1), fill=shade(MAKER_PLATE, 0.7))
+    for x in (3, e - 4):
+        for y in (3, e - 4):
+            d.rectangle((x, y, x + 1, y + 1), fill=shade(MAKER_PLATE, 0.45))
+            img.putpixel((x, y), shade(MAKER_PLATE, 1.3))
+    return img
+
+
 def shelf(w=32, h=10):
     """A wire shelf seen from slightly above: the bars and the front rail. Tiled across."""
     img = new(w, h)
@@ -1003,6 +1023,7 @@ def main():
     save(record_label(), "record_label.png")
     save(title_strip(), "title_strip.png")
     save(tag(), "tag.png")
+    save(maker_plate(), "maker_plate.png")
     save(shelf(), "shelf.png")
     save(glare(), "glare.png")
     save(cold_wall(), "cold_wall.png")

@@ -47,7 +47,9 @@ public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was
     /// <summary>
     /// Cached research points
     /// </summary>
-    public int Points = 0;
+    public int Points = -1; // BW: was 0, and with no points the top line stayed empty
+
+    private readonly ResearchSummaryPanel _summary = new(); // BW
 
     /// <summary>
     /// Is tech currently being dragged
@@ -77,10 +79,32 @@ public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was
         DragContainer.OnKeyBindDown += OnKeybindDown;
         DragContainer.OnKeyBindUp += OnKeybindUp;
         RecenterButton.OnPressed += _ => Recenter();
+        SummaryButton.OnPressed += _ => ShowSummary(); // BW
 
         UpdatePanels(List);
         Recenter();
+        ShowSummary(); // BW
     }
+
+    // BW start
+    /// <summary>Puts the state of the server in place of the chosen technology.</summary>
+    private void ShowSummary()
+    {
+        CurrentTech = null;
+        InfoSection.Title = Loc.GetString("bw-terminal-research-server");
+        SummaryButton.Visible = false;
+        InfoContainer.RemoveAllChildren();
+        InfoContainer.AddChild(_summary);
+    }
+
+    public void UpdateSummary(string? server)
+    {
+        var disciplines = _entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database)
+            ? database.SupportedDisciplines
+            : new();
+        _summary.Update(server, List, disciplines);
+    }
+    // BW end
 
     public void SetEntity(EntityUid entity)
         => Entity = entity;
@@ -230,6 +254,10 @@ public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was
             return;
 
         CurrentTech = proto.ID;
+        // BW start
+        InfoSection.Title = Loc.GetString("bw-terminal-research-tech");
+        SummaryButton.Visible = true;
+        // BW end
         var control = new FancyTechnologyInfoPanel(proto, _accessReader.IsAllowed(_player.LocalEntity.Value, Entity), availability, _sprite);
         control.BuyAction += args => OnTechnologyCardPressed?.Invoke(args.ID);
         InfoContainer.AddChild(control);

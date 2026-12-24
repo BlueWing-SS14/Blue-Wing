@@ -40,9 +40,16 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
         tag.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
         tag.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
 
+        var makerPlate = DeviceSheetlet.Box(sheet, "maker_plate.png", 12);
+        makerPlate.Mode = StyleBoxTexture.StretchMode.Tile;
+        makerPlate.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
+        makerPlate.SetContentMarginOverride(StyleBox.Margin.Vertical, 8);
+
         rules.AddRange([
             E<PanelContainer>().Class(DeviceClass.Chrome).Panel(chrome),
             E<PanelContainer>().Class(DeviceClass.Tag).Panel(tag),
+            E<PanelContainer>().Class(DeviceClass.MakerPlate).Panel(makerPlate),
+            E<Label>().Class(DeviceClass.Engraving).Font(sheet.MarkingFont(12)).FontColor(DevicePalettes.DialInk),
             E<RichTextLabel>().Class(DeviceClass.Tag).Font(sheet.BaseFont.GetFont(9)),
             E<PanelContainer>().Class(DeviceClass.Grille).Panel(Tiled(sheet, "grille.png")),
             E<PanelContainer>().Class(DeviceClass.RackRail).Panel(Tiled(sheet, "rack_rail.png")),

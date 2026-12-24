@@ -121,7 +121,7 @@ public sealed partial class ResearchSystem
         }
 
         _uiSystem.SetUiState(uid, ResearchConsoleUiKey.Key,
-            new ResearchConsoleBoundInterfaceState(points, techList));
+            new ResearchConsoleBoundInterfaceState(points, techList, server?.ServerName)); // BW: server name
         // R&D Console Rework End
     }
 

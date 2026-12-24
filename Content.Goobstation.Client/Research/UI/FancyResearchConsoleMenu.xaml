@@ -30,8 +30,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     </goob:ResearchesContainerPanel>
                 </PanelContainer>
             </terminal:TerminalSection>
-            <terminal:TerminalSection Title="{Loc 'bw-terminal-research-tech'}" SetWidth="420">
-                <BoxContainer Name="InfoContainer" Orientation="Vertical" />
+            <terminal:TerminalSection Name="InfoSection" SetWidth="420">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                    <BoxContainer Name="InfoContainer" Orientation="Vertical" VerticalExpand="True" />
+                    <Button Name="SummaryButton" Text="{Loc 'bw-terminal-research-to-summary'}" />
+                </BoxContainer>
             </terminal:TerminalSection>
         </BoxContainer>
     </BoxContainer>

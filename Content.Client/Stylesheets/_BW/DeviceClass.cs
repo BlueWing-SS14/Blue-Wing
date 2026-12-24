@@ -78,6 +78,12 @@ public static class DeviceClass
     /// <summary>A paper tag on the edge of a shelf.</summary>
     public const string Tag = "DeviceTag";
 
+    /// <summary>A small riveted metal plate with the model and the number of a machine.</summary>
+    public const string MakerPlate = "DeviceMakerPlate";
+
+    /// <summary>Letters stamped into a <see cref="MakerPlate"/>.</summary>
+    public const string Engraving = "DeviceEngraving";
+
     /// <summary>Holes over a loudspeaker.</summary>
     public const string Grille = "DeviceGrille";
 

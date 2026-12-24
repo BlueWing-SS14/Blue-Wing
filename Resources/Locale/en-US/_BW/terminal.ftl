@@ -72,6 +72,13 @@ bw-terminal-gunnery-select = Selection
 bw-terminal-research-tree = Technology tree
 bw-terminal-research-tech = Technology
 bw-terminal-research-servers = Servers
+bw-terminal-research-server = Research server
+bw-terminal-research-no-server = Not connected
+bw-terminal-research-researched = Technologies researched
+bw-terminal-research-available = Research available
+bw-terminal-research-count = { $count } of { $total }
+bw-terminal-research-disciplines = Disciplines
+bw-terminal-research-to-summary = To summary
 
 bw-terminal-disk-points = Research points
 bw-terminal-disk-total = On the server

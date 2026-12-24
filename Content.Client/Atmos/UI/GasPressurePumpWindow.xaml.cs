@@ -23,6 +23,7 @@ namespace Content.Client.Atmos.UI
                 Dial.MaxValue = value; // BW
 
                 PumpPressureOutputInput.MaxValue = value; // BW
+                PlatePressure.Text = Loc.GetString("bw-device-pump-max", ("pressure", (int) value)); // BW
             }
         }
 
@@ -47,6 +48,12 @@ namespace Content.Client.Atmos.UI
                 PumpPressureOutputInput.Value = _maxPressure;
                 SetOutputPressureButton.Disabled = false;
             };
+        }
+
+        // BW
+        public void SetSerial(int number)
+        {
+            PlateSerial.Text = Loc.GetString("bw-device-pump-serial", ("number", number.ToString("D6")));
         }
 
         public void SetOutputPressure(float pressure)
