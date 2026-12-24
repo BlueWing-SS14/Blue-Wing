@@ -174,7 +174,7 @@ public sealed partial class GeneratorWindow : FancyWindow
         // The output.
         if (_entityManager.TryGetComponent(_entity, out PowerSwitchableComponent? switchable))
         {
-            OutputSwitchButton.Position = switchable.ActiveIndex;
+            OutputSwitchButton.Selected = switchable.ActiveIndex;
             OutputSwitchButton.Pinned = OutputSwitchButton.Disabled = state.On;
         }
 
