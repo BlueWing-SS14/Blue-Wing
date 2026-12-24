@@ -61,7 +61,7 @@ public sealed partial class PhoneMenu : FancyWindow
 
             // BW start: a page with headings, empty ones are left out
             var container = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, Visible = false };
-            container.AddChild(new Label { Text = Loc.GetString(prototype.Text), StyleClasses = { DeviceClass.InkHeading }, Margin = new Thickness(0, 6, 0, 2) });
+            container.AddChild(new Label { Text = Loc.GetString(prototype.Text), StyleClasses = { DeviceClass.InkHeading }, SetHeight = PhonePad.Line });
             PhoneBookContainer.AddChild(container);
             // BW end
             _categoryContainers[prototype.ID] = container;
@@ -95,6 +95,8 @@ public sealed partial class PhoneMenu : FancyWindow
         var btn = new Button
         {
             StyleClasses = { DeviceClass.PaperRow },
+            SetHeight = PhonePad.Line,
+            ToolTip = name,
             Children =
             {
                 new BoxContainer
@@ -102,7 +104,7 @@ public sealed partial class PhoneMenu : FancyWindow
                     Children =
                     {
                         new Label { Text = name, ClipText = true, HorizontalExpand = true, StyleClasses = { DeviceClass.Ink } },
-                        new Label { Text = phonenumber.ToString(), StyleClasses = { DeviceClass.Ink } },
+                        new Label { Text = phonenumber.ToString(), StyleClasses = { DeviceClass.Ink }, SetWidth = PhonePad.Numbers },
                     },
                 },
             },

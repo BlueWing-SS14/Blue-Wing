@@ -5,12 +5,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <!-- BW: relaid as a chute with a rack of address cards -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:device="clr-namespace:Content.Client._BW.Device"
                       xmlns:disposal="clr-namespace:Content.Client._BW.Disposal"
                       StyleClasses="DeviceCabinet"
                       Resizable="False">
-    <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14" MinHeight="250">
         <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="270">
             <Label Text="{Loc 'bw-device-mailing-target'}" StyleClasses="DeviceMarking" />
+            <!-- Where it goes now, whatever part of the rack is seen -->
+            <device:DeviceLabelHolder Name="Chosen" SetSize="270 46" />
             <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True">
                 <ScrollContainer HScrollEnabled="False">
                     <BoxContainer Name="Targets" Access="Public" Orientation="Vertical" HorizontalExpand="True" />

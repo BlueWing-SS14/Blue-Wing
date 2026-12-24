@@ -61,19 +61,22 @@ public sealed partial class FlushHandle : BaseButton
         pen.Rect(1, 1, 56, 72, DevicePalettes.Well);
         pen.Rect(0, 73, 58, 1, DevicePalettes.SteelDark);
 
-        // Which way it goes.
-        for (var i = 0; i < 3; i++)
-        {
-            for (var x = 0; x < 5; x++)
-            {
-                pen.Rect(24 + x, 26 + i * 8 + x, 2, 2, DevicePalettes.SteelDark);
-                pen.Rect(32 - x, 26 + i * 8 + x, 2, 2, DevicePalettes.SteelDark);
-            }
-        }
-
         var bar = MathF.Round(Top + _shown * Way);
         Rod(12);
         Rod(41);
+
+        // Which way it goes, painted on the back between the rods, and the two ends of the way.
+        for (var i = 0; i < 9; i++)
+        {
+            pen.Rect(20 + i, 30 + i, 3, 5, DevicePalettes.SteelDark);
+            pen.Rect(35 - i, 30 + i, 3, 5, DevicePalettes.SteelDark);
+        }
+
+        foreach (var y in new[] { Top + 6, Top + Way + 6 })
+        {
+            pen.Rect(2, y, 6, 1, DevicePalettes.TextDim);
+            pen.Rect(50, y, 6, 1, DevicePalettes.TextDim);
+        }
 
         var hovered = IsHovered && !Disabled;
         pen.Part(4, bar, 50, 13, hovered ? DevicePalettes.HandleRedLight : DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
@@ -91,9 +94,13 @@ public sealed partial class FlushHandle : BaseButton
 
         void Rod(float x)
         {
-            pen.Rect(x, 1, 5, 57, DevicePalettes.Bakelite);
-            pen.Rect(x + 1, 1, 3, bar, DevicePalettes.Steel);
-            pen.Rect(x + 1, 1, 1, bar, DevicePalettes.Paper);
+            // Down to the stop. Where the bar slides the steel is bright, below that it has gone dull.
+            pen.Rect(x, 1, 5, 55, DevicePalettes.Outline);
+            pen.Rect(x + 1, 1, 3, 54, DevicePalettes.SteelDark);
+            pen.Rect(x + 1, 1, 2, Top + Way, DevicePalettes.Steel);
+            pen.Rect(x + 1, 1, 1, Top + Way - 4, DevicePalettes.Paper);
+            pen.Rect(x + 2, Top + Way + 3, 1, 5, DevicePalettes.Steel);
+            pen.Part(x - 2, 54, 9, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
         }
     }
 }

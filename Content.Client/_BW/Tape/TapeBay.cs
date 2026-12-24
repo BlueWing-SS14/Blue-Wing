@@ -14,12 +14,13 @@ namespace Content.Client._BW.Tape;
 
 /// <summary>
 ///     The bay of a tape recorder behind a glass lid, with the cassette in it. The tape goes from the left reel to the
-///     right one, and the reels turn while the machine works.
+///     right one round two rollers and past the head, and the reels turn while the machine works.
 /// </summary>
 public sealed partial class TapeBay : Control
 {
     private const float Hub = 7;
     private const float Full = 19;
+    private const float Roller = 5;
 
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IResourceCache _cache = default!;
@@ -69,7 +70,8 @@ public sealed partial class TapeBay : Control
             // Spindles and the head wait for a cassette.
             Spindle(pen, 44, 44);
             Spindle(pen, 94, 44);
-            pen.Part(60, 72, 18, 8, DevicePalettes.Copper, DevicePalettes.CopperLight);
+            pen.Part(60, 74, 18, 8, DevicePalettes.Copper, DevicePalettes.CopperLight);
+            pen.Part(66, 72, 6, 4, DevicePalettes.Steel, DevicePalettes.Paper);
             pen.Part(36, 74, 8, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
             pen.Part(94, 74, 8, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
             return;
@@ -94,10 +96,51 @@ public sealed partial class TapeBay : Control
         Reel(pen, 44, 45, 1 - right);
         Reel(pen, 94, 45, right);
 
-        pen.Rect(44, 68, 50, 11, DevicePalettes.Outline);
-        pen.Rect(45, 69, 48, 10, DevicePalettes.Key.PressedElement);
-        pen.Rect(52, 72, 3, 3, DevicePalettes.Outline);
-        pen.Rect(83, 72, 3, 3, DevicePalettes.Outline);
+        // The open side of the cassette: the tape comes down, goes round the rollers and past the head.
+        pen.Rect(18, 66, 102, 13, DevicePalettes.Outline);
+        pen.Rect(19, 66, 100, 13, DevicePalettes.Bakelite);
+        pen.Part(60, 76, 18, 6, DevicePalettes.Copper, DevicePalettes.CopperLight);
+        pen.Part(66, 74, 6, 4, DevicePalettes.Steel, DevicePalettes.Paper);
+
+        var left = new Vector2(24, 70);
+        var end = new Vector2(114, 70);
+        pen.Line(Tangent(new Vector2(44, 45), Radius(1 - right), left, Roller, -1, out var down), down, 1, DevicePalettes.Copper);
+        pen.Line(Tangent(new Vector2(94, 45), Radius(right), end, Roller, 1, out var up), up, 1, DevicePalettes.Copper);
+        pen.Rect(left.X, left.Y + Roller - 1, end.X - left.X, 1, DevicePalettes.Copper);
+        Guide(pen, left);
+        Guide(pen, end);
+    }
+
+    /// <summary>
+    ///     The straight part of the tape between a reel and a roller, on the outer side of both. It moves as the reel
+    ///     gets thinner.
+    /// </summary>
+    private static Vector2 Tangent(Vector2 reel, float radius, Vector2 roller, float rollerRadius, int side, out Vector2 end)
+    {
+        var way = roller - reel;
+        var distance = way.Length();
+        way /= distance;
+        var along = (radius - rollerRadius) / distance;
+        var across = MathF.Sqrt(Math.Max(0, 1 - along * along));
+        var normal = way * along + new Vector2(-way.Y, way.X) * across;
+        if (MathF.Sign(normal.X) != side)
+            normal = way * along - new Vector2(-way.Y, way.X) * across;
+
+        end = roller + normal * rollerRadius;
+        return reel + normal * radius;
+    }
+
+    private static void Guide(DevicePen pen, Vector2 at)
+    {
+        pen.Disc(at.X, at.Y, Roller - 1, DevicePalettes.Steel);
+        pen.Disc(at.X, at.Y, Roller - 2, DevicePalettes.SteelDark);
+        pen.Rect(at.X, at.Y, 1, 1, DevicePalettes.Paper);
+    }
+
+    /// <summary>The same length of tape takes less room on the outside of a reel.</summary>
+    private static float Radius(float share)
+    {
+        return Math.Min(18, MathF.Round(MathF.Sqrt(MathHelper.Lerp(Hub * Hub, Full * Full, share))));
     }
 
     private string Shorten(DrawingHandleScreen handle, string text)
@@ -116,13 +159,12 @@ public sealed partial class TapeBay : Control
 
     private void Reel(DevicePen pen, float x, float y, float share)
     {
-        // The same length of tape takes less room on the outside of a reel.
-        var radius = MathF.Round(MathF.Sqrt(MathHelper.Lerp(Hub * Hub, Full * Full, share)));
+        var radius = Radius(share);
         if (radius > Hub)
         {
-            pen.Disc(x, y, Math.Min(radius, 18), DevicePalettes.CopperDark);
-            pen.Disc(x, y, Math.Min(radius, 18) - 2, DevicePalettes.Outline);
-            pen.Disc(x, y, Math.Min(radius, 18) - 3, DevicePalettes.CopperDark);
+            pen.Disc(x, y, radius, DevicePalettes.CopperDark);
+            pen.Disc(x, y, radius - 2, DevicePalettes.Outline);
+            pen.Disc(x, y, radius - 3, DevicePalettes.CopperDark);
         }
 
         pen.Disc(x, y, Hub, DevicePalettes.Steel);

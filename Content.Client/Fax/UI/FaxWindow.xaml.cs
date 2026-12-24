@@ -42,6 +42,7 @@ public sealed partial class FaxWindow : FancyWindow
         Feed.OnPressed += _ => PaperSlotPressed?.Invoke();
         FileButton.OnPressed += _ => FileButtonPressed?.Invoke();
         RefreshButton.OnPressed += _ => RefreshButtonPressed?.Invoke();
+        AskButton.OnPressed += _ => RefreshButtonPressed?.Invoke();
         CopyButton.OnPressed += _ =>
         {
             Feed.Feed();
@@ -71,7 +72,8 @@ public sealed partial class FaxWindow : FancyWindow
         FromLabel.Text = state.DeviceName;
 
         UpdatePeers(state.AvailablePeers);
-        NoPeersLabel.Visible = state.AvailablePeers.Count == 0;
+        EmptyBook.Visible = state.AvailablePeers.Count == 0;
+        RefreshButton.Visible = !EmptyBook.Visible;
         BookLabel.Text = Loc.GetString("bw-device-fax-book", ("count", state.AvailablePeers.Count));
 
         // always must be selected destination
@@ -106,7 +108,7 @@ public sealed partial class FaxWindow : FancyWindow
         PaperStatusLabel.Text = state.IsPaperInserted
             ? GetPaperName?.Invoke() ?? Loc.GetString("fax-machine-ui-paper-inserted")
             : Loc.GetString("bw-device-fax-no-original");
-        PaperStatusLabel.FontColorOverride = state.IsPaperInserted ? null : DevicePalettes.Rust;
+        PaperStatusLabel.FontColorOverride = state.IsPaperInserted ? null : DevicePalettes.PhosphorSoft;
 
         RouteLabel.Text = Loc.GetString(copy ? "bw-device-fax-to-tray" : "bw-device-fax-to");
         ToLabel.Text = copy
@@ -116,7 +118,6 @@ public sealed partial class FaxWindow : FancyWindow
         // What is in the way of sending, in the order it is put right.
         var want = !state.IsPaperInserted ? "sheet" : !copy && target == null ? "target" : Route.Waiting ? "wait" : "ready";
         WantLabel.Text = Loc.GetString($"bw-device-fax-want-{want}");
-        WantLabel.FontColorOverride = want is "ready" or "wait" ? null : DevicePalettes.Rust;
     }
 
     /// <summary>

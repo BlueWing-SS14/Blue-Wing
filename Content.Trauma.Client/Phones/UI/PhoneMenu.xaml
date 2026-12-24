@@ -18,13 +18,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <Button Name="CallButton" Text="{Loc 'bw-device-phone-call'}" StyleClasses="positive" HorizontalExpand="True" />
             </BoxContainer>
         </BoxContainer>
-        <PanelContainer StyleClasses="DeviceSheet" MinWidth="290">
+        <phone:PhonePad MinWidth="300">
             <!-- phonebook is filled by code -->
-            <ScrollContainer HScrollEnabled="False">
-                <BoxContainer Orientation="Vertical" Name="PhoneBookContainer" Access="Public"/>
+            <ScrollContainer HScrollEnabled="False" Margin="0 24 0 0">
+                <BoxContainer Orientation="Vertical">
+                    <BoxContainer Orientation="Vertical" Name="PhoneBookContainer" Access="Public"/>
+                    <phone:PhonePadLines VerticalExpand="True" />
+                </BoxContainer>
             </ScrollContainer>
             <Label Name="EmptyBook" Text="{Loc 'bw-device-phone-empty'}" StyleClasses="DeviceInkDim"
                    HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </PanelContainer>
+        </phone:PhonePad>
     </BoxContainer>
 </controls:FancyWindow>
