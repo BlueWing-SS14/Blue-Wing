@@ -8,7 +8,7 @@
             VerticalAlignment="Center"
             MinSize="32 32"
             />
-        <Label Name="RecipeName" HorizontalExpand="True" ClipText="True" /> <!-- BW: ClipText -->
+        <Label Name="RecipeName" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" /> <!-- BW: ClipText -->
         <Button
             Name="MoveUp"
             VerticalAlignment="Center"

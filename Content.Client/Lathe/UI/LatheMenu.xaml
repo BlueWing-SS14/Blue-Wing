@@ -2,11 +2,12 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
     xmlns:ui="clr-namespace:Content.Client.Materials.UI"
     StyleClasses="DeviceMachine"
     Title="{Loc 'lathe-menu-title'}"
     MinSize="640 460"
-    SetSize="780 560">
+    SetSize="840 620">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandEngineering" />
         <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="12" Margin="14 12 14 14">
@@ -30,30 +31,35 @@
             <!-- What it is doing and what it is fed with -->
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                    <Label Text="{Loc 'lathe-menu-queue-title'}" StyleClasses="DeviceMarking" HorizontalExpand="True" ClipText="True" />
+                    <Label Name="ModelLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" ClipText="True" />
                     <!-- Trauma: ResetQueueList -->
                     <Button Name="ResetQueueList" Text="{Loc 'bw-device-lathe-reset'}" ToolTip="{Loc 'lathe-menu-queue-reset-title'}" Mode="Press" />
                     <Button Name="ServerListButton" Text="{Loc 'bw-device-lathe-servers'}" ToolTip="{Loc 'lathe-menu-server-list'}" Mode="Press" />
                 </BoxContainer>
-                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
-                        <Label Name="IdleLabel" Text="{Loc 'bw-device-lathe-idle'}" StyleClasses="DeviceReadoutGreen" />
-                        <BoxContainer Name="FabricatingContainer" Orientation="Horizontal" SeparationOverride="8" Visible="False">
-                            <BoxContainer Name="FabricatingDisplayContainer" MinSize="32 32" VerticalAlignment="Center" />
-                            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                                <Label Text="{Loc 'lathe-menu-fabricating-message'}" StyleClasses="DeviceReadoutGreen" />
-                                <Label Name="NameLabel" StyleClasses="DeviceReadout" ClipText="True" />
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True" SizeFlagsStretchRatio="1.3">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="2">
+                        <!-- One line tells the state -->
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <screen:ScreenKey Name="StateSign" MouseFilter="Ignore" />
+                            <Label Name="StateText" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                        </BoxContainer>
+                        <BoxContainer Name="FabricatingContainer" Orientation="Horizontal" SeparationOverride="10" Visible="False">
+                            <BoxContainer Name="FabricatingDisplayContainer" SetSize="64 64" VerticalAlignment="Center" />
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" SeparationOverride="4">
+                                <RichTextLabel Name="NameLabel" />
+                                <Label Name="BatchLabel" StyleClasses="DeviceMarking" />
+                                <device:DeviceSegments Name="BatchBar" />
                             </BoxContainer>
                             <Button Name="DeleteFabricating" Text="✖" VerticalAlignment="Center"
                                     ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}" StyleClasses="negative" />
                         </BoxContainer>
+                        <Label Name="QueueHead" StyleClasses="DeviceMarking" />
                         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                             <BoxContainer Name="QueueList" Orientation="Vertical" HorizontalExpand="True" RectClipContent="True" />
                         </ScrollContainer>
                     </BoxContainer>
                 </PanelContainer>
-                <Label Text="{Loc 'lathe-menu-materials-title'}" StyleClasses="DeviceMarking" />
-                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceScreen">
                     <BoxContainer Orientation="Vertical">
                         <ui:MaterialStorageControl Name="MaterialsList" />
                         <!-- <Trauma> -->
