@@ -14,8 +14,7 @@ public sealed partial class BorgModuleControl : PanelContainer
         RobustXamlLoader.Load(this);
 
         ModuleView.SetEntity(entity);
-        ModuleName.Text = entityManager.GetComponent<MetaDataComponent>(entity).EntityName;
-        RemoveButton.TexturePath = "/Textures/Interface/Nano/cross.svg.png";
+        ModuleName.SetMessage(entityManager.GetComponent<MetaDataComponent>(entity).EntityName); // BW
         RemoveButton.OnPressed += _ =>
         {
             RemoveButtonPressed?.Invoke();

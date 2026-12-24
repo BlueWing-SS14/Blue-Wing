@@ -18,15 +18,17 @@ public sealed class TransferAmountBoundUserInterface(EntityUid owner, Enum uiKey
         _window = this.CreateWindow<TransferAmountWindow>();
 
         if (EntMan.TryGetComponent<SolutionTransferComponent>(Owner, out var comp))
+        {
             _window.SetBounds(comp.MinimumTransferAmount.Int(), comp.MaximumTransferAmount.Int());
+            _window.AmountDrum.Value = comp.TransferAmount.Float(); // BW
+        } // BW
 
         _window.ApplyButton.OnPressed += _ =>
         {
-            if (int.TryParse(_window.AmountLineEdit.Text, out var i))
-            {
-                SendPredictedMessage(new TransferAmountSetValueMessage(FixedPoint2.New(i)));
-                _window.Close();
-            }
+            // BW start
+            SendPredictedMessage(new TransferAmountSetValueMessage(FixedPoint2.New((int) _window.AmountDrum.Value)));
+            _window.Close();
+            // BW end
         };
     }
 }

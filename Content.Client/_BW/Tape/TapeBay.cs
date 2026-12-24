@@ -33,7 +33,7 @@ public sealed partial class TapeBay : Control
     public string Title = string.Empty;
 
     /// <summary>How much of the tape is on the right reel, from 0 to 1.</summary>
-    public float Position;
+    public float Progress;
 
     /// <summary>Turns in a second, below zero when the tape goes back.</summary>
     public float Speed;
@@ -90,7 +90,7 @@ public sealed partial class TapeBay : Control
         // The window. The tape cannot be thicker than the space between the reels.
         pen.Rect(18, 25, 102, 40, DevicePalettes.Outline);
         pen.Rect(19, 26, 100, 38, DevicePalettes.Bakelite);
-        var right = Math.Clamp(Position, 0, 1);
+        var right = Math.Clamp(Progress, 0, 1);
         Reel(pen, 44, 45, 1 - right);
         Reel(pen, 94, 45, right);
 

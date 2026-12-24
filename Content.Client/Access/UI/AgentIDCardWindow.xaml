@@ -1,75 +1,63 @@
+<!-- BW: relaid as a card in a programmer -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                    Title="{Loc agent-id-ui-menu-title}"
-                    MinSize="765 398" Resizable="False">
-    <BoxContainer Orientation="Vertical" Margin="12" VerticalExpand="False">
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc agent-id-ui-menu-title}" MinSize="520 460" SetSize="660 520">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 12">
 
-        <!-- Upper area: ID status -->
-        <BoxContainer Margin="0 0 0 8" MinHeight="80">
-            <PanelContainer StyleClasses="PanelInsetDark">
-                <TextureRect Name="CurrentJobIcon" Margin="8 0" Stretch="KeepAspectCentered"
-                             VerticalAlignment="Center" HorizontalAlignment="Center" SetSize="64 64" />
-            </PanelContainer>
-            <BoxContainer Margin="12 0" Orientation="Vertical" Align="Center">
-                <Label Name="CurrentName" StyleClasses="LabelHeadingBigger" SetHeight="32" />
-                <Label Name="CurrentJob" StyleClasses="LabelSubHeading" Margin="16 4 0 0" />
-            </BoxContainer>
-        </BoxContainer>
-
-        <!-- Center area: Tabs -->
-        <PanelContainer StyleClasses="PanelInsetDark" MinHeight="230" VerticalExpand="True">
-            <BoxContainer Orientation="Vertical">
-                <TabContainer Name="AgentTabs" Margin="8 8 8 0" VerticalExpand="True" MinHeight="180">
-
-                    <!-- Settings tab -->
-                    <ScrollContainer Name="TabSettings">
-                        <BoxContainer Margin="8" Orientation="Vertical">
-                            <Label Margin="4 2" Text="{Loc 'agent-id-ui-input-name'}" />
-                            <LineEdit Name="NameLineEdit" SelectAllOnFocus="True" />
-                            <Label Margin="4 2" Text="{Loc 'agent-id-ui-input-job'}" />
-                            <LineEdit Name="JobLineEdit" SelectAllOnFocus="True" />
-					        <!-- <Trauma> -->
-					        <Label Name="CurrentNumber" Text="{Loc 'agent-id-card-current-number'}" />
-					        <LineEdit Name="NumberLineEdit" PlaceHolder="#0000" />
-					        <!-- </Trauma> -->
-                        </BoxContainer>
-                    </ScrollContainer>
-
-                    <!-- Job icon tab -->
-                    <BoxContainer Name="TabJobIcons" Margin="8">
-                        <BoxContainer>
-                            <GridContainer Name="JobGroupGrid" Columns="3" />
-                            <!-- Group buttons are generated in code -->
-                        </BoxContainer>
-                        <controls:Separator StyleClasses="LowDivider" VerticalExpand="True" Orientation="Vertical" MinHeight="2"/>
-                        <PanelContainer StyleClasses="PanelInsetDark" HorizontalExpand="True">
-                            <BoxContainer Margin="8">
-                                <GridContainer Name="IconGrid" Columns="4" />
-                                <!-- Job icon buttons are generated in code -->
-                            </BoxContainer>
-                        </PanelContainer>
-                    </BoxContainer>
-
-                    <!-- TODO chameleon clothing tab -->
-
-                </TabContainer>
-                <controls:StripeBack Margin="8 -6 8 4" HasBottomEdge="False"> <!-- The negative margin allows the control to be flush with the TabContainer -->
-                    <Label StyleClasses="LabelSubText" Margin="6 2" Text="{Loc 'agent-id-ui-os'}"
-                           VerticalAlignment="Center" />
-                    <Label StyleClasses="LabelSubText" Margin="6 2" Text="{Loc 'agent-id-ui-os-flavor'}"
-                           VerticalAlignment="Center" HorizontalAlignment="Right" />
-                </controls:StripeBack>
+        <!-- Upper area: the card as others see it -->
+        <PanelContainer StyleClasses="DeviceSheet">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="4">
+                <TextureRect Name="CurrentJobIcon" Stretch="KeepAspectCentered" VerticalAlignment="Center" SetSize="64 64" />
+                <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True" VerticalAlignment="Center">
+                    <Label Text="{Loc 'agent-id-ui-input-name'}" StyleClasses="DeviceInkDim" />
+                    <Label Name="CurrentName" StyleClasses="DeviceInk" ClipText="True" />
+                    <Label Text="{Loc 'agent-id-ui-input-job'}" StyleClasses="DeviceInkDim" />
+                    <Label Name="CurrentJob" StyleClasses="DeviceInk" ClipText="True" />
+                </BoxContainer>
             </BoxContainer>
         </PanelContainer>
 
-        <!-- Footer -->
-        <BoxContainer Margin="10 2 5 0" VerticalAlignment="Bottom">
-            <Label Text="{Loc 'agent-id-ui-footer-flavor-left'}" StyleClasses="WindowFooterText" />
-            <Label Text="{Loc 'agent-id-ui-footer-flavor-right'}" StyleClasses="WindowFooterText"
-                    HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-            <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                    VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19" />
+        <TabContainer Name="AgentTabs" VerticalExpand="True">
+            <!-- Settings tab -->
+            <ScrollContainer Name="TabSettings" HScrollEnabled="False">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="8">
+                    <Label Text="{Loc 'agent-id-ui-input-name'}" StyleClasses="DeviceMarking" />
+                    <LineEdit Name="NameLineEdit" SelectAllOnFocus="True" />
+                    <Label Text="{Loc 'agent-id-ui-input-job'}" StyleClasses="DeviceMarking" />
+                    <LineEdit Name="JobLineEdit" SelectAllOnFocus="True" />
+                    <!-- <Trauma> -->
+                    <Label Name="CurrentNumber" Text="{Loc 'agent-id-card-current-number'}" StyleClasses="DeviceMarking" />
+                    <LineEdit Name="NumberLineEdit" PlaceHolder="#0000" />
+                    <!-- </Trauma> -->
+                </BoxContainer>
+            </ScrollContainer>
+
+            <!-- Job icon tab -->
+            <BoxContainer Name="TabJobIcons" Orientation="Horizontal" SeparationOverride="8" Margin="8">
+                <!-- Group buttons are generated in code -->
+                <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" SizeFlagsStretchRatio="2">
+                    <GridContainer Name="JobGroupGrid" Columns="2" />
+                </ScrollContainer>
+                <!-- Job icon buttons are generated in code -->
+                <PanelContainer StyleClasses="DeviceWell" HorizontalExpand="True">
+                    <ScrollContainer HScrollEnabled="False">
+                        <GridContainer Name="IconGrid" Columns="4" Margin="4" />
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <!-- TODO chameleon clothing tab -->
+        </TabContainer>
+
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'agent-id-ui-os'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+            <Label Text="{Loc 'agent-id-ui-os-flavor'}" StyleClasses="DeviceMarking" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'agent-id-ui-footer-flavor-left'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+            <Label Text="{Loc 'agent-id-ui-footer-flavor-right'}" StyleClasses="DeviceMarking" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

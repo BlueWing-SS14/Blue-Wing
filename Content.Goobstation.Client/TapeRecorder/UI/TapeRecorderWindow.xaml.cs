@@ -80,7 +80,7 @@ public sealed partial class TapeRecorderWindow : FancyWindow
     {
         _time = Math.Clamp(time, 0, _maxTime);
         Counter.Value = MathF.Floor(_time);
-        Bay.Position = _maxTime > 0 ? _time / _maxTime : 0;
+        Bay.Progress = _maxTime > 0 ? _time / _maxTime : 0;
     }
     // BW end
 

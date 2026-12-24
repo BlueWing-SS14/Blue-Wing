@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <BoxContainer Orientation="Vertical" Align="Center">
         <BoxContainer Orientation="Horizontal" Align="Center" Margin="8">
             <Label Text="{Loc 'bw-terminal-circuit-value'}" Margin="6"/>
-            <Button Name="ToggleButton" Text="true" ToggleMode="True" Pressed="True" MaxWidth="60"/>
+            <Button Name="ToggleButton" Text="{Loc 'bw-device-circuit-true'}" ToggleMode="True" Pressed="True" MinWidth="80"/>
         </BoxContainer>
         <Button Name="CreateButton" Text="{Loc 'bw-terminal-circuit-create'}" HorizontalAlignment="Center"/>
     </BoxContainer>

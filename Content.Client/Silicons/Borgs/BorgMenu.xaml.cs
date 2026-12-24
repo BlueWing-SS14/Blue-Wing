@@ -93,9 +93,11 @@ public sealed partial class BorgMenu : FancyWindow
         if (_powerCell.TryGetBatteryFromSlot(Entity, out var battery))
             chargeFraction = _battery.GetCharge(battery.Value.AsNullable()) / battery.Value.Comp.MaxCharge;
 
-        ChargeBar.Value = chargeFraction;
-        ChargeLabel.Text = Loc.GetString("borg-ui-charge-label",
-            ("charge", (int)MathF.Round(chargeFraction * 100)));
+        // BW start
+        ChargeBar.Level = chargeFraction;
+        ChargeLabel.Value = $"{(int) MathF.Round(chargeFraction * 100)}%";
+        ChargeLabel.ValueColor = chargeFraction < 0.2f ? DevicePalettes.Rust : DevicePalettes.Phosphor;
+        // BW end
     }
 
     public void UpdateBatteryButton()
@@ -111,14 +113,12 @@ public sealed partial class BorgMenu : FancyWindow
             BrainView.Visible = true;
             BrainView.SetEntity(brain);
             BrainButton.Disabled = false;
-            BrainButton.AddStyleClass(StyleClass.ButtonOpenLeft);
         }
         else
         {
             BrainButton.Text = Loc.GetString("borg-ui-no-brain");
             BrainButton.Disabled = true;
             BrainView.Visible = false;
-            BrainButton.RemoveStyleClass(StyleClass.ButtonOpenLeft);
         }
     }
 

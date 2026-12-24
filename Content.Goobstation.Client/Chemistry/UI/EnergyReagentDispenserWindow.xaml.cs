@@ -90,14 +90,11 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
             ? _batteryCharge * 100 / max
             : 0;
 
-        BatteryStatusLabel.Text = $"{_batteryCharge,3:F0}/{max,3:F0} ({batteryPercent,3:F0}%)";
-        BatteryStatusLabel.StyleClasses.Clear();
-        BatteryStatusLabel.StyleClasses.Add(batteryPercent switch
-        {
-            > 60 => "Good",
-            > 30 => "Caution",
-            _ => "Danger",
-        });
+        // BW start
+        BatteryBar.Level = batteryPercent / 100;
+        BatteryStatusLabel.Value = Loc.GetString("bw-device-dispenser-charge", ("charge", $"{_batteryCharge:F0}"), ("max", $"{max:F0}"));
+        BatteryStatusLabel.ValueColor = batteryPercent < 30 ? DevicePalettes.Rust : DevicePalettes.Phosphor;
+        // BW end
     }
 
     private void BeakerChanged()
@@ -227,7 +224,7 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
 
             var totalCost = card.EnergyCost * _selectedAmount;
             card.SetAmount(_selectedAmount);
-            card.SetDisabled(totalCost > _batteryCharge, "Insufficient energy");
+            card.SetDisabled(totalCost > _batteryCharge, Loc.GetString("bw-device-dispenser-no-energy"));
         }
     }
 }

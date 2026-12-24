@@ -4,7 +4,7 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
     <BoxContainer Orientation="Vertical">
         <BoxContainer>
-            <Label Text="{Loc 'spray-painter-selected-decals'}" />
+            <Label Text="{Loc 'spray-painter-selected-decals'}" StyleClasses="DeviceMarking" /> <!-- BW -->
             <Label Name="SelectedDecalName" StyleClasses="Italic" Margin="4 0" />
         </BoxContainer>
         <ScrollContainer VerticalExpand="True">
@@ -17,7 +17,7 @@
         <BoxContainer Orientation="Vertical">
             <ColorSelectorSliders Name="ColorSelector" IsAlphaVisible="True">
                 <BoxContainer HorizontalAlignment="Right" VerticalAlignment="Top" SetHeight="29">
-                    <Button Name="ColorPalette" Text="Palette" />
+                    <Button Name="ColorPalette" Text="{Loc 'bw-device-painter-palette'}" />
                     <Button Name="ColorPicker" ToggleMode="True">
                         <TextureRect TexturePath="/Textures/Interface/eyedropper.svg.png" Stretch="KeepAspectCentered" SetSize="16 16" />
                     </Button>

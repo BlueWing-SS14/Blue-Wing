@@ -5,26 +5,34 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
-            MinSize="650 290">
-    <BoxContainer Orientation="Vertical">
-        <GridContainer Columns="2">
-            <GridContainer Name="PrivilegedIdGrid" Columns="3" HorizontalExpand="True">
-                <Label Text="{Loc 'access-overrider-window-privileged-id'}" />
-                <Button Name="PrivilegedIdButton" Access="Public"/>
-                <Label Name="PrivilegedIdLabel" />
+<!-- BW: relaid as a handheld programmer -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceHandheld"
+    MinSize="480 360" SetSize="780 620">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen">
+            <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="6 4">
+                <Label Text="{Loc 'bw-device-access-target'}" StyleClasses="DeviceMarking" />
+                <Label Name="TargetNameLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                <RichTextLabel Name="MissingPrivilegesLabel" HorizontalExpand="True" />
+                <RichTextLabel Name="MissingPrivilegesText" HorizontalExpand="True" />
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer Name="PrivilegedIdGrid" StyleClasses="DevicePlate">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6">
+                <Label Text="{Loc 'access-overrider-window-privileged-id'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
+                <Label Name="PrivilegedIdLabel" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center" />
+                <Button Name="PrivilegedIdButton" Access="Public" MinWidth="120" />
+            </BoxContainer>
+        </PanelContainer>
+        <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+            <GridContainer Name="AccessLevelGrid" Columns="3" HorizontalAlignment="Center">
+
+                <!-- Access level buttons are added here by the C# code -->
+
             </GridContainer>
-        </GridContainer>
-        <Label Name="TargetNameLabel" />
-        <Control MinSize="0 8"/>
-        <GridContainer Name="AccessLevelGrid" Columns="5" HorizontalAlignment="Center">
-
-            <!-- Access level buttons are added here by the C# code -->
-
-        </GridContainer>
-        <Control MinSize="0 8"/>
-        <Label Name="MissingPrivilegesLabel" />
-        <Control MinSize="0 4"/>
-        <Label Name="MissingPrivilegesText" />
+        </ScrollContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>
