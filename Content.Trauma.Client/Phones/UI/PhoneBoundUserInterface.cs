@@ -17,32 +17,27 @@ public sealed partial class PhoneBoundUserInterface : BoundUserInterface
         base.Open();
 
         _menu = this.CreateWindow<PhoneMenu>();
+        // BW start
+        if (EntMan.TryGetComponent(Owner, out RotaryPhoneComponent? phone))
+            _menu.SetOwnNumber(phone.PhoneNumber);
+        // BW end
 
         _menu.OnKeypadButtonPressed += i =>
         {
-            var current = _menu.DialNumber.GetMessage();
-
-            if (current is not {})
-                return;
-
-            if (current.Length >= 5)
-                return;
-
-            _menu.DialNumber.SetMessage(current + i);
-
+            _menu.Number += i.ToString(); // BW: the window counts the digits
             SendPredictedMessage(new PhoneKeypadMessage(i));
         };
         _menu.OnEnterButtonPressed += () => SendPredictedMessage(new PhoneDialedMessage());
         _menu.OnClearButtonPressed += () =>
         {
             SendPredictedMessage(new PhoneKeypadClearMessage());
-            _menu.DialNumber.SetMessage(string.Empty);
+            _menu.Number = string.Empty; // BW
         };
 
         _menu.OnPhoneBookButtonPressed += i =>
         {
             SendPredictedMessage(new PhoneBookPressedMessage(i));
-            _menu.DialNumber.SetMessage(i.ToString());
+            _menu.Number = i.ToString(); // BW
         };
     }
 

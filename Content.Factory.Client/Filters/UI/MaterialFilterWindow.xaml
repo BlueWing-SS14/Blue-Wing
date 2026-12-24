@@ -2,15 +2,19 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        Title="{Loc 'bw-window-material-filter'}"
-        MinSize="280 350">
-    <BoxContainer Orientation="Vertical" Align="Center" Margin="10">
-    	<CheckButton Name="InvertButton" SetWidth="80"/>
-        <LineEdit Name="Search" PlaceHolder="{Loc 'bw-window-search'}" HorizontalExpand="True" Margin="10"/> <!-- BW -->
-    	<ScrollContainer VerticalExpand="True" HorizontalExpand="True">
-    		<BoxContainer Name="Materials"/> <!-- Populated in constructor -->
-    	</ScrollContainer>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'bw-window-material-filter'}" SetSize="340 460">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="14 12 14 14">
+        <Button Name="InvertButton" />
+        <LineEdit Name="Search" PlaceHolder="{Loc 'bw-window-search'}" HorizontalExpand="True" />
+        <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True">
+            <ScrollContainer HScrollEnabled="False">
+                <BoxContainer Name="Materials" Orientation="Vertical" HorizontalExpand="True" /> <!-- Populated in constructor -->
+            </ScrollContainer>
+        </PanelContainer>
     </BoxContainer>
 </controls:FancyWindow>

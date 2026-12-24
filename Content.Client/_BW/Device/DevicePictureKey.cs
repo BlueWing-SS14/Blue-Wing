@@ -1,25 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Numerics;
-using Content.Client._BW.Device;
 using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface.Controls;
 
-namespace Content.Client._BW.Radio;
+namespace Content.Client._BW.Device;
 
 /// <summary>
-///     A big latching key of an intercom with a picture on it. When it is down, it stands lower in its frame and a painted
+///     A big latching key with a picture on it, for intercoms and tape decks. When it is down, it stands lower in its frame and a painted
 ///     strip comes out above it.
 /// </summary>
-public sealed class IntercomKey : BaseButton
+public sealed class DevicePictureKey : BaseButton
 {
     public enum Sign : byte
     {
         Microphone,
         Speaker,
+        Stop,
+        Record,
+        Play,
+        Rewind,
     }
 
     private static readonly Dictionary<Sign, string[]> Pictures = new()
@@ -56,6 +59,62 @@ public sealed class IntercomKey : BaseButton
             ".....##...#...",
             "......#.......",
         ],
+        [Sign.Stop] =
+        [
+            "..............",
+            "..............",
+            "..............",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+        ],
+        [Sign.Record] =
+        [
+            "..............",
+            "..............",
+            "..............",
+            ".....####.....",
+            "....######....",
+            "...########...",
+            "...########...",
+            "...########...",
+            "...########...",
+            "....######....",
+            ".....####.....",
+        ],
+        [Sign.Play] =
+        [
+            "..............",
+            "..............",
+            "....##........",
+            "....####......",
+            "....######....",
+            "....########..",
+            "....#########.",
+            "....########..",
+            "....######....",
+            "....####......",
+            "....##........",
+        ],
+        [Sign.Rewind] =
+        [
+            "..............",
+            "..............",
+            "..............",
+            ".....#.....#..",
+            "...###...###..",
+            ".#####.#####..",
+            "############..",
+            ".#####.#####..",
+            "...###...###..",
+            ".....#.....#..",
+            "..............",
+        ],
     };
 
     private readonly Font _font;
@@ -64,9 +123,14 @@ public sealed class IntercomKey : BaseButton
     public string Text { get; set; } = string.Empty;
 
     /// <summary>The paint on the strip.</summary>
-    public Color Strip => Picture == Sign.Microphone ? DevicePalettes.Rust : DevicePalettes.Phosphor;
+    public Color Strip => Picture switch
+    {
+        Sign.Microphone or Sign.Record => DevicePalettes.Rust,
+        Sign.Speaker or Sign.Play => DevicePalettes.Phosphor,
+        _ => DevicePalettes.Paper,
+    };
 
-    public IntercomKey()
+    public DevicePictureKey()
     {
         _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
         ToggleMode = true;
@@ -93,6 +157,7 @@ public sealed class IntercomKey : BaseButton
 
         var paint = Disabled ? DevicePalettes.Key.DisabledElement : IsHovered ? DevicePalettes.Key.HoveredElement : DevicePalettes.Key.Element;
         var ink = Disabled ? DevicePalettes.TextFaint : DevicePalettes.Text;
+        var sign = !Disabled && Picture == Sign.Record ? DevicePalettes.Rust : ink;
         pen.Rect(2, top, width - 4, height - top - 2, paint);
         if (!down)
         {
@@ -107,7 +172,7 @@ public sealed class IntercomKey : BaseButton
             for (var x = 0; x < picture[y].Length; x++)
             {
                 if (picture[y][x] == '#')
-                    pen.Rect(left + x, top + 3 + y, 1, 1, ink);
+                    pen.Rect(left + x, top + 3 + y, 1, 1, sign);
             }
         }
 

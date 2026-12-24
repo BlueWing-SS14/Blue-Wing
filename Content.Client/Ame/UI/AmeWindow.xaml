@@ -1,71 +1,66 @@
 <!--
-SPDX-FileCopyrightText: 2021 Visne <39844191+Visne@users.noreply.github.com>
-SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-SPDX-FileCopyrightText: 2023 TemporalOroboros <TemporalOroboros@gmail.com>
-SPDX-FileCopyrightText: 2023 daerSeebaer <61566539+daerSeebaer@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
-            Title="{Loc 'ame-window-title'}"
-            MinSize="250 250">
-    <GridContainer Columns="2">
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-engine-status-label'}" />
-            <Label Text=" " />
-            <Label Name="InjectionStatus" Text="{Loc 'ame-window-engine-injection-status-not-injecting-label'}" />
+<!-- BW: relaid as the desk of an engine -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:power="clr-namespace:Content.Client._BW.Power"
+    StyleClasses="DeviceCabinet"
+    Title="{Loc 'ame-window-title'}"
+    MinSize="640 0" Resizable="False">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandEngineering" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
+            <!-- The fuel -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                <power:FuelJar Name="Jar" />
+                <Label Text="{Loc 'bw-device-ame-fuel'}" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceDrum Name="FuelAmount" Digits="4" HorizontalAlignment="Center" />
+                <Button Name="EjectButton" Text="{Loc 'ame-window-eject-button'}" Disabled="True" />
+            </BoxContainer>
+            <!-- The injector -->
+            <PanelContainer StyleClasses="DevicePlate">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="6">
+                    <Label Text="{Loc 'bw-device-ame-injection'}" StyleClasses="DeviceMarking" Align="Center" />
+                    <device:DeviceBreaker Name="ToggleInjection" Disabled="True" />
+                    <device:DeviceSign Name="InjectionStatus" Text="{Loc 'bw-device-ame-injecting'}" HorizontalAlignment="Center" />
+                    <Control VerticalExpand="True" />
+                    <Label Text="{Loc 'bw-device-ame-dose'}" StyleClasses="DeviceMarking" Align="Center" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
+                        <device:DeviceKey Name="DecreaseFuelButton" Text="-2" MinWidth="44" VerticalAlignment="Center" />
+                        <device:DeviceDrum Name="InjectionAmount" Digits="3" />
+                        <device:DeviceKey Name="IncreaseFuelButton" Text="+2" MinWidth="44" VerticalAlignment="Center" />
+                    </BoxContainer>
+                    <Control VerticalExpand="True" />
+                    <device:DeviceSign Name="PowerSign" Text="{Loc 'bw-device-ame-powered'}" />
+                    <device:DeviceSign Name="MasterSign" Text="{Loc 'bw-device-ame-master'}" />
+                </BoxContainer>
+            </PanelContainer>
+            <!-- What comes out -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+                <Label Text="{Loc 'bw-device-ame-output'}" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceDial Name="Dial" SetSize="244 136" Numbers="True" Unit="{Loc 'bw-device-unit-kilowatt'}" HorizontalAlignment="Center" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" HorizontalAlignment="Center">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                        <Label Text="{Loc 'bw-device-ame-now'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <device:DeviceDrum Name="CurrentPowerSupply" Digits="5" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                        <Label Text="{Loc 'bw-device-ame-target'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <device:DeviceDrum Name="TargetedPowerSupply" Digits="5" />
+                    </BoxContainer>
+                </BoxContainer>
+                <Control VerticalExpand="True" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" HorizontalAlignment="Center">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="3" VerticalAlignment="Center">
+                        <Label Text="{Loc 'bw-device-ame-cores'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <device:DeviceDrum Name="CoreCount" Digits="2" HorizontalAlignment="Center" />
+                    </BoxContainer>
+                    <device:MakerPlate Name="Plate" />
+                </BoxContainer>
+            </BoxContainer>
         </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Button Name="ToggleInjection"
-                    Text="{Loc 'ame-window-toggle-injection-button'}"
-                    StyleClasses="OpenBoth"
-                    Disabled="True" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-fuel-status-label'}" />
-            <Label Text=" " />
-            <Label Name="FuelAmount" Text="{Loc 'ame-window-fuel-not-inserted-text'}" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Button Name="EjectButton"
-                    Text="{Loc 'ame-window-eject-button'}"
-                    StyleClasses="OpenBoth"
-                    Disabled="True" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-injection-amount-label'}" />
-            <Label Text=" " />
-            <Label Name="InjectionAmount" Text="0" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Button Name="IncreaseFuelButton"
-                    Text="{Loc 'ame-window-increase-fuel-button'}"
-                    StyleClasses="OpenRight" />
-            <Button Name="DecreaseFuelButton"
-                    Text="{Loc 'ame-window-decrease-fuel-button'}"
-                    StyleClasses="OpenLeft" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-core-count-label'}" />
-            <Label Text=" " />
-            <Label Name="CoreCount" Text="0" />
-        </BoxContainer>
-        <BoxContainer></BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-power-currentsupply-label'}" />
-            <Label Text=" " />
-            <Label Name="CurrentPowerSupply" Text="0" />
-            <Label Text=" kW" />
-        </BoxContainer>
-        <BoxContainer></BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'ame-window-power-targetsupply-label'}" />
-            <Label Text=" " />
-            <Label Name="TargetedPowerSupply" Text="0" />
-            <Label Text=" kW" />
-        </BoxContainer>
-    </GridContainer>
-</DefaultWindow>
+    </BoxContainer>
+</controls:FancyWindow>

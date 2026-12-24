@@ -41,6 +41,11 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
         tag.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
         tag.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
 
+        var field = DeviceSheetlet.Box(sheet, "tag.png", 4);
+        field.Modulate = DevicePalettes.Paper;
+        field.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
+        field.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
+
         var makerPlate = DeviceSheetlet.Box(sheet, "maker_plate.png", 12);
         makerPlate.Mode = StyleBoxTexture.StretchMode.Tile;
         makerPlate.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
@@ -49,6 +54,13 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
         rules.AddRange([
             E<PanelContainer>().Class(DeviceClass.Chrome).Panel(chrome),
             E<PanelContainer>().Class(DeviceClass.Tag).Panel(tag),
+            E<LineEdit>().Class(DeviceClass.PaperField)
+                .Prop(LineEdit.StylePropertyStyleBox, field)
+                .Prop(LineEdit.StylePropertyCursorColor, DevicePalettes.InkRed)
+                .Prop(LineEdit.StylePropertySelectionColor, DevicePalettes.Steel)
+                .Prop("font-color", DevicePalettes.Ink),
+            E<LineEdit>().Class(DeviceClass.PaperField).Pseudo(LineEdit.StylePseudoClassPlaceholder).Prop("font-color", DevicePalettes.InkDim),
+            E<LineEdit>().Class(DeviceClass.PaperField).Class(LineEdit.StyleClassLineEditNotEditable).Prop("font-color", DevicePalettes.InkDim),
             E<PanelContainer>().Class(DeviceClass.MakerPlate).Panel(makerPlate),
             E<Label>().Class(DeviceClass.Engraving).Font(sheet.MarkingFont(12)).FontColor(DevicePalettes.DialInk),
             Key(DeviceClass.PullTab).Box(DeviceSheetlet.Key(sheet, "pull_tab.png", 18, 18, 6, 8, top: 2, bottom: 6, horizontal: 22)),
@@ -67,6 +79,10 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
             Key(DeviceClass.TitleStrip).PseudoPressed().Prop(Control.StylePropertyModulateSelf, new Color(0.92f, 0.93f, 0.94f)),
             Key(DeviceClass.TitleStrip).PseudoDisabled().Prop(Control.StylePropertyModulateSelf, new Color(0.4f, 0.41f, 0.42f)),
             E<PanelContainer>().Class(DeviceClass.TitleStrip).Panel(strip).Prop(Control.StylePropertyModulateSelf, new Color(0.8f, 0.81f, 0.82f)),
+
+            Key(DeviceClass.PaperRow).Box(PaperRow(0)),
+            Key(DeviceClass.PaperRow).PseudoHovered().Box(PaperRow(0.18f)),
+            Key(DeviceClass.PaperRow).PseudoPressed().Box(PaperRow(0.3f)),
 
             Key(DeviceClass.ShelfItem).Box(new StyleBoxFlat(Color.Transparent)),
             Key(DeviceClass.ShelfItem).PseudoHovered().Box(new StyleBoxFlat(DevicePalettes.Phosphor.WithAlpha(0.12f))),
@@ -97,5 +113,13 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
         var box = DeviceSheetlet.Box(sheet, texture, 0);
         box.Mode = StyleBoxTexture.StretchMode.Tile;
         return box;
+    }
+
+    private static StyleBoxFlat PaperRow(float shade)
+    {
+        var row = new StyleBoxFlat(DevicePalettes.Ink.WithAlpha(shade)) { BorderColor = DevicePalettes.InkDim.WithAlpha(0.35f), BorderThickness = new Thickness(0, 0, 0, 1) };
+        row.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
+        row.SetContentMarginOverride(StyleBox.Margin.Vertical, 3);
+        return row;
     }
 }

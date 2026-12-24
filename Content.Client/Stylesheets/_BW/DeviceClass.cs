@@ -81,6 +81,9 @@ public static class DeviceClass
     /// <summary>A paper tag on the edge of a shelf.</summary>
     public const string Tag = "DeviceTag";
 
+    /// <summary>A text field that is a strip of paper in a frame.</summary>
+    public const string PaperField = "DevicePaperField";
+
     /// <summary>A small riveted metal plate with the model and the number of a machine.</summary>
     public const string MakerPlate = "DeviceMakerPlate";
 
@@ -113,6 +116,9 @@ public static class DeviceClass
 
     /// <summary>A button that is a paper card.</summary>
     public const string Card = "DeviceCard";
+
+    /// <summary>A button that is a line of a list printed on a sheet.</summary>
+    public const string PaperRow = "DevicePaperRow";
 
     /// <summary>Printed text on a sheet.</summary>
     public const string Ink = "DeviceInk";

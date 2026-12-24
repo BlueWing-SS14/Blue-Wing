@@ -50,5 +50,6 @@ public sealed partial class CryostorageMenu : FancyWindow
         }
 
         EmptyLabel.Visible = data.Count == 0;
+        CountLabel.Text = Loc.GetString("bw-device-cryo-count", ("count", data.Count)); // BW
     }
 }

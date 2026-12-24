@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Device; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Goobstation.Shared.TapeRecorder;
 using Robust.Shared.Timing;
@@ -16,8 +17,11 @@ public sealed partial class TapeRecorderWindow : FancyWindow
     private bool _hasCasette;
     private TapeRecorderMode _mode = TapeRecorderMode.Stopped;
 
-    private RadioOptions<TapeRecorderMode> _options = default!;
-    private bool _updating;
+    // BW start: keys, a cassette and a counter instead of a slider
+    private readonly Dictionary<TapeRecorderMode, DevicePictureKey> _keys = new();
+    private float _time;
+    private float _maxTime;
+    // BW end
 
     public Action<TapeRecorderMode>? OnModeChanged;
     public Action? OnPrintTranscript;
@@ -27,26 +31,34 @@ public sealed partial class TapeRecorderWindow : FancyWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
-        _options = new RadioOptions<TapeRecorderMode>(RadioOptionsLayout.Horizontal);
-        Buttons.AddChild(_options);
-        _options.FirstButtonStyle = "OpenRight";
-        _options.LastButtonStyle = "OpenLeft";
-        _options.ButtonStyle = "OpenBoth";
+        // BW start
         foreach (var mode in Enum.GetValues<TapeRecorderMode>())
         {
             var name = mode.ToString().ToLower();
-            _options.AddItem(Loc.GetString($"tape-recorder-menu-{name}-button"), mode);
+            var key = new DevicePictureKey
+            {
+                Picture = mode switch
+                {
+                    TapeRecorderMode.Recording => DevicePictureKey.Sign.Record,
+                    TapeRecorderMode.Playing => DevicePictureKey.Sign.Play,
+                    TapeRecorderMode.Rewinding => DevicePictureKey.Sign.Rewind,
+                    _ => DevicePictureKey.Sign.Stop,
+                },
+                Text = Loc.GetString($"bw-device-tape-{name}"),
+                HorizontalExpand = true,
+                MinWidth = 104,
+            };
+            key.OnPressed += _ =>
+            {
+                Press(mode);
+                OnModeChanged?.Invoke(mode);
+            };
+            _keys[mode] = key;
+            Buttons.AddChild(key);
         }
 
-        _options.OnItemSelected += args =>
-        {
-            if (_updating) // don't tell server to change mode to the mode it told us
-                return;
-
-            args.Button.Select(args.Id);
-            var mode = args.Button.SelectedValue;
-            OnModeChanged?.Invoke(mode);
-        };
+        Press(_mode);
+        // BW end
 
         PrintButton.OnPressed += _ => OnPrintTranscript?.Invoke();
 
@@ -55,12 +67,22 @@ public sealed partial class TapeRecorderWindow : FancyWindow
         SetEnabled(TapeRecorderMode.Rewinding, false);
     }
 
-    private void SetSlider(float maxTime, float currentTime)
+    // BW start: only one key is down, the others jump out
+    private void Press(TapeRecorderMode mode)
     {
-        PlaybackSlider.Disabled = true;
-        PlaybackSlider.MaxValue = maxTime;
-        PlaybackSlider.Value = currentTime;
+        foreach (var (other, key) in _keys)
+        {
+            key.Pressed = other == mode;
+        }
     }
+
+    private void SetTime(float time)
+    {
+        _time = Math.Clamp(time, 0, _maxTime);
+        Counter.Value = MathF.Floor(_time);
+        Bay.Position = _maxTime > 0 ? _time / _maxTime : 0;
+    }
+    // BW end
 
     public void UpdatePrint(bool disabled)
     {
@@ -76,14 +98,15 @@ public sealed partial class TapeRecorderWindow : FancyWindow
         _mode = comp.Mode; // TODO: update UI on handling state instead of adding UpdateUI to everything
         _hasCasette = state.HasCasette;
 
-        _updating = true;
-
-        CassetteLabel.Text = _hasCasette
-            ? Loc.GetString("tape-recorder-menu-cassette-label", ("cassetteName", state.CassetteName))
-            : Loc.GetString("tape-recorder-menu-no-cassette-label");
-
-        // Select the currently used mode
-        _options.SelectByValue(_mode);
+        // BW start
+        Bay.Loaded = _hasCasette;
+        Bay.Title = state.CassetteName;
+        CassetteSign.State = _hasCasette ? DeviceLampState.Green : DeviceLampState.Off;
+        _maxTime = _hasCasette ? state.MaxTime : 0;
+        TapeLength.Text = Loc.GetString("bw-device-tape-length", ("time", (int) _maxTime));
+        SetTime(state.CurrentTime);
+        Press(_mode);
+        // BW end
 
         // When tape is ejected or a button can't be used, disable it
         // Server will change to paused once a tape is inactive
@@ -92,20 +115,18 @@ public sealed partial class TapeRecorderWindow : FancyWindow
         SetEnabled(TapeRecorderMode.Playing, tapeLeft);
         SetEnabled(TapeRecorderMode.Rewinding, state.CurrentTime > float.Epsilon);
 
-        if (state.HasCasette)
-            SetSlider(state.MaxTime, state.CurrentTime);
-
-        _updating = false;
     }
 
     private void SetEnabled(TapeRecorderMode mode, bool condition)
     {
-        _options.SetItemDisabled((int) mode, !(_hasCasette && condition));
+        _keys[mode].Disabled = !(_hasCasette && condition); // BW
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        Bay.Speed = 0; // BW
 
         if (!_entMan.HasComponent<ActiveTapeRecorderComponent>(Owner))
             return;
@@ -116,12 +137,18 @@ public sealed partial class TapeRecorderWindow : FancyWindow
         if (_mode != comp.Mode)
         {
             _mode = comp.Mode;
-            _options.SelectByValue(_mode);
+            Press(_mode); // BW
         }
 
         var speed = _mode == TapeRecorderMode.Rewinding
             ? -comp.RewindSpeed
             : 1f;
-        PlaybackSlider.Value += args.DeltaSeconds * speed;
+        // BW start
+        if (!_hasCasette || _mode == TapeRecorderMode.Stopped)
+            return;
+
+        Bay.Speed = speed * 0.5f;
+        SetTime(_time + args.DeltaSeconds * speed);
+        // BW end
     }
 }

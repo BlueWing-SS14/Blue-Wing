@@ -14,8 +14,8 @@
                 <radio:ChannelDrum Name="ChannelDrum" />
             </device:DeviceShutter>
             <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="0 4 0 0">
-                <radio:IntercomKey Name="MicButton" Picture="Microphone" Text="{Loc 'bw-device-intercom-microphone'}" />
-                <radio:IntercomKey Name="SpeakerButton" Picture="Speaker" Text="{Loc 'bw-device-intercom-speaker'}" />
+                <device:DevicePictureKey Name="MicButton" Picture="Microphone" Text="{Loc 'bw-device-intercom-microphone'}" />
+                <device:DevicePictureKey Name="SpeakerButton" Picture="Speaker" Text="{Loc 'bw-device-intercom-speaker'}" />
             </BoxContainer>
             <Control VerticalExpand="True" />
             <device:MakerPlate Name="Plate" HorizontalAlignment="Stretch" />

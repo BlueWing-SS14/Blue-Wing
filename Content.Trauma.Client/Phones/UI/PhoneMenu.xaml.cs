@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Client._BW.Phone; // BW
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Trauma.Shared.Phones;
 
@@ -21,48 +23,30 @@ public sealed partial class PhoneMenu : FancyWindow
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
-        FillKeypadGrid();
+        // BW start
+        Dial.OnDigit += digit =>
+        {
+            if (DialNumber.Number.Length < PhoneNumberWindow.Digits)
+                OnKeypadButtonPressed?.Invoke(digit);
+        };
+        ClearButton.OnPressed += _ => OnClearButtonPressed?.Invoke();
+        CallButton.OnPressed += _ => OnEnterButtonPressed?.Invoke();
+        // BW end
         FillCategories();
     }
 
-    private void FillKeypadGrid()
+    // BW start
+    public string Number
     {
-        // add 3 rows of keypad buttons (1-9)
-        for (var i = 1; i <= 9; i++)
-        {
-            AddKeypadButton(i);
-        }
-
-        // clear button
-        var clearBtn = new Button()
-        {
-            Text = "C"
-        };
-        clearBtn.OnPressed += _ => OnClearButtonPressed?.Invoke();
-        KeypadGrid.AddChild(clearBtn);
-
-        // zero button
-        AddKeypadButton(0);
-
-        // enter button
-        var enterBtn = new Button()
-        {
-            Text = "D"
-        };
-        enterBtn.OnPressed += _ => OnEnterButtonPressed?.Invoke();
-        KeypadGrid.AddChild(enterBtn);
+        get => DialNumber.Number;
+        set => DialNumber.Number = value;
     }
 
-    private void AddKeypadButton(int i)
+    public void SetOwnNumber(int? number)
     {
-        var btn = new Button()
-        {
-            Text = i.ToString()
-        };
-
-        btn.OnPressed += _ => OnKeypadButtonPressed?.Invoke(i);
-        KeypadGrid.AddChild(btn);
+        Dial.Card = number?.ToString() ?? "---";
     }
+    // BW end
 
     private void FillCategories()
     {
@@ -75,24 +59,28 @@ public sealed partial class PhoneMenu : FancyWindow
             if (prototype.HideInPhonebook)
                 continue;
 
-            var container = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
-            var body = new CollapsibleBody();
-            body.AddChild(container);
-
-            var collapsible = new Collapsible();
-            collapsible.AddChild(new CollapsibleHeading { Title = Loc.GetString(prototype.Text) });
-            collapsible.AddChild(body);
-
-            PhoneBookContainer.AddChild(collapsible);
+            // BW start: a page with headings, empty ones are left out
+            var container = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, Visible = false };
+            container.AddChild(new Label { Text = Loc.GetString(prototype.Text), StyleClasses = { DeviceClass.InkHeading }, Margin = new Thickness(0, 6, 0, 2) });
+            PhoneBookContainer.AddChild(container);
+            // BW end
             _categoryContainers[prototype.ID] = container;
         }
     }
 
     public void ClearPhoneBook()
     {
+        EmptyBook.Visible = true; // BW
         foreach (var container in _categoryContainers.Values)
         {
-            container.RemoveAllChildren();
+            // BW start: the heading stays
+            while (container.ChildCount > 1)
+            {
+                container.RemoveChild(container.GetChild(1));
+            }
+
+            container.Visible = false;
+            // BW end
         }
     }
 
@@ -101,7 +89,25 @@ public sealed partial class PhoneMenu : FancyWindow
         if (!_categoryContainers.TryGetValue(category, out var container))
             return;
 
-        var btn = new Button() { Text = Loc.GetString("phonebook-format", ("name", name), ("phonenumber", phonenumber)) };
+        // BW start
+        EmptyBook.Visible = false;
+        container.Visible = true;
+        var btn = new Button
+        {
+            StyleClasses = { DeviceClass.PaperRow },
+            Children =
+            {
+                new BoxContainer
+                {
+                    Children =
+                    {
+                        new Label { Text = name, ClipText = true, HorizontalExpand = true, StyleClasses = { DeviceClass.Ink } },
+                        new Label { Text = phonenumber.ToString(), StyleClasses = { DeviceClass.Ink } },
+                    },
+                },
+            },
+        };
+        // BW end
         btn.OnPressed += _ => OnPhoneBookButtonPressed?.Invoke(phonenumber);
         container.AddChild(btn);
     }
