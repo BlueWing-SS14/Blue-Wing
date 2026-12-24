@@ -5,7 +5,7 @@ using Robust.Client.UserInterface.XAML;
 namespace Content.Client.Silicons.Borgs;
 
 [GenerateTypedNameReferences]
-public sealed partial class BorgModuleControl : PanelContainer
+public sealed partial class BorgModuleControl : BoxContainer // BW: was a PanelContainer
 {
     public Action? RemoveButtonPressed;
 

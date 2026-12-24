@@ -2,7 +2,6 @@
 using Content.Client.Stylesheets;
 // </Trauma>
 // <BW>
-using Content.Client._BW.Device;
 using Content.Client._BW.Screen;
 using Content.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
@@ -124,6 +123,7 @@ public sealed partial class StoreMenu : FancyWindow // BW
 
         Chosen.Visible = listing != null;
         NothingChosen.Visible = listing == null;
+        ChosenMoneyPanel.Visible = listing != null;
         BuyButton.Disabled = true;
         if (listing == null)
         {
@@ -154,19 +154,35 @@ public sealed partial class StoreMenu : FancyWindow // BW
         if (!all)
             costs = selected ?? [];
 
+        var free = true;
         foreach (var (type, amount) in costs)
         {
-            var left = Balance.GetValueOrDefault(type) - amount;
-            var name = Loc.GetString(_prototypeManager.Index(type).DisplayName, ("amount", 1));
-            Add(Loc.GetString("bw-device-store-price", ("currency", name)), amount, DevicePalettes.Phosphor);
-            Add(Loc.GetString(left >= 0 ? "bw-device-store-after" : "bw-device-store-missing"), FixedPoint2.Abs(left), left >= 0 ? DevicePalettes.Phosphor : DevicePalettes.Rust);
+            free = false;
+            var balance = Balance.GetValueOrDefault(type);
+            var left = balance - amount;
+            var currency = _prototypeManager.Index(type);
+            Add($"{balance} - {amount} = {left} {Loc.GetString(currency.DisplayName, ("amount", FixedPoint2.Abs(left)))}",
+                left >= 0 ? DevicePalettes.Phosphor : DevicePalettes.PhosphorSoft);
+            if (left < 0)
+            {
+                Add(Loc.GetString("bw-device-store-lack",
+                        ("amount", -left),
+                        ("currency", Loc.GetString(currency.DisplayName, ("amount", -left)))),
+                    DevicePalettes.Rust);
+            }
         }
+
+        // None of the currencies is enough, the key says what the price is.
+        if (!all && selected == null)
+            Add(Loc.GetString("bw-device-store-none"), DevicePalettes.Rust);
+        else if (free)
+            Add(Loc.GetString("bw-device-store-free"), DevicePalettes.Phosphor);
 
         return;
 
-        void Add(string key, FixedPoint2 value, Color color)
+        void Add(string text, Color color)
         {
-            ChosenMoney.AddChild(new DeviceField { Key = key, Value = value.ToString(), ValueColor = color });
+            ChosenMoney.AddChild(new Label { Text = text, StyleClasses = { DeviceClass.ReadoutGreen }, FontColorOverride = color, ClipText = true, Align = Label.AlignMode.Center });
         }
     }
 

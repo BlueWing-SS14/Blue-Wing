@@ -22,6 +22,9 @@ public sealed partial class AgentIDCardWindow : FancyWindow
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     private readonly SpriteSystem _spriteSystem;
 
+    // BW: what a card has while no icon is chosen
+    private static readonly ProtoId<JobIconPrototype> NoIcon = "JobIconUnknown";
+
     public event Action<string>? OnNameChanged;
     public event Action<string>? OnJobChanged;
 
@@ -42,6 +45,12 @@ public sealed partial class AgentIDCardWindow : FancyWindow
 
         NameLineEdit.IsValid = s => s.Length <= _cfgManager.GetCVar(CCVars.MaxNameLength);
         JobLineEdit.IsValid = s => s.Length <= _cfgManager.GetCVar(CCVars.MaxIdJobLength);
+
+        // BW start: seen on the card while it is being written
+        NameLineEdit.OnTextChanged += e => Preview.CardName = e.Text;
+        JobLineEdit.OnTextChanged += e => Preview.Job = e.Text;
+        OnResized += () => Body.Orientation = Width < 600 ? BoxContainer.LayoutOrientation.Vertical : BoxContainer.LayoutOrientation.Horizontal;
+        // BW end
 
         AgentTabs.SetTabTitle(0, Loc.GetString("agent-id-ui-tab-settings"));
         AgentTabs.SetTabTitle(1, Loc.GetString("agent-id-ui-tab-job-icons"));
@@ -129,12 +138,12 @@ public sealed partial class AgentIDCardWindow : FancyWindow
         var job = card.LocalizedJobTitle ?? string.Empty;
 
         NameLineEdit.Text = name;
-        CurrentName.Text = name;
+        Preview.CardName = name; // BW
         JobLineEdit.Text = job;
-        CurrentJob.Text = job;
+        Preview.Job = job; // BW
 
         var jobIconProto = _prototypeManager.Index(card.JobIcon);
-        CurrentJobIcon.Texture = _spriteSystem.Frame0(jobIconProto.Icon);
+        Preview.Icon = card.JobIcon == NoIcon ? null : _spriteSystem.Frame0(jobIconProto.Icon); // BW
     }
 
     private ContainerButton CreateGroupButton(JobIconGroupPrototype groupProto, ButtonGroup buttonGroup)

@@ -5,14 +5,15 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<!-- BW: relaid, the way to take a thing off is a key with a word on it -->
-<PanelContainer xmlns="https://spacestation14.io" StyleClasses="DevicePlate" HorizontalExpand="True">
-    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="6">
-        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-            <SpriteView Name="EquipmentView" OverrideDirection="South" SetSize="32 32" RectClipContent="True" />
-            <RichTextLabel Name="EquipmentName" HorizontalExpand="True" VerticalAlignment="Center" />
-            <Button Name="RemoveButton" Text="{Loc 'bw-device-mech-remove'}" VerticalAlignment="Center" />
-        </BoxContainer>
-        <BoxContainer Name="CustomControlContainer" HorizontalExpand="True" Visible="False" />
+<!-- BW: relaid as a place on a screen, how full the thing is stands by its name -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+              Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" Margin="0 4 6 4">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+        <SpriteView Name="EquipmentView" OverrideDirection="South" SetSize="32 32" RectClipContent="True" />
+        <RichTextLabel Name="EquipmentName" HorizontalExpand="True" VerticalAlignment="Center" />
+        <Label Name="LoadLabel" StyleClasses="DeviceReadoutGreen" VerticalAlignment="Center" Visible="False" />
+        <screen:ScreenKey Name="RemoveButton" Text="{Loc 'bw-device-mech-remove'}" VerticalAlignment="Center" />
     </BoxContainer>
-</PanelContainer>
+    <BoxContainer Name="CustomControlContainer" HorizontalExpand="True" Visible="False" />
+</BoxContainer>

@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using System.Linq;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Decals;
@@ -76,7 +77,7 @@ public sealed partial class SprayPainterWindow : FancyWindow // BW: was a Defaul
 
     public string? IndexToColorKey(int index)
     {
-        return _colorList[index].Text;
+        return _colorList[index].Metadata as string; // BW: the text is translated
     }
 
     private void OnStyleSelected(ListData data)
@@ -221,8 +222,13 @@ public sealed partial class SprayPainterWindow : FancyWindow // BW: was a Defaul
             _colorList = new ItemList() { VerticalExpand = true };
             _colorList.OnItemSelected += OnColorPicked;
 
+            // BW start: a sample stands by the list
+            _colorList.HorizontalExpand = true;
+            _colorList.OnItemSelected += args => ShowPipe(args.ItemIndex);
+            _pipeSample = new PaintSample();
             _pipeControl.AddChild(label);
-            _pipeControl.AddChild(_colorList);
+            _pipeControl.AddChild(new BoxContainer { SeparationOverride = 6, VerticalExpand = true, Children = { _colorList, _pipeSample } });
+            // BW end
 
             Tabs.AddChild(_pipeControl);
             TabContainer.SetTabTitle(_pipeControl, Loc.GetString("spray-painter-tab-category-pipes"));
@@ -249,6 +255,16 @@ public sealed partial class SprayPainterWindow : FancyWindow // BW: was a Defaul
         }
     }
 
+    // BW start
+    private PaintSample? _pipeSample;
+
+    private void ShowPipe(int index)
+    {
+        var item = _colorList[index];
+        _pipeSample?.ShowPicture(item.Icon, item.Text ?? string.Empty, item.IconModulate);
+    }
+    // BW end
+
     # region Setters
     public void SetSelectedStyles(Dictionary<string, string> selectedStyles)
     {
@@ -268,6 +284,7 @@ public sealed partial class SprayPainterWindow : FancyWindow // BW: was a Defaul
             _colorList.OnItemSelected -= OnColorPicked;
             _colorList[colorIdx].Selected = true;
             _colorList.OnItemSelected += OnColorPicked;
+            ShowPipe(colorIdx); // BW
         }
     }
 

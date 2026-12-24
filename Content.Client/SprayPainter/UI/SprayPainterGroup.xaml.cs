@@ -37,6 +37,7 @@ public sealed partial class SprayPainterGroup : BoxContainer
             if (spriteElem.Style == key)
             {
                 StyleList.Select(spriteElem);
+                Sample.ShowThing(spriteElem.Prototype, StyleName(spriteElem)); // BW
                 break;
             }
         }
@@ -52,7 +53,7 @@ public sealed partial class SprayPainterGroup : BoxContainer
         protoView.SetPrototype(spriteListData.Prototype);
         var label = new Label()
         {
-            Text = Loc.GetString($"spray-painter-style-{spriteListData.Group.ToLower()}-{spriteListData.Style.ToLower()}")
+            Text = StyleName(spriteListData), // BW
         };
 
         box.AddChild(protoView);
@@ -60,9 +61,19 @@ public sealed partial class SprayPainterGroup : BoxContainer
         button.AddChild(box);
         button.StyleBoxOverride = null; // BW: the row has its own
         button.AddStyleClass(DeviceClass.Row); // BW
-        button.OnPressed += _ => OnButtonPressed?.Invoke(spriteListData);
+        // BW start
+        button.OnPressed += _ =>
+        {
+            Sample.ShowThing(spriteListData.Prototype, StyleName(spriteListData));
+            OnButtonPressed?.Invoke(spriteListData);
+        };
+        // BW end
 
         if (spriteListData.SelectedIndex == button.Index)
             button.Pressed = true;
     }
+
+    // BW
+    private static string StyleName(SpriteListData data)
+        => Loc.GetString($"spray-painter-style-{data.Group.ToLower()}-{data.Style.ToLower()}");
 }

@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Fragments;
@@ -53,7 +54,8 @@ public sealed partial class MechMenu : FancyWindow
             EnergyDisplay.ValueColor = DevicePalettes.Rust;
         }
 
-        SlotDisplay.Value = (mechComp.MaxEquipmentAmount - mechComp.EquipmentContainer.ContainedEntities.Count).ToString();
+        SlotDisplay.Value = Loc.GetString("bw-device-slots-used", ("count", mechComp.EquipmentContainer.ContainedEntities.Count), ("max", mechComp.MaxEquipmentAmount));
+        SlotDisplay.ValueColor = DevicePalettes.Phosphor;
         // BW end
     }
 
@@ -63,7 +65,7 @@ public sealed partial class MechMenu : FancyWindow
             return;
 
         EquipmentControlContainer.Children.Clear();
-        EmptyLabel.Visible = mechComp.EquipmentContainer.ContainedEntities.Count == 0; // BW
+        var number = 0; // BW
         foreach (var ent in mechComp.EquipmentContainer.ContainedEntities)
         {
             if (!_ent.TryGetComponent<MetaDataComponent>(ent, out var metaData))
@@ -76,7 +78,14 @@ public sealed partial class MechMenu : FancyWindow
 
             control.OnRemoveButtonPressed += () => OnRemoveButtonPressed?.Invoke(ent);
 
-            EquipmentControlContainer.AddChild(control);
+            EquipmentControlContainer.AddChild(new ScreenSlot(++number, control)); // BW: the places are numbered
         }
+
+        // BW start: the free places
+        while (number < mechComp.MaxEquipmentAmount)
+        {
+            EquipmentControlContainer.AddChild(new ScreenSlot(++number, null));
+        }
+        // BW end
     }
 }

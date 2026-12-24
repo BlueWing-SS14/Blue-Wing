@@ -169,6 +169,7 @@ public sealed partial class GpsWindow : FancyWindow // BW: was a BaseWindow
         {
             var entry = (GpsListEntry) control;
             entry.Pressed = trackedEntity == entry.TrackedEntity;
+            entry.Mark.Visible = entry.Pressed; // BW
         }
     }
 

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics; // BW
 using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls; // BW
 using Content.Shared.Access;
@@ -27,7 +28,7 @@ namespace Content.Client.Access.UI
             _accessButtons.Clear();
             AccessLevelGrid.RemoveAllChildren();
 
-            foreach (var access in accessLevels)
+            foreach (var (access, grid) in ByDepartment(protoManager, accessLevels)) // BW: by department
             {
                 if (!protoManager.Resolve(access, out var accessLevel))
                 {
@@ -38,9 +39,10 @@ namespace Content.Client.Access.UI
                 {
                     Text = accessLevel.GetAccessLevelName(),
                     ToggleMode = true,
+                    HorizontalExpand = true, // BW
                 };
 
-                AccessLevelGrid.AddChild(newButton);
+                grid.AddChild(newButton); // BW
                 _accessButtons.Add(accessLevel.ID, newButton);
                 newButton.OnPressed += _ =>
                 {
@@ -50,6 +52,81 @@ namespace Content.Client.Access.UI
                 };
             }
         }
+
+        // BW start
+        private bool? _connected;
+
+        /// <summary>
+        ///     Groups of access levels and the departments they belong to. A head is in the list of the own department.
+        /// </summary>
+        private static readonly (ProtoId<AccessGroupPrototype>? Group, string Name)[] Departments =
+        [
+            ("Security", "department-Security"),
+            ("Engineering", "department-Engineering"),
+            ("Medical", "department-Medical"),
+            ("Research", "department-Science"),
+            ("Cargo", "department-Cargo"),
+            ("Service", "department-Service"),
+            ("Silicon", "department-Silicon"),
+            ("Command", "department-Command"),
+            ("General", "bw-device-access-general"),
+            (null, "bw-device-access-other"),
+        ];
+
+        private List<(ProtoId<AccessLevelPrototype>, GridContainer)> ByDepartment(IPrototypeManager protoManager, List<ProtoId<AccessLevelPrototype>> accessLevels)
+        {
+            var result = new List<(ProtoId<AccessLevelPrototype>, GridContainer)>();
+            var left = accessLevels.ToList();
+            foreach (var (group, name) in Departments)
+            {
+                AccessGroupPrototype? proto = null;
+                if (group is { } id && !protoManager.TryIndex(id, out proto))
+                    continue;
+
+                var own = left.Where(level => proto == null || proto.Tags.Contains(level)).ToList();
+                if (own.Count == 0)
+                    continue;
+
+                left.RemoveAll(own.Contains);
+                var grid = new GridContainer { Columns = 3, HorizontalExpand = true };
+                AccessLevelGrid.AddChild(new Label { Text = Loc.GetString(name), StyleClasses = { DeviceClass.Marking } });
+                AccessLevelGrid.AddChild(grid);
+                result.AddRange(own.Select(level => (level, grid)));
+            }
+
+            return result;
+        }
+
+        private void ShowRoute(AccessOverriderBoundUserInterfaceState state)
+        {
+            var connected = state.TargetAccessReaderIdAccessList != null;
+            Route.ShowCard = state.ShowPrivilegedIdGrid;
+            Route.HasCard = state.IsPrivilegedIdPresent;
+            Route.HasDevice = connected;
+            // The server takes no change from a card that lacks any of the levels the device already has.
+            var allowed = state.IsPrivilegedIdAuthorized && state.MissingPrivilegesList is not { Length: > 0 };
+            Route.Refused = connected && state.IsPrivilegedIdPresent && !allowed;
+
+            var want = !connected ? "want-target"
+                : !state.IsPrivilegedIdPresent ? "want-card"
+                : !allowed ? "want-rights"
+                : "ready";
+            WantLabel.Text = Loc.GetString($"bw-device-access-{want}");
+            WantLabel.FontColorOverride = Route.Refused ? DevicePalettes.Rust : null;
+
+            // The window unfolds together with the list, and only then: the size may have been changed by hand.
+            AccessScroll.Visible = connected;
+            if (_connected == connected)
+                return;
+
+            _connected = connected;
+            var size = connected ? new Vector2(780, 640) : new Vector2(560, 270);
+            SetSize = size;
+            // It opens small, so unfolding must not take the list below the screen.
+            if (Parent is { } parent)
+                LayoutContainer.SetPosition(this, Vector2.Clamp(Position, Vector2.Zero, Vector2.Max(parent.Size - size, Vector2.Zero)));
+        }
+        // BW end
 
         public void UpdateState(IPrototypeManager protoManager, AccessOverriderBoundUserInterfaceState state)
         {
@@ -61,7 +138,7 @@ namespace Content.Client.Access.UI
                 : Loc.GetString("access-overrider-window-insert-button");
 
             TargetNameLabel.Text = state.TargetLabel;
-            TargetNameLabel.FontColorOverride = state.TargetLabelColor == Color.Red ? DevicePalettes.Rust : DevicePalettes.Phosphor; // BW
+            ShowRoute(state); // BW
 
             // BW: the two lines wrap and take no place when there is nothing to say
             MissingPrivilegesLabel.Visible = false;

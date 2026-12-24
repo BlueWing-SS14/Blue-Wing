@@ -1,9 +1,10 @@
 <!-- BW: relaid as an open chassis -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
     StyleClasses="DeviceMachine"
-    Title="{Loc 'borg-ui-menu-title'}" MinSize="600 380" SetSize="700 500">
+    Title="{Loc 'borg-ui-menu-title'}" MinSize="620 380" SetSize="760 500">
     <BoxContainer Orientation="Horizontal" SeparationOverride="10" Margin="14 12 14 14">
         <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
             <PanelContainer StyleClasses="DeviceScreen">
@@ -12,31 +13,33 @@
                         <device:DeviceField Name="ChargeLabel" Key="{Loc 'bw-device-borg-charge'}" />
                         <device:DeviceSegments Name="ChargeBar" />
                     </BoxContainer>
-                    <Button Name="EjectBatteryButton" Text="{Loc 'borg-ui-remove-battery'}" VerticalAlignment="Center" />
+                    <screen:ScreenKey Name="EjectBatteryButton" Text="{Loc 'borg-ui-remove-battery'}" VerticalAlignment="Center" />
                 </BoxContainer>
             </PanelContainer>
-            <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+            <PanelContainer VerticalExpand="True" StyleClasses="DeviceScreen">
+                <Label Name="NameIdentifierLabel" StyleClasses="DeviceReadoutGreen" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 4 0 0" />
                 <SpriteView Name="BorgSprite" Scale="5 5" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </PanelContainer>
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc 'bw-device-borg-name'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
                 <LineEdit Name="NameLineEdit" HorizontalExpand="True" />
-                <Label Name="NameIdentifierLabel" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
             </BoxContainer>
             <Label Text="{Loc 'bw-device-borg-brain'}" StyleClasses="DeviceMarking" />
             <Button Name="BrainButton" MinHeight="40">
                 <SpriteView Name="BrainView" HorizontalAlignment="Left" VerticalAlignment="Center" />
             </Button>
         </BoxContainer>
-        <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
-            <BoxContainer Orientation="Horizontal">
-                <Label Text="{Loc 'borg-ui-modules-label'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
-                <Label Name="ModuleCounter" StyleClasses="DeviceMarking" />
-            </BoxContainer>
-            <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
-                <ScrollContainer HScrollEnabled="False">
+        <!-- Every place for a module, the free ones too -->
+        <PanelContainer StyleClasses="DeviceScreen" HorizontalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'borg-ui-modules-label'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                    <Label Name="ModuleCounter" StyleClasses="DeviceReadoutGreen" />
+                </BoxContainer>
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
                     <BoxContainer Name="ModuleContainer" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" RectClipContent="True" />
                 </ScrollContainer>
-            </PanelContainer>
-        </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
     </BoxContainer>
 </controls:FancyWindow>

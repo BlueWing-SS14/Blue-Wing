@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
@@ -66,7 +67,7 @@ public sealed partial class BorgMenu : FancyWindow
         if (_entity.TryGetComponent<NameIdentifierComponent>(Entity, out var nameIdentifierComponent))
         {
             NameIdentifierLabel.Visible = true;
-            NameIdentifierLabel.Text = nameIdentifierComponent.FullIdentifier;
+            NameIdentifierLabel.Text = nameIdentifierComponent.FullIdentifier.Trim('(', ')'); // BW
 
             NameLineEdit.Text = _nameModifier.GetBaseName(entity);
         }
@@ -131,7 +132,7 @@ public sealed partial class BorgMenu : FancyWindow
             ("actual", chassis.ModuleCount),
             ("max", chassis.MaxModules));
 
-        if (chassis.ModuleContainer.Count == _modules.Count)
+        if (chassis.ModuleContainer.Count == _modules.Count && ModuleContainer.ChildCount == Math.Max(_modules.Count, chassis.MaxModules)) // BW: the free places count too
         {
             var isSame = true;
             foreach (var module in chassis.ModuleContainer.ContainedEntities)
@@ -156,9 +157,16 @@ public sealed partial class BorgMenu : FancyWindow
             {
                 RemoveModuleButtonPressed?.Invoke(module);
             };
-            ModuleContainer.AddChild(control);
             _modules.Add(module);
+            ModuleContainer.AddChild(new ScreenSlot(_modules.Count, control)); // BW: the places are numbered
         }
+
+        // BW start: the free places
+        for (var i = _modules.Count; i < chassis.MaxModules; i++)
+        {
+            ModuleContainer.AddChild(new ScreenSlot(i + 1, null));
+        }
+        // BW end
     }
 
     private void OnNameChanged(LineEdit.LineEditEventArgs obj)

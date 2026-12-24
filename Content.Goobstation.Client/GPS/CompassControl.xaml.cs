@@ -18,7 +18,7 @@ public sealed partial class CompassControl : LayoutContainer
 
     private const float GridLinesPerMeter = 4f;
     private const int GridMetersPerZoom = 16; // GridMetersPerZoom * MaxZoom = 160, an actual maximum range of a compass
-    private const float DotRadius = 3f;
+    private const float DotRadius = 2.5f;
     private const float SelectedDotRadius = 6f;
     private const float DistressDotRadius = 5f;
 
@@ -78,14 +78,9 @@ public sealed partial class CompassControl : LayoutContainer
 
         handle.DrawRect(new UIBox2(gridTopLeft, gridBottomRight), DevicePalettes.PhosphorDim, false);
 
-        // BW start: this receiver is a cross
-        var arm = 6f * UIScale;
-        handle.DrawRect(new UIBox2(center - new Vector2(arm, UIScale), center + new Vector2(arm, UIScale)), DevicePalettes.Text);
-        handle.DrawRect(new UIBox2(center - new Vector2(UIScale, arm), center + new Vector2(UIScale, arm)), DevicePalettes.Text);
-        // BW end
-
         var gridScale = gridSize / GridLines;
 
+        Vector2? target = null; // BW
         foreach (var entry in _gpsEntries)
         {
             if (entry.Coordinates.MapId != _gpsCoordinates.MapId)
@@ -104,18 +99,53 @@ public sealed partial class CompassControl : LayoutContainer
             clampedPos.Y = Math.Clamp(clampedPos.Y, gridTopLeft.Y, gridBottomRight.Y);
 
             var isSelected = _trackedEntity == entry.NetEntity;
-            // BW start: told apart by shape too, the chosen one is in a frame and distress is larger
+            // BW start: told apart by shape: a dot, a larger one for distress, corners around the chosen one
             var radius = (entry.IsDistress ? DistressDotRadius : DotRadius) * UIScale;
-            var color = entry.IsDistress ? DevicePalettes.Rust : DevicePalettes.Phosphor;
-            handle.DrawRect(Square(clampedPos, radius), color);
-            if (!isSelected)
-                continue;
+            handle.DrawRect(Square(clampedPos, radius), entry.IsDistress ? DevicePalettes.Rust : DevicePalettes.Phosphor);
+            if (isSelected)
+                target = clampedPos;
+        }
 
-            for (var i = 0f; i < 2f * UIScale; i++)
+        // Over all the dots, a crowd of beacons must not hide them.
+        if (target is { } at)
+            DrawTarget(handle, at);
+        DrawSelf(handle, center);
+    }
+
+    private void DrawTarget(DrawingHandleScreen handle, Vector2 at)
+    {
+        var size = SelectedDotRadius * UIScale + 2;
+        var arm = MathF.Round(5 * UIScale);
+        var line = MathF.Round(2 * UIScale);
+        foreach (var (x, y) in new[] { (-1, -1), (1, -1), (-1, 1), (1, 1) })
+        {
+            var corner = at + new Vector2(x, y) * size;
+            Bar(handle, corner, new Vector2(-x * arm, y * line), DevicePalettes.Accent);
+            Bar(handle, corner, new Vector2(x * line, -y * arm), DevicePalettes.Accent);
+        }
+    }
+
+    /// <summary>This receiver: a cross with nothing in its middle, on a dark ground that keeps the dots away.</summary>
+    private void DrawSelf(DrawingHandleScreen handle, Vector2 center)
+    {
+        var gap = MathF.Round(3 * UIScale);
+        var arm = MathF.Round(9 * UIScale);
+        var half = MathF.Max(1, MathF.Round(UIScale));
+        foreach (var grow in new[] { half, 0 })
+        {
+            var color = grow > 0 ? DevicePalettes.Well : DevicePalettes.Text;
+            foreach (var way in new[] { -1, 1 })
             {
-                handle.DrawRect(Square(clampedPos, SelectedDotRadius * UIScale + 2f + i), DevicePalettes.Accent, false);
+                Bar(handle, center + new Vector2(way * (gap - grow), -half - grow), new Vector2(way * (arm - gap + 2 * grow), 2 * (half + grow)), color);
+                Bar(handle, center + new Vector2(-half - grow, way * (gap - grow)), new Vector2(2 * (half + grow), way * (arm - gap + 2 * grow)), color);
             }
         }
+    }
+
+    private static void Bar(DrawingHandleScreen handle, Vector2 from, Vector2 size, Color color)
+    {
+        var to = from + size;
+        handle.DrawRect(new UIBox2(Vector2.Min(from, to), Vector2.Max(from, to)), color);
     }
 
     private static UIBox2 Square(Vector2 center, float radius)
