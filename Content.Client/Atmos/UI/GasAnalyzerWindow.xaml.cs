@@ -1,4 +1,6 @@
-using Content.Client._BW.Device; // BW
+using System.Linq; // BW
+using Content.Client._BW.Atmos; // BW
+using Content.Client._BW.Screen; // BW
 using Content.Client.Stylesheets; // BW
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
@@ -30,15 +32,11 @@ namespace Content.Client.Atmos.UI
 
         public void Populate(GasAnalyzerUserMessage msg)
         {
+            // BW: one line and not a new one every time
+            CTopBox.Visible = msg.NodeGasMixes.Length == 0;
+            CTabContainer.Visible = !CTopBox.Visible;
             if (msg.NodeGasMixes.Length == 0)
-            {
-                CTopBox.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-no-data")
-                });
-                MinSize = new Vector2(CTopBox.DesiredSize.X + 40, MinSize.Y);
                 return;
-            }
 
             Vector2 minSize;
 
@@ -47,7 +45,7 @@ namespace Content.Client.Atmos.UI
 
             CTabContainer.SetTabTitle(1, envMix.Name);
             CEnvironmentMix.RemoveAllChildren();
-            GenerateGasDisplay(envMix, CEnvironmentMix);
+            GenerateGasDisplay(envMix, CEnvironmentMix, false); // BW
 
             // Device Tab
             if (msg.NodeGasMixes.Length > 1)
@@ -154,7 +152,7 @@ namespace Content.Client.Atmos.UI
             MinSize = minSize;
         }
 
-        private void GenerateGasDisplay(GasMixEntry gasMix, Control parent)
+        private void GenerateGasDisplay(GasMixEntry gasMix, Control parent, bool pipe = true) // BW: pipe
         {
             var panel = new PanelContainer
             {
@@ -170,6 +168,17 @@ namespace Content.Client.Atmos.UI
             panel.AddChild(dataContainer);
 
             // BW start: a digital instrument, two big readouts and lines of text
+            dataContainer.AddChild(new BoxContainer
+            {
+                SeparationOverride = 8,
+                Margin = new Thickness(0, 0, 0, 6),
+                Children =
+                {
+                    new SampleIcon { Pipe = pipe },
+                    new Label { Text = Loc.GetString("bw-device-sample"), StyleClasses = { DeviceClass.Marking } },
+                    new Label { Text = gasMix.Name, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true },
+                },
+            });
             var hasGas = gasMix.Pressure > Atmospherics.GasMinMoles;
             dataContainer.AddChild(new BoxContainer
             {
@@ -195,50 +204,41 @@ namespace Content.Client.Atmos.UI
             dataContainer.AddChild(Line("gas-analyzer-window-volume-text", Loc.GetString("gas-analyzer-window-volume-val-text", ("volume", $"{gasMix.Volume:0.##}"))));
             // BW end
 
-            if (gasMix.Gases == null || gasMix.Gases?.Length == 0)
-            {
-                // Separator
-                dataContainer.AddChild(new Control
-                {
-                    MinSize = new Vector2(0, 10)
-                });
+            // BW start: one bar for the whole mixture, then a line to a gas
+            var bar = new ScreenMixBar { Margin = new Thickness(0, 8, 0, 6) };
+            dataContainer.AddChild(bar);
 
-                // Add a label that there are no gases so it's less confusing
+            if (gasMix.Gases is not { Length: > 0 })
+            {
                 dataContainer.AddChild(new Label
                 {
-                    Text = Loc.GetString("gas-analyzer-window-no-gas-text"),
-                    StyleClasses = { DeviceClass.Marking }, // BW
+                    Text = Loc.GetString("bw-device-sample-empty"),
+                    StyleClasses = { DeviceClass.ReadoutGreen },
                 });
-                // return, everything below is for the fancy gas display stuff
                 return;
             }
-            // Separator
-            dataContainer.AddChild(new Control
-            {
-                MinSize = new Vector2(0, 10)
-            });
 
-            // BW start: a line and a row of blocks to a gas instead of a table and a coloured bar
             var totalGasAmount = 0f;
-            foreach (var gas in gasMix.Gases!)
+            foreach (var gas in gasMix.Gases)
             {
                 totalGasAmount += gas.Amount;
             }
 
+            bar.SetParts(gasMix.Gases.Select(gas => ((int) gas.Gas, gas.Amount / totalGasAmount)));
             foreach (var gas in gasMix.Gases)
             {
-                var share = gas.Amount / totalGasAmount;
                 dataContainer.AddChild(new BoxContainer
                 {
                     SeparationOverride = 8,
+                    Margin = new Thickness(0, 2),
                     Children =
                     {
+                        new ScreenSwatch { Pattern = (int) gas.Gas },
                         new Label { Text = Loc.GetString(_atmosphere.GetGas(gas.Gas).Name), StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true },
                         new Label { Text = Loc.GetString("bw-device-moles", ("amount", $"{gas.Amount:0.00}")), StyleClasses = { DeviceClass.Marking } },
-                        new Label { Text = $"{share * 100:0.0} %", StyleClasses = { DeviceClass.ReadoutGreen }, MinWidth = 64, Align = Label.AlignMode.Right },
+                        new Label { Text = $"{gas.Amount / totalGasAmount * 100:0.0} %", StyleClasses = { DeviceClass.ReadoutGreen }, MinWidth = 64, Align = Label.AlignMode.Right },
                     },
                 });
-                dataContainer.AddChild(new DeviceSegments { Level = share, Margin = new Thickness(0, 2, 0, 8) });
             }
             // BW end
         }

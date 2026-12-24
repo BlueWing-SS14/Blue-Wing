@@ -13,80 +13,79 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
+<!-- BW: relaid as the controller of the ventilation, everything is on a screen -->
 <ui:FancyWindow xmlns="https://spacestation14.io"
-            xmlns:x="http://schemas.microsoft.com/winfx/2007/xaml"
             xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
-            MinSize="500 500" Resizable="True" Title="{Loc air-alarm-ui-title}">
-    <BoxContainer Orientation="Vertical" Margin="5 5 5 5">
-        <!-- Status (pressure, temperature, alarm state, device total, address, etc) -->
-        <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
-            <!-- Left column (view of entity) -->
-            <PanelContainer Margin="2 0 6 0" StyleClasses="BackgroundPanelDark" VerticalAlignment="Center" VerticalExpand="True">
-                <SpriteView Name="EntityView" OverrideDirection="South" Scale="2 2" SetSize="64 64"/>
-            </PanelContainer>
-            <!-- Center column (pressure, temperature, alarm state) -->
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 6 0">
-                <BoxContainer Orientation="Vertical" Margin="0 0 2 0" HorizontalExpand="True">
-                    <Label Text="{Loc 'air-alarm-ui-window-pressure-label'}" />
-                    <Label Text="{Loc 'air-alarm-ui-window-temperature-label'}" />
-                    <Label Text="{Loc 'air-alarm-ui-window-alarm-state-label'}" />
-                </BoxContainer>
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                    <RichTextLabel Name="CPressureLabel" />
-                    <RichTextLabel Name="CTemperatureLabel" />
-                    <RichTextLabel Name="CStatusLabel" />
-                </BoxContainer>
-            </BoxContainer>
-            <!-- Right column (address, device total) -->
-            <BoxContainer Orientation="Vertical">
-                <BoxContainer Orientation="Horizontal" Margin="0 0 2 0" HorizontalExpand="True">
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                        <Label Text="{Loc 'air-alarm-ui-window-address-label'}" />
-                        <Label Text="{Loc 'air-alarm-ui-window-device-count-label'}" />
+            xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+            StyleClasses="DeviceCabinet"
+            MinSize="560 560" SetSize="620 640" Resizable="True" Title="{Loc air-alarm-ui-title}">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandAtmos" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="12" Margin="16 14 16 16" VerticalExpand="True">
+            <!-- The air of the room -->
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Name="CDeviceAddress" StyleClasses="DeviceReadoutGreen" />
+                        <Label Name="CDeviceTotal" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                        <screen:ScreenKey Name="CStatus" MouseFilter="Ignore" />
                     </BoxContainer>
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                        <RichTextLabel Name="CDeviceAddress" HorizontalAlignment="Right" />
-                        <RichTextLabel Name="CDeviceTotal" HorizontalAlignment="Right" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="16">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                            <Label Text="{Loc 'air-alarm-ui-window-pressure-label'}" StyleClasses="DeviceMarking" />
+                            <Label Name="CPressure" StyleClasses="DeviceReadoutGreenBig" />
+                            <Label Name="CPressureStatus" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                            <Label Text="{Loc 'air-alarm-ui-window-temperature-label'}" StyleClasses="DeviceMarking" />
+                            <Label Name="CTemperature" StyleClasses="DeviceReadoutGreenBig" />
+                            <Label Name="CTemperatureStatus" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc 'bw-device-alarm-mix'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                        <Label Name="CMixStatus" StyleClasses="DeviceReadoutGreen" />
+                    </BoxContainer>
+                    <screen:ScreenMixBar Name="CMixBar" />
+                    <GridContainer Name="CMixList" Columns="3" HSeparationOverride="18" />
+                    <Label Name="CCause" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                </BoxContainer>
+            </PanelContainer>
+            <!-- What is connected -->
+            <TabContainer Name="CTabContainer" VerticalExpand="True">
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="CVentContainer" Orientation="Vertical" />
+                    </ScrollContainer>
+                </PanelContainer>
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="CScrubberContainer" Orientation="Vertical" />
+                    </ScrollContainer>
+                </PanelContainer>
+                <PanelContainer VerticalExpand="True" StyleClasses="DeviceWell">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="CSensorContainer" Orientation="Vertical" />
+                    </ScrollContainer>
+                </PanelContainer>
+            </TabContainer>
+            <!-- What it does -->
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'bw-device-alarm-control'}" StyleClasses="DeviceMarking" MinWidth="80" />
+                        <screen:ScreenKey Name="AutoKey" Text="{Loc 'bw-device-alarm-auto'}" />
+                        <screen:ScreenKey Name="ManualKey" Text="{Loc 'bw-device-alarm-manual'}" />
+                        <Label Name="CChannel" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" Align="Right" ClipText="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Label Text="{Loc 'air-alarm-ui-window-mode-label'}" StyleClasses="DeviceMarking" MinWidth="80" />
+                        <BoxContainer Name="CModeKeys" Orientation="Horizontal" SeparationOverride="4" />
+                        <Label Name="CModeSelectLocked" Text="{Loc 'bw-device-alarm-locked'}" StyleClasses="DeviceReadoutGreen" />
                     </BoxContainer>
                 </BoxContainer>
-                <Button Name="CResyncButton" Text="{Loc 'air-alarm-ui-window-resync-devices-label'}" HorizontalExpand="True" />
-            </BoxContainer>
-        </BoxContainer>
-        <!-- Gas/Device Data -->
-        <TabContainer Name="CTabContainer" VerticalExpand="True" Margin="0 0 0 2">
-            <!-- Vent devices -->
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-
-                <ScrollContainer>
-                    <BoxContainer Name="CVentContainer" Orientation="Vertical"/>
-                </ScrollContainer>
             </PanelContainer>
-            <!-- Scrubber devices -->
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-
-                <ScrollContainer>
-                    <BoxContainer Name="CScrubberContainer" Orientation="Vertical"/>
-                </ScrollContainer>
-            </PanelContainer>
-            <!-- Sensors -->
-            <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-
-                <ScrollContainer>
-                    <BoxContainer Name="CSensorContainer" Orientation="Vertical"/>
-                </ScrollContainer>
-            </PanelContainer>
-        </TabContainer>
-        <!-- Mode buttons -->
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'air-alarm-ui-window-mode-label'}" Margin="0 0 2 0" />
-            <Control HorizontalExpand="True">
-                <OptionButton Name="CModeButton" />
-                <ui:StripeBack Name="CModeSelectLocked">
-                    <RichTextLabel Text="{Loc 'air-alarm-ui-window-mode-select-locked-label'}"
-                                   HorizontalAlignment="Center" />
-                </ui:StripeBack>
-            </Control>
-            <CheckBox Name="AutoModeCheckBox" Text="{Loc 'air-alarm-ui-window-auto-mode-label'}" />
+            <Button Name="CResyncButton" Text="{Loc 'bw-device-alarm-resync'}" />
         </BoxContainer>
     </BoxContainer>
 </ui:FancyWindow>
