@@ -23,6 +23,8 @@ public static class DevicePalettes
     public static readonly Color TextFaint = Color.FromHex("#555C61");
     /// <summary>Labels of keys that are up in a row where one is latched, like tabs.</summary>
     public static readonly Color TextSoft = Color.FromHex("#9CA4A8");
+    /// <summary>Markings printed on the light shells of devices, where <see cref="TextDim"/> is lost.</summary>
+    public static readonly Color ShellInk = Color.FromHex("#BAC1C5");
     /// <summary>Headings, readouts and labels of latched keys.</summary>
     public static readonly Color Accent = Color.FromHex("#88AEBB");
     public static readonly Color AccentDim = Color.FromHex("#456270");

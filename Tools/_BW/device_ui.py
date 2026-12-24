@@ -35,7 +35,9 @@ ACCENT, ACCENT_DIM = "#88AEBB", "#456270"
 LED_GREEN, LED_RED, LED_AMBER = "#79B06A", "#C0463A", "#D39A45"
 KEY_RED = "#5E2623"
 # Bodies of the different kinds of equipment, and the parts mounted on them.
-CABINET, MACHINE, HANDHELD, FOLDER, SHEET = "#272B2D", "#22272C", "#2A2D30", "#2A3138", "#858D90"
+# Shells stand well apart from the black glass and the dark keys on them. SLATE is the dark one, for medical handhelds.
+CABINET, MACHINE, HANDHELD, SLATE, FOLDER, SHEET = "#474B50", "#414A52", "#505357", "#2A2D30", "#2A3138", "#858D90"
+SHELL_PLATE, SHELL_RIM = "#36393D", "#1A1C1F"
 DIAL, DIAL_EDGE = "#737B7C", "#525A5C"
 BAKELITE, COPPER = "#111315", "#8A5F3C"
 
@@ -344,6 +346,29 @@ def sunken(fill, w=8, h=8, scanlines=False):
     return img
 
 
+def rimmed(fill, w=16, h=16, scanlines=False):
+    """A recess with a thick black rim around it, for the lighter shells. The rim is three pixels wide."""
+    img = new(w, h, SHELL_RIM)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=rgba(OUTLINE))
+    d.line((1, 1, w - 2, 1), fill=shade(SHELL_RIM, 1.7))
+    d.line((1, 1, 1, h - 2), fill=shade(SHELL_RIM, 1.4))
+    img.paste(sunken(fill, w - 6, h - 6, scanlines), (3, 3))
+    return img
+
+
+def shell_plate(w=8, h=8):
+    """A plate riveted to a light shell: a step darker than the shell, much lighter than a screen."""
+    img = new(w, h, SHELL_PLATE)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, w - 1, h - 1), outline=shade(SHELL_PLATE, 0.45))
+    d.line((1, 1, w - 2, 1), fill=shade(SHELL_PLATE, 1.35))
+    d.line((1, 1, 1, h - 2), fill=shade(SHELL_PLATE, 1.25))
+    d.line((1, h - 2, w - 2, h - 2), fill=shade(SHELL_PLATE, 0.7))
+    d.line((w - 2, 2, w - 2, h - 2), fill=shade(SHELL_PLATE, 0.75))
+    return img
+
+
 def monitor(w=20, h=20, case=3):
     """A console: a metal case around plain glass. The scanlines on it move, a shader draws them."""
     img = new(w, h, HOUSING)
@@ -495,7 +520,7 @@ def bezel(w=8, h=8):
 # ---------------------------------------------------------------- equipment with a face of its own
 
 # Shells of single machines: fax plastic, jukebox lacquer, fridge enamel. Chrome trims two of them.
-OFFICE, LACQUER, ENAMEL = "#363C40", "#2A2022", "#59646A"
+OFFICE, LACQUER, ENAMEL = "#575E62", "#2A2022", "#59646A"
 CHROME, VINYL = "#6F7B82", "#0F1011"
 
 
@@ -947,9 +972,13 @@ def main():
     save(switch_track(), "switch_track.png")
     save(blank(), "blank.png")
 
-    save(body(CABINET, 11), "body_cabinet.png")
-    save(body(MACHINE, 23, chips=22, scratches=7), "body_machine.png")
-    save(body(HANDHELD, 5, screws=False, chips=12, scratches=3), "body_handheld.png")
+    save(body(CABINET, 11, bare=1.3), "body_cabinet.png")
+    save(body(MACHINE, 23, chips=22, scratches=7, bare=1.25), "body_machine.png")
+    save(body(HANDHELD, 5, screws=False, chips=12, scratches=3, bare=1.3), "body_handheld.png")
+    save(body(SLATE, 5, screws=False, chips=12, scratches=3), "body_slate.png")
+    save(shell_plate(), "shell_plate.png")
+    save(rimmed(SCREEN, scanlines=True), "shell_screen.png")
+    save(rimmed(WELL), "shell_well.png")
     save(folder(), "body_folder.png")
     save(sheet(), "sheet.png")
     save(page(), "page.png")
@@ -966,7 +995,7 @@ def main():
     save(pda_band(), "pda_band.png")
     save(bezel(), "bezel.png")
 
-    save(body(OFFICE, 41, screws=False, chips=10, scratches=4), "body_office.png")
+    save(body(OFFICE, 41, screws=False, chips=10, scratches=4, bare=1.35), "body_office.png")
     save(lacquer(), "body_lacquer.png")
     save(body(ENAMEL, 47, screws=False, chips=5, scratches=3, bare=0.6), "body_enamel.png")
     save(chrome(), "chrome.png")

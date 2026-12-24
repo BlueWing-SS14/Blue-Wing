@@ -54,6 +54,9 @@ public static class DeviceClass
     /// <summary>Something held in the hand.</summary>
     public const string Handheld = "DeviceHandheld";
 
+    /// <summary>A dark handheld, for devices that are nearly all screen.</summary>
+    public const string Slate = "DeviceSlate";
+
     /// <summary>The plastic shell of office equipment.</summary>
     public const string Office = "DeviceOffice";
 

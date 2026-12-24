@@ -562,6 +562,7 @@ public sealed class DeviceSheetlet : Sheetlet<DeviceStylesheet>
                      (DeviceClass.Cabinet, "body_cabinet.png"),
                      (DeviceClass.Machine, "body_machine.png"),
                      (DeviceClass.Handheld, "body_handheld.png"),
+                     (DeviceClass.Slate, "body_slate.png"),
                      (DeviceClass.Folder, "body_folder.png"),
                  })
         {
