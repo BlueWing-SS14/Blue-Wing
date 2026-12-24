@@ -77,6 +77,10 @@ public sealed partial class LatheMenu : FancyWindow
         ServerListButton.OnPressed += a => OnServerListButtonPressed?.Invoke(a);
 
         DeleteFabricating.OnPressed += _ => DeleteFabricatingAction?.Invoke();
+        // BW start: what is left of the running batch is the first in the queue
+        DeleteRest.OnPressed += _ => QueueDeleteAction?.Invoke(0);
+        DelayRest.OnPressed += _ => QueueMoveDownAction?.Invoke(0);
+        // BW end
     }
 
     public void SetEntity(EntityUid uid)
@@ -348,25 +352,21 @@ public sealed partial class LatheMenu : FancyWindow
         var oldChildCount = QueueList.ChildCount;
 
         var idx = 0;
-        var offset = 1; // BW
-        foreach (var batch in queue)
+        var skipped = _rest == null ? 0 : 1; // BW: it stands above, with the part in the works
+        foreach (var batch in queue.Skip(skipped)) // BW
         {
             var recipe = _prototypeManager.Index(batch.Recipe);
 
-            // BW start: what is left of the running batch is not one more order
-            var itemName = _lathe.GetRecipeName(batch.Recipe);
-            var left = batch.ItemsRequested - batch.ItemsPrinted;
-            var running = idx == 0 && batch.ItemsPrinted > 0;
-            if (running)
-                offset = 0;
-            var displayText = running
-                ? Loc.GetString("bw-device-lathe-rest", ("name", itemName), ("count", left))
-                : Loc.GetString("bw-device-lathe-queued", ("index", (idx + offset).ToString("D2")), ("name", itemName), ("count", left));
+            // BW start
+            var displayText = Loc.GetString("bw-device-lathe-queued",
+                ("index", (idx + 1).ToString("D2")),
+                ("name", _lathe.GetRecipeName(batch.Recipe)),
+                ("count", batch.ItemsRequested - batch.ItemsPrinted));
             // BW end
 
             if (idx >= oldChildCount)
             {
-                var queuedRecipeBox = new QueuedRecipeControl(displayText, idx, GetRecipeDisplayControl(recipe));
+                var queuedRecipeBox = new QueuedRecipeControl(displayText, idx + skipped, GetRecipeDisplayControl(recipe)); // BW: skipped
                 queuedRecipeBox.OnDeletePressed += s => QueueDeleteAction?.Invoke(s);
                 queuedRecipeBox.OnMoveUpPressed += s => QueueMoveUpAction?.Invoke(s);
                 queuedRecipeBox.OnMoveDownPressed += s => QueueMoveDownAction?.Invoke(s);
@@ -383,7 +383,7 @@ public sealed partial class LatheMenu : FancyWindow
                 }
 
                 child.SetDisplayText(displayText);
-                child.SetIndex(idx);
+                child.SetIndex(idx + skipped); // BW: skipped
                 child.SetDisplayControl(GetRecipeDisplayControl(recipe));
             }
             idx++;
@@ -397,20 +397,31 @@ public sealed partial class LatheMenu : FancyWindow
 
         // BW start
         _queued = queue.Count;
-        _running = queue.FirstOrDefault() is { ItemsPrinted: > 0 } first ? first : null;
-        QueueHead.Text = Loc.GetString("bw-device-lathe-queue", ("count", queue.Count - (_running == null ? 0 : 1)));
+        QueueHead.Text = Loc.GetString("bw-device-lathe-queue", ("count", queue.Count - skipped));
         // BW end
     }
 
-    private LatheRecipeBatch? _running; // BW
+    // BW start
+    private LatheRecipeBatch? _rest;
+    private bool _putOff;
+
+    /// <summary>
+    ///     Tells the batch that is being made from the orders that wait for it. A stopped lathe goes on with the first
+    ///     of the queue, so that one stands in its place.
+    /// </summary>
+    public void SetRunning(bool running, ProtoId<LatheRecipePrototype>? recipe, IReadOnlyCollection<LatheRecipeBatch> queue)
+    {
+        _producing = running;
+        _rest = queue.FirstOrDefault() is { } first && first.Recipe == recipe && (!running || first.ItemsPrinted > 0) ? first : null;
+        // Somebody has moved the rest of the batch down.
+        _putOff = running && _rest == null && queue.Any(batch => batch.Recipe == recipe && batch.ItemsPrinted > 0);
+    }
+    // BW end
 
     public void SetQueueInfo(ProtoId<LatheRecipePrototype>? recipeProto)
     {
         FabricatingContainer.Visible = recipeProto != null;
-        // BW start
-        _producing = recipeProto != null;
-        UpdateChosen();
-        // BW end
+        UpdateChosen(); // BW
         if (recipeProto == null)
             return;
 
@@ -427,13 +438,17 @@ public sealed partial class LatheMenu : FancyWindow
         FabricatingDisplayContainer.AddChild(picture);
 
         NameLabel.SetMessage(_lathe.GetRecipeName(recipe), defaultColor: DevicePalettes.Phosphor);
-        var batch = _running?.Recipe == recipeProto ? _running : null;
-        BatchLabel.Text = batch == null
-            ? Loc.GetString("bw-device-lathe-last")
-            : Loc.GetString("bw-device-lathe-batch", ("number", batch.ItemsPrinted), ("total", batch.ItemsRequested));
-        BatchBar.Visible = batch != null;
-        if (batch != null)
-            BatchBar.Level = batch.ItemsPrinted / (float) batch.ItemsRequested;
+        // The one that is being made is already counted as made.
+        var number = _rest == null ? 0 : _producing ? _rest.ItemsPrinted : _rest.ItemsPrinted + 1;
+        BatchLabel.Text = _rest != null
+            ? Loc.GetString("bw-device-lathe-batch", ("number", number), ("total", _rest.ItemsRequested))
+            : Loc.GetString(_putOff ? "bw-device-lathe-put-off" : "bw-device-lathe-last");
+        BatchBar.Visible = _rest != null;
+        BatchBar.Level = _rest == null ? 0 : (number - 1) / (float) _rest.ItemsRequested;
+        DeleteFabricating.Disabled = !_producing;
+        RestRow.Visible = _rest != null;
+        DelayRest.Disabled = _queued < 2;
+        RestLabel.Text = _rest == null ? string.Empty : Loc.GetString("bw-device-lathe-rest", ("count", _rest.ItemsRequested - _rest.ItemsPrinted));
         // BW end
     }
 

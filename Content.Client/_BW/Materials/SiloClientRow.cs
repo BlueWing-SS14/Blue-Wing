@@ -14,7 +14,7 @@ namespace Content.Client._BW.Materials;
 public sealed class SiloClientRow : ContainerButton
 {
     public const float StateWidth = 104;
-    public const float PlaceWidth = 184;
+    public const float PlaceWidth = 212;
 
     private readonly ScreenKey _state = new() { MouseFilter = MouseFilterMode.Ignore, MinWidth = StateWidth };
     private readonly Label _name = new() { StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true };

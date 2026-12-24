@@ -59,9 +59,26 @@ public sealed partial class MaterialDisplay : BoxContainer // BW
         var maxEjectableSheets = (int) MathF.Floor(sheets);
 
         // BW start
+        Sheets = sheets;
         AmountLabel.Text = $"{sheets:0.##}";
         PopulateButtons(maxEjectableSheets);
         UpdateUse();
+    }
+
+    public float Sheets { get; private set; }
+
+    /// <summary>
+    ///     Shows the stock beside the largest one in the list.
+    /// </summary>
+    public void Compare(float largest)
+    {
+        Swatch.Visible = false;
+        UseLabel.Visible = _use > 0;
+        Bar.Visible = true;
+        // All the bars have the same end, or they cannot be compared.
+        AmountLabel.MinWidth = 76;
+        AmountLabel.Align = Label.AlignMode.Right;
+        Bar.Level = largest > 0 ? Sheets / largest : 0;
     }
 
     private readonly Dictionary<int, ScreenKey> _keys = new();
@@ -71,7 +88,7 @@ public sealed partial class MaterialDisplay : BoxContainer // BW
     {
         var proto = _prototypeManager.Index<MaterialPrototype>(Material);
         ProductName.Text = Loc.GetString(proto.Name);
-        Swatch.Pattern = PatternOf(Material);
+        Swatch.Pattern = Bar.Pattern = PatternOf(Material);
         UpdateUse();
         if (!_canEject)
             return;

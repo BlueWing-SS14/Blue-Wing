@@ -36,6 +36,30 @@ public sealed partial class MaterialStorageControl : ScrollContainer
     public static readonly int[] EjectSteps = { 1, 5, 10 };
     public const float EjectKeyWidth = 32;
 
+    /// <summary>
+    ///     Whether the stocks are drawn as bars against the largest of them.
+    /// </summary>
+    public bool Compare { get; set; }
+
+    private void ApplyCompare()
+    {
+        CompareLabel.Visible = Compare && Head.Visible;
+        if (!Compare)
+            return;
+
+        var largest = 0f;
+        foreach (var child in MaterialList.Children)
+        {
+            if (child is MaterialDisplay display)
+                largest = MathF.Max(largest, display.Sheets);
+        }
+
+        foreach (var child in MaterialList.Children)
+        {
+            (child as MaterialDisplay)?.Compare(largest);
+        }
+    }
+
     private Dictionary<string, int> _use = new();
 
     public void SetUse(Dictionary<string, int> use)
@@ -121,6 +145,7 @@ public sealed partial class MaterialStorageControl : ScrollContainer
         Head.Visible = !NoMatsLabel.Visible;
         EjectHead.Visible = canEject;
         ApplyUse();
+        ApplyCompare();
         // BW end
         SiloLinkedLabel.Visible = _entityManager.TryGetComponent<OreSiloClientComponent>(_owner.Value, out var client) && client.Silo != null;
     }

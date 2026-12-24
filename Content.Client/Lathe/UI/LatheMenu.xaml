@@ -43,16 +43,26 @@
                             <screen:ScreenKey Name="StateSign" MouseFilter="Ignore" />
                             <Label Name="StateText" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
                         </BoxContainer>
+                        <!-- The part in the works and the rest of its batch are one thing -->
                         <BoxContainer Name="FabricatingContainer" Orientation="Horizontal" SeparationOverride="10" Visible="False">
                             <BoxContainer Name="FabricatingDisplayContainer" SetSize="64 64" VerticalAlignment="Center" />
                             <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" SeparationOverride="4">
                                 <RichTextLabel Name="NameLabel" />
-                                <Label Name="BatchLabel" StyleClasses="DeviceMarking" />
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                                    <Label Name="BatchLabel" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                                    <screen:ScreenKey Name="DeleteFabricating" Text="{Loc 'bw-device-lathe-cancel-part'}" Danger="True" MinWidth="86"
+                                                      ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}" />
+                                </BoxContainer>
                                 <device:DeviceSegments Name="BatchBar" />
+                                <BoxContainer Name="RestRow" Orientation="Horizontal" SeparationOverride="4">
+                                    <Label Name="RestLabel" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                                    <screen:ScreenKey Name="DelayRest" Text="{Loc 'bw-device-lathe-delay'}" ToolTip="{Loc 'bw-device-lathe-delay-tooltip'}" />
+                                    <screen:ScreenKey Name="DeleteRest" Text="{Loc 'bw-device-lathe-cancel-rest'}" Danger="True" MinWidth="86"
+                                                      ToolTip="{Loc 'bw-device-lathe-cancel-rest-tooltip'}" />
+                                </BoxContainer>
                             </BoxContainer>
-                            <Button Name="DeleteFabricating" Text="✖" VerticalAlignment="Center"
-                                    ToolTip="{Loc 'lathe-menu-delete-fabricating-tooltip'}" StyleClasses="negative" />
                         </BoxContainer>
+                        <screen:ScreenRule />
                         <Label Name="QueueHead" StyleClasses="DeviceMarking" />
                         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                             <BoxContainer Name="QueueList" Orientation="Vertical" HorizontalExpand="True" RectClipContent="True" />

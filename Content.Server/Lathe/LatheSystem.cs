@@ -292,6 +292,7 @@ namespace Content.Server.Lathe
                 producing = node.Value.Recipe;
 
             var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), producing);
+            state.Running = component.CurrentRecipe != null; // BW
             _uiSys.SetUiState(uid, LatheUiKey.Key, state);
         }
 
