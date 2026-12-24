@@ -35,9 +35,6 @@ public static class DevicePalettes
     public static readonly Color Rust = Color.FromHex("#B05A4E");
     public static readonly Color Selection = Color.FromHex("#1B2E37");
 
-    /// <summary>Tint of the glass in an oven door while the lamp inside is on. Over one, the screen itself is dark.</summary>
-    public static readonly Color OvenLight = new(5.4f, 3.3f, 1.7f);
-
     // Printed scales and paper.
     public static readonly Color DialInk = Color.FromHex("#16191B");
     public static readonly Color DialDanger = Color.FromHex("#7C2A21");

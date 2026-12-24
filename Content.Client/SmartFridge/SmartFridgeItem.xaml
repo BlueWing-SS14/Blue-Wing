@@ -1,13 +1,12 @@
-<!-- BW: a thing on a shelf with a tag under it -->
+<!-- BW: a place on the plan of the fridge -->
 <ContainerButton xmlns="https://spacestation14.io"
                  StyleClasses="button DeviceShelfItem">
     <Control>
-        <SpriteView Name="EntityView" SetSize="64 64" Scale="2 2" Margin="0 14 0 0"
-                    HorizontalAlignment="Center" VerticalAlignment="Top" />
-        <Label Name="AmountLabel" StyleClasses="DeviceReadout" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 2 6 0" />
-        <PanelContainer StyleClasses="DeviceTag" SetHeight="36" Margin="4 0 4 2" VerticalAlignment="Bottom" RectClipContent="True">
-            <RichTextLabel Name="NameLabel" StyleClasses="DeviceTag" VerticalAlignment="Center" HorizontalAlignment="Center" />
-        </PanelContainer>
+        <SpriteView Name="EntityView" SetSize="64 64" Scale="2 2" HorizontalAlignment="Center" VerticalAlignment="Top" />
+        <BoxContainer Orientation="Vertical" VerticalAlignment="Bottom" SetHeight="38" Margin="4 0" RectClipContent="True">
+            <Label Name="NameLabel" StyleClasses="DeviceReadoutGreen" Align="Center" ClipText="True" />
+            <Label Name="AmountLabel" StyleClasses="DeviceMarking" Align="Center" />
+        </BoxContainer>
         <Button Name="RemoveButton" Text="{Loc 'bw-device-fridge-remove'}" StyleClasses="ButtonSmall negative"
                 HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0 34 0 0" Visible="False" />
     </Control>

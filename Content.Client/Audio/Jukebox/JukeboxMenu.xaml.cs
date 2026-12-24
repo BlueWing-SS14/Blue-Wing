@@ -1,6 +1,7 @@
 // <BW>
 using System.Linq;
 using Content.Client._BW.Device;
+using Content.Client._BW.Jukebox;
 using Content.Client.Stylesheets;
 using Robust.Shared.Utility;
 // </BW>
@@ -91,6 +92,8 @@ public sealed partial class JukeboxMenu : FancyWindow
         foreach (var entry in jukeboxProtos.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase))
         {
             var (artist, title) = SplitName(entry.Name);
+            var code = GetCode(i++);
+            var tab = new JukeboxTab();
             var card = new ContainerButton
             {
                 ToggleMode = true,
@@ -105,7 +108,7 @@ public sealed partial class JukeboxMenu : FancyWindow
                         SeparationOverride = 8,
                         Children =
                         {
-                            new Label { Text = GetCode(i++), MinWidth = 26, StyleClasses = { DeviceClass.InkHeading }, VerticalAlignment = VAlignment.Center },
+                            new Label { Text = code, MinWidth = 26, StyleClasses = { DeviceClass.InkHeading }, VerticalAlignment = VAlignment.Center },
                             new BoxContainer
                             {
                                 Orientation = BoxContainer.LayoutOrientation.Vertical,
@@ -117,6 +120,7 @@ public sealed partial class JukeboxMenu : FancyWindow
                                     new Label { Text = artist, ClipText = true, StyleClasses = { DeviceClass.InkDim } },
                                 },
                             },
+                            tab,
                         },
                     },
                 },
@@ -128,12 +132,12 @@ public sealed partial class JukeboxMenu : FancyWindow
                 SelectCard(id);
                 OnSongSelected?.Invoke(id);
             };
-            _cards[id] = card;
+            _cards[id] = (card, code, tab);
             MusicList.AddChild(card);
         }
     }
 
-    private readonly Dictionary<string, ContainerButton> _cards = new();
+    private readonly Dictionary<string, (ContainerButton Button, string Code, JukeboxTab Tab)> _cards = new();
 
     /// <summary>
     ///     Letters and digits of an old selector: ten cards to a letter.
@@ -157,10 +161,11 @@ public sealed partial class JukeboxMenu : FancyWindow
     {
         foreach (var (song, card) in _cards)
         {
-            card.Pressed = song == id;
+            card.Button.Pressed = card.Tab.Out = song == id;
         }
 
         Turntable.Loaded = id != null;
+        SongCode.Text = Turntable.Code = id != null && _cards.TryGetValue(id, out var chosen) ? chosen.Code : string.Empty;
         if (id == null)
             return;
 
@@ -223,9 +228,9 @@ public sealed partial class JukeboxMenu : FancyWindow
 
         // BW start: a counter instead of a label
         _entManager.TryGetComponent(_audio, out AudioComponent? audio);
-        var played = (int) (audio?.PlaybackPosition ?? 0);
-        MinutesDrum.Value = played / 60;
-        SecondsDrum.Value = played % 60;
+        var left = (int) Math.Max(0, PlaybackSlider.MaxValue - (audio?.PlaybackPosition ?? 0));
+        MinutesDrum.Value = left / 60;
+        SecondsDrum.Value = left % 60;
 
         Turntable.Progress = audio != null && PlaybackSlider.MaxValue > 0 ? audio.PlaybackPosition / PlaybackSlider.MaxValue : null;
         Turntable.Playing = _audioSystem.IsPlaying(_audio, audio);

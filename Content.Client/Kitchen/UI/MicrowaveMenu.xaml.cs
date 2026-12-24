@@ -50,18 +50,67 @@ namespace Content.Client.Kitchen.UI
         }
 
         // BW start
+        private bool _done;
+        private TimeSpan _length;
+
         /// <summary>
-        ///     Lights the window in the door while the oven runs.
+        ///     The state line, the clock and the picture of what is inside.
         /// </summary>
-        public void SetLight(bool on)
+        public void ShowState(uint time, bool instant, EntityUid[] solids, IEntityManager entities)
         {
-            IngredientsPanel.ModulateSelfOverride = on ? DevicePalettes.OvenLight : null;
+            var started = IsBusy && !_busy;
+            _done = !IsBusy && (_busy || _done && solids.Length == 0);
+            _busy = IsBusy;
+            if (started)
+                _length = TimeSpan.FromSeconds(time);
+
+            StateSign.Text = Loc.GetString(IsBusy ? "bw-device-oven-heat" : _done ? "bw-device-oven-done" : solids.Length == 0 ? "bw-device-oven-empty" : "bw-device-oven-ready");
+            StateSign.Active = IsBusy || _done;
+            StateSign.Danger = IsBusy;
+            if (!IsBusy)
+            {
+                ProgressBar.Level = _done ? 1 : 0;
+                ShowTime(TimeSpan.FromSeconds(instant || _done ? 0 : time));
+            }
+
+            FooterLabel.SetMessage(Loc.GetString("microwave-menu-footer-flavor-left"), defaultColor: DevicePalettes.TextDim);
+            LoadLabel.Text = Loc.GetString("bw-device-oven-load", ("count", solids.Length));
+            SingleButton.Visible = solids.Length == 1;
+            IngredientsList.Visible = solids.Length != 1;
+            SingleView.SetEntity(solids.Length == 1 ? solids[0] : null);
+            SingleName.SetMessage(solids.Length == 1 && entities.TryGetComponent<MetaDataComponent>(solids[0], out var meta) ? meta.EntityName : string.Empty,
+                defaultColor: DevicePalettes.Phosphor);
+            DoorIcon.Ink = EjectButton.Disabled ? DevicePalettes.TextDim : DevicePalettes.Text;
+        }
+
+        private bool _busy;
+
+        public void ShowTime(TimeSpan time)
+        {
+            CookTimeInfoLabel.Text = $"{(int) time.TotalMinutes:00}:{time.Seconds:00}";
+        }
+
+        private void ShowProgress(TimeSpan left)
+        {
+            // An upgraded or broken oven may run longer than it was set to.
+            if (left > _length)
+                _length = left;
+            ShowTime(TimeSpan.FromSeconds(Math.Ceiling(left.TotalSeconds)));
+            ProgressBar.Level = _length > TimeSpan.Zero ? (float) (1 - left / _length) : 0;
         }
         // BW end
 
         public void ToggleBusyDisableOverlayPanel(bool shouldDisable)
         {
-            DisableCookingPanelOverlay.Visible = shouldDisable;
+            // BW start: the keys are off instead of a shade over the display
+            IngredientsList.MouseFilter = shouldDisable ? MouseFilterMode.Ignore : MouseFilterMode.Pass;
+            SingleButton.Disabled = shouldDisable;
+            InstantCookButton.Disabled = shouldDisable;
+            foreach (var button in CookTimeButtonVbox.Children)
+            {
+                ((Button) button).Disabled = shouldDisable;
+            }
+            // BW end
         }
 
         protected override void FrameUpdate(FrameEventArgs args)
@@ -73,8 +122,7 @@ namespace Content.Client.Kitchen.UI
 
             if (CurrentCooktimeEnd > _timing.CurTime)
             {
-                CookTimeInfoLabel.Text = Loc.GetString("microwave-bound-user-interface-cook-time-label",
-                ("time", CurrentCooktimeEnd.Subtract(_timing.CurTime).Seconds));
+                ShowProgress(CurrentCooktimeEnd - _timing.CurTime); // BW
             }
         }
 

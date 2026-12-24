@@ -21,17 +21,21 @@ SPDX-License-Identifier: MIT
             <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="16 14">
                 <jukebox:JukeboxTurntable Name="Turntable" VerticalAlignment="Center" />
                 <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
-                    <!-- The card of the record that is on, the counter below shows how long it has been playing -->
+                    <!-- The insert of the record that is on, the counter below shows how long it is to the end -->
                     <PanelContainer StyleClasses="DeviceTitleStrip" VerticalExpand="True">
-                        <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                            <RichTextLabel Name="SongName" HorizontalExpand="True" />
-                            <Label Name="SongArtist" StyleClasses="DeviceInkDim" ClipText="True" />
-                            <Control VerticalExpand="True" />
-                            <Label Name="SongLength" StyleClasses="DeviceInkDim" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                            <Label Name="SongCode" StyleClasses="DeviceInkHeading" VerticalAlignment="Top" />
+                            <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
+                                <RichTextLabel Name="SongName" HorizontalExpand="True" />
+                                <Label Name="SongArtist" StyleClasses="DeviceInkDim" ClipText="True" />
+                                <Control VerticalExpand="True" />
+                                <Label Name="SongLength" StyleClasses="DeviceInkDim" />
+                            </BoxContainer>
                         </BoxContainer>
                     </PanelContainer>
                     <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                         <device:DeviceSign Name="PlayingLamp" Text="{Loc 'bw-device-jukebox-playing'}" HorizontalExpand="True" />
+                        <Label Text="{Loc 'bw-device-jukebox-left'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
                         <device:DeviceDrum Name="MinutesDrum" Digits="2" />
                         <Label Text=":" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
                         <device:DeviceDrum Name="SecondsDrum" Digits="2" />

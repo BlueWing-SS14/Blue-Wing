@@ -8,21 +8,61 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
+<!-- BW: relaid as one display with what goes in and what comes out -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-            xmlns:ui="clr-namespace:Content.Client.Kitchen.UI"
             xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-            Title="{Loc grinder-menu-title}" MinSize="768 256">
-    <BoxContainer Orientation="Horizontal">
-        <BoxContainer Orientation="Vertical" VerticalAlignment="Top" Margin="8" MinWidth="100">
-            <Label Text="{Loc grinder-menu-auto-label}" HorizontalAlignment="Center"/>
-            <Button Name="AutoModeButton" Text="{Loc grinder-menu-auto-button-off}" TextAlign="Center" MinSize="64 48" Margin="0 0 0 16" />
-            <Label Text="{Loc grinder-menu-manual-label}" HorizontalAlignment="Center"/>
-            <Button Name="GrindButton" Text="{Loc grinder-menu-grind-button}" TextAlign="Center" MinSize="64 48" Margin="0 0 0 16" />
-            <Button Name="JuiceButton" Text="{Loc grinder-menu-juice-button}" TextAlign="Center" MinSize="64 48" />
+            xmlns:device="clr-namespace:Content.Client._BW.Device"
+            xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+            StyleClasses="DeviceMachine"
+            Title="{Loc grinder-menu-title}" MinSize="600 380" SetSize="640 420">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandService" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="12" Margin="16 14 16 16" VerticalExpand="True">
+            <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="4">
+                    <!-- What it is doing and why it is not -->
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <screen:ScreenKey Name="StateSign" MouseFilter="Ignore" />
+                        <Label Name="StateText" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="16" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                                <screen:ScreenIcon Kind="Knife" />
+                                <Label Name="ChamberHead" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                                <screen:ScreenKey Name="ChamberEjectButton" Text="{Loc bw-device-eject}" ToolTip="{Loc grinder-menu-chamber-content-box-button}" />
+                            </BoxContainer>
+                            <ItemList Name="ChamberContents" StyleClasses="DeviceBare" SelectMode="Button" VerticalExpand="True" MinSize="100 128" />
+                        </BoxContainer>
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                                <screen:ScreenIcon Name="BeakerIcon" Kind="Beaker" />
+                                <Label Name="BeakerHead" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
+                                <screen:ScreenKey Name="BeakerEjectButton" Text="{Loc bw-device-eject}" ToolTip="{Loc grinder-menu-beaker-content-box-button}" />
+                            </BoxContainer>
+                            <device:DeviceSegments Name="BeakerBar" />
+                            <Label Name="BeakerVolume" StyleClasses="DeviceMarking" />
+                            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                                <BoxContainer Name="BeakerContents" Orientation="Vertical" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                    </BoxContainer>
+                    <!-- Always there: what happens when something is put in -->
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc grinder-menu-auto-label}" StyleClasses="DeviceMarking" />
+                        <screen:ScreenKey Name="AutoModeButton" MinWidth="110" />
+                        <Label Name="AutoText" StyleClasses="DeviceMarking" HorizontalExpand="True" ClipText="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Button Name="GrindButton" Text="{Loc grinder-menu-grind-button}" TextAlign="Center" StyleClasses="ButtonBig" HorizontalExpand="True">
+                    <screen:ScreenIcon Name="GrindIcon" Kind="Gear" HorizontalAlignment="Left" />
+                </Button>
+                <Button Name="JuiceButton" Text="{Loc grinder-menu-juice-button}" TextAlign="Center" StyleClasses="ButtonBig" HorizontalExpand="True">
+                    <screen:ScreenIcon Name="JuiceIcon" Kind="Drop" HorizontalAlignment="Left" />
+                </Button>
+            </BoxContainer>
         </BoxContainer>
-
-        <ui:LabelledContentBox Name="ChamberContentBox" LabelText="{Loc grinder-menu-chamber-content-box-label}" ButtonText="{Loc grinder-menu-chamber-content-box-button}" VerticalExpand="True" HorizontalExpand="True" Margin="8" SizeFlagsStretchRatio="2"/>
-
-        <ui:LabelledContentBox Name="BeakerContentBox" LabelText="{Loc grinder-menu-beaker-content-box-label}" ButtonText="{Loc grinder-menu-beaker-content-box-button}" VerticalExpand="True" HorizontalExpand="True" Margin="8" SizeFlagsStretchRatio="2"/>
     </BoxContainer>
 </controls:FancyWindow>

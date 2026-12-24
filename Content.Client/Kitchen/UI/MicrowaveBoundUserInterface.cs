@@ -1,3 +1,4 @@
+using System.Linq; // BW
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Kitchen.Components;
 using JetBrains.Annotations;
@@ -35,6 +36,14 @@ namespace Content.Client.Kitchen.UI
                 SendPredictedMessage(new MicrowaveEjectSolidIndexedMessage(EntMan.GetNetEntity(_solids[args.ItemIndex])));
             };
 
+            // BW start: the large picture gives its thing out like the list does
+            _menu.SingleButton.OnPressed += _ =>
+            {
+                if (_solids.TryGetValue(0, out var solid))
+                    SendPredictedMessage(new MicrowaveEjectSolidIndexedMessage(EntMan.GetNetEntity(solid)));
+            };
+            // BW end
+
             _menu.OnCookTimeSelected += (args, buttonIndex) =>
             {
                 var selectedCookTime = (uint) 0;
@@ -47,16 +56,14 @@ namespace Content.Client.Kitchen.UI
                     // SendMessage(new MicrowaveSelectCookTimeMessage((int) selectedCookTime / 5, actualButton.CookTime));
                     SendPredictedMessage(new MicrowaveSelectCookTimeMessage((int) selectedCookTime / 5, actualButton.CookTime));
 
-                    _menu.CookTimeInfoLabel.Text = Loc.GetString("microwave-bound-user-interface-cook-time-label",
-                                                                    ("time", selectedCookTime));
+                    _menu.ShowTime(TimeSpan.FromSeconds(selectedCookTime)); // BW
                 }
                 else
                 {
                     // args.Button is a normal button aka instant cook button
                     SendPredictedMessage(new MicrowaveSelectCookTimeMessage((int) selectedCookTime, 0));
 
-                    _menu.CookTimeInfoLabel.Text = Loc.GetString("microwave-bound-user-interface-cook-time-label",
-                                                         ("time", Loc.GetString("microwave-menu-instant-button")));
+                    _menu.ShowTime(TimeSpan.Zero); // BW
                 }
             };
         }
@@ -69,24 +76,20 @@ namespace Content.Client.Kitchen.UI
                 return;
             }
 
-            _menu.IsBusy = cState.IsMicrowaveBusy;
+            // BW: the last state of a finished oven still says it is busy, only its end time is gone
+            var busy = cState.IsMicrowaveBusy && cState.CurrentCookTimeEnd > TimeSpan.Zero;
+            _menu.IsBusy = busy;
             _menu.CurrentCooktimeEnd = cState.CurrentCookTimeEnd;
 
-            _menu.ToggleBusyDisableOverlayPanel(cState.IsMicrowaveBusy || cState.ContainedSolids.Length == 0);
+            _menu.ToggleBusyDisableOverlayPanel(busy || cState.ContainedSolids.Length == 0);
             // TODO move this to a component state and ensure the net ids.
             RefreshContentsDisplay(EntMan.GetEntityArray(cState.ContainedSolids));
 
-            //Set the cook time info label
-            var cookTime = cState.ActiveButtonIndex == 0
-                ? Loc.GetString("microwave-menu-instant-button")
-                : cState.CurrentCookTime.ToString();
+            _menu.StartButton.Disabled = busy || cState.ContainedSolids.Length == 0;
+            _menu.EjectButton.Disabled = busy || cState.ContainedSolids.Length == 0;
 
 
-            _menu.CookTimeInfoLabel.Text = Loc.GetString("microwave-bound-user-interface-cook-time-label",
-                                                         ("time", cookTime));
-            _menu.StartButton.Disabled = cState.IsMicrowaveBusy || cState.ContainedSolids.Length == 0;
-            _menu.EjectButton.Disabled = cState.IsMicrowaveBusy || cState.ContainedSolids.Length == 0;
-
+            _menu.ShowState(cState.CurrentCookTime, cState.ActiveButtonIndex == 0, EntMan.GetEntityArray(cState.ContainedSolids).Where(uid => !EntMan.Deleted(uid)).ToArray(), EntMan); // BW
 
             //Set the correct button active button
             if (cState.ActiveButtonIndex == 0)
@@ -98,9 +101,6 @@ namespace Content.Client.Kitchen.UI
                 var currentlySelectedTimeButton = (Button) _menu.CookTimeButtonVbox.GetChild(cState.ActiveButtonIndex - 1);
                 currentlySelectedTimeButton.Pressed = true;
             }
-
-            //Set the "micowave light" ui color to indicate if the microwave is busy or not
-            _menu.SetLight(cState.IsMicrowaveBusy && cState.ContainedSolids.Length > 0); // BW
         }
 
         private void RefreshContentsDisplay(EntityUid[] containedSolids)

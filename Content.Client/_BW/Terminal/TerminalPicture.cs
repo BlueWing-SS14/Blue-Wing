@@ -176,7 +176,7 @@ public sealed class TerminalPicture : Control
     ///     The part of a sprite that has something on it. Found through click maps, textures are on the video card and
     ///     slow to read back.
     /// </summary>
-    private static UIBox2i GetBounds(IRsiStateLike icon, Texture texture)
+    public static UIBox2i GetBounds(IRsiStateLike icon, Texture texture)
     {
         var full = UIBox2i.FromDimensions(Vector2i.Zero, texture.Size);
         if (icon is not RSI.State state)

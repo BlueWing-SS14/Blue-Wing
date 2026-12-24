@@ -1,40 +1,58 @@
-<!-- BW: relaid as a wall box -->
+<!-- BW: relaid as an industrial oven with an electronic panel -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
-    StyleClasses="DeviceCabinet"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+    StyleClasses="DeviceEnamel"
     Title="{Loc 'microwave-menu-title'}"
-    MinSize="520 330">
+    MinSize="560 440">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandService" />
-        <Control VerticalExpand="True">
-            <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 8">
-                <!-- The door: what is inside shows through the glass -->
-                <PanelContainer StyleClasses="DevicePlate" HorizontalExpand="True">
-                    <PanelContainer Name="IngredientsPanel" Access="Public" StyleClasses="DeviceScreen">
-                        <ItemList Name="IngredientsList" Access="Public" StyleClasses="DeviceBare"
-                                  SelectMode="Button" ItemSeparation="5" MinSize="240 200"
-                                  VerticalExpand="True" HorizontalExpand="True" />
-                    </PanelContainer>
-                </PanelContainer>
-                <!-- The keypad -->
-                <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="170">
-                    <PanelContainer StyleClasses="DeviceScreen">
-                        <Label Name="CookTimeInfoLabel" Access="Public" StyleClasses="DeviceReadout" Align="Center" />
-                    </PanelContainer>
-                    <GridContainer Name="CookTimeButtonVbox" Access="Public" Columns="3" HSeparationOverride="2" VSeparationOverride="2" />
-                    <Button Name="InstantCookButton" Access="Public" Text="{Loc 'microwave-menu-instant-button'}" ToggleMode="True" TextAlign="Center" />
-                    <Control VerticalExpand="True" />
-                    <Button Name="StartButton" Access="Public" Text="{Loc 'microwave-menu-start-button'}" StyleClasses="positive ButtonBig" TextAlign="Center" />
-                    <Button Name="EjectButton" Access="Public" Text="{Loc 'microwave-menu-eject-all-text'}"
-                            ToolTip="{Loc 'microwave-menu-eject-all-tooltip'}" StyleClasses="negative" TextAlign="Center" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="14" Margin="16 14 16 8" VerticalExpand="True">
+            <!-- What is inside -->
+            <PanelContainer Name="IngredientsPanel" Access="Public" StyleClasses="DeviceScreen" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
+                    <Label Name="LoadLabel" StyleClasses="DeviceMarking" />
+                    <!-- One thing is shown large, several are a list. Both give out what is pressed -->
+                    <ContainerButton Name="SingleButton" Access="Public" VerticalExpand="True" StyleClasses="DeviceRow" Visible="False">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalAlignment="Center">
+                            <SpriteView Name="SingleView" SetSize="128 128" Stretch="Fill" OverrideDirection="South" HorizontalAlignment="Center" />
+                            <RichTextLabel Name="SingleName" HorizontalAlignment="Center" />
+                        </BoxContainer>
+                    </ContainerButton>
+                    <ItemList Name="IngredientsList" Access="Public" StyleClasses="DeviceBare"
+                              SelectMode="Button" ItemSeparation="5" MinSize="240 200"
+                              VerticalExpand="True" HorizontalExpand="True" />
                 </BoxContainer>
+            </PanelContainer>
+            <!-- The panel -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" MinWidth="210">
+                <PanelContainer StyleClasses="DeviceScreen">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
+                        <screen:ScreenKey Name="StateSign" Active="True" MouseFilter="Ignore" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalAlignment="Center">
+                            <Label Name="CookTimeInfoLabel" Access="Public" StyleClasses="DeviceReadoutGreenBig" />
+                            <Label Name="UnitLabel" Text="{Loc 'bw-device-time-minutes'}" StyleClasses="DeviceMarking" VerticalAlignment="Bottom" />
+                        </BoxContainer>
+                        <device:DeviceSegments Name="ProgressBar" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Label Text="{Loc 'bw-device-oven-programs'}" StyleClasses="DeviceMarking" />
+                <GridContainer Name="CookTimeButtonVbox" Access="Public" Columns="3" HSeparationOverride="2" VSeparationOverride="2" />
+                <Button Name="InstantCookButton" Access="Public" Text="{Loc 'microwave-menu-instant-button'}" ToggleMode="True" TextAlign="Center" />
+                <Control VerticalExpand="True" />
+                <Button Name="StartButton" Access="Public" Text="{Loc 'microwave-menu-start-button'}" StyleClasses="positive ButtonBig" TextAlign="Center" />
+                <Button Name="EjectButton" Access="Public" Text="{Loc 'bw-device-oven-eject'}" MinHeight="34"
+                        ToolTip="{Loc 'microwave-menu-eject-all-tooltip'}" TextAlign="Center">
+                    <screen:ScreenIcon Name="DoorIcon" Kind="Door" HorizontalAlignment="Left" />
+                </Button>
             </BoxContainer>
-            <PanelContainer Name="DisableCookingPanelOverlay" StyleClasses="DeviceShade" MouseFilter="Stop" />
-        </Control>
-        <BoxContainer Orientation="Horizontal" Margin="16 0 16 8">
-            <Label Text="{Loc 'microwave-menu-footer-flavor-left'}" StyleClasses="WindowFooterText" HorizontalExpand="True" ClipText="True" />
-            <Label Text="{Loc 'microwave-menu-footer-flavor-right'}" StyleClasses="WindowFooterText" />
+        </BoxContainer>
+        <!-- Vents and the marking of the maker -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="18 0 18 10">
+            <PanelContainer StyleClasses="DeviceGrille" MinSize="96 16" VerticalAlignment="Center" />
+            <RichTextLabel Name="FooterLabel" HorizontalExpand="True" VerticalAlignment="Center" />
+            <Label Text="{Loc 'microwave-menu-footer-flavor-right'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

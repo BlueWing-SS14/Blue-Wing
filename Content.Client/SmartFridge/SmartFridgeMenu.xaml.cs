@@ -33,6 +33,7 @@ public sealed partial class SmartFridgeMenu : FancyWindow
 
     public void Populate(Entity<SmartFridgeComponent> ent)
     {
+        CheckGiven(ent.Comp);
         var data = new List<SmartFridgeListData>();
         foreach (var entry in ent.Comp.Entries)
         {
@@ -59,7 +60,7 @@ public sealed partial class SmartFridgeMenu : FancyWindow
         foreach (var entry in data)
         {
             var item = new SmartFridgeItem(entry);
-            item.OnPressed += _ => OnItemSelected?.Invoke(item.Data);
+            item.OnPressed += _ => Request(item);
             item.OnMouseEntered += _ => Show(item);
             item.RemoveButtonPressed += () => OnRemoveButtonPressed?.Invoke(item.Data);
             _items.Add(item);
@@ -69,6 +70,32 @@ public sealed partial class SmartFridgeMenu : FancyWindow
         EmptyPanel.Visible = _items.Count == 0;
         Show(null);
         Filter();
+    }
+
+    // What was asked for and how much of it there was.
+    private (SmartFridgeEntry Entry, int Amount)? _asked;
+
+    private void Request(SmartFridgeItem item)
+    {
+        _asked = item.Data.Amount > 0 ? (item.Data.Entry, item.Data.Amount) : null;
+        OnItemSelected?.Invoke(item.Data);
+    }
+
+    /// <summary>
+    ///     Says that a thing was given out only once there is really less of it.
+    /// </summary>
+    private void CheckGiven(SmartFridgeComponent comp)
+    {
+        if (_asked is not { } asked)
+            return;
+
+        var left = comp.ContainedEntries.TryGetValue(asked.Entry, out var items) ? items.Count : 0;
+        if (left >= asked.Amount)
+            return;
+
+        _asked = null;
+        GivenLabel.Visible = true;
+        GivenLabel.SetMessage(Loc.GetString("bw-device-fridge-given", ("name", asked.Entry.Name)), defaultColor: DevicePalettes.Phosphor);
     }
 
     private void Filter()
@@ -89,7 +116,9 @@ public sealed partial class SmartFridgeMenu : FancyWindow
         _shown = item;
         var stocked = item != null && item.Data.Representative.IsValid();
         ShownView.SetEntity(stocked ? item!.Data.Representative : null);
-        ShownName.SetMessage(FormattedMessage.FromUnformatted(item?.Data.Entry.Name ?? Loc.GetString("bw-device-fridge-hint")),
+        ShownCode.Text = item == null ? string.Empty : Shelves.GetCode(_items.IndexOf(item));
+        ShownName.SetMessage(FormattedMessage.FromUnformatted(item?.Data.Entry.Name
+                ?? Loc.GetString("bw-device-fridge-summary", ("kinds", _items.Count), ("count", _items.Sum(i => i.Data.Amount)))),
             defaultColor: item == null ? DevicePalettes.PhosphorSoft : DevicePalettes.Phosphor);
         ShownAmount.Visible = item != null;
         ShownAmount.Value = item?.Data.Amount.ToString();
@@ -98,6 +127,6 @@ public sealed partial class SmartFridgeMenu : FancyWindow
 
     public void SetFlavorText(string flavor)
     {
-        LeftFlavorLabel.SetMessage(FormattedMessage.FromUnformatted(flavor), defaultColor: DevicePalettes.Ink);
+        LeftFlavorLabel.SetMessage(FormattedMessage.FromUnformatted(flavor), defaultColor: DevicePalettes.TextDim);
     }
 }

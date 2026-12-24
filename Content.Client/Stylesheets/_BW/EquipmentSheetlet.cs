@@ -68,8 +68,8 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
             E<PanelContainer>().Class(DeviceClass.TitleStrip).Panel(strip).Prop(Control.StylePropertyModulateSelf, new Color(0.8f, 0.81f, 0.82f)),
 
             Key(DeviceClass.ShelfItem).Box(new StyleBoxFlat(Color.Transparent)),
-            Key(DeviceClass.ShelfItem).PseudoHovered().Box(new StyleBoxFlat(DevicePalettes.Accent.WithAlpha(0.1f))),
-            Key(DeviceClass.ShelfItem).PseudoPressed().Box(new StyleBoxFlat(DevicePalettes.Accent.WithAlpha(0.18f))),
+            Key(DeviceClass.ShelfItem).PseudoHovered().Box(new StyleBoxFlat(DevicePalettes.Phosphor.WithAlpha(0.12f))),
+            Key(DeviceClass.ShelfItem).PseudoPressed().Box(new StyleBoxFlat(DevicePalettes.Phosphor.WithAlpha(0.22f))),
         ]);
 
         foreach (var state in new[]

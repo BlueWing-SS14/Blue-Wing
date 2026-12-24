@@ -606,7 +606,8 @@ def record_label(frames=8, size=30):
                     k = 0.45
                 elif v < -4 and r > 5:
                     k = 0.95
-                if -9 < v < -7 and abs(u) < 7 or 5 < v < 6.4 and abs(u) < 8 or 8 < v < 9.4 and abs(u) < 4:
+                # The upper half is left clean, the game types the code of the card there.
+                if 5 < v < 6.4 and abs(u) < 8 or 8 < v < 9.4 and abs(u) < 4:
                     k = 0.3
                 if r < 3.2:
                     k = 0.55
@@ -835,43 +836,6 @@ def pull_tab(pressed=False):
         for y in range(top, 9):
             img.putpixel((x, y), grey(0.45))
             img.putpixel((x + 1, y), grey(0.98))
-    return img
-
-
-def shelf(w=32, h=10):
-    """A wire shelf seen from slightly above: the bars and the front rail. Tiled across."""
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    for x in range(1, w, 4):
-        d.line((x, 0, x, 5), fill=shade(CHROME, 0.5))
-        d.line((x + 1, 0, x + 1, 5), fill=shade(CHROME, 0.32))
-    d.line((0, 0, w - 1, 0), fill=shade(CHROME, 0.45))
-    d.rectangle((0, 5, w - 1, 9), fill=shade(CHROME, 0.75))
-    d.line((0, 5, w - 1, 5), fill=shade(CHROME, 1.25))
-    d.line((0, 8, w - 1, 8), fill=shade(CHROME, 0.5))
-    d.line((0, 9, w - 1, 9), fill=rgba(OUTLINE))
-    return img
-
-
-def glare(w=150, h=150):
-    """Two flat reflections across a pane of glass."""
-    img = new(w, h)
-    px = img.load()
-    for y in range(h):
-        for x in range(w):
-            k = x + y
-            if 74 < k < 104 or 110 < k < 118:
-                px[x, y] = (200, 224, 232, 11)
-    return img
-
-
-def cold_wall(size=32):
-    """The lit back wall inside a fridge: ribbed panels."""
-    img = new(size, size, "#1B2529")
-    d = ImageDraw.Draw(img)
-    for x in range(0, size, 8):
-        d.line((x, 0, x, size - 1), fill=rgba("#141C1F"))
-        d.line((x + 1, 0, x + 1, size - 1), fill=rgba("#223036"))
     return img
 
 
@@ -1218,9 +1182,6 @@ def main():
     save(weight(), "weight.png")
     save(pull_tab(), "pull_tab.png")
     save(pull_tab(pressed=True), "pull_tab_pressed.png")
-    save(shelf(), "shelf.png")
-    save(glare(), "glare.png")
-    save(cold_wall(), "cold_wall.png")
     save(hatch(), "hatch.png")
     save(grille(), "grille.png")
     save(feed_slot(), "feed_slot.png")

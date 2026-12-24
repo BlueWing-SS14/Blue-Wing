@@ -41,7 +41,12 @@ public sealed partial class JukeboxTurntable : BaseButton
     private int _frame;
     private float _arm = RestAngle;
 
+    private readonly Font _font;
+
     public bool Playing { get; set; }
+
+    /// <summary>The code of the card, typed on the label of its record.</summary>
+    public string Code { get; set; } = string.Empty;
 
     /// <summary>Whether a record lies on the plate.</summary>
     public bool Loaded { get; set; }
@@ -57,6 +62,7 @@ public sealed partial class JukeboxTurntable : BaseButton
 
         _record = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "record.png");
         _label = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "record_label.png");
+        _font = _cache.GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
         MouseFilter = MouseFilterMode.Stop;
         SetSize = new Vector2(236, 200);
     }
@@ -104,9 +110,33 @@ public sealed partial class JukeboxTurntable : BaseButton
 
             var size = _label.Height;
             DrawCentered(handle, _label, UIBox2.FromDimensions(_frame * size, 0, size, size), LabelColor);
+            DrawCode(handle);
+        }
+        else
+        {
+            // Nothing but the washer on the spindle.
+            handle.DrawCircle(Center * UIScale, 16 * UIScale, DevicePalettes.Outline);
+            handle.DrawCircle(Center * UIScale, 14 * UIScale, DevicePalettes.TextDim);
+            handle.DrawCircle(Center * UIScale, 11 * UIScale, DevicePalettes.TextFaint);
+            handle.DrawCircle(Center * UIScale, 5 * UIScale, DevicePalettes.Outline);
+            handle.DrawCircle(Center * UIScale, 3 * UIScale, DevicePalettes.Text);
         }
 
         DrawArm(handle);
+    }
+
+    /// <summary>
+    ///     The code turns together with the paper it is typed on.
+    /// </summary>
+    private void DrawCode(DrawingHandleScreen handle)
+    {
+        var old = handle.GetTransform();
+        var turn = Matrix3x2.CreateRotation(MathF.Tau * _frame / Frames, Center * UIScale);
+        handle.SetTransform(turn * old);
+        var size = handle.GetDimensions(_font, Code, UIScale);
+        var at = Center * UIScale - new Vector2(size.X / 2, 9 * UIScale + size.Y);
+        handle.DrawString(_font, new Vector2(MathF.Round(at.X), MathF.Round(at.Y)), Code, UIScale, DevicePalettes.Ink);
+        handle.SetTransform(old);
     }
 
     private void DrawCentered(DrawingHandleScreen handle, Texture texture, UIBox2 region, Color color)
