@@ -8,4 +8,4 @@ namespace Content.Trauma.Common.Radio;
 /// Broadcast when a message goes through telecoms, so listeners can change what everyone hears.
 /// </summary>
 [ByRefEvent]
-public record struct DistortRadioMessageEvent(MapId Map, string Message);
+public record struct DistortRadioMessageEvent(MapId Map, string Channel, string Message);

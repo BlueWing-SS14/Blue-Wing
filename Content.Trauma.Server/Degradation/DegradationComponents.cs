@@ -2,6 +2,7 @@
 
 using Content.Shared.Destructible.Thresholds;
 using Content.Shared.EntityTable.EntitySelectors;
+using Robust.Shared.Audio;
 using Robust.Shared.Map;
 
 namespace Content.Trauma.Server.Degradation;
@@ -99,6 +100,12 @@ public sealed partial class TurbulenceRuleComponent : Component
     [DataField]
     public float ThrowSpeed = 10f;
 
+    [DataField]
+    public LocId Announcement = "degradation-turbulence-announcement";
+
+    [DataField]
+    public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Announcements/attention.ogg");
+
     [ViewVariables]
     public EntityUid? Station;
 
@@ -122,7 +129,7 @@ public sealed partial class GravityFailureRuleComponent : Component;
 public sealed partial class TelecomsFailureRuleComponent : Component;
 
 /// <summary>
-/// A telecommunication server that distorts every message on its map.
+/// A telecommunication server that distorts messages on its channels, unless a working one serves them too.
 /// </summary>
 [RegisterComponent, Access(typeof(TelecomsFailureRule))]
 public sealed partial class FaultyTelecomServerComponent : Component

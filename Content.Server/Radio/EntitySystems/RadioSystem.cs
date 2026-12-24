@@ -133,7 +133,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
         // <Trauma> - faulty telecoms; message itself has to stay the same for _messages
         if (!channel.LongRange && !_exemptQuery.HasComp(radioSource))
         {
-            var distortEv = new DistortRadioMessageEvent(Transform(radioSource).MapID, filteredMessage);
+            var distortEv = new DistortRadioMessageEvent(Transform(radioSource).MapID, channel.ID, filteredMessage);
             RaiseLocalEvent(ref distortEv);
             filteredMessage = distortEv.Message;
         }

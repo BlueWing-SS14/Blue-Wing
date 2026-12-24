@@ -97,8 +97,5 @@
       max: 15
   - type: StationEvent
     weight: 15
-    startAnnouncement: degradation-turbulence-announcement
-    startAudio:
-      path: /Audio/Announcements/attention.ogg
     duration: 40 # has to be longer than every jerk together
   - type: TurbulenceRule

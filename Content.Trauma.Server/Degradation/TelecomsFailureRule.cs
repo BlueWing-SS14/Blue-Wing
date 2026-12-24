@@ -50,15 +50,20 @@ public sealed partial class TelecomsFailureRule : StationEventSystem<TelecomsFai
     [SubscribeLocalEvent]
     private void OnDistortMessage(ref DistortRadioMessageEvent args)
     {
-        var query = EntityQueryEnumerator<FaultyTelecomServerComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var xform))
+        FaultyTelecomServerComponent? faulty = null;
+        var query = EntityQueryEnumerator<TelecomServerComponent, EncryptionKeyHolderComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var keys, out var xform))
         {
-            if (xform.MapID != args.Map || !_power.IsPowered(uid))
+            if (xform.MapID != args.Map || !keys.Channels.Contains(args.Channel) || !_power.IsPowered(uid))
                 continue;
 
-            args.Message = _distortion.Distort(args.Message, comp.Distortion);
-            return;
+            // a working server takes the channel over
+            if (!TryComp(uid, out faulty))
+                return;
         }
+
+        if (faulty != null)
+            args.Message = _distortion.Distort(args.Message, faulty.Distortion);
     }
 
     [SubscribeLocalEvent]

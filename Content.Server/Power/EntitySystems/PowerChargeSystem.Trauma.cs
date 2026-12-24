@@ -17,10 +17,15 @@ public sealed partial class PowerChargeSystem
 
         ent.Comp.Charge = 0;
         ent.Comp.NeedUIUpdate = true;
-        if (!ent.Comp.Active)
+        var active = ent.Comp.Active;
+        ent.Comp.Active = false;
+        // without power the charge stays at zero, so the update loop would never do this
+        if (TryComp<ApcPowerReceiverComponent>(ent, out var receiver))
+            UpdateState((ent, ent.Comp, receiver));
+
+        if (!active)
             return;
 
-        ent.Comp.Active = false;
         var ev = new ChargedMachineDeactivatedEvent();
         RaiseLocalEvent(ent, ref ev);
     }

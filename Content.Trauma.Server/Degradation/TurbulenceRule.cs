@@ -17,15 +17,28 @@ public sealed partial class TurbulenceRule : StationEventSystem<TurbulenceRuleCo
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
 
-    protected override void Started(Entity<TurbulenceRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
+    /// <summary>
+    /// The station is picked before the delay, only its people are warned.
+    /// </summary>
+    protected override void Added(Entity<TurbulenceRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
-        base.Started(ent, ref args);
+        base.Added(ent, ref args);
 
         if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station))
             return;
 
+        ent.Comp1.Station = station.Value;
+        ChatSystem.DispatchStationAnnouncement(station.Value, Loc.GetString(ent.Comp1.Announcement), announcementSound: ent.Comp1.Sound);
+    }
+
+    protected override void Started(Entity<TurbulenceRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
+    {
+        base.Started(ent, ref args);
+
         var comp = ent.Comp1;
-        comp.Station = station.Value;
+        if (comp.Station == null)
+            return;
+
         comp.JerksLeft = comp.Jerks.Next(RobustRandom);
         comp.NextJerk = Timing.CurTime + RobustRandom.Next(comp.MinDelay, comp.MaxDelay);
     }

@@ -6,6 +6,7 @@ using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Station.Components;
 using Content.Trauma.Common.Doors;
 using Content.Trauma.Common.Effects;
 using Robust.Shared.Player;
@@ -22,11 +23,15 @@ public sealed partial class AirlockFailureRule : StationEventSystem<AirlockFailu
     {
         base.Started(ent, ref args);
 
+        if (!Station.TryGetRandomStation<StationEventEligibleComponent>(out var station))
+            return;
+
         var crew = new List<EntityUid>();
-        var query = EntityQueryEnumerator<ActorComponent, HumanoidProfileComponent>();
-        while (query.MoveNext(out var uid, out _, out _))
+        var query = EntityQueryEnumerator<ActorComponent, HumanoidProfileComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out _, out var xform))
         {
-            crew.Add(uid);
+            if (Station.GetOwningStation(uid, xform) == station.Value.Owner)
+                crew.Add(uid);
         }
 
         if (crew.Count == 0)
@@ -44,6 +49,8 @@ public sealed partial class AirlockFailureRule : StationEventSystem<AirlockFailu
     {
         if (args.User is not { } user ||
             !TryComp<AirlockFailerComponent>(user, out var failer) ||
+            // only the station is worn out, not CentComm or someone's base
+            !HasComp<StationEventEligibleComponent>(Station.GetOwningStation(ent)) ||
             !RobustRandom.Prob(failer.Chance) ||
             !_door.TrySetBoltDown(ent, true))
             return;

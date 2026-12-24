@@ -5,6 +5,8 @@ using System.Linq;
 using Content.IntegrationTests.Tests.Interaction;
 using Content.Server.Communications;
 using Content.Server.GameTicking;
+using Content.Server.Power.Components;
+using Content.Server.Power.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Server.StationEvents.Components;
 using Content.Shared.Buckle;
@@ -14,10 +16,12 @@ using Content.Shared.Doors.Systems;
 using Content.Shared.EntityTable;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Maps;
+using Content.Shared.Power;
 using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Content.Trauma.Common.Radio;
 using Content.Trauma.Server.Degradation;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 
 namespace Content.IntegrationTests.Tests._Trauma;
@@ -76,7 +80,7 @@ public sealed class DegradationTest : InteractionTest
         var airlock = await Spawn("Airlock");
         await Server.WaitPost(() =>
         {
-            SEntMan.GetComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(airlock).NeedsPower = false;
+            SEntMan.GetComponent<ApcPowerReceiverComponent>(airlock).NeedsPower = false;
         });
         await RunTicks(5);
         await Server.WaitPost(() => _door.StartOpening(airlock, user: SPlayer));
@@ -110,7 +114,7 @@ public sealed class DegradationTest : InteractionTest
     {
         await SetupStation();
         var server = await Spawn("TelecomServerFilled");
-        await Server.WaitPost(() => SEntMan.GetComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(server).NeedsPower = false);
+        await Server.WaitPost(() => SEntMan.GetComponent<ApcPowerReceiverComponent>(server).NeedsPower = false);
         await RunTicks(5);
 
         var message = new string('a', 500);
@@ -119,6 +123,47 @@ public sealed class DegradationTest : InteractionTest
         await StartRule("DegradationTelecoms");
         Assert.That(SEntMan.HasComponent<FaultyTelecomServerComponent>(server));
         Assert.That(await Distort(message), Is.Not.EqualTo(message));
+        Assert.That(await Distort(message, "NoSuchChannel"), Is.EqualTo(message), "It must only spoil its own channels");
+
+        // the working one has to take over
+        var spare = await Spawn("TelecomServerFilled");
+        await Server.WaitPost(() => SEntMan.GetComponent<ApcPowerReceiverComponent>(spare).NeedsPower = false);
+        await RunTicks(5);
+        Assert.That(await Distort(message), Is.EqualTo(message));
+    }
+
+    /// <summary>
+    /// People who aren't on the station must not break its airlocks.
+    /// </summary>
+    [Test]
+    public async Task OutsidersDoNotJamAirlocks()
+    {
+        await SetupStation();
+        await Server.WaitPost(() =>
+        {
+            var map = SEntMan.System<SharedMapSystem>().CreateMap(out _);
+            SEntMan.System<SharedTransformSystem>().SetCoordinates(SPlayer, new EntityCoordinates(map, default));
+        });
+        await StartRule("DegradationAirlocks");
+        Assert.That(SEntMan.HasComponent<AirlockFailerComponent>(SPlayer), Is.False);
+    }
+
+    /// <summary>
+    /// A generator without power has to look empty after losing its charge.
+    /// </summary>
+    [Test]
+    public async Task DischargeUpdatesUnpoweredGenerator()
+    {
+        var generator = await Spawn("GravityGenerator");
+        await Server.WaitPost(() =>
+        {
+            var appearance = SEntMan.System<SharedAppearanceSystem>();
+            SEntMan.GetComponent<PowerChargeComponent>(generator).Charge = 1;
+            appearance.SetData(generator, PowerChargeVisuals.Charge, 1f);
+            SEntMan.System<PowerChargeSystem>().Discharge(generator);
+            Assert.That(appearance.TryGetData<float>(generator, PowerChargeVisuals.Charge, out var charge));
+            Assert.That(charge, Is.Zero);
+        });
     }
 
     /// <summary>
@@ -171,12 +216,12 @@ public sealed class DegradationTest : InteractionTest
         await RunTicks(2);
     }
 
-    private async Task<string> Distort(string message)
+    private async Task<string> Distort(string message, string channel = "Common")
     {
         var result = string.Empty;
         await Server.WaitPost(() =>
         {
-            var ev = new DistortRadioMessageEvent(MapData.MapId, message);
+            var ev = new DistortRadioMessageEvent(MapData.MapId, channel, message);
             SEntMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
             result = ev.Message;
         });
