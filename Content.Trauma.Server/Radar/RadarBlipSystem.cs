@@ -1,20 +1,71 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Projectiles;
+using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Trauma.Common.Radar;
+using Content.Trauma.Shared.FireControl;
 using Content.Trauma.Shared.Radar;
+using Robust.Server.Player;
+using Robust.Shared.Enums;
+using Robust.Shared.Player;
+using Robust.Shared.Timing;
 
 namespace Content.Trauma.Server.Radar;
 
 public sealed partial class RadarBlipSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _xform = default!;
+    // BW start: Request limits
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+
+    // Clients ask every 250 ms, this leaves some room for jitter.
+    private static readonly TimeSpan MinRequestInterval = TimeSpan.FromMilliseconds(100);
+    private const int MaxReportEntries = 1024;
+
+    private static readonly Enum[] RadarUiKeys =
+    [
+        RadarConsoleUiKey.Key,
+        ShuttleConsoleUiKey.Key,
+        FireControlConsoleUiKey.Key,
+    ];
+
+    private readonly Dictionary<ICommonSession, TimeSpan> _nextRequest = new();
+    // BW end
+
     public override void Initialize()
     {
         base.Initialize();
         SubscribeNetworkEvent<RequestBlipsEvent>(OnBlipsRequested);
+        _player.PlayerStatusChanged += OnPlayerStatusChanged; // BW
     }
+
+    // BW start: Request limits
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _player.PlayerStatusChanged -= OnPlayerStatusChanged;
+    }
+
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
+    {
+        if (args.NewStatus == SessionStatus.Disconnected)
+            _nextRequest.Remove(args.Session);
+    }
+
+    private bool IsViewingRadar(EntityUid user, EntityUid radar)
+    {
+        foreach (var key in RadarUiKeys)
+        {
+            if (_ui.IsUiOpen(radar, key, user))
+                return true;
+        }
+
+        return false;
+    }
+    // BW end
 
     private void OnBlipsRequested(RequestBlipsEvent ev, EntitySessionEventArgs args)
     {
@@ -23,6 +74,17 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
         if (!TryComp<RadarConsoleComponent>(radarUid, out var radar))
             return;
+
+        // BW start: Only report to players looking at this radar
+        if (args.SenderSession.AttachedEntity is not { } user || !IsViewingRadar(user, radarUid.Value))
+            return;
+
+        var now = _timing.CurTime;
+        if (_nextRequest.TryGetValue(args.SenderSession, out var next) && now < next)
+            return;
+
+        _nextRequest[args.SenderSession] = now + MinRequestInterval;
+        // BW end
 
         var blips = AssembleBlipsReport((EntityUid) radarUid, radar);
         var hitscans = AssembleHitscanReport((EntityUid) radarUid, radar);
@@ -45,7 +107,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
             var blipQuery = EntityQueryEnumerator<RadarBlipComponent, TransformComponent>();
 
-            while (blipQuery.MoveNext(out var blipUid, out var blip, out var blipXform))
+            while (blips.Count < MaxReportEntries && blipQuery.MoveNext(out var blipUid, out var blip, out var blipXform))
             {
                 if (!blip.Enabled)
                     continue;
@@ -146,7 +208,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
         var hitscanQuery = EntityQueryEnumerator<HitscanRadarComponent>();
 
-        while (hitscanQuery.MoveNext(out var hitscan))
+        while (hitscans.Count < MaxReportEntries && hitscanQuery.MoveNext(out var hitscan))
         {
             if (!hitscan.Enabled)
                 continue;

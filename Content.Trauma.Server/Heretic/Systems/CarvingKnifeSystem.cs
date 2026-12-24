@@ -70,15 +70,16 @@ public sealed partial class CarvingKnifeSystem : EntitySystem
         SubscribeNetworkEvent<ButtonTagPressedEvent>(OnPressed);
     }
 
-    private void OnPressed(ButtonTagPressedEvent ev)
+    private void OnPressed(ButtonTagPressedEvent ev, EntitySessionEventArgs args)
     {
         if (ev.Id != CarvingAlertedStatusEffectComponent.Id)
             return;
 
-        if (!TryGetEntity(ev.User, out var ent))
+        // BW start: Only the player's own entity can use the button
+        if (args.SenderSession.AttachedEntity is not { } user || GetEntity(ev.User) != user)
             return;
+        // BW end
 
-        var user = ent.Value;
         if (!_status.TryEffectsWithComp<CarvingAlertedStatusEffectComponent>(user, out var effects) ||
             effects.Count == 0)
             return;

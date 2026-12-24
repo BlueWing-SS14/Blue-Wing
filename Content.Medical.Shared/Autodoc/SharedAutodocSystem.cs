@@ -18,6 +18,7 @@ using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Timing;
+using System.Diagnostics.CodeAnalysis; // BW
 using System.Linq;
 
 namespace Content.Medical.Shared.Autodoc;
@@ -89,10 +90,9 @@ public abstract partial class SharedAutodocSystem : EntitySystem
         if (IsActive(ent))
             return;
 
-        if (args.Program >= ent.Comp.Programs.Count)
+        if (!TryGetProgram(ent, args.Program, out var program)) // BW
             return;
 
-        var program = ent.Comp.Programs[args.Program];
         program.SkipFailed ^= true;
         Dirty(ent);
 
@@ -383,7 +383,7 @@ public abstract partial class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool RemoveProgram(Entity<AutodocComponent> ent, int index)
     {
-        if (IsActive(ent) || index >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || !TryGetProgram(ent, index, out _)) // BW
             return false;
 
         ent.Comp.Programs.RemoveAt(index);
@@ -396,10 +396,9 @@ public abstract partial class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool AddStep(Entity<AutodocComponent> ent, int programIndex, IAutodocStep step, int index, EntityUid user)
     {
-        if (IsActive(ent) || programIndex >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || !TryGetProgram(ent, programIndex, out var program)) // BW
             return false;
 
-        var program = ent.Comp.Programs[programIndex];
         if (program.Steps.Count >= ent.Comp.MaxProgramSteps || index < 0 || index > program.Steps.Count)
             return false;
 
@@ -415,17 +414,24 @@ public abstract partial class SharedAutodocSystem : EntitySystem
     /// </summary>
     public bool RemoveStep(Entity<AutodocComponent> ent, int programIndex, int step)
     {
-        if (IsActive(ent) || programIndex >= ent.Comp.Programs.Count)
+        if (IsActive(ent) || !TryGetProgram(ent, programIndex, out var program)) // BW
             return false;
 
-        var program = ent.Comp.Programs[programIndex];
-        if (step >= program.Steps.Count)
+        if (step < 0 || step >= program.Steps.Count)
             return false;
 
         program.Steps.RemoveAt(step);
         Dirty(ent);
         return true;
     }
+
+    // BW start: Shared bounds check, indices come from clients
+    private static bool TryGetProgram(Entity<AutodocComponent> ent, int index, [NotNullWhen(true)] out AutodocProgram? program)
+    {
+        program = index >= 0 && index < ent.Comp.Programs.Count ? ent.Comp.Programs[index] : null;
+        return program != null;
+    }
+    // BW end
 
     public bool IsActive(EntityUid uid)
     {
@@ -441,7 +447,7 @@ public abstract partial class SharedAutodocSystem : EntitySystem
     public bool StartProgram(Entity<AutodocComponent> ent, int index, EntityUid user)
     {
         // no error since UI checks this too
-        if (IsActive(ent) || index >= ent.Comp.Programs.Count || GetPatient(ent) is not {} patient)
+        if (IsActive(ent) || !TryGetProgram(ent, index, out var program) || GetPatient(ent) is not {} patient) // BW
             return false;
 
         var active = EnsureComp<ActiveAutodocComponent>(ent);
@@ -449,7 +455,7 @@ public abstract partial class SharedAutodocSystem : EntitySystem
         active.NextUpdate = Timing.CurTime + ent.Comp.UpdateDelay;
         Dirty(ent.Owner, active);
 
-        _adminLogger.Add(LogType.InteractActivate, LogImpact.High, $"{ToPrettyString(user):user} started autodoc program '{ent.Comp.Programs[index].Title}' on {ToPrettyString(patient):patient}");
+        _adminLogger.Add(LogType.InteractActivate, LogImpact.High, $"{ToPrettyString(user):user} started autodoc program '{program.Title}' on {ToPrettyString(patient):patient}");
         return true;
     }
 

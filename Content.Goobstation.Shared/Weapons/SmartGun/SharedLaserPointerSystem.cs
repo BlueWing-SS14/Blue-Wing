@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Shared.Damage.Components;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Wieldable;
 using Content.Shared.Wieldable.Components;
 using Robust.Shared.Audio.Systems;
@@ -16,6 +17,7 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!; // BW
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
 
@@ -36,14 +38,22 @@ public abstract partial class SharedLaserPointerSystem : EntitySystem
         if (!TryComp(pointer, out LaserPointerComponent? laser))
             return;
 
-        laser.LastNetworkEventTime = Timing.CurTime;
-
-        if (!TryComp(pointer, out WieldableComponent? wieldable))
+        // BW start: Only the player wielding the pointer can aim it
+        if (args.SenderSession.AttachedEntity is not { } user ||
+            !_hands.IsHolding(user, pointer) ||
+            !TryComp(pointer, out WieldableComponent? wieldable) ||
+            !wieldable.Wielded)
             return;
+
+        if (msg.Dir is { } dir && !float.IsFinite(dir.LengthSquared())) // also catches finite vectors that overflow
+            return;
+
+        laser.LastNetworkEventTime = Timing.CurTime;
+        // BW end
 
         var hovered = GetEntity(msg.Hovered);
 
-        if (hovered == args.SenderSession.AttachedEntity)
+        if (hovered == user)
             hovered = null;
 
         AddOrRemoveLine(msg.LaserPointerEntity, laser, wieldable, Transform(pointer), msg.Dir, hovered);
