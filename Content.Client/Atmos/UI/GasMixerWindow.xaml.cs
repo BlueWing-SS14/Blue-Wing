@@ -71,6 +71,10 @@ namespace Content.Client.Atmos.UI
 
         public void SetNodePercentages(float nodeOne)
         {
+            // BW: a new mixture is being set, news from the server would turn only one of the drums back
+            if (!SetMixerPercentageButton.Disabled)
+                return;
+
             nodeOne *= 100.0f;
             MixerNodeOneInput.Value = nodeOne; // BW
 

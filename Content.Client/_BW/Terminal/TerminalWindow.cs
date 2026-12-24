@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Numerics;
 using Content.Client.Pinpointer.UI;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
@@ -18,6 +19,8 @@ public class TerminalWindow : FancyWindow
 {
     private readonly TerminalPowerOn _powerOn;
     private bool _humming;
+    private Vector2? _designedMinSize;
+    private Control? _screen;
 
     /// <summary>
     ///     Whether the screen turns on when the window opens and hums while it is on. Off for forms and dialogs that a running console opens.
@@ -42,6 +45,11 @@ public class TerminalWindow : FancyWindow
         base.Opened();
         StyleParts(this);
 
+        _screen = Parent;
+        if (_screen != null)
+            _screen.OnResized += FitScreen;
+        FitScreen();
+
         if (!PowersOn)
             return;
 
@@ -59,11 +67,30 @@ public class TerminalWindow : FancyWindow
     {
         base.ExitedTree();
 
+        if (_screen != null)
+            _screen.OnResized -= FitScreen;
+        _screen = null;
+
         if (!_humming)
             return;
 
         _humming = false;
         UserInterfaceManager.GetUIController<TerminalHumUIController>().Stop();
+    }
+
+    /// <summary>
+    ///     Consoles are large. On a small screen or with a large interface scale they shrink instead of hanging over the edges.
+    /// </summary>
+    private void FitScreen()
+    {
+        if (_screen is not { Size: { X: > 0, Y: > 0 } size })
+            return;
+
+        _designedMinSize ??= MinSize;
+        MinSize = Vector2.Min(_designedMinSize.Value, size);
+        MaxSize = size;
+        // The window is about to be centered by this.
+        Measure(Vector2Helpers.Infinity);
     }
 
     /// <summary>

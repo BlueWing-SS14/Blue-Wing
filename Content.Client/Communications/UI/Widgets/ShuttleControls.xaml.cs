@@ -49,6 +49,15 @@ public sealed partial class ShuttleControls : Control
     /// </summary>
     private void UpdateCountdown()
     {
+        // BW start: zeros look like a countdown that has ended
+        CountdownHint.Visible = _countdownStarted;
+        if (!_countdownStarted)
+        {
+            CountdownLabel.Text = Loc.GetString("bw-terminal-shuttle-not-called");
+            return;
+        }
+        // BW end
+
         // Set the label on the LCD countdown
         var countdown = _countdownEnd == null ? 0.0f : (float)Math.Max(_countdownEnd.Value.Subtract(_timing.CurTime).TotalSeconds, 0);
 

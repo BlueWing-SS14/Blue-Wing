@@ -167,6 +167,8 @@ bw-terminal-vending-not-found = Nothing found
 # Station map
 bw-terminal-map-here = You are here
 bw-terminal-map-outside = Off the station
+bw-terminal-map-here-sector = Sector { $sector }
+bw-terminal-map-nearest = Nearest place
 bw-terminal-map-target = Chosen place
 bw-terminal-map-no-target = None
 bw-terminal-map-places = Places
@@ -187,3 +189,6 @@ bw-terminal-map-south = South
 bw-terminal-map-southwest = South-west
 bw-terminal-map-west = West
 bw-terminal-map-northwest = North-west
+
+# Communications console
+bw-terminal-shuttle-not-called = Not called

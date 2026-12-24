@@ -10,7 +10,7 @@
         <terminal:TerminalSection Title="{Loc 'bw-terminal-map'}" HorizontalExpand="True">
             <ui:SurveillanceCameraConsoleNavMapControl Name="NavMap" />
         </terminal:TerminalSection>
-        <BoxContainer Orientation="Vertical" SetWidth="620" SeparationOverride="6">
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="0.93" SeparationOverride="6">
             <terminal:TerminalText Name="StationName" HorizontalAlignment="Center" />
             <terminal:TerminalSection Title="{Loc 'bw-terminal-camera-picture'}" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical" SeparationOverride="6">

@@ -150,10 +150,12 @@ public sealed partial class DeviceDrum : Control
         return (long) Math.Clamp(Math.Round((double) value * Scale), -limit, limit);
     }
 
-    private float Limit(float value)
+    /// <summary>
+    ///     The closest number that the drums can show and that is allowed.
+    /// </summary>
+    public float Limit(float value)
     {
-        var most = (Power(Drums) - 1) / (float) Scale;
-        return Math.Max(MinValue, Math.Min(value, Math.Min(MaxValue, most)));
+        return Math.Clamp(ToUnits(value) / (float) Scale, MinValue, Math.Max(MinValue, MaxValue));
     }
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)
@@ -210,7 +212,7 @@ public sealed partial class DeviceDrum : Control
 
         if (text.Length == 0)
             _typed = 0;
-        else if (float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var typed))
+        else if (float.TryParse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var typed) && float.IsFinite(typed))
             _typed = typed;
         else
             return;

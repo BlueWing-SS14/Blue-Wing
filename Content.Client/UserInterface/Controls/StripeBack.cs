@@ -69,21 +69,17 @@ namespace Content.Client.UserInterface.Controls
             return size + new Vector2(0, padSizeTotal);
         }
 
+        // BW
+        private float DesiredEdges => ((HasTopEdge ? 1 : 0) + (HasBottomEdge ? 1 : 0)) * ((HasMargins ? PadSize : 0) + EdgeSize);
+
         protected override Vector2 ArrangeOverride(Vector2 finalSize)
         {
-            var box = new UIBox2(Vector2.Zero, finalSize);
-
+            // BW start: without the height for its edges it must not end up with a box turned inside out
             var padSize = HasMargins ? PadSize : 0;
-
-            if (HasTopEdge)
-            {
-                box += (0, padSize + EdgeSize, 0, 0);
-            }
-
-            if (HasBottomEdge)
-            {
-                box += (0, 0, 0, -(padSize + EdgeSize));
-            }
+            var top = HasTopEdge ? Math.Min(padSize + EdgeSize, finalSize.Y) : 0;
+            var bottom = HasBottomEdge ? Math.Max(top, finalSize.Y - padSize - EdgeSize) : finalSize.Y;
+            var box = new UIBox2(0, top, finalSize.X, bottom);
+            // BW end
 
             foreach (var child in Children)
             {
@@ -96,6 +92,10 @@ namespace Content.Client.UserInterface.Controls
 
         protected override void Draw(DrawingHandleScreen handle)
         {
+            // BW: too low for its edges, nothing to draw
+            if (PixelHeight < DesiredEdges * UIScale)
+                return;
+
             UIBox2 centerBox = PixelSizeBox;
 
             var padSize = HasMargins ? PadSize : 0;

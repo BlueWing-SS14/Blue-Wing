@@ -38,7 +38,13 @@ public sealed partial class StationMapView : NavMapControl
 
     private Vector2? _glideTo;
 
-    public NavMapBeacon? Selected { get; private set; }
+    private NetEntity? _selected;
+
+    /// <summary>The chosen place as it is now. Null once it is gone from the map.</summary>
+    public NavMapBeacon? Selected =>
+        _selected is { } id && EntManager.TryGetComponent(MapUid, out NavMapComponent? navMap) && navMap.Beacons.TryGetValue(id, out var beacon)
+            ? beacon
+            : null;
 
     /// <summary>Whose place is marked on the map.</summary>
     public EntityUid? Tracked { get; set; }
@@ -59,7 +65,7 @@ public sealed partial class StationMapView : NavMapControl
 
     public void Select(NavMapBeacon beacon, bool center = true)
     {
-        Selected = beacon;
+        _selected = beacon.NetEnt;
         if (center)
             GlideTo(beacon.Position);
 
@@ -87,7 +93,11 @@ public sealed partial class StationMapView : NavMapControl
 
     public float ZoomLevel => DefaultDisplayedRange / WorldRange;
 
-    /// <summary>Where the marked one stands, in the coordinates of the station. Null when it is not aboard.</summary>
+    /// <summary>Whether the marked one is on the station itself, not on a shuttle beside it or in space.</summary>
+    public bool TrackedAboard =>
+        Tracked is { } tracked && MapUid is { } map && EntManager.TryGetComponent(tracked, out TransformComponent? xform) && xform.GridUid == map;
+
+    /// <summary>Where the marked one is, in the coordinates of the station. Null when it is not even near.</summary>
     public Vector2? GetTrackedPosition()
     {
         if (Tracked is not { } tracked || MapUid is not { } map || !EntManager.TryGetComponent(tracked, out TransformComponent? xform))
@@ -227,7 +237,7 @@ public sealed partial class StationMapView : NavMapControl
         handle.DrawRect(new UIBox2(strip, strip, PixelWidth, strip + Line), TerminalPalette.Line);
         handle.DrawRect(new UIBox2(strip, strip, strip + Line, PixelHeight), TerminalPalette.Line);
 
-        var here = GetTrackedPosition() is { } position ? GetSector(position) : null;
+        var here = TrackedAboard && GetTrackedPosition() is { } position ? GetSector(position) : null;
         var bounds = grid.LocalAABB;
         var columns = (int) MathF.Ceiling(bounds.Width / SectorSize);
         for (var i = 0; i < columns; i++)

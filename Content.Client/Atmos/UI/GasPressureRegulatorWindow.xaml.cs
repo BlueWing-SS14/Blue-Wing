@@ -24,7 +24,7 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
 
         SetToCurrentPressureButton.OnPressed += _ =>
         {
-            ThresholdInput.Value = float.Round(InletDrum.Value); // BW
+            ThresholdInput.Value = ThresholdInput.Limit(float.Round(InletDrum.Value)); // BW
 
             SetThresholdButton.Disabled = false;
         };
@@ -46,7 +46,7 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
         void AdjustThreshold(float adjustment)
         {
             // BW: drums
-            ThresholdInput.Value = Math.Max(0, ThresholdInput.Value + adjustment);
+            ThresholdInput.Value = ThresholdInput.Limit(ThresholdInput.Value + adjustment);
             SetThresholdButton.Disabled = false;
         }
     }

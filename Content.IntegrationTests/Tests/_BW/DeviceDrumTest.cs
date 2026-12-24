@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.Client._BW.Device;
+using Content.Client.UserInterface.Controls;
 using Content.IntegrationTests.Fixtures;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -74,7 +75,34 @@ public sealed class DeviceDrumTest : GameTest
             input.InsertAtCursor("4");
             input.ReleaseKeyboardFocus();
             Assert.That(drum.Value, Is.EqualTo(10), "Too little is raised to the least");
+        });
+
+        // What is sent is what the drums show, and words that parse as numbers are not numbers.
+        committed.Clear();
+        await Click(drum, new Vector2(34, drum.Height / 2));
+        await client.WaitAssertion(() =>
+        {
+            input.InsertAtCursor("25,04");
+            Assert.That(drum.Value, Is.EqualTo(25f));
+            input.SetText("NaN", true);
+            input.ReleaseKeyboardFocus();
+            Assert.That(committed, Is.EqualTo(new[] { 25f }));
+            Assert.That(drum.Limit(float.PositiveInfinity), Is.EqualTo(300f));
             drum.Orphan();
+        });
+    }
+
+    /// <summary>
+    ///     A stripe squeezed to nothing used to crash the options window.
+    /// </summary>
+    [Test]
+    public async Task FlatStripeBack()
+    {
+        await Pair.Client.WaitAssertion(() =>
+        {
+            var stripe = new StripeBack { Children = { new Control() } };
+            stripe.Measure(Vector2.Zero);
+            Assert.DoesNotThrow(() => stripe.Arrange(UIBox2.FromDimensions(Vector2.Zero, Vector2.Zero)));
         });
     }
 

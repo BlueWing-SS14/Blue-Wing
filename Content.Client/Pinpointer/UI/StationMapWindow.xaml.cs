@@ -89,16 +89,42 @@ public sealed partial class StationMapWindow : TerminalWindow
 
         foreach (var button in _buttons)
             BeaconButtons.AddChild(button);
+
+        OnFilterChanged(FilterBar.Text);
+        MarkSelected();
+    }
+
+    /// <summary>Beacons are built, renamed and torn down while the map is open.</summary>
+    private bool IsListStale()
+    {
+        if (!_entMan.TryGetComponent<NavMapComponent>(NavMapScreen.MapUid, out var navMap))
+            return false;
+
+        if (navMap.Beacons.Count != _buttons.Count)
+            return true;
+
+        foreach (var button in _buttons)
+        {
+            if (!navMap.Beacons.TryGetValue(button.Beacon.NetEnt, out var beacon) || beacon != button.Beacon)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnBeaconSelected(SharedNavMapSystem.NavMapBeacon beacon)
     {
+        MarkSelected();
+        UpdateReadouts();
+    }
+
+    private void MarkSelected()
+    {
+        var selected = NavMapScreen.Selected?.NetEnt;
         foreach (var button in _buttons)
         {
-            button.Selected = button.Beacon.NetEnt == beacon.NetEnt;
+            button.Selected = button.Beacon.NetEnt == selected;
         }
-
-        UpdateReadouts();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -112,6 +138,8 @@ public sealed partial class StationMapWindow : TerminalWindow
             return;
 
         _untilUpdate = UpdateTime;
+        if (IsListStale())
+            UpdateBeaconList(NavMapScreen.MapUid);
         UpdateReadouts();
     }
 
@@ -120,8 +148,19 @@ public sealed partial class StationMapWindow : TerminalWindow
         var none = Loc.GetString("bw-terminal-map-none");
         var here = NavMapScreen.GetTrackedPosition();
         HereButton.Disabled = here == null;
-        HereName.Text = here is { } at ? GetNearest(at) ?? none : Loc.GetString("bw-terminal-map-outside");
-        HereSector.Value = here is { } sector ? NavMapScreen.GetSector(sector) : none;
+        if (here is { } at && NavMapScreen.TrackedAboard)
+        {
+            // The nearest beacon may be a whole department away, so it is a landmark and not the name of this place.
+            var nearest = GetNearest(at);
+            HereName.Text = Loc.GetString("bw-terminal-map-here-sector", ("sector", NavMapScreen.GetSector(at)));
+            HereNearest.Value = nearest?.PlaceName ?? none;
+            HereDistance.Value = nearest == null ? none : GetDistance(nearest.Beacon.Position - at);
+        }
+        else
+        {
+            HereName.Text = Loc.GetString("bw-terminal-map-outside");
+            HereNearest.Value = HereDistance.Value = none;
+        }
 
         TargetDistance.Visible = TargetDirection.Visible = here != null;
         if (NavMapScreen.Selected is not { } target)
@@ -137,7 +176,7 @@ public sealed partial class StationMapWindow : TerminalWindow
             return;
 
         var way = target.Position - from;
-        TargetDistance.Value = Loc.GetString("bw-terminal-map-meters", ("meters", (int) MathF.Round(way.Length())));
+        TargetDistance.Value = GetDistance(way);
         TargetDirection.Value = way.Length() < 1 ? none : GetDirection(way);
     }
 
@@ -146,9 +185,14 @@ public sealed partial class StationMapWindow : TerminalWindow
         return Loc.GetString("bw-terminal-map-" + DirectionExtensions.GetDir(way).ToString().ToLowerInvariant());
     }
 
-    private string? GetNearest(Vector2 position)
+    private static string GetDistance(Vector2 way)
     {
-        string? name = null;
+        return Loc.GetString("bw-terminal-map-meters", ("meters", (int) MathF.Round(way.Length())));
+    }
+
+    private StationMapBeaconControl? GetNearest(Vector2 position)
+    {
+        StationMapBeaconControl? nearest = null;
         var best = float.PositiveInfinity;
         foreach (var button in _buttons)
         {
@@ -157,9 +201,9 @@ public sealed partial class StationMapWindow : TerminalWindow
                 continue;
 
             best = distance;
-            name = button.PlaceName;
+            nearest = button;
         }
 
-        return name;
+        return nearest;
     }
 }

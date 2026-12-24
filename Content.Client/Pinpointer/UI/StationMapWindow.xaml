@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
             <terminal:TerminalSection Name="MapSection" Title="{Loc 'station-map-unknown-station'}">
                 <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                    <map:StationMapView Name="NavMapScreen" />
+                    <map:StationMapView Name="NavMapScreen" MinWidth="648" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                         <Button Name="ZoomOutButton" Text="-" SetWidth="44" TextAlign="Center" />
                         <Label Name="ZoomLabel" StyleClasses="TerminalValue" MinWidth="56" Align="Center" />
@@ -36,7 +36,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <terminal:TerminalSection Name="HereSection" Title="{Loc 'bw-terminal-map-here'}">
                     <BoxContainer Orientation="Vertical">
                         <Label Name="HereName" StyleClasses="TerminalBig" ClipText="True" />
-                        <terminal:TerminalField Name="HereSector" Key="{Loc 'bw-terminal-map-sector'}" />
+                        <terminal:TerminalField Name="HereNearest" Key="{Loc 'bw-terminal-map-nearest'}" />
+                        <terminal:TerminalField Name="HereDistance" Key="{Loc 'bw-terminal-map-distance'}" />
                     </BoxContainer>
                 </terminal:TerminalSection>
                 <terminal:TerminalSection Title="{Loc 'bw-terminal-map-target'}">

@@ -4,7 +4,7 @@
     <BoxContainer Orientation="Vertical">
         <Control VerticalExpand="True" />
         <Label Name="CountdownLabel" ReservesSpace="True" Align="Center" StyleClasses="TerminalBig" />
-        <Label Align="Center" StyleClasses="TerminalHint" Text="{Loc 'comms-console-shuttle-status-label'}" />
+        <Label Name="CountdownHint" Align="Center" StyleClasses="TerminalHint" Text="{Loc 'comms-console-shuttle-status-label'}" />
         <Control VerticalExpand="True" />
 
         <BoxContainer Orientation="Horizontal" SeparationOverride="4">

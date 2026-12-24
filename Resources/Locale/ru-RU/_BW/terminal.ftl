@@ -167,6 +167,8 @@ bw-terminal-vending-not-found = Ничего не найдено
 # Карта станции
 bw-terminal-map-here = Вы здесь
 bw-terminal-map-outside = Вне станции
+bw-terminal-map-here-sector = Сектор { $sector }
+bw-terminal-map-nearest = Ближайшее место
 bw-terminal-map-target = Выбранное место
 bw-terminal-map-no-target = Не выбрано
 bw-terminal-map-places = Места
@@ -187,3 +189,6 @@ bw-terminal-map-south = Юг
 bw-terminal-map-southwest = Юго-запад
 bw-terminal-map-west = Запад
 bw-terminal-map-northwest = Северо-запад
+
+# Communications console
+bw-terminal-shuttle-not-called = Не вызван

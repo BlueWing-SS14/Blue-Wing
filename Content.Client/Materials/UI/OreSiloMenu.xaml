@@ -5,7 +5,7 @@
                      StyleClasses="DeviceMachine"
                      Title="{Loc 'ore-silo-ui-title'}"
                      MinSize="400 260"
-                     SetSize="400 460">
+                     SetSize="400 560">
     <BoxContainer Orientation="Vertical"
                   HorizontalExpand="True"
                   VerticalExpand="True"
@@ -13,7 +13,7 @@
         <BoxContainer VerticalExpand="True"
                       HorizontalExpand="True"
                       Orientation="Vertical"
-                      SizeFlagsStretchRatio="3">
+                      SizeFlagsStretchRatio="1">
             <Label Text="{Loc 'ore-silo-ui-label-clients'}" Margin="0 5 0 4" StyleClasses="DeviceMarking"/>
             <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
                 <ItemList Name="ClientList" SelectMode="Button" VerticalExpand="True"/>

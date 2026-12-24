@@ -122,6 +122,11 @@ public partial class NavMapControl : MapGridControl
 
         BackgroundColor = Color.FromSrgb(TileColor.WithAlpha(BackgroundOpacity));
 
+        // BW start: shrinks together with its window
+        MaxSize = SetSize;
+        SetSize = new Vector2(float.NaN, float.NaN);
+        // BW end
+
         RectClipContent = true;
         HorizontalExpand = true;
         VerticalExpand = true;
@@ -176,6 +181,25 @@ public partial class NavMapControl : MapGridControl
     }
 
     // BW start
+    protected override Vector2 MidPointVector => Size == Vector2.Zero ? base.MidPointVector : (Vector2) PixelSize / 2;
+    protected override int SizeFull => Size == Vector2.Zero ? base.SizeFull : Math.Min(PixelWidth, PixelHeight);
+    protected override int ScaledMinimapRadius => Math.Max(1, SizeFull / 2 - (int) (MinimapMargin * UIScale));
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        // Asks for nothing and takes the room that is left by the lists beside it.
+        base.MeasureOverride(availableSize);
+        return Vector2.Zero;
+    }
+
+    protected override Vector2 ArrangeOverride(Vector2 finalSize)
+    {
+        if (!MathHelper.CloseTo(_toolbar.SetWidth, finalSize.X))
+            _toolbar.SetWidth = finalSize.X;
+
+        return base.ArrangeOverride(finalSize);
+    }
+
     private readonly Control _toolbar;
 
     /// <summary>The built-in line with the zoom and the keys. Off for windows that have keys of their own.</summary>
@@ -465,7 +489,9 @@ public partial class NavMapControl : MapGridControl
             var rectBuffer = new Vector2(5f, 3f);
 
             // Calculate font size for current zoom level
-            var fontSize = (int)Math.Round(1 / WorldRange * DefaultDisplayedRange * UIScale * _targetFontsize, 0);
+            // BW: closer up the names stay the same size, so that there is room for more of them
+            var fontSize = (int)Math.Round(Math.Min(1, 1 / WorldRange * DefaultDisplayedRange) * UIScale * _targetFontsize, 0);
+            var taken = new List<UIBox2>(); // BW
             var font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Bold.ttf"), fontSize);
 
             foreach (var beacon in navMap.Beacons.Values)
@@ -474,7 +500,14 @@ public partial class NavMapControl : MapGridControl
                 position = ScalePosition(position with { Y = -position.Y });
 
                 var textDimensions = handle.GetDimensions(font, beacon.Text, 1f);
-                handle.DrawRect(new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer), BackgroundColor);
+                // BW start: names do not lie on top of each other
+                var box = new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer);
+                if (taken.Any(other => box.Left < other.Right && box.Right > other.Left && box.Top < other.Bottom && box.Bottom > other.Top))
+                    continue;
+
+                taken.Add(box);
+                handle.DrawRect(box, BackgroundColor);
+                // BW end
                 handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
             }
         }

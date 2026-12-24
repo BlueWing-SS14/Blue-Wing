@@ -388,9 +388,11 @@ public sealed class DeviceSheetlet : Sheetlet<DeviceStylesheet>
             var box = new StyleBoxTexture { Texture = texture, Modulate = KeyTint(face) };
             box.SetPatchMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Top, 4);
             box.SetPatchMargin(StyleBox.Margin.Bottom, 6);
-            box.SetContentMarginOverride(StyleBox.Margin.Top, size);
+            // The length does not grow with the interface scale but the patches do, it has to hold them at 200% too.
+            const int length = 24;
+            box.SetContentMarginOverride(StyleBox.Margin.Top, vertical ? length : size);
             box.SetContentMarginOverride(StyleBox.Margin.Bottom, 0);
-            box.SetContentMarginOverride(StyleBox.Margin.Left, vertical ? size : 0);
+            box.SetContentMarginOverride(StyleBox.Margin.Left, vertical ? size : length);
             box.SetContentMarginOverride(StyleBox.Margin.Right, 0);
             return box;
         }
