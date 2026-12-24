@@ -19,4 +19,11 @@ public sealed class BWCVars
 
     public static readonly CVarDef<bool> PMMEnabled =
         CVarDef.Create("pmm.enabled", true, CVar.SERVER | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Whether a ban that lists several user IDs can be worked off in the gulag by any of them.
+    /// Bans that don't list the player's user ID can never be worked off.
+    /// </summary>
+    public static readonly CVarDef<bool> GulagCreditSharedBans =
+        CVarDef.Create("gulag.credit_shared_bans", true, CVar.SERVERONLY | CVar.ARCHIVE);
 }

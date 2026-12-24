@@ -18,6 +18,11 @@ public sealed class PlayerBeforeSpawnEvent : HandledEntityEventArgs
     public bool LateJoin { get; }
     public EntityUid Station { get; }
 
+    /// <summary>
+    /// Set when the player must not be spawned at all, neither by a handler nor by the GameTicker.
+    /// </summary>
+    public bool Blocked; // BW
+
     public PlayerBeforeSpawnEvent(ICommonSession player,
         HumanoidCharacterProfile profile,
         string? jobId,
