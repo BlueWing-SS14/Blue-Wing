@@ -13,6 +13,7 @@ namespace Content.Client.SSDIndicator;
 /// </summary>
 public sealed partial class SSDIndicatorSystem : EntitySystem
 {
+    /* BW start: disable SSD status
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
@@ -34,4 +35,5 @@ public sealed partial class SSDIndicatorSystem : EntitySystem
             args.StatusIcons.Add(ProtoMan.Index(component.Icon));
         }
     }
+    BW end */
 }
