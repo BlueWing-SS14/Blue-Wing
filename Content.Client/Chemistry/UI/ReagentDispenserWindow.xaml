@@ -6,22 +6,34 @@
     StyleClasses="DeviceMachine"
     Title="{Loc 'reagent-dispenser-bound-user-interface-title'}"
     MinSize="640 440"
-    SetSize="840 540">
+    SetSize="860 600">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandMedical" />
         <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="12" Margin="14 12 14 14">
             <!-- The dose keypad and the glass under the nozzle -->
             <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="180">
-                <Label Text="{Loc 'reagent-dispenser-window-amount-to-dispense-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
-                    <ui:ButtonGrid Name="AmountGrid" Access="Public" Columns="3"
-                                   ButtonList="1,5,10,15,20,25,30,40,50,60,100,120,MAX" RadioGroup="True" />
+                <PanelContainer StyleClasses="DeviceScreen" HorizontalAlignment="Center">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Text="{Loc 'bw-device-dose'}" StyleClasses="DeviceMarking" />
+                        <Control>
+                            <ui:ButtonGrid Name="AmountGrid" Access="Public" Columns="3"
+                                           ButtonList="1,5,10,15,20,25,30,40,50,60,100,120,MAX" RadioGroup="True" />
+                            <!-- The dose stands in the free place beside MAX -->
+                            <Label Name="DoseLabel" StyleClasses="DeviceReadoutGreenBig" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 4 0" />
+                        </Control>
+                    </BoxContainer>
                 </PanelContainer>
-                <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True">
-                    <BoxContainer Orientation="Vertical">
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                        <Label Name="ContainerInfoName" Access="Public" Align="Center" ClipText="True" StyleClasses="DeviceReadoutGreen" />
                         <SpriteView Name="View" Scale="3 3" VerticalExpand="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        <Label Name="ContainerInfoName" Access="Public" Align="Center" ClipText="True" />
-                        <Label Name="ContainerInfoFill" Access="Public" Align="Center" StyleClasses="DeviceReadout" />
+                        <device:DeviceSegments Name="FillBar" />
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Name="ContainerInfoFill" Access="Public" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" />
+                            <Label Name="FreeLabel" StyleClasses="DeviceMarking" />
+                        </BoxContainer>
+                        <!-- Always takes its line, so that nothing jumps -->
+                        <Label Name="ExcessLabel" StyleClasses="DeviceReadoutGreen" MinHeight="16" />
                     </BoxContainer>
                 </PanelContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="4">
@@ -39,7 +51,7 @@
                 <!-- What is in the glass -->
                 <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
                     <ScrollContainer HScrollEnabled="False" MinHeight="50">
-                        <BoxContainer Name="ContainerInfo" Orientation="Vertical" HorizontalExpand="True">
+                        <BoxContainer Margin="4" Name="ContainerInfo" Orientation="Vertical" HorizontalExpand="True">
                             <Label Text="{Loc 'reagent-dispenser-window-no-container-loaded-text'}" />
                         </BoxContainer>
                     </ScrollContainer>
