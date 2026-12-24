@@ -25,26 +25,25 @@ SPDX-License-Identifier: MIT
                         <screen:ScreenKey Name="StateSign" MouseFilter="Ignore" />
                         <Label Name="StateText" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
                     </BoxContainer>
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="16" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalExpand="True">
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                                <screen:ScreenIcon Kind="Knife" />
-                                <Label Name="ChamberHead" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
-                                <screen:ScreenKey Name="ChamberEjectButton" Text="{Loc bw-device-eject}" ToolTip="{Loc grinder-menu-chamber-content-box-button}" />
-                            </BoxContainer>
+                            <Label Name="ChamberHead" StyleClasses="DeviceReadoutGreen" ClipText="True" MinHeight="24" VAlign="Center" />
                             <ItemList Name="ChamberContents" StyleClasses="DeviceBare" SelectMode="Button" VerticalExpand="True" MinSize="100 128" />
+                            <screen:ScreenKey Name="ChamberEjectButton" Text="{Loc bw-device-grinder-unload}" ToolTip="{Loc grinder-menu-chamber-content-box-button}" />
                         </BoxContainer>
+                        <!-- What is done on the way, for the key under the pointer as well -->
+                        <screen:GrindFlow Name="Way" VerticalAlignment="Top" />
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
                             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                                 <screen:ScreenIcon Name="BeakerIcon" Kind="Beaker" />
                                 <Label Name="BeakerHead" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
-                                <screen:ScreenKey Name="BeakerEjectButton" Text="{Loc bw-device-eject}" ToolTip="{Loc grinder-menu-beaker-content-box-button}" />
                             </BoxContainer>
                             <device:DeviceSegments Name="BeakerBar" />
                             <Label Name="BeakerVolume" StyleClasses="DeviceMarking" />
                             <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                                 <BoxContainer Name="BeakerContents" Orientation="Vertical" />
                             </ScrollContainer>
+                            <screen:ScreenKey Name="BeakerEjectButton" Text="{Loc bw-device-grinder-take}" ToolTip="{Loc grinder-menu-beaker-content-box-button}" />
                         </BoxContainer>
                     </BoxContainer>
                     <!-- Always there: what happens when something is put in -->
@@ -57,7 +56,7 @@ SPDX-License-Identifier: MIT
             </PanelContainer>
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                 <Button Name="GrindButton" Text="{Loc grinder-menu-grind-button}" TextAlign="Center" StyleClasses="ButtonBig" HorizontalExpand="True">
-                    <screen:ScreenIcon Name="GrindIcon" Kind="Gear" HorizontalAlignment="Left" />
+                    <screen:ScreenIcon Name="GrindIcon" Kind="Blades" HorizontalAlignment="Left" />
                 </Button>
                 <Button Name="JuiceButton" Text="{Loc grinder-menu-juice-button}" TextAlign="Center" StyleClasses="ButtonBig" HorizontalExpand="True">
                     <screen:ScreenIcon Name="JuiceIcon" Kind="Drop" HorizontalAlignment="Left" />

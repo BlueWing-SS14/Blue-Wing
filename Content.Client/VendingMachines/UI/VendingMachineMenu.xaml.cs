@@ -68,6 +68,20 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
             : VendingStatus.Ready);
     }
 
+    private readonly Dictionary<VendorItemKey, string> _names = new();
+
+    private void UpdateSummary()
+    {
+        var soldOut = new List<string>();
+        foreach (var (key, name) in _names)
+        {
+            if (_amounts.GetValueOrDefault(key) == 0)
+                soldOut.Add(name);
+        }
+
+        Showcase.SetSummary(Loc.GetString("bw-terminal-vending-in-stock"), _names.Count - soldOut.Count, _names.Count, soldOut);
+    }
+
     private void UpdateEmpty()
     {
         EmptyLabel.Visible = VendingContents.Data.Count == 0;
@@ -117,6 +131,14 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         item.SetValue(GetAmountText(amount), amount > 0, amount == 0);
         button.Disabled = !_enabled || amount == 0;
         button.OnMouseEntered += _ => ShowItem(key, text);
+        button.OnMouseExited += _ =>
+        {
+            if (_shown != key)
+                return;
+
+            _shown = null;
+            Showcase.ShowSummary();
+        };
         // BW end
     }
 
@@ -129,6 +151,8 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         _enabled = enabled;
         _listItems.Clear();
         _amounts.Clear();
+
+        _names.Clear(); // BW
 
         var listData = new List<VendorItemsListData>();
 
@@ -145,6 +169,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
             var itemText = GetItemText(prototype);
             var key = new VendorItemKey(entry.Type, prototype.ID);
             _amounts[key] = entry.Amount;
+            _names[key] = itemText; // BW
 
             listData.Add(new VendorItemsListData(entry.Type, prototype.ID, i)
             {
@@ -153,7 +178,10 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         }
 
         VendingContents.PopulateList(listData);
-        UpdateEmpty(); // BW
+        // BW start
+        UpdateEmpty();
+        UpdateSummary();
+        // BW end
     }
 
     /// <summary>
@@ -182,6 +210,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         // BW start
         if (_shown is { } shown && _amounts.TryGetValue(shown, out var left))
             Showcase.SetValue(GetAmountText(left));
+        UpdateSummary();
         // BW end
     }
 

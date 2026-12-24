@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using System.Linq;
 using Content.Client._BW.Device; // BW
 using Content.Client.Stylesheets; // BW
@@ -52,6 +53,13 @@ public sealed partial class GrinderMenu : FancyWindow
         ChamberEjectButton.OnPressed += _ => OnEjectAll?.Invoke();
         BeakerEjectButton.OnPressed += _ => OnEjectBeaker?.Invoke();
         ChamberContents.OnItemSelected += OnChamberBoxContentsItemSelected;
+        // BW start
+        foreach (var (key, work) in new[] { (GrindButton, GrindFlow.Work.Grind), (JuiceButton, GrindFlow.Work.Juice) })
+        {
+            key.OnMouseEntered += _ => Point(work);
+            key.OnMouseExited += _ => Point(GrindFlow.Work.None);
+        }
+        // BW end
     }
 
     private void OnChamberBoxContentsItemSelected(ItemList.ItemListSelectedEventArgs args)
@@ -141,6 +149,25 @@ public sealed partial class GrinderMenu : FancyWindow
         }
     }
 
+    private GrindFlow.Work _pointed;
+    private GrindFlow.Work _automatic;
+    private GrindFlow.Work _running;
+
+    private void Point(GrindFlow.Work work)
+    {
+        _pointed = work;
+        UpdateWay();
+    }
+
+    /// <summary>
+    ///     What is being done comes first, then the key under the pointer, then what the machine does by itself.
+    /// </summary>
+    private void UpdateWay()
+    {
+        Way.Running = _running != GrindFlow.Work.None;
+        Way.Program = Way.Running ? _running : _pointed != GrindFlow.Work.None ? _pointed : _automatic;
+    }
+
     /// <summary>
     ///     One line that tells what it does now, or what it lacks to start.
     /// </summary>
@@ -158,6 +185,15 @@ public sealed partial class GrinderMenu : FancyWindow
             "ready" => Loc.GetString(canGrind && canJuice ? "bw-device-grinder-can-both" : canGrind ? "bw-device-grinder-can-grind" : "bw-device-grinder-can-juice"),
             _ => Loc.GetString($"bw-device-grinder-{state}"),
         };
+
+        _running = !active ? GrindFlow.Work.None : comp.Program == GrinderProgram.Juice ? GrindFlow.Work.Juice : GrindFlow.Work.Grind;
+        _automatic = comp.AutoMode switch
+        {
+            GrinderAutoMode.Grind => GrindFlow.Work.Grind,
+            GrinderAutoMode.Juice => GrindFlow.Work.Juice,
+            _ => GrindFlow.Work.None,
+        };
+        UpdateWay();
 
         AutoModeButton.Active = comp.AutoMode != GrinderAutoMode.Off;
         AutoModeButton.Text = Loc.GetString(comp.AutoMode switch

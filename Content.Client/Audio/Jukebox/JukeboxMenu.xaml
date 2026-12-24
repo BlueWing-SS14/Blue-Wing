@@ -23,7 +23,11 @@ SPDX-License-Identifier: MIT
                 <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
                     <!-- The insert of the record that is on, the counter below shows how long it is to the end -->
                     <PanelContainer StyleClasses="DeviceTitleStrip" VerticalExpand="True">
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                        <!-- Nothing is chosen: a ruled insert with nothing typed on it -->
+                        <jukebox:LinedInsert Name="Blank">
+                            <Label Text="{Loc 'bw-device-jukebox-choose'}" StyleClasses="DeviceInk" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </jukebox:LinedInsert>
+                        <BoxContainer Name="Insert" Orientation="Horizontal" SeparationOverride="10" Visible="False">
                             <Label Name="SongCode" StyleClasses="DeviceInkHeading" VerticalAlignment="Top" />
                             <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
                                 <RichTextLabel Name="SongName" HorizontalExpand="True" />

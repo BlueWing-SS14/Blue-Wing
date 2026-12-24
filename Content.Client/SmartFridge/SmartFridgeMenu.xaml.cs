@@ -27,6 +27,7 @@ public sealed partial class SmartFridgeMenu : FancyWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        Plan.Shelves = Shelves;
         SearchBar.OnTextChanged += _ => Filter();
         Show(null);
     }
@@ -62,6 +63,11 @@ public sealed partial class SmartFridgeMenu : FancyWindow
             var item = new SmartFridgeItem(entry);
             item.OnPressed += _ => Request(item);
             item.OnMouseEntered += _ => Show(item);
+            item.OnMouseExited += _ =>
+            {
+                if (_shown == item)
+                    Show(null);
+            };
             item.RemoveButtonPressed += () => OnRemoveButtonPressed?.Invoke(item.Data);
             _items.Add(item);
             Shelves.AddChild(item);
@@ -116,7 +122,12 @@ public sealed partial class SmartFridgeMenu : FancyWindow
         _shown = item;
         var stocked = item != null && item.Data.Representative.IsValid();
         ShownView.SetEntity(stocked ? item!.Data.Representative : null);
-        ShownCode.Text = item == null ? string.Empty : Shelves.GetCode(_items.IndexOf(item));
+        Shelves.Chosen = item == null ? -1 : _items.IndexOf(item);
+        PlanHead.Visible = Plan.Visible = item == null;
+        ShownCode.Visible = ShownView.Visible = Gap.Visible = item != null;
+        if (item == null)
+            Plan.Set(_items.Select(i => i.Data.Amount > 0));
+        ShownCode.Text = item == null ? string.Empty : Shelves.GetCode(Shelves.Chosen);
         ShownName.SetMessage(FormattedMessage.FromUnformatted(item?.Data.Entry.Name
                 ?? Loc.GetString("bw-device-fridge-summary", ("kinds", _items.Count), ("count", _items.Sum(i => i.Data.Amount)))),
             defaultColor: item == null ? DevicePalettes.PhosphorSoft : DevicePalettes.Phosphor);

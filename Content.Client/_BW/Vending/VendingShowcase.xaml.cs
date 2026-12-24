@@ -21,7 +21,6 @@ public sealed partial class VendingShowcase : BoxContainer
     {
         RobustXamlLoader.Load(this);
         ItemName.TextColor = TerminalPalette.Bright;
-        MachineName.TextColor = TerminalPalette.Bright;
         Hint.TextColor = TerminalPalette.Dim;
         SetStatus(VendingStatus.Ready);
     }
@@ -35,7 +34,39 @@ public sealed partial class VendingShowcase : BoxContainer
             return;
 
         MachinePicture.SetPrototype(meta.EntityPrototype?.ID);
-        MachineName.SetMessage(meta.EntityName);
+    }
+
+    private const int MostSoldOut = 6;
+
+    /// <summary>
+    ///     What stands under the machine until something is pointed at.
+    /// </summary>
+    /// <param name="key">What is counted: positions in stock, or ones that there is enough money for.</param>
+    /// <param name="soldOut">Names of what has run out. Past a few lines only their number is told.</param>
+    public void SetSummary(string key, int count, int total, IReadOnlyList<string> soldOut)
+    {
+        Summary.Visible = true;
+        Summary.Key = key;
+        Summary.Value = Loc.GetString("bw-terminal-vending-count", ("count", count), ("total", total));
+        SoldOut.Visible = soldOut.Count > 0;
+        SoldOutList.RemoveAllChildren();
+        var shown = soldOut.Count > MostSoldOut ? MostSoldOut - 1 : soldOut.Count;
+        for (var i = 0; i < shown; i++)
+        {
+            SoldOutList.AddChild(new Label { Text = soldOut[i], ClipText = true });
+        }
+
+        if (shown < soldOut.Count)
+            SoldOutList.AddChild(new Label { Text = Loc.GetString("bw-terminal-vending-sold-out-more", ("count", soldOut.Count - shown)), ClipText = true });
+    }
+
+    /// <summary>
+    ///     Nothing is pointed at any more.
+    /// </summary>
+    public void ShowSummary()
+    {
+        Idle.Visible = true;
+        Item.Visible = false;
     }
 
     /// <param name="key">What <paramref name="value"/> is: how many are left, or the price.</param>

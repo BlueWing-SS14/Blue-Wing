@@ -17,7 +17,9 @@
                     <!-- One thing is shown large, several are a list. Both give out what is pressed -->
                     <ContainerButton Name="SingleButton" Access="Public" VerticalExpand="True" StyleClasses="DeviceRow" Visible="False">
                         <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalAlignment="Center">
-                            <SpriteView Name="SingleView" SetSize="128 128" Stretch="Fill" OverrideDirection="South" HorizontalAlignment="Center" />
+                            <screen:OvenTray Name="Tray" HorizontalAlignment="Center" SetSize="184 176">
+                                <SpriteView Name="SingleView" SetSize="128 128" Stretch="Fill" OverrideDirection="South" />
+                            </screen:OvenTray>
                             <RichTextLabel Name="SingleName" HorizontalAlignment="Center" />
                         </BoxContainer>
                     </ContainerButton>
@@ -51,9 +53,11 @@
         </BoxContainer>
         <!-- Vents and the marking of the maker -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="18 0 18 10">
-            <PanelContainer StyleClasses="DeviceGrille" MinSize="96 16" VerticalAlignment="Center" />
+            <BoxContainer Orientation="Vertical" SeparationOverride="2" VerticalAlignment="Center">
+                <PanelContainer StyleClasses="DeviceGrille" MinSize="96 16" />
+                <Label Text="{Loc 'microwave-menu-footer-flavor-right'}" StyleClasses="DeviceMarking" />
+            </BoxContainer>
             <RichTextLabel Name="FooterLabel" HorizontalExpand="True" VerticalAlignment="Center" />
-            <Label Text="{Loc 'microwave-menu-footer-flavor-right'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

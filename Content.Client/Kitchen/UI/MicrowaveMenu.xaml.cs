@@ -75,9 +75,12 @@ namespace Content.Client.Kitchen.UI
 
             FooterLabel.SetMessage(Loc.GetString("microwave-menu-footer-flavor-left"), defaultColor: DevicePalettes.ShellInk);
             LoadLabel.Text = Loc.GetString("bw-device-oven-load", ("count", solids.Length));
-            SingleButton.Visible = solids.Length == 1;
-            IngredientsList.Visible = solids.Length != 1;
+            // An empty chamber shows its tray.
+            SingleButton.Visible = solids.Length < 2;
+            IngredientsList.Visible = solids.Length > 1;
             SingleView.SetEntity(solids.Length == 1 ? solids[0] : null);
+            if (solids.Length == 1)
+                Tray.Bottom = SmartFridge.SmartFridgeItem.GetBottom(solids[0]) * SingleView.SetHeight / 32;
             SingleName.SetMessage(solids.Length == 1 && entities.TryGetComponent<MetaDataComponent>(solids[0], out var meta) ? meta.EntityName : string.Empty,
                 defaultColor: DevicePalettes.Phosphor);
             DoorIcon.Ink = EjectButton.Disabled ? DevicePalettes.TextDim : DevicePalettes.Text;

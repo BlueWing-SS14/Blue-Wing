@@ -22,9 +22,12 @@
             <PanelContainer StyleClasses="DeviceScreen" SetHeight="260">
                 <BoxContainer Orientation="Vertical" SeparationOverride="4">
                     <Label Name="ShownCode" StyleClasses="DeviceReadoutGreenBig" HorizontalAlignment="Center" />
+                    <!-- Until something is pointed at: which places are taken -->
+                    <Label Name="PlanHead" Text="{Loc 'bw-device-fridge-plan'}" StyleClasses="DeviceMarking" />
+                    <fridge:ShelfPlan Name="Plan" />
                     <SpriteView Name="ShownView" SetSize="96 96" Scale="3 3" HorizontalAlignment="Center" />
                     <RichTextLabel Name="ShownName" HorizontalExpand="True" />
-                    <Control VerticalExpand="True" />
+                    <Control Name="Gap" VerticalExpand="True" />
                     <device:DeviceField Name="ShownAmount" Key="{Loc 'bw-device-fridge-amount'}" />
                     <!-- The last thing given out -->
                     <RichTextLabel Name="GivenLabel" Visible="False" />

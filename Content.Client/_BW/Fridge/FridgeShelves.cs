@@ -40,7 +40,12 @@ public sealed class FridgeShelves : Container
         return $"{Letter(index / columns)}{index % columns + 1}";
     }
 
-    private static string Letter(int row)
+    public int ColumnCount => Columns(Width);
+
+    /// <summary>The place under the pointer, its row and column are marked. -1 for none.</summary>
+    public int Chosen { get; set; } = -1;
+
+    public static string Letter(int row)
     {
         // Past Z it goes AA, AB and so on.
         var letter = ((char) ('A' + row % 26)).ToString();
@@ -94,15 +99,22 @@ public sealed class FridgeShelves : Container
         var columns = Columns(Width);
         for (var column = 0; column < columns; column++)
         {
-            pen.Text(_font, $"{column + 1}", (Letters + (column + 0.5f) * CellWidth) / DevicePen.Cell, Numbers / 2 / DevicePen.Cell, DevicePalettes.PhosphorSoft);
+            Address(pen, $"{column + 1}", (Letters + (column + 0.5f) * CellWidth) / DevicePen.Cell, Numbers / 2 / DevicePen.Cell, Chosen >= 0 && column == Chosen % columns);
         }
 
         var width = columns * CellWidth / DevicePen.Cell;
         for (var row = 0; Numbers + row * CellHeight + ShelfTop < Height; row++)
         {
             var y = (Numbers + row * CellHeight + ShelfTop) / DevicePen.Cell;
-            pen.Text(_font, Letter(row), 4, y - 22, DevicePalettes.PhosphorSoft);
+            Address(pen, Letter(row), 4, y - 22, Chosen >= 0 && row == Chosen / columns);
             pen.Rect(Letters / DevicePen.Cell, y, width, 1, DevicePalettes.PhosphorDim);
         }
+    }
+
+    private void Address(DevicePen pen, string text, float x, float y, bool marked)
+    {
+        if (marked)
+            pen.Rect(x - 4, y - 4, 9, 9, DevicePalettes.Phosphor);
+        pen.Text(_font, text, x, y, marked ? DevicePalettes.Screen : DevicePalettes.PhosphorSoft);
     }
 }

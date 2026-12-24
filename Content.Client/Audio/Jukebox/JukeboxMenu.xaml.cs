@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Client._BW.Device;
 using Content.Client._BW.Jukebox;
 using Content.Client.Stylesheets;
+using Robust.Client.Graphics;
 using Robust.Shared.Utility;
 // </BW>
 using Content.Shared.Audio.Jukebox;
@@ -108,6 +109,8 @@ public sealed partial class JukeboxMenu : FancyWindow
                         SeparationOverride = 8,
                         Children =
                         {
+                            // The colour of the label on its record.
+                            new PanelContainer { PanelOverride = new StyleBoxFlat(GetLabelColor(entry.ID)), MinWidth = 6 },
                             new Label { Text = code, MinWidth = 26, StyleClasses = { DeviceClass.InkHeading }, VerticalAlignment = VAlignment.Center },
                             new BoxContainer
                             {
@@ -169,6 +172,11 @@ public sealed partial class JukeboxMenu : FancyWindow
         if (id == null)
             return;
 
+        Turntable.LabelColor = GetLabelColor(id);
+    }
+
+    private static Color GetLabelColor(string id)
+    {
         // The same song always has the same label. String hashes differ between runs, so they are of no use here.
         var sum = 0;
         foreach (var letter in id)
@@ -176,7 +184,7 @@ public sealed partial class JukeboxMenu : FancyWindow
             sum += letter;
         }
 
-        Turntable.LabelColor = LabelColors[sum % LabelColors.Length];
+        return LabelColors[sum % LabelColors.Length];
     }
 
     private static readonly Color[] LabelColors =
@@ -256,8 +264,10 @@ public sealed partial class JukeboxMenu : FancyWindow
     {
         // BW start: artist and title apart
         var (artist, title) = SplitName(text ?? string.Empty);
-        SongName.SetMessage(FormattedMessage.FromUnformatted(string.IsNullOrEmpty(title) ? "---" : title), defaultColor: DevicePalettes.Ink);
+        SongName.SetMessage(FormattedMessage.FromUnformatted(title), defaultColor: DevicePalettes.Ink);
         SongArtist.Text = artist;
+        Insert.Visible = title.Length > 0;
+        Blank.Visible = !Insert.Visible;
         // BW end
     }
 }

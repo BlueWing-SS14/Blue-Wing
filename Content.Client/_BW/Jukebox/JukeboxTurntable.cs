@@ -135,7 +135,15 @@ public sealed partial class JukeboxTurntable : BaseButton
         handle.SetTransform(turn * old);
         var size = handle.GetDimensions(_font, Code, UIScale);
         var at = Center * UIScale - new Vector2(size.X / 2, 9 * UIScale + size.Y);
-        handle.DrawString(_font, new Vector2(MathF.Round(at.X), MathF.Round(at.Y)), Code, UIScale, DevicePalettes.Ink);
+        at = new Vector2(MathF.Round(at.X), MathF.Round(at.Y));
+        if (Code.Length > 0)
+        {
+            // A slip of the same paper and ink as on the card.
+            var slip = UIBox2.FromDimensions(at - new Vector2(4, 2) * UIScale, size + new Vector2(8, 4) * UIScale);
+            handle.DrawRect(slip, DevicePalettes.Paper);
+            handle.DrawString(_font, at, Code, UIScale, DevicePalettes.InkRed);
+        }
+
         handle.SetTransform(old);
     }
 

@@ -79,9 +79,28 @@ public sealed partial class ShopVendorWindow : TerminalWindow // BW
                 UpdateItem(button, item, data);
             // BW end
         }
+
+        UpdateSummary(); // BW
     }
 
     // BW start
+    /// <summary>The stock never runs out here, so it counts what there is enough money for.</summary>
+    private void UpdateSummary()
+    {
+        if (!_entMan.TryGetComponent<ShopVendorComponent>(_owner, out var comp))
+            return;
+
+        var listings = _proto.Index(comp.Pack).Listings;
+        var affordable = 0;
+        foreach (var listing in listings)
+        {
+            if (listing.Cost <= (_balance ?? 0))
+                affordable++;
+        }
+
+        Showcase.SetSummary(Loc.GetString("bw-terminal-vending-affordable"), affordable, listings.Count, []);
+    }
+
     private void UpdateItem(ListContainerButton button, VendingMachineItem item, ShopVendorListingData data)
     {
         button.Disabled = data.Cost > (_balance ?? 0);
@@ -130,6 +149,7 @@ public sealed partial class ShopVendorWindow : TerminalWindow // BW
             cast.Text,
             Loc.GetString("bw-terminal-vending-price"),
             cast.Cost.ToString());
+        button.OnMouseExited += _ => Showcase.ShowSummary();
         // BW end
     }
 
