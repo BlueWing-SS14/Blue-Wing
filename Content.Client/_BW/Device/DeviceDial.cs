@@ -50,6 +50,12 @@ public sealed partial class DeviceDial : Control
     /// <summary>Up to this value the scale is red. Off by default.</summary>
     public float DangerTo { get; set; } = float.NegativeInfinity;
 
+    /// <summary>
+    ///     A scale with the zero in its middle, for what goes both ways. The divisions near the zero are the widest, so
+    ///     that a small flow is told from none.
+    /// </summary>
+    public bool Balanced { get; set; }
+
     /// <summary>A brass pointer on the rim of the scale, for a threshold or a rating. None by default.</summary>
     public float? Mark { get; set; }
 
@@ -103,7 +109,16 @@ public sealed partial class DeviceDial : Control
         if (range <= 0 || !float.IsFinite(value))
             return 0;
 
-        return Math.Clamp((value - MinValue) / range, 0, 1);
+        return Bend(Math.Clamp((value - MinValue) / range, 0, 1));
+    }
+
+    private float Bend(float at)
+    {
+        if (!Balanced)
+            return at;
+
+        var side = at * 2 - 1;
+        return 0.5f + MathF.Sign(side) * MathF.Sqrt(MathF.Abs(side)) / 2;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -135,6 +150,13 @@ public sealed partial class DeviceDial : Control
         var pivot = new Vector2(MathF.Floor(size.X / 2), size.Y - 5);
         // The scale has to fit both ways.
         var radius = MathF.Min(size.Y - 11, (size.X / 2 - 6) / MathF.Sin(Sweep));
+        if (Balanced)
+            radius -= 9;
+        else if (Mark != null)
+            radius -= 4;
+
+        // Under the numbers, or it would strike out the one it points at.
+        Plot(handle, cell, pivot, _position, 0, radius - 1, DevicePalettes.DialDanger);
 
         for (var i = 0; i <= Ticks * 3; i++)
         {
@@ -148,32 +170,82 @@ public sealed partial class DeviceDial : Control
                 continue;
 
             var major = i / 3 % 5 == 0;
-            Plot(handle, cell, pivot, at, radius - (major ? 5 : 2), radius, color);
+            if (!Balanced || i != Ticks * 3 / 2)
+                Plot(handle, cell, pivot, Bend(at), radius - (major ? 5 : 2), radius, color);
 
+            // The ends of the scale stand past it, where the needle never covers them.
             if (major && Numbers)
-                Print(handle, cell, pivot, at, radius - 13, MathF.Round(value).ToString(), color);
+                Print(handle, cell, pivot, i == 0 ? -0.075f : i == Ticks * 3 ? 1.075f : at, radius - (i % (Ticks * 3) == 0 ? 9 : 13), MathF.Round(value).ToString(), color);
         }
+
+        if (Balanced)
+            DrawBalance(handle, cell, pivot, radius);
 
         if (DangerText is { } text && float.IsFinite(DangerFrom))
         {
-            Print(handle, cell, pivot, Fraction(DangerFrom), radius - 13, text, DevicePalettes.DialDanger);
+            // Wide words are kept off the scale by their nearest corner.
+            var at = Fraction(DangerFrom);
+            var angle = MathHelper.Lerp(-Sweep, Sweep, at);
+            var half = handle.GetDimensions(_font, text, UIScale) / cell / 2;
+            var distance = radius - 6 - MathF.Abs(MathF.Sin(angle)) * half.X - MathF.Cos(angle) * half.Y;
+            Print(handle, cell, pivot, at, distance, text, DevicePalettes.DialDanger);
         }
 
         if (Mark is { } mark)
         {
             // Rests at the end of the scale and shows its red side when it is set beyond it.
-            var at = Fraction(mark);
             var beyond = mark > MaxValue || mark < MinValue;
-            Plot(handle, cell, pivot, at, radius + 1, radius + 4, DevicePalettes.Outline);
-            Plot(handle, cell, pivot, at - 0.012f, radius - 2, radius + 4, beyond ? DevicePalettes.HandleRed : DevicePalettes.CopperDark);
-            Plot(handle, cell, pivot, at + 0.012f, radius - 2, radius + 4, beyond ? DevicePalettes.HandleRedLight : DevicePalettes.Copper);
+            DrawMark(handle, cell, pivot, Fraction(mark), radius + 1, size.X < 90 ? 5 : 7, beyond);
         }
-
-        Plot(handle, cell, pivot, _position, 0, radius - 1, DevicePalettes.DialDanger);
 
         // The cap over the axle.
         handle.DrawRect(Box(pivot.X - 3, pivot.Y - 1, 7, 3, cell), DevicePalettes.DialInk);
         handle.DrawRect(Box(pivot.X - 2, pivot.Y - 2, 5, 1, cell), DevicePalettes.DialInk);
+    }
+
+    /// <summary>
+    ///     The zero over a double notch, a minus at one end and a plus at the other. All of them are out of the way of
+    ///     the needle.
+    /// </summary>
+    private void DrawBalance(DrawingHandleScreen handle, float cell, Vector2 pivot, float radius)
+    {
+        var ink = DevicePalettes.DialInk;
+        handle.DrawRect(Box(pivot.X - 2, pivot.Y - radius - 3, 1, 10, cell), ink);
+        handle.DrawRect(Box(pivot.X + 1, pivot.Y - radius - 3, 1, 10, cell), ink);
+        Print(handle, cell, pivot, 0.5f, radius + 8, "0", ink);
+
+        var angle = Sweep + 0.16f;
+        var x = MathF.Round(MathF.Sin(angle) * (radius - 3));
+        var y = MathF.Round(pivot.Y - MathF.Cos(angle) * (radius - 3));
+        handle.DrawRect(Box(pivot.X - x - 3, y, 7, 1, cell), ink);
+        handle.DrawRect(Box(pivot.X + x - 3, y, 7, 1, cell), ink);
+        handle.DrawRect(Box(pivot.X + x, y - 3, 1, 7, cell), ink);
+    }
+
+    /// <summary>
+    ///     A brass triangle that stands on the rim and points at the scale.
+    /// </summary>
+    private static void DrawMark(DrawingHandleScreen handle, float cell, Vector2 pivot, float at, float radius, float length, bool beyond)
+    {
+        var angle = MathHelper.Lerp(-Sweep, Sweep, at);
+        var direction = new Vector2(MathF.Sin(angle), -MathF.Cos(angle));
+        var across = new Vector2(-direction.Y, direction.X);
+        for (var y = MathF.Floor(-radius - 10); y <= 0; y++)
+        {
+            for (var x = MathF.Floor(direction.X * radius) - 9; x <= direction.X * radius + 9; x++)
+            {
+                var point = new Vector2(x, y);
+                var outwards = Vector2.Dot(point, direction) - radius;
+                var side = Vector2.Dot(point, across);
+                if (outwards < -1 || outwards > length || MathF.Abs(side) > outwards * 0.5f + 1.4f)
+                    continue;
+
+                var edge = outwards < 0.3f || outwards > length - 1.2f || MathF.Abs(side) > outwards * 0.5f + 0.2f;
+                var light = beyond ? DevicePalettes.HandleRedLight : DevicePalettes.CopperLight;
+                var dark = beyond ? DevicePalettes.HandleRed : DevicePalettes.Copper;
+                handle.DrawRect(Box(pivot.X + x, pivot.Y + y, 1, 1, cell), edge ? DevicePalettes.Outline : side < 0 ? light : dark);
+            }
+        }
     }
 
     private void Print(DrawingHandleScreen handle, float cell, Vector2 pivot, float at, float distance, string text, Color color)

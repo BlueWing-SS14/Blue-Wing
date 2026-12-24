@@ -7,17 +7,21 @@ namespace Content.Client._BW.Screen;
 /// </summary>
 public static class ScreenTime
 {
+    /// <summary>In seconds and hundredths, however long it is.</summary>
+    public static (string Value, string Unit) Seconds(TimeSpan time)
+    {
+        // Cut and not rounded, 59.999 is not a minute yet.
+        var hundredths = Math.Max(0, (long) (time.TotalMilliseconds / 10));
+        return ($"{hundredths / 100d:00.00}", Loc.GetString("bw-device-time-seconds"));
+    }
+
     public static (string Value, string Unit) Format(TimeSpan time)
     {
         if (time < TimeSpan.Zero)
             time = TimeSpan.Zero;
 
         if (time.TotalMinutes < 1)
-        {
-            // Cut and not rounded, 59.999 is not a minute yet.
-            var hundredths = (int) (time.TotalMilliseconds / 10);
-            return ($"{hundredths / 100f:00.00}", Loc.GetString("bw-device-time-seconds"));
-        }
+            return Seconds(time);
 
         return time.TotalHours < 1
             ? ($"{time.Minutes:00}:{time.Seconds:00}", Loc.GetString("bw-device-time-minutes"))

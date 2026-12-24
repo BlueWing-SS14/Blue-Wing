@@ -1047,6 +1047,36 @@ def tile(alpha):
     return img
 
 
+def accelerator_part(name, seat):
+    """
+    A part of the particle accelerator on its assembly plate. The shape comes from the sprite of the part itself, so it
+    is recognised at once: a stamped steel piece when the part is there, a hatched empty seat when it is not.
+    """
+    src = Image.open(ROOT / f"Resources/Textures/Structures/Power/Generation/PA/{name}.rsi/completed.png").convert("RGBA")
+    src = src.crop((0, 0, 32, 32))
+    sp = src.load()
+    solid = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and sp[x, y][3] > 127
+    img = new(32, 32)
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            if not solid(x, y):
+                continue
+            edge = not (solid(x - 1, y) and solid(x + 1, y) and solid(x, y - 1) and solid(x, y + 1))
+            if seat:
+                px[x, y] = rgba("#2A2D2F") if edge else rgba("#5F6664" if (x + y) % 5 == 0 else "#474D4C")
+                continue
+            r, g, b, _ = sp[x, y]
+            light = (0.3 * r + 0.59 * g + 0.11 * b) / 255
+            # Four tones of bare steel, whatever the paint of the part is.
+            tone = "#1C1F21" if light < 0.16 else "#3A3F42" if light < 0.3 else "#565C5F" if light < 0.5 else "#83898B"
+            px[x, y] = rgba(OUTLINE) if edge else rgba(tone)
+    return img
+
+
+PA_PARTS = ("end_cap", "control_box", "fuel_chamber", "power_box", "emitter_starboard", "emitter_fore", "emitter_port")
+
+
 def frame_pieces():
     """The storage window border, cut into the nine pieces the storage UI expects."""
     big = housing(24, 24)
@@ -1200,6 +1230,9 @@ def main():
     save(hasp(), "hasp.png")
     for kind in ("plasma", "uranium", "liquid"):
         save(fuel_mark(kind), f"fuel_{kind}.png")
+    for part in PA_PARTS:
+        save(accelerator_part(part, False), f"pa_{part}.png")
+        save(accelerator_part(part, True), f"pa_{part}_seat.png")
     save(weight(), "weight.png")
     save(pull_tab(), "pull_tab.png")
     save(pull_tab(pressed=True), "pull_tab_pressed.png")

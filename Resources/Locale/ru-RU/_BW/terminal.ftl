@@ -79,6 +79,16 @@ bw-terminal-research-available = Доступно исследований
 bw-terminal-research-count = { $count } из { $total }
 bw-terminal-research-disciplines = Дисциплины
 bw-terminal-research-to-summary = К сводке
+bw-terminal-research-legend = Обозначения
+bw-terminal-research-cost = Стоимость
+bw-terminal-research-state = Состояние
+bw-terminal-research-prerequisites = Предпосылки
+bw-terminal-research-state-done = Изучено
+bw-terminal-research-state-ready = Можно изучить
+bw-terminal-research-state-points = Не хватает очков
+bw-terminal-research-state-locked = Нужны предпосылки
+bw-terminal-research-met = [x] { $name }
+bw-terminal-research-missing = [ ] { $name }
 
 bw-terminal-disk-points = Очки исследований
 bw-terminal-disk-total = На сервере
@@ -170,6 +180,11 @@ bw-terminal-vending-ready = Готов
 bw-terminal-vending-ejecting = Выдача
 bw-terminal-vending-denied = Отказ
 bw-terminal-vending-not-found = Ничего не найдено
+bw-terminal-vending-in-stock = В наличии
+bw-terminal-vending-affordable = По средствам
+bw-terminal-vending-count = { $count } из { $total }
+bw-terminal-vending-sold-out = Закончились
+bw-terminal-vending-sold-out-more = и ещё { $count }
 
 # Карта станции
 bw-terminal-map-here = Вы здесь

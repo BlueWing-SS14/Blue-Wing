@@ -56,6 +56,16 @@ public sealed class ScreenKey : BaseButton
         }
     }
 
+    /// <summary>For long names: takes the width there is and cuts the rest off. Give it a tooltip.</summary>
+    public bool Clip
+    {
+        set
+        {
+            _label.ClipText = value;
+            _label.HorizontalAlignment = value ? HAlignment.Stretch : HAlignment.Center;
+        }
+    }
+
     public ScreenKey()
     {
         MouseFilter = MouseFilterMode.Stop;

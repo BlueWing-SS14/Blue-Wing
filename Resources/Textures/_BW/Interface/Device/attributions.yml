@@ -87,3 +87,22 @@
   license: "CC-BY-SA-3.0"
   copyright: "Made by AwareFoxy for Blue Wing"
   source: "https://github.com/BlueWing-SS14/Blue-Wing"
+
+- files:
+  - pa_control_box.png
+  - pa_control_box_seat.png
+  - pa_emitter_fore.png
+  - pa_emitter_fore_seat.png
+  - pa_emitter_port.png
+  - pa_emitter_port_seat.png
+  - pa_emitter_starboard.png
+  - pa_emitter_starboard_seat.png
+  - pa_end_cap.png
+  - pa_end_cap_seat.png
+  - pa_fuel_chamber.png
+  - pa_fuel_chamber_seat.png
+  - pa_power_box.png
+  - pa_power_box_seat.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Redrawn by Tools/_BW/device_ui.py from Textures/Structures/Power/Generation/PA, taken from vgstation at commit a0fc71b279ceb41c8c5387b08e60d2cc4f15bef8"
+  source: "https://github.com/vgstation-coders/vgstation13"

@@ -22,6 +22,7 @@ public sealed class ScreenIcon : Control
         Beaker,
         Disk,
         Bolt,
+        Blades,
     }
 
     private static readonly Dictionary<Sign, string[]> Pictures = new()
@@ -103,6 +104,19 @@ public sealed class ScreenIcon : Control
             "##......##",
             "##......##",
             "##########",
+        ],
+        [Sign.Blades] =
+        [
+            "##......##",
+            ".##....##.",
+            "..##..##..",
+            "...####...",
+            "....##....",
+            "....##....",
+            "...####...",
+            "..##..##..",
+            ".##....##.",
+            "##......##",
         ],
         [Sign.Bolt] =
         [

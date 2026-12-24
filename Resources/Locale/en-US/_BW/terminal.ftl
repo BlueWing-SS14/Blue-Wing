@@ -79,6 +79,16 @@ bw-terminal-research-available = Research available
 bw-terminal-research-count = { $count } of { $total }
 bw-terminal-research-disciplines = Disciplines
 bw-terminal-research-to-summary = To summary
+bw-terminal-research-legend = Legend
+bw-terminal-research-cost = Cost
+bw-terminal-research-state = State
+bw-terminal-research-prerequisites = Prerequisites
+bw-terminal-research-state-done = Researched
+bw-terminal-research-state-ready = Can be researched
+bw-terminal-research-state-points = Not enough points
+bw-terminal-research-state-locked = Needs prerequisites
+bw-terminal-research-met = [x] { $name }
+bw-terminal-research-missing = [ ] { $name }
 
 bw-terminal-disk-points = Research points
 bw-terminal-disk-total = On the server
@@ -170,6 +180,11 @@ bw-terminal-vending-ready = Ready
 bw-terminal-vending-ejecting = Vending
 bw-terminal-vending-denied = Denied
 bw-terminal-vending-not-found = Nothing found
+bw-terminal-vending-in-stock = In stock
+bw-terminal-vending-affordable = Affordable
+bw-terminal-vending-count = { $count } of { $total }
+bw-terminal-vending-sold-out = Sold out
+bw-terminal-vending-sold-out-more = and { $count } more
 
 # Station map
 bw-terminal-map-here = You are here

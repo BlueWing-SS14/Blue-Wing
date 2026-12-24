@@ -13,16 +13,19 @@ using Robust.Shared.Timing;
 namespace Content.Client._BW.Device;
 
 /// <summary>
-///     A striped tongue that jumps out of a slot when a protection has worked, and is gone when all is well.
+///     A red tongue that slides out of its slot between two guides when a protection has worked, and sits inside when
+///     all is well.
 /// </summary>
 public sealed partial class DeviceFlag : Control
 {
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IResourceCache _cache = default!;
 
-    private const float SlotHeight = 3;
+    private const float SlotHeight = 6;
 
-    private readonly StyleBoxTexture _stripes;
+    /// <summary>The end of the tongue that is seen in the slot when it is in.</summary>
+    private const float Lip = 2;
+
     private readonly Font _font;
     private float _position;
     private bool _drawn;
@@ -33,13 +36,8 @@ public sealed partial class DeviceFlag : Control
     public DeviceFlag()
     {
         IoCManager.InjectDependencies(this);
-        _stripes = new StyleBoxTexture
-        {
-            Texture = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "hazard.png"),
-            Mode = StyleBoxTexture.StretchMode.Tile,
-        };
         _font = _cache.GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
-        SetSize = new Vector2(100, 34);
+        SetSize = new Vector2(128, 42);
         HorizontalAlignment = HAlignment.Center;
         RectClipContent = true;
     }
@@ -62,16 +60,35 @@ public sealed partial class DeviceFlag : Control
 
         var pen = new DevicePen(handle, UIScale);
         var width = Width / DevicePen.Cell;
-        var length = Height / DevicePen.Cell - SlotHeight;
-        if (_position > 0)
-        {
-            var slide = MathF.Round((_position - 1) * length);
-            var top = SlotHeight + slide;
-            _stripes.Draw(handle, UIBox2.FromDimensions(MathF.Round(4 * DevicePen.Cell * UIScale), MathF.Round(top * DevicePen.Cell * UIScale), MathF.Round((width - 8) * DevicePen.Cell * UIScale), MathF.Round(length * DevicePen.Cell * UIScale)), UIScale);
-            pen.Rect(7, top, width - 14, length - 2, DevicePalettes.HandleRed);
-            pen.Text(_font, Text, width / 2, top + length / 2 - 1, DevicePalettes.Paper);
-        }
+        var height = Height / DevicePen.Cell;
+        var length = height - SlotHeight - 2;
 
-        pen.Part(2, 0, width - 4, SlotHeight, DevicePalettes.Bakelite, DevicePalettes.SteelDark);
+        // The recess, polished by the tongue, and the guides on its sides.
+        pen.Rect(4, 1, width - 8, height - 1, DevicePalettes.Outline);
+        pen.Rect(6, SlotHeight, width - 12, length, DevicePalettes.Well);
+        pen.Rect(8, SlotHeight + 1, 1, length - 2, DevicePalettes.Key.PressedElement);
+        pen.Rect(width - 9, SlotHeight + 3, 1, length - 5, DevicePalettes.Key.PressedElement);
+
+        var top = SlotHeight - MathF.Round((1 - _position) * (length - 1 - Lip));
+        pen.Rect(7, top, width - 14, length - 1, DevicePalettes.Outline);
+        pen.Rect(8, top, width - 16, length - 4, DevicePalettes.HandleRed);
+        pen.Rect(8, top + length - 5, width - 16, 1, DevicePalettes.HandleRedLight);
+        // The pale backing sticks out from under the paint.
+        pen.Rect(8, top + length - 4, width - 16, 2, DevicePalettes.Paper);
+        if (_position > 0)
+            pen.Text(_font, Text, width / 2, top + length / 2 - 3, DevicePalettes.Paper);
+
+        Guide(pen, 2, height);
+        Guide(pen, width - 6, height);
+        pen.Part(0, 0, width, SlotHeight, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        pen.Rect(7, SlotHeight - 2, width - 14, 1, DevicePalettes.Outline);
+        pen.Rect(3, 2, 2, 2, DevicePalettes.Outline);
+        pen.Rect(width - 5, 2, 2, 2, DevicePalettes.Outline);
+    }
+
+    private static void Guide(DevicePen pen, float x, float height)
+    {
+        pen.Part(x, SlotHeight - 1, 4, height - SlotHeight + 1, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        pen.Rect(x + 1, SlotHeight, 1, height - SlotHeight - 1, DevicePalettes.Steel);
     }
 }
