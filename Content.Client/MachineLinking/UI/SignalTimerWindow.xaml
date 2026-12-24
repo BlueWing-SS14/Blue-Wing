@@ -30,7 +30,8 @@
             <BoxContainer Name="DelayEdit" Orientation="Horizontal" SeparationOverride="8">
                 <Label Name="CurrentDelay" Text="{Loc bw-device-timer-delay}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
                 <!-- Mono: Changed from integer MM:SS to float seconds -->
-                <FloatSpinBox Name="CurrentDelayEdit" MinWidth="160" />
+                <!-- BW: written the same way as on the display -->
+                <screen:SecondsEntry Name="CurrentDelayEdit" MinWidth="160" />
             </BoxContainer>
             <Button Name="StartTimer" Text="{Loc signal-timer-menu-start}" StyleClasses="ButtonBig" />
         </BoxContainer>

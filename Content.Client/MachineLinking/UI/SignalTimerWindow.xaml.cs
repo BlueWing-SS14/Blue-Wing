@@ -30,7 +30,7 @@ public sealed partial class SignalTimerWindow : FancyWindow // BW
         IoCManager.InjectDependencies(this);
 
         CurrentTextEdit.OnTextChanged += e => OnCurrentTextChange(e.Text);
-        CurrentDelayEdit.OnValueChanged += e => CurrentDelayChange(TimeSpan.FromSeconds(e.Value)); // Mono
+        CurrentDelayEdit.OnValueChanged += value => CurrentDelayChange(TimeSpan.FromSeconds(value)); // Mono, BW
         StartTimer.OnPressed += _ => StartTimerWeh();
     }
 
@@ -75,7 +75,8 @@ public sealed partial class SignalTimerWindow : FancyWindow // BW
     // BW start
     private void ShowTime(TimeSpan time, bool counting)
     {
-        (TimeLabel.Text, UnitLabel.Text) = ScreenTime.Format(time);
+        // Always in seconds, like the delay under it.
+        (TimeLabel.Text, UnitLabel.Text) = ScreenTime.Seconds(time);
         TimeLabel.FontColorOverride = counting ? DevicePalettes.Phosphor : DevicePalettes.PhosphorSoft;
         SetSign.Active = !counting;
         CountSign.Active = counting;
@@ -108,7 +109,7 @@ public sealed partial class SignalTimerWindow : FancyWindow // BW
     // Mono
     public void SetCurrentDelay(TimeSpan delay)
     {
-        CurrentDelayEdit.Value = (float)delay.TotalSeconds;
+        CurrentDelayEdit.Value = delay.TotalSeconds; // BW
     }
 
     public void SetShowText(bool showTime)
@@ -135,6 +136,7 @@ public sealed partial class SignalTimerWindow : FancyWindow // BW
     public void SetHasAccess(bool hasAccess)
     {
         CurrentTextEdit.Editable = hasAccess;
+        CurrentDelayEdit.Editable = hasAccess; // BW: the server does not take it either
         StartTimer.Disabled = !hasAccess;
     }
 
