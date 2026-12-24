@@ -5,7 +5,7 @@ using Content.Shared.Silicons.Laws;
 namespace Content.Goobstation.Client.CustomLawboard;
 
 [GenerateTypedNameReferences]
-public sealed partial class LawboardSiliconLawContainer : PanelContainer // BW: was a BoxContainer
+public sealed partial class LawboardSiliconLawContainer : BoxContainer
 {
     private SiliconLaw? _law;
     public event Action<SiliconLaw>? MoveLawUp;
@@ -32,5 +32,13 @@ public sealed partial class LawboardSiliconLawContainer : PanelContainer // BW: 
         LawNumberLabel.Text = law.Order.ToString(); // BW: a readout
         LawContent.TextRope = new Rope.Leaf(Loc.GetString(law.LawString));
         LawContent.OnTextChanged += _ => ChangeLawEvent?.Invoke(_law!);
+    }
+
+    // BW
+    public SiliconLaw? Law => _law;
+
+    public bool Changed
+    {
+        set => ChangedMark.Visible = value;
     }
 }

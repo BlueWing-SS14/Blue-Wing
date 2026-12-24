@@ -27,6 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <pda:PdaWindow  xmlns="https://spacestation14.io"
                 xmlns:pda="clr-namespace:Content.Client.PDA"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:device="clr-namespace:Content.Client._BW.Device"
                 MinSize="576 450"
                 SetSize="576 450">
     <!-- This: (Margin="1 1 3 0") is necessary so the navigation bar doesn't sticks into the black content border. -->
@@ -51,6 +52,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <BoxContainer Name="ViewContainer" HorizontalExpand="True" VerticalExpand="True" Access="Public">
         <!-- BW start: the time and the alert level are large, the rest is a list -->
         <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="12 10" SeparationOverride="4">
+            <!-- Whose the device is, and apart from it whose card is in it -->
+            <ContainerButton Name="PdaOwnerButton">
+                <device:DeviceField Name="PdaOwnerLabel" Key="{Loc 'bw-device-pda-owner'}" />
+            </ContainerButton>
+            <ContainerButton Name="IdInfoButton">
+                <device:DeviceField Name="IdInfoLabel" Key="{Loc 'bw-device-pda-card'}" />
+            </ContainerButton>
+            <controls:Separator StyleClasses="LowDivider" Margin="0 6" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="12">
                 <ContainerButton Name="StationTimeButton" HorizontalExpand="True">
                     <BoxContainer Orientation="Vertical">
@@ -68,13 +77,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <ContainerButton Name="StationAlertLevelInstructionsButton">
                 <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
             </ContainerButton>
+            <Control VerticalExpand="True" />
             <controls:Separator StyleClasses="LowDivider" Margin="0 6" />
-            <ContainerButton Name="PdaOwnerButton">
-                <RichTextLabel Name="PdaOwnerLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="IdInfoButton">
-                <RichTextLabel Name="IdInfoLabel" Access="Public"/>
-            </ContainerButton>
             <ContainerButton Name="StationNameButton">
                 <RichTextLabel Name="StationNameLabel" Access="Public"/>
             </ContainerButton>

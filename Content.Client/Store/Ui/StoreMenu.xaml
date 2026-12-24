@@ -18,21 +18,26 @@
         </BoxContainer>
 
         <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalExpand="True">
-            <!-- Section keys -->
-            <ScrollContainer HScrollEnabled="False" SetWidth="220">
-                <BoxContainer Name="CategoryListContainer" Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
-                    <!--  Category buttons are added here by code  -->
-                </BoxContainer>
-            </ScrollContainer>
+            <!-- Sections, the open one is in reverse -->
+            <PanelContainer StyleClasses="DeviceScreen" SetWidth="220">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="CategoryListContainer" Orientation="Vertical" HorizontalExpand="True">
+                        <!--  Category lines are added here by code  -->
+                    </BoxContainer>
+                </ScrollContainer>
+            </PanelContainer>
 
             <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
                 <LineEdit Name="SearchBar" PlaceHolder="{Loc 'window-search-bar-placeholder'}" />
                 <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
-                    <ScrollContainer Name="StoreListingsScroll" HScrollEnabled="False">
-                        <BoxContainer Name="StoreListingsContainer" Orientation="Vertical" HorizontalExpand="True">
-                            <!--  Listings are added here by code  -->
-                        </BoxContainer>
-                    </ScrollContainer>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="SectionLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                        <ScrollContainer Name="StoreListingsScroll" HScrollEnabled="False" VerticalExpand="True">
+                            <BoxContainer Name="StoreListingsContainer" Orientation="Vertical" HorizontalExpand="True">
+                                <!--  Listings are added here by code  -->
+                            </BoxContainer>
+                        </ScrollContainer>
+                    </BoxContainer>
                 </PanelContainer>
             </BoxContainer>
 
@@ -47,6 +52,8 @@
                         <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
                             <RichTextLabel Name="ChosenDescription" VerticalAlignment="Top" />
                         </ScrollContainer>
+                        <!-- The price, and what is left after it or how much is missing -->
+                        <BoxContainer Name="ChosenMoney" Orientation="Vertical" />
                     </BoxContainer>
                 </PanelContainer>
                 <Button Name="BuyButton" StyleClasses="positive ButtonBig" TextAlign="Center" Text="{Loc 'bw-device-store-buy'}" Disabled="True" />

@@ -127,6 +127,6 @@ public sealed partial class SmartFridgeMenu : FancyWindow
 
     public void SetFlavorText(string flavor)
     {
-        LeftFlavorLabel.SetMessage(FormattedMessage.FromUnformatted(flavor), defaultColor: DevicePalettes.TextDim);
+        LeftFlavorLabel.SetMessage(FormattedMessage.FromUnformatted(flavor), defaultColor: DevicePalettes.ShellInk);
     }
 }

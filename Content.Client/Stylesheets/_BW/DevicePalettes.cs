@@ -52,6 +52,9 @@ public static class DevicePalettes
     public static readonly Color Steel = Color.FromHex("#8A9092");
     public static readonly Color SteelDark = Color.FromHex("#4B5053");
     public static readonly Color Bakelite = Color.FromHex("#111315");
+    public static readonly Color Thread = Color.FromHex("#8C8468");
+    public static readonly Color Strap = Color.FromHex("#1D1E19");
+    public static readonly Color StrapLight = Color.FromHex("#34362D");
     public static readonly Color HandleRed = Color.FromHex("#6A2A25");
     public static readonly Color HandleRedLight = Color.FromHex("#9A463D");
     public static readonly Color Fuel = Color.FromHex("#8F6A2E");

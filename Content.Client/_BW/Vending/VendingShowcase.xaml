@@ -5,7 +5,13 @@
               SetWidth="236">
     <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-showcase'}" VerticalExpand="True">
         <Control>
-            <terminal:TerminalText Name="Hint" Text="{Loc 'bw-terminal-vending-hint'}" VerticalAlignment="Top" />
+            <!-- Before anything is pointed at: the machine itself -->
+            <BoxContainer Name="Idle" Orientation="Vertical" SeparationOverride="6">
+                <terminal:TerminalPicture Name="MachinePicture" MaxScale="5" Drawn="True" SetHeight="170" />
+                <terminal:TerminalText Name="MachineName" HorizontalAlignment="Center" />
+                <Control VerticalExpand="True" />
+                <terminal:TerminalText Name="Hint" Text="{Loc 'bw-terminal-vending-hint'}" />
+            </BoxContainer>
             <BoxContainer Name="Item" Orientation="Vertical" SeparationOverride="6" Visible="False">
                 <terminal:TerminalPicture Name="Picture" MaxScale="4" Drawn="True" SetHeight="150" />
                 <terminal:TerminalText Name="ItemName" />

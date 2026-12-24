@@ -21,15 +21,28 @@ public sealed partial class VendingShowcase : BoxContainer
     {
         RobustXamlLoader.Load(this);
         ItemName.TextColor = TerminalPalette.Bright;
+        MachineName.TextColor = TerminalPalette.Bright;
         Hint.TextColor = TerminalPalette.Dim;
         SetStatus(VendingStatus.Ready);
+    }
+
+    /// <summary>
+    ///     What stands in the showcase until something is pointed at.
+    /// </summary>
+    public void SetMachine(IEntityManager entities, EntityUid machine)
+    {
+        if (!entities.TryGetComponent(machine, out MetaDataComponent? meta))
+            return;
+
+        MachinePicture.SetPrototype(meta.EntityPrototype?.ID);
+        MachineName.SetMessage(meta.EntityName);
     }
 
     /// <param name="key">What <paramref name="value"/> is: how many are left, or the price.</param>
     /// <param name="hidden">Whether the machine only sells this after someone has tampered with it.</param>
     public void ShowItem(EntityPrototype prototype, string name, string key, string value, bool hidden = false)
     {
-        Hint.Visible = false;
+        Idle.Visible = false;
         Item.Visible = true;
         Picture.SetPrototype(prototype.ID);
         ItemName.SetMessage(name);

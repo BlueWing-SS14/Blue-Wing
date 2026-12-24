@@ -20,6 +20,8 @@ public sealed class ScreenIcon : Control
         Drop,
         Knife,
         Beaker,
+        Disk,
+        Bolt,
     }
 
     private static readonly Dictionary<Sign, string[]> Pictures = new()
@@ -89,9 +91,38 @@ public sealed class ScreenIcon : Control
             ".########.",
             "..######..",
         ],
+        [Sign.Disk] =
+        [
+            "#########.",
+            "##.....###",
+            "##..##.###",
+            "##.....###",
+            "##########",
+            "##########",
+            "##......##",
+            "##......##",
+            "##......##",
+            "##########",
+        ],
+        [Sign.Bolt] =
+        [
+            "..######..",
+            "..######..",
+            "..######..",
+            "....##....",
+            "....##....",
+            "....##....",
+            "....##....",
+            "##########",
+            ".#..##..#.",
+            "#...##...#",
+        ],
     };
 
     public Sign Kind { get; set; }
+
+    /// <summary>Dark on light, for a thing that is in its place.</summary>
+    public bool Reversed { get; set; }
 
     /// <summary>Null is the colour of the screen.</summary>
     public Color? Ink { get; set; }
@@ -109,6 +140,12 @@ public sealed class ScreenIcon : Control
 
         var pen = new DevicePen(handle, UIScale);
         var color = Ink ?? DevicePalettes.Phosphor;
+        if (Reversed)
+        {
+            pen.Rect(-2, -2, 14, 14, color);
+            color = DevicePalettes.Screen;
+        }
+
         var picture = Pictures[Kind];
         for (var y = 0; y < picture.Length; y++)
         {

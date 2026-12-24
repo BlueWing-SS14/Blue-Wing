@@ -2,16 +2,20 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
     StyleClasses="DeviceCabinet"
     Title="{Loc 'nuke-user-interface-title'}"
-    MinSize="330 0" Resizable="False">
+    MinSize="400 0" Resizable="False">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceHazard" />
         <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 16">
             <PanelContainer StyleClasses="DeviceScreen">
-                <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
                     <Label Name="FirstStatusLabel" StyleClasses="DeviceReadoutGreen" />
-                    <Label Name="SecondStatusLabel" StyleClasses="DeviceReadout" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                        <Label Name="SecondStatusLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" VerticalAlignment="Center" />
+                        <Label Name="ValueLabel" StyleClasses="DeviceReadoutGreenBig" />
+                    </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
             <BoxContainer Orientation="Horizontal" SeparationOverride="12">
@@ -20,7 +24,20 @@
                     <GridContainer Name="KeypadGrid" Columns="3" HSeparationOverride="3" VSeparationOverride="3" />
                 </PanelContainer>
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <!-- What is in place, next to the key that changes it. The guard of the arming key never covers it -->
+                    <PanelContainer StyleClasses="DeviceScreen">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="6 4">
+                            <screen:ScreenIcon Name="DiskIcon" Kind="Disk" />
+                            <Label Name="DiskLabel" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                    </PanelContainer>
                     <Button Name="EjectButton" Access="Public" Text="{Loc 'nuke-user-interface-eject-button'}" />
+                    <PanelContainer StyleClasses="DeviceScreen">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="6 4">
+                            <screen:ScreenIcon Name="BoltIcon" Kind="Bolt" />
+                            <Label Name="BoltLabel" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                    </PanelContainer>
                     <Button Name="AnchorButton" Access="Public" Text="{Loc 'nuke-user-interface-anchor-button'}" />
                     <Control VerticalExpand="True" />
                     <PanelContainer StyleClasses="DeviceHazard">

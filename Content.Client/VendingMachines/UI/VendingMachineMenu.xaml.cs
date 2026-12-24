@@ -52,6 +52,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
     public void SetMachine(EntityUid machine)
     {
         _machine = machine;
+        Showcase.SetMachine(_entMan, machine);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -113,7 +114,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         var key = new VendorItemKey(type, protoID);
         _listItems[key] = (button, item);
         var amount = _amounts.GetValueOrDefault(key);
-        item.SetValue(GetAmountText(amount), amount > 0);
+        item.SetValue(GetAmountText(amount), amount > 0, amount == 0);
         button.Disabled = !_enabled || amount == 0;
         button.OnMouseEntered += _ => ShowItem(key, text);
         // BW end
@@ -174,7 +175,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
             if (!_amounts.TryGetValue(key, out var amount)) // BW
                 continue;
 
-            button.Item.SetValue(GetAmountText(amount), amount > 0); // BW
+            button.Item.SetValue(GetAmountText(amount), amount > 0, amount == 0); // BW
             button.Button.Disabled = !enabled || amount == 0;
         }
 

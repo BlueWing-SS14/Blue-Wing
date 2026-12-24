@@ -40,6 +40,7 @@ CABINET, MACHINE, HANDHELD, SLATE, FOLDER, SHEET = "#474B50", "#414A52", "#50535
 SHELL_PLATE, SHELL_RIM = "#36393D", "#1A1C1F"
 DIAL, DIAL_EDGE = "#737B7C", "#525A5C"
 MAKER_PLATE = "#7F8583"
+CANVAS, POCKET, THREAD = "#2B2D26", "#3A3C32", "#8C8468"
 BAKELITE, COPPER = "#111315", "#8A5F3C"
 
 
@@ -543,6 +544,38 @@ def lacquer(size=64):
     return img
 
 
+def canvas(colour, seed, size=64):
+    """Heavy cloth: a plain weave, rubbed in places. Tiled, so nothing on it may catch the eye."""
+    rng = random.Random(seed)
+    img = new(size, size)
+    px = img.load()
+    for y in range(size):
+        for x in range(size):
+            k = 1.08 if (x + y) % 2 else 0.94
+            if x % 4 == 0 and y % 2:
+                k -= 0.07
+            px[x, y] = shade(colour, k)
+    for _ in range(26):
+        x, y, n = rng.randint(0, size - 8), rng.randint(0, size - 1), rng.randint(2, 6)
+        for i in range(n):
+            px[x + i, y] = shade(colour, rng.choice((0.82, 1.18)))
+    return img
+
+
+def body_canvas(size=64):
+    """The inside of a backpack: cloth with a hem sewn along the edge."""
+    img = canvas(CANVAS, 41, size)
+    d = ImageDraw.Draw(img)
+    e = size - 1
+    d.rectangle((0, 0, e, e), outline=rgba(OUTLINE))
+    d.rectangle((1, 1, e - 1, e - 1), outline=shade(CANVAS, 1.3))
+    d.rectangle((6, 6, e - 6, e - 6), outline=shade(CANVAS, 0.72))
+    for i in range(8, size - 8, 6):
+        for a, b in (((i, 4), (i + 2, 4)), ((i, e - 4), (i + 2, e - 4)), ((4, i), (4, i + 2)), ((e - 4, i), (e - 4, i + 2))):
+            d.line(a + b, fill=rgba(THREAD))
+    return img
+
+
 def chrome(w=12, h=12):
     """A thick polished rim around a window, see-through in the middle. Hard bands instead of a gradient."""
     img = new(w, h)
@@ -836,20 +869,6 @@ def pull_tab(pressed=False):
         for y in range(top, 9):
             img.putpixel((x, y), grey(0.45))
             img.putpixel((x + 1, y), grey(0.98))
-    return img
-
-
-def hatch(w=84, h=34):
-    """The flap things fall out behind. Pushed in by hand, the lip under it is worn bright."""
-    img = sunken(WELL, w, h)
-    d = ImageDraw.Draw(img)
-    d.rectangle((3, 3, w - 4, h - 7), fill=rgba("#23282B"), outline=rgba(OUTLINE))
-    d.line((4, 4, w - 5, 4), fill=rgba("#434B50"))
-    d.line((4, h - 8, w - 5, h - 8), fill=rgba("#15191B"))
-    d.rectangle((w // 2 - 14, h - 14, w // 2 + 13, h - 11), fill=rgba("#0C0D0D"), outline=rgba(OUTLINE))
-    d.line((w // 2 - 13, h - 10, w // 2 + 12, h - 10), fill=rgba("#59646A"))
-    d.line((3, h - 4, w - 4, h - 4), fill=shade(CHROME, 0.8))
-    d.line((3, h - 3, w - 4, h - 3), fill=shade(CHROME, 0.45))
     return img
 
 
@@ -1161,6 +1180,8 @@ def main():
 
     save(body(OFFICE, 41, screws=False, chips=10, scratches=4, bare=1.35), "body_office.png")
     save(lacquer(), "body_lacquer.png")
+    save(body_canvas(), "body_canvas.png")
+    save(canvas(POCKET, 43), "pocket.png")
     save(body(ENAMEL, 47, screws=False, chips=5, scratches=3, bare=0.6), "body_enamel.png")
     save(chrome(), "chrome.png")
     save(record(), "record.png")
@@ -1182,7 +1203,6 @@ def main():
     save(weight(), "weight.png")
     save(pull_tab(), "pull_tab.png")
     save(pull_tab(pressed=True), "pull_tab_pressed.png")
-    save(hatch(), "hatch.png")
     save(grille(), "grille.png")
     save(feed_slot(), "feed_slot.png")
     save(fax_sheet(), "fax_sheet.png")

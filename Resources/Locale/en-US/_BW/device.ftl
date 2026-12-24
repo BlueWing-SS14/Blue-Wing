@@ -74,10 +74,7 @@ bw-mastery-4 = Master
 # Fax
 bw-device-fax-insert = Insert a sheet
 bw-device-fax-take = Take the sheet out
-bw-device-fax-line = Recipients
 bw-device-fax-drawer = Paper drawer
-bw-device-fax-ready = Ready to send
-bw-device-fax-busy = Transmitting
 
 # Jukebox
 bw-device-jukebox-playing = Playing
@@ -104,9 +101,9 @@ bw-device-store-buy = Purchase
 bw-device-store-buy-for = Purchase: { $price }
 
 # Law editor
-bw-device-law-up = ▲
+bw-device-law-up = Up
 bw-device-law-up-tooltip = Move the law up
-bw-device-law-down = ▼
+bw-device-law-down = Down
 bw-device-law-down-tooltip = Move the law down
 bw-device-law-empty = The board is blank
 
@@ -338,3 +335,36 @@ bw-device-fridge-pieces = { $count } pcs
 bw-device-fridge-given = Given out: { $name }
 bw-device-fridge-summary = Kinds: { $kinds }, things: { $count }. Point at a shelf to see what is there, press to take it.
 bw-device-jukebox-left = Left
+bw-device-intercom-microphone = Microphone
+bw-device-intercom-speaker = Speaker
+bw-device-intercom-model = PGS-3 intercom
+bw-device-fax-original = Original
+bw-device-fax-no-original = not loaded
+bw-device-fax-book = Address book, entries: { $count }
+bw-device-fax-to = To
+bw-device-fax-to-tray = Copy to tray
+bw-device-fax-want-sheet = Insert a document
+bw-device-fax-want-target = Choose a recipient
+bw-device-fax-want-wait = Wait
+bw-device-fax-want-ready = Ready
+bw-device-pda-owner = PDA owner
+bw-device-pda-card = ID card
+bw-device-pda-no-card = Not inserted
+bw-device-nuke-code = Code
+bw-device-nuke-timer = Timer, min : s
+bw-device-nuke-left = To detonation, min : s
+bw-device-nuke-cooldown = To ready, min : s
+bw-device-nuke-disk-in = Disk inserted
+bw-device-nuke-disk-out = No disk
+bw-device-nuke-anchored = Anchored
+bw-device-nuke-loose = Not anchored
+bw-device-nuke-unanchor = UNANCHOR
+bw-device-store-price = Price, { $currency }
+bw-device-store-after = Left after
+bw-device-store-missing = Missing
+bw-device-law-changed = changed
+bw-device-law-count = Laws: { $count } of { $max }
+bw-device-law-unsaved = Unsaved changes
+bw-device-law-writing = Writing
+bw-device-thief-blank = Free
+bw-device-thief-close = Zip up

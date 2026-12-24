@@ -2,25 +2,25 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<!-- BW: a module on the board -->
-<PanelContainer
+<!-- BW: a row of the programmer's screen -->
+<BoxContainer
     xmlns="https://spacestation14.io"
-    StyleClasses="DevicePlate"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
+    Orientation="Horizontal"
+    SeparationOverride="8"
     HorizontalExpand="True">
-    <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="2">
-        <!-- Its place in the order -->
-        <BoxContainer Orientation="Vertical" SeparationOverride="2" SetWidth="60">
-            <Button Name="MoveUp" Text="{Loc 'bw-device-law-up'}" ToolTip="{Loc 'bw-device-law-up-tooltip'}" StyleClasses="ButtonSmall" TextAlign="Center" />
-            <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
-                <Label Name="LawNumberLabel" StyleClasses="DeviceReadoutGreenBig" Align="Center" VerticalAlignment="Center" ClipText="True" />
-            </PanelContainer>
-            <Button Name="MoveDown" Text="{Loc 'bw-device-law-down'}" ToolTip="{Loc 'bw-device-law-down-tooltip'}" StyleClasses="ButtonSmall" TextAlign="Center" />
+    <!-- Its place in the order -->
+    <Label Name="LawNumberLabel" StyleClasses="DeviceReadoutGreenBig" MinWidth="44" Align="Center" VerticalAlignment="Top" />
+    <PanelContainer StyleClasses="DeviceWell" MinHeight="84" HorizontalExpand="True">
+        <TextEdit Name="LawContent" Editable="True" />
+    </PanelContainer>
+    <BoxContainer Orientation="Vertical" SeparationOverride="2" SetWidth="116">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="2">
+            <screen:ScreenKey Name="MoveUp" Text="{Loc 'bw-device-law-up'}" ToolTip="{Loc 'bw-device-law-up-tooltip'}" HorizontalExpand="True" />
+            <screen:ScreenKey Name="MoveDown" Text="{Loc 'bw-device-law-down'}" ToolTip="{Loc 'bw-device-law-down-tooltip'}" HorizontalExpand="True" />
         </BoxContainer>
-        <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
-            <PanelContainer StyleClasses="DeviceScreen" MinHeight="88" VerticalExpand="True">
-                <TextEdit Name="LawContent" Editable="True" />
-            </PanelContainer>
-            <Button Name="Delete" Text="{Loc silicon-law-ui-delete}" StyleClasses="negative" HorizontalAlignment="Right" />
-        </BoxContainer>
+        <screen:ScreenKey Name="Delete" Text="{Loc silicon-law-ui-delete}" Danger="True" />
+        <!-- Differs from what is on the board -->
+        <screen:ScreenKey Name="ChangedMark" Text="{Loc 'bw-device-law-changed'}" Active="True" MouseFilter="Ignore" Visible="False" />
     </BoxContainer>
-</PanelContainer>
+</BoxContainer>

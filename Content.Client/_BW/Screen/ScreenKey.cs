@@ -100,7 +100,11 @@ public sealed class ScreenKey : BaseButton
         }
 
         if (_line)
+        {
+            if (IsHovered && !Disabled && MouseFilter != MouseFilterMode.Ignore)
+                pen.Rect(0, 0, width, height, DevicePalettes.PhosphorDim.WithAlpha(0.5f));
             return;
+        }
 
         var frame = IsHovered && !Disabled ? Ink : DevicePalettes.PhosphorDim;
         pen.Rect(0, 0, width, 1, frame);

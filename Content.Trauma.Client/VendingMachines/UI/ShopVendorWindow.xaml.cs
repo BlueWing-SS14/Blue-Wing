@@ -51,6 +51,7 @@ public sealed partial class ShopVendorWindow : TerminalWindow // BW
     public void SetEntity(EntityUid owner)
     {
         _owner = owner;
+        Showcase.SetMachine(_entMan, owner); // BW
 
         if (!_entMan.TryGetComponent<ShopVendorComponent>(owner, out var comp))
             return;

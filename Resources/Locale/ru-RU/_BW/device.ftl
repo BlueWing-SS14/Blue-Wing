@@ -74,10 +74,7 @@ bw-mastery-4 = Мастер
 # Факс
 bw-device-fax-insert = Вложить лист
 bw-device-fax-take = Вынуть лист
-bw-device-fax-line = Абоненты
 bw-device-fax-drawer = Лоток
-bw-device-fax-ready = Готов к отправке
-bw-device-fax-busy = Идёт передача
 
 # Музыкальный автомат
 bw-device-jukebox-playing = Играет
@@ -104,9 +101,9 @@ bw-device-store-buy = Приобрести
 bw-device-store-buy-for = Приобрести: { $price }
 
 # Редактор законов
-bw-device-law-up = ▲
+bw-device-law-up = Выше
 bw-device-law-up-tooltip = Поднять закон
-bw-device-law-down = ▼
+bw-device-law-down = Ниже
 bw-device-law-down-tooltip = Опустить закон
 bw-device-law-empty = Плата чиста
 
@@ -338,3 +335,36 @@ bw-device-fridge-pieces = { $count } шт.
 bw-device-fridge-given = Выдано: { $name }
 bw-device-fridge-summary = Наименований: { $kinds }, предметов: { $count }. Наведите на полку, чтобы увидеть товар, нажмите, чтобы получить.
 bw-device-jukebox-left = Осталось
+bw-device-intercom-microphone = Микрофон
+bw-device-intercom-speaker = Динамик
+bw-device-intercom-model = ПГС-3 переговорное
+bw-device-fax-original = Оригинал
+bw-device-fax-no-original = не загружен
+bw-device-fax-book = Адресная книга, записей: { $count }
+bw-device-fax-to = Адресат
+bw-device-fax-to-tray = Копия в лоток
+bw-device-fax-want-sheet = Вставьте документ
+bw-device-fax-want-target = Выберите адресата
+bw-device-fax-want-wait = Подождите
+bw-device-fax-want-ready = Готов
+bw-device-pda-owner = Владелец КПК
+bw-device-pda-card = ID-карта
+bw-device-pda-no-card = Не вставлена
+bw-device-nuke-code = Код
+bw-device-nuke-timer = Таймер, мин : с
+bw-device-nuke-left = До взрыва, мин : с
+bw-device-nuke-cooldown = До готовности, мин : с
+bw-device-nuke-disk-in = Диск установлен
+bw-device-nuke-disk-out = Диска нет
+bw-device-nuke-anchored = Закреплена
+bw-device-nuke-loose = Не закреплена
+bw-device-nuke-unanchor = ОТКРЕПИТЬ
+bw-device-store-price = Цена, { $currency }
+bw-device-store-after = Останется
+bw-device-store-missing = Не хватает
+bw-device-law-changed = изменён
+bw-device-law-count = Законов: { $count } из { $max }
+bw-device-law-unsaved = Есть изменения
+bw-device-law-writing = Запись
+bw-device-thief-blank = Свободно
+bw-device-thief-close = Застегнуть

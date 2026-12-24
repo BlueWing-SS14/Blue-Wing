@@ -21,6 +21,7 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
                  {
                      (DeviceClass.Office, "body_office.png"),
                      (DeviceClass.Lacquer, "body_lacquer.png"),
+                     (DeviceClass.Canvas, "body_canvas.png"),
                      (DeviceClass.Enamel, "body_enamel.png"),
                  })
         {

@@ -28,11 +28,14 @@ public sealed partial class VendingMachineItem : PanelContainer
         button.AddChild(this);
     }
 
-    /// <param name="available">Dims the line when there is nothing to buy. A busy machine does not count.</param>
-    public void SetValue(string value, bool available)
+    /// <param name="available">Whether it can be bought. A busy machine does not count.</param>
+    /// <param name="empty">There is none left. Stands out, but the name stays readable.</param>
+    public void SetValue(string value, bool available, bool empty = false)
     {
         ValueLabel.Text = value;
-        ValueLabel.FontColorOverride = available ? TerminalPalette.Bright : TerminalPalette.Dim;
-        NameLabel.FontColorOverride = available ? _nameColor : TerminalPalette.Dim;
+        ValueLabel.Reversed = empty;
+        if (!available && !empty)
+            ValueLabel.FontColorOverride = TerminalPalette.Dim;
+        NameLabel.FontColorOverride = _nameColor;
     }
 }

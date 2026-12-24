@@ -63,6 +63,9 @@ public static class DeviceClass
     /// <summary>Lacquered wood, for a jukebox.</summary>
     public const string Lacquer = "DeviceLacquer";
 
+    /// <summary>Sewn cloth, for the inside of a bag.</summary>
+    public const string Canvas = "DeviceCanvas";
+
     /// <summary>White enamel gone grey, for a fridge. Letter it with the ink classes, light text does not read on it.</summary>
     public const string Enamel = "DeviceEnamel";
 

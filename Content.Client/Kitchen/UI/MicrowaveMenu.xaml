@@ -5,7 +5,8 @@
     xmlns:screen="clr-namespace:Content.Client._BW.Screen"
     StyleClasses="DeviceEnamel"
     Title="{Loc 'microwave-menu-title'}"
-    MinSize="560 440">
+    MinSize="560 440"
+    SetSize="560 440">
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandService" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="14" Margin="16 14 16 8" VerticalExpand="True">

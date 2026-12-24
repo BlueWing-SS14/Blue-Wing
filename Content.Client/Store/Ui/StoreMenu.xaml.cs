@@ -2,6 +2,8 @@
 using Content.Client.Stylesheets;
 // </Trauma>
 // <BW>
+using Content.Client._BW.Device;
+using Content.Client._BW.Screen;
 using Content.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
 // </BW>
@@ -137,6 +139,35 @@ public sealed partial class StoreMenu : FancyWindow // BW
         ChosenDescription.SetMessage(FormattedMessage.FromMarkupPermissive(
                 ListingLocalisationHelpers.GetLocalisedDescriptionOrEntityDescription(listing.Data, _prototypeManager)),
             defaultColor: DevicePalettes.Text);
+        ShowMoney(listing.Data);
+    }
+
+    /// <summary>
+    ///     What the balance is going to be. A store may take several currencies at once.
+    /// </summary>
+    private void ShowMoney(ListingDataWithCostModifiers listing)
+    {
+        ChosenMoney.RemoveAllChildren();
+        // Some things are paid for with one currency out of several, the price on the key tells which.
+        IEnumerable<KeyValuePair<ProtoId<CurrencyPrototype>, FixedPoint2>> costs = listing.Cost;
+        var selected = listing.TryGetSelectedCurrenciesForPurchase(Balance, out var all);
+        if (!all)
+            costs = selected ?? [];
+
+        foreach (var (type, amount) in costs)
+        {
+            var left = Balance.GetValueOrDefault(type) - amount;
+            var name = Loc.GetString(_prototypeManager.Index(type).DisplayName, ("amount", 1));
+            Add(Loc.GetString("bw-device-store-price", ("currency", name)), amount, DevicePalettes.Phosphor);
+            Add(Loc.GetString(left >= 0 ? "bw-device-store-after" : "bw-device-store-missing"), FixedPoint2.Abs(left), left >= 0 ? DevicePalettes.Phosphor : DevicePalettes.Rust);
+        }
+
+        return;
+
+        void Add(string key, FixedPoint2 value, Color color)
+        {
+            ChosenMoney.AddChild(new DeviceField { Key = key, Value = value.ToString(), ValueColor = color });
+        }
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -331,30 +362,48 @@ public sealed partial class StoreMenu : FancyWindow // BW
             CurrentCategory = allCategories.First().ID;
 
         CategoryListContainer.Children.Clear();
+        _sections.Clear(); // BW
+        ShowSection(); // BW: nothing is open while nothing is found
         if (allCategories.Count < 1)
             return;
 
-        var group = new ButtonGroup();
+        // BW start: lines of a screen instead of keys
         foreach (var proto in allCategories)
         {
-            var catButton = new StoreCategoryButton
+            var id = proto.ID;
+            var line = new ScreenKey
             {
                 Text = Loc.GetString(proto.Name),
-                Id = proto.ID,
-                Pressed = proto.ID == CurrentCategory,
-                Group = group,
-                ToggleMode = true,
-                TextAlign = Label.AlignMode.Left, // BW
-                ClipText = true, // BW
+                Line = true,
+                Danger = proto.Evil, // Goobstation
+                HorizontalExpand = true,
             };
-
-            if (proto.Evil) // Goobstation
-                catButton.AddStyleClass(StyleClass.Negative);
-
-            catButton.OnPressed += args => OnCategoryButtonPressed?.Invoke(args, catButton.Id);
-            CategoryListContainer.AddChild(catButton);
+            line.OnPressed += args =>
+            {
+                OnCategoryButtonPressed?.Invoke(args, id);
+                ShowSection();
+            };
+            _sections[id] = line;
+            CategoryListContainer.AddChild(line);
         }
+
+        ShowSection();
+        // BW end
     }
+
+    // BW start
+    private readonly Dictionary<string, ScreenKey> _sections = new();
+
+    private void ShowSection()
+    {
+        foreach (var (id, line) in _sections)
+        {
+            line.Active = id == CurrentCategory;
+        }
+
+        SectionLabel.Text = _sections.TryGetValue(CurrentCategory, out var open) ? open.Text : string.Empty;
+    }
+    // BW end
 
     public override void Close()
     {
@@ -365,10 +414,5 @@ public sealed partial class StoreMenu : FancyWindow // BW
     public void UpdateRefund(bool allowRefund)
     {
         RefundButton.Visible = allowRefund;
-    }
-
-    private sealed partial class StoreCategoryButton : Button
-    {
-        public string? Id;
     }
 }

@@ -73,7 +73,7 @@ namespace Content.Client.Kitchen.UI
                 ShowTime(TimeSpan.FromSeconds(instant || _done ? 0 : time));
             }
 
-            FooterLabel.SetMessage(Loc.GetString("microwave-menu-footer-flavor-left"), defaultColor: DevicePalettes.TextDim);
+            FooterLabel.SetMessage(Loc.GetString("microwave-menu-footer-flavor-left"), defaultColor: DevicePalettes.ShellInk);
             LoadLabel.Text = Loc.GetString("bw-device-oven-load", ("count", solids.Length));
             SingleButton.Visible = solids.Length == 1;
             IngredientsList.Visible = solids.Length != 1;

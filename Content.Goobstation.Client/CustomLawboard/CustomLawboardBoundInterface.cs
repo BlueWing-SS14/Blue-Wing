@@ -28,14 +28,20 @@ public sealed class CustomLawboardBoundInterface : BoundUserInterface
 
         _window.LawsChangedEvent += (laws, popup) => OnLawsChanged(laws, popup);
 
-        _window.Entity = Owner;
-        var lawProvider = EntMan.EnsureComponent<SiliconLawProviderComponent>(Owner);
-        if (lawProvider.Lawset != null)
-        {
-            _window.LawProvider = lawProvider;
-            _window.SetLaws(lawProvider.Lawset.Laws);
-        }
-        Update();
+        // BW start: a copy, or the edits would get on the board before they are saved
+        var laws = EntMan.GetComponentOrNull<CustomLawboardComponent>(Owner)?.Laws;
+        if (laws == null || laws.Count == 0)
+            laws = EntMan.GetComponentOrNull<SiliconLawProviderComponent>(Owner)?.Lawset?.Laws;
+        _window.Load(laws ?? new());
+        // BW end
+    }
+
+    // BW: called when the server has told what is on the board
+    public override void Update()
+    {
+        base.Update();
+        if (EntMan.TryGetComponent<CustomLawboardComponent>(Owner, out var board))
+            _window?.Confirm(board.Laws);
     }
 
     private void OnLawsChanged(List<SiliconLaw> value, bool popup)

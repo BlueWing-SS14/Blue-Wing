@@ -142,13 +142,13 @@ namespace Content.Client.PDA
             if (state.PdaOwnerInfo.ActualOwnerName != null)
             {
                 _pdaOwner = state.PdaOwnerInfo.ActualOwnerName;
-                PdaOwnerLabel.SetMarkup(Loc.GetString("comp-pda-ui-owner",
-                    ("actualOwnerName", FormattedMessage.RemoveMarkupPermissive(_pdaOwner))));
-                PdaOwnerLabel.Visible = true;
+                PdaOwnerLabel.Value = FormattedMessage.RemoveMarkupPermissive(_pdaOwner); // BW
+                PdaOwnerLabel.ValueColor = DevicePalettes.Phosphor; // BW
+                PdaOwnerButton.Visible = true; // BW
             }
             else
             {
-                PdaOwnerLabel.Visible = false;
+                PdaOwnerButton.Visible = false; // BW
             }
 
 
@@ -157,13 +157,15 @@ namespace Content.Client.PDA
                 _owner = state.PdaOwnerInfo.IdOwner ?? Loc.GetString("comp-pda-ui-unknown");
                 _jobTitle = state.PdaOwnerInfo.JobTitle ?? Loc.GetString("comp-pda-ui-unassigned");
 
-                IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui",
-                    ("owner", FormattedMessage.RemoveMarkupPermissive(_owner)),
-                    ("jobTitle", FormattedMessage.RemoveMarkupPermissive(_jobTitle))));
+                // BW start
+                IdInfoLabel.Value = $"{FormattedMessage.RemoveMarkupPermissive(_owner)}, {FormattedMessage.RemoveMarkupPermissive(_jobTitle)}";
+                IdInfoLabel.ValueColor = DevicePalettes.Phosphor;
+                // BW end
             }
             else
             {
-                IdInfoLabel.SetMarkup(Loc.GetString("comp-pda-ui-blank"));
+                IdInfoLabel.Value = Loc.GetString("bw-device-pda-no-card"); // BW
+                IdInfoLabel.ValueColor = DevicePalettes.Rust; // BW
             }
 
             _stationName = state.StationName ?? Loc.GetString("comp-pda-ui-unknown");

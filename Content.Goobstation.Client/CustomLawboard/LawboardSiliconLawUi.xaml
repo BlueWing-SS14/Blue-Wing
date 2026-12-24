@@ -6,6 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="using:Content.Client.UserInterface.Controls"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
     StyleClasses="DeviceMachine"
     Title="{Loc custom-lawboard-ui-title}"
     MinSize="520 360"
@@ -14,11 +15,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 10 14 12">
         <BoxContainer Orientation="Vertical" VerticalExpand="True">
             <PanelContainer StyleClasses="DeviceBoard" VerticalExpand="True">
-                <Label Name="EmptyLabel" Text="{Loc 'bw-device-law-empty'}" StyleClasses="DeviceMarking"
-                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                <ScrollContainer HScrollEnabled="False" Margin="10 10 10 6">
-                    <BoxContainer Name="LawContainer" Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" Access="Public" />
-                </ScrollContainer>
+                <!-- One screen, soldered to the board -->
+                <PanelContainer StyleClasses="DeviceScreen" Margin="12 12 12 14">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                        <Control VerticalExpand="True">
+                            <Label Name="EmptyLabel" Text="{Loc 'bw-device-law-empty'}" StyleClasses="DeviceReadoutGreen"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <ScrollContainer HScrollEnabled="False">
+                                <BoxContainer Name="LawContainer" Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True" Access="Public" />
+                            </ScrollContainer>
+                        </Control>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" MinHeight="24">
+                            <Label Name="CountLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                            <screen:ScreenKey Name="StatusMark" Active="True" MouseFilter="Ignore" Visible="False" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
             </PanelContainer>
             <!-- Plugged into the machine by its edge -->
             <PanelContainer StyleClasses="DeviceContacts" SetHeight="24" Margin="32 0" />
