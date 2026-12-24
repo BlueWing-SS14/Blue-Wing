@@ -144,7 +144,7 @@ public sealed partial class AutodocWindow : FancyWindow
         for (int i = 0; i < comp.Programs.Count; i++)
         {
             // BW start: a line of the screen, its steps are shown beside it
-            var button = new ScreenKey { Text = $"{i + 1:00}  {comp.Programs[i].Title}" };
+            var button = new ScreenKey { Text = $"{i + 1:00}  {comp.Programs[i].Title}", ToolTip = comp.Programs[i].Title, Clip = true };
             var index = i;
             button.OnMouseEntered += _ => _shown = index;
             // BW end
@@ -219,8 +219,9 @@ public sealed partial class AutodocWindow : FancyWindow
 
     // BW start
     [Dependency] private IPrototypeManager _proto = default!;
-    private readonly List<ScreenKey> _steps = new();
+    private readonly List<ProgramStep> _steps = new();
     private int _shown;
+    private (AutodocProgram? Program, int Shown, int Count, int Programs, int Step, bool Patient)? _drawn;
 
     /// <summary>
     ///     The running program and its step, or what the program under the pointer consists of.
@@ -231,28 +232,40 @@ public sealed partial class AutodocWindow : FancyWindow
             return;
 
         _entMan.TryGetComponent<ActiveAutodocComponent>(_owner, out var active);
-        var patient = _autodoc.GetPatient((_owner, comp));
+        var patient = _autodoc.GetPatient((_owner, comp)) != null;
+        _shown = Math.Clamp(_shown, 0, Math.Max(0, comp.Programs.Count - 1));
         var shown = active?.CurrentProgram ?? _shown;
         var program = shown >= 0 && shown < comp.Programs.Count ? comp.Programs[shown] : null;
+        var count = program?.Steps.Count ?? 0;
 
+        // Called every frame, and hardly ever is there anything new.
+        var state = (program, shown, count, Programs.ChildCount, active?.ProgramStep ?? -1, patient);
+        if (_drawn == state)
+            return;
+
+        _drawn = state;
         NoPrograms.Visible = comp.Programs.Count == 0;
         ProgramsHead.Text = Loc.GetString("bw-device-autodoc-programs", ("count", comp.Programs.Count), ("max", comp.MaxPrograms));
-        PatientText.Text = Loc.GetString(patient == null ? "bw-device-autodoc-no-patient" : "bw-device-autodoc-patient");
+        PatientText.Text = Loc.GetString(patient ? "bw-device-autodoc-patient" : "bw-device-autodoc-no-patient");
         StateSign.Text = Loc.GetString(active != null ? "bw-device-autodoc-running" : "bw-device-autodoc-idle");
         StateText.Text = active != null && program != null
-            ? Loc.GetString("bw-device-autodoc-step", ("name", program.Title), ("step", Math.Min(active.ProgramStep + 1, program.Steps.Count)), ("total", program.Steps.Count))
+            ? Loc.GetString("bw-device-autodoc-step", ("name", program.Title), ("step", Math.Min(active.ProgramStep + 1, count)), ("total", count))
             : string.Empty;
 
+        Link.List = ProgramsView;
+        Link.Program = null;
         for (var i = 0; i < Programs.ChildCount; i++)
         {
-            ((ScreenKey) Programs.GetChild(i)).Active = active != null && i == shown;
+            var key = (ScreenKey) Programs.GetChild(i);
+            key.Active = i == shown;
+            if (i == shown)
+                Link.Program = key;
         }
 
-        StepsHead.Text = program == null ? string.Empty : Loc.GetString("bw-device-autodoc-steps", ("name", program.Title));
-        var count = program?.Steps.Count ?? 0;
+        StepsHead.Text = program == null ? string.Empty : Loc.GetString("bw-device-autodoc-steps", ("count", count));
         while (_steps.Count < count)
         {
-            var step = new ScreenKey { MouseFilter = MouseFilterMode.Ignore, Line = true };
+            var step = new ProgramStep();
             _steps.Add(step);
             Steps.AddChild(step);
         }
@@ -263,8 +276,10 @@ public sealed partial class AutodocWindow : FancyWindow
             if (i >= count)
                 continue;
 
-            _steps[i].Text = $"{i + 1:00}  {program!.Steps[i].Title(_proto)}";
-            _steps[i].Active = active != null && i == active.ProgramStep;
+            _steps[i].Set(i + 1, program!.Steps[i].Title(_proto), active == null ? ProgramStep.StepState.Listed
+                : i < active.ProgramStep ? ProgramStep.StepState.Done
+                : i == active.ProgramStep ? ProgramStep.StepState.Present
+                : ProgramStep.StepState.Waiting);
         }
     }
     // BW end

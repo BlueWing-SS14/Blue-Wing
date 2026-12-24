@@ -33,18 +33,30 @@ public sealed partial class FancyResearchConsoleItem : LayoutContainer
         Button.OnPressed += Selected;
         Button.OnDrawModeChanged += UpdateColor;
 
-        (Color, HoveredColor, BorderColor) = availability switch
-        {
-            // BW start: lit when done, amber when it can be bought, plain when points are missing, dark otherwise
-            ResearchAvailability.Researched => (TerminalPalette.Line, TerminalPalette.Dim, TerminalPalette.Text),
-            ResearchAvailability.Available => (TerminalPalette.GlassHover, TerminalPalette.Line, TerminalPalette.Amber),
-            ResearchAvailability.PrereqsMet => (TerminalPalette.GlassField, TerminalPalette.GlassHover, TerminalPalette.Dim),
-            _ => (TerminalPalette.Glass, TerminalPalette.GlassHover, TerminalPalette.Red)
-            // BW end
-        };
+        // BW start: the legend takes them from the same place
+        (Color, HoveredColor, BorderColor) = ColorsOf(availability);
+        Button.OnMouseEntered += _ => OnHover?.Invoke(this, true);
+        Button.OnMouseExited += _ => OnHover?.Invoke(this, false);
+        // BW end
 
         UpdateColor();
     }
+
+    // BW start
+    public Action<FancyResearchConsoleItem, bool>? OnHover;
+
+    public static (Color Back, Color Hovered, Color Border) ColorsOf(ResearchAvailability availability)
+    {
+        return availability switch
+        {
+            // Lit when done, amber when it can be bought, plain when points are missing, dark otherwise
+            ResearchAvailability.Researched => (TerminalPalette.Line, TerminalPalette.Dim, TerminalPalette.Text),
+            ResearchAvailability.Available => (TerminalPalette.GlassHover, TerminalPalette.Line, TerminalPalette.Amber),
+            ResearchAvailability.PrereqsMet => (TerminalPalette.GlassField, TerminalPalette.GlassHover, TerminalPalette.Dim),
+            _ => (TerminalPalette.Glass, TerminalPalette.GlassHover, TerminalPalette.Red),
+        };
+    }
+    // BW end
 
     private void UpdateColor()
     {

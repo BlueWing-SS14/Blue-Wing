@@ -113,6 +113,7 @@ public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was
     {
         DragContainer.RemoveAllChildren();
         List = dict;
+        _summary.ShowTechnology(null, List); // BW
 
         foreach (var tech in List)
         {
@@ -125,6 +126,15 @@ public sealed partial class FancyResearchConsoleMenu : TerminalWindow // BW: was
             LayoutContainer.SetPosition(control, _position + proto.Position * 150 * _zoom);
             control.SetScale(_zoom); // BW: buying a technology reset the size
             control.SelectAction += SelectTech;
+            // BW start
+            control.OnHover += (item, over) =>
+            {
+                if (over)
+                    _summary.ShowTechnology(item.Prototype, List);
+                else if (_summary.Shown == item.Prototype)
+                    _summary.ShowTechnology(null, List);
+            };
+            // BW end
 
             if (tech.Key == CurrentTech)
                 SelectTech(proto, tech.Value);

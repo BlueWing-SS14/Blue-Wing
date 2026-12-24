@@ -45,6 +45,10 @@ namespace Content.Client.Chemistry.UI
             IoCManager.InjectDependencies(this);
 
             _sprite = _entityManager.System<SpriteSystem>();
+            // BW start: the answer of the server takes a moment, the line tells the new action at once
+            BufferTransferButton.OnPressed += _ => SetDrain(false);
+            BufferDiscardButton.OnPressed += _ => SetDrain(true);
+            // BW end
 
             // Pill type selection buttons, in total there are 20 pills.
             // Pill rsi file should have states named as pill1, pill2, and so on.
@@ -255,13 +259,14 @@ namespace Content.Client.Chemistry.UI
                 ? Loc.GetString("bw-device-chem-volume", ("current", glass.CurrentVolume), ("max", glass.MaxVolume), ("free", $"{_free:0.##}"))
                 : string.Empty;
             BufferVolume.Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", state.BufferCurrentVolume ?? FixedPoint2.Zero));
-            UpdateFlow();
+            _rows.Clear();
             // BW end
 
             BuildContainerUI(InputContainerInfo, state.InputContainerInfo, true);
             BuildContainerUI(OutputContainerInfo, state.OutputContainerInfo, false);
 
             BufferInfo.Children.Clear();
+            UpdateFlow(); // BW
 
             // This has to happen here due to people possibly
             // setting sorting before putting any chemicals
@@ -323,36 +328,59 @@ namespace Content.Client.Chemistry.UI
             {
                 BufferInfo.Children.Add(BuildReagentRow(reagent.color, rowCount++, reagent.name, reagent.reagentId, reagent.quantity, true, true));
             }
+
+            UpdateFlow(); // BW
         }
 
         // BW start
         private bool _drain;
-        private bool? _fromBuffer;
         private float? _free;
 
+        private sealed record RowInfo(PanelContainer Panel, Color Back, string Name, FixedPoint2 Quantity);
+        private readonly Dictionary<(ReagentId Reagent, bool Buffer), RowInfo> _rows = new();
+        private (ReagentId Reagent, bool Buffer, ChemMasterReagentAmount Amount)? _pointed;
+
+        private void SetDrain(bool drain)
+        {
+            _drain = drain;
+            BufferTransferButton.Active = !drain;
+            BufferDiscardButton.Active = drain;
+            UpdateFlow();
+        }
+
         /// <summary>
-        ///     Shows where the reagent under the pointer will go.
+        ///     Shows what a press on the amount under the pointer will really do: no more than there is, and no more than fits.
         /// </summary>
         private void UpdateFlow()
         {
-            Flow.Direction = _drain ? ScreenFlow.Way.Drain : _fromBuffer switch
+            RowInfo? chosen = null;
+            if (_pointed is { } key)
+                _rows.TryGetValue((key.Reagent, key.Buffer), out chosen);
+
+            foreach (var row in _rows.Values)
             {
-                null => ScreenFlow.Way.Both,
-                true => ScreenFlow.Way.Up,
-                false => ScreenFlow.Way.Down,
-            };
-            FlowText.Text = (_drain, _fromBuffer) switch
+                ((StyleBoxFlat) row.Panel.PanelOverride!).BackgroundColor = row == chosen ? DevicePalettes.PhosphorDim : row.Back;
+            }
+
+            if (chosen == null || _pointed is not { } pointed)
             {
-                (true, null) => Loc.GetString("bw-device-chem-flow-drain"),
-                (true, true) => Loc.GetString("bw-device-chem-flow-drain-buffer"),
-                (true, false) => Loc.GetString("bw-device-chem-flow-drain-beaker"),
-                (false, null) => Loc.GetString("bw-device-chem-flow-both"),
-                (false, false) => Loc.GetString("bw-device-chem-flow-down"),
-                (false, true) => _free == null
-                    ? Loc.GetString("bw-device-chem-flow-nowhere")
-                    : Loc.GetString("bw-device-chem-flow-up", ("free", $"{_free:0.##}")),
-            };
-            FlowText.FontColorOverride = _drain || _fromBuffer == true && _free == null ? DevicePalettes.Rust : null;
+                Flow.Direction = _drain ? ScreenFlow.Way.Drain : ScreenFlow.Way.Both;
+                FlowText.Text = Loc.GetString(_drain ? "bw-device-chem-flow-drain" : "bw-device-chem-flow-both");
+                FlowText.FontColorOverride = _drain ? DevicePalettes.Rust : null;
+                return;
+            }
+
+            Flow.Direction = _drain ? ScreenFlow.Way.Drain : pointed.Buffer ? ScreenFlow.Way.Up : ScreenFlow.Way.Down;
+            var amount = FixedPoint2.Min(pointed.Amount.GetFixedPoint(), chosen.Quantity);
+            if (!_drain && pointed.Buffer)
+                amount = FixedPoint2.Min(amount, FixedPoint2.New(_free ?? 0));
+
+            var stuck = amount <= FixedPoint2.Zero;
+            FlowText.Text = stuck
+                ? Loc.GetString(_free == null ? "bw-device-chem-flow-nowhere" : "bw-device-chem-flow-full")
+                : Loc.GetString(_drain ? "bw-device-chem-plan-drain" : pointed.Buffer ? "bw-device-chem-plan-beaker" : "bw-device-chem-plan-buffer",
+                    ("name", chosen.Name), ("amount", amount));
+            FlowText.FontColorOverride = _drain || stuck ? DevicePalettes.Rust : null;
         }
         // BW end
 
@@ -454,9 +482,18 @@ namespace Content.Client.Chemistry.UI
             foreach (var reagentTransferButton in reagentButtonConstructors)
             {
                 // BW start: small doses, large doses, everything
-                reagentTransferButton.OnMouseEntered += _ =>
+                var button = reagentTransferButton;
+                button.OnMouseEntered += _ =>
                 {
-                    _fromBuffer = isBuffer;
+                    _pointed = (reagent, isBuffer, button.Amount);
+                    UpdateFlow();
+                };
+                button.OnMouseExited += _ =>
+                {
+                    if (_pointed != (reagent, isBuffer, button.Amount))
+                        return;
+
+                    _pointed = null;
                     UpdateFlow();
                 };
                 if (reagentTransferButton.Amount is ChemMasterReagentAmount.U30 or ChemMasterReagentAmount.All)
@@ -467,11 +504,16 @@ namespace Content.Client.Chemistry.UI
                 rowContainer.AddChild(reagentTransferButton);
             }
             //Apply panencontainer to allow for striped rows
-            return new PanelContainer
+            // BW start: the row under the pointer is lit
+            var row = new PanelContainer
             {
                 PanelOverride = new StyleBoxFlat(currentRowColor),
                 Children = { rowContainer }
             };
+            if (addReagentButtons)
+                _rows[(reagent, isBuffer)] = new RowInfo(row, currentRowColor, name, quantity);
+            return row;
+            // BW end
         }
 
         public string LabelLine

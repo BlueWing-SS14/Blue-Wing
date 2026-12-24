@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls; // BW
 using Robust.Client.UserInterface.Controls; // BW
@@ -52,7 +53,7 @@ public sealed partial class ForensicScannerMenu : FancyWindow // BW: was a Defau
 
         // BW: every kind of trace is a section of its own
         Diagnostics.RemoveAllChildren();
-        var dnas = new List<string>();
+        var dnas = new List<(string, string?)>(); // BW: how old it is stands apart
 
         // <Trauma> - split into touch/solutions and use freshness
         foreach (var (dna, freshnessTimestamp) in scanner.DNAs)
@@ -60,11 +61,11 @@ public sealed partial class ForensicScannerMenu : FancyWindow // BW: was a Defau
             var timePassed = _gameTiming.CurTime - freshnessTimestamp;
             if (timePassed < TimeSpan.FromMinutes(1f))
             {
-                dnas.Add(Loc.GetString("forensic-scanner-interface-message-below-minute", ("dna", dna), ("time-in-seconds", timePassed.Seconds)));
+                dnas.Add((dna, Loc.GetString("bw-device-forensic-seconds", ("time", timePassed.Seconds)))); // BW
             }
             else
             {
-                dnas.Add(Loc.GetString("forensic-scanner-interface-message-over-minute", ("dna", dna), ("time-in-minutes", timePassed.Minutes)));
+                dnas.Add((dna, Loc.GetString("bw-device-forensic-minutes", ("time", timePassed.Minutes)))); // BW
             }
         }
         foreach (var (dna, freshnessTimestamp) in scanner.SolutionDNAs)
@@ -75,35 +76,58 @@ public sealed partial class ForensicScannerMenu : FancyWindow // BW: was a Defau
             var timePassed = _gameTiming.CurTime - freshnessTimestamp;
             if (timePassed < TimeSpan.FromMinutes(1f))
             {
-                dnas.Add(Loc.GetString("forensic-scanner-interface-message-below-minute", ("dna", dna), ("time-in-seconds", timePassed.Seconds)));
+                dnas.Add((dna, Loc.GetString("bw-device-forensic-seconds", ("time", timePassed.Seconds)))); // BW
             }
             else
             {
-                dnas.Add(Loc.GetString("forensic-scanner-interface-message-over-minute", ("dna", dna), ("time-in-minutes", timePassed.Minutes)));
+                dnas.Add((dna, Loc.GetString("bw-device-forensic-minutes", ("time", timePassed.Minutes)))); // BW
             }
         }
         // </Trauma>
         // BW start
-        AddSection("forensic-scanner-interface-fingerprints", scanner.Fingerprints);
-        AddSection("forensic-scanner-interface-fibers", scanner.Fibers);
-        AddSection("forensic-scanner-interface-dnas", dnas);
-        AddSection("forensic-scanner-interface-residues", scanner.Residues);
+        AddSection("forensic-scanner-interface-fingerprints", scanner.Fingerprints.Count);
+        foreach (var print in scanner.Fingerprints)
+        {
+            AddCode(print);
+        }
+
+        AddSection("forensic-scanner-interface-fibers", scanner.Fibers.Count);
+        AddLines(scanner.Fibers);
+        AddSection("forensic-scanner-interface-dnas", dnas.Count);
+        foreach (var (dna, age) in dnas)
+        {
+            AddCode(dna, age);
+        }
+
+        AddSection("forensic-scanner-interface-residues", scanner.Residues.Count);
+        AddLines(scanner.Residues);
     }
 
-    private void AddSection(string title, IReadOnlyCollection<string> lines)
+    private void AddSection(string title, int count)
     {
         Diagnostics.AddChild(new Label
         {
-            Text = Loc.GetString("bw-device-forensic-section", ("title", Loc.GetString(title)), ("count", lines.Count)),
+            Text = Loc.GetString("bw-device-forensic-section", ("title", Loc.GetString(title)), ("count", count)),
             StyleClasses = { DeviceClass.ReadoutGreen },
             Margin = new Thickness(0, 8, 0, 0),
         });
+    }
+
+    private void AddCode(string code, string? note = null)
+    {
+        Diagnostics.AddChild(new CodeLine(code) { Margin = new Thickness(12, 2, 0, 0) });
+        if (note != null)
+            Diagnostics.AddChild(new Label { Text = note, StyleClasses = { DeviceClass.Marking }, Margin = new Thickness(12, 0, 0, 2) });
+    }
+
+    private void AddLines(IEnumerable<string> lines)
+    {
         foreach (var line in lines)
         {
             var text = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(12, 0, 0, 0) };
             text.SetMessage(line);
             Diagnostics.AddChild(text);
         }
-        // BW end
     }
+    // BW end
 }

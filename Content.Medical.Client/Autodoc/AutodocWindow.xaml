@@ -21,20 +21,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <Label Name="StateText" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" ClipText="True" />
                         <Label Name="PatientText" StyleClasses="DeviceMarking" />
                     </BoxContainer>
-                    <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalExpand="True">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="0" VerticalExpand="True">
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
                             <Label Name="ProgramsHead" StyleClasses="DeviceMarking" />
-                            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <ScrollContainer Name="ProgramsView" VerticalExpand="True" HScrollEnabled="False">
                                 <BoxContainer Orientation="Vertical">
                                     <BoxContainer Name="Programs" Orientation="Vertical" SeparationOverride="4"/> <!-- Populated at runtime -->
                                     <Label Name="NoPrograms" Text="{Loc 'bw-device-autodoc-empty'}" StyleClasses="DeviceReadoutGreen" />
                                 </BoxContainer>
                             </ScrollContainer>
                         </BoxContainer>
+                        <screen:ProgramLink Name="Link" />
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SizeFlagsStretchRatio="1.5" SeparationOverride="4">
                             <Label Name="StepsHead" StyleClasses="DeviceMarking" ClipText="True" />
                             <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                                <BoxContainer Name="Steps" Orientation="Vertical" SeparationOverride="4" />
+                                <BoxContainer Name="Steps" Orientation="Vertical" />
                             </ScrollContainer>
                         </BoxContainer>
                     </BoxContainer>

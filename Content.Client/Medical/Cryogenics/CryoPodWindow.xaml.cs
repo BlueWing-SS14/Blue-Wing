@@ -64,7 +64,9 @@ public sealed partial class CryoPodWindow : FancyWindow
         var hasGas = (msg.GasMix.Pressure > Atmospherics.GasMinMoles);
         // BW start: figures with what they have to be, the mixture as one bar
         Pressure.Text = Loc.GetString("air-alarm-ui-window-pressure", ("pressure", $"{msg.GasMix.Pressure:0.0}"));
-        PressureNeed.Text = Loc.GetString("bw-device-cryo-pressure-need", ("pressure", $"{Atmospherics.WarningLowPressure:0}"));
+        PressureBar.Least = Atmospherics.WarningLowPressure;
+        PressureBar.Working = Atmospherics.OneAtmosphere;
+        PressureBar.Pressure = msg.GasMix.Pressure;
         Temperature.Text = hasGas ? $"{TemperatureHelpers.KelvinToCelsius(msg.GasMix.Temperature):0.0} {Loc.GetString("bw-device-unit-celsius")}" : "--";
 
         GasMixList.RemoveAllChildren();
@@ -179,14 +181,14 @@ public sealed partial class CryoPodWindow : FancyWindow
         PressureCheck.Set(hasCorrectPressure ? ScreenCheck.CheckState.Done : ScreenCheck.CheckState.Failed);
         ChemicalsCheck.Set(hasChemicals ? ScreenCheck.CheckState.Done : hasCorrectPressure ? ScreenCheck.CheckState.Failed : ScreenCheck.CheckState.Waiting);
         TemperatureCheck.Set(hasTemperatureCheck ? ScreenCheck.CheckState.Done : hasCorrectPressure && hasChemicals ? ScreenCheck.CheckState.Failed : ScreenCheck.CheckState.Waiting);
-        _reason = !hasCorrectPressure ? Loc.GetString("cryo-pod-window-low-pressure-warning")
+        _reason = !hasCorrectPressure ? Loc.GetString("bw-device-cryo-low", ("pressure", $"{Atmospherics.OneAtmosphere:0}"))
             : !hasBeaker ? Loc.GetString("bw-device-cryo-no-beaker")
             : isBeakerEmpty ? Loc.GetString("bw-device-cryo-empty-beaker")
             : hasTemperatureCheck ? string.Empty
             : lowestTempReagent == null || lowestTempRequirement == null ? Loc.GetString("bw-device-cryo-warm")
-            : Loc.GetString("cryo-pod-window-high-temperature-warning",
+            : Loc.GetString("bw-device-cryo-hot",
                 ("reagent", _prototypeManager.Index<ReagentPrototype>(lowestTempReagent.Value.Prototype).LocalizedName),
-                ("temperature", lowestTempRequirement.Value));
+                ("temperature", $"{TemperatureHelpers.KelvinToCelsius(lowestTempRequirement.Value):0}"));
         UpdateReason();
         // BW end
 

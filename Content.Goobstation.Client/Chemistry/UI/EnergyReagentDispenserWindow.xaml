@@ -7,6 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
     xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
     xmlns:ui="clr-namespace:Content.Client.Chemistry.UI;assembly=Content.Client"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
     StyleClasses="DeviceMachine"
     Title="{Loc 'reagent-dispenser-bound-user-interface-title'}" MinSize="640 460" SetSize="860 600">
     <BoxContainer Orientation="Vertical">
@@ -24,8 +25,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </PanelContainer>
                 <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
                     <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                        <Label Name="ContainerInfoName" Align="Center" ClipText="True" StyleClasses="DeviceReadoutGreen" />
-                        <SpriteView Name="View" Scale="3 3" VerticalExpand="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <!-- What is installed, and a scheme of what is in it with the marks of the list -->
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <SpriteView Name="View" SetSize="32 32" />
+                            <Label Name="ContainerInfoName" Text="{Loc 'bw-device-dispenser-no-vessel'}" HorizontalExpand="True" ClipText="True" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                        <screen:BeakerScheme Name="Scheme" Margin="0 4" />
                         <Label Name="ContainerInfoFill" Align="Center" StyleClasses="DeviceReadoutGreen" />
                     </BoxContainer>
                 </PanelContainer>
@@ -46,7 +51,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             <BoxContainer Name="NoContainer" Orientation="Vertical">
                                 <Label Text="{Loc 'reagent-dispenser-window-no-container-loaded-text'}" />
                             </BoxContainer>
-                            <BoxContainer Name="ContainerReagents" Orientation="Vertical" Visible="False" />
+                            <BoxContainer Name="ContainerReagents" Orientation="Vertical" SeparationOverride="2" Visible="False" />
                         </BoxContainer>
                     </ScrollContainer>
                 </PanelContainer>

@@ -5,15 +5,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <!-- BW: relaid as a handheld analyzer -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen;assembly=Content.Client"
     xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
     StyleClasses="DeviceHandheld"
     Title="{Loc 'plant-analyzer-interface-title'}" MinSize="420 420" SetSize="500 660">
     <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
         <PanelContainer StyleClasses="DeviceScreen">
-            <Control Margin="6 2">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6 2">
                 <Label Name="NoData" Text="{Loc 'plant-analyzer-window-no-seed-information-text'}" StyleClasses="DeviceMarking" />
                 <Label Name="PlantName" StyleClasses="DeviceReadoutGreen" ClipText="True" />
-            </Control>
+                <!-- How it grows, from its own sprites -->
+                <BoxContainer Name="StagesBox" Orientation="Vertical" SeparationOverride="2" Visible="False">
+                    <screen:PlantStages Name="Stages" />
+                    <Label Name="StageLabel" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
+                </BoxContainer>
+            </BoxContainer>
         </PanelContainer>
         <TabContainer Name="Tabs" VerticalExpand="True">
             <PanelContainer TabContainer.TabTitle="{Loc 'plant-analyzer-window-tab-scan'}" StyleClasses="DeviceScreen">

@@ -34,6 +34,8 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
     private int _exudeCount = -1;
     private int _chemicalCount = -1;
     private bool _updating;
+    private EntityUid? _growing;
+    private int _stageCount;
 
     public PlantAnalyzerWindow()
     {
@@ -84,6 +86,40 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         base.FrameUpdate(args);
 
         Update();
+        if (StagesBox.Visible)
+            UpdateStage();
+    }
+
+    private void ShowStages(EntityUid? uid, EntProtoId? seed, int count)
+    {
+        // A living plant has a look of its own, a seed has what is going to grow out of it.
+        RSI? rsi = null;
+        if (uid is { } plant)
+            rsi = _ent.GetComponentOrNull<SpriteComponent>(plant)?.BaseRSI;
+        else if (seed is { } id && _proto.Index(id).TryGetComponent<SpriteComponent>(out var sprite, _ent.ComponentFactory))
+            rsi = sprite.BaseRSI;
+
+        _growing = uid != null && _ent.HasComponent<PlantHolderComponent>(uid) ? uid : null;
+        _stageCount = count;
+        StagesBox.Visible = Stages.SetPlant(rsi, count);
+        UpdateStage();
+    }
+
+    /// <summary>The plant grows while the window is open.</summary>
+    private void UpdateStage()
+    {
+        if (_growing is not { } plant || !_ent.TryGetComponent<PlantHolderComponent>(plant, out var holder))
+        {
+            Stages.Current = 0;
+            StageLabel.Text = Loc.GetString("bw-device-plant-stages-ref", ("max", _stageCount));
+            return;
+        }
+
+        var dead = _ent.System<PlantHolderSystem>().IsDead(plant);
+        Stages.Current = dead ? 0 : _ent.System<PlantSystem>().GetGrowthStageValue(plant);
+        StageLabel.Text = dead ? Loc.GetString("bw-device-plant-dead")
+            : holder.ReadyForHarvest ? Loc.GetString("bw-device-plant-ripe")
+            : Loc.GetString("bw-device-plant-stages-now", ("stage", Stages.Current), ("max", _stageCount));
     }
 
     private void Update()
@@ -219,6 +255,8 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         PlantName.Text = seed is { } id
             ? Loc.GetString("bw-window-plant-seed", ("value", $"{_proto.Index(id).Name}"))
             : Loc.GetString("bw-window-plant-plant", ("value", $"{Name(uid)}"));
+
+        ShowStages(uid, seed, plant.GrowthStages);
 
         // Basics
         PlantYield.Value = $"{plant.Yield}";

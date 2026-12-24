@@ -2,6 +2,7 @@
 
 using System.Linq;
 using Content.Client._BW.Terminal;
+using Content.Client.Stylesheets;
 using Content.Goobstation.Common.Research;
 using Content.Shared.Research.Prototypes;
 
@@ -23,6 +24,67 @@ public sealed partial class ResearchSummaryPanel : Control
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _sprite = _entity.System<SpriteSystem>();
+        TechnologyName.TextColor = TerminalPalette.Bright;
+        foreach (var availability in Enum.GetValues<ResearchAvailability>())
+        {
+            var (back, _, border) = FancyResearchConsoleItem.ColorsOf(availability);
+            Legend.AddChild(new BoxContainer
+            {
+                SeparationOverride = 10,
+                Children =
+                {
+                    new PanelContainer
+                    {
+                        PanelOverride = new StyleBoxFlat(back) { BorderColor = border, BorderThickness = new Thickness(1) },
+                        SetSize = new Vector2(20, 20),
+                    },
+                    new Label { Text = NameOf(availability), VerticalAlignment = VAlignment.Center },
+                },
+            });
+        }
+    }
+
+    /// <summary>The technology in place of the legend.</summary>
+    public TechnologyPrototype? Shown { get; private set; }
+
+    private static string NameOf(ResearchAvailability availability)
+    {
+        return Loc.GetString(availability switch
+        {
+            ResearchAvailability.Researched => "bw-terminal-research-state-done",
+            ResearchAvailability.Available => "bw-terminal-research-state-ready",
+            ResearchAvailability.PrereqsMet => "bw-terminal-research-state-points",
+            _ => "bw-terminal-research-state-locked",
+        });
+    }
+
+    /// <summary>
+    ///     Shows what a technology takes, or the legend again.
+    /// </summary>
+    public void ShowTechnology(TechnologyPrototype? technology, Dictionary<string, ResearchAvailability> technologies)
+    {
+        Shown = technology;
+        Legend.Visible = technology == null;
+        Technology.Visible = technology != null;
+        HintSection.Title = Loc.GetString(technology == null ? "bw-terminal-research-legend" : "bw-terminal-research-tech");
+        Prerequisites.RemoveAllChildren();
+        if (technology == null)
+            return;
+
+        TechnologyName.SetMessage(Loc.GetString(technology.Name));
+        Cost.Value = Loc.GetString("research-console-tech-cost-label", ("cost", technology.Cost));
+        State.Value = NameOf(technologies.GetValueOrDefault(technology.ID, ResearchAvailability.Unavailable));
+        PrerequisitesHead.Visible = technology.TechnologyPrerequisites.Count > 0;
+        foreach (var id in technology.TechnologyPrerequisites)
+        {
+            var done = technologies.GetValueOrDefault(id, ResearchAvailability.Unavailable) == ResearchAvailability.Researched;
+            Prerequisites.AddChild(new Label
+            {
+                Text = Loc.GetString(done ? "bw-terminal-research-met" : "bw-terminal-research-missing", ("name", Loc.GetString(_prototype.Index(id).Name))),
+                FontColorOverride = done ? TerminalPalette.Text : TerminalPalette.Red,
+                ClipText = true,
+            });
+        }
     }
 
     /// <param name="server">Null when the console is not connected to any.</param>
