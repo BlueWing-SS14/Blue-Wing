@@ -4,9 +4,12 @@ using System.Numerics;
 using Content.Client._BW.Device;
 using Content.Client.Resources;
 using Content.Client.Stylesheets;
+using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
+using Robust.Shared.Configuration;
+using Robust.Shared.Timing;
 
 namespace Content.Client._BW.Atmos;
 
@@ -23,11 +26,17 @@ public enum PipeSchemeKind : byte
 ///     A cast drawing on the body of a pipe machine: what goes in, what comes out and what is done to it in between.
 ///     The gas always goes to the right.
 /// </summary>
-public sealed class PipeScheme : Control
+public sealed partial class PipeScheme : Control
 {
+    [Dependency] private IConfigurationManager _config = default!;
+
+    private const float RodTravel = 5;
+
     private readonly Font _font;
     private readonly string _in = Loc.GetString("bw-device-pipe-in");
     private readonly string _out = Loc.GetString("bw-device-pipe-out");
+    private readonly string _open = Loc.GetString("bw-device-valve-mark-open");
+    private readonly string _shut = Loc.GetString("bw-device-valve-mark-shut");
     private PipeSchemeKind _kind;
 
     public PipeSchemeKind Kind
@@ -38,21 +47,52 @@ public sealed class PipeScheme : Control
             _kind = value;
             SetSize = value switch
             {
-                PipeSchemeKind.Pump => new Vector2(132, 48),
-                PipeSchemeKind.Regulator => new Vector2(76, 60),
+                // The rod takes whatever is left up to the switch.
+                PipeSchemeKind.Pump or PipeSchemeKind.VolumePump => new Vector2(132, float.NaN),
+                // The pipe goes on to the gauges on both sides.
+                PipeSchemeKind.Regulator => new Vector2(float.NaN, 104),
                 _ => new Vector2(132, 72),
             };
+            MinSize = value switch
+            {
+                PipeSchemeKind.Pump => new Vector2(132, 82),
+                PipeSchemeKind.VolumePump => new Vector2(132, 104),
+                PipeSchemeKind.Regulator => new Vector2(112, 104),
+                _ => Vector2.Zero,
+            };
+            VerticalExpand = value is PipeSchemeKind.Pump or PipeSchemeKind.VolumePump;
+            HorizontalExpand = value == PipeSchemeKind.Regulator;
+            HorizontalAlignment = HorizontalExpand ? HAlignment.Stretch : HAlignment.Center;
         }
     }
+
+    /// <summary>
+    ///     Whether the machine works: the rod of a pump goes along with its switch, the stem of a valve is up.
+    /// </summary>
+    public bool Engaged;
+
+    private float _position;
+    private bool _drawn;
 
     /// <summary>The side pipe is on the other side of the machine.</summary>
     public bool Mirrored { get; set; }
 
     public PipeScheme()
     {
+        IoCManager.InjectDependencies(this);
         _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
         Kind = PipeSchemeKind.Pump;
-        HorizontalAlignment = HAlignment.Center;
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        var target = Engaged ? 1 : 0;
+        _position = !_drawn || _config.GetCVar(CCVars.ReducedMotion)
+            ? target
+            : Math.Clamp(_position + Math.Sign(target - _position) * args.DeltaSeconds * 6, 0, 1);
+        _drawn = true;
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -64,29 +104,37 @@ public sealed class PipeScheme : Control
         switch (_kind)
         {
             case PipeSchemeKind.Pump:
-                Pipe(pen, 0, 12, width);
-                Arrow(pen, 9, 12);
-                Arrow(pen, 53, 12);
-                Ends(pen, 12, width);
-                pen.RoundPart(33, 11, 11, DevicePalettes.SteelDark, DevicePalettes.Steel);
+            {
+                var y = MathF.Floor(Height / DevicePen.Cell) - 12;
+                Rod(pen, y - 11);
+                Pipe(pen, 0, y, width);
+                Arrow(pen, 9, y);
+                Arrow(pen, 53, y);
+                Ends(pen, y, width);
+                pen.RoundPart(33, y - 1, 11, DevicePalettes.SteelDark, DevicePalettes.Steel);
                 for (var i = 0; i < 7; i++)
                 {
-                    pen.Rect(29 + i, 5 + i, 2, 14 - i * 2, DevicePalettes.Outline);
+                    pen.Rect(29 + i, y - 7 + i, 2, 14 - i * 2, DevicePalettes.Outline);
                 }
 
                 break;
+            }
             case PipeSchemeKind.VolumePump:
-                Pipe(pen, 0, 18, width);
-                Arrow(pen, 9, 18);
-                Arrow(pen, 53, 18);
-                Ends(pen, 18, width);
-                pen.Part(21, 0, 24, 36, DevicePalettes.Bakelite, DevicePalettes.SteelDark);
-                Gear(pen, 33, 12, 0);
-                Gear(pen, 33, 23, 0.39f);
+            {
+                var y = MathF.Floor(Height / DevicePen.Cell) - 18;
+                Rod(pen, y - 18);
+                Pipe(pen, 0, y, width);
+                Arrow(pen, 9, y);
+                Arrow(pen, 53, y);
+                Ends(pen, y, width);
+                pen.Part(21, y - 18, 24, 36, DevicePalettes.Bakelite, DevicePalettes.SteelDark);
+                Gear(pen, 33, y - 6, 0);
+                Gear(pen, 33, y + 5, 0.39f);
                 // Both go forward on the outside.
-                Turn(pen, 29, 3);
-                Turn(pen, 29, 32);
+                Turn(pen, 29, y - 15);
+                Turn(pen, 29, y + 14);
                 break;
+            }
             case PipeSchemeKind.Mixer:
                 Side(pen, 29, true);
                 Pipe(pen, 0, Main, width);
@@ -114,28 +162,78 @@ public sealed class PipeScheme : Control
 
                 break;
             case PipeSchemeKind.Regulator:
-                Pipe(pen, 0, 21, width);
-                Arrow(pen, 2, 21);
-                Arrow(pen, 33, 21);
-                // A valve with a spring on it.
-                pen.Rect(18, 6, 2, 14, DevicePalettes.Steel);
-                pen.Part(12, 0, 14, 4, DevicePalettes.Copper, DevicePalettes.CopperLight);
-                for (var i = 0; i < 4; i++)
-                {
-                    pen.Rect(14 + i % 2, 5 + i * 2, 9, 1, DevicePalettes.Paper);
-                }
-
-                for (var i = 0; i < 10; i++)
-                {
-                    var half = 9 - i;
-                    pen.Rect(9 + i, 21 - half, 1, half * 2, DevicePalettes.Copper);
-                    pen.Rect(28 - i, 21 - half, 1, half * 2, DevicePalettes.Copper);
-                    pen.Rect(9 + i, 21 - half, 1, 1, DevicePalettes.CopperLight);
-                    pen.Rect(28 - i, 21 - half, 1, 1, DevicePalettes.CopperLight);
-                }
-
+                Valve(pen, MathF.Floor(width / 2), 30, width);
                 break;
         }
+    }
+
+    /// <summary>
+    ///     The rod from the switch above to the machine: it is up together with the handle and drops when that is off.
+    /// </summary>
+    private void Rod(DevicePen pen, float end)
+    {
+        const float x = 33;
+        var shift = MathF.Round((1 - _position) * RodTravel);
+
+        // The slot it goes through is worn along its way.
+        pen.Part(x - 10, 4, 20, RodTravel + 11, DevicePalettes.Key.PressedElement, DevicePalettes.SteelDark);
+        pen.Rect(x - 5, 6, 10, RodTravel + 7, DevicePalettes.Outline);
+        pen.Rect(x - 4, 7, 1, RodTravel + 5, DevicePalettes.Steel);
+        pen.Rect(x + 3, 9, 1, RodTravel + 3, DevicePalettes.SteelDark);
+
+        pen.Rect(x - 2, -4, 4, end + 5, DevicePalettes.Outline);
+        pen.Rect(x - 1, -4, 2, end + 5, DevicePalettes.SteelDark);
+        pen.Rect(x - 1, -4, 1, end + 5, DevicePalettes.Steel);
+
+        // The collar with a pin, the part that is seen to move.
+        pen.Part(x - 7, 6 + shift, 14, 6, DevicePalettes.Copper, DevicePalettes.CopperLight);
+        pen.Rect(x - 1, 8 + shift, 2, 2, DevicePalettes.Outline);
+        // Where it stands when the machine works.
+        pen.Rect(x + 11, 8, 4, 1, _position > 0.5f ? DevicePalettes.Paper : DevicePalettes.TextDim);
+        pen.Rect(x + 11, 8 + RodTravel, 2, 1, _position > 0.5f ? DevicePalettes.TextDim : DevicePalettes.Paper);
+    }
+
+    /// <summary>
+    ///     A spring valve on a pipe that ends in the gauges on both sides. The stem stands between two marks: at the lower
+    ///     one the valve is shut, at the upper one it is open.
+    /// </summary>
+    private void Valve(DevicePen pen, float x, float y, float width)
+    {
+        const float travel = 6;
+        Pipe(pen, 0, y, width);
+        pen.Part(x - 22, y - 6, 6, 12, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        pen.Part(x + 16, y - 6, 6, 12, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        Arrow(pen, MathF.Floor((x - 22) / 2), y);
+        Arrow(pen, MathF.Floor((x + 22 + width) / 2) - 2, y);
+
+        var cap = 7 - MathF.Round(_position * travel);
+        pen.Rect(x - 2, cap, 4, y - cap, DevicePalettes.Outline);
+        pen.Rect(x - 1, cap, 2, y - cap, DevicePalettes.Steel);
+
+        for (var i = 0; i < 12; i++)
+        {
+            var half = 11 - i;
+            pen.Rect(x - 12 + i, y - half, 1, half * 2, DevicePalettes.Copper);
+            pen.Rect(x + 11 - i, y - half, 1, half * 2, DevicePalettes.Copper);
+            pen.Rect(x - 12 + i, y - half, 1, 1, DevicePalettes.CopperLight);
+            pen.Rect(x + 11 - i, y - half, 1, 1, DevicePalettes.CopperLight);
+        }
+
+        // The spring between the cap and the seat, tight when the valve is shut.
+        const float seat = 21;
+        pen.Part(x - 7, seat, 14, 4, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        for (var i = 0; i < 4; i++)
+        {
+            pen.Rect(x - 5 + i % 2, MathF.Round(MathHelper.Lerp(cap + 5, seat - 1, i / 3.5f)), 9, 1, DevicePalettes.Paper);
+        }
+
+        pen.Part(x - 8, cap, 16, 4, DevicePalettes.Copper, DevicePalettes.CopperLight);
+
+        // The marks and what they mean.
+        pen.Rect(x + 10, 3, 6, 1, DevicePalettes.Paper);
+        pen.Rect(x + 10, 3 + travel, 6, 1, DevicePalettes.Paper);
+        pen.Text(_font, _open, x + 21, 2, _position > 0.5f ? DevicePalettes.Paper : DevicePalettes.TextDim);
+        pen.Text(_font, _shut, x + 21, 3 + travel + 2, _position > 0.5f ? DevicePalettes.TextDim : DevicePalettes.Paper);
     }
 
     /// <summary>The line of the main pipe on the machines that have a side one.</summary>
@@ -232,10 +330,15 @@ public sealed class PipeNotch : Control
         base.Draw(handle);
 
         var pen = new DevicePen(handle, UIScale);
-        pen.Part(0, 0, 10, 8, DevicePalettes.SteelDark, DevicePalettes.Steel);
-        for (var i = 0; i < Count; i++)
+        Draw(pen, 0, 0, Count);
+    }
+
+    public static void Draw(DevicePen pen, float x, float y, int count)
+    {
+        pen.Part(x, y, 10, 8, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        for (var i = 0; i < count; i++)
         {
-            pen.Rect(Count == 1 ? 4 : 2 + i * 4, 1, 2, 6, DevicePalettes.CopperLight);
+            pen.Rect(x + (count == 1 ? 4 : 2 + i * 4), y + 1, 2, 6, DevicePalettes.CopperLight);
         }
     }
 }

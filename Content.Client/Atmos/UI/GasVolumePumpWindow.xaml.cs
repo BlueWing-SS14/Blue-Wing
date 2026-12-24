@@ -56,6 +56,7 @@ namespace Content.Client.Atmos.UI
         public void SetPumpStatus(bool enabled)
         {
             ToggleStatusButton.Pressed = enabled;
+            Scheme.Engaged = enabled; // BW
         }
     }
 }

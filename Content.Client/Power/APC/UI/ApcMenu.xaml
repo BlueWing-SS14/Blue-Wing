@@ -10,7 +10,7 @@
         <BoxContainer Orientation="Horizontal" SeparationOverride="10" Margin="14 12 14 8">
             <!-- The breaker under its fuse -->
             <PanelContainer StyleClasses="DevicePlate">
-                <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="140">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="164">
                     <Label Text="{Loc 'apc-menu-breaker-label'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                     <device:DeviceFuse Name="Fuse" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalAlignment="Center" VerticalExpand="True">
@@ -25,6 +25,8 @@
                         </PanelContainer>
                         <Control MinWidth="10" />
                     </BoxContainer>
+                    <!-- Whatever an engineer has called this line -->
+                    <device:DeviceLabelHolder Name="LineLabel" />
                     <device:DeviceFlag Name="TripFlag" Text="{Loc 'bw-device-tripped'}" />
                 </BoxContainer>
             </PanelContainer>
@@ -55,13 +57,7 @@
             </BoxContainer>
         </BoxContainer>
         <BoxContainer Orientation="Horizontal" SeparationOverride="10" Margin="14 0 14 12">
-            <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" VerticalAlignment="Center">
-                <!-- A paper strip with the name of the line, when somebody has given it one -->
-                <PanelContainer Name="LineStrip" StyleClasses="DeviceTag" HorizontalAlignment="Left" Visible="False">
-                    <Label Name="LineName" StyleClasses="DeviceInk" Margin="6 0" />
-                </PanelContainer>
-                <Label Text="{Loc 'apc-menu-flavor-left'}" StyleClasses="WindowFooterText" />
-            </BoxContainer>
+            <Label Text="{Loc 'apc-menu-flavor-left'}" StyleClasses="WindowFooterText" HorizontalExpand="True" VerticalAlignment="Center" />
             <device:MakerPlate Name="Plate" />
         </BoxContainer>
     </BoxContainer>

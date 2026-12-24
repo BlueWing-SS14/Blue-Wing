@@ -149,13 +149,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 
     private void UpdatePreview(ParticleAcceleratorUIState updateMessage)
     {
-        EndCapTexture.SetPowerState(updateMessage, updateMessage.EndCapExists);
-        ControlBoxTexture.SetPowerState(updateMessage, true);
-        FuelChamberTexture.SetPowerState(updateMessage, updateMessage.FuelChamberExists);
-        PowerBoxTexture.SetPowerState(updateMessage, updateMessage.PowerBoxExists);
-        EmitterStarboardTexture.SetPowerState(updateMessage, updateMessage.EmitterStarboardExists);
-        EmitterForeTexture.SetPowerState(updateMessage, updateMessage.EmitterForeExists);
-        EmitterPortTexture.SetPowerState(updateMessage, updateMessage.EmitterPortExists);
+        Plan.Update(updateMessage); // BW: an assembly plate instead of the sprites
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -190,31 +184,6 @@ public sealed class PASegmentControl : Control
     public string BaseState { get; set; } = "control_box";
     public bool DefaultVisible { get; set; } = false;
 
-    // BW start: an empty place keeps its outline and number on the drawing
-    public string? Mark { get; set; }
-    private bool _present;
-
-    protected override void Draw(DrawingHandleScreen handle)
-    {
-        base.Draw(handle);
-
-        if (_present)
-            return;
-
-        var pen = new DevicePen(handle, UIScale);
-        var (w, h) = (Width / DevicePen.Cell, Height / DevicePen.Cell);
-        foreach (var (x, y) in new[] { (1f, 1f), (w - 7, 1f), (1f, h - 2), (w - 7, h - 2) })
-        {
-            pen.Rect(x, y, 6, 1, DevicePalettes.TextDim);
-        }
-
-        foreach (var (x, y) in new[] { (1f, 1f), (w - 2, 1f), (1f, h - 7), (w - 2, h - 7) })
-        {
-            pen.Rect(x, y, 1, 6, DevicePalettes.TextDim);
-        }
-    }
-    // BW end
-
     public PASegmentControl()
     {
         _greyScaleShader = IoCManager.Resolve<IPrototypeManager>().Index(GreyscaleShaderId).Instance();
@@ -227,25 +196,8 @@ public sealed class PASegmentControl : Control
     {
         base.EnteredTree();
         _rsi = IoCManager.Resolve<IResourceCache>().GetResource<RSIResource>($"/Textures/Structures/Power/Generation/PA/{BaseState}.rsi").RSI;
-        // BW start: twice as large
-        var size = (Vector2) _rsi.Size * 2;
-        MinSize = size;
-        _base.TextureScale = _unlit.TextureScale = new Vector2(2, 2);
-        // BW end
+        MinSize = _rsi.Size;
         _base.Texture = _rsi["completed"].Frame0;
-
-        // BW start
-        if (Mark != null)
-        {
-            AddChild(new Label
-            {
-                Text = Mark,
-                StyleClasses = { DeviceClass.Marking },
-                HorizontalAlignment = HAlignment.Center,
-                VerticalAlignment = VAlignment.Bottom,
-            });
-        }
-        // BW end
 
         SetVisible(DefaultVisible);
         _unlit.Visible = DefaultVisible;
@@ -292,7 +244,6 @@ public sealed class PASegmentControl : Control
     /// <param name="state">True if the part exists, false otherwise</param>
     private void SetVisible(bool state)
     {
-        _present = state; // BW
         if (state)
         {
             _base.ShaderOverride = null;
@@ -301,7 +252,7 @@ public sealed class PASegmentControl : Control
         else
         {
             _base.ShaderOverride = _greyScaleShader;
-            _base.ModulateSelfOverride = new Color(48, 52, 56);
+            _base.ModulateSelfOverride = new Color(127, 127, 127);
         }
     }
 }

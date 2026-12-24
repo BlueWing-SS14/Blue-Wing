@@ -20,15 +20,20 @@
                                 </BoxContainer>
                             </PanelContainer>
                             <!-- Sheets come in a cartridge -->
-                            <BoxContainer Name="Cartridge" Orientation="Vertical" SeparationOverride="4">
-                                <Label Text="{Loc 'bw-device-gen-sheets'}" StyleClasses="DeviceMarking" Align="Center" />
-                                <device:DeviceDrum Name="SheetDrum" Digits="2" />
-                                <Label Text="{Loc 'bw-device-gen-sheet-left'}" StyleClasses="DeviceMarking" Align="Center" />
-                                <power:FuelSlit Name="SheetSlit" />
+                            <BoxContainer Name="Cartridge" Orientation="Vertical" SeparationOverride="6" VerticalExpand="True">
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center">
+                                    <Label Text="{Loc 'bw-device-gen-sheets'}" StyleClasses="DeviceMarking" />
+                                    <device:DeviceDrum Name="SheetDrum" Digits="2" />
+                                </BoxContainer>
+                                <power:FuelCartridge Name="Sheets" VerticalExpand="True" />
+                                <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalAlignment="Center">
+                                    <Label Text="{Loc 'bw-device-gen-sheet-left'}" StyleClasses="DeviceMarking" />
+                                    <power:FuelSlit Name="SheetSlit" />
+                                </BoxContainer>
+                                <power:PullArrows Name="Arrows" Visible="False" />
                             </BoxContainer>
                             <!-- Liquid is in a tank -->
-                            <device:DeviceGlassTube Name="Tank" HorizontalAlignment="Center" VerticalExpand="True" Visible="False" />
-                            <Control Name="CartridgeSpace" VerticalExpand="True" />
+                            <device:DeviceGlassTube Name="Tank" HorizontalAlignment="Center" VerticalExpand="True" Visible="False" Unit="{Loc 'bw-device-unit-units'}" />
                             <Button Name="FuelEject" Text="{Loc 'portable-generator-ui-eject'}" StyleClasses="DevicePullTab" />
                         </BoxContainer>
                     </PanelContainer>

@@ -12,7 +12,8 @@ namespace Content.Client._BW.Atmos;
 
 /// <summary>
 ///     The way of the gas out of a canister: through the reducer and the valve into the tank that is connected, and into
-///     the room when there is none. A vane shows which of the two it is now.
+///     the room when there is none. A vane shows which of the two it is now, a pipe goes up to the bay of the tank, and the
+///     way to the room ends in a grille.
 /// </summary>
 public sealed class CanisterScheme : Control
 {
@@ -30,7 +31,7 @@ public sealed class CanisterScheme : Control
     public CanisterScheme()
     {
         _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
-        SetSize = new Vector2(420, 68);
+        SetSize = new Vector2(428, 68);
         HorizontalAlignment = HAlignment.Center;
     }
 
@@ -60,17 +61,66 @@ public sealed class CanisterScheme : Control
         }
 
         // Two ways out and the vane between them.
-        Way(pen, 7, Tank, _toTank);
-        Way(pen, 27, !Tank, _toRoom);
+        ToTank(pen);
+        ToRoom(pen);
         pen.RoundPart(133, Middle, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
         pen.Line(new Vector2(133, Middle), new Vector2(144, Tank ? 8 : 26), 3, DevicePalettes.Outline);
         pen.Line(new Vector2(133, Middle), new Vector2(144, Tank ? 8 : 26), 2, DevicePalettes.CopperLight);
     }
 
-    private void Way(DevicePen pen, float y, bool chosen, string text)
+    private void ToTank(DevicePen pen)
     {
-        pen.Part(145, y - 7, 62, 14, chosen ? DevicePalettes.Paper : DevicePalettes.Bakelite, chosen ? DevicePalettes.Paper : DevicePalettes.SteelDark);
-        pen.Text(_font, text, 176, y, chosen ? DevicePalettes.Outline : DevicePalettes.TextFaint);
+        // Up to the bay over the scheme. Without a tank the end is plugged.
+        const float x = 200;
+        pen.Rect(190, 4, 14, 6, DevicePalettes.Outline);
+        pen.Rect(190, 5, 13, 4, DevicePalettes.SteelDark);
+        pen.Rect(190, 5, 13, 1, DevicePalettes.Steel);
+        pen.Rect(x - 4, -13, 8, 22, DevicePalettes.Outline);
+        pen.Rect(x - 3, -13, 6, 21, DevicePalettes.SteelDark);
+        pen.Rect(x - 3, -13, 1, 21, DevicePalettes.Steel);
+        pen.Part(x - 6, -3, 12, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        if (Tank)
+        {
+            // A union nut.
+            pen.Part(x - 7, -14, 14, 7, DevicePalettes.Copper, DevicePalettes.CopperLight);
+            for (var i = 0; i < 4; i++)
+            {
+                pen.Rect(x - 5 + i * 3, -12, 1, 4, DevicePalettes.CopperDark);
+            }
+        }
+        else
+        {
+            pen.Part(x - 6, -12, 12, 4, DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
+        }
+
+        Tablet(pen, 145, 7, 48, Tank, _toTank);
+    }
+
+    private void ToRoom(DevicePen pen)
+    {
+        // A flared mouth with holes in it.
+        for (var i = 0; i < 6; i++)
+        {
+            pen.Rect(196 + i, 24 - i, 1, 6 + i * 2, DevicePalettes.Outline);
+            pen.Rect(196 + i, 25 - i, 1, 4 + i * 2, i == 0 ? DevicePalettes.Steel : DevicePalettes.SteelDark);
+        }
+
+        pen.Part(201, 17, 12, 20, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        for (var y = 0; y < 8; y++)
+        {
+            for (var x = y % 2; x < 5; x++)
+            {
+                pen.Rect(203 + x * 2 - y % 2, 19 + y * 2, 1, 1, DevicePalettes.Outline);
+            }
+        }
+
+        Tablet(pen, 145, 27, 52, !Tank, _toRoom);
+    }
+
+    private void Tablet(DevicePen pen, float x, float y, float width, bool chosen, string text)
+    {
+        pen.Part(x, y - 7, width, 14, chosen ? DevicePalettes.Paper : DevicePalettes.Bakelite, chosen ? DevicePalettes.Paper : DevicePalettes.SteelDark);
+        pen.Text(_font, text, x + width / 2, y, chosen ? DevicePalettes.Outline : DevicePalettes.TextFaint);
     }
 
     private static void Arrow(DevicePen pen, float x)

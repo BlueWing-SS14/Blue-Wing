@@ -2,8 +2,10 @@
 
 using System.Numerics;
 using Content.Client._BW.Device;
+using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
 
@@ -11,11 +13,12 @@ namespace Content.Client._BW.Atmos;
 
 /// <summary>
 ///     Two strips that share one groove: the more one of them is pulled out, the less is left of the other. A red pointer
-///     below stands where the mixture really is, until the new one is set.
+///     below stands where the mixture really is, until the new one is set. The ends have the notches of their pipes.
 /// </summary>
 public sealed class MixRuler : Control
 {
     private const float Side = 4;
+    private readonly Font _font;
     private bool _held;
 
     /// <summary>The share of the first pipe, in percent.</summary>
@@ -30,7 +33,8 @@ public sealed class MixRuler : Control
     public MixRuler()
     {
         MouseFilter = MouseFilterMode.Stop;
-        MinSize = new Vector2(220, 44);
+        MinSize = new Vector2(220, 62);
+        _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
     }
 
     private void Move(float x)
@@ -96,6 +100,11 @@ public sealed class MixRuler : Control
         {
             pen.Rect(applied - i, 15 + i, 1 + i * 2, 1, DevicePalettes.HandleRedLight);
         }
+
+        // Which end belongs to which pipe, and the even mixture in the middle.
+        PipeNotch.Draw(pen, 0, 21, 1);
+        PipeNotch.Draw(pen, width - 10, 21, 2);
+        pen.Text(_font, "50/50", MathF.Round(Side + length / 2), 26, DevicePalettes.ShellInk);
 
         pen.Part(border - 3, 0, 7, 14, _held ? DevicePalettes.Steel : DevicePalettes.SteelDark, DevicePalettes.Paper);
         pen.Rect(border, 2, 1, 10, DevicePalettes.Paper);

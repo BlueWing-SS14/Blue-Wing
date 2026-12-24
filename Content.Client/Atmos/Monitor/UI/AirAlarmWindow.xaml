@@ -32,14 +32,18 @@ SPDX-License-Identifier: MIT
                     </BoxContainer>
                     <BoxContainer Orientation="Horizontal" SeparationOverride="16">
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                            <Label Text="{Loc 'air-alarm-ui-window-pressure-label'}" StyleClasses="DeviceMarking" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                                <Label Text="{Loc 'air-alarm-ui-window-pressure-label'}" StyleClasses="DeviceMarking" />
+                                <Label Name="CPressureStatus" StyleClasses="DeviceReadoutGreen" />
+                            </BoxContainer>
                             <Label Name="CPressure" StyleClasses="DeviceReadoutGreenBig" />
-                            <Label Name="CPressureStatus" StyleClasses="DeviceReadoutGreen" />
                         </BoxContainer>
                         <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                            <Label Text="{Loc 'air-alarm-ui-window-temperature-label'}" StyleClasses="DeviceMarking" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                                <Label Text="{Loc 'air-alarm-ui-window-temperature-label'}" StyleClasses="DeviceMarking" />
+                                <Label Name="CTemperatureStatus" StyleClasses="DeviceReadoutGreen" />
+                            </BoxContainer>
                             <Label Name="CTemperature" StyleClasses="DeviceReadoutGreenBig" />
-                            <Label Name="CTemperatureStatus" StyleClasses="DeviceReadoutGreen" />
                         </BoxContainer>
                     </BoxContainer>
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">

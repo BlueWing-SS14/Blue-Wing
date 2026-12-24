@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <controls:FancyWindow xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:device="clr-namespace:Content.Client._BW.Device"
-    xmlns:ui="clr-namespace:Content.Client.ParticleAccelerator.UI"
+    xmlns:power="clr-namespace:Content.Client._BW.Power"
     StyleClasses="DeviceMachine"
     Title="{Loc 'particle-accelerator-control-menu-device-version-label'}"
     Resizable="False"
@@ -19,27 +19,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <PanelContainer StyleClasses="DeviceBand BandEngineering" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="16 12 16 10" VerticalExpand="True">
 
-            <!-- The assembly on a plate, parts that are missing are grey -->
+            <!-- The assembly drawing on a steel plate -->
             <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                <PanelContainer StyleClasses="DeviceWell" SetWidth="216" VerticalExpand="True">
-                    <BoxContainer Orientation="Vertical">
-                        <GridContainer Columns="3" VSeparationOverride="0" HSeparationOverride="0"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True">
-                            <Control/>
-                            <ui:PASegmentControl Name="EndCapTexture" BaseState="end_cap"/>
-                            <Control/>
-                            <ui:PASegmentControl Name="ControlBoxTexture" BaseState="control_box" DefaultVisible="True"/>
-                            <ui:PASegmentControl Name="FuelChamberTexture" BaseState="fuel_chamber"/>
-                            <Control/>
-                            <Control/>
-                            <ui:PASegmentControl Name="PowerBoxTexture" BaseState="power_box"/>
-                            <Control/>
-                            <ui:PASegmentControl Name="EmitterStarboardTexture" BaseState="emitter_starboard" Mark="I"/>
-                            <ui:PASegmentControl Name="EmitterForeTexture" BaseState="emitter_fore" Mark="II"/>
-                            <ui:PASegmentControl Name="EmitterPortTexture" BaseState="emitter_port" Mark="III"/>
-                        </GridContainer>
-                    </BoxContainer>
-                </PanelContainer>
+                <power:AcceleratorPlan Name="Plan" />
+                <Control VerticalExpand="True" />
                 <device:DeviceSign Name="AssembledLamp" Text="{Loc 'bw-device-pa-assembled'}" />
                 <device:DeviceSign Name="IncompleteLamp" Text="{Loc 'bw-device-pa-incomplete'}" />
                 <Button Name="ScanButton" Text="{Loc 'particle-accelerator-control-menu-scan-parts-button'}" TextAlign="Center" />

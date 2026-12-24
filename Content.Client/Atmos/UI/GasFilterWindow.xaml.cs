@@ -58,10 +58,13 @@ namespace Content.Client.Atmos.UI
 
         // BW start: latching keys instead of a list with a confirm button
         private readonly Dictionary<string, Button> _gasKeys = new();
+        /// <summary>In the order of the tape, which starts with an empty place.</summary>
+        private readonly List<string?> _gases = new();
 
         public void SetMachine(bool mirrored, float maxRate, string serial)
         {
             Scheme.Mirrored = mirrored;
+            Tape.SetPositionInParent(mirrored ? 0 : 1);
             BranchLamp.VerticalAlignment = mirrored ? VAlignment.Top : VAlignment.Bottom;
             Plate.SetLines(Loc.GetString("bw-device-filter-model"), Loc.GetString("bw-device-max-rate", ("rate", (int) maxRate)), serial);
         }
@@ -76,6 +79,7 @@ namespace Content.Client.Atmos.UI
         {
             CurrentGasId = id;
             UpdateBranch();
+            Tape.Select(id == null ? 0 : Math.Max(0, _gases.IndexOf(id)));
             foreach (var (gas, key) in _gasKeys)
             {
                 key.Pressed = gas == (id ?? string.Empty);
@@ -84,12 +88,19 @@ namespace Content.Client.Atmos.UI
 
         public void PopulateGasList(IEnumerable<GasPrototype> gases)
         {
+            var names = new List<string?> { null };
+            _gases.Add(null);
             AddGasKey(null, Loc.GetString("comp-gas-filter-ui-filter-gas-none"));
 
             foreach (var gas in gases)
             {
-                AddGasKey(gas.ID, Loc.GetString(gas.Name));
+                var name = Loc.GetString(gas.Name);
+                names.Add(name);
+                _gases.Add(gas.ID);
+                AddGasKey(gas.ID, name);
             }
+
+            Tape.SetNames(names);
         }
 
         private void AddGasKey(string? id, string name)

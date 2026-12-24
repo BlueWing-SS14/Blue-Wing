@@ -2,9 +2,11 @@
 
 using System.Numerics;
 using Content.Client._BW.Device;
+using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Content.Shared.Power;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 
@@ -28,7 +30,9 @@ public sealed class PowerBus : LayoutContainer
     private readonly DeviceDrum _output = Drum();
     private readonly DeviceDrum _through = Drum();
     private readonly DeviceDrum _battery = Drum();
+    private readonly DeviceDrum _level = new() { Digits = 3 };
     private readonly DeviceLampRow _charge;
+    private readonly Font _font;
 
     private bool _inputLive;
     private bool _middleLive;
@@ -45,7 +49,8 @@ public sealed class PowerBus : LayoutContainer
 
     public PowerBus()
     {
-        SetSize = new Vector2(600, 190);
+        SetSize = new Vector2(600, 206);
+        _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
 
         Put(_inputLabel = Marking(), 14, 38);
         Put(_outputLabel = Marking(), 490, 38);
@@ -70,6 +75,13 @@ public sealed class PowerBus : LayoutContainer
         battery.SetWidth = 130;
         Put(battery, 142, 112);
         Put(_battery, 354, 100);
+
+        var level = Marking();
+        level.Text = Loc.GetString("bw-device-bus-charge");
+        level.Align = Label.AlignMode.Center;
+        level.SetWidth = 76;
+        Put(level, 111, 136);
+        Put(_level, 115, 152);
         Put(_charge = new DeviceLampRow(), 200, 156);
     }
 
@@ -96,6 +108,7 @@ public sealed class PowerBus : LayoutContainer
         _output.Value = state.CurrentSupply / 1000;
         _through.Value = Math.Min(state.CurrentReceiving, state.CurrentSupply) / 1000;
         _battery.Value = MathF.Abs(delta) / 1000;
+        _level.Value = MathF.Floor(state.Charge / state.Capacity * 100 + 0.001f);
         _charge.SetLevel(state.Charge / state.Capacity, BatteryPanels.ChargeLamp(state));
 
         InputKnife.Pressed = state.CanCharge;
@@ -135,6 +148,16 @@ public sealed class PowerBus : LayoutContainer
         pen.Rect(BranchX - 3, BusY + 4, 6, BatteryY - BusY - 4, copper);
         pen.Rect(BranchX - 3, BusY + 4, 1, BatteryY - BusY - 4, light);
         pen.Part(94, BatteryY, 112, 20, DevicePalettes.Bakelite, DevicePalettes.SteelDark);
+
+        // The scale of the lamps, engraved under them.
+        for (var i = 0; i <= 10; i++)
+        {
+            pen.Rect(MathF.Min(100 + i * 10, 199), BatteryY + 21, 1, i % 5 == 0 ? 3 : 1, DevicePalettes.TextDim);
+        }
+
+        pen.Text(_font, "0", 100, BatteryY + 28, DevicePalettes.ShellInk);
+        pen.Text(_font, "50", 150, BatteryY + 28, DevicePalettes.ShellInk);
+        pen.Text(_font, "100 %", 199, BatteryY + 28, DevicePalettes.ShellInk);
 
         Pointer(pen, BranchX, 57);
     }

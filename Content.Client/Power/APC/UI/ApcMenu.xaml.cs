@@ -45,16 +45,14 @@ namespace Content.Client.Power.APC.UI
             // BW end
         }
 
-        // BW: the plate and the strip of this very box
+        // BW: the plate and the label of this very box
         public void SetEntity(EntityUid uid)
         {
             var entities = IoCManager.Resolve<IEntityManager>();
             Plate.SetLines(Loc.GetString("bw-device-apc-model"), MakerPlate.Serial(entities, uid));
 
             var meta = entities.GetComponent<MetaDataComponent>(uid);
-            LineStrip.Visible = meta.EntityPrototype is { } proto && meta.EntityName != proto.Name;
-            // As much as the strip has room for.
-            LineName.Text = meta.EntityName.Length > 36 ? meta.EntityName[..35] + "…" : meta.EntityName;
+            LineLabel.Text = meta.EntityPrototype is { } proto && meta.EntityName != proto.Name ? meta.EntityName : null;
         }
 
         public void SetAccessEnabled(bool hasAccess)

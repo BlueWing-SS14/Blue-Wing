@@ -4,7 +4,7 @@
     xmlns:device="clr-namespace:Content.Client._BW.Device"
     xmlns:atmos="clr-namespace:Content.Client._BW.Atmos"
     StyleClasses="DeviceCabinet"
-    MinSize="440 0" Resizable="False" Title="{Loc 'bw-window-filter'}"> <!-- BW -->
+    MinSize="440 577" Resizable="False" Title="{Loc 'bw-window-filter'}"> <!-- BW -->
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="14 12 14 14">
@@ -13,11 +13,15 @@
                     <device:DeviceBreaker Name="ToggleStatusButton" />
                 </PanelContainer>
                 <Control VerticalExpand="True" />
-                <Control HorizontalAlignment="Center">
-                    <atmos:PipeScheme Name="Scheme" Kind="Filter" />
-                    <!-- Beside the branch -->
-                    <device:DeviceSign Name="BranchLamp" Text="{Loc 'bw-device-filter-branch'}" Margin="52 0 0 2" VerticalAlignment="Bottom" />
-                </Control>
+                <!-- The branch ends in the sign of what goes into it -->
+                <BoxContainer Name="Branch" Orientation="Vertical" SeparationOverride="0">
+                    <Control HorizontalAlignment="Center">
+                        <atmos:PipeScheme Name="Scheme" Kind="Filter" />
+                        <!-- Beside the branch -->
+                        <device:DeviceSign Name="BranchLamp" Text="{Loc 'bw-device-filter-branch'}" Margin="52 0 0 2" VerticalAlignment="Bottom" />
+                    </Control>
+                    <atmos:GasTape Name="Tape" />
+                </BoxContainer>
                 <Control VerticalExpand="True" />
                 <device:MakerPlate Name="Plate" />
             </BoxContainer>

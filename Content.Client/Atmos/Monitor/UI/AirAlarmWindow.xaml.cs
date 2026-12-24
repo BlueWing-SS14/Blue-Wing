@@ -110,7 +110,6 @@ public sealed partial class AirAlarmWindow : FancyWindow
         var worst = AtmosAlarmType.Normal;
         var cause = string.Empty;
         var gases = new Dictionary<Gas, float>();
-        var total = 0f;
         var sensors = 0;
 
         foreach (var (address, device) in state.DeviceData)
@@ -125,7 +124,6 @@ public sealed partial class AirAlarmWindow : FancyWindow
             foreach (var (gas, amount) in sensor.Gases)
             {
                 gases[gas] = gases.GetValueOrDefault(gas) + amount;
-                total += amount;
                 if (sensor.TotalMoles > 0 && sensor.GasThresholds.TryGetValue(gas, out var threshold))
                     Check(threshold, amount / sensor.TotalMoles, ref mix, GasName(gas));
             }
@@ -155,21 +153,18 @@ public sealed partial class AirAlarmWindow : FancyWindow
         CStatus.Text = StatusName(state.AlarmType);
         CStatus.Danger = state.AlarmType >= AtmosAlarmType.Danger;
 
+        // All is well is said once, on top. This line is only for what is wrong and why.
+        CCause.Visible = !known || worst != AtmosAlarmType.Normal || state.AlarmType != AtmosAlarmType.Normal;
         CCause.Text = !known
             ? Loc.GetString("bw-device-alarm-no-sensors")
-            : state.AlarmType == AtmosAlarmType.Normal && worst == AtmosAlarmType.Normal
-                ? Loc.GetString("bw-device-alarm-clear")
-                : cause.Length > 0 ? cause : Loc.GetString("bw-device-alarm-outside");
-        CCause.FontColorOverride = known && worst == AtmosAlarmType.Normal && state.AlarmType == AtmosAlarmType.Normal ? DevicePalettes.PhosphorSoft : DevicePalettes.Rust;
+            : cause.Length > 0 ? cause : Loc.GetString("bw-device-alarm-outside");
+        CCause.FontColorOverride = known ? ColorForAlarm(worst > AtmosAlarmType.Normal ? worst : state.AlarmType) : DevicePalettes.Rust;
 
-        // The biggest shares, traces would only take the place.
-        var shares = gases.Where(gas => total > 0 && gas.Value / total >= 0.001f)
-            .Select(gas => (Gas: gas.Key, Share: gas.Value / total))
-            .OrderBy(gas => gas.Gas)
-            .ToList();
-        CMixBar.SetParts(shares.Select(gas => ((int) gas.Gas, gas.Share)));
+        // In the same order and with the same patterns as on a gas analyzer.
+        var parts = GasMix.Parts(gases.Select(gas => (gas.Key, gas.Value)));
+        CMixBar.SetParts(parts.Select(gas => ((int) gas.Gas, gas.Share)));
         CMixList.RemoveAllChildren();
-        foreach (var (gas, share) in shares)
+        foreach (var (gas, _, share) in parts)
         {
             CMixList.AddChild(new BoxContainer
             {
@@ -177,7 +172,7 @@ public sealed partial class AirAlarmWindow : FancyWindow
                 Children =
                 {
                     new ScreenSwatch { Pattern = (int) gas },
-                    new Label { Text = $"{GasName(gas)} {share * 100:0.0} %", StyleClasses = { DeviceClass.ReadoutGreen } },
+                    new Label { Text = $"{GasName(gas)} {GasMix.Percent(share)}", StyleClasses = { DeviceClass.ReadoutGreen } },
                 },
             });
         }
@@ -192,6 +187,8 @@ public sealed partial class AirAlarmWindow : FancyWindow
     {
         label.Text = known ? StatusName(alarm) : Loc.GetString("bw-device-alarm-no-data");
         label.FontColorOverride = known ? ColorForAlarm(alarm) : DevicePalettes.Rust;
+        // Nobody has to read three times that nothing has happened.
+        label.Visible = !known || alarm != AtmosAlarmType.Normal;
     }
 
     public static string StatusName(AtmosAlarmType alarm)

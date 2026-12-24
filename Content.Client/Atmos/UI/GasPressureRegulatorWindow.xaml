@@ -10,20 +10,20 @@
     <BoxContainer Orientation="Vertical">
         <PanelContainer StyleClasses="DeviceBand BandAtmos" />
         <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 14">
-            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
-                <BoxContainer Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True">
+            <!-- One pipe from gauge to gauge with the valve on it -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="0">
+                <BoxContainer Orientation="Vertical" SeparationOverride="3">
                     <Label Text="{Loc gas-pressure-regulator-ui-inlet}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                    <device:DeviceDial Name="InletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
+                    <device:DeviceDial Name="InletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" />
                     <device:DeviceDrum Name="InletDrum" Digits="5" />
                 </BoxContainer>
-                <!-- The valve is between the gauges -->
-                <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalAlignment="Center">
-                    <atmos:PipeScheme Kind="Regulator" />
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
+                    <atmos:PipeScheme Name="Scheme" Kind="Regulator" />
                     <device:DeviceSign Name="OpenLamp" Text="{Loc 'bw-device-regulator-open'}" HorizontalAlignment="Center" />
                 </BoxContainer>
-                <BoxContainer Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="3">
                     <Label Text="{Loc gas-pressure-regulator-ui-outlet}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
-                    <device:DeviceDial Name="OutletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" HorizontalAlignment="Center" />
+                    <device:DeviceDial Name="OutletDial" MaxValue="4500" Unit="{Loc 'bw-device-unit-pressure'}" />
                     <device:DeviceDrum Name="OutletDrum" Digits="5" />
                 </BoxContainer>
             </BoxContainer>
@@ -34,11 +34,11 @@
                             <Label Text="{Loc 'bw-device-threshold'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                             <device:DeviceDrum Name="ThresholdInput" Digits="5" Decimals="1" Editable="True" />
                         </BoxContainer>
-                        <device:MakerPlate Name="Plate" />
                         <BoxContainer Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True">
                             <Label Text="{Loc 'bw-device-flow'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                             <device:DeviceDrum Name="FlowDrum" Digits="4" Decimals="1" VerticalExpand="True" />
                         </BoxContainer>
+                        <device:MakerPlate Name="Plate" VerticalAlignment="Center" />
                     </BoxContainer>
                     <Button Name="SetThresholdButton" Text="{Loc gas-pressure-regulator-ui-set-threshold}" Disabled="True" />
                     <BoxContainer Orientation="Horizontal" SeparationOverride="3">

@@ -12,9 +12,9 @@
                 <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
                     <device:DeviceBreaker Name="ToggleStatusButton" />
                 </PanelContainer>
-                <Control VerticalExpand="True" />
-                <atmos:PipeScheme Kind="VolumePump" />
-                <Control VerticalExpand="True" />
+                <!-- The rod goes from the switch to the pump -->
+                <atmos:PipeScheme Name="Scheme" Kind="VolumePump" />
+                <Control MinHeight="8" />
                 <device:MakerPlate Name="Plate" />
             </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">

@@ -12,9 +12,9 @@
                 <PanelContainer StyleClasses="DevicePlate" HorizontalAlignment="Center">
                     <device:DeviceBreaker Name="ToggleStatusButton" />
                 </PanelContainer>
-                <Control VerticalExpand="True" MinHeight="8" />
-                <atmos:PipeScheme Kind="Pump" />
-                <Control VerticalExpand="True" MinHeight="8" />
+                <!-- The rod goes from the switch to the pump -->
+                <atmos:PipeScheme Name="Scheme" Kind="Pump" />
+                <Control MinHeight="8" />
                 <PanelContainer StyleClasses="DeviceMakerPlate">
                     <BoxContainer Orientation="Vertical">
                         <Label Text="{Loc 'bw-device-pump-model'}" StyleClasses="DeviceEngraving" Align="Center" />

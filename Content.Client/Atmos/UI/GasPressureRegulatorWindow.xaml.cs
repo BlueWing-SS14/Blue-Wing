@@ -61,12 +61,16 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
     }
 
     /// <summary>
-    /// Marks where the valve opens on the inlet dial. This is not setting the drums.
+    /// Marks where the valve opens on the inlet dial. A number on the drums that has not been set yet stays.
     /// </summary>
     /// <param name="threshold"> Threshold to set.</param>
     public void SetThresholdPressureLabel(float threshold)
     {
-        InletDial.Mark = threshold; // BW: a pointer on the rim of the gauge
+        // BW start: a pointer on the rim of the gauge, and the drums follow whoever else turns the threshold
+        InletDial.Mark = threshold;
+        if (SetThresholdButton.Disabled)
+            ThresholdInput.Value = threshold;
+        // BW end
     }
 
     /// <summary>
@@ -88,6 +92,7 @@ public sealed partial class GasPressureRegulatorWindow : FancyWindow
     public void UpdateInfo(float inletPressure, float outletPressure, float flowRate)
     {
         // BW start: dials and drums
+        Scheme.Engaged = flowRate > 0;
         OpenLamp.State = flowRate > 0 ? DeviceLampState.Green : DeviceLampState.Off;
         InletDial.Value = InletDrum.Value = inletPressure;
         OutletDial.Value = OutletDrum.Value = outletPressure;

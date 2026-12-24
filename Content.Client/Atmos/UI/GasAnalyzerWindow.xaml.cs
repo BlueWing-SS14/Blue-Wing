@@ -218,14 +218,9 @@ namespace Content.Client.Atmos.UI
                 return;
             }
 
-            var totalGasAmount = 0f;
-            foreach (var gas in gasMix.Gases)
-            {
-                totalGasAmount += gas.Amount;
-            }
-
-            bar.SetParts(gasMix.Gases.Select(gas => ((int) gas.Gas, gas.Amount / totalGasAmount)));
-            foreach (var gas in gasMix.Gases)
+            var parts = GasMix.Parts(gasMix.Gases.Select(gas => (gas.Gas, gas.Amount)));
+            bar.SetParts(parts.Select(gas => ((int) gas.Gas, gas.Share)));
+            foreach (var (gas, amount, share) in parts)
             {
                 dataContainer.AddChild(new BoxContainer
                 {
@@ -233,10 +228,10 @@ namespace Content.Client.Atmos.UI
                     Margin = new Thickness(0, 2),
                     Children =
                     {
-                        new ScreenSwatch { Pattern = (int) gas.Gas },
-                        new Label { Text = Loc.GetString(_atmosphere.GetGas(gas.Gas).Name), StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true },
-                        new Label { Text = Loc.GetString("bw-device-moles", ("amount", $"{gas.Amount:0.00}")), StyleClasses = { DeviceClass.Marking } },
-                        new Label { Text = $"{gas.Amount / totalGasAmount * 100:0.0} %", StyleClasses = { DeviceClass.ReadoutGreen }, MinWidth = 64, Align = Label.AlignMode.Right },
+                        new ScreenSwatch { Pattern = (int) gas },
+                        new Label { Text = Loc.GetString(_atmosphere.GetGas(gas).Name), StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true },
+                        new Label { Text = GasMix.Moles(amount), StyleClasses = { DeviceClass.Marking } },
+                        new Label { Text = GasMix.Percent(share), StyleClasses = { DeviceClass.ReadoutGreen }, MinWidth = 64, Align = Label.AlignMode.Right },
                     },
                 });
             }

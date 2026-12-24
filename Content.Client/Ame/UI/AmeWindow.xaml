@@ -48,7 +48,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <device:DeviceDrum Name="CurrentPowerSupply" Digits="5" />
                     </BoxContainer>
                     <BoxContainer Orientation="Vertical" SeparationOverride="3">
-                        <Label Text="{Loc 'bw-device-ame-target'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Center">
+                            <device:DevicePointer />
+                            <Label Text="{Loc 'bw-device-ame-target'}" StyleClasses="DeviceMarking" />
+                        </BoxContainer>
                         <device:DeviceDrum Name="TargetedPowerSupply" Digits="5" />
                     </BoxContainer>
                 </BoxContainer>

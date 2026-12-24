@@ -28,6 +28,18 @@ public sealed partial class GravityWeight : Control
     private const float Down = 116;
     private const int Coils = 13;
 
+    /// <summary>A weight, as it is engraved on the frame.</summary>
+    private static readonly string[] Weight =
+    [
+        "...###...",
+        "...#.#...",
+        "...###...",
+        ".#######.",
+        ".#######.",
+        "#########",
+        "#########",
+    ];
+
     private readonly Texture _weight;
     private float _position = Up;
     private float _speed;
@@ -40,7 +52,7 @@ public sealed partial class GravityWeight : Control
     {
         IoCManager.InjectDependencies(this);
         _weight = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "weight.png");
-        SetSize = new Vector2(84, 300);
+        SetSize = new Vector2(116, 300);
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -90,5 +102,32 @@ public sealed partial class GravityWeight : Control
         }
 
         pen.Texture(_weight, middle - 10, end);
+
+        // What the two ends mean, on the part of the frame that does not move: a weight afloat and a weight that stands.
+        pen.Part(43, 0, 15, 150, DevicePalettes.Key.Element, DevicePalettes.Steel);
+        pen.Rect(46, 3, 2, 2, DevicePalettes.Outline);
+        pen.Rect(53, 3, 2, 2, DevicePalettes.Outline);
+        pen.Rect(46, 145, 2, 2, DevicePalettes.Outline);
+        pen.Rect(53, 145, 2, 2, DevicePalettes.Outline);
+        Engrave(pen, 46, Up + 1, !Pulled);
+        for (var i = 0; i < 3; i++)
+        {
+            pen.Rect(47 + i * 3, Up + 11 + i % 2, 1, 2, DevicePalettes.TextDim);
+        }
+
+        Engrave(pen, 46, Down, Pulled);
+        pen.Rect(45, Down + 7, 11, 2, DevicePalettes.TextDim);
+    }
+
+    private static void Engrave(DevicePen pen, float x, float y, bool current)
+    {
+        for (var row = 0; row < Weight.Length; row++)
+        {
+            for (var column = 0; column < Weight[row].Length; column++)
+            {
+                if (Weight[row][column] == '#')
+                    pen.Rect(x + column, y + row, 1, 1, current ? DevicePalettes.Paper : DevicePalettes.TextDim);
+            }
+        }
     }
 }

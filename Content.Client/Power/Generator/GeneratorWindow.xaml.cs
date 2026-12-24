@@ -95,11 +95,13 @@ public sealed partial class GeneratorWindow : FancyWindow
             ? Loc.GetString("bw-device-gen-fuel-liquid")
             : Loc.GetString("bw-device-gen-fuel", ("fuel", Loc.GetString(_prototype.Index(material!.Value).Name)));
 
-        Cartridge.Visible = CartridgeSpace.Visible = !_liquid;
+        Cartridge.Visible = !_liquid;
         Tank.Visible = Louvre.Visible = _liquid;
         if (_liquid)
             FuelEject.Text = Loc.GetString("bw-device-gen-drain");
-        SheetSlit.Sheet = radioactive ? DevicePalettes.Phosphor : DevicePalettes.BandScience;
+        Sheets.Armoured = Arrows.Visible = radioactive;
+        SheetSlit.Sheet = Sheets.Sheet = radioactive ? DevicePalettes.PhosphorSoft : DevicePalettes.BandScience;
+        Sheets.SheetLight = radioactive ? DevicePalettes.Phosphor : DevicePalettes.TextSoft;
 
         // Lines, if there are several.
         OutputSwitchButton.Positions.Clear();
@@ -144,7 +146,7 @@ public sealed partial class GeneratorWindow : FancyWindow
         SheetDrum.Value = sheets;
         SheetSlit.Level = state.RemainingFuel - sheets;
         Tank.Capacity = state.FuelCapacity;
-        Tank.Level = state.FuelCapacity > 0 ? state.RemainingFuel / state.FuelCapacity : 0;
+        Tank.Level = Sheets.Level = state.FuelCapacity > 0 ? state.RemainingFuel / state.FuelCapacity : 0;
         FuelEject.Disabled = state.RemainingFuel <= 0 && !state.Clogged;
 
         var efficiency = SharedGeneratorSystem.CalcFuelEfficiency(state.TargetPower, state.OptimalPower, component);

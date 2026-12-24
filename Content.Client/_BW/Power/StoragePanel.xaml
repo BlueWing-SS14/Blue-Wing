@@ -46,7 +46,7 @@
         <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
             <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4" VerticalAlignment="Center">
                 <Label Text="{Loc 'bw-device-storage-balance'}" StyleClasses="DeviceMarking" Align="Center" />
-                <device:DeviceDial Name="BalanceDial" SetSize="244 136" Unit="{Loc 'bw-device-unit-kilowatt'}" HorizontalAlignment="Center" />
+                <device:DeviceDial Name="BalanceDial" Balanced="True" SetSize="244 136" Unit="{Loc 'bw-device-unit-kilowatt'}" HorizontalAlignment="Center" />
                 <BoxContainer Orientation="Horizontal">
                     <Label Text="{Loc 'bw-device-storage-out'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
                     <Label Text="{Loc 'bw-device-storage-in'}" StyleClasses="DeviceMarking" />

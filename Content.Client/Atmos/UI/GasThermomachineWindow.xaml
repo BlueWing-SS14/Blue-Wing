@@ -20,18 +20,24 @@
             <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
                 <Label Text="{Loc 'bw-device-temperature'}" StyleClasses="DeviceMarking" HorizontalAlignment="Center" />
                 <device:DeviceDial Name="Dial" MaxValue="600" Numbers="True" SetSize="204 114" Unit="{Loc 'bw-device-unit-kelvin'}" HorizontalAlignment="Center" />
-                <!-- One temperature in two units -->
-                <BoxContainer Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Center">
-                    <device:DeviceBracket Margin="0 30" />
-                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
-                        <device:DeviceField Key="{Loc 'bw-device-target-kelvin'}">
-                            <device:DeviceDrum Name="TemperatureDrum" Access="Public" Digits="4" Decimals="2" Editable="True" />
-                        </device:DeviceField>
-                        <device:DeviceField Key="{Loc 'bw-device-target-celsius'}">
-                            <device:DeviceDrum Name="CelsiusDrum" Digits="4" Decimals="1" Signed="True" />
-                        </device:DeviceField>
+                <!-- One temperature in two units: the ribbed counter is turned, the smooth one follows -->
+                <atmos:SetpointPlate HorizontalAlignment="Center">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="12 4 12 8">
+                        <Label Text="{Loc 'bw-device-setpoint'}" StyleClasses="DeviceMarking" Align="Center" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <atmos:DrumBezel Ribbed="True" HorizontalExpand="True">
+                                <device:DeviceDrum Name="TemperatureDrum" Access="Public" Digits="4" Decimals="2" Editable="True" Margin="12 3" />
+                            </atmos:DrumBezel>
+                            <Label Text="{Loc 'bw-device-unit-kelvin'}" StyleClasses="DeviceMarking" MinWidth="20" VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                            <atmos:DrumBezel HorizontalExpand="True">
+                                <device:DeviceDrum Name="CelsiusDrum" Digits="4" Decimals="1" Signed="True" Margin="12 3" />
+                            </atmos:DrumBezel>
+                            <Label Text="{Loc 'bw-device-unit-celsius'}" StyleClasses="DeviceMarking" MinWidth="20" VerticalAlignment="Center" />
+                        </BoxContainer>
                     </BoxContainer>
-                </BoxContainer>
+                </atmos:SetpointPlate>
                 <device:DeviceFins Name="Fins" MinHeight="28" />
             </BoxContainer>
         </BoxContainer>
