@@ -30,12 +30,11 @@ namespace Content.Client.Power.APC.UI
             BreakerButton.Pressed = castState.MainBreaker;
             // Cutting the power needs two clicks, giving it back only one.
             BreakerGuard.Guarded = castState.MainBreaker;
-            BreakerLamp.State = castState.MainBreaker ? DeviceLampState.Green : DeviceLampState.Off;
-            TrippedLamp.State = castState.Tripped ? DeviceLampState.Red : DeviceLampState.Off;
+            TripFlag.Raised = castState.Tripped;
 
             LoadDial.MaxValue = Math.Max(castState.MaxLoad, 1) * 1.25f;
             LoadDial.DangerFrom = castState.MaxLoad;
-            LimitLabel.Text = Loc.GetString("bw-device-limit", ("power", castState.MaxLoad));
+            Fuse.Text = LoadDial.DangerText = Loc.GetString("bw-device-rating", ("power", castState.MaxLoad / 1000));
             LoadDial.Value = LoadDrum.Value = castState.Power;
             ChargeDial.Value = ChargeDrum.Value = castState.Charge * 100;
 
@@ -46,8 +45,21 @@ namespace Content.Client.Power.APC.UI
             // BW end
         }
 
+        // BW: the plate and the strip of this very box
+        public void SetEntity(EntityUid uid)
+        {
+            var entities = IoCManager.Resolve<IEntityManager>();
+            Plate.SetLines(Loc.GetString("bw-device-apc-model"), MakerPlate.Serial(entities, uid));
+
+            var meta = entities.GetComponent<MetaDataComponent>(uid);
+            LineStrip.Visible = meta.EntityPrototype is { } proto && meta.EntityName != proto.Name;
+            // As much as the strip has room for.
+            LineName.Text = meta.EntityName.Length > 36 ? meta.EntityName[..35] + "…" : meta.EntityName;
+        }
+
         public void SetAccessEnabled(bool hasAccess)
         {
+            BreakerButton.Locked = !hasAccess; // BW
             if(hasAccess)
             {
                 BreakerButton.Disabled = false;

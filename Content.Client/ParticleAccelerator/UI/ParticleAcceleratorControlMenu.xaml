@@ -34,9 +34,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             <Control/>
                             <ui:PASegmentControl Name="PowerBoxTexture" BaseState="power_box"/>
                             <Control/>
-                            <ui:PASegmentControl Name="EmitterStarboardTexture" BaseState="emitter_starboard"/>
-                            <ui:PASegmentControl Name="EmitterForeTexture" BaseState="emitter_fore"/>
-                            <ui:PASegmentControl Name="EmitterPortTexture" BaseState="emitter_port"/>
+                            <ui:PASegmentControl Name="EmitterStarboardTexture" BaseState="emitter_starboard" Mark="I"/>
+                            <ui:PASegmentControl Name="EmitterForeTexture" BaseState="emitter_fore" Mark="II"/>
+                            <ui:PASegmentControl Name="EmitterPortTexture" BaseState="emitter_port" Mark="III"/>
                         </GridContainer>
                     </BoxContainer>
                 </PanelContainer>
@@ -68,12 +68,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
                         <Label Text="{Loc 'bw-device-pa-supply'}" StyleClasses="DeviceMarking" Align="Center" />
                         <device:DeviceDial Name="SupplyDial" Unit="%" MaxValue="150" DangerTo="99" HorizontalAlignment="Center" />
-                        <device:DeviceField Key="{Loc 'bw-device-pa-draw'}">
-                            <device:DeviceDrum Name="DrawDrum" Digits="5" />
-                        </device:DeviceField>
-                        <device:DeviceField Key="{Loc 'bw-device-pa-receive'}">
-                            <device:DeviceDrum Name="ReceiveDrum" Digits="5" />
-                        </device:DeviceField>
+                        <!-- One frame for what is drawn, what comes and what is missing -->
+                        <PanelContainer StyleClasses="DeviceNameplate">
+                            <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="4">
+                                <device:DeviceField Key="{Loc 'bw-device-pa-draw'}">
+                                    <device:DeviceDrum Name="DrawDrum" Digits="5" />
+                                </device:DeviceField>
+                                <device:DeviceField Key="{Loc 'bw-device-pa-receive'}">
+                                    <device:DeviceDrum Name="ReceiveDrum" Digits="5" />
+                                </device:DeviceField>
+                                <device:DeviceField Key="{Loc 'bw-device-pa-shortage'}">
+                                    <device:DeviceShutter Name="ShortageShutter" Text="{Loc 'bw-device-pa-enough'}">
+                                        <device:DeviceDrum Name="ShortageDrum" Digits="5" />
+                                    </device:DeviceShutter>
+                                </device:DeviceField>
+                            </BoxContainer>
+                        </PanelContainer>
                     </BoxContainer>
                 </PanelContainer>
                 <!-- Lit when the limiter has been cut -->

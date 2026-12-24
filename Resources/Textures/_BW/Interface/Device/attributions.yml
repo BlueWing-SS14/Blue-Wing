@@ -18,6 +18,7 @@
   - check_on.png
   - chrome.png
   - close.png
+  - coil_turn.png
   - cold_wall.png
   - contacts.png
   - dial.png
@@ -25,6 +26,10 @@
   - fax_sheet.png
   - feed_slot.png
   - frame.png
+  - fuel_liquid.png
+  - fuel_plasma.png
+  - fuel_uranium.png
+  - fuse.png
   - glare.png
   - grabber.png
   - grille.png
@@ -32,6 +37,7 @@
   - groove_fill.png
   - guard.png
   - guard_open.png
+  - hasp.png
   - hatch.png
   - hazard.png
   - header.png
@@ -41,6 +47,8 @@
   - key_pressed.png
   - key_small.png
   - key_small_pressed.png
+  - knob.png
+  - lamp_socket.png
   - led_amber.png
   - led_off.png
   - led_on.png
@@ -53,24 +61,31 @@
   - pda_band.png
   - pda_case.png
   - plate.png
+  - pull_tab.png
+  - pull_tab_pressed.png
   - rack_rail.png
   - record.png
-  - shell_plate.png
-  - shell_screen.png
-  - shell_well.png
   - record_label.png
   - screen.png
   - scroll_grabber.png
   - segment.png
   - sheet.png
   - shelf.png
+  - shell_plate.png
+  - shell_screen.png
+  - shell_well.png
+  - shutter.png
+  - starter_button.png
+  - starter_ring.png
   - stripe.png
   - switch_track.png
   - tag.png
   - thumb.png
   - title_strip.png
   - tooltip.png
+  - weight.png
   - well.png
+  - wrench.png
   license: "CC-BY-SA-3.0"
   copyright: "Made by AwareFoxy for Blue Wing"
   source: "https://github.com/BlueWing-SS14/Blue-Wing"

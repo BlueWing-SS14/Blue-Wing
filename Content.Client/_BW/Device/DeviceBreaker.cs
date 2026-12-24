@@ -17,12 +17,17 @@ public sealed class DeviceBreaker : BaseButton
 {
     private readonly Texture _on;
     private readonly Texture _off;
+    private readonly Texture _hasp;
+
+    /// <summary>A strap with a padlock over the handle, for those who have no access.</summary>
+    public bool Locked;
 
     public DeviceBreaker()
     {
         var cache = IoCManager.Resolve<IResourceCache>();
         _on = cache.GetTexture(DeviceStylesheet.DeviceRoot / "breaker_on.png");
         _off = cache.GetTexture(DeviceStylesheet.DeviceRoot / "breaker_off.png");
+        _hasp = cache.GetTexture(DeviceStylesheet.DeviceRoot / "hasp.png");
 
         ToggleMode = true;
         // The switch has a sound of its own.
@@ -41,5 +46,9 @@ public sealed class DeviceBreaker : BaseButton
 
         var light = Disabled ? 0.55f : IsHovered ? 1.15f : 1f;
         handle.DrawTextureRect(Pressed ? _on : _off, PixelSizeBox, new Color(light, light, light));
+
+        // It keeps the handle where it is.
+        if (Locked)
+            new DevicePen(handle, UIScale).Texture(_hasp, 0, Pressed ? 8 : 22);
     }
 }

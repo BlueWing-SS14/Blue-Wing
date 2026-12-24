@@ -35,6 +35,7 @@ public sealed partial class DeviceDial : Control
 
     private readonly StyleBoxTexture _card;
     private readonly Label _unit;
+    private readonly Font _font;
 
     private float _position;
     private float _speed;
@@ -49,6 +50,12 @@ public sealed partial class DeviceDial : Control
     /// <summary>Up to this value the scale is red. Off by default.</summary>
     public float DangerTo { get; set; } = float.NegativeInfinity;
 
+    /// <summary>A brass pointer on the rim of the scale, for a threshold or a rating. None by default.</summary>
+    public float? Mark { get; set; }
+
+    /// <summary>What is printed inside the scale at the start of its red end.</summary>
+    public string? DangerText { get; set; }
+
     /// <summary>What is printed on the card, usually the unit.</summary>
     public string? Unit
     {
@@ -62,6 +69,7 @@ public sealed partial class DeviceDial : Control
 
         _card = new StyleBoxTexture { Texture = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "dial.png") };
         _card.SetPatchMargin(StyleBox.Margin.All, 6);
+        _font = _cache.GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
 
         SetSize = new Vector2(148, 84);
         AddChild(_unit = new Label
@@ -135,6 +143,23 @@ public sealed partial class DeviceDial : Control
 
             var major = i / 3 % 5 == 0;
             Plot(handle, cell, pivot, at, radius - (major ? 5 : 2), radius, color);
+        }
+
+        if (DangerText is { } text && float.IsFinite(DangerFrom))
+        {
+            var angle = MathHelper.Lerp(-Sweep, Sweep, Fraction(DangerFrom));
+            var at = (pivot + new Vector2(MathF.Sin(angle), -MathF.Cos(angle)) * (radius - 13)) * cell;
+            var bounds = handle.GetDimensions(_font, text, UIScale);
+            handle.DrawString(_font, new Vector2(MathF.Round(at.X - bounds.X / 2), MathF.Round(at.Y - bounds.Y / 2)), text, UIScale, DevicePalettes.DialDanger);
+        }
+
+        if (Mark is { } mark)
+        {
+            // Rests at the end of the scale when it is set beyond it.
+            var at = Fraction(mark);
+            Plot(handle, cell, pivot, at, radius + 1, radius + 4, DevicePalettes.Outline);
+            Plot(handle, cell, pivot, at - 0.012f, radius - 2, radius + 4, DevicePalettes.CopperDark);
+            Plot(handle, cell, pivot, at + 0.012f, radius - 2, radius + 4, DevicePalettes.Copper);
         }
 
         Plot(handle, cell, pivot, _position, 0, radius - 1, DevicePalettes.DialDanger);

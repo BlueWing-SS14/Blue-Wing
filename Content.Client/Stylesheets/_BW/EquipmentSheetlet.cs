@@ -50,6 +50,8 @@ public sealed class EquipmentSheetlet : Sheetlet<DeviceStylesheet>
             E<PanelContainer>().Class(DeviceClass.Tag).Panel(tag),
             E<PanelContainer>().Class(DeviceClass.MakerPlate).Panel(makerPlate),
             E<Label>().Class(DeviceClass.Engraving).Font(sheet.MarkingFont(12)).FontColor(DevicePalettes.DialInk),
+            Key(DeviceClass.PullTab).Box(DeviceSheetlet.Key(sheet, "pull_tab.png", 18, 18, 6, 8, top: 2, bottom: 6, horizontal: 22)),
+            Key(DeviceClass.PullTab).PseudoPressed().Box(DeviceSheetlet.Key(sheet, "pull_tab_pressed.png", 18, 18, 8, 6, top: 4, bottom: 4, horizontal: 22)),
             E<RichTextLabel>().Class(DeviceClass.Tag).Font(sheet.BaseFont.GetFont(9)),
             E<PanelContainer>().Class(DeviceClass.Grille).Panel(Tiled(sheet, "grille.png")),
             E<PanelContainer>().Class(DeviceClass.RackRail).Panel(Tiled(sheet, "rack_rail.png")),

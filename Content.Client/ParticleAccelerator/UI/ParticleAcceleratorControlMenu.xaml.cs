@@ -45,6 +45,7 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
 
         // BW start: a lever and a knife switch
         StrengthLever.DangerFrom = 4;
+        StrengthLever.Pin = 4; // the limiter
         StrengthLever.OnPositionSelected += PowerStateChanged;
         PowerBreaker.OnToggled += args => OnOverallState?.Invoke(args.Pressed);
         // BW end
@@ -165,11 +166,14 @@ public sealed partial class ParticleAcceleratorControlMenu : FancyWindow
         if (!_assembled)
         {
             DrawDrum.Value = ReceiveDrum.Value = SupplyDial.Value = 0;
+            ShortageShutter.Closed = true;
             return;
         }
 
         DrawDrum.Value = _lastDraw;
         ReceiveDrum.Value = _lastReceive;
+        ShortageShutter.Closed = _lastReceive >= _lastDraw;
+        ShortageDrum.Value = Math.Max(0, _lastDraw - _lastReceive);
         SupplyDial.Value = _lastDraw > 0 ? _lastReceive * 100f / _lastDraw : 0;
         // BW end
     }
@@ -185,6 +189,31 @@ public sealed class PASegmentControl : Control
 
     public string BaseState { get; set; } = "control_box";
     public bool DefaultVisible { get; set; } = false;
+
+    // BW start: an empty place keeps its outline and number on the drawing
+    public string? Mark { get; set; }
+    private bool _present;
+
+    protected override void Draw(DrawingHandleScreen handle)
+    {
+        base.Draw(handle);
+
+        if (_present)
+            return;
+
+        var pen = new DevicePen(handle, UIScale);
+        var (w, h) = (Width / DevicePen.Cell, Height / DevicePen.Cell);
+        foreach (var (x, y) in new[] { (1f, 1f), (w - 7, 1f), (1f, h - 2), (w - 7, h - 2) })
+        {
+            pen.Rect(x, y, 6, 1, DevicePalettes.TextDim);
+        }
+
+        foreach (var (x, y) in new[] { (1f, 1f), (w - 2, 1f), (1f, h - 7), (w - 2, h - 7) })
+        {
+            pen.Rect(x, y, 1, 6, DevicePalettes.TextDim);
+        }
+    }
+    // BW end
 
     public PASegmentControl()
     {
@@ -204,6 +233,19 @@ public sealed class PASegmentControl : Control
         _base.TextureScale = _unlit.TextureScale = new Vector2(2, 2);
         // BW end
         _base.Texture = _rsi["completed"].Frame0;
+
+        // BW start
+        if (Mark != null)
+        {
+            AddChild(new Label
+            {
+                Text = Mark,
+                StyleClasses = { DeviceClass.Marking },
+                HorizontalAlignment = HAlignment.Center,
+                VerticalAlignment = VAlignment.Bottom,
+            });
+        }
+        // BW end
 
         SetVisible(DefaultVisible);
         _unlit.Visible = DefaultVisible;
@@ -250,6 +292,7 @@ public sealed class PASegmentControl : Control
     /// <param name="state">True if the part exists, false otherwise</param>
     private void SetVisible(bool state)
     {
+        _present = state; // BW
         if (state)
         {
             _base.ShaderOverride = null;
@@ -258,7 +301,7 @@ public sealed class PASegmentControl : Control
         else
         {
             _base.ShaderOverride = _greyScaleShader;
-            _base.ModulateSelfOverride = new Color(127, 127, 127);
+            _base.ModulateSelfOverride = new Color(48, 52, 56);
         }
     }
 }

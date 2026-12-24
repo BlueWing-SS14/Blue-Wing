@@ -47,6 +47,19 @@ public static class DevicePalettes
     public static readonly Color InkDim = Color.FromHex("#33393E");
     public static readonly Color InkRed = Color.FromHex("#6A1F19");
 
+    // Metal and what is seen through the inspection glass. Keep in sync with device_ui.py.
+    public static readonly Color Outline = Color.FromHex("#08090A");
+    public static readonly Color Copper = Color.FromHex("#8A5F3C");
+    public static readonly Color CopperLight = Color.FromHex("#C48A57");
+    public static readonly Color CopperDark = Color.FromHex("#4A3524");
+    public static readonly Color Steel = Color.FromHex("#8A9092");
+    public static readonly Color SteelDark = Color.FromHex("#4B5053");
+    public static readonly Color Bakelite = Color.FromHex("#111315");
+    public static readonly Color HandleRed = Color.FromHex("#6A2A25");
+    public static readonly Color HandleRedLight = Color.FromHex("#9A463D");
+    public static readonly Color Fuel = Color.FromHex("#8F6A2E");
+    public static readonly Color FuelLight = Color.FromHex("#B58D48");
+
     // Department paint, faded.
     public static readonly Color BandEngineering = Color.FromHex("#7D6130");
     public static readonly Color BandAtmos = Color.FromHex("#3C6466");

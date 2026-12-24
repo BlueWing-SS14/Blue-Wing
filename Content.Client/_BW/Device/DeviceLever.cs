@@ -44,6 +44,12 @@ public sealed partial class DeviceLever : Control
     /// <summary>From this position up the marks are red.</summary>
     public int DangerFrom { get; set; } = int.MaxValue;
 
+    /// <summary>
+    ///     The position a sealed pin keeps the grip out of, if there is a pin. When the limit lets the grip there
+    ///     anyway, the pin has been sheared and only its stumps are left.
+    /// </summary>
+    public int? Pin { get; set; }
+
     public int Step
     {
         get => _position;
@@ -158,9 +164,33 @@ public sealed partial class DeviceLever : Control
             handle.DrawRect(UIBox2.FromDimensions(18 * scale, MathF.Round(y - scale), 12 * scale, 2 * scale), color);
         }
 
+        if (Pin is { } pin)
+            DrawPin(handle, MathF.Round(PositionY(pin - 0.5f)), Limit >= pin);
+
         var light = Disabled ? 0.5f : _dragged != null ? 1.15f : 1f;
         var knob = new Vector2(_knob.Width, _knob.Height);
         var at = new Vector2(TrackLeft + (TrackWidth - knob.X) / 2, MathF.Round(PositionY(_shown) - knob.Y / 2));
         handle.DrawTextureRect(_knob, UIBox2.FromDimensions(at * scale, knob * scale), new Color(light, light, light));
+    }
+
+    private void DrawPin(DrawingHandleScreen handle, float y, bool sheared)
+    {
+        var pen = new DevicePen(handle, UIScale);
+        var row = MathF.Round(y / DevicePen.Cell);
+        var left = TrackLeft / DevicePen.Cell - 1;
+        var right = left + TrackWidth / DevicePen.Cell + 2;
+        if (sheared)
+        {
+            pen.Part(left, row - 2, 7, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
+            pen.Rect(left + 6, row - 1, 2, 2, DevicePalettes.Steel);
+            pen.Part(right - 6, row - 2, 6, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
+            pen.Rect(right - 7, row, 1, 2, DevicePalettes.Steel);
+            return;
+        }
+
+        pen.Part(left, row - 2, right - left, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        // The seal hangs on a wire at the end.
+        pen.Rect(right - 2, row + 3, 1, 4, DevicePalettes.Steel);
+        pen.Part(right - 5, row + 7, 7, 7, DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
     }
 }

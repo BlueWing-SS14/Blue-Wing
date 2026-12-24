@@ -84,6 +84,9 @@ public static class DeviceClass
     /// <summary>Letters stamped into a <see cref="MakerPlate"/>.</summary>
     public const string Engraving = "DeviceEngraving";
 
+    /// <summary>A button in the shape of a grooved tab that is pulled out.</summary>
+    public const string PullTab = "DevicePullTab";
+
     /// <summary>Holes over a loudspeaker.</summary>
     public const string Grille = "DeviceGrille";
 

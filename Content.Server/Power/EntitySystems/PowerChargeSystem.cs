@@ -212,7 +212,8 @@ public sealed partial class PowerChargeSystem : EntitySystem
             status,
             (short) Math.Round(powerReceiver.PowerReceived),
             (short) Math.Round(powerReceiver.Load),
-            chargeEta
+            chargeEta,
+            (short) Math.Round(component.ActivePowerUse) // BW
         );
 
         _uiSystem.SetUiState(

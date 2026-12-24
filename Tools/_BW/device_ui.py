@@ -658,6 +658,186 @@ def maker_plate(size=24):
     return img
 
 
+CERAMIC = "#A9ACA6"
+STEEL = "#8A9092"
+
+
+def shutter(w=8, h=4):
+    """Slats of a roller blind, tiled both ways."""
+    img = new(w, h, shade(SHEET, 0.62))
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w - 1, 0), fill=shade(SHEET, 0.85))
+    d.line((0, h - 1, w - 1, h - 1), fill=shade(SHEET, 0.36))
+    return img
+
+
+def coil_turn(w=64, h=8):
+    """One turn of a thick copper winding, seen from the side: it goes round the core, so the ends are darker."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    for y, k in enumerate((0.55, 1.45, 1.2, 1.0, 0.85, 0.65, 0.42)):
+        inset = 2 if y in (0, 6) else 1 if y in (1, 5) else 0
+        for x in range(inset, w - inset):
+            edge = min(x, w - 1 - x)
+            d.point((x, y), fill=shade(COPPER, k * (0.6 if edge < 4 else 0.82 if edge < 11 else 1)))
+    return img
+
+
+def fuse(w=62, h=18):
+    """A ceramic insert held by a brass clamp on either side."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((6, 1, w - 7, h - 2), fill=rgba(CERAMIC), outline=rgba(OUTLINE))
+    d.line((7, 2, w - 8, 2), fill=shade(CERAMIC, 1.22))
+    d.line((7, h - 4, w - 8, h - 4), fill=shade(CERAMIC, 0.85))
+    d.line((7, h - 3, w - 8, h - 3), fill=shade(CERAMIC, 0.68))
+    for x in (0, w - 10):
+        d.rectangle((x, 0, x + 9, h - 1), fill=shade(COPPER, 0.9), outline=rgba(OUTLINE))
+        d.line((x + 1, 1, x + 8, 1), fill=shade(COPPER, 1.5))
+        d.line((x + 1, h - 2, x + 8, h - 2), fill=shade(COPPER, 0.5))
+        d.rectangle((x + 3, h // 2 - 2, x + 6, h // 2 + 1), fill=shade(COPPER, 0.55))
+        d.line((x + 3, h // 2 - 2, x + 6, h // 2 + 1), fill=shade(COPPER, 1.4))
+    return img
+
+
+def disc(img, r, colour, rim=1.3, low=0.6):
+    """A turned round part in the middle of an image, lit from above."""
+    c = (img.width - 1) / 2
+    for y in range(img.height):
+        for x in range(img.width):
+            distance = math.hypot(x - c, y - c)
+            if distance > r:
+                continue
+            if distance > r - 1:
+                img.putpixel((x, y), rgba(OUTLINE))
+            elif distance > r - 2:
+                img.putpixel((x, y), shade(colour, rim if y < c else low))
+            else:
+                img.putpixel((x, y), rgba(colour))
+    return img
+
+
+def knob(size=31):
+    """A bakelite knob with a grooved edge. The mark on it is drawn by the game, it turns."""
+    img = disc(new(size, size), size / 2, "#232629", 1.9, 0.55)
+    c = (size - 1) / 2
+    for i in range(24):
+        a = i * math.tau / 24
+        img.putpixel((round(c + math.cos(a) * (c - 2)), round(c + math.sin(a) * (c - 2))), rgba("#0E1012"))
+    top = disc(new(19, 19), 9.5, "#2F3337", 1.5, 0.7)
+    img.alpha_composite(top, (6, 6))
+    return img
+
+
+def starter_ring(size=38):
+    """The collar of a starter button."""
+    img = disc(new(size, size), size / 2, STEEL, 1.25, 0.55)
+    hole = disc(new(30, 30), 15, "#0A0B0C", 0.6, 1.8)
+    img.alpha_composite(hole, (4, 4))
+    return img
+
+
+def starter_button(size=26):
+    """The button itself, black with a dished face."""
+    img = disc(new(size, size), size / 2, "#33373B", 1.9, 0.5)
+    d = ImageDraw.Draw(img)
+    d.arc((5, 5, size - 6, size - 6), 180, 360, fill=rgba("#1D2022"))
+    d.arc((5, 5, size - 6, size - 6), 0, 180, fill=rgba("#4B5156"))
+    return img
+
+
+def lamp_socket(size=18):
+    """A steel ring that a signal lamp is screwed into."""
+    img = disc(new(size, size), size / 2, STEEL, 1.2, 0.5)
+    hole = disc(new(12, 12), 6, "#0A0B0C", 0.6, 1.5)
+    img.alpha_composite(hole, (3, 3))
+    for x, y in ((8, 1), (8, 15), (1, 8), (15, 8)):
+        d = ImageDraw.Draw(img)
+        d.rectangle((x, y, x + 1, y + 1), fill=shade(STEEL, 0.45))
+    return img
+
+
+def hasp(w=26, h=16):
+    """A steel strap over the handle of a breaker, with a padlock on it."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 1, w - 1, 6), fill=shade(STEEL, 0.75), outline=rgba(OUTLINE))
+    d.line((1, 2, w - 2, 2), fill=shade(STEEL, 1.1))
+    d.rectangle((10, 3, 15, 9), outline=shade(STEEL, 1.1))
+    d.rectangle((8, 7, 17, 15), fill=shade(COPPER, 1.05), outline=rgba(OUTLINE))
+    d.line((9, 8, 16, 8), fill=shade(COPPER, 1.6))
+    d.rectangle((12, 10, 13, 12), fill=rgba(OUTLINE))
+    return img
+
+
+def wrench(size=14):
+    """A spanner, stencilled."""
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    ink = rgba("#16191B")
+    d.line((4, 9, 9, 4), fill=ink, width=3)
+    for x, y in ((8, 1), (10, 3)):
+        d.rectangle((x - 1, y, x + 2, y + 2), fill=ink)
+    d.rectangle((11, 0, 13, 2), fill=(0, 0, 0, 0))
+    d.rectangle((1, 9, 4, 12), fill=ink)
+    d.rectangle((2, 10, 3, 11), fill=(0, 0, 0, 0))
+    return img
+
+
+def fuel_mark(kind, size=18):
+    """What a generator burns, stencilled on its maker's plate."""
+    img = new(size, size)
+    d = ImageDraw.Draw(img)
+    ink = rgba("#16191B")
+    if kind == "uranium":
+        c = (size - 1) / 2
+        for y in range(size):
+            for x in range(size):
+                r = math.hypot(x - c, y - c)
+                angle = math.degrees(math.atan2(y - c, x - c)) % 120
+                if r < 2 or 3.2 < r < 8.8 and angle >= 60:
+                    img.putpixel((x, y), ink)
+    elif kind == "plasma":
+        # A crystal.
+        d.polygon(((9, 0), (14, 6), (9, 17), (3, 6)), outline=ink)
+        d.line((3, 6, 14, 6), fill=ink)
+        d.line((7, 6, 9, 16), fill=ink)
+        d.line((10, 6, 9, 16), fill=ink)
+        d.line((8, 1, 7, 6), fill=ink)
+    else:
+        # A jerrycan.
+        d.rectangle((3, 4, 14, 17), fill=ink)
+        d.rectangle((4, 0, 8, 3), outline=ink)
+        d.rectangle((11, 1, 13, 3), fill=ink)
+        for i in range(7):
+            for x in (5 + i, 12 - i):
+                img.putpixel((x, 7 + i), (0, 0, 0, 0))
+    return img
+
+
+def weight(w=20, h=16):
+    """A test weight with a ring for the spring."""
+    img = new(w, h)
+    d = ImageDraw.Draw(img)
+    d.rectangle((8, 0, 11, 4), outline=shade(STEEL, 0.8))
+    d.polygon(((4, 4), (15, 4), (18, 15), (1, 15)), fill=shade(STEEL, 0.72), outline=rgba(OUTLINE))
+    d.line((5, 5, 14, 5), fill=shade(STEEL, 1.15))
+    d.line((3, 14, 16, 14), fill=shade(STEEL, 0.45))
+    d.rectangle((8, 8, 11, 11), fill=shade(STEEL, 0.45))
+    return img
+
+
+def pull_tab(pressed=False):
+    """A key with grooves for the fingers at both ends."""
+    img = key(24, 13, 2, pressed)
+    top = 4 if pressed else 3
+    for x in (3, 5, 7, 16, 18, 20):
+        for y in range(top, 9):
+            img.putpixel((x, y), grey(0.45))
+            img.putpixel((x + 1, y), grey(0.98))
+    return img
+
+
 def shelf(w=32, h=10):
     """A wire shelf seen from slightly above: the bars and the front rail. Tiled across."""
     img = new(w, h)
@@ -1024,6 +1204,20 @@ def main():
     save(title_strip(), "title_strip.png")
     save(tag(), "tag.png")
     save(maker_plate(), "maker_plate.png")
+    save(shutter(), "shutter.png")
+    save(coil_turn(), "coil_turn.png")
+    save(fuse(), "fuse.png")
+    save(knob(), "knob.png")
+    save(starter_ring(), "starter_ring.png")
+    save(starter_button(), "starter_button.png")
+    save(wrench(), "wrench.png")
+    save(lamp_socket(), "lamp_socket.png")
+    save(hasp(), "hasp.png")
+    for kind in ("plasma", "uranium", "liquid"):
+        save(fuel_mark(kind), f"fuel_{kind}.png")
+    save(weight(), "weight.png")
+    save(pull_tab(), "pull_tab.png")
+    save(pull_tab(pressed=True), "pull_tab_pressed.png")
     save(shelf(), "shelf.png")
     save(glare(), "glare.png")
     save(cold_wall(), "cold_wall.png")
