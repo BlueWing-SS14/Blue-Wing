@@ -2,6 +2,7 @@
 using Content.Trauma.Common.Heretic;
 // </Trauma>
 using System.Linq;
+using Content.Shared._BW.SSDIndicator;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CombatMode;
 using Content.Shared.Cuffs;
@@ -343,7 +344,10 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameTool
         };
 
-        _doAfterSystem.TryStartDoAfter(doAfterArgs);
+        // BW start
+        if (_doAfterSystem.TryStartDoAfter(doAfterArgs, out var doAfterId) && _doAfterSystem.IsRunning(doAfterId))
+            NotifySSDStripAttempt(user, target, doAfterArgs.Delay, stealth);
+        // BW end
     }
 
     /// <summary>
@@ -558,7 +562,10 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameTool
         };
 
-        _doAfterSystem.TryStartDoAfter(doAfterArgs);
+        // BW start
+        if (_doAfterSystem.TryStartDoAfter(doAfterArgs, out var doAfterId) && _doAfterSystem.IsRunning(doAfterId))
+            NotifySSDStripAttempt(user, target.Owner, doAfterArgs.Delay, stealth);
+        // BW end
     }
 
     /// <summary>
@@ -714,4 +721,15 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         return !HasComp<BypassInteractionChecksComponent>(viewer);
     }
+
+    // BW start
+    public void NotifySSDStripAttempt(EntityUid user, EntityUid target, TimeSpan duration, bool stealth)
+    {
+        if (stealth || duration <= TimeSpan.Zero)
+            return;
+
+        var ev = new SSDStripAttemptedEvent(user, duration);
+        RaiseLocalEvent(target, ref ev);
+    }
+    // BW end
 }

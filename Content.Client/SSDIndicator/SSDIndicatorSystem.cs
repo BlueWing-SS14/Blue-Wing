@@ -1,3 +1,4 @@
+using Content.Client.Administration.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
@@ -13,6 +14,7 @@ namespace Content.Client.SSDIndicator;
 /// </summary>
 public sealed partial class SSDIndicatorSystem : EntitySystem
 {
+    [Dependency] private IClientAdminManager _adminManager = default!; // BW: admin-only SSD status
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
@@ -25,6 +27,11 @@ public sealed partial class SSDIndicatorSystem : EntitySystem
 
     private void OnGetStatusIcon(EntityUid uid, SSDIndicatorComponent component, ref GetStatusIconsEvent args)
     {
+        // BW start: admin-only SSD status
+        if (!_adminManager.IsActive())
+            return;
+        // BW end
+
         if (component.IsSSD &&
             _cfg.GetCVar(CCVars.ICShowSSDIndicator) &&
             !_mobState.IsDead(uid) &&

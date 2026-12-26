@@ -121,7 +121,10 @@ public sealed partial class TraumaStrippingSystem
             Hidden = stealth,
         };
 
-        _doAfter.TryStartDoAfter(doAfterArgs);
+        // BW start
+        if (_doAfter.TryStartDoAfter(doAfterArgs, out var doAfterId) && _doAfter.IsRunning(doAfterId))
+            _strippable.NotifySSDStripAttempt(user, target.Owner, doAfterArgs.Delay, stealth);
+        // BW end
 
         // Notify alive, uncuffed targets when the doafter starts.
         if (!stealth && !_mobState.IsDead(target.Owner))
@@ -188,7 +191,10 @@ public sealed partial class TraumaStrippingSystem
             Hidden = stealth,
         };
 
-        _doAfter.TryStartDoAfter(doAfterArgs);
+        // BW start
+        if (_doAfter.TryStartDoAfter(doAfterArgs, out var doAfterId) && _doAfter.IsRunning(doAfterId))
+            _strippable.NotifySSDStripAttempt(user, target.Owner, doAfterArgs.Delay, stealth);
+        // BW end
 
         // Notify alive, uncuffed targets when the doafter starts.
         if (!stealth && !_mobState.IsDead(target.Owner))
