@@ -157,3 +157,10 @@ Entries:
   id: 9
   time: '2026-12-23T07:51:25.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/31
+- author: Kutos
+  changes:
+  - type: Add
+    message: ССД приколы
+  id: 10
+  time: '2026-12-26T09:58:47.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/33
