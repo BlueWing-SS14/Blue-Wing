@@ -1,0 +1,43 @@
+ent-BaseBankAtm = банкомат
+    .desc = Позволяет вносить, снимать и переводить кредиты с личного банковского счёта.
+ent-BankAtm = { ent-BaseBankAtm }
+    .desc = { ent-BaseBankAtm.desc }
+ent-BankAtmWallmount = { ent-BaseBankAtm }
+    .desc = { ent-BaseBankAtm.desc }
+    .suffix = Настенный
+ent-BankAtmMachineCircuitboard = банкомат (машинная плата)
+    .desc = Печатная плата банкомата.
+ent-BankCartridge = картридж «Банк»
+    .desc = Программа для управления личным банковским счётом.
+
+bank-program-name = Банк
+bank-atm-title = Банкомат
+
+bank-ui-no-account = У вас нет банковского счёта.
+bank-ui-account = Счёт:
+bank-ui-balance = Баланс:
+bank-ui-salary = Зарплата за смену:
+bank-ui-credits = { $amount } кр.
+bank-ui-cash = Наличные
+bank-ui-amount = Сумма
+bank-ui-deposit = Внести
+bank-ui-withdraw = Снять
+bank-ui-deposit-hint = Чтобы внести наличные, возьмите их в руку.
+bank-ui-transfer = Перевод
+bank-ui-target = Номер счёта получателя
+bank-ui-transfer-button = Перевести
+
+bank-no-account = У вас нет банковского счёта.
+bank-invalid-amount = Неверная сумма.
+bank-busy = Банк ещё обрабатывает прошлую операцию.
+bank-operation-failed = Банк не смог провести операцию.
+bank-insufficient-funds = Недостаточно средств.
+bank-no-cash = У вас в руках нет кредитов.
+bank-not-enough-cash = У вас в руках нет столько кредитов.
+bank-deposit-success = Внесено { $amount } кр.
+bank-withdraw-success = Снято { $amount } кр.
+bank-transfer-self = Нельзя перевести кредиты на свой же счёт.
+bank-transfer-unavailable = Счёт получателя не может принять перевод.
+bank-transfer-success = Переведено { $amount } кр. на счёт { $account }.
+bank-transfer-received = Получено { $amount } кр. со счёта { $account }.
+bank-salary-received = Начислена зарплата за смену: { $amount } кр. Баланс: { $balance } кр.

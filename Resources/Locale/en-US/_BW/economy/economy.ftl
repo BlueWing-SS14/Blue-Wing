@@ -1,0 +1,31 @@
+bank-program-name = Bank
+bank-atm-title = ATM
+
+bank-ui-no-account = You do not have a bank account.
+bank-ui-account = Account:
+bank-ui-balance = Balance:
+bank-ui-salary = Shift salary:
+bank-ui-credits = { $amount } cr.
+bank-ui-cash = Cash
+bank-ui-amount = Amount
+bank-ui-deposit = Deposit
+bank-ui-withdraw = Withdraw
+bank-ui-deposit-hint = Hold cash in your hand to deposit it.
+bank-ui-transfer = Transfer
+bank-ui-target = Recipient's account number
+bank-ui-transfer-button = Send
+
+bank-no-account = You do not have a bank account.
+bank-invalid-amount = Invalid amount.
+bank-busy = The bank is still processing your last request.
+bank-operation-failed = The bank could not process the operation.
+bank-insufficient-funds = Insufficient funds.
+bank-no-cash = You are not holding any credits.
+bank-not-enough-cash = You are not holding that many credits.
+bank-deposit-success = Deposited { $amount } cr.
+bank-withdraw-success = Withdrew { $amount } cr.
+bank-transfer-self = You cannot transfer credits to your own account.
+bank-transfer-unavailable = The recipient's account cannot accept this transfer.
+bank-transfer-success = Sent { $amount } cr. to account { $account }.
+bank-transfer-received = Received { $amount } cr. from account { $account }.
+bank-salary-received = Your shift salary of { $amount } cr. has been paid. Balance: { $balance } cr.
