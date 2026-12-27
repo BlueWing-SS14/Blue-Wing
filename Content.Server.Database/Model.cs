@@ -71,7 +71,7 @@ namespace Content.Server.Database
         // </Trauma>
 
         public DbSet<GulagCredit> GulagCredit { get; set; } = default!; // BW
-        public DbSet<BankAccount> BankAccount { get; set; } = default!;
+        public DbSet<BankAccount> BankAccount { get; set; } = default!; // BW
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

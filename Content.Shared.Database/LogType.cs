@@ -534,5 +534,5 @@ public enum LogType
     /// </summary>
     ChemiCompiler = 20005,
 
-    Economy = 30001,
+    Economy = 30001, // BW
 }
