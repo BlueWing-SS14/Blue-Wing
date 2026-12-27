@@ -1,0 +1,81 @@
+- type: entity
+  abstract: true
+  id: BaseBankAtm
+  name: ATM
+  description: Lets you deposit, withdraw and transfer the credits on your personal bank account.
+  components:
+  - type: BankAtm
+  - type: ActivatableUI
+    key: enum.BankAtmUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.BankAtmUiKey.Key:
+        type: BankAtmBoundUserInterface
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+
+- type: entity
+  parent: [ BaseBankAtm, BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: BankAtm
+  components:
+  - type: Sprite
+    sprite: _BW/Structures/Machines/atm.rsi
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Machine
+    board: BankAtmMachineCircuitboard
+
+- type: entity
+  parent: [ BaseBankAtm, BaseWallmountMachine ]
+  id: BankAtmWallmount
+  suffix: Wallmount
+  components:
+  - type: Sprite
+    sprite: _BW/Structures/Machines/wall_atm.rsi
+    layers:
+    - state: icon
+    - state: unshaded
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: BankAtmMachineCircuitboard
+  name: ATM machine board
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: BankAtm
+    stackRequirements:
+      Manipulator: 1
+      Glass: 1
+      Cable: 2
+
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: BankAtmMachineCircuitboard
+  icon: { sprite: _BW/Structures/Machines/atm.rsi, state: icon }
+  result: BankAtmMachineCircuitboard

@@ -1,0 +1,16 @@
+- type: entity
+  parent: BasePDACartridge
+  id: BankCartridge
+  name: bank cartridge
+  description: A program for managing your personal bank account.
+  components:
+  - type: Sprite
+    state: cart-q
+  - type: UIFragment
+    ui: !type:BankUi
+  - type: BankCartridge
+  - type: Cartridge
+    programName: bank-program-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_1000

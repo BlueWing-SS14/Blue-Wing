@@ -1,0 +1,8 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:economy="clr-namespace:Content.Client._BW.Economy"
+                      Title="{Loc 'bank-atm-title'}"
+                      MinSize="360 380"
+                      SetSize="380 400">
+    <economy:BankAccountControl Name="Account" />
+</controls:FancyWindow>

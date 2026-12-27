@@ -1,0 +1,126 @@
+- type: salaryRank
+  id: Trainee
+  bonus: 0
+
+- type: salaryRank
+  id: Employee
+  bonus: 100
+
+- type: salaryRank
+  id: Specialist
+  bonus: 200
+
+- type: salaryRank
+  id: Head
+  bonus: 400
+
+- type: salaryRank
+  id: Captain
+  bonus: 600
+
+- type: departmentSalary
+  id: Command
+  department: Command
+  base: 500
+  defaultRank: Head
+  ranks:
+    Captain: Captain
+    CommandMaid: Trainee
+
+- type: departmentSalary
+  id: CentralCommand
+  department: CentralCommand
+  base: 600
+  defaultRank: Specialist
+  ranks:
+    CentralCommandOfficial: Head
+    ERTLeader: Head
+    NanotrasenRepresentative: Head
+
+- type: departmentSalary
+  id: Security
+  department: Security
+  base: 400
+  defaultRank: Employee
+  ranks:
+    HeadOfSecurity: Head
+    Warden: Specialist
+    Detective: Specialist
+    Brigmedic: Specialist
+    SecurityCadet: Trainee
+
+- type: departmentSalary
+  id: Medical
+  department: Medical
+  base: 350
+  defaultRank: Employee
+  ranks:
+    ChiefMedicalOfficer: Head
+    Chemist: Specialist
+    Paramedic: Specialist
+    Virologist: Specialist
+    MedicalIntern: Trainee
+
+- type: departmentSalary
+  id: Engineering
+  department: Engineering
+  base: 350
+  defaultRank: Employee
+  ranks:
+    ChiefEngineer: Head
+    AtmosphericTechnician: Specialist
+    Roboticist: Specialist
+    TechnicalAssistant: Trainee
+
+- type: departmentSalary
+  id: Science
+  department: Science
+  base: 350
+  defaultRank: Employee
+  ranks:
+    ResearchDirector: Head
+    Geneticist: Specialist
+    ResearchAssistant: Trainee
+
+- type: departmentSalary
+  id: Cargo
+  department: Cargo
+  base: 300
+  defaultRank: Employee
+  ranks:
+    Quartermaster: Head
+    SalvageSpecialist: Specialist
+
+- type: departmentSalary
+  id: Service
+  department: Service
+  base: 250
+  defaultRank: Employee
+  ranks:
+    HeadOfPersonnel: Head
+    ServiceWorker: Trainee
+
+- type: departmentSalary
+  id: Specific
+  department: Specific
+  base: 250
+  defaultRank: Employee
+
+- type: departmentSalary
+  id: Silicon
+  department: Silicon
+  base: 200
+  defaultRank: Trainee
+  ranks:
+    StationAi: Employee
+
+- type: departmentSalary
+  id: Civilian
+  department: Civilian
+  base: 150
+  defaultRank: Employee
+  ranks:
+    Lawyer: Specialist
+    Passenger: Trainee
+    Visitor: Trainee
+    DClass: Trainee

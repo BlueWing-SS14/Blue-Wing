@@ -1,0 +1,29 @@
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              VerticalExpand="True"
+              SeparationOverride="6"
+              Margin="8">
+    <Label Name="NoAccountLabel" Text="{Loc 'bank-ui-no-account'}" />
+    <BoxContainer Name="AccountContainer" Orientation="Vertical" SeparationOverride="6" Visible="False">
+        <GridContainer Columns="2" HSeparationOverride="12">
+            <Label Text="{Loc 'bank-ui-account'}" StyleClasses="LabelKeyText" />
+            <Label Name="AccountLabel" />
+            <Label Text="{Loc 'bank-ui-balance'}" StyleClasses="LabelKeyText" />
+            <Label Name="BalanceLabel" />
+            <Label Text="{Loc 'bank-ui-salary'}" StyleClasses="LabelKeyText" />
+            <Label Name="SalaryLabel" />
+        </GridContainer>
+        <Label Text="{Loc 'bank-ui-cash'}" StyleClasses="LabelKeyText" />
+        <LineEdit Name="CashAmount" PlaceHolder="{Loc 'bank-ui-amount'}" HorizontalExpand="True" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Button Name="DepositButton" Text="{Loc 'bank-ui-deposit'}" HorizontalExpand="True" />
+            <Button Name="WithdrawButton" Text="{Loc 'bank-ui-withdraw'}" HorizontalExpand="True" />
+        </BoxContainer>
+        <Label Text="{Loc 'bank-ui-deposit-hint'}" StyleClasses="LabelSubText" />
+        <Label Text="{Loc 'bank-ui-transfer'}" StyleClasses="LabelKeyText" />
+        <LineEdit Name="TransferTarget" PlaceHolder="{Loc 'bank-ui-target'}" HorizontalExpand="True" />
+        <LineEdit Name="TransferAmount" PlaceHolder="{Loc 'bank-ui-amount'}" HorizontalExpand="True" />
+        <Button Name="TransferButton" Text="{Loc 'bank-ui-transfer-button'}" HorizontalExpand="True" />
+    </BoxContainer>
+</BoxContainer>
