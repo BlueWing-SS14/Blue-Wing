@@ -107,7 +107,7 @@ def key(w, h, lip, pressed=False):
 
 
 def close_key():
-    img = key(11, 11, 2)
+    img = key(11, 11, 1)
     tinted = Image.new("RGBA", img.size)
     tp, sp = tinted.load(), img.load()
     r, g, b, _ = rgba(KEY_RED)
@@ -117,8 +117,8 @@ def close_key():
             tp[x, y] = (round(r * v / 255 / FACE), round(g * v / 255 / FACE), round(b * v / 255 / FACE), a) if a else (0, 0, 0, 0)
     d = ImageDraw.Draw(tinted)
     mark = rgba("#CCD0D3")
-    for i in range(4):
-        d.point([(3 + i, 2 + i), (6 - i, 2 + i)], fill=mark)
+    for i in range(5):
+        d.point([(3 + i, 3 + i), (7 - i, 3 + i)], fill=mark)
     return tinted
 
 
