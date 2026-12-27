@@ -16,7 +16,11 @@ public sealed partial class BankUi : UIFragment
 
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
-        _control = new BankAccountControl { CanWithdraw = false };
+        _control = new BankAccountControl
+        {
+            CanWithdraw = false,
+            Margin = new Thickness(12, 10),
+        };
         _control.OnRequest += request =>
             userInterface.SendMessage(new CartridgeUiMessage(new BankCartridgeRequestEvent(request)));
     }

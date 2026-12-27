@@ -12,6 +12,7 @@ public sealed class BankAtmBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
         base.Open();
 
         var window = this.CreateWindow<BankAtmWindow>();
+        window.SetMachine(Owner);
         window.OnRequest += request => SendMessage(new BankAtmRequestMessage(request));
     }
 }

@@ -1,29 +1,48 @@
 <BoxContainer xmlns="https://spacestation14.io"
+              xmlns:screen="clr-namespace:Content.Client._BW.Screen"
               Orientation="Vertical"
               HorizontalExpand="True"
-              VerticalExpand="True"
-              SeparationOverride="6"
-              Margin="8">
-    <Label Name="NoAccountLabel" Text="{Loc 'bank-ui-no-account'}" />
-    <BoxContainer Name="AccountContainer" Orientation="Vertical" SeparationOverride="6" Visible="False">
-        <GridContainer Columns="2" HSeparationOverride="12">
-            <Label Text="{Loc 'bank-ui-account'}" StyleClasses="LabelKeyText" />
-            <Label Name="AccountLabel" />
-            <Label Text="{Loc 'bank-ui-balance'}" StyleClasses="LabelKeyText" />
-            <Label Name="BalanceLabel" />
-            <Label Text="{Loc 'bank-ui-salary'}" StyleClasses="LabelKeyText" />
-            <Label Name="SalaryLabel" />
-        </GridContainer>
-        <Label Text="{Loc 'bank-ui-cash'}" StyleClasses="LabelKeyText" />
-        <LineEdit Name="CashAmount" PlaceHolder="{Loc 'bank-ui-amount'}" HorizontalExpand="True" />
-        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-            <Button Name="DepositButton" Text="{Loc 'bank-ui-deposit'}" HorizontalExpand="True" />
-            <Button Name="WithdrawButton" Text="{Loc 'bank-ui-withdraw'}" HorizontalExpand="True" />
+              VerticalExpand="True">
+    <Label Name="NoAccountLabel"
+           Text="{Loc 'bank-ui-no-account'}"
+           StyleClasses="DeviceReadoutGreen"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           VerticalExpand="True" />
+    <BoxContainer Name="AccountContainer" Orientation="Vertical" SeparationOverride="6" VerticalExpand="True" Visible="False">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Text="{Loc 'bank-ui-account'}" StyleClasses="DeviceMarking" />
+            <Label Name="AccountLabel" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" />
+            <Label Text="{Loc 'bank-ui-salary'}" StyleClasses="DeviceMarking" />
+            <Label Name="SalaryLabel" StyleClasses="DeviceReadoutGreen" />
         </BoxContainer>
-        <Label Text="{Loc 'bank-ui-deposit-hint'}" StyleClasses="LabelSubText" />
-        <Label Text="{Loc 'bank-ui-transfer'}" StyleClasses="LabelKeyText" />
-        <LineEdit Name="TransferTarget" PlaceHolder="{Loc 'bank-ui-target'}" HorizontalExpand="True" />
-        <LineEdit Name="TransferAmount" PlaceHolder="{Loc 'bank-ui-amount'}" HorizontalExpand="True" />
-        <Button Name="TransferButton" Text="{Loc 'bank-ui-transfer-button'}" HorizontalExpand="True" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Text="{Loc 'bank-ui-balance'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
+            <Label Name="BalanceLabel" StyleClasses="DeviceReadoutGreenBig" HorizontalExpand="True" Align="Right" ClipText="True" />
+        </BoxContainer>
+        <screen:ScreenRule />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <screen:ScreenKey Name="DepositMode" Text="{Loc 'bank-ui-deposit'}" MinHeight="30" HorizontalExpand="True" />
+            <screen:ScreenKey Name="WithdrawMode" Text="{Loc 'bank-ui-withdraw'}" MinHeight="30" HorizontalExpand="True" />
+            <screen:ScreenKey Name="TransferMode" Text="{Loc 'bank-ui-transfer'}" MinHeight="30" HorizontalExpand="True" />
+        </BoxContainer>
+        <Control VerticalExpand="True" />
+        <BoxContainer Name="TargetRow" Orientation="Vertical" SeparationOverride="2">
+            <Label Text="{Loc 'bank-ui-target'}" StyleClasses="DeviceMarking" />
+            <LineEdit Name="TargetInput" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" SeparationOverride="2">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc 'bank-ui-amount'}" StyleClasses="DeviceMarking" />
+                <Label Name="AvailableLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" Align="Right" ClipText="True" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                <LineEdit Name="AmountInput" HorizontalExpand="True" />
+                <screen:ScreenKey Name="AllButton" Text="{Loc 'bank-ui-all'}" MinWidth="64" />
+            </BoxContainer>
+        </BoxContainer>
+        <Control VerticalExpand="True" />
+        <Label Name="StatusLabel" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" Align="Center" ClipText="True" />
+        <screen:ScreenKey Name="ConfirmButton" MinHeight="36" />
     </BoxContainer>
 </BoxContainer>
