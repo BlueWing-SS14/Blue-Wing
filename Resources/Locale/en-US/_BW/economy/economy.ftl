@@ -2,7 +2,7 @@ bank-program-name = Bank
 bank-atm-title = ATM
 bank-atm-model = NT-24 ATM
 
-bank-ui-no-account = You do not have a bank account
+bank-ui-no-account = Account not found
 bank-ui-account = Account
 bank-ui-balance = Balance
 bank-ui-salary = Per shift
@@ -21,10 +21,10 @@ bank-ui-confirm-transfer = Send transfer
 bank-ui-status-ready = Confirm the operation
 bank-ui-status-amount = Enter the amount
 bank-ui-status-target = Enter the account number
-bank-ui-status-self = This is your account
+bank-ui-status-self = This account is your own
 bank-ui-status-funds = Insufficient funds
 bank-ui-status-no-cash = Hold credits in your hand
-bank-ui-status-not-enough-cash = You are holding less
+bank-ui-status-not-enough-cash = Not enough cash
 bank-ui-slot-empty = No cash
 bank-ui-slot-tooltip = Deposit all credits from your hand
 

@@ -14,7 +14,7 @@ bank-program-name = Банк
 bank-atm-title = Банкомат
 bank-atm-model = БАНКОМАТ НТ-24
 
-bank-ui-no-account = У вас нет банковского счёта
+bank-ui-no-account = Счёт не найден
 bank-ui-account = Счёт
 bank-ui-balance = Баланс
 bank-ui-salary = За смену
@@ -33,10 +33,10 @@ bank-ui-confirm-transfer = Отправить перевод
 bank-ui-status-ready = Подтвердите операцию
 bank-ui-status-amount = Введите сумму
 bank-ui-status-target = Введите номер счёта
-bank-ui-status-self = Это ваш счёт
+bank-ui-status-self = Указан ваш счёт
 bank-ui-status-funds = Недостаточно средств
 bank-ui-status-no-cash = Возьмите кредиты в руку
-bank-ui-status-not-enough-cash = В руке меньше кредитов
+bank-ui-status-not-enough-cash = Недостаточно наличных
 bank-ui-slot-empty = Нет наличных
 bank-ui-slot-tooltip = Внести все кредиты из руки
 

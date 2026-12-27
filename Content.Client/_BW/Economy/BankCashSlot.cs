@@ -23,10 +23,6 @@ public sealed partial class BankCashSlot : BaseButton
     private const float Raised = 52;
     private const float Speed = 220;
 
-    private static readonly Color NoteColor = Color.FromHex("#55683C");
-    private static readonly Color NoteLight = Color.FromHex("#7E9460");
-    private static readonly Color NoteDark = Color.FromHex("#2F3A22");
-
     private readonly BankSystem _bank;
     private readonly Font _font;
     private readonly StyleBoxTexture _slot;
@@ -99,12 +95,12 @@ public sealed partial class BankCashSlot : BaseButton
         var y = bottom - visible;
 
         pen.Rect(left, y, width, visible, DevicePalettes.Outline);
-        pen.Rect(left + 1, y + 1, width - 2, visible - 1, NoteColor);
-        Clipped(3, 1, NoteLight, 3, width - 6);
-        Clipped(4, 18, NoteLight, 3, 1);
-        Clipped(4, 18, NoteLight, width - 4, 1);
-        Clipped(22, 1, NoteLight, 3, width - 6);
-        Clipped(7, 11, NoteDark, 6, width - 12);
+        pen.Rect(left + 1, y + 1, width - 2, visible - 1, DevicePalettes.BandService);
+        Clipped(3, 1, DevicePalettes.Phosphor, 3, width - 6);
+        Clipped(4, 18, DevicePalettes.Phosphor, 3, 1);
+        Clipped(4, 18, DevicePalettes.Phosphor, width - 4, 1);
+        Clipped(22, 1, DevicePalettes.Phosphor, 3, width - 6);
+        Clipped(7, 11, DevicePalettes.PhosphorDim, 6, width - 12);
 
         if (visible > 20)
             pen.Text(_font, _shown.ToString(), left + width / 2, y + 12.5f, DevicePalettes.Paper);

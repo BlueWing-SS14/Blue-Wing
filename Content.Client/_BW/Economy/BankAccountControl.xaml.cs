@@ -188,17 +188,19 @@ public sealed partial class BankAccountControl : BoxContainer
             }
         }
 
-        if (!TryParse(AmountInput.Text, out var amount))
+        if (!long.TryParse(AmountInput.Text, NumberStyles.None, CultureInfo.InvariantCulture, out var entered) || entered <= 0)
         {
             status = "bank-ui-status-amount";
             return false;
         }
 
-        if (amount > GetAvailable())
+        if (entered > GetAvailable())
         {
             status = _operation == BankOperation.Deposit ? "bank-ui-status-not-enough-cash" : "bank-ui-status-funds";
             return false;
         }
+
+        var amount = (int) entered;
 
         status = "bank-ui-status-ready";
         request = new BankRequest(_operation, amount, target);
