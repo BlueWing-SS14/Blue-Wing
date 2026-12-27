@@ -1,0 +1,347 @@
+using System.Linq;
+using Content.IntegrationTests.Fixtures;
+using Content.Server._BW.Economy;
+using Content.Server.Database;
+using Content.Server.GameTicking;
+using Content.Server.Power.Components;
+using Content.Server.Power.EntitySystems;
+using Content.Shared._BW.Economy;
+using Content.Shared.CartridgeLoader;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
+using Content.Shared.Mind;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Preferences;
+using Content.Shared.Roles;
+using Content.Shared.Silicons.StationAi;
+using Content.Shared.Stacks;
+using Robust.Server.Player;
+using Robust.Shared.Containers;
+using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Network;
+using ClientBankSystem = Content.Client._BW.Economy.BankSystem;
+
+namespace Content.IntegrationTests.Tests._BW.Economy;
+
+[TestFixture]
+public sealed class BankTest : GameTest
+{
+    public override PoolSettings PoolSettings => new() { Connected = true, DummyTicker = false, Dirty = true };
+
+    private IServerDbManager Db => Server.ResolveDependency<IServerDbManager>();
+    private BankSystem Bank => Server.System<BankSystem>();
+    private EntityUid User => Server.ResolveDependency<IPlayerManager>().Sessions.Single().AttachedEntity!.Value;
+    private EntityCoordinates Coordinates => SEntMan.GetComponent<TransformComponent>(User).Coordinates;
+
+    [Test]
+    public async Task CashIsDepositedOnce()
+    {
+        var atm = await SpawnAtm();
+        await Server.WaitAssertion(() =>
+        {
+            var cash = SpawnHeld("SpaceCash1000");
+
+            Assert.That(Bank.TryDeposit(User, atm, cash), Is.True);
+            Assert.That(SEntMan.EntityExists(cash), Is.True, "The replay has to happen before the cash is deleted");
+            Assert.That(SEntMan.GetComponent<StackComponent>(cash).Count, Is.Zero);
+
+            ResetCooldown();
+            for (var i = 0; i < 10; i++)
+            {
+                Assert.That(Bank.TryDeposit(User, atm, cash), Is.False);
+                Assert.That(Bank.TryDepositHeld(User, atm, 1000), Is.False);
+                RaiseRequest(atm, new BankRequest(BankOperation.Deposit, 1000));
+                RaiseInteractUsing(atm, cash);
+            }
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(1000));
+        Assert.That(GetCashInHands(), Is.Zero);
+    }
+
+    [Test]
+    public async Task CashQueuedForDeletionIsRejected()
+    {
+        var atm = await SpawnAtm();
+        await Server.WaitAssertion(() =>
+        {
+            var cash = SpawnHeld("SpaceCash1000");
+            SEntMan.QueueDeleteEntity(cash);
+
+            Assert.That(Bank.TryDeposit(User, atm, cash), Is.False);
+            Assert.That(Bank.TryDepositHeld(User, atm, 1000), Is.False);
+        });
+
+        Assert.That(await GetBalance(), Is.Zero);
+    }
+
+    [Test]
+    public async Task OnlyRealCashIsAccepted()
+    {
+        var atm = await SpawnAtm();
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Bank.TryDeposit(User, atm, SpawnHeld("SpaceCashCounterfeit250")), Is.False);
+            Assert.That(Bank.TryDeposit(User, atm, SpawnHeld("SheetSteel")), Is.False);
+
+            var cash = SpawnHeld("SpaceCash100");
+            foreach (var invalid in new[] { int.MinValue, -1, 0, 101, int.MaxValue })
+            {
+                Assert.That(Bank.TryDeposit(User, atm, cash, invalid), Is.False, $"Deposited {invalid}");
+            }
+
+            Assert.That(SEntMan.GetComponent<StackComponent>(cash).Count, Is.EqualTo(100));
+        });
+
+        Assert.That(await GetBalance(), Is.Zero);
+    }
+
+    [Test]
+    public async Task WithdrawalsInOneTickCannotOverdraw()
+    {
+        await SetBalance(1000);
+
+        var atm = await SpawnAtm();
+        await Server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < 10; i++)
+            {
+                RaiseRequest(atm, new BankRequest(BankOperation.Withdraw, 400));
+            }
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(600), "The cooldown did not stop repeated requests");
+        Assert.That(GetCashInHands(), Is.EqualTo(400));
+
+        await Server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < 10; i++)
+            {
+                ResetCooldown();
+                RaiseRequest(atm, new BankRequest(BankOperation.Withdraw, 400));
+            }
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(200));
+        Assert.That(GetCashInHands(), Is.EqualTo(800));
+    }
+
+    [Test]
+    public async Task UnpoweredAtmDoesNothing()
+    {
+        await SetBalance(1000);
+
+        var atm = await SpawnAtm(powered: false);
+        await Server.WaitAssertion(() =>
+        {
+            var cash = SpawnHeld("SpaceCash100");
+            RaiseRequest(atm, new BankRequest(BankOperation.Withdraw, 400));
+            RaiseInteractUsing(atm, cash);
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(1000));
+        Assert.That(GetCashInHands(), Is.EqualTo(100));
+    }
+
+    [Test]
+    public async Task PdaDepositsAndTransfersButDoesNotWithdraw()
+    {
+        var target = await CreateOtherAccount();
+
+        await Server.WaitAssertion(() =>
+        {
+            var pda = SEntMan.SpawnAtPosition("PassengerPDA", Coordinates);
+            var loader = Server.System<CartridgeLoaderSystem>();
+            var bank = loader.TryGetProgram<BankCartridgeComponent>(pda);
+            Assert.That(bank, Is.Not.Null);
+            loader.ActivateProgram((pda, SEntMan.GetComponent<CartridgeLoaderComponent>(pda)), bank!.Value);
+
+            RaiseInteractUsing(pda, SpawnHeld("SpaceCash1000"));
+            ResetCooldown();
+            RaiseCartridgeRequest(pda, new BankRequest(BankOperation.Withdraw, 100));
+            ResetCooldown();
+            RaiseCartridgeRequest(pda, new BankRequest(BankOperation.Transfer, 300, target));
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(700));
+        Assert.That((await Db.GetBankAccount(target))!.Value.Balance, Is.EqualTo(300));
+        Assert.That(GetCashInHands(), Is.Zero);
+    }
+
+    [Test]
+    public async Task ClientReceivesOwnAccount()
+    {
+        await SetBalance(250);
+        var atm = await SpawnAtm();
+        await Server.WaitPost(() =>
+        {
+            Server.System<SharedUserInterfaceSystem>().OpenUi(atm, BankAtmUiKey.Key, User);
+        });
+        await Pair.RunTicksSync(10);
+
+        var account = Client.System<ClientBankSystem>().Account;
+        Assert.That(account, Is.Not.Null);
+        Assert.That(account!.Value.Balance, Is.EqualTo(250));
+        Assert.That(account.Value.Salary, Is.GreaterThan(0));
+    }
+
+    [Test]
+    [TestCase(MobState.Alive, true)]
+    [TestCase(MobState.Critical, true)]
+    [TestCase(MobState.Dead, false)]
+    public async Task SalaryRequiresLivingCharacter(MobState state, bool paid)
+    {
+        var salary = 0;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<SharedMindSystem>().TryGetMind(User, out var mind, out _), Is.True);
+            salary = Bank.GetSalary(mind);
+            Assert.That(salary, Is.GreaterThan(0));
+
+            Server.System<MobStateSystem>().ChangeMobState(User, state);
+        });
+        Assert.That(await GetBalance(), Is.Zero);
+
+        await Server.WaitPost(() => Server.System<ServerGameTicker>().EndRound());
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(paid ? salary : 0));
+    }
+
+    [Test]
+    [TestCase("PlayerBorgBattery", "Borg", false, true)]
+    [TestCase("PlayerBorgBattery", "Borg", true, false)]
+    [TestCase("PlayerStationAi", "StationAi", false, true)]
+    [TestCase("PlayerStationAi", "StationAi", true, false)]
+    public async Task SalaryRequiresWorkingSilicon(string prototype, string job, bool dead, bool paid)
+    {
+        var account = await GetAccountId();
+        var salary = 0;
+        EntityUid silicon = default;
+
+        await Server.WaitPost(() => silicon = SEntMan.SpawnAtPosition(prototype, Coordinates));
+        await Pair.RunTicksSync(5);
+        await Server.WaitAssertion(() =>
+        {
+            var minds = Server.System<SharedMindSystem>();
+            Assert.That(minds.TryGetMind(User, out var mindId, out var mind), Is.True);
+
+            var body = silicon;
+            if (SEntMan.HasComponent<StationAiHolderComponent>(silicon))
+            {
+                var containers = Server.System<SharedContainerSystem>();
+                body = SEntMan.SpawnAtPosition("StationAiBrain", Coordinates);
+                Assert.That(containers.Insert(body, containers.GetContainer(silicon, StationAiHolderComponent.Container)), Is.True);
+            }
+
+            Server.System<SharedRoleSystem>().MindAddJobRole(mindId, mind, true, job);
+            minds.TransferTo(mindId, body, mind: mind);
+
+            salary = Bank.GetSalary(mindId);
+            Assert.That(salary, Is.EqualTo(Server.System<SalarySystem>().GetSalary(job)));
+
+            if (dead)
+                Server.System<MobStateSystem>().ChangeMobState(body, MobState.Dead);
+
+            Server.System<ServerGameTicker>().EndRound();
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That((await Db.GetBankAccount(account))!.Value.Balance, Is.EqualTo(paid ? salary : 0));
+    }
+
+    private async Task<EntityUid> SpawnAtm(bool powered = true)
+    {
+        EntityUid atm = default;
+        await Server.WaitPost(() =>
+        {
+            atm = SEntMan.SpawnAtPosition("BankAtm", Coordinates);
+            SEntMan.GetComponent<ApcPowerReceiverComponent>(atm).NeedsPower = !powered;
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(Server.System<PowerReceiverSystem>().IsPowered(atm), Is.EqualTo(powered));
+        return atm;
+    }
+
+    private EntityUid SpawnHeld(string prototype)
+    {
+        var item = SEntMan.SpawnAtPosition(prototype, Coordinates);
+        var hands = Server.System<SharedHandsSystem>();
+        foreach (var held in hands.EnumerateHeld(User).ToArray())
+        {
+            hands.TryDrop(User, held, checkActionBlocker: false);
+        }
+
+        Assert.That(hands.TryPickupAnyHand(User, item, checkActionBlocker: false), Is.True);
+        return item;
+    }
+
+    private void RaiseRequest(EntityUid atm, BankRequest request)
+    {
+        var message = new BankAtmRequestMessage(request) { Actor = User };
+        SEntMan.EventBus.RaiseLocalEvent(atm, message);
+    }
+
+    private void RaiseCartridgeRequest(EntityUid pda, BankRequest request)
+    {
+        var message = new CartridgeUiMessage(new BankCartridgeRequestEvent(request)) { Actor = User };
+        SEntMan.EventBus.RaiseLocalEvent(pda, message);
+    }
+
+    private void RaiseInteractUsing(EntityUid target, EntityUid used)
+    {
+        SEntMan.EventBus.RaiseLocalEvent(target, new InteractUsingEvent(User, used, target, Coordinates));
+    }
+
+    private void ResetCooldown()
+    {
+        Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+#pragma warning disable RA0002
+        account.Comp.NextRequest = TimeSpan.Zero;
+#pragma warning restore RA0002
+    }
+
+    private int GetCashInHands()
+    {
+        return Server.System<SharedHandsSystem>()
+            .EnumerateHeld(User)
+            .Where(uid => SEntMan.TryGetComponent(uid, out StackComponent stack) && stack.StackTypeId == BankSystem.CashStack)
+            .Sum(uid => SEntMan.GetComponent<StackComponent>(uid).Count);
+    }
+
+    private async Task<int> GetAccountId()
+    {
+        int? id = null;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+            id = account.Comp.AccountId;
+        });
+
+        Assert.That(id, Is.Not.Null);
+        return id!.Value;
+    }
+
+    private async Task<int> GetBalance()
+    {
+        return (await Db.GetBankAccount(await GetAccountId()))!.Value.Balance;
+    }
+
+    private async Task SetBalance(int balance)
+    {
+        Assert.That(await Db.DepositToBankAccount(await GetAccountId(), balance), Is.EqualTo(balance));
+    }
+
+    private async Task<int> CreateOtherAccount()
+    {
+        var user = new NetUserId(Guid.NewGuid());
+        await Db.InitPrefsAsync(user, new HumanoidCharacterProfile(), default);
+        return (await Db.GetOrCreateBankAccount(user, 0))!.Value.Id;
+    }
+}
