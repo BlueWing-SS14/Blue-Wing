@@ -27,3 +27,8 @@
   id: MothershipCore
   components:
   - type: MoodImmune
+
+- type: entity
+  id: PositronicBrain
+  components:
+  - type: MoodImmune

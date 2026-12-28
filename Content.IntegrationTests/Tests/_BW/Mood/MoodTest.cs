@@ -18,6 +18,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition;
 using Content.Shared.Nutrition.Components;
@@ -54,6 +55,7 @@ public sealed class MoodTest : GameTest
     [
         "MobIPC", "PlayerBorgGeneric", "PlayerBorgSyndicateAssaultBattery", "XenoborgEngi", "MobMedibot",
         "MobCleanBot", "MobHivebot", "PersonalAI", "PotatoAI", "MobAncientGuardBot",
+        "PositronicBrain", "StationAiBrain",
     ];
 
     [SidedDependency(Side.Server)] private AlertsSystem _alerts = default!;
@@ -91,6 +93,7 @@ public sealed class MoodTest : GameTest
             {
                 return proto.HasComp<BorgChassisComponent>(factory) ||
                        proto.HasComp<SiliconComponent>(factory) ||
+                       proto.HasComp<BorgBrainComponent>(factory) && proto.HasComp<MobStateComponent>(factory) ||
                        proto.TryGetComponent<TagComponent>(out var tag, factory) && _tag.HasTag(tag, SiliconMob);
             }
         });
