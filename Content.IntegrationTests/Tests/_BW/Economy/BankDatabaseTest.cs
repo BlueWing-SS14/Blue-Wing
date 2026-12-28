@@ -49,6 +49,24 @@ public sealed class BankDatabaseTest : GameTest
     }
 
     [Test]
+    public async Task BalancesAreListedPerPlayer()
+    {
+        var user = await CreateUser(3);
+        var other = await CreateUser(1);
+        var first = await GetAccount(user, 0);
+        var second = await GetAccount(user, 2);
+        var foreign = await GetAccount(other, 0);
+        await Db.DepositToBankAccount(first.Id, 100);
+        await Db.DepositToBankAccount(second.Id, 200);
+        await Db.DepositToBankAccount(foreign.Id, 300);
+
+        Assert.That(await Db.GetCharacterBankBalances(user), Is.EquivalentTo(new Dictionary<int, int> { [0] = 100, [2] = 200 }));
+        Assert.That(await Db.GetCharacterBankBalances(new NetUserId(Guid.NewGuid())), Is.Empty);
+        Assert.That(await Db.GetBankAccountOwner(foreign.Id), Is.EqualTo(other));
+        Assert.That(await Db.GetBankAccountOwner(int.MaxValue), Is.Null);
+    }
+
+    [Test]
     public async Task BalanceStaysWithinLimits()
     {
         var user = await CreateUser(1);

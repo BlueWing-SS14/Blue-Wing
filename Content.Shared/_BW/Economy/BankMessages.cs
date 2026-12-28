@@ -34,3 +34,9 @@ public sealed class BankAccountInfoEvent(BankAccountInfo? account) : EntityEvent
 {
     public readonly BankAccountInfo? Account = account;
 }
+
+[Serializable, NetSerializable]
+public sealed class BankCharacterBalancesEvent(Dictionary<int, int> balances) : EntityEventArgs
+{
+    public readonly Dictionary<int, int> Balances = balances;
+}

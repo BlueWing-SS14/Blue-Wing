@@ -226,6 +226,7 @@ public sealed partial class BankSystem
         Notify(user, Loc.GetString("bank-transfer-success", ("amount", amount), ("account", FormatAccount(targetAccount))));
 
         ReceiveTransfer(targetAccount, result.TargetBalance, accountId, amount);
+        await RefreshLobbyBalance(targetAccount);
     }
 
     private void ReceiveTransfer(int accountId, int balance, int sourceAccount, int amount)

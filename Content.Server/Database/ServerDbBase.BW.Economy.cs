@@ -46,6 +46,28 @@ public abstract partial class ServerDbBase
         return await FindBankAccount(db.DbContext, accountId);
     }
 
+    public async Task<NetUserId?> GetBankAccountOwner(int accountId)
+    {
+        await using var db = await GetDb();
+
+        var owner = await db.DbContext.BankAccount
+            .Where(a => a.Id == accountId)
+            .Select(a => (Guid?) a.Profile!.Preference.UserId)
+            .SingleOrDefaultAsync();
+
+        return owner is { } userId ? new NetUserId(userId) : null;
+    }
+
+    public async Task<Dictionary<int, int>> GetCharacterBankBalances(NetUserId userId)
+    {
+        await using var db = await GetDb();
+
+        return await db.DbContext.BankAccount
+            .Where(a => a.Profile!.Preference.UserId == userId.UserId)
+            .Select(a => new { a.Profile!.Slot, a.Balance })
+            .ToDictionaryAsync(a => a.Slot, a => a.Balance);
+    }
+
     public async Task<int?> DepositToBankAccount(int accountId, int amount)
     {
         if (!BankLimits.IsValidAmount(amount))

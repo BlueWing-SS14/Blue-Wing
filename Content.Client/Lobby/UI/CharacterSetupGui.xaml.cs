@@ -97,6 +97,7 @@ namespace Content.Client.Lobby.UI
                                       ("maxCharacters", maxCharactersSlots));
                 }
 
+                PickerCreated?.Invoke(characterPickerButton, slot); // BW
                 Characters.AddChild(characterPickerButton);
 
                 characterPickerButton.OnPressed += args =>

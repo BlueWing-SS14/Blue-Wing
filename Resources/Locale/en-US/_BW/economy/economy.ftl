@@ -28,6 +28,8 @@ bank-ui-status-not-enough-cash = Not enough cash
 bank-ui-slot-empty = No cash
 bank-ui-slot-tooltip = Deposit all credits from your hand
 
+bank-lobby-balance = Balance: { $amount }
+
 bank-no-account = You do not have a bank account.
 bank-invalid-amount = Invalid amount.
 bank-busy = The bank is still processing your last request.

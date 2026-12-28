@@ -18,11 +18,26 @@ public sealed partial class BankSystem : EntitySystem
 
     public event Action? AccountUpdated;
 
+    public event Action? CharacterBalancesUpdated;
+
+    private Dictionary<int, int>? _characterBalances;
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeNetworkEvent<BankAccountInfoEvent>(OnAccountInfo);
+        SubscribeNetworkEvent<BankCharacterBalancesEvent>(OnCharacterBalances);
+    }
+
+    public int? GetCharacterBalance(int slot)
+    {
+        return _characterBalances?.GetValueOrDefault(slot);
+    }
+
+    public void ForgetCharacter(int slot)
+    {
+        _characterBalances?.Remove(slot);
     }
 
     public int GetHeldCash()
@@ -48,5 +63,11 @@ public sealed partial class BankSystem : EntitySystem
     {
         Account = ev.Account;
         AccountUpdated?.Invoke();
+    }
+
+    private void OnCharacterBalances(BankCharacterBalancesEvent ev)
+    {
+        _characterBalances = ev.Balances;
+        CharacterBalancesUpdated?.Invoke();
     }
 }

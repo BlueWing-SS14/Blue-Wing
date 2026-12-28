@@ -188,6 +188,10 @@ namespace Content.Server.Database
 
         Task<BankAccountRecord?> GetBankAccount(int accountId);
 
+        Task<NetUserId?> GetBankAccountOwner(int accountId);
+
+        Task<Dictionary<int, int>> GetCharacterBankBalances(NetUserId userId);
+
         Task<int?> DepositToBankAccount(int accountId, int amount);
 
         Task<int?> WithdrawFromBankAccount(int accountId, int amount);

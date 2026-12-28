@@ -40,6 +40,8 @@ bank-ui-status-not-enough-cash = Недостаточно наличных
 bank-ui-slot-empty = Нет наличных
 bank-ui-slot-tooltip = Внести все кредиты из руки
 
+bank-lobby-balance = Баланс: { $amount }
+
 bank-no-account = У вас нет банковского счёта.
 bank-invalid-amount = Неверная сумма.
 bank-busy = Банк ещё обрабатывает прошлую операцию.

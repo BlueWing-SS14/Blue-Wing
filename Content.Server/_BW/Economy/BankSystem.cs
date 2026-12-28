@@ -55,6 +55,7 @@ public sealed partial class BankSystem : EntitySystem
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
 
         InitializeTerminals();
+        InitializeLobby();
     }
 
     public override void Shutdown()

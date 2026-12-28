@@ -29,6 +29,18 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.GetBankAccount(accountId));
     }
 
+    public Task<NetUserId?> GetBankAccountOwner(int accountId)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetBankAccountOwner(accountId));
+    }
+
+    public Task<Dictionary<int, int>> GetCharacterBankBalances(NetUserId userId)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetCharacterBankBalances(userId));
+    }
+
     public Task<int?> DepositToBankAccount(int accountId, int amount)
     {
         DbWriteOpsMetric.Inc();
