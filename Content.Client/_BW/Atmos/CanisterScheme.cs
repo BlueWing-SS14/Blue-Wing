@@ -19,6 +19,7 @@ public sealed class CanisterScheme : Control
 {
     private const float Middle = 17;
 
+    private readonly IResourceCache _cache;
     private readonly Font _font;
     private readonly string _canister = Loc.GetString("bw-device-canister");
     private readonly string _reducer = Loc.GetString("bw-device-reducer");
@@ -30,104 +31,66 @@ public sealed class CanisterScheme : Control
 
     public CanisterScheme()
     {
-        _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
-        SetSize = new Vector2(428, 68);
+        _cache = IoCManager.Resolve<IResourceCache>();
+        _font = _cache.GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
         HorizontalAlignment = HAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(214, 34, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        pen.Rect(34, Middle - 3, 100, 6, DevicePalettes.Outline);
-        pen.Rect(34, Middle - 2, 100, 4, DevicePalettes.SteelDark);
-        pen.Rect(34, Middle - 2, 100, 1, DevicePalettes.Steel);
-        Arrow(pen, 41);
-        Arrow(pen, 89);
+        var pen = DevicePen.Whole(handle, UIScale);
+        pen.Stretch(Get("pipe"), 34, Middle - 4, 90, 8);
 
-        pen.Part(0, Middle - 10, 36, 20, DevicePalettes.SteelDark, DevicePalettes.Steel);
-        pen.Text(_font, _canister, 18, Middle, DevicePalettes.Text);
-        pen.Part(48, Middle - 8, 38, 16, DevicePalettes.Copper, DevicePalettes.CopperLight);
-        pen.Text(_font, _reducer, 67, Middle, DevicePalettes.Outline);
+        pen.Texture(Get("tank_box"), 0, Middle - 11);
+        pen.Text(_font, _canister, 20, Middle, DevicePalettes.Paper);
+        pen.Texture(Get("reducer"), 45, Middle - 9);
+        pen.Text(_font, _reducer, 68, Middle, DevicePalettes.Paper);
 
         // The wheel of the valve, turned by a quarter of the way between its spokes when it is open.
-        pen.RoundPart(107, Middle, 10, DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
-        pen.Disc(107, Middle, 6, DevicePalettes.Bakelite);
-        for (var i = 0; i < 4; i++)
-        {
-            var angle = i * MathF.PI / 2 + (Open ? MathF.PI / 4 : 0);
-            pen.Line(new Vector2(107, Middle), new Vector2(107, Middle) + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * 7, 2, DevicePalettes.HandleRedLight);
-        }
+        pen.Texture(Get(Open ? "handwheel_open" : "handwheel"), 96, Middle - 12);
 
-        // Two ways out and the vane between them.
+        // Two ways out and the valve that chooses between them.
         ToTank(pen);
         ToRoom(pen);
-        pen.RoundPart(133, Middle, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
-        pen.Line(new Vector2(133, Middle), new Vector2(144, Tank ? 8 : 26), 3, DevicePalettes.Outline);
-        pen.Line(new Vector2(133, Middle), new Vector2(144, Tank ? 8 : 26), 2, DevicePalettes.CopperLight);
+        pen.Texture(Get(Tank ? "selector_up" : "selector_down"), 121, Middle - 15);
+    }
+
+    private Texture Get(string name)
+    {
+        return _cache.GetTexture(DeviceStylesheet.DeviceRoot / $"{name}.png");
     }
 
     private void ToTank(DevicePen pen)
     {
         // Up to the bay over the scheme. Without a tank the end is plugged.
-        const float x = 200;
-        pen.Rect(190, 4, 14, 6, DevicePalettes.Outline);
-        pen.Rect(190, 5, 13, 4, DevicePalettes.SteelDark);
-        pen.Rect(190, 5, 13, 1, DevicePalettes.Steel);
-        pen.Rect(x - 4, -13, 8, 22, DevicePalettes.Outline);
-        pen.Rect(x - 3, -13, 6, 21, DevicePalettes.SteelDark);
-        pen.Rect(x - 3, -13, 1, 21, DevicePalettes.Steel);
-        pen.Part(x - 6, -3, 12, 5, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        const float x = 201;
+        var top = -pen.Cells(26);
+        pen.Stretch(Get("pipe_up"), x - 4, top, 8, 3 - top);
+        pen.Texture(Get("elbow"), x - 7, 0);
         if (Tank)
-        {
-            // A union nut.
-            pen.Part(x - 7, -14, 14, 7, DevicePalettes.Copper, DevicePalettes.CopperLight);
-            for (var i = 0; i < 4; i++)
-            {
-                pen.Rect(x - 5 + i * 3, -12, 1, 4, DevicePalettes.CopperDark);
-            }
-        }
+            pen.Texture(Get("union_nut"), x - 8, top - 1);
         else
-        {
-            pen.Part(x - 6, -12, 12, 4, DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
-        }
+            pen.Texture(Get("pipe_plug"), x - 7, top + 1);
 
-        Tablet(pen, 145, 7, 48, Tank, _toTank);
+        Tablet(pen, 147, 7, 48, Tank, _toTank);
     }
 
     private void ToRoom(DevicePen pen)
     {
-        // A flared mouth with holes in it.
-        for (var i = 0; i < 6; i++)
-        {
-            pen.Rect(196 + i, 24 - i, 1, 6 + i * 2, DevicePalettes.Outline);
-            pen.Rect(196 + i, 25 - i, 1, 4 + i * 2, i == 0 ? DevicePalettes.Steel : DevicePalettes.SteelDark);
-        }
-
-        pen.Part(201, 17, 12, 20, DevicePalettes.SteelDark, DevicePalettes.Steel);
-        for (var y = 0; y < 8; y++)
-        {
-            for (var x = y % 2; x < 5; x++)
-            {
-                pen.Rect(203 + x * 2 - y % 2, 19 + y * 2, 1, 1, DevicePalettes.Outline);
-            }
-        }
-
-        Tablet(pen, 145, 27, 52, !Tank, _toRoom);
+        pen.Texture(Get("diffuser"), 197, 16);
+        Tablet(pen, 147, 27, 52, !Tank, _toRoom);
     }
 
     private void Tablet(DevicePen pen, float x, float y, float width, bool chosen, string text)
     {
         pen.Part(x, y - 7, width, 14, chosen ? DevicePalettes.Paper : DevicePalettes.Bakelite, chosen ? DevicePalettes.Paper : DevicePalettes.SteelDark);
         pen.Text(_font, text, x + width / 2, y, chosen ? DevicePalettes.Outline : DevicePalettes.TextFaint);
-    }
-
-    private static void Arrow(DevicePen pen, float x)
-    {
-        for (var i = 0; i < 2; i++)
-        {
-            pen.Rect(x + i, Middle - 2 + i, 2, 4 - i * 2, DevicePalettes.Outline);
-        }
     }
 }

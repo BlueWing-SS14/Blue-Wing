@@ -2,8 +2,10 @@
 
 using System.Numerics;
 using Content.Client._BW.Device;
+using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 
 namespace Content.Client._BW.Power;
@@ -23,46 +25,52 @@ public sealed class FuelJar : Control
     /// <summary>The bay is latched while the engine takes fuel from the jar.</summary>
     public bool Latched;
 
+    /// <summary>Height of the vessel inside.</summary>
+    private const float Room = 36;
+
+    private readonly Texture _magnet;
+    private readonly Texture _jar;
+    private readonly Texture _fluid;
+    private readonly Texture _latch;
+
     public FuelJar()
     {
-        SetSize = new Vector2(120, 172);
+        var cache = IoCManager.Resolve<IResourceCache>();
+        _magnet = cache.GetTexture(DeviceStylesheet.DeviceRoot / "magnet.png");
+        _jar = cache.GetTexture(DeviceStylesheet.DeviceRoot / "jar.png");
+        _fluid = cache.GetTexture(DeviceStylesheet.DeviceRoot / "jar_fluid.png");
+        _latch = cache.GetTexture(DeviceStylesheet.DeviceRoot / "latch.png");
         HorizontalAlignment = HAlignment.Center;
+        VerticalAlignment = VAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(60, 86, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
+        var pen = DevicePen.Whole(handle, UIScale);
         pen.Rect(0, 0, 60, 86, DevicePalettes.Outline);
         pen.Rect(1, 1, 58, 84, DevicePalettes.Well);
         pen.Rect(0, 85, 60, 1, DevicePalettes.SteelDark);
 
-        // The magnets, wound with copper.
-        Magnet(pen, 2);
-        Magnet(pen, 72);
+        pen.Texture(_magnet, 6, 2);
+        pen.Texture(_magnet, 6, 70);
 
         if (Inserted)
         {
-            pen.Part(15, 16, 30, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
-            pen.Part(15, 64, 30, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
-            pen.Rect(18, 22, 24, 42, DevicePalettes.Outline);
-            pen.Rect(19, 22, 22, 42, DevicePalettes.Bakelite);
-
-            // It hangs in the field and never touches the glass.
-            var filled = MathF.Round(Math.Clamp(Level, 0, 1) * 38);
+            // It hangs in the field and never touches the lids.
+            pen.Rect(17, 24, 26, 38, DevicePalettes.Bakelite);
+            var filled = MathF.Round(Math.Clamp(Level, 0, 1) * Room);
             if (Level > 0)
                 filled = Math.Max(1, filled);
-            pen.Rect(21, 62 - filled, 18, filled, DevicePalettes.AccentDim);
-            pen.Rect(21, 62 - filled, 18, Math.Min(filled, 1), DevicePalettes.Accent);
-            pen.Rect(20, 23, 1, 40, DevicePalettes.Paper.WithAlpha(0.18f));
-
-            // The cage.
-            for (var y = 32; y < 60; y += 10)
-            {
-                pen.Rect(16, y, 28, 2, DevicePalettes.Outline);
-                pen.Rect(16, y, 28, 1, DevicePalettes.SteelDark);
-            }
+            pen.Stretch(_fluid, 18, 25 + Room - filled, 24, filled);
+            pen.Rect(18, 25 + Room - filled, 24, Math.Min(filled, 1), DevicePalettes.Accent);
+            pen.Texture(_jar, 13, 17);
         }
         else
         {
@@ -73,22 +81,11 @@ public sealed class FuelJar : Control
         }
 
         // The latch over the lid of the jar.
-        var latch = Latched ? 12 : 3;
-        pen.Part(latch, 15, 10, 8, DevicePalettes.HandleRed, DevicePalettes.HandleRedLight);
+        pen.Texture(_latch, Latched ? 9 : 2, 16);
 
         for (var i = 0; i <= 4; i++)
         {
-            pen.Rect(50, 24 + MathF.Round(i * 9.5f), i % 2 == 0 ? 6 : 3, 1, DevicePalettes.TextDim);
-        }
-    }
-
-    private static void Magnet(DevicePen pen, float y)
-    {
-        pen.Part(8, y, 44, 12, DevicePalettes.SteelDark, DevicePalettes.Steel);
-        for (var x = 13; x < 46; x += 4)
-        {
-            pen.Rect(x, y + 2, 3, 8, DevicePalettes.Copper);
-            pen.Rect(x, y + 2, 1, 8, DevicePalettes.CopperLight);
+            pen.Rect(51, 25 + i * 9, i % 2 == 0 ? 6 : 3, 1, DevicePalettes.TextDim);
         }
     }
 }

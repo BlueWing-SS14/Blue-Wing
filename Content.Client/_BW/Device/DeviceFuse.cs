@@ -24,15 +24,19 @@ public sealed class DeviceFuse : Control
         var cache = IoCManager.Resolve<IResourceCache>();
         _texture = cache.GetTexture(DeviceStylesheet.DeviceRoot / "fuse.png");
         _font = cache.GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
-        SetSize = new Vector2(_texture.Width, _texture.Height);
         HorizontalAlignment = HAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(62, 18, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
+        var pen = DevicePen.Whole(handle, UIScale);
         pen.Texture(_texture, 0, 0);
         pen.Text(_font, Text, _texture.Width / DevicePen.Cell / 2, _texture.Height / DevicePen.Cell / 2 - 0.5f, DevicePalettes.DialInk);
     }

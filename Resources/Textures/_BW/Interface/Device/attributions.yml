@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 - files:
+  - beam.png
   - bezel.png
   - blank.png
   - board.png
@@ -15,72 +16,128 @@
   - body_slate.png
   - breaker_off.png
   - breaker_on.png
+  - bus_knife_dead_0.png
+  - bus_knife_dead_1.png
+  - bus_knife_dead_2.png
+  - bus_knife_live_0.png
+  - bus_knife_live_1.png
+  - bus_knife_live_2.png
+  - busbar_dead.png
+  - busbar_live.png
+  - busbar_up_dead.png
+  - busbar_up_live.png
   - check_off.png
   - check_on.png
   - chrome.png
   - close.png
-  - coil_turn.png
+  - coil_flange_bottom.png
+  - coil_flange_top.png
+  - coil_section_dead.png
+  - coil_section_live.png
+  - coil_turn_dead.png
+  - coil_turn_live.png
+  - conduit.png
   - contacts.png
+  - coupling.png
+  - coupling_hose.png
   - dial.png
+  - diffuser.png
   - drum.png
+  - elbow.png
   - fax_sheet.png
   - feed_slot.png
+  - flow_dial.png
   - frame.png
   - fuel_liquid.png
   - fuel_plasma.png
   - fuel_uranium.png
   - fuse.png
+  - gear_pump.png
   - grabber.png
   - grille.png
   - groove.png
   - groove_fill.png
   - guard.png
   - guard_open.png
+  - handwheel.png
+  - handwheel_open.png
   - hasp.png
   - hazard.png
   - header.png
   - header_alert.png
   - housing.png
+  - insulator.png
+  - jar.png
+  - jar_fluid.png
   - key.png
   - key_pressed.png
   - key_small.png
   - key_small_pressed.png
   - knob.png
   - lamp_socket.png
+  - latch.png
   - led_amber.png
   - led_off.png
   - led_on.png
   - led_red.png
   - lever_knob.png
   - lever_track.png
+  - lug_dead.png
+  - lug_live.png
+  - magnet.png
   - maker_plate.png
   - monitor.png
   - page.png
   - pda_band.png
   - pda_case.png
+  - pin.png
+  - pipe.png
+  - pipe_band.png
+  - pipe_band_up.png
+  - pipe_flange.png
+  - pipe_flange_up.png
+  - pipe_plug.png
+  - pipe_up.png
   - plate.png
   - pocket.png
   - pull_tab.png
   - pull_tab_pressed.png
+  - pump.png
   - rack_rail.png
   - record.png
   - record_label.png
+  - reducer.png
   - screen.png
   - scroll_grabber.png
   - segment.png
+  - selector_down.png
+  - selector_up.png
   - sheet.png
   - shell_plate.png
   - shell_screen.png
   - shell_well.png
   - shutter.png
+  - slide_grip.png
+  - slide_grip_hover.png
+  - slide_track.png
+  - spring_turn.png
   - starter_button.png
   - starter_ring.png
+  - strainer_down.png
+  - strainer_up.png
   - stripe.png
   - switch_track.png
   - tag.png
+  - tank_box.png
+  - tee_down.png
+  - tee_up.png
   - thumb.png
   - title_strip.png
   - tooltip.png
+  - tube.png
+  - union_nut.png
+  - valve.png
+  - valve_cap.png
   - weight.png
   - well.png
   - wrench.png

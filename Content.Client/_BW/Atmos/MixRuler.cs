@@ -33,13 +33,13 @@ public sealed class MixRuler : Control
     public MixRuler()
     {
         MouseFilter = MouseFilterMode.Stop;
-        MinSize = new Vector2(220, 62);
         _font = IoCManager.Resolve<IResourceCache>().GetFont(["/Fonts/_BW/PixellariCyrillic/Pixellari.ttf"], 12);
     }
 
     private void Move(float x)
     {
-        var share = MathF.Round(Math.Clamp((x / DevicePen.Cell - Side) / (Width / DevicePen.Cell - Side * 2), 0, 1) * 100);
+        var cell = DevicePen.WholeCell(UIScale) / UIScale;
+        var share = MathF.Round(Math.Clamp((x / cell - Side) / (Width / cell - Side * 2), 0, 1) * 100);
         if (MathHelper.CloseTo(share, Share))
             return;
 
@@ -75,12 +75,17 @@ public sealed class MixRuler : Control
             Move(args.RelativePosition.X);
     }
 
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return new Vector2(220, DevicePen.Fit(0, 31, UIScale).Y);
+    }
+
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        var width = MathF.Floor(Width / DevicePen.Cell);
+        var pen = DevicePen.Whole(handle, UIScale);
+        var width = pen.Cells(Width);
         var length = width - Side * 2;
         var border = Side + MathF.Round(Math.Clamp(Share, 0, 100) / 100 * length);
 

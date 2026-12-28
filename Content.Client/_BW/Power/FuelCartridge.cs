@@ -22,7 +22,7 @@ public sealed partial class FuelCartridge : Control
     private const float SheetHeight = 3;
     private const float PlateHeight = 5;
     private const float FeedHeight = 6;
-    private const int Coils = 5;
+    private const int Coils = 4;
 
     /// <summary>The part of the height that a full stack takes, the rest is for the pressed spring.</summary>
     private const float FullStack = 0.66f;
@@ -62,9 +62,9 @@ public sealed partial class FuelCartridge : Control
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        var width = MathF.Floor(Width / DevicePen.Cell);
-        var height = MathF.Floor(Height / DevicePen.Cell);
+        var pen = DevicePen.Whole(handle, UIScale);
+        var width = pen.Cells(Width);
+        var height = pen.Cells(Height);
         var side = Armoured ? 13f : 5f;
         var left = side;
         var inner = width - side * 2;
@@ -111,14 +111,7 @@ public sealed partial class FuelCartridge : Control
         // The plate and the spring over it.
         var plate = bottom - sheets * SheetHeight - PlateHeight;
         var middle = MathF.Floor(width / 2);
-        var last = new Vector2(middle, top);
-        var swing = MathF.Min(9, inner / 2 - 6);
-        for (var i = 1; i <= Coils * 2; i++)
-        {
-            var next = new Vector2(middle + (i == Coils * 2 ? 0 : i % 2 == 0 ? -swing : swing), MathHelper.Lerp(top, plate, i / (Coils * 2f)));
-            pen.Line(last, next, 1, i % 2 == 0 ? DevicePalettes.Steel : DevicePalettes.TextFaint);
-            last = next;
-        }
+        pen.Spring(middle, top, plate, (int) MathF.Min(9, inner / 2 - 6), Coils);
 
         pen.Part(left, plate, inner, PlateHeight, DevicePalettes.SteelDark, DevicePalettes.Steel);
         pen.Rect(middle - 3, plate + 2, 6, 2, DevicePalettes.Outline);

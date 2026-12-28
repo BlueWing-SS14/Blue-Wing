@@ -51,6 +51,8 @@ public static class DevicePalettes
     public static readonly Color CopperDark = Color.FromHex("#4A3524");
     public static readonly Color Steel = Color.FromHex("#8A9092");
     public static readonly Color SteelDark = Color.FromHex("#4B5053");
+    // Marks stencilled on castings, PAINT in device_parts.py.
+    public static readonly Color Stencil = Color.FromHex("#8F7B3C");
     public static readonly Color Bakelite = Color.FromHex("#111315");
     public static readonly Color Thread = Color.FromHex("#8C8468");
     public static readonly Color Strap = Color.FromHex("#1D1E19");

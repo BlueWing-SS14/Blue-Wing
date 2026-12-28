@@ -16,6 +16,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from device_parts import parts
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "Resources/Textures/_BW/Interface/Device"
 HUD_OUT = ROOT / "Resources/Textures/_BW/Interface/DeviceHud"
@@ -241,32 +243,6 @@ def drum(w=10, h=16):
     # The gap to the next drum.
     d.line((w - 1, 0, w - 1, h - 1), fill=(0, 0, 0, 200))
     d.line((0, 0, 0, h - 1), fill=(255, 255, 255, 14))
-    return img
-
-
-def breaker(on):
-    """A knife switch on a bakelite base. The blade stands up when closed and hangs down when open."""
-    w, h = 26, 38
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, w - 1, h - 1), fill=rgba(BAKELITE), outline=rgba(OUTLINE))
-    d.line((1, 1, w - 2, 1), fill=shade(BAKELITE, 2.2))
-    d.line((1, h - 2, w - 2, h - 2), fill=shade(BAKELITE, 0.5))
-    for sx, sy in ((2, 2), (w - 5, 2), (2, h - 5), (w - 5, h - 5)):
-        screw(img, sx, sy)
-    # Clips at the top, hinges in the middle.
-    for x in (8, 15):
-        d.rectangle((x, 6, x + 2, 11), fill=shade(COPPER, 0.62), outline=shade(COPPER, 0.4))
-        d.rectangle((x - 1, 18, x + 3, 21), fill=shade(COPPER, 0.75), outline=shade(COPPER, 0.4))
-    top, bottom = (8, 19) if on else (20, 31)
-    for x in (8, 15):
-        d.rectangle((x, top, x + 2, bottom), fill=rgba(COPPER))
-        d.line((x, top, x, bottom), fill=shade(COPPER, 1.45))
-    # The handle.
-    y = 3 if on else 29
-    d.rectangle((5, y, 20, y + 5), fill=rgba("#6A2A25"), outline=rgba(OUTLINE))
-    d.line((6, y + 1, 19, y + 1), fill=rgba("#9A463D"))
-    d.line((6, y + 4, 19, y + 4), fill=rgba("#431917"))
     return img
 
 
@@ -705,35 +681,6 @@ def shutter(w=8, h=4):
     return img
 
 
-def coil_turn(w=64, h=8):
-    """One turn of a thick copper winding, seen from the side: it goes round the core, so the ends are darker."""
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    for y, k in enumerate((0.55, 1.45, 1.2, 1.0, 0.85, 0.65, 0.42)):
-        inset = 2 if y in (0, 6) else 1 if y in (1, 5) else 0
-        for x in range(inset, w - inset):
-            edge = min(x, w - 1 - x)
-            d.point((x, y), fill=shade(COPPER, k * (0.6 if edge < 4 else 0.82 if edge < 11 else 1)))
-    return img
-
-
-def fuse(w=62, h=18):
-    """A ceramic insert held by a brass clamp on either side."""
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    d.rectangle((6, 1, w - 7, h - 2), fill=rgba(CERAMIC), outline=rgba(OUTLINE))
-    d.line((7, 2, w - 8, 2), fill=shade(CERAMIC, 1.22))
-    d.line((7, h - 4, w - 8, h - 4), fill=shade(CERAMIC, 0.85))
-    d.line((7, h - 3, w - 8, h - 3), fill=shade(CERAMIC, 0.68))
-    for x in (0, w - 10):
-        d.rectangle((x, 0, x + 9, h - 1), fill=shade(COPPER, 0.9), outline=rgba(OUTLINE))
-        d.line((x + 1, 1, x + 8, 1), fill=shade(COPPER, 1.5))
-        d.line((x + 1, h - 2, x + 8, h - 2), fill=shade(COPPER, 0.5))
-        d.rectangle((x + 3, h // 2 - 2, x + 6, h // 2 + 1), fill=shade(COPPER, 0.55))
-        d.line((x + 3, h // 2 - 2, x + 6, h // 2 + 1), fill=shade(COPPER, 1.4))
-    return img
-
-
 def disc(img, r, colour, rim=1.3, low=0.6):
     """A turned round part in the middle of an image, lit from above."""
     c = (img.width - 1) / 2
@@ -760,47 +707,6 @@ def knob(size=31):
         img.putpixel((round(c + math.cos(a) * (c - 2)), round(c + math.sin(a) * (c - 2))), rgba("#0E1012"))
     top = disc(new(19, 19), 9.5, "#2F3337", 1.5, 0.7)
     img.alpha_composite(top, (6, 6))
-    return img
-
-
-def starter_ring(size=38):
-    """The collar of a starter button."""
-    img = disc(new(size, size), size / 2, STEEL, 1.25, 0.55)
-    hole = disc(new(30, 30), 15, "#0A0B0C", 0.6, 1.8)
-    img.alpha_composite(hole, (4, 4))
-    return img
-
-
-def starter_button(size=26):
-    """The button itself, black with a dished face."""
-    img = disc(new(size, size), size / 2, "#33373B", 1.9, 0.5)
-    d = ImageDraw.Draw(img)
-    d.arc((5, 5, size - 6, size - 6), 180, 360, fill=rgba("#1D2022"))
-    d.arc((5, 5, size - 6, size - 6), 0, 180, fill=rgba("#4B5156"))
-    return img
-
-
-def lamp_socket(size=18):
-    """A steel ring that a signal lamp is screwed into."""
-    img = disc(new(size, size), size / 2, STEEL, 1.2, 0.5)
-    hole = disc(new(12, 12), 6, "#0A0B0C", 0.6, 1.5)
-    img.alpha_composite(hole, (3, 3))
-    for x, y in ((8, 1), (8, 15), (1, 8), (15, 8)):
-        d = ImageDraw.Draw(img)
-        d.rectangle((x, y, x + 1, y + 1), fill=shade(STEEL, 0.45))
-    return img
-
-
-def hasp(w=26, h=16):
-    """A steel strap over the handle of a breaker, with a padlock on it."""
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, 1, w - 1, 6), fill=shade(STEEL, 0.75), outline=rgba(OUTLINE))
-    d.line((1, 2, w - 2, 2), fill=shade(STEEL, 1.1))
-    d.rectangle((10, 3, 15, 9), outline=shade(STEEL, 1.1))
-    d.rectangle((8, 7, 17, 15), fill=shade(COPPER, 1.05), outline=rgba(OUTLINE))
-    d.line((9, 8, 16, 8), fill=shade(COPPER, 1.6))
-    d.rectangle((12, 10, 13, 12), fill=rgba(OUTLINE))
     return img
 
 
@@ -846,18 +752,6 @@ def fuel_mark(kind, size=18):
         for i in range(7):
             for x in (5 + i, 12 - i):
                 img.putpixel((x, 7 + i), (0, 0, 0, 0))
-    return img
-
-
-def weight(w=20, h=16):
-    """A test weight with a ring for the spring."""
-    img = new(w, h)
-    d = ImageDraw.Draw(img)
-    d.rectangle((8, 0, 11, 4), outline=shade(STEEL, 0.8))
-    d.polygon(((4, 4), (15, 4), (18, 15), (1, 15)), fill=shade(STEEL, 0.72), outline=rgba(OUTLINE))
-    d.line((5, 5, 14, 5), fill=shade(STEEL, 1.15))
-    d.line((3, 14, 16, 14), fill=shade(STEEL, 0.45))
-    d.rectangle((8, 8, 11, 11), fill=shade(STEEL, 0.45))
     return img
 
 
@@ -1197,8 +1091,8 @@ def main():
     save(page(), "page.png")
     save(dial(), "dial.png")
     save(drum(), "drum.png")
-    save(breaker(False), "breaker_off.png")
-    save(breaker(True), "breaker_on.png")
+    for name, part in parts().items():
+        save(part, f"{name}.png")
     save(guard(False), "guard.png")
     save(guard(True), "guard_open.png")
     save(hazard(), "hazard.png")
@@ -1220,20 +1114,13 @@ def main():
     save(tag(), "tag.png")
     save(maker_plate(), "maker_plate.png")
     save(shutter(), "shutter.png")
-    save(coil_turn(), "coil_turn.png")
-    save(fuse(), "fuse.png")
     save(knob(), "knob.png")
-    save(starter_ring(), "starter_ring.png")
-    save(starter_button(), "starter_button.png")
     save(wrench(), "wrench.png")
-    save(lamp_socket(), "lamp_socket.png")
-    save(hasp(), "hasp.png")
     for kind in ("plasma", "uranium", "liquid"):
         save(fuel_mark(kind), f"fuel_{kind}.png")
     for part in PA_PARTS:
         save(accelerator_part(part, False), f"pa_{part}.png")
         save(accelerator_part(part, True), f"pa_{part}_seat.png")
-    save(weight(), "weight.png")
     save(pull_tab(), "pull_tab.png")
     save(pull_tab(pressed=True), "pull_tab_pressed.png")
     save(grille(), "grille.png")

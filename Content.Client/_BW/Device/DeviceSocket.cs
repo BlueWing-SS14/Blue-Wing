@@ -33,11 +33,8 @@ public sealed class DeviceSocket : BoxContainer
     {
         Orientation = LayoutOrientation.Vertical;
         SeparationOverride = 2;
-        var socket = new Control { SetSize = new Vector2(36, 36), HorizontalAlignment = HAlignment.Center };
-        socket.AddChild(new TextureRect
-        {
-            Texture = IoCManager.Resolve<IResourceCache>().GetTexture(DeviceStylesheet.DeviceRoot / "lamp_socket.png"),
-        });
+        var socket = new Control { HorizontalAlignment = HAlignment.Center };
+        socket.AddChild(new DeviceSprite("lamp_socket"));
         socket.AddChild(_lamp = new DeviceLamp { HorizontalAlignment = HAlignment.Center });
         AddChild(socket);
         AddChild(_label = new Label { StyleClasses = { DeviceClass.Marking }, HorizontalAlignment = HAlignment.Center });

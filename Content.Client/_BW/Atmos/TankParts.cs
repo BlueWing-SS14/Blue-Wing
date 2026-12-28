@@ -2,8 +2,10 @@
 
 using System.Numerics;
 using Content.Client._BW.Device;
+using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 
@@ -18,9 +20,9 @@ public sealed class TankCollar : PanelContainer
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        var width = MathF.Floor(Width / DevicePen.Cell);
-        var height = MathF.Floor(Height / DevicePen.Cell);
+        var pen = DevicePen.Whole(handle, UIScale);
+        var width = pen.Cells(Width);
+        var height = pen.Cells(Height);
         const int cut = 9;
         for (var y = 0; y < height; y++)
         {
@@ -49,25 +51,26 @@ public sealed class TankCollar : PanelContainer
 /// </summary>
 public sealed class TankTube : Control
 {
+    private readonly Texture _tube;
+
     public TankTube()
     {
-        SetSize = new Vector2(24, 16);
+        _tube = IoCManager.Resolve<IResourceCache>().GetTexture(DeviceStylesheet.DeviceRoot / "tube.png");
         HorizontalAlignment = HAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(12, 8, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        pen.Rect(1, 0, 10, 8, DevicePalettes.Outline);
-        pen.Rect(2, 0, 8, 8, DevicePalettes.Copper);
-        pen.Rect(3, 0, 1, 8, DevicePalettes.CopperLight);
-        pen.Rect(8, 0, 2, 8, DevicePalettes.CopperDark);
-        for (var i = 0; i < 3; i++)
-        {
-            pen.Rect(3 + i, 3 + i, 6 - i * 2, 1, DevicePalettes.Outline);
-        }
+        var pen = DevicePen.Whole(handle, UIScale);
+        pen.Stretch(_tube, 1, 0, 10, 8);
+        pen.Arrow(6, 1, Direction.South, DevicePalettes.Outline.WithAlpha(0.6f));
     }
 }
 
@@ -80,41 +83,21 @@ public sealed class MaskCoupling : Control
 
     public MaskCoupling()
     {
-        SetSize = new Vector2(80, 48);
+        VerticalAlignment = VAlignment.Center;
         HorizontalAlignment = HAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(40, 24, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
-        pen.Part(6, 0, 28, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
-
-        if (!Connected)
-        {
-            // The threads and the hole.
-            pen.Part(12, 5, 16, 9, DevicePalettes.CopperDark, DevicePalettes.Copper);
-            for (var i = 0; i < 3; i++)
-            {
-                pen.Rect(13, 7 + i * 2, 14, 1, DevicePalettes.Outline);
-            }
-
-            pen.Rect(15, 11, 10, 3, DevicePalettes.Outline);
-            return;
-        }
-
-        for (var y = 14; y < 24; y++)
-        {
-            var ring = y % 3 == 0;
-            pen.Rect(ring ? 12 : 13, y, ring ? 16 : 14, 1, DevicePalettes.Outline);
-            pen.Rect(ring ? 13 : 14, y, ring ? 14 : 12, 1, ring ? DevicePalettes.SteelDark : DevicePalettes.Bakelite);
-        }
-
-        pen.Part(9, 5, 22, 10, DevicePalettes.Copper, DevicePalettes.CopperLight);
-        for (var x = 12; x < 30; x += 3)
-        {
-            pen.Rect(x, 7, 1, 7, DevicePalettes.CopperDark);
-        }
+        var name = Connected ? "coupling_hose" : "coupling";
+        var texture = IoCManager.Resolve<IResourceCache>().GetTexture(DeviceStylesheet.DeviceRoot / $"{name}.png");
+        DevicePen.Whole(handle, UIScale).Texture(texture, 0, 0);
     }
 }

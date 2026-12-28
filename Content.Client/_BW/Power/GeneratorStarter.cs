@@ -33,15 +33,20 @@ public sealed class GeneratorStarter : BaseButton
         _button = cache.GetTexture(DeviceStylesheet.DeviceRoot / "starter_button.png");
         _wrench = cache.GetTexture(DeviceStylesheet.DeviceRoot / "wrench.png");
         MouseFilter = MouseFilterMode.Stop;
-        SetSize = new Vector2(108, 80);
         HorizontalAlignment = HAlignment.Center;
+        VerticalAlignment = VAlignment.Center;
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(54, 40, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
+        var pen = DevicePen.Whole(handle, UIScale);
         pen.Texture(_ring, 1, 1);
         var sunk = Running || Progress > 0 || DrawMode == DrawModeEnum.Pressed;
         var light = sunk ? 0.65f : IsHovered && !Disabled ? 1.25f : 1f;

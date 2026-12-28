@@ -19,7 +19,7 @@ public enum DeviceLampState : byte
 /// <summary>
 ///     A signal lamp. Always goes with a word next to it, colour alone is not enough for everyone.
 /// </summary>
-public sealed class DeviceLamp : TextureRect
+public sealed class DeviceLamp : DeviceSprite
 {
     private DeviceLampState _state;
 
@@ -29,20 +29,18 @@ public sealed class DeviceLamp : TextureRect
         set
         {
             _state = value;
-            var name = value switch
+            Sprite = value switch
             {
-                DeviceLampState.Green => "led_on.png",
-                DeviceLampState.Amber => "led_amber.png",
-                DeviceLampState.Red => "led_red.png",
-                _ => "led_off.png",
+                DeviceLampState.Green => "led_on",
+                DeviceLampState.Amber => "led_amber",
+                DeviceLampState.Red => "led_red",
+                _ => "led_off",
             };
-            Texture = IoCManager.Resolve<IResourceCache>().GetTexture(DeviceStylesheet.DeviceRoot / name);
         }
     }
 
     public DeviceLamp()
     {
-        SetSize = new Vector2(20, 20);
         VerticalAlignment = VAlignment.Center;
         State = DeviceLampState.Off;
     }

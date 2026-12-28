@@ -11,7 +11,7 @@ using Robust.Client.UserInterface.Controls;
 namespace Content.Client._BW.Device;
 
 /// <summary>
-///     A knife switch for the main power of a machine. A toggle button: pressed means closed, the handle is up.
+///     The switch for the main power of a machine: a lever in a slot. A toggle button: pressed means on, the lever is up.
 /// </summary>
 public sealed class DeviceBreaker : BaseButton
 {
@@ -33,11 +33,15 @@ public sealed class DeviceBreaker : BaseButton
         // The switch has a sound of its own.
         MuteSounds = true;
         MouseFilter = MouseFilterMode.Stop;
-        SetSize = new Vector2(_on.Width, _on.Height);
         HorizontalAlignment = HAlignment.Center;
         VerticalAlignment = VAlignment.Center;
 
         OnPressed += _ => UserInterfaceManager.GetUIController<DeviceSoundUIController>().Play(DeviceSound.Breaker);
+    }
+
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(26, 38, UIScale);
     }
 
     protected override void Draw(DrawingHandleScreen handle)
@@ -45,10 +49,11 @@ public sealed class DeviceBreaker : BaseButton
         base.Draw(handle);
 
         var light = Disabled ? 0.55f : IsHovered ? 1.15f : 1f;
-        handle.DrawTextureRect(Pressed ? _on : _off, PixelSizeBox, new Color(light, light, light));
+        var pen = DevicePen.Whole(handle, UIScale);
+        pen.Texture(Pressed ? _on : _off, 0, 0, new Color(light, light, light));
 
         // It keeps the handle where it is.
         if (Locked)
-            new DevicePen(handle, UIScale).Texture(_hasp, 0, Pressed ? 8 : 22);
+            pen.Texture(_hasp, 0, Pressed ? 8 : 20);
     }
 }

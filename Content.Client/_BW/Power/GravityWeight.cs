@@ -26,7 +26,7 @@ public sealed partial class GravityWeight : Control
     private const float Damping = 3.2f;
     private const float Up = 18;
     private const float Down = 116;
-    private const int Coils = 13;
+    private const int Coils = 10;
 
     /// <summary>A weight, as it is engraved on the frame.</summary>
     private static readonly string[] Weight =
@@ -41,6 +41,7 @@ public sealed partial class GravityWeight : Control
     ];
 
     private readonly Texture _weight;
+    private readonly Texture _beam;
     private float _position = Up;
     private float _speed;
     private bool _drawn;
@@ -52,7 +53,9 @@ public sealed partial class GravityWeight : Control
     {
         IoCManager.InjectDependencies(this);
         _weight = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "weight.png");
-        SetSize = new Vector2(116, 300);
+        HorizontalAlignment = HAlignment.Center;
+        VerticalAlignment = VAlignment.Center;
+        _beam = _cache.GetTexture(DeviceStylesheet.DeviceRoot / "beam.png");
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -73,35 +76,30 @@ public sealed partial class GravityWeight : Control
         _position = Math.Clamp(_position + _speed * time, Up - 2, Down + 8);
     }
 
+    protected override Vector2 MeasureOverride(Vector2 availableSize)
+    {
+        return DevicePen.Fit(58, 150, UIScale);
+    }
+
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
-        var pen = new DevicePen(handle, UIScale);
+        var pen = DevicePen.Whole(handle, UIScale);
         const float middle = 21;
 
         // The stop at the top, the ruler with a mark where the weight has to hang.
-        pen.Part(4, 1, 34, 6, DevicePalettes.SteelDark, DevicePalettes.Steel);
+        pen.Texture(_beam, 2, 1);
         for (var i = 0; i <= 15; i++)
         {
             pen.Rect(36, 18 + i * 8, i % 5 == 0 ? 5 : 3, 1, DevicePalettes.TextDim);
         }
 
-        pen.Rect(1, Down + 7, 5, 2, DevicePalettes.Phosphor);
-        pen.Rect(34, Down + 7, 7, 2, DevicePalettes.Phosphor);
+        pen.Rect(1, Down + 12, 5, 2, DevicePalettes.Phosphor);
+        pen.Rect(36, Down + 12, 5, 2, DevicePalettes.Phosphor);
 
-        // The spring.
-        var top = 7f;
-        var end = MathF.Round(_position);
-        var last = new Vector2(middle, top);
-        for (var i = 1; i <= Coils * 2; i++)
-        {
-            var next = new Vector2(middle + (i == Coils * 2 ? 0 : i % 2 == 0 ? -6 : 6), MathHelper.Lerp(top, end, i / (Coils * 2f)));
-            pen.Line(last, next, 1, i % 2 == 0 ? DevicePalettes.Steel : DevicePalettes.TextFaint);
-            last = next;
-        }
-
-        pen.Texture(_weight, middle - 10, end);
+        pen.Spring(middle, 9, MathF.Round(_position) + 2, 7, Coils);
+        pen.Texture(_weight, middle - 13, MathF.Round(_position));
 
         // What the two ends mean, on the part of the frame that does not move: a weight afloat and a weight that stands.
         pen.Part(43, 0, 15, 150, DevicePalettes.Key.Element, DevicePalettes.Steel);
@@ -115,8 +113,8 @@ public sealed partial class GravityWeight : Control
             pen.Rect(47 + i * 3, Up + 11 + i % 2, 1, 2, DevicePalettes.TextDim);
         }
 
-        Engrave(pen, 46, Down, Pulled);
-        pen.Rect(45, Down + 7, 11, 2, DevicePalettes.TextDim);
+        Engrave(pen, 46, Down + 5, Pulled);
+        pen.Rect(45, Down + 12, 11, 2, DevicePalettes.TextDim);
     }
 
     private static void Engrave(DevicePen pen, float x, float y, bool current)
