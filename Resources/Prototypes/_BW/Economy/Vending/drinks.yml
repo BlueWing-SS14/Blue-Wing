@@ -1,0 +1,115 @@
+- type: vendingPrices
+  id: RobustSoftdrinksInventory
+  default: 8
+  prices:
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    DrinkColaBottleFull: 40
+    DrinkChangelingStingCan: 30
+    VialCocaine: 120
+
+- type: vendingPrices
+  id: SodaInventory
+  default: 8
+  prices:
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    DrinkColaBottleFull: 40
+    DrinkChangelingStingCan: 30
+    DrinkCanPack: 75
+
+- type: vendingPrices
+  id: DrGibbInventory
+  default: 8
+  prices:
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    ClothingNeckStethoscope: 45
+    Saw: 120
+    Tourniquet: 15
+    DrinkChangelingStingCan: 30
+
+- type: vendingPrices
+  id: PwrGameInventory
+  default: 8
+  prices:
+    DrinkPwrGameCan: 10
+    DrinkEnergyDrinkCan: 11
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    DrinkDrGibbCan: 15
+    DrinkChangelingStingCan: 30
+    ClothingBeltUtility: 100
+
+- type: vendingPrices
+  id: ShamblersJuiceInventory
+  default: 8
+  prices:
+    DrinkShamblersJuiceCan: 9
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    DrinkLean: 15
+    DrinkChangelingStingCan: 30
+
+- type: vendingPrices
+  id: SmiteInventory
+  default: 8
+  prices:
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkStarkistCan: 15
+    ToyHammer: 60
+    DrinkChangelingStingCan: 30
+
+- type: vendingPrices
+  id: SpaceUpInventory
+  default: 8
+  prices:
+    DrinkSpaceMountainWindCan: 9
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkFourteenLokoCan: 12
+    DrinkSpaceMountainWindBottleFull: 40
+    DrinkSpaceUpBottleFull: 40
+    DrinkChangelingStingCan: 30
+
+- type: vendingPrices
+  id: StarkistInventory
+  default: 8
+  prices:
+    DrinkIcedTeaCan: 7
+    DrinkSolDryCan: 7
+    DrinkLemonLimeCranberryCan: 9
+    DrinkFourteenLokoCan: 12
+    FoodBurgerCarp: 120
+    DrinkChangelingStingCan: 30
+
+- type: vendingPrices
+  id: BodaInventory
+  default: 5
+  prices:
+    DrinkSodaWaterBottleFull: 20
+    DrinkColaCan: 15
+    ClothingHeadHatUshanka: 60
+    DrinkVodkaBottleFull: 90
+    BaseBallBat: 120
+
+- type: vendingPrices
+  id: HotDrinksMachineInventory
+  default: 10
+  prices:
+    DrinkCafeLatte: 12
+    DrinkHotCoco: 12
+    DrinkTeapot: 45
+    DrinkNothing: 40
+    VialBrown: 80

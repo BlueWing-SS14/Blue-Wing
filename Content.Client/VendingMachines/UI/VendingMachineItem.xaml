@@ -15,6 +15,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <BoxContainer Orientation="Horizontal" Margin="4 0 8 0">
         <terminal:TerminalPicture Name="Picture" SetSize="44 36" Margin="0 0 10 0" />
         <Label Name="NameLabel" HorizontalExpand="True" ClipText="True" />
+        <Control Name="PriceColumn" SetWidth="72" Visible="False">
+            <Label Name="PriceLabel" HorizontalAlignment="Right" VerticalAlignment="Center" />
+        </Control>
         <!-- One column for all numbers, whatever is written in it -->
         <Control SetWidth="56">
             <terminal:TerminalMark Name="ValueLabel" HorizontalAlignment="Right" VerticalAlignment="Center" />

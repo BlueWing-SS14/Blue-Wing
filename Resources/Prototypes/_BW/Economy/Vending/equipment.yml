@@ -1,0 +1,29 @@
+- type: vendingPrices
+  id: YouToolInventory
+  default: 30
+  prices:
+    CableApcStack: 70
+    Crowbar: 25
+    Welder: 45
+    Wrench: 25
+    trayScanner: 90
+    NetworkConfigurator: 60
+    GasAnalyzer: 85
+    FlashlightLantern: 40
+    ClothingHandsGlovesColorYellowBudget: 40
+    SprayPainter: 45
+    Multitool: 150
+    ClothingBeltUtility: 100
+
+- type: vendingPrices
+  id: VendomatInventory
+  default: 30
+  prices:
+    RemoteSignaller: 45
+    Igniter: 20
+    CableApcStack: 70
+    FlashlightLantern: 40
+    PowerCellSmallPrinted: 25
+    MicroManipulatorStockPart: 15
+    ProximitySensor: 120
+    LeftArmBorg: 80

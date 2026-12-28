@@ -53,11 +53,15 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
     {
         _machine = machine;
         Showcase.SetMachine(_entMan, machine);
+        WidenForPrices();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        if (TryUpdateAccount())
+            UpdatePrices();
 
         // The machine tells the window about its stock, but not about refusals.
         if (!_entMan.TryGetComponent(_machine, out VendingMachineEjectComponent? eject))
@@ -101,6 +105,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
             Loc.GetString("bw-terminal-vending-left"),
             GetAmountText(_amounts.GetValueOrDefault(key)),
             key.Type != InventoryType.Regular);
+        Showcase.SetPrice(GetPriceText(key), CanAfford(key));
     }
 
     private string GetAmountText(uint amount)
@@ -129,7 +134,8 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
         _listItems[key] = (button, item);
         var amount = _amounts.GetValueOrDefault(key);
         item.SetValue(GetAmountText(amount), amount > 0, amount == 0);
-        button.Disabled = !_enabled || amount == 0;
+        item.SetPrice(GetPriceText(key), CanAfford(key));
+        button.Disabled = !_enabled || amount == 0 || !CanAfford(key);
         button.OnMouseEntered += _ => ShowItem(key, text);
         button.OnMouseExited += _ =>
         {
@@ -177,6 +183,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
             });
         }
 
+        UpdateBalance(); // BW
         VendingContents.PopulateList(listData);
         // BW start
         UpdateEmpty();
@@ -204,7 +211,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
                 continue;
 
             button.Item.SetValue(GetAmountText(amount), amount > 0, amount == 0); // BW
-            button.Button.Disabled = !enabled || amount == 0;
+            button.Button.Disabled = !enabled || amount == 0 || !CanAfford(key); // BW
         }
 
         // BW start

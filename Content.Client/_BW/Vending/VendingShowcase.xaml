@@ -23,6 +23,8 @@
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <terminal:TerminalText Name="Description" VerticalAlignment="Top" />
                 </ScrollContainer>
+                <terminal:TerminalField Name="Price" Key="{Loc 'bw-terminal-vending-price'}" Visible="False" />
+                <Label Name="TooExpensive" Text="{Loc 'bank-vending-too-expensive'}" StyleClasses="TerminalWarning" Visible="False" />
                 <terminal:TerminalField Name="Value" />
             </BoxContainer>
         </Control>

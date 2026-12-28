@@ -204,6 +204,9 @@ public abstract partial class SharedVendingMachineSystem
         if (!TryComp<VendingMachineEjectComponent>(uid, out var ejectComponent))
             return;
 
+        if (TryStartPurchase((uid, component, ejectComponent), sender, type, itemId)) // BW
+            return; // BW
+
         TryEjectVendorItem(uid, type, itemId, ShouldThrowVendItem((uid, ejectComponent)), sender, component, ejectComponent);
     }
 }

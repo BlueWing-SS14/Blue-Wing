@@ -1,0 +1,47 @@
+- type: vendingPrices
+  id: CigaretteMachineInventory
+  default: 25
+  prices:
+    CigPackMixed: 20
+    CigarCase: 80
+    SmokingPipeFilledTobacco: 45
+    Vape: 60
+    Matchbox: 2
+    PackPaperRollingFilters: 10
+    CheapLighter: 5
+    Lighter: 10
+    GroundTobacco: 30
+    CigarGold: 90
+    Igniter: 60
+    NanotrasenFlippo: 90
+    OrganVoxLungs: 200
+
+- type: vendingPrices
+  id: CigaretteMachineInventoryDeluxe
+  default: 25
+  prices:
+    CigPackMixed: 20
+    CigarCase: 80
+    NanotrasenFlippo: 60
+    FlippoEngravedLighter: 90
+    CentCommFlippo: 250
+
+- type: vendingPrices
+  id: GoodCleanFunInventory
+  default: 30
+  prices:
+    DiceBag: 25
+    Paper: 1
+    d6Dice: 3
+    ChessBoard: 35
+    BackgammonBoard: 35
+    ParchisBoard: 35
+    CheckerBoard: 35
+    PaperCNCSheet: 2
+    MysteryFigureBox: 90
+    BooksBag: 40
+    Magic9Ball: 35
+    Basketball: 60
+    FoodSnackBoritos: 20
+    DrinkSpaceMountainWindCan: 18
+    BaseBallBat: 120

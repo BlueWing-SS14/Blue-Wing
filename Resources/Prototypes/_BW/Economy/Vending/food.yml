@@ -1,0 +1,97 @@
+- type: vendingPrices
+  id: GetmoreChocolateCorpInventory
+  default: 12
+  prices:
+    FoodSnackRaisins: 10
+    FoodSnackPistachios: 14
+    FoodSnackSus: 15
+    FoodSnackSemki: 8
+    FoodSnackLollypopWrapped: 20
+    FoodSnackSwirlLollipop: 35
+    FoodSnackSyndi: 50
+
+- type: vendingPrices
+  id: DiscountDansInventory
+  default: 10
+  prices:
+    DrinkEnergyDrinkCan: 11
+    FoodSnackEnergy: 12
+    CigPackMixed: 20
+    DiscountDanLighter: 8
+    FoodSnackDanDanNoodles: 40
+    FoodBakedBunHoney: 45
+
+- type: vendingPrices
+  id: ChangInventory
+  default: 20
+  prices:
+    FoodCondimentPacketSoy: 2
+    FoodSnackCookieFortune: 8
+    DrinkRamen: 15
+    DrinkHellRamen: 18
+    PairedChopsticks: 3
+    FoodBakedDumplings: 75
+    FoodSoupMiso: 75
+    FoodRiceBoiled: 60
+    FoodRiceEgg: 80
+    RiceSeeds: 40
+    ClothingHeadHatCasa: 60
+
+- type: vendingPrices
+  id: DonutInventory
+  default: 12
+  prices:
+    FoodDonutBungo: 14
+    FoodBagel: 35
+    FoodBagelPoppy: 35
+    FoodDonutPoison: 60
+
+- type: vendingPrices
+  id: HotfoodInventory
+  default: 28
+  prices:
+    FoodSnackAncientBurger: 30
+    FoodSnackAncientPizza: 35
+    FoodSnackAncientFries: 22
+
+- type: vendingPrices
+  id: SolsnackInventory
+  default: 12
+  prices:
+    FoodSnackLunacakeWrapped: 15
+    FoodSnackMochicakeWrapped: 15
+    FoodSnackMooncakeWrapped: 15
+    FoodSnackVenusianhotcakes: 14
+    ClothingOuterHardsuitPirateEVA: 400
+
+- type: vendingPrices
+  id: SweetToofInventory
+  default: 8
+  prices:
+    FoodSnackLollypopWrapped: 10
+    FoodSnackLollypopWrappedWeh: 12
+    FoodSnackChocolate: 12
+    FoodSnackLunacakeWrapped: 15
+    FoodSnackChocobanana: 14
+    FoodSnackLollypopWrappedCarpEvil: 50
+
+- type: vendingPrices
+  id: WeebVendInventory
+  default: 12
+  prices:
+    FoodSnackRedalertnuts: 10
+    FoodSnackChocobanana: 14
+    FoodSnackDango: 15
+    ThrowingStar: 100
+
+- type: vendingPrices
+  id: FitnessVendInventory
+  default: 10
+  prices:
+    FoodSnackProteinbar: 15
+    FoodCondimentPacketProtein: 18
+    DrinkMilkCartonMini: 8
+    DrinkWaterBottleFull: 6
+    DrinkFitnessShakerBlack: 25
+    DrinkFitnessShakerRed: 25
+    DrinkFitnessShakerBlue: 25
