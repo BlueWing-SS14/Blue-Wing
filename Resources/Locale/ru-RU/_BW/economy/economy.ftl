@@ -51,6 +51,7 @@ bank-ui-confirm-withdraw = Выдать наличные
 bank-ui-confirm-transfer = Отправить перевод
 bank-ui-status-ready = Подтвердите операцию
 bank-ui-status-fee = Комиссия { $fee }, итого { $total }
+bank-ui-status-fee-war = Военная комиссия { $fee }, итого { $total }
 bank-ui-status-amount = Введите сумму
 bank-ui-status-target = Введите номер счёта
 bank-ui-status-self = Указан ваш счёт

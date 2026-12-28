@@ -22,6 +22,7 @@ bank-ui-confirm-withdraw = Dispense cash
 bank-ui-confirm-transfer = Send transfer
 bank-ui-status-ready = Confirm the operation
 bank-ui-status-fee = Fee { $fee }, total { $total }
+bank-ui-status-fee-war = Wartime fee { $fee }, total { $total }
 bank-ui-status-amount = Enter the amount
 bank-ui-status-target = Enter the account number
 bank-ui-status-self = This account is your own

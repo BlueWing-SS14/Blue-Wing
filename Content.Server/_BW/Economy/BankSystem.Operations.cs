@@ -184,7 +184,7 @@ public sealed partial class BankSystem
     {
         int? balance = null;
         BankTransferResult result;
-        var fee = Tariff.GetFee(BankOperation.Transfer, amount);
+        var fee = Tariff.GetFee(BankOperation.Transfer, amount, IsWar());
 
         try
         {

@@ -13,6 +13,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.NukeOps;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.StationAi;
@@ -31,6 +32,18 @@ namespace Content.IntegrationTests.Tests._BW.Economy;
 public sealed class BankTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, DummyTicker = false, Dirty = true };
+
+    private const string WarRule = "BankTestWarRule";
+
+    [TestPrototypes]
+    private const string TestPrototypes = $@"
+- type: entity
+  id: {WarRule}
+  components:
+  - type: GameRule
+  - type: NukeopsRule
+    warDeclarationMinOps: 0
+";
 
     private IServerDbManager Db => Server.ResolveDependency<IServerDbManager>();
     private BankSystem Bank => Server.System<BankSystem>();
@@ -235,6 +248,48 @@ public sealed class BankTest : GameTest
 
         Assert.That(await GetBalance(), Is.EqualTo(1000));
         Assert.That((await Db.GetBankAccount(other))!.Value.Balance, Is.Zero);
+    }
+
+    [Test]
+    public async Task WarRaisesTransferFee()
+    {
+        var other = await CreateOtherAccount();
+        await SetBalance(1000);
+        await Server.WaitPost(() => Server.System<ServerGameTicker>().StartGameRule(WarRule));
+
+        await Server.WaitPost(() => Bank.TryTransfer(User, other, 100));
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(890));
+        Assert.That(Client.System<ClientBankSystem>().Account?.War, Is.False);
+
+        await Server.WaitPost(() =>
+        {
+            var declarator = SEntMan.SpawnAtPosition("NukeOpsDeclarationOfWar", Coordinates);
+            for (var i = 0; i < 2; i++)
+            {
+                SEntMan.EventBus.RaiseLocalEvent(declarator, new WarDeclaratorActivateMessage(string.Empty) { Actor = User });
+            }
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(Client.System<ClientBankSystem>().Account?.War, Is.True);
+
+        var atm = await SpawnAtm();
+        await Server.WaitPost(() =>
+        {
+            ResetCooldown();
+            Bank.TryTransfer(User, other, 100);
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(768));
+
+        await Server.WaitPost(() =>
+        {
+            ResetCooldown();
+            Bank.TryWithdraw(User, atm, 100);
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(663));
+        Assert.That((await Db.GetBankAccount(other))!.Value.Balance, Is.EqualTo(200));
     }
 
     [Test]

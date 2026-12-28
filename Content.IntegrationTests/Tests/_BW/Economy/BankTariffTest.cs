@@ -24,6 +24,7 @@ public sealed class BankTariffTest : GameTest
                     Assert.That(tariff.TaxFree, Is.InRange(0, BankLimits.MaxBalance));
                     Assert.That(tariff.TaxPercent, Is.InRange(0, 100));
                     Assert.That(tariff.TransferPercent, Is.InRange(0, 100));
+                    Assert.That(tariff.WarTransferPercent, Is.InRange(tariff.TransferPercent, 100));
                     Assert.That(tariff.WithdrawPercent, Is.InRange(0, 100));
                     Assert.That(tariff.Deductions, Is.Not.Empty);
 
@@ -38,7 +39,7 @@ public sealed class BankTariffTest : GameTest
     }
 
     [Test]
-    public async Task FeesAndTaxAreRoundedSafely()
+    public async Task FeesAndTaxAreRoundedSafely([Values] bool war)
     {
         await Server.WaitAssertion(() =>
         {
@@ -50,16 +51,16 @@ public sealed class BankTariffTest : GameTest
                 {
                     foreach (var balance in new[] { 0, 1, 2, 9, 10, 11, 21, 99, 105, 110, 999, 12345, BankLimits.MaxBalance })
                     {
-                        var amount = tariff.GetMaxAmount(operation, balance);
-                        Assert.That(amount + tariff.GetFee(operation, amount), Is.LessThanOrEqualTo(balance), $"{operation} {balance}");
-                        Assert.That(amount + 1 + tariff.GetFee(operation, amount + 1), Is.GreaterThan(balance), $"{operation} {balance}");
+                        var amount = tariff.GetMaxAmount(operation, balance, war);
+                        Assert.That(amount + tariff.GetFee(operation, amount, war), Is.LessThanOrEqualTo(balance), $"{operation} {balance}");
+                        Assert.That(amount + 1 + tariff.GetFee(operation, amount + 1, war), Is.GreaterThan(balance), $"{operation} {balance}");
                     }
                 }
 
-                Assert.That(tariff.GetFee(BankOperation.Deposit, 1000), Is.Zero);
-                Assert.That(tariff.GetFee(BankOperation.Transfer, 1), Is.EqualTo(1));
-                Assert.That(tariff.GetFee(BankOperation.Transfer, 1000), Is.EqualTo(100));
-                Assert.That(tariff.GetFee(BankOperation.Withdraw, 1000), Is.EqualTo(50));
+                Assert.That(tariff.GetFee(BankOperation.Deposit, 1000, war), Is.Zero);
+                Assert.That(tariff.GetFee(BankOperation.Transfer, 1, war), Is.EqualTo(1));
+                Assert.That(tariff.GetFee(BankOperation.Transfer, 1000, war), Is.EqualTo(war ? 220 : 100));
+                Assert.That(tariff.GetFee(BankOperation.Withdraw, 1000, war), Is.EqualTo(50));
 
                 Assert.That(tariff.GetTax(1000, 1100), Is.Zero);
                 Assert.That(tariff.GetTax(8750, 1100), Is.EqualTo(775));

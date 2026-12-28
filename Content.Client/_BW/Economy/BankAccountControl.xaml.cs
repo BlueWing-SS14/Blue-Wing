@@ -163,7 +163,10 @@ public sealed partial class BankAccountControl : BoxContainer
 
     private int GetAvailable()
     {
-        return _operation == BankOperation.Deposit ? _heldCash : _tariff.GetMaxAmount(_operation, _bank.Account?.Balance ?? 0);
+        if (_operation == BankOperation.Deposit)
+            return _heldCash;
+
+        return _bank.Account is { } account ? _tariff.GetMaxAmount(_operation, account.Balance, account.War) : 0;
     }
 
     private bool TryGetRequest(out BankRequest request, out string status)
@@ -205,11 +208,12 @@ public sealed partial class BankAccountControl : BoxContainer
         }
 
         var amount = (int) entered;
-
-        var fee = _tariff.GetFee(_operation, amount);
+        var war = _bank.Account?.War == true;
+        var fee = _tariff.GetFee(_operation, amount, war);
 
         status = fee > 0
-            ? Loc.GetString("bank-ui-status-fee", ("fee", _bank.FormatCredits(fee)), ("total", _bank.FormatCredits(amount + fee)))
+            ? Loc.GetString(war && _operation == BankOperation.Transfer ? "bank-ui-status-fee-war" : "bank-ui-status-fee",
+                ("fee", _bank.FormatCredits(fee)), ("total", _bank.FormatCredits(amount + fee)))
             : Loc.GetString("bank-ui-status-ready");
         request = new BankRequest(_operation, amount, target);
         return true;

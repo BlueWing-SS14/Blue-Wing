@@ -3,6 +3,7 @@
   taxFree: 1000
   taxPercent: 10
   transferPercent: 10
+  warTransferPercent: 22
   withdrawPercent: 5
   deductions:
   - name: bank-payslip-oxygen

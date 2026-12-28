@@ -57,6 +57,7 @@ public sealed partial class BankSystem : EntitySystem
         InitializeCash();
         InitializeTerminals();
         InitializeLobby();
+        InitializeWar();
 
         EntityManager.AfterEntityFlush += WaitForOperations;
     }
@@ -150,7 +151,7 @@ public sealed partial class BankSystem : EntitySystem
         }
 
         BankAccountInfo? info = account.Comp.AccountId is { } id
-            ? new BankAccountInfo(id, account.Comp.Balance, GetSalary(account))
+            ? new BankAccountInfo(id, account.Comp.Balance, GetSalary(account), IsWar())
             : null;
 
         RaiseNetworkEvent(new BankAccountInfoEvent(info), session);
