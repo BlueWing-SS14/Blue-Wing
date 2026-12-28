@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._BW.Economy;
+using Content.Server.Cloning;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Power.Components;
@@ -16,6 +17,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.Stacks;
+using Content.Shared.Storage.EntitySystems;
 using Robust.Server.Player;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -41,7 +43,7 @@ public sealed class BankTest : GameTest
         var atm = await SpawnAtm();
         await Server.WaitAssertion(() =>
         {
-            var cash = SpawnHeld("SpaceCash1000");
+            var cash = SpawnHeld("BWCrown1000");
 
             Assert.That(Bank.TryDeposit(User, atm, cash), Is.True);
             Assert.That(SEntMan.EntityExists(cash), Is.True, "The replay has to happen before the cash is deleted");
@@ -68,7 +70,7 @@ public sealed class BankTest : GameTest
         var atm = await SpawnAtm();
         await Server.WaitAssertion(() =>
         {
-            var cash = SpawnHeld("SpaceCash1000");
+            var cash = SpawnHeld("BWCrown1000");
             SEntMan.QueueDeleteEntity(cash);
 
             Assert.That(Bank.TryDeposit(User, atm, cash), Is.False);
@@ -84,10 +86,19 @@ public sealed class BankTest : GameTest
         var atm = await SpawnAtm();
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Bank.TryDeposit(User, atm, SpawnHeld("SpaceCashCounterfeit250")), Is.False);
-            Assert.That(Bank.TryDeposit(User, atm, SpawnHeld("SheetSteel")), Is.False);
+            foreach (var prototype in new[] { "SpaceCash100", "SpaceCash1000", "SpaceCashCounterfeit250", "SheetSteel" })
+            {
+                var item = SpawnHeld(prototype);
+                var stack = SEntMan.GetComponent<StackComponent>(item);
+                var count = stack.Count;
 
-            var cash = SpawnHeld("SpaceCash100");
+                Assert.That(Bank.TryDeposit(User, atm, item), Is.False, $"Deposited {prototype}");
+                Assert.That(Bank.TryDepositHeld(User, atm, 1), Is.False, $"Deposited held {prototype}");
+                RaiseInteractUsing(atm, item);
+                Assert.That(stack.Count, Is.EqualTo(count), $"Used up {prototype}");
+            }
+
+            var cash = SpawnHeld("BWCrown100");
             foreach (var invalid in new[] { int.MinValue, -1, 0, 101, int.MaxValue })
             {
                 Assert.That(Bank.TryDeposit(User, atm, cash, invalid), Is.False, $"Deposited {invalid}");
@@ -97,6 +108,41 @@ public sealed class BankTest : GameTest
         });
 
         Assert.That(await GetBalance(), Is.Zero);
+    }
+
+    [Test]
+    public async Task CashIsNotDuplicatedByCloning()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var cloning = Server.System<CloningSystem>();
+            var cash = SpawnHeld("BWCrown1000");
+            var bag = SEntMan.SpawnAtPosition("ClothingBackpack", Coordinates);
+            var stored = SEntMan.SpawnAtPosition("BWCrown100", Coordinates);
+            Assert.That(Server.System<SharedStorageSystem>().Insert(bag, stored, out _, playSound: false), Is.True);
+
+            var speso = cloning.CopyItem(SEntMan.SpawnAtPosition("SpaceCash100", Coordinates), Coordinates);
+            Assert.That(speso, Is.Not.Null);
+            Assert.That(SEntMan.GetComponent<StackComponent>(speso!.Value).Count, Is.EqualTo(100));
+
+            Assert.That(cloning.CopyItem(bag, Coordinates), Is.Not.Null);
+            cloning.CopyItem(cash, Coordinates);
+            Assert.That(CountCash(), Is.EqualTo(1100));
+        });
+        await Pair.RunTicksSync(5);
+
+        await Server.WaitAssertion(() => Assert.That(CountCash(), Is.EqualTo(1100)));
+    }
+
+    [Test]
+    [TestCase("BWCrown100", 100)]
+    [TestCase("SpaceCash100", 0)]
+    public async Task ClientSeesOnlyAcceptedCash(string prototype, int expected)
+    {
+        await Server.WaitPost(() => SpawnHeld(prototype));
+        await Pair.RunTicksSync(10);
+
+        await Client.WaitAssertion(() => Assert.That(Client.System<ClientBankSystem>().GetHeldCash(), Is.EqualTo(expected)));
     }
 
     [Test]
@@ -137,7 +183,7 @@ public sealed class BankTest : GameTest
         var atm = await SpawnAtm(powered: false);
         await Server.WaitAssertion(() =>
         {
-            var cash = SpawnHeld("SpaceCash100");
+            var cash = SpawnHeld("BWCrown100");
             RaiseRequest(atm, new BankRequest(BankOperation.Withdraw, 400));
             RaiseInteractUsing(atm, cash);
         });
@@ -160,7 +206,7 @@ public sealed class BankTest : GameTest
             Assert.That(bank, Is.Not.Null);
             loader.ActivateProgram((pda, SEntMan.GetComponent<CartridgeLoaderComponent>(pda)), bank!.Value);
 
-            RaiseInteractUsing(pda, SpawnHeld("SpaceCash1000"));
+            RaiseInteractUsing(pda, SpawnHeld("BWCrown1000"));
             ResetCooldown();
             RaiseCartridgeRequest(pda, new BankRequest(BankOperation.Withdraw, 100));
             ResetCooldown();
@@ -311,8 +357,21 @@ public sealed class BankTest : GameTest
     {
         return Server.System<SharedHandsSystem>()
             .EnumerateHeld(User)
-            .Where(uid => SEntMan.TryGetComponent(uid, out StackComponent stack) && stack.StackTypeId == BankSystem.CashStack)
+            .Where(uid => SEntMan.TryGetComponent(uid, out StackComponent stack) && stack.StackTypeId == BankCurrency.Stack)
             .Sum(uid => SEntMan.GetComponent<StackComponent>(uid).Count);
+    }
+
+    private int CountCash()
+    {
+        var total = 0;
+        var query = SEntMan.AllEntityQueryEnumerator<StackComponent>();
+        while (query.MoveNext(out _, out var stack))
+        {
+            if (stack.StackTypeId == BankCurrency.Stack)
+                total += stack.Count;
+        }
+
+        return total;
     }
 
     private async Task<int> GetAccountId()

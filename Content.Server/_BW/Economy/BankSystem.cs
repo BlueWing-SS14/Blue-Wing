@@ -54,6 +54,7 @@ public sealed partial class BankSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
 
+        InitializeCash();
         InitializeTerminals();
         InitializeLobby();
     }

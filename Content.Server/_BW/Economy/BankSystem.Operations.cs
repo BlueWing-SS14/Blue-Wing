@@ -2,20 +2,16 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Shared._BW.Economy;
-using Content.Shared.Cargo.Components;
 using Content.Shared.Database;
 using Content.Shared.Mind;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server._BW.Economy;
 
 public sealed partial class BankSystem
 {
-    public static readonly ProtoId<StackPrototype> CashStack = "Credit";
-
     public bool TryDeposit(EntityUid user, EntityUid terminal, EntityUid cash, int? amount = null)
     {
         if (!IsCash(cash, out var stack))
@@ -87,9 +83,8 @@ public sealed partial class BankSystem
 
         return !TerminatingOrDeleted(uid) &&
                !EntityManager.IsQueuedForDeletion(uid) &&
-               HasComp<CashComponent>(uid) &&
                TryComp(uid, out stack) &&
-               stack.StackTypeId == CashStack &&
+               stack.StackTypeId == BankCurrency.Stack &&
                !stack.Unlimited &&
                stack.Count > 0;
     }
@@ -253,7 +248,7 @@ public sealed partial class BankSystem
     {
         if (IsOnMap(user))
         {
-            var cash = _stack.SpawnAtPosition(amount, CashStack, Transform(user).Coordinates);
+            var cash = _stack.SpawnAtPosition(amount, BankCurrency.Stack, Transform(user).Coordinates);
             _hands.PickupOrDrop(user, cash);
             return true;
         }
@@ -261,7 +256,7 @@ public sealed partial class BankSystem
         if (!IsOnMap(terminal))
             return false;
 
-        _stack.SpawnNextToOrDrop(amount, CashStack, terminal);
+        _stack.SpawnNextToOrDrop(amount, BankCurrency.Stack, terminal);
         return true;
     }
 

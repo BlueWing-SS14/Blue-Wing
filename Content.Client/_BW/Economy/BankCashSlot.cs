@@ -95,12 +95,12 @@ public sealed partial class BankCashSlot : BaseButton
         var y = bottom - visible;
 
         pen.Rect(left, y, width, visible, DevicePalettes.Outline);
-        pen.Rect(left + 1, y + 1, width - 2, visible - 1, DevicePalettes.BandService);
-        Clipped(3, 1, DevicePalettes.Phosphor, 3, width - 6);
-        Clipped(4, 18, DevicePalettes.Phosphor, 3, 1);
-        Clipped(4, 18, DevicePalettes.Phosphor, width - 4, 1);
-        Clipped(22, 1, DevicePalettes.Phosphor, 3, width - 6);
-        Clipped(7, 11, DevicePalettes.PhosphorDim, 6, width - 12);
+        pen.Rect(left + 1, y + 1, width - 2, visible - 1, DevicePalettes.Selection);
+        Clipped(3, 1, DevicePalettes.Accent, 3, width - 6);
+        Clipped(4, 18, DevicePalettes.Accent, 3, 1);
+        Clipped(4, 18, DevicePalettes.Accent, width - 4, 1);
+        Clipped(22, 1, DevicePalettes.Accent, 3, width - 6);
+        Clipped(7, 11, DevicePalettes.AccentDim, 6, width - 12);
 
         if (visible > 20)
             pen.Text(_font, _shown.ToString(), left + width / 2, y + 12.5f, DevicePalettes.Paper);

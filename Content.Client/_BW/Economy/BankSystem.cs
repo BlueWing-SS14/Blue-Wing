@@ -1,6 +1,5 @@
 using System.Globalization;
 using Content.Shared._BW.Economy;
-using Content.Shared.Cargo.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Stacks;
 using Robust.Client.Player;
@@ -47,7 +46,7 @@ public sealed partial class BankSystem : EntitySystem
 
         foreach (var held in _hands.EnumerateHeld(user))
         {
-            if (HasComp<CashComponent>(held) && TryComp<StackComponent>(held, out var stack))
+            if (TryComp<StackComponent>(held, out var stack) && stack.StackTypeId == BankCurrency.Stack)
                 return stack.Count;
         }
 

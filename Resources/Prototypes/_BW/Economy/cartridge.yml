@@ -12,5 +12,5 @@
   - type: Cartridge
     programName: bank-program-name
     icon:
-      sprite: Objects/Economy/cash.rsi
-      state: cash_1000
+      sprite: _BW/Objects/Economy/crowns.rsi
+      state: crown_1000

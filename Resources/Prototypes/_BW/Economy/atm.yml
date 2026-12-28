@@ -2,7 +2,7 @@
   abstract: true
   id: BaseBankAtm
   name: ATM
-  description: Lets you deposit, withdraw and transfer the credits on your personal bank account.
+  description: Lets you deposit, withdraw and transfer the crowns on your personal bank account.
   components:
   - type: BankAtm
   - type: ActivatableUI
