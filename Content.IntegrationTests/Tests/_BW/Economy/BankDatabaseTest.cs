@@ -114,15 +114,50 @@ public sealed class BankDatabaseTest : GameTest
     }
 
     [Test]
+    public async Task TransferFeeIsPaidBySender()
+    {
+        var user = await CreateUser(2);
+        var first = (await GetAccount(user, 0)).Id;
+        var second = (await GetAccount(user, 1)).Id;
+        await Db.DepositToBankAccount(first, 100);
+        await Db.DepositToBankAccount(second, 100);
+
+        Assert.That((await Db.TransferBankBalance(first, second, 50, -1)).Status, Is.EqualTo(BankTransferStatus.InvalidRequest));
+        Assert.That((await Db.TransferBankBalance(first, second, 95, 10)).Status, Is.EqualTo(BankTransferStatus.InsufficientFunds));
+        Assert.That((await Db.TransferBankBalance(second, first, 95, 10)).Status, Is.EqualTo(BankTransferStatus.InsufficientFunds));
+        Assert.That(await Db.TransferBankBalance(first, second, 90, 10),
+            Is.EqualTo(new BankTransferResult(BankTransferStatus.Success, 0, 190)));
+        Assert.That(await Db.TransferBankBalance(second, first, 50, 5),
+            Is.EqualTo(new BankTransferResult(BankTransferStatus.Success, 135, 50)));
+    }
+
+    [Test]
+    public async Task TaxIsNeverHigherThanSalary()
+    {
+        var user = await CreateUser(1);
+        var id = (await GetAccount(user, 0)).Id;
+        var salaries = new Dictionary<int, int> { [id] = 450 };
+        await Db.DepositToBankAccount(id, 2000);
+
+        Assert.That(await Db.PayBankSalaries(1, salaries, (balance, _) => balance / 10),
+            Is.EqualTo(new Dictionary<int, BankSalaryResult> { [id] = new(2250, 200) }));
+        Assert.That(await Db.PayBankSalaries(1, salaries, (balance, _) => balance), Is.Empty);
+        Assert.That(await Db.PayBankSalaries(2, salaries, (balance, _) => balance),
+            Is.EqualTo(new Dictionary<int, BankSalaryResult> { [id] = new(2250, 450) }));
+        Assert.That(await Db.PayBankSalaries(3, salaries, (_, _) => -100),
+            Is.EqualTo(new Dictionary<int, BankSalaryResult> { [id] = new(2700) }));
+    }
+
+    [Test]
     public async Task SalaryIsPaidOncePerRound()
     {
         var user = await CreateUser(1);
         var id = (await GetAccount(user, 0)).Id;
         var salaries = new Dictionary<int, int> { [id] = 450 };
 
-        Assert.That(await Db.PayBankSalaries(1, salaries), Is.EqualTo(new Dictionary<int, int> { [id] = 450 }));
+        Assert.That(await Db.PayBankSalaries(1, salaries), Is.EqualTo(new Dictionary<int, BankSalaryResult> { [id] = new(450) }));
         Assert.That(await Db.PayBankSalaries(1, salaries), Is.Empty);
-        Assert.That(await Db.PayBankSalaries(2, salaries), Is.EqualTo(new Dictionary<int, int> { [id] = 900 }));
+        Assert.That(await Db.PayBankSalaries(2, salaries), Is.EqualTo(new Dictionary<int, BankSalaryResult> { [id] = new(900) }));
         Assert.That(await Db.PayBankSalaries(3, new Dictionary<int, int> { [id] = -100 }), Is.Empty);
         Assert.That((await GetAccount(user, 0)).Balance, Is.EqualTo(900));
     }

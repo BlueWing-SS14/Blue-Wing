@@ -50,6 +50,7 @@ bank-ui-confirm-deposit = Внести на счёт
 bank-ui-confirm-withdraw = Выдать наличные
 bank-ui-confirm-transfer = Отправить перевод
 bank-ui-status-ready = Подтвердите операцию
+bank-ui-status-fee = Комиссия { $fee }, итого { $total }
 bank-ui-status-amount = Введите сумму
 bank-ui-status-target = Введите номер счёта
 bank-ui-status-self = Указан ваш счёт
@@ -69,12 +70,22 @@ bank-insufficient-funds = Недостаточно средств.
 bank-no-cash = У вас в руках нет крон.
 bank-not-enough-cash = У вас в руках нет столько крон.
 bank-deposit-success = Внесено { $amount } кр.
-bank-withdraw-success = Снято { $amount } кр.
+bank-withdraw-success = Снято { $amount } кр. Комиссия: { $fee } кр.
 bank-transfer-self = Нельзя перевести кроны на свой же счёт.
+bank-transfer-own = Переводы между счетами одного владельца запрещены.
 bank-transfer-unavailable = Счёт получателя не может принять перевод.
-bank-transfer-success = Переведено { $amount } кр. на счёт { $account }.
+bank-transfer-success = Переведено { $amount } кр. на счёт { $account }. Комиссия: { $fee } кр.
 bank-transfer-received = Получено { $amount } кр. со счёта { $account }.
-bank-salary-received = { $share ->
-    [100] Начислена зарплата за смену: { $amount } кр. Баланс: { $balance } кр.
-   *[other] Начислена зарплата за { $share }% смены: { $amount } кр. Баланс: { $balance } кр.
+
+bank-payslip-wrap = [font="Monospace" size=12]{ $message }[/font]
+bank-payslip-title = РАСЧЁТНЫЙ ЛИСТОК
+bank-payslip-earned = { $share ->
+    [100] Начислено за смену
+   *[other] Начислено за { $share }% смены
 }
+bank-payslip-oxygen = Кислород
+bank-payslip-bed = Койко-место
+bank-payslip-uniform = Износ униформы
+bank-payslip-loyalty = Взнос лояльности
+bank-payslip-total = К выплате
+bank-payslip-balance = Баланс

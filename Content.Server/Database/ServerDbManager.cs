@@ -196,9 +196,9 @@ namespace Content.Server.Database
 
         Task<int?> WithdrawFromBankAccount(int accountId, int amount);
 
-        Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount);
+        Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount, int fee = 0);
 
-        Task<Dictionary<int, int>> PayBankSalaries(int roundId, IReadOnlyDictionary<int, int> salaries);
+        Task<Dictionary<int, BankSalaryResult>> PayBankSalaries(int roundId, IReadOnlyDictionary<int, int> salaries, Func<int, int, int>? getTax = null);
         // BW end
 
         /// <summary>

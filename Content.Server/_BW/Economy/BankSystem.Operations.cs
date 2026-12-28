@@ -135,10 +135,11 @@ public sealed partial class BankSystem
         int amount)
     {
         int? balance = null;
+        var fee = Tariff.GetFee(BankOperation.Withdraw, amount);
 
         try
         {
-            balance = await _db.WithdrawFromBankAccount(accountId, amount);
+            balance = await _db.WithdrawFromBankAccount(accountId, amount + fee);
         }
         catch
         {
@@ -159,16 +160,16 @@ public sealed partial class BankSystem
 
         if (!TrySpawnCash(user, terminal, amount))
         {
-            if (await _db.DepositToBankAccount(accountId, amount) == null)
-                Log.Error($"Could not return {amount} to bank account {accountId} after a failed withdrawal.");
+            if (await _db.DepositToBankAccount(accountId, amount + fee) == null)
+                Log.Error($"Could not return {amount + fee} to bank account {accountId} after a failed withdrawal.");
 
             return;
         }
 
         _adminLog.Add(LogType.Economy,
             LogImpact.Low,
-            $"{ToPrettyString(user):player} withdrew {amount} in cash from bank account {accountId}, balance: {total}");
-        Notify(user, Loc.GetString("bank-withdraw-success", ("amount", amount)));
+            $"{ToPrettyString(user):player} withdrew {amount} in cash from bank account {accountId}, fee: {fee}, balance: {total}");
+        Notify(user, Loc.GetString("bank-withdraw-success", ("amount", amount), ("fee", fee)));
 
         if (TryComp<BankAtmComponent>(terminal, out var atm))
             _audio.PlayPvs(atm.WithdrawSound, terminal);
@@ -183,10 +184,13 @@ public sealed partial class BankSystem
     {
         int? balance = null;
         BankTransferResult result;
+        var fee = Tariff.GetFee(BankOperation.Transfer, amount);
 
         try
         {
-            result = await _db.TransferBankBalance(accountId, targetAccount, amount);
+            result = await _db.GetBankAccountOwner(targetAccount) == account.Comp.UserId
+                ? new BankTransferResult(BankTransferStatus.SameOwner)
+                : await _db.TransferBankBalance(accountId, targetAccount, amount, fee);
 
             if (result.Status == BankTransferStatus.Success)
                 balance = result.SourceBalance;
@@ -207,6 +211,7 @@ public sealed partial class BankSystem
             {
                 BankTransferStatus.InsufficientFunds => "bank-insufficient-funds",
                 BankTransferStatus.TargetUnavailable => "bank-transfer-unavailable",
+                BankTransferStatus.SameOwner => "bank-transfer-own",
                 _ => "bank-invalid-amount",
             };
 
@@ -217,8 +222,8 @@ public sealed partial class BankSystem
 
         _adminLog.Add(LogType.Economy,
             LogImpact.Medium,
-            $"{ToPrettyString(user):player} transferred {amount} from bank account {accountId} to {targetAccount}, balance: {result.SourceBalance}");
-        Notify(user, Loc.GetString("bank-transfer-success", ("amount", amount), ("account", FormatAccount(targetAccount))));
+            $"{ToPrettyString(user):player} transferred {amount} from bank account {accountId} to {targetAccount}, fee: {fee}, balance: {result.SourceBalance}");
+        Notify(user, Loc.GetString("bank-transfer-success", ("amount", amount), ("account", FormatAccount(targetAccount)), ("fee", fee)));
 
         ReceiveTransfer(targetAccount, result.TargetBalance, accountId, amount);
         await RefreshLobbyBalance(targetAccount);

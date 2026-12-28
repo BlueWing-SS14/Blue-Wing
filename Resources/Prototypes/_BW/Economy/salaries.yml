@@ -12,7 +12,7 @@
 
 - type: salaryRank
   id: Head
-  bonus: 400
+  bonus: 500
 
 - type: salaryRank
   id: Captain
@@ -121,6 +121,5 @@
   defaultRank: Employee
   ranks:
     Lawyer: Specialist
-    Passenger: Trainee
     Visitor: Trainee
     DClass: Trainee

@@ -87,30 +87,23 @@ public sealed partial class BankSystem
                 Log.Error($"Could not pay a salary to {payment.UserId}, the bank account is not loaded.");
         }
 
-        var balances = await _db.PayBankSalaries(roundId, salaries);
+        var results = await _db.PayBankSalaries(roundId, salaries, Tariff.GetTax);
 
         foreach (var payment in payments)
         {
             var account = payment.Account;
-            if (account.Comp.AccountId is not { } id || !balances.Remove(id, out var balance))
+            if (account.Comp.AccountId is not { } id || !results.Remove(id, out var result))
                 continue;
 
-            var amount = salaries[id];
-            account.Comp.Balance = balance;
+            account.Comp.Balance = result.Balance;
             SendAccountInfo(account);
 
             _adminLog.Add(LogType.Economy,
                 LogImpact.Low,
-                $"Paid a salary of {amount} to bank account {id} of {payment.UserId}, balance: {balance}");
+                $"Paid a salary of {payment.Amount} to bank account {id} of {payment.UserId}, tax: {result.Tax}, balance: {result.Balance}");
 
             if (_player.TryGetSessionById(payment.UserId, out var session))
-            {
-                _chat.DispatchServerMessage(session,
-                    Loc.GetString("bank-salary-received",
-                        ("amount", amount),
-                        ("balance", balance),
-                        ("share", (int) Math.Round(payment.Share * 100))));
-            }
+                SendPayslip(session, payment, result);
         }
     }
 

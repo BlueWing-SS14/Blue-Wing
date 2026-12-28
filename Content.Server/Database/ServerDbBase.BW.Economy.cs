@@ -8,6 +8,8 @@ namespace Content.Server.Database;
 
 public abstract partial class ServerDbBase
 {
+    private const int SalaryAttempts = 5;
+
     public async Task<BankAccountRecord?> GetOrCreateBankAccount(NetUserId userId, int slot)
     {
         await using var db = await GetDb();
@@ -100,9 +102,9 @@ public abstract partial class ServerDbBase
         return balance;
     }
 
-    public async Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount)
+    public async Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount, int fee)
     {
-        if (!BankLimits.IsValidAmount(amount) || sourceId == targetId)
+        if (!BankLimits.IsValidAmount(amount) || fee < 0 || !BankLimits.IsValidAmount(amount + fee) || sourceId == targetId)
             return new BankTransferResult(BankTransferStatus.InvalidRequest);
 
         await using var db = await GetDb();
@@ -112,13 +114,13 @@ public abstract partial class ServerDbBase
         bool credited;
         if (sourceId < targetId)
         {
-            debited = await DebitBankAccount(db.DbContext, sourceId, amount);
+            debited = await DebitBankAccount(db.DbContext, sourceId, amount + fee);
             credited = debited && await CreditBankAccount(db.DbContext, targetId, amount);
         }
         else
         {
             credited = await CreditBankAccount(db.DbContext, targetId, amount);
-            debited = credited && await DebitBankAccount(db.DbContext, sourceId, amount);
+            debited = credited && await DebitBankAccount(db.DbContext, sourceId, amount + fee);
         }
 
         if (!debited || !credited)
@@ -126,7 +128,7 @@ public abstract partial class ServerDbBase
             await tx.RollbackAsync();
 
             var source = await FindBankAccount(db.DbContext, sourceId);
-            var status = source is { } record && record.Balance >= amount
+            var status = source is { } record && record.Balance >= amount + fee
                 ? BankTransferStatus.TargetUnavailable
                 : BankTransferStatus.InsufficientFunds;
 
@@ -140,9 +142,12 @@ public abstract partial class ServerDbBase
         return new BankTransferResult(BankTransferStatus.Success, sourceBalance, targetBalance);
     }
 
-    public async Task<Dictionary<int, int>> PayBankSalaries(int roundId, IReadOnlyDictionary<int, int> salaries)
+    public async Task<Dictionary<int, BankSalaryResult>> PayBankSalaries(
+        int roundId,
+        IReadOnlyDictionary<int, int> salaries,
+        Func<int, int, int>? getTax)
     {
-        var balances = new Dictionary<int, int>();
+        var results = new Dictionary<int, BankSalaryResult>();
 
         await using var db = await GetDb();
         await using var tx = await db.DbContext.Database.BeginTransactionAsync();
@@ -152,20 +157,35 @@ public abstract partial class ServerDbBase
             if (!BankLimits.IsValidAmount(salary))
                 continue;
 
-            var updated = await db.DbContext.BankAccount
-                .Where(a => a.Id == accountId &&
-                            (a.LastSalaryRound == null || a.LastSalaryRound != roundId) &&
-                            a.Balance <= BankLimits.MaxBalance - salary)
-                .ExecuteUpdateAsync(setters => setters
-                    .SetProperty(a => a.Balance, a => a.Balance + salary)
-                    .SetProperty(a => a.LastSalaryRound, roundId));
+            for (var attempt = 0; attempt < SalaryAttempts; attempt++)
+            {
+                var unpaid = db.DbContext.BankAccount
+                    .Where(a => a.Id == accountId && (a.LastSalaryRound == null || a.LastSalaryRound != roundId));
 
-            if (updated == 1)
-                balances[accountId] = await GetBankBalance(db.DbContext, accountId);
+                if (await unpaid.Select(a => (int?) a.Balance).SingleOrDefaultAsync() is not { } current)
+                    break;
+
+                var tax = Math.Clamp(getTax?.Invoke(current, salary) ?? 0, 0, salary);
+                var balance = current + salary - tax;
+                if (balance > BankLimits.MaxBalance)
+                    break;
+
+                var updated = await unpaid
+                    .Where(a => a.Balance == current)
+                    .ExecuteUpdateAsync(setters => setters
+                        .SetProperty(a => a.Balance, balance)
+                        .SetProperty(a => a.LastSalaryRound, roundId));
+
+                if (updated != 1)
+                    continue;
+
+                results[accountId] = new BankSalaryResult(balance, tax);
+                break;
+            }
         }
 
         await tx.CommitAsync();
-        return balances;
+        return results;
     }
 
     private static async Task<bool> CreditBankAccount(ServerDbContext db, int accountId, int amount)

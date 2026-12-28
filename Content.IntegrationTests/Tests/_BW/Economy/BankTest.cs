@@ -159,7 +159,7 @@ public sealed class BankTest : GameTest
             }
         });
         await Pair.RunTicksSync(5);
-        Assert.That(await GetBalance(), Is.EqualTo(600), "The cooldown did not stop repeated requests");
+        Assert.That(await GetBalance(), Is.EqualTo(580), "The cooldown did not stop repeated requests");
         Assert.That(GetCashInHands(), Is.EqualTo(400));
 
         await Server.WaitAssertion(() =>
@@ -171,7 +171,7 @@ public sealed class BankTest : GameTest
             }
         });
         await Pair.RunTicksSync(5);
-        Assert.That(await GetBalance(), Is.EqualTo(200));
+        Assert.That(await GetBalance(), Is.EqualTo(160));
         Assert.That(GetCashInHands(), Is.EqualTo(800));
     }
 
@@ -214,9 +214,46 @@ public sealed class BankTest : GameTest
         });
         await Pair.RunTicksSync(5);
 
-        Assert.That(await GetBalance(), Is.EqualTo(700));
+        Assert.That(await GetBalance(), Is.EqualTo(670));
         Assert.That((await Db.GetBankAccount(target))!.Value.Balance, Is.EqualTo(300));
         Assert.That(GetCashInHands(), Is.Zero);
+    }
+
+    [Test]
+    public async Task TransferToOwnCharacterIsRejected()
+    {
+        var user = Server.ResolveDependency<IPlayerManager>().Sessions.Single().UserId;
+        var account = await GetAccountId();
+        var slot = (await Db.GetCharacterBankBalances(user)).Keys.Single() + 1;
+        await Db.SaveCharacterSlotAsync(user, new HumanoidCharacterProfile(), slot);
+        var other = (await Db.GetOrCreateBankAccount(user, slot))!.Value.Id;
+        Assert.That(other, Is.Not.EqualTo(account));
+        await SetBalance(1000);
+
+        await Server.WaitPost(() => Bank.TryTransfer(User, other, 300));
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(1000));
+        Assert.That((await Db.GetBankAccount(other))!.Value.Balance, Is.Zero);
+    }
+
+    [Test]
+    public async Task SalaryIsTaxed()
+    {
+        await SetBalance(2000);
+        var salary = 0;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<SharedMindSystem>().TryGetMind(User, out var mind, out _), Is.True);
+            salary = Bank.GetSalary(mind);
+            Assert.That(salary, Is.GreaterThan(100));
+
+            SetJoinedAt(TimeSpan.Zero);
+            Server.System<ServerGameTicker>().EndRound();
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(2000 + salary - 100));
     }
 
     [Test]

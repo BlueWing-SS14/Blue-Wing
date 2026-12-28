@@ -9,9 +9,12 @@ public enum BankTransferStatus : byte
     InvalidRequest,
     InsufficientFunds,
     TargetUnavailable,
+    SameOwner,
 }
 
 public readonly record struct BankAccountRecord(int Id, int Balance);
+
+public readonly record struct BankSalaryResult(int Balance, int Tax = 0);
 
 public readonly record struct BankTransferResult(BankTransferStatus Status, int SourceBalance = 0, int TargetBalance = 0);
 
@@ -53,15 +56,18 @@ public sealed partial class ServerDbManager
         return RunDbCommand(() => _db.WithdrawFromBankAccount(accountId, amount));
     }
 
-    public Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount)
+    public Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount, int fee = 0)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.TransferBankBalance(sourceId, targetId, amount));
+        return RunDbCommand(() => _db.TransferBankBalance(sourceId, targetId, amount, fee));
     }
 
-    public Task<Dictionary<int, int>> PayBankSalaries(int roundId, IReadOnlyDictionary<int, int> salaries)
+    public Task<Dictionary<int, BankSalaryResult>> PayBankSalaries(
+        int roundId,
+        IReadOnlyDictionary<int, int> salaries,
+        Func<int, int, int>? getTax = null)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.PayBankSalaries(roundId, salaries));
+        return RunDbCommand(() => _db.PayBankSalaries(roundId, salaries, getTax));
     }
 }

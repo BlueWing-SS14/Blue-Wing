@@ -59,9 +59,14 @@ public sealed class SalaryPrototypeTest : GameTest
                 Assert.That(system.GetSalary("SecurityCadet"), Is.EqualTo(400));
                 Assert.That(system.GetSalary("SecurityOfficer"), Is.EqualTo(500));
                 Assert.That(system.GetSalary("Warden"), Is.EqualTo(600));
-                Assert.That(system.GetSalary("HeadOfSecurity"), Is.EqualTo(800));
+                Assert.That(system.GetSalary("HeadOfSecurity"), Is.EqualTo(900));
+                Assert.That(system.GetSalary("ChiefEngineer"), Is.EqualTo(850));
+                Assert.That(system.GetSalary("ChiefMedicalOfficer"), Is.EqualTo(850));
+                Assert.That(system.GetSalary("ResearchDirector"), Is.EqualTo(850));
+                Assert.That(system.GetSalary("Quartermaster"), Is.EqualTo(800));
+                Assert.That(system.GetSalary("HeadOfPersonnel"), Is.EqualTo(750));
                 Assert.That(system.GetSalary("Captain"), Is.EqualTo(1100));
-                Assert.That(system.GetSalary("Passenger"), Is.EqualTo(150));
+                Assert.That(system.GetSalary("Passenger"), Is.EqualTo(250));
             });
         });
     }

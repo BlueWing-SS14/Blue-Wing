@@ -1,4 +1,3 @@
-using System.Globalization;
 using Content.Shared._BW.Economy;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Stacks;
@@ -10,8 +9,6 @@ public sealed partial class BankSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-
-    private static readonly NumberFormatInfo CreditsFormat = new() { NumberGroupSeparator = " " };
 
     public BankAccountInfo? Account { get; private set; }
 
@@ -55,7 +52,7 @@ public sealed partial class BankSystem : EntitySystem
 
     public string FormatCredits(int amount)
     {
-        return Loc.GetString("bank-ui-credits", ("amount", amount.ToString("#,0", CreditsFormat)));
+        return BankCurrency.Format(amount);
     }
 
     private void OnAccountInfo(BankAccountInfoEvent ev)
