@@ -53,7 +53,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
     {
         _machine = machine;
         Showcase.SetMachine(_entMan, machine);
-        WidenForPrices();
+        EnlargeForPrices();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

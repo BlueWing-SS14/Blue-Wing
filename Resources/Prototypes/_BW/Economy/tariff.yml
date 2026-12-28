@@ -5,6 +5,7 @@
   transferPercent: 10
   warTransferPercent: 22
   withdrawPercent: 5
+  warSoldOutPercent: 40
   deductions:
   - name: bank-payslip-oxygen
     weight: 20

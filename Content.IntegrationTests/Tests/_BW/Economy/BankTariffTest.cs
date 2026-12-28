@@ -26,6 +26,7 @@ public sealed class BankTariffTest : GameTest
                     Assert.That(tariff.TransferPercent, Is.InRange(0, 100));
                     Assert.That(tariff.WarTransferPercent, Is.InRange(tariff.TransferPercent, 100));
                     Assert.That(tariff.WithdrawPercent, Is.InRange(0, 100));
+                    Assert.That(tariff.WarSoldOutPercent, Is.InRange(0, 100));
                     Assert.That(tariff.Deductions, Is.Not.Empty);
 
                     foreach (var deduction in tariff.Deductions)

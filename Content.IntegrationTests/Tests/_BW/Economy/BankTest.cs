@@ -33,7 +33,7 @@ public sealed class BankTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { Connected = true, DummyTicker = false, Dirty = true };
 
-    private const string WarRule = "BankTestWarRule";
+    public const string WarRule = "BankTestWarRule";
 
     [TestPrototypes]
     private const string TestPrototypes = $@"

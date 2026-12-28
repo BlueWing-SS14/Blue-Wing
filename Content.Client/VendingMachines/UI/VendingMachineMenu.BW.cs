@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Client._BW.Economy;
 using Content.Shared._BW.Economy;
 
@@ -5,17 +6,17 @@ namespace Content.Client.VendingMachines.UI;
 
 public sealed partial class VendingMachineMenu
 {
-    private const float PaidWidth = 760;
+    private static readonly Vector2 PaidSize = new(760, 570);
 
     private BankAccountInfo? _account;
     private bool _paid;
 
     private BankSystem Bank => _entMan.System<BankSystem>();
 
-    private void WidenForPrices()
+    private void EnlargeForPrices()
     {
         if (IsPaid())
-            SetWidth = PaidWidth;
+            SetSize = PaidSize;
     }
 
     private bool IsPaid()

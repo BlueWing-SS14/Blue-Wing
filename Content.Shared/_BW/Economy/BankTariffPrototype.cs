@@ -26,6 +26,9 @@ public sealed partial class BankTariffPrototype : IPrototype
     public int WithdrawPercent;
 
     [DataField(required: true)]
+    public int WarSoldOutPercent;
+
+    [DataField(required: true)]
     public List<BankDeduction> Deductions = new();
 
     public int GetTax(int balance, int salary)
