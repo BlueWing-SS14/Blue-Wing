@@ -290,7 +290,10 @@ public sealed partial class DeviceDrum : Control
         base.Draw(handle);
 
         var scale = UIScale;
-        _well.Draw(handle, UIBox2.FromDimensions(0, WindowTop * scale, PixelWidth, PixelHeight - WindowTop * 2 * scale), scale);
+        // A window taller than the screen can leave less room than the keys take.
+        var glass = PixelHeight - WindowTop * 2 * scale;
+        if (glass > 0)
+            _well.Draw(handle, UIBox2.FromDimensions(0, WindowTop * scale, PixelWidth, glass), scale);
 
         if (!_editable)
             return;
