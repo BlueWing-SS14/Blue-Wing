@@ -57,12 +57,20 @@ public sealed partial class BankSystem : EntitySystem
         InitializeCash();
         InitializeTerminals();
         InitializeLobby();
+
+        EntityManager.AfterEntityFlush += WaitForOperations;
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
 
+        EntityManager.AfterEntityFlush -= WaitForOperations;
+        WaitForOperations();
+    }
+
+    private void WaitForOperations()
+    {
         if (_pending.Count == 0)
             return;
 

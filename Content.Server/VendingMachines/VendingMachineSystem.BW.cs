@@ -1,5 +1,6 @@
 using Content.Server._BW.Economy;
 using Content.Shared._BW.Economy;
+using Content.Shared.Destructible;
 using Content.Shared.VendingMachines;
 using Content.Shared.VendingMachines.Components;
 
@@ -17,6 +18,12 @@ public sealed partial class VendingMachineSystem
     {
         if (args.UiKey is VendingMachineUiKey.Key && _vendingPrices.IsPaid(entity.AsNullable()))
             _bank.ShowAccount(args.Actor);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnVendingDestroyed(Entity<VendingMachineEjectComponent> entity, ref DestructionEventArgs args)
+    {
+        EjectItem((entity, null, entity));
     }
 
     protected override void StartPurchase(
@@ -48,7 +55,15 @@ public sealed partial class VendingMachineSystem
         if (TerminatingOrDeleted(machine) || !CanVend(machine, type, item))
             return false;
 
-        TryEjectVendorItem(machine, type, item, ShouldThrowVendItem((machine, machine)), null, machine, machine);
+        try
+        {
+            TryEjectVendorItem(machine, type, item, ShouldThrowVendItem((machine, machine)), null, machine, machine);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to vend {item} from {ToPrettyString(machine)}: {e}");
+        }
+
         return machine.Comp2.Ejecting;
     }
 

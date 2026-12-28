@@ -37,13 +37,15 @@ public sealed partial class BankSystem
         Action<bool> finished)
     {
         int? balance = null;
+        var charged = false;
         var delivered = false;
 
         try
         {
             balance = await _db.WithdrawFromBankAccount(accountId, price);
+            charged = balance != null;
 
-            if (balance != null)
+            if (charged)
             {
                 delivered = deliver();
 
@@ -62,7 +64,7 @@ public sealed partial class BankSystem
             finished(delivered);
         }
 
-        if (balance is not { } total)
+        if (!charged)
         {
             Notify(user, Loc.GetString("bank-insufficient-funds"), PopupType.SmallCaution);
             Track(RefreshAccount(account));
@@ -72,21 +74,29 @@ public sealed partial class BankSystem
         if (!delivered)
         {
             Notify(user, Loc.GetString("bank-operation-failed"), PopupType.SmallCaution);
+            Track(RefreshAccount(account));
             return;
         }
 
         _adminLog.Add(LogType.Economy,
             LogImpact.Low,
-            $"{ToPrettyString(user):player} bought {item} for {price} from {ToPrettyString(seller)} with bank account {accountId}, balance: {total}");
+            $"{ToPrettyString(user):player} bought {item} for {price} from {ToPrettyString(seller)} with bank account {accountId}, balance: {balance}");
     }
 
     private async Task<int?> RefundPurchase(int accountId, int price)
     {
-        var balance = await _db.DepositToBankAccount(accountId, price);
+        try
+        {
+            if (await _db.DepositToBankAccount(accountId, price) is { } balance)
+                return balance;
 
-        if (balance == null)
             Log.Error($"Could not return {price} to bank account {accountId} after a failed purchase.");
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Could not return {price} to bank account {accountId} after a failed purchase: {e}");
+        }
 
-        return balance;
+        return null;
     }
 }

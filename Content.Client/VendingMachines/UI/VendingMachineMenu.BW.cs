@@ -8,13 +8,19 @@ public sealed partial class VendingMachineMenu
     private const float PaidWidth = 760;
 
     private BankAccountInfo? _account;
+    private bool _paid;
 
     private BankSystem Bank => _entMan.System<BankSystem>();
 
     private void WidenForPrices()
     {
-        if (_entMan.System<VendingPriceSystem>().IsPaid(_machine))
+        if (IsPaid())
             SetWidth = PaidWidth;
+    }
+
+    private bool IsPaid()
+    {
+        return _entMan.System<VendingPriceSystem>().IsPaid(_machine);
     }
 
     private int GetPrice(VendorItemKey key)
@@ -30,26 +36,19 @@ public sealed partial class VendingMachineMenu
 
     private string? GetPriceText(VendorItemKey key)
     {
-        return _entMan.System<VendingPriceSystem>().IsPaid(_machine)
-            ? Bank.FormatCredits(GetPrice(key))
-            : null;
+        return _paid ? Bank.FormatCredits(GetPrice(key)) : null;
     }
 
-    private bool TryUpdateAccount()
+    private bool IsPaymentOutdated()
     {
-        if (_account == Bank.Account)
-            return false;
-
-        _account = Bank.Account;
-        return true;
+        return _account != Bank.Account || _paid != IsPaid();
     }
 
     private void UpdateBalance()
     {
-        TryUpdateAccount();
-        Showcase.SetBalance(_entMan.System<VendingPriceSystem>().IsPaid(_machine)
-            ? Bank.FormatCredits(_account?.Balance ?? 0)
-            : null);
+        _account = Bank.Account;
+        _paid = IsPaid();
+        Showcase.SetBalance(_paid ? Bank.FormatCredits(_account?.Balance ?? 0) : null);
     }
 
     private void UpdatePrices()

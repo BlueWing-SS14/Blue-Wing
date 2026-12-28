@@ -60,7 +60,7 @@ public sealed partial class VendingMachineMenu : TerminalWindow // BW
     {
         base.FrameUpdate(args);
 
-        if (TryUpdateAccount())
+        if (IsPaymentOutdated())
             UpdatePrices();
 
         // The machine tells the window about its stock, but not about refusals.

@@ -3,11 +3,13 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._BW.Economy;
 using Content.Server.Database;
 using Content.Server.Power.Components;
+using Content.Server.VendingMachines;
 using Content.Server.VendingMachines.Components;
 using Content.Shared._BW.Economy;
 using Content.Shared.Access.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Destructible;
 using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.VendingMachines;
@@ -25,6 +27,7 @@ public sealed class VendingPaymentTest : GameTest
     private const string Item = "VendingPaymentItem";
     private const string OtherItem = "VendingPaymentOtherItem";
     private const string PaidMachine = "VendingPaymentPaidMachine";
+    private const string SlowMachine = "VendingPaymentSlowMachine";
     private const string FreeMachine = "VendingPaymentFreeMachine";
     private const int Price = 30;
 
@@ -65,6 +68,13 @@ public sealed class VendingPaymentTest : GameTest
     ejectDelay: 0
   - type: Sprite
     sprite: error.rsi
+
+- type: entity
+  parent: {PaidMachine}
+  id: {SlowMachine}
+  components:
+  - type: VendingMachineEject
+    ejectDelay: 1
 
 - type: entity
   parent: BaseVendingMachine
@@ -230,6 +240,61 @@ public sealed class VendingPaymentTest : GameTest
 
         Assert.That(CountItems(Item) + CountItems(OtherItem), Is.EqualTo(1));
         Assert.That(await GetBalance(), Is.EqualTo(1000));
+    }
+
+    [Test]
+    public async Task HitDoesNotReplacePaidItem()
+    {
+        await SetBalance(1000);
+        var machine = await SpawnMachine(SlowMachine);
+
+        await Server.WaitPost(() => RaiseEject(machine, Item));
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(1000 - Price));
+        Assert.That(CountItems(Item), Is.Zero);
+
+        await Server.WaitPost(() =>
+        {
+            SEntMan.GetComponent<VendingMachineComponent>(machine).Inventory[Item].Amount = 0;
+            Server.System<VendingMachineSystem>().EjectRandom(machine, true, true);
+        });
+        Assert.That(CountItems(OtherItem), Is.EqualTo(1));
+
+        await Pair.RunSeconds(2);
+        Assert.That(CountItems(Item), Is.EqualTo(1));
+        Assert.That(CountItems(OtherItem), Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task DestroyedMachineDropsPaidItem()
+    {
+        await SetBalance(1000);
+        var machine = await SpawnMachine(SlowMachine);
+
+        await Server.WaitPost(() => RaiseEject(machine, Item));
+        await Pair.RunTicksSync(5);
+        Assert.That(CountItems(Item), Is.Zero);
+
+        await Server.WaitPost(() => Server.System<SharedDestructibleSystem>().DestroyEntity(machine));
+        await Pair.RunSeconds(2);
+
+        Assert.That(SEntMan.Deleted(machine), Is.True);
+        Assert.That(CountItems(Item), Is.EqualTo(1));
+    }
+
+    [Test]
+    [TestCase(FreeMachine, false)]
+    [TestCase(PaidMachine, true)]
+    public async Task PaidMachineCanBeEmagged(string prototype, bool handled)
+    {
+        var machine = await SpawnMachine(prototype);
+
+        await Server.WaitAssertion(() =>
+        {
+            var ev = new GotEmaggedEvent(User, EmagType.Interaction);
+            SEntMan.EventBus.RaiseLocalEvent(machine, ref ev);
+            Assert.That(ev.Handled, Is.EqualTo(handled));
+        });
     }
 
     [Test]
