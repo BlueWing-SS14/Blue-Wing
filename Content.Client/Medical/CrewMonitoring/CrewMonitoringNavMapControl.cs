@@ -40,6 +40,11 @@ public sealed partial class CrewMonitoringNavMapControl : NavMapControl
             Visible = false,
         };
 
+        // BW start: the map lays its children out by anchors, the alignment alone left this over the toolbar
+        SetAnchorPreset(_trackedEntityPanel, LayoutPreset.BottomLeft);
+        SetGrowVertical(_trackedEntityPanel, GrowDirection.Begin);
+        // BW end
+
         _trackedEntityPanel.AddChild(_trackedEntityLabel);
         this.AddChild(_trackedEntityPanel);
     }
