@@ -101,6 +101,7 @@ public sealed partial class BankSystem : EntitySystem
         account.CharacterSlot = preferences.SelectedCharacterIndex;
         account.AccountId = null;
         account.Balance = 0;
+        account.JoinedAt = _ticker.RoundDuration();
 
         Track(RefreshAccount((mindId, account)));
     }

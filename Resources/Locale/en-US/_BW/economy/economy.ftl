@@ -45,4 +45,7 @@ bank-transfer-self = You cannot transfer crowns to your own account.
 bank-transfer-unavailable = The recipient's account cannot accept this transfer.
 bank-transfer-success = Sent { $amount } cr. to account { $account }.
 bank-transfer-received = Received { $amount } cr. from account { $account }.
-bank-salary-received = Your shift salary of { $amount } cr. has been paid. Balance: { $balance } cr.
+bank-salary-received = { $share ->
+    [100] Your shift salary of { $amount } cr. has been paid. Balance: { $balance } cr.
+   *[other] Your salary of { $amount } cr. for { $share }% of the shift has been paid. Balance: { $balance } cr.
+}

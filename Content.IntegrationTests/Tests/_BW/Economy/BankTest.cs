@@ -248,6 +248,7 @@ public sealed class BankTest : GameTest
             Assert.That(Server.System<SharedMindSystem>().TryGetMind(User, out var mind, out _), Is.True);
             salary = Bank.GetSalary(mind);
             Assert.That(salary, Is.GreaterThan(0));
+            SetJoinedAt(TimeSpan.Zero);
 
             Server.System<MobStateSystem>().ChangeMobState(User, state);
         });
@@ -290,6 +291,7 @@ public sealed class BankTest : GameTest
 
             salary = Bank.GetSalary(mindId);
             Assert.That(salary, Is.EqualTo(Server.System<SalarySystem>().GetSalary(job)));
+            SetJoinedAt(TimeSpan.Zero);
 
             if (dead)
                 Server.System<MobStateSystem>().ChangeMobState(body, MobState.Dead);
@@ -299,6 +301,40 @@ public sealed class BankTest : GameTest
         await Pair.RunTicksSync(5);
 
         Assert.That((await Db.GetBankAccount(account))!.Value.Balance, Is.EqualTo(paid ? salary : 0));
+    }
+
+    [Test]
+    public async Task SalaryIsProportionalToWorkedTime()
+    {
+        var salary = 0;
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<SharedMindSystem>().TryGetMind(User, out var mind, out _), Is.True);
+            salary = Bank.GetSalary(mind);
+
+            var ticker = Server.System<ServerGameTicker>();
+            SetJoinedAt(ticker.RoundDuration() / 2);
+            ticker.EndRound();
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(salary / 2).Within(1));
+    }
+
+    [Test]
+    public async Task LateJoinIsNotPaidForMissedTime()
+    {
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            var ticker = Server.System<ServerGameTicker>();
+            ticker.Respawn(Server.ResolveDependency<IPlayerManager>().Sessions.Single());
+
+            Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+            Assert.That(account.Comp.JoinedAt, Is.GreaterThan(TimeSpan.FromSeconds(1)));
+            Assert.That(account.Comp.JoinedAt, Is.EqualTo(ticker.RoundDuration()));
+        });
     }
 
     private async Task<EntityUid> SpawnAtm(bool powered = true)
@@ -343,6 +379,14 @@ public sealed class BankTest : GameTest
     private void RaiseInteractUsing(EntityUid target, EntityUid used)
     {
         SEntMan.EventBus.RaiseLocalEvent(target, new InteractUsingEvent(User, used, target, Coordinates));
+    }
+
+    private void SetJoinedAt(TimeSpan time)
+    {
+        Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+#pragma warning disable RA0002
+        account.Comp.JoinedAt = time;
+#pragma warning restore RA0002
     }
 
     private void ResetCooldown()

@@ -18,6 +18,9 @@ public sealed partial class BankAccountComponent : Component
     public int Balance;
 
     [ViewVariables]
+    public TimeSpan JoinedAt;
+
+    [ViewVariables]
     public bool Busy;
 
     [ViewVariables]

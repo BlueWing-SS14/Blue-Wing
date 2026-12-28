@@ -26,6 +26,14 @@ public sealed partial class BankSystem
             : 0;
     }
 
+    private double GetWorkedShare(BankAccountComponent account)
+    {
+        var duration = _ticker.RoundDuration();
+        return duration > TimeSpan.Zero
+            ? Math.Clamp((duration - account.JoinedAt) / duration, 0, 1)
+            : 1;
+    }
+
     private void OnRunLevelChanged(GameRunLevelChangedEvent ev)
     {
         if (ev is not { Old: GameRunLevel.InRound, New: GameRunLevel.PostRound })
@@ -35,9 +43,10 @@ public sealed partial class BankSystem
         var query = EntityQueryEnumerator<BankAccountComponent, MindComponent>();
         while (query.MoveNext(out var uid, out var account, out var mind))
         {
-            var salary = GetSalary(uid);
+            var share = GetWorkedShare(account);
+            var salary = (int) Math.Round(GetSalary(uid) * share);
             if (salary > 0 && IsAlive(uid, mind))
-                salaries.Add(new SalaryPayment((uid, account), account.UserId, salary));
+                salaries.Add(new SalaryPayment((uid, account), account.UserId, salary, share));
         }
 
         if (salaries.Count > 0)
@@ -97,10 +106,13 @@ public sealed partial class BankSystem
             if (_player.TryGetSessionById(payment.UserId, out var session))
             {
                 _chat.DispatchServerMessage(session,
-                    Loc.GetString("bank-salary-received", ("amount", amount), ("balance", balance)));
+                    Loc.GetString("bank-salary-received",
+                        ("amount", amount),
+                        ("balance", balance),
+                        ("share", (int) Math.Round(payment.Share * 100))));
             }
         }
     }
 
-    private readonly record struct SalaryPayment(Entity<BankAccountComponent> Account, NetUserId UserId, int Amount);
+    private readonly record struct SalaryPayment(Entity<BankAccountComponent> Account, NetUserId UserId, int Amount, double Share);
 }

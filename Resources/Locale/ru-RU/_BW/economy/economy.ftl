@@ -74,4 +74,7 @@ bank-transfer-self = Нельзя перевести кроны на свой ж
 bank-transfer-unavailable = Счёт получателя не может принять перевод.
 bank-transfer-success = Переведено { $amount } кр. на счёт { $account }.
 bank-transfer-received = Получено { $amount } кр. со счёта { $account }.
-bank-salary-received = Начислена зарплата за смену: { $amount } кр. Баланс: { $balance } кр.
+bank-salary-received = { $share ->
+    [100] Начислена зарплата за смену: { $amount } кр. Баланс: { $balance } кр.
+   *[other] Начислена зарплата за { $share }% смены: { $amount } кр. Баланс: { $balance } кр.
+}
