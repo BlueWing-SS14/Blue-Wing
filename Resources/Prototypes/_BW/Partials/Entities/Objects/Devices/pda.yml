@@ -1,0 +1,109 @@
+- type: entity
+  id: BasePDA
+  components:
+  - type: CartridgeLoader
+    diskSpace: 9
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: BaseSecurityPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: BaseMedicalPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: MimePDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: QuartermasterPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: SalvagePDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: HoSPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: CentcomPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: AdminPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: ERTLeaderPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: DetectivePDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge
+
+- type: entity
+  id: BrigmedicPDA
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      preinstalled-program-container: !type:AllSelector
+        children:
+        - id: BankCartridge

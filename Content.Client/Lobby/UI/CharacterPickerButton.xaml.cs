@@ -35,7 +35,7 @@ public sealed partial class CharacterPickerButton : ContainerButton
         AddStyleClass(DeviceClass.Card); // BW
         ToggleMode = true;
         Group = group;
-        var description = profile.Name;
+        var description = string.Empty; // BW
 
         View.LoadPreview(profile);
 
@@ -43,13 +43,15 @@ public sealed partial class CharacterPickerButton : ContainerButton
         if (highPriorityJob != default)
         {
             var jobName = prototypeManager.Index(highPriorityJob).LocalizedName;
-            description = $"{description}\n{jobName}";
+            description = jobName; // BW
         }
 
         Pressed = isSelected;
         DeleteButton.Visible = !isSelected;
 
+        NameLabel.SetMessage(profile.Name, DevicePalettes.Ink); // BW
         DescriptionLabel.Text = description;
+        DescriptionLabel.Visible = description.Length > 0; // BW
 
         ConfirmDeleteButton.OnPressed += _ =>
         {

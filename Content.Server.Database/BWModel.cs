@@ -14,6 +14,10 @@ internal static class BWModel
 
         modelBuilder.Entity<GulagCredit>()
             .HasIndex(c => c.ProcessedAt);
+
+        modelBuilder.Entity<BankAccount>()
+            .HasIndex(a => a.ProfileId)
+            .IsUnique();
     }
 }
 
@@ -42,4 +46,18 @@ public sealed class GulagCredit
     /// When the credit was applied or rejected, null while it is still pending.
     /// </summary>
     public DateTime? ProcessedAt { get; set; }
+}
+
+public sealed class BankAccount
+{
+    public int Id { get; set; }
+
+    [ForeignKey(nameof(Profile))]
+    public int ProfileId { get; set; }
+
+    public Profile? Profile { get; set; }
+
+    public int Balance { get; set; }
+
+    public int? LastSalaryRound { get; set; }
 }

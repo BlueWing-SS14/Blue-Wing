@@ -95,7 +95,7 @@ public abstract partial class SharedVendingMachineSystem : EntitySystem
             return;
 
         // only emag if there are emag-only items
-        args.Handled = component.EmaggedInventory.Count > 0;
+        args.Handled = component.EmaggedInventory.Count > 0 || _prices.IsPaid((uid, component)); // BW
     }
 
     [SubscribeLocalEvent]

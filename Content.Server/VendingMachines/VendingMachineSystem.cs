@@ -223,6 +223,8 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
 
         if (forceEject)
         {
+            var pendingItem = ejectComponent.NextItemToEject; // BW
+            var pendingThrow = ejectComponent.ThrowNextItem; // BW
             ejectComponent.NextItemToEject = item.ID;
             ejectComponent.ThrowNextItem = throwItem;
             var entry = GetEntry(uid, item.ID, item.Type, vendComponent);
@@ -234,6 +236,8 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
             }
 
             EjectItem((uid, vendComponent, ejectComponent), forceEject);
+            ejectComponent.NextItemToEject = pendingItem; // BW
+            ejectComponent.ThrowNextItem = pendingThrow; // BW
         }
         else
         {

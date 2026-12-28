@@ -170,6 +170,8 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         if (PreviewPanel == null)
             return;
 
+        RefreshLobbyBalance(); // BW
+
         // Get selected character, load it, then set it
         var character = _preferencesManager.Preferences?.SelectedCharacter;
 
@@ -272,6 +274,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         OnProfileEditorCreated?.Invoke(_profileEditor);
 
         _characterSetup = new CharacterSetupGui(_profileEditor);
+        _characterSetup.PickerCreated += ShowBalance; // BW
 
         _characterSetup.CloseButton.OnPressed += _ =>
         {
@@ -298,6 +301,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         _characterSetup.DeleteCharacter += args =>
         {
             _preferencesManager.DeleteCharacter(args);
+            _bank.ForgetCharacter(args); // BW
 
             // Reload everything
             if (EditedSlot == args)

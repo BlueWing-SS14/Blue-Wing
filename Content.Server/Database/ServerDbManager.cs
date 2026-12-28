@@ -183,6 +183,22 @@ namespace Content.Server.Database
         /// Credits from players the ban doesn't list by user ID are discarded.
         /// </summary>
         Task<GulagCreditResult> ApplyGulagCredits(int banId, bool allowSharedBans);
+
+        Task<BankAccountRecord?> GetOrCreateBankAccount(NetUserId userId, int slot);
+
+        Task<BankAccountRecord?> GetBankAccount(int accountId);
+
+        Task<NetUserId?> GetBankAccountOwner(int accountId);
+
+        Task<Dictionary<int, int>> GetCharacterBankBalances(NetUserId userId);
+
+        Task<int?> DepositToBankAccount(int accountId, int amount);
+
+        Task<int?> WithdrawFromBankAccount(int accountId, int amount);
+
+        Task<BankTransferResult> TransferBankBalance(int sourceId, int targetId, int amount, int fee = 0);
+
+        Task<Dictionary<int, BankSalaryResult>> PayBankSalaries(int roundId, IReadOnlyDictionary<int, int> salaries, Func<int, int, int>? getTax = null);
         // BW end
 
         /// <summary>

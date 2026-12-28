@@ -1,0 +1,17 @@
+- type: bankTariff
+  id: Default
+  taxFree: 1000
+  taxPercent: 10
+  transferPercent: 10
+  warTransferPercent: 22
+  withdrawPercent: 5
+  warSoldOutPercent: 40
+  deductions:
+  - name: bank-payslip-oxygen
+    weight: 20
+  - name: bank-payslip-bed
+    weight: 30
+  - name: bank-payslip-uniform
+    weight: 20
+  - name: bank-payslip-loyalty
+    weight: 30

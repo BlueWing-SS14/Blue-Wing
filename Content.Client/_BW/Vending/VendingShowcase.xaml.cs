@@ -15,6 +15,8 @@ namespace Content.Client._BW.Vending;
 [GenerateTypedNameReferences]
 public sealed partial class VendingShowcase : BoxContainer
 {
+    private const int MaxBigBalance = 12;
+
     private VendingStatus? _status;
 
     public VendingShowcase()
@@ -88,10 +90,24 @@ public sealed partial class VendingShowcase : BoxContainer
         Value.Value = value;
     }
 
+    public void SetPrice(string? price, bool affordable)
+    {
+        Price.Visible = price != null;
+        Price.Value = price;
+        TooExpensive.Visible = price != null && !affordable;
+    }
+
     public void SetBalance(uint balance)
     {
-        BalanceSection.Visible = true;
-        Balance.Text = balance.ToString();
+        SetBalance(balance.ToString());
+    }
+
+    public void SetBalance(string? balance)
+    {
+        BalanceSection.Visible = balance != null;
+        Balance.Text = balance;
+        Balance.StyleClasses.Clear();
+        Balance.StyleClasses.Add(balance?.Length > MaxBigBalance ? TerminalClass.Value : TerminalClass.Big);
     }
 
     public void SetStatus(VendingStatus status)
