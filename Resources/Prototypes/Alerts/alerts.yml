@@ -5,6 +5,7 @@
   id: BaseAlertOrder
   order:
   - category: Health
+  - category: Mood # BW
   - category: Stamina
   # <Trauma>
   - alertType: ParryExhaustion

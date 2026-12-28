@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from NSV13 at b6b1e2bf2cc60455851317d8e82cca8716d9dac1 via Einstein Engines, mood1 is based on mood2, recoloured for Blue Wing",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mood1"
+    },
+    {
+      "name": "mood2"
+    },
+    {
+      "name": "mood3"
+    },
+    {
+      "name": "mood4"
+    },
+    {
+      "name": "mood5"
+    },
+    {
+      "name": "mood6"
+    },
+    {
+      "name": "mood7"
+    },
+    {
+      "name": "mood8"
+    },
+    {
+      "name": "mood9"
+    }
+  ]
+}
