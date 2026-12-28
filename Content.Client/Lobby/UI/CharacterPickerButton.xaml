@@ -22,19 +22,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                           SetSize="64 64"/>
         <!-- BW start -->
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
-            <BoxContainer Orientation="Horizontal">
-                <Label Name="DescriptionLabel"
-                       StyleClasses="DeviceInk"
-                       ClipText="True"
-                       HorizontalExpand="True"/>
-                <Button Name="DeleteButton"
-                        Text="{Loc 'character-setup-gui-character-picker-button-delete-button'}"/>
-                <Button Name="ConfirmDeleteButton"
-                        Text="{Loc 'character-setup-gui-character-picker-button-confirm-delete-button'}"
-                        Visible="False"
-                        StyleClasses="negative"/>
-            </BoxContainer>
+            <RichTextLabel Name="NameLabel" MaxWidth="195" HorizontalAlignment="Left"/>
+            <Label Name="DescriptionLabel" StyleClasses="DeviceInk" ClipText="True"/>
             <Label Name="BalanceLabel" StyleClasses="DeviceInk" ClipText="True" Visible="False"/>
+            <Button Name="DeleteButton"
+                    Text="{Loc 'character-setup-gui-character-picker-button-delete-button'}"
+                    HorizontalAlignment="Right"/>
+            <Button Name="ConfirmDeleteButton"
+                    Text="{Loc 'character-setup-gui-character-picker-button-confirm-delete-button'}"
+                    HorizontalAlignment="Right"
+                    Visible="False"
+                    StyleClasses="negative"/>
         </BoxContainer>
         <!-- BW end -->
 
