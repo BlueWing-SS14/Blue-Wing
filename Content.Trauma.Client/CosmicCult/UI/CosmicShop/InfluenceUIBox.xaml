@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </BoxContainer>
             </BoxContainer>
             <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                <TextureRect Name="InfluenceIcon" VerticalAlignment="Top" TextureScale="2 2" Stretch="KeepCentered" Margin="10 0 0 0" />
+                <TextureRect Name="InfluenceIcon" VerticalAlignment="Top" TextureScale="2 2" HorizontalAlignment="Center" Margin="10 0 0 0" />
                 <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
                     <Label Name="CostText" Text="{Loc 'cosmic-shop-interface-influences-cost'}" Margin="0 0 10 0" />
                     <Label Name="Cost" HorizontalAlignment="Center" Text="73" FontColorOverride="#4CA7AD" />

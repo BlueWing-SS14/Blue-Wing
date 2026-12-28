@@ -526,13 +526,15 @@ namespace Content.Client.Wires.UI
                         {
                             Texture = resourceCache.GetTexture(
                                 "/Textures/Interface/WireHacking/light_off_base.svg.96dpi.png"),
-                            Stretch = TextureRect.StretchMode.KeepCentered,
+                            HorizontalAlignment = HAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
+                            VerticalAlignment = VAlignment.Center,
                             ModulateSelfOverride = dimColor
                         },
                         (activeLight = new TextureRect
                         {
                             ModulateSelfOverride = data.Color.WithAlpha(0.4f),
-                            Stretch = TextureRect.StretchMode.KeepCentered,
+                            HorizontalAlignment = HAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
+                            VerticalAlignment = VAlignment.Center,
                             Texture =
                                 resourceCache.GetTexture("/Textures/Interface/WireHacking/light_on_base.svg.96dpi.png"),
                         })

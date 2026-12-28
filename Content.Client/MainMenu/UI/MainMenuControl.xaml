@@ -27,7 +27,7 @@ SPDX-License-Identifier: MIT
                   VerticalExpand="True"
                   SeparationOverride="24">
         <TextureRect Name="Logo"
-                     Stretch="KeepCentered" />
+                     HorizontalAlignment="Center" />
         <!-- BW: the login block is a device housing -->
         <PanelContainer StyleClasses="DeviceHousing">
             <BoxContainer Orientation="Vertical"

@@ -463,7 +463,8 @@ public sealed partial class GunSystem
 
                 box.AddChild(new TextureRect
                 {
-                    Stretch = TextureRect.StretchMode.KeepCentered,
+                    HorizontalAlignment = Control.HAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
+                    VerticalAlignment = Control.VAlignment.Center,
                     Texture = bulletTexture,
                     ModulateSelfOverride = color,
                 });

@@ -83,7 +83,7 @@ namespace Content.Client.Chemistry.UI
                 {
                     Texture = _sprite.Frame0(specifier),
                     TextureScale = new Vector2(1.75f, 1.75f),
-                    Stretch = TextureRect.StretchMode.KeepCentered,
+                    SetSize = new Vector2(56, 56), // BW: the pill sheet is wider than the button, and KeepCentered is off at any UI scale but 100%
                 };
 
                 PillTypeButtons[i].AddChild(pillTypeTexture);
