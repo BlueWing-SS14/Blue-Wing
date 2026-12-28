@@ -1,10 +1,10 @@
-ent-BaseMagazineBoxCaselessRifle = коробка патронов (.25 безгильзовые)
+ent-BaseMagazineBoxCaselessRifle = Коробка патронов (.25 безгильзовые)
     .desc = { ent-BaseItem.desc }
-ent-MagazineBoxCaselessRifle10x24 = коробка боеприпасов (9,5 мм экспансивные)
+ent-MagazineBoxCaselessRifle10x24 = Коробка боеприпасов (9,5 мм экспансивные)
     .desc = { ent-BaseMagazineBoxCaselessRifle.desc }
-ent-MagazineBoxCaselessRifleBig = коробка боеприпасов (9,5 мм экспансивные)
+ent-MagazineBoxCaselessRifleBig = Коробка боеприпасов (9,5 мм экспансивные)
     .desc = { ent-BaseMagazineBoxCaselessRifle.desc }
-ent-MagazineBoxCaselessRifle = коробка патронов (.25 безгильзовые)
+ent-MagazineBoxCaselessRifle = Коробка патронов (.25 безгильзовые)
     .desc = Картонная коробка с безгильзовыми патронами .25 калибра. Предназначена для хранения кинетических боеприпасов общего назначения.
-ent-MagazineBoxCaselessRiflePractice = коробка патронов (.25 безгильзовые учебные)
+ent-MagazineBoxCaselessRiflePractice = Коробка патронов (.25 безгильзовые учебные)
     .desc = Картонная коробка с безгильзовыми патронами .25 калибра. Предназначена для хранения безвредных меловых боеприпасов.

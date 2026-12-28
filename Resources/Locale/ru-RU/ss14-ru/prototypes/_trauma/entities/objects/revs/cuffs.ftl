@@ -1,2 +1,2 @@
-ent-RevHandcuffs = оковы
+ent-RevHandcuffs = Оковы
     .desc = { ent-Handcuffs.desc }

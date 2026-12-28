@@ -1,2 +1,2 @@
-ent-XenoTissueSample = образец ткани
+ent-XenoTissueSample = Образец ткани
     .desc = Кусок инопланетной плоти, сочащейся едкой слизью.

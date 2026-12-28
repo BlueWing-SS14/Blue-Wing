@@ -1,4 +1,5 @@
 // <Trauma>
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Pinpointer.UI;
 using Content.Client.UserInterface.Controls;
 using Robust.Shared.Map;
@@ -19,7 +20,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.SurveillanceCamera.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class SurveillanceCameraMonitorWindow : FancyWindow // Trauma - inherit from FancyWindow
+public sealed partial class SurveillanceCameraMonitorWindow : TerminalWindow // Trauma - inherit from FancyWindow, BW: was FancyWindow
 {
     private static readonly ProtoId<ShaderPrototype> CameraStaticShader = "CameraStatic";
 

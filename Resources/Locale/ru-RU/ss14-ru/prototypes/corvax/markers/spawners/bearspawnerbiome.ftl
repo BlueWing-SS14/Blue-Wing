@@ -1,2 +1,2 @@
-ent-SpawnerMobBearBiome = спавнер космический медведь
+ent-SpawnerMobBearBiome = Спавнер космический медведь
     .desc = { ent-MarkerBase.desc }

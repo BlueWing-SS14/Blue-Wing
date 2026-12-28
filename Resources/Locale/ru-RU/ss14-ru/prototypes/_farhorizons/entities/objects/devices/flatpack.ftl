@@ -1,10 +1,10 @@
-ent-BaseStructureFlatpack = базовая упаковка конструкции
+ent-BaseStructureFlatpack = Базовая упаковка конструкции
     .desc = Упаковка для сборки чего-либо.
-ent-NuclearReactorFlatpack = упаковка ядерного реактора
+ent-NuclearReactorFlatpack = Упаковка ядерного реактора
     .desc = Упаковка для сборки ядерного реактора. Детали продаются отдельно.
-ent-SmallNuclearReactorFlatpack = упаковка малого ядерного реактора
+ent-SmallNuclearReactorFlatpack = Упаковка малого ядерного реактора
     .desc = Упаковка для сборки малого ядерного реактора. Детали продаются отдельно.
-ent-GasTurbineFlatpack = упаковка газовой турбины
+ent-GasTurbineFlatpack = Упаковка газовой турбины
     .desc = Упаковка для сборки газовой турбины.
-ent-SmallGasTurbineFlatpack = упаковка малой газовой турбины
+ent-SmallGasTurbineFlatpack = Упаковка малой газовой турбины
     .desc = Упаковка для сборки малой газовой турбины.

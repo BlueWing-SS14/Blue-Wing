@@ -14,7 +14,7 @@ public sealed partial class DiseaseDnaSamplerWindow : FancyWindow
 
     private EntityUid _uid;
     private EntProtoId? _disease;
-    private int _dnas;
+    private int _dnas = -1; // BW: the first look fills the screen
 
     public event Action? OnCreateInjector;
 
@@ -48,15 +48,18 @@ public sealed partial class DiseaseDnaSamplerWindow : FancyWindow
         {
             _disease = comp.Disease;
             DiseaseLabel.Text = _disease is {} disease
-                ? Loc.GetString("disease-dna-sampler-disease", ("name", _proto.Index(disease).Name))
-                : Loc.GetString("disease-dna-sampler-no-disease");
+                ? _proto.Index(disease).Name // BW
+                : Loc.GetString("bw-device-dna-no-virus"); // BW
         }
         if (comp.TargetDnas.Count != _dnas)
         {
             _dnas = comp.TargetDnas.Count;
-            TargetsLabel.Text = _dnas > 0
+            // BW start
+            TargetsTitle.Text = Loc.GetString("bw-device-dna-samples", ("count", _dnas));
+            TargetsLabel.SetMessage(_dnas > 0
                 ? string.Join("\n", comp.TargetDnas)
-                : Loc.GetString("disease-dna-sampler-no-dna");
+                : Loc.GetString("disease-dna-sampler-no-dna"));
+            // BW end
         }
         CreateInjector.Disabled = comp.Disease == null || comp.TargetDnas.Count == 0;
     }

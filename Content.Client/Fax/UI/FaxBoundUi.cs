@@ -1,4 +1,5 @@
 using System.IO;
+using Content.Shared.Containers.ItemSlots; // BW
 using Content.Shared.Fax;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -25,6 +26,8 @@ public sealed partial class FaxBoundUi : BoundUserInterface
 
         _window = this.CreateWindow<FaxWindow>();
         _window.FileButtonPressed += OnFileButtonPressed;
+        _window.PaperSlotPressed += () => SendMessage(new ItemSlotButtonPressedEvent("Paper")); // BW
+        _window.GetPaperName = () => EntMan.System<ItemSlotsSystem>().GetItemOrNull(Owner, "Paper") is { } sheet ? EntMan.GetComponent<MetaDataComponent>(sheet).EntityName : null; // BW
         _window.CopyButtonPressed += OnCopyButtonPressed;
         _window.SendButtonPressed += OnSendButtonPressed;
         _window.RefreshButtonPressed += OnRefreshButtonPressed;

@@ -9,23 +9,23 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <controls:ChannelFilterPopup
     xmlns="https://spacestation14.io"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Systems.Chat.Controls">
-    <PanelContainer Name="FilterPopupPanel" StyleClasses="BorderedWindowPanel">
-        <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="10 0">
-            <BoxContainer Name="FilterVBox" MinWidth="105" Margin="0 10" Orientation="Vertical" SeparationOverride="4"/>
-            <BoxContainer Name="HighlightsVBox" MinWidth="120" Margin="0 10" Orientation="Vertical" SeparationOverride="4">
-                <Label Text="{Loc 'hud-chatbox-highlights'}"/>
-                <PanelContainer>
-                    <!-- Begin custom background for TextEdit -->
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="#323446"/>
-                    </PanelContainer.PanelOverride>
-                    <!-- End custom background -->
-                    <TextEdit Name="HighlightEdit" MinHeight="150" Margin="5 5"/>
-                </PanelContainer>
-                <Button Name="HighlightButton" Text="{Loc 'hud-chatbox-highlights-button'}" ToolTip="{Loc 'hud-chatbox-highlights-tooltip'}"/>
-            </BoxContainer>
+    <!-- BW start -->
+    <PanelContainer Name="FilterPopupPanel" StyleClasses="TerminalBlock">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-chat-channels'}">
+                <BoxContainer Name="FilterVBox" Orientation="Vertical" SeparationOverride="4" />
+            </terminal:TerminalSection>
+            <terminal:TerminalSection Title="{Loc 'hud-chatbox-highlights'}">
+                <BoxContainer Name="HighlightsVBox" MinWidth="190" Orientation="Vertical" SeparationOverride="6">
+                    <PanelContainer StyleClasses="TerminalInput" VerticalExpand="True">
+                        <TextEdit Name="HighlightEdit" MinHeight="150" />
+                    </PanelContainer>
+                    <Button Name="HighlightButton" Text="{Loc 'hud-chatbox-highlights-button'}" ToolTip="{Loc 'hud-chatbox-highlights-tooltip'}" />
+                </BoxContainer>
+            </terminal:TerminalSection>
         </BoxContainer>
     </PanelContainer>
+    <!-- BW end -->
 </controls:ChannelFilterPopup>

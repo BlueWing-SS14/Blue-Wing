@@ -1,4 +1,4 @@
-ent-StationAnchorBase = станционный якорь
+ent-StationAnchorBase = Станционный якорь
     .desc = Предотвращает смещение станций.
     .suffix = Включён
 ent-StationAnchorIndestructible = { ent-StationAnchorBase }

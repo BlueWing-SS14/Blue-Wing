@@ -2,14 +2,15 @@
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client._RW.UserInterface.Systems.Chat.Controls"
     MinSize="600 440">
-    <PanelContainer Name="EmojiPopupPanel" StyleClasses="BorderedWindowPanel" MinSize="600 440">
+    <!-- BW: laid out like the other popups of the chat -->
+    <PanelContainer Name="EmojiPopupPanel" StyleClasses="TerminalBlock" MinSize="600 440">
         <BoxContainer
             Orientation="Horizontal"
             SeparationOverride="8"
             Margin="8"
             HorizontalExpand="True"
             VerticalExpand="True">
-            <PanelContainer MinWidth="42" StyleClasses="BackgroundPanelDark">
+            <PanelContainer MinWidth="42">
                 <BoxContainer
                     Name="CategoryBox"
                     Orientation="Vertical"
@@ -26,7 +27,8 @@
                         Name="HeaderLabel"
                         Margin="4 0"
                         VerticalAlignment="Center"
-                        StyleClasses="LabelHeading" />
+                        MinWidth="160"
+                        StyleClasses="TerminalTitle" />
                     <LineEdit
                         Name="SearchLineEdit"
                         HorizontalExpand="True"
@@ -39,8 +41,7 @@
                 <PanelContainer
                     Name="EmojiGridPanel"
                     HorizontalExpand="True"
-                    VerticalExpand="True"
-                    StyleClasses="BackgroundPanelDark">
+                    VerticalExpand="True">
                     <ScrollContainer
                         Name="EmojiScroll"
                         HorizontalExpand="True"
@@ -57,8 +58,7 @@
                 </PanelContainer>
                 <RichTextLabel
                     Name="PreviewLabel"
-                    Margin="4 0"
-                    ModulateSelfOverride="#E6DEC7" />
+                    Margin="4 0" />
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

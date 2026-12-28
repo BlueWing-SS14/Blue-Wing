@@ -1,4 +1,4 @@
-ent-BriefcaseBrownFake = коричневый кейс
+ent-BriefcaseBrownFake = Коричневый кейс
     .desc = { ent-BriefcaseBase.desc }
     .suffix = Двойное дно
 ent-BriefcaseWeaponLarge = { ent-BriefcaseWeapon }

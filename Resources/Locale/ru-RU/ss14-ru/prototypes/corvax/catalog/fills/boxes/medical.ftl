@@ -1,2 +1,2 @@
-ent-BoxMiniSyringe = коробка мини-шприцов
+ent-BoxMiniSyringe = Коробка мини-шприцов
     .desc = Полная коробка мини-шприцов.

@@ -115,7 +115,7 @@ public static class ChatEmojiRichText
         IResourceCache resourceCache,
         ChatEmojiDefinition emoji)
     {
-        return CreateTextureRect(resourceCache, emoji, 32f, 24f, new Thickness(2f));
+        return CreateTextureRect(resourceCache, emoji, 32f, 32f, new Thickness(2f)); // BW: was 24, the picture stood off its button at any UI scale but 100%
     }
 
     public static TextureRect CreateCategoryTextureRect(
@@ -129,7 +129,7 @@ public static class ChatEmojiRichText
         IResourceCache resourceCache,
         ChatEmojiDefinition emoji)
     {
-        return CreateTextureRect(resourceCache, emoji, 24f, 22f, new Thickness(1f));
+        return CreateTextureRect(resourceCache, emoji, 24f, 24f, new Thickness(1f)); // BW: was 22, same
     }
 
     public static bool RewriteEmojiAliases(

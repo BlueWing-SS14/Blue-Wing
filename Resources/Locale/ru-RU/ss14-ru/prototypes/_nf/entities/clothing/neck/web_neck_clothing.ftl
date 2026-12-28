@@ -1,6 +1,6 @@
-ent-ClothingNeckClassicPonchoWeb = классическое паутинное пончо
+ent-ClothingNeckClassicPonchoWeb = Классическое паутинное пончо
     .desc = Всё очарование пустынных нагорий, каким его представляют железы паука. Приятно липкое!
-ent-ClothingNeckPonchoWeb = паутинное пончо
+ent-ClothingNeckPonchoWeb = Паутинное пончо
     .desc = Будто вы застряли в коконе, а им добавили отверстия для конечностей. Вы заново рождаетесь в моде.
-ent-ClothingNeckCloakWeb = паутинная накидка
+ent-ClothingNeckCloakWeb = Паутинная накидка
     .desc = Эта щегольская накидка наверняка выдаёт в вас друга пауков. Наверняка.

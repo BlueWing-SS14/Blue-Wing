@@ -1,2 +1,2 @@
-ent-PlushieGore = плюшевые кишки
+ent-PlushieGore = Плюшевые кишки
     .desc = Закали своё сердце...

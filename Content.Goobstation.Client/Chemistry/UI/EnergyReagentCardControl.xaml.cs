@@ -47,6 +47,6 @@ public sealed partial class EnergyReagentCardControl : Control
     public void SetAmount(int amount)
     {
         var total = EnergyCost * amount;
-        FillLabel.Text = $"{total} J ({EnergyCost} J/u)";
+        FillLabel.Text = Loc.GetString("bw-device-dispenser-cost", ("total", total), ("cost", EnergyCost));
     }
 }

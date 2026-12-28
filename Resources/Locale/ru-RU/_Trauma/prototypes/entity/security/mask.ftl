@@ -1,2 +1,2 @@
-ent-ClothingMaskGasSwat = противогаз спецназа
+ent-ClothingMaskGasSwat = Противогаз спецназа
     .desc = Элитный противогаз Службы безопасности.

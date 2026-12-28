@@ -1,10 +1,10 @@
-ent-CrateLifeSupport = ящик с аппаратом жизнеобеспечения
+ent-CrateLifeSupport = Ящик с аппаратом жизнеобеспечения
     .desc = Содержит упаковку аппарата жизнеобеспечения и батарею повышенной ёмкости.
-ent-LifeSupportFlatpack = упаковка аппарата жизнеобеспечения
+ent-LifeSupportFlatpack = Упаковка аппарата жизнеобеспечения
     .desc = Упаковка, из которой собирается аппарат жизнеобеспечения.
-ent-BaseManualDefibrillator = ручной дефибриллятор
+ent-BaseManualDefibrillator = Ручной дефибриллятор
     .desc = Щёлк, вжжж, вжжж, клик, РАЗРЯД! БЗЗЗЗАП!
-ent-StatusEffectOpiated = сонливость
+ent-StatusEffectOpiated = Сонливость
     .desc = { "" }
-ent-StructureLifeSupport = аппарат жизнеобеспечения
+ent-StructureLifeSupport = Аппарат жизнеобеспечения
     .desc = Телевизор на колёсиках. Насыщает кислородом подключённых пациентов и поддерживает их сердце. Провод короткий.

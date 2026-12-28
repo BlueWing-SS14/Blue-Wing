@@ -1,2 +1,2 @@
-ent-SepiaSlimeExtract = экстракт сепиевого слайма
+ent-SepiaSlimeExtract = Экстракт сепиевого слайма
     .desc = { ent-BaseSlimeExtract.desc }

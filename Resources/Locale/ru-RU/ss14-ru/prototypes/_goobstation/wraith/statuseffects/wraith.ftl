@@ -1,8 +1,8 @@
-ent-StatusEffectTouchOfEvil = касание зла
+ent-StatusEffectTouchOfEvil = Касание зла
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectRally = сплочение
+ent-StatusEffectRally = Сплочение
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectShuffle = протискивание
+ent-StatusEffectShuffle = Протискивание
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectWeakenedWraith = ослаблен
+ent-StatusEffectWeakenedWraith = Ослаблен
     .desc = { ent-MobStatusEffectBase.desc }

@@ -1,8 +1,8 @@
-ent-TrashBag = мешок для мусора
+ent-TrashBag = Мешок для мусора
     .desc = { ent-BaseStorageItem.desc }
-ent-TrashBagHolding = бездонный мешок для мусора
+ent-TrashBagHolding = Бездонный мешок для мусора
     .desc = Мусорный мешок с доступом к локальному карману блюспейса.
-ent-BorgTrashBag = внутренний мешок для мусора
+ent-BorgTrashBag = Внутренний мешок для мусора
     .desc = Обновлённый мусорный мешок с большим объёмом, установленный напрямую в уборочного борга.
-ent-BagOfSummoningGarbage = заклинание всепоглощающей чистоты
+ent-BagOfSummoningGarbage = Заклинание всепоглощающей чистоты
     .desc = { ent-TrashBag.desc }

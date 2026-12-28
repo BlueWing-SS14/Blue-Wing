@@ -1,8 +1,8 @@
-ent-ClothingOuterWinterCoatMail = зимнее пальто почтальона
+ent-ClothingOuterWinterCoatMail = Зимнее пальто почтальона
     .desc = Убережёт от холода, но не от собак.
-ent-ClothingOuterWinterSecArmored = бронированное зимнее пальто СБ
+ent-ClothingOuterWinterSecArmored = Бронированное зимнее пальто СБ
     .desc = Прочное утилитарное зимнее пальто, защищающее сотрудников СБ от любых угроз и переохлаждения.
-ent-ClothingOuterWinterSeniorSecArmored = бронированное зимнее пальто старшего СБ
+ent-ClothingOuterWinterSeniorSecArmored = Бронированное зимнее пальто старшего СБ
     .desc = Прочное утилитарное зимнее пальто, защищающее старших сотрудников СБ от любых угроз и переохлаждения.
-ent-ClothingOuterWinterCosmic = космическое зимнее пальто
+ent-ClothingOuterWinterCosmic = Космическое зимнее пальто
     .desc = Дорогое зимнее пальто машинной работы.

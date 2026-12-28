@@ -1,4 +1,4 @@
-ent-SpawnMobSecuritron = спавнер секьюритрона
+ent-SpawnMobSecuritron = Спавнер секьюритрона
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobBeepsky = спавнер бипски
+ent-SpawnMobBeepsky = Спавнер бипски
     .desc = { ent-MarkerBase.desc }

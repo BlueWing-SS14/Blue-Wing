@@ -5,13 +5,14 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<contentControls:FancyWindow
+<!-- BW: terminal -->
+<terminal:TerminalWindow
     xmlns="https://spacestation14.io"
-    xmlns:contentControls="clr-namespace:Content.Client.UserInterface.Controls"
-    Title="{Loc 'sensor-monitoring-window-title'}" MinWidth="640" MinHeight="480">
-    <ScrollContainer>
-        <BoxContainer Name="Asdf" Orientation="Vertical" Margin="4 0">
-
-        </BoxContainer>
-    </ScrollContainer>
-</contentControls:FancyWindow>
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+    Title="{Loc 'sensor-monitoring-window-title'}" SetSize="720 560" MinSize="640 480">
+    <terminal:TerminalSection Title="{Loc 'bw-terminal-sensors'}">
+        <ScrollContainer HScrollEnabled="False">
+            <BoxContainer Name="Asdf" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+        </ScrollContainer>
+    </terminal:TerminalSection>
+</terminal:TerminalWindow>

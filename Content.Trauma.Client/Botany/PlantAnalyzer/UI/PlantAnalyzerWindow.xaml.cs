@@ -34,8 +34,8 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
     private int _exudeCount = -1;
     private int _chemicalCount = -1;
     private bool _updating;
-
-    private const string IndentedNewline = "\n   ";
+    private EntityUid? _growing;
+    private int _stageCount;
 
     public PlantAnalyzerWindow()
     {
@@ -73,7 +73,7 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         GeneList.Clear();
         foreach (var entry in SeedData.AllGenes)
         {
-            GeneList.AddItem(entry.Name);
+            GeneList.AddItem(GeneName(entry.Name));
         }
         GeneList[_comp.GeneIndex].Selected = true;
         GeneList.OnItemSelected += args => OnSelectGene?.Invoke(args.ItemIndex);
@@ -86,6 +86,40 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         base.FrameUpdate(args);
 
         Update();
+        if (StagesBox.Visible)
+            UpdateStage();
+    }
+
+    private void ShowStages(EntityUid? uid, EntProtoId? seed, int count)
+    {
+        // A living plant has a look of its own, a seed has what is going to grow out of it.
+        RSI? rsi = null;
+        if (uid is { } plant)
+            rsi = _ent.GetComponentOrNull<SpriteComponent>(plant)?.BaseRSI;
+        else if (seed is { } id && _proto.Index(id).TryGetComponent<SpriteComponent>(out var sprite, _ent.ComponentFactory))
+            rsi = sprite.BaseRSI;
+
+        _growing = uid != null && _ent.HasComponent<PlantHolderComponent>(uid) ? uid : null;
+        _stageCount = count;
+        StagesBox.Visible = Stages.SetPlant(rsi, count);
+        UpdateStage();
+    }
+
+    /// <summary>The plant grows while the window is open.</summary>
+    private void UpdateStage()
+    {
+        if (_growing is not { } plant || !_ent.TryGetComponent<PlantHolderComponent>(plant, out var holder))
+        {
+            Stages.Current = 0;
+            StageLabel.Text = Loc.GetString("bw-device-plant-stages-ref", ("max", _stageCount));
+            return;
+        }
+
+        var dead = _ent.System<PlantHolderSystem>().IsDead(plant);
+        Stages.Current = dead ? 0 : _ent.System<PlantSystem>().GetGrowthStageValue(plant);
+        StageLabel.Text = dead ? Loc.GetString("bw-device-plant-dead")
+            : holder.ReadyForHarvest ? Loc.GetString("bw-device-plant-ripe")
+            : Loc.GetString("bw-device-plant-stages-now", ("stage", Stages.Current), ("max", _stageCount));
     }
 
     private void Update()
@@ -99,12 +133,12 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         if (_comp.ConsumeGasesBank.Count != _consumeCount)
         {
             _consumeCount = _comp.ConsumeGasesBank.Count;
-            UpdateGases(ConsumeDatabaseList, _comp.ConsumeGasesBank, "Consume", 0);
+            UpdateGases(ConsumeDatabaseList, _comp.ConsumeGasesBank, 0);
         }
         if (_comp.ExudeGasesBank.Count != _exudeCount)
         {
             _exudeCount = _comp.ExudeGasesBank.Count;
-            UpdateGases(ExudeDatabaseList, _comp.ExudeGasesBank, "Exude", _consumeCount);
+            UpdateGases(ExudeDatabaseList, _comp.ExudeGasesBank, _consumeCount);
         }
         if (_comp.ChemicalBank.Count != _chemicalCount)
         {
@@ -132,22 +166,22 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
                 SeedDataType.Float => $"{gene.GeneValue:F2}",
                 SeedDataType.Int => $"{(int) gene.GeneValue:D0}",
                 SeedDataType.HarvestType => Loc.GetString($"plant-analyzer-harvest-{((HarvestType) gene.GeneValue).ToString()}"),
-                SeedDataType.Bool => gene.GeneValue == 0f ? "false" : "true",
-                _ => "N/A"
+                SeedDataType.Bool => Loc.GetString(gene.GeneValue == 0f ? "bw-window-plant-no" : "bw-window-plant-yes"),
+                _ => Loc.GetString("bw-window-na")
             };
-            GeneDatabaseList.AddItem($"{entry.Name}: {mutationValue}");
+            GeneDatabaseList.AddItem($"{GeneName(entry.Name)}: {mutationValue}");
         }
 
         if (_comp.DatabankIndex < _geneCount)
             GeneDatabaseList[_comp.DatabankIndex].Selected = true;
     }
 
-    private void UpdateGases(ItemList list, List<GasData> databank, string type, int offset)
+    private void UpdateGases(ItemList list, List<GasData> databank, int offset)
     {
         list.Clear();
         foreach (var gene in databank)
         {
-            list.AddItem($"{type} {GasName(gene.GasID)}: {gene.GasValue}");
+            list.AddItem($"{GasName(gene.GasID)}: {gene.GasValue}");
         }
 
         var len = databank.Count;
@@ -162,8 +196,8 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         foreach (var gene in _comp.ChemicalBank)
         {
             var data = gene.ChemValue;
-            var foreign = data.Inherent ? "" : " [Foreign]";
-            ChemicalDatabaseList.AddItem($"{gene.ChemID}{foreign}: Min - {data.Min}, Max - {data.Max}, Potency Divisor - {data.PotencyDivisor}");
+            var foreign = data.Inherent ? "" : Loc.GetString("bw-window-plant-foreign");
+            ChemicalDatabaseList.AddItem(Loc.GetString("bw-window-plant-gene", ("name", _proto.Index<Content.Shared.Chemistry.Reagent.ReagentPrototype>(gene.ChemID).LocalizedName), ("foreign", foreign), ("min", data.Min), ("max", data.Max), ("divisor", data.PotencyDivisor)));
         }
 
         var index = _comp.DatabankIndex - (_geneCount + _consumeCount + _exudeCount);
@@ -174,6 +208,9 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
     public void Populate(EntityUid? uid, EntProtoId? seed)
     {
         NoData.Visible = uid == null && seed == null;
+        PlantName.Visible = !NoData.Visible;
+        ScanData.Visible = !NoData.Visible;
+        MutationData.Visible = !NoData.Visible;
         if (NoData.Visible)
             return;
 
@@ -187,7 +224,7 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         {
             foreach (var chem in chems.Chemicals.Keys)
             {
-                chemString.Append(IndentedNewline);
+                Separate(chemString);
                 chemString.Append(_proto.Index(chem).LocalizedName);
             }
         }
@@ -198,13 +235,13 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         {
             foreach (var gas in gases.ExudeGasses.Keys)
             {
-                exudeGases.Append(IndentedNewline);
+                Separate(exudeGases);
                 exudeGases.Append(GasName(gas));
             }
 
             foreach (var gas in gases.ConsumeGasses.Keys)
             {
-                consumeGases.Append(IndentedNewline);
+                Separate(consumeGases);
                 consumeGases.Append(GasName(gas));
             }
         }
@@ -216,71 +253,83 @@ public sealed partial class PlantAnalyzerWindow : FancyWindow
         _botany.TryGetPlantComponent<PlantWeedPestComponent>(uid, seed, out var weeds);
 
         PlantName.Text = seed is { } id
-            ? $"Scanned seed: {_proto.Index(id).Name}"
-            : $"Scanned plant: {Name(uid)}";
+            ? Loc.GetString("bw-window-plant-seed", ("value", $"{_proto.Index(id).Name}"))
+            : Loc.GetString("bw-window-plant-plant", ("value", $"{Name(uid)}"));
+
+        ShowStages(uid, seed, plant.GrowthStages);
 
         // Basics
-        PlantYield.Text = $"Yield: {plant.Yield}";
-        Potency.Text = $"Potency: {plant.Potency:F0}%";
+        PlantYield.Value = $"{plant.Yield}";
+        Potency.Value = $"{plant.Potency:F0}%";
         var harvestType = harvest?.HarvestRepeat is { } repeat
             ? Loc.GetString($"plant-analyzer-harvest-{repeat}")
-            : "N/A";
-        Repeat.Text = $"Harvest type: {harvestType}";
-        Endurance.Text = $"Endurance: {plant.Endurance:F0}";
-        Chemicals.Text = $"Contained substances: {chemString}";
-        var exudeText = exudeGases.Length == 0 ? "None" : exudeGases.ToString();
-        ExudeGases.Text = $"Emitted gases: {exudeText}";
-        var consumeText = consumeGases.Length == 0 ? "None" : consumeGases.ToString();
-        ConsumeGases.Text = $"Consumed gases: {consumeText}";
-        Lifespan.Text = $"Lifespan: {plant.Lifespan:F1}";
-        Maturation.Text = $"Maturation: {plant.Maturation:F1}";
-        Production.Text = $"Production: {plant.Production:F1}";
-        GrowthStages.Text = $"Growth stages: {plant.GrowthStages}";
+            : Loc.GetString("bw-window-na");
+        Repeat.Value = harvestType;
+        Endurance.Value = $"{plant.Endurance:F0}";
+        Chemicals.SetMessage(chemString.Length == 0 ? Loc.GetString("bw-window-none") : chemString.ToString());
+        var exudeText = exudeGases.Length == 0 ? Loc.GetString("bw-window-none") : exudeGases.ToString();
+        ExudeGases.SetMessage(exudeText);
+        var consumeText = consumeGases.Length == 0 ? Loc.GetString("bw-window-none") : consumeGases.ToString();
+        ConsumeGases.SetMessage(consumeText);
+        Lifespan.Value = $"{plant.Lifespan:F1}";
+        Maturation.Value = $"{plant.Maturation:F1}";
+        Production.Value = $"{plant.Production:F1}";
+        GrowthStages.Value = $"{plant.GrowthStages}";
         // Tolerances
-        NutrientUsage.Text = $"Nutrient usage: {growth?.NutrientConsumption ?? 0f:F2}";
-        WaterUsage.Text = $"Water usage: {growth?.WaterConsumption ?? 0f:F2}";
-        ToxinsTolerance.Text = $"Toxins tolerance: {toxins?.ToxinsTolerance:F1}";
-        ToxinUptakeDivisor.Text = $"Toxins resistance: {toxins?.ToxinUptakeDivisor:F1}";
-        LowHeatTolerance.Text = $"Cold tolerance: {atmos?.LowHeatTolerance:F1} K";
-        HighHeatTolerance.Text = $"Heat tolerance: {atmos?.HighHeatTolerance:F1} K";
-        LowPressureTolerance.Text = $"Low pressure tolerance: {atmos?.LowPressureTolerance} kPa";
-        HighPressureTolerance.Text = $"High pressure tolerance: {atmos?.HighPressureTolerance} kPa";
-        PestTolerance.Text = $"Pest tolerance: {weeds?.PestTolerance:F1}";
-        WeedTolerance.Text = $"Weed tolerance: {weeds?.WeedTolerance:F1}";
+        NutrientUsage.Value = $"{growth?.NutrientConsumption ?? 0f:F2}";
+        WaterUsage.Value = $"{growth?.WaterConsumption ?? 0f:F2}";
+        ToxinsTolerance.Value = $"{toxins?.ToxinsTolerance:F1}";
+        ToxinUptakeDivisor.Value = $"{toxins?.ToxinUptakeDivisor:F1}";
+        LowHeatTolerance.Value = Loc.GetString("bw-window-plant-kelvin", ("value", $"{atmos?.LowHeatTolerance:F1}"));
+        HighHeatTolerance.Value = Loc.GetString("bw-window-plant-kelvin", ("value", $"{atmos?.HighHeatTolerance:F1}"));
+        LowPressureTolerance.Value = Loc.GetString("bw-window-plant-kpa", ("value", $"{atmos?.LowPressureTolerance}"));
+        HighPressureTolerance.Value = Loc.GetString("bw-window-plant-kpa", ("value", $"{atmos?.HighPressureTolerance}"));
+        PestTolerance.Value = $"{weeds?.PestTolerance:F1}";
+        WeedTolerance.Value = $"{weeds?.WeedTolerance:F1}";
 
         // Misc
         StringBuilder mutations = new();
         if (_comp.ScannedMutations.Count == 0)
         {
-            mutations.Append('-');
+            mutations.Append(Loc.GetString("bw-window-none"));
         }
         else
         {
             foreach (var mutation in _comp.ScannedMutations)
             {
-                mutations.Append(IndentedNewline);
+                Separate(mutations);
                 mutations.Append(mutation);
             }
         }
 
-        Traits.Text = $"Mutations: {mutations}";
+        Traits.SetMessage(mutations.ToString());
 
         StringBuilder speciation = new();
         if (data.MutationPrototypes.Count == 0)
         {
-            speciation.Append('-');
+            speciation.Append(Loc.GetString("bw-window-none"));
         }
         else
         {
             foreach (var mutation in data.MutationPrototypes)
             {
-                speciation.Append(IndentedNewline);
+                Separate(speciation);
                 speciation.Append(_proto.Index(mutation).Name);
             }
         }
 
-        PlantMutations.Text = $"Possible subtypes: {speciation}";
+        PlantMutations.SetMessage(speciation.ToString());
     }
+
+    // A list reads as one line that wraps.
+    private static void Separate(StringBuilder text)
+    {
+        if (text.Length != 0)
+            text.Append(", ");
+    }
+
+    private string GeneName(string gene)
+        => Loc.GetString($"bw-window-plant-trait-{gene.Replace(" ", string.Empty)}");
 
     private new string Name(EntityUid? uid)
         => _ent.GetComponentOrNull<MetaDataComponent>(uid)?.EntityName ?? string.Empty;

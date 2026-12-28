@@ -1,169 +1,52 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                       Title="{Loc 'station-ai-fixer-console-window'}"
-                      Resizable="False">
-    <BoxContainer Orientation="Vertical" VerticalExpand="True">
-        <BoxContainer VerticalExpand="True" HorizontalExpand="True" Orientation="Horizontal">
-
+                      SetSize="640 320"
+                      MinSize="600 300">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer VerticalExpand="True" Orientation="Horizontal" SeparationOverride="10">
             <!-- Left side - AI display -->
-            <BoxContainer VerticalExpand="True" HorizontalExpand="True" Orientation="Vertical" MinWidth="225" Margin="20 15 20 20">
-
-                <!-- AI panel -->
-                <PanelContainer StyleClasses="PanelDeep">
-
-                    <BoxContainer Orientation="Vertical">
-                        <!-- AI name -->
-                        <Label Name="StationAiNameLabel"
-                               HorizontalAlignment="Center"
-                               Margin="0 5 0 0"
-                               Text="{Loc 'station-ai-fixer-console-window-no-station-ai'}"/>
-
-                        <!-- AI portrait -->
-                        <AnimatedTextureRect Name="StationAiPortraitTexture" VerticalAlignment="Center" SetSize="128 128" />
-                    </BoxContainer>
-                </PanelContainer>
-
-                <!-- AI status panel-->
-                <PanelContainer Name="StationAiStatus">
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="#757575" />
-                    </PanelContainer.PanelOverride>
-
-                    <!-- AI name -->
-                    <Label Name="StationAiStatusLabel"
-                           HorizontalAlignment="Center"
-                           Text="{Loc 'station-ai-fixer-console-window-no-station-ai-status'}"/>
-                </PanelContainer>
-            </BoxContainer>
-
-            <!-- Central divider -->
-            <controls:Separator StyleClasses="LowDivider" VerticalExpand="True" SetWidth="2" Orientation="Vertical" MinHeight="2"/>
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-ai-unit'}" SetWidth="240">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Label Name="StationAiNameLabel" Align="Center" ClipText="True" StyleClasses="TerminalTitle"
+                           Text="{Loc 'station-ai-fixer-console-window-no-station-ai'}" />
+                    <AnimatedTextureRect Name="StationAiPortraitTexture" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         VerticalExpand="True" SetSize="128 128" />
+                    <terminal:TerminalField Name="StationAiStatus" Key="{Loc 'bw-terminal-ai-state'}">
+                        <Label Name="StationAiStatusLabel" StyleClasses="TerminalValue" Text="{Loc 'station-ai-fixer-console-window-no-station-ai-status'}" />
+                    </terminal:TerminalField>
+                </BoxContainer>
+            </terminal:TerminalSection>
 
             <!-- Right side - control panel -->
-            <BoxContainer VerticalExpand="True" HorizontalExpand="True" Orientation="Vertical" MinWidth="225" Margin="10 10 10 10">
+            <terminal:TerminalSection Title="{Loc 'station-ai-fixer-console-window-controls'}" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical">
+                    <!-- Locked controls -->
+                    <BoxContainer Name="LockScreen" VerticalExpand="True" Orientation="Vertical" Align="Center" ReservesSpace="False">
+                        <Label Text="{Loc 'station-ai-fixer-console-window-controls-locked'}" StyleClasses="TerminalWarning" Align="Center" />
+                    </BoxContainer>
 
-                <!-- Locked controls -->
-                <BoxContainer Name="LockScreen"
-                              VerticalExpand="True"
-                              HorizontalExpand="True"
-                              Orientation="Vertical"
-                              ReservesSpace="False">
+                    <!-- Action progress screen -->
+                    <BoxContainer Name="ActionProgressScreen" VerticalExpand="True" Orientation="Vertical" Align="Center"
+                                  SeparationOverride="8" ReservesSpace="False" Visible="False">
+                        <Label Name="ActionInProgressLabel" Text="???" StyleClasses="TerminalTitle" Align="Center" />
+                        <terminal:TerminalGauge Name="ActionProgressBar" Low="0" Cells="24" HorizontalAlignment="Center" />
+                        <Label Name="ActionProgressEtaLabel" Text="???" Align="Center" />
+                        <Button Name="CancelButton" StyleClasses="negative" Text="{Loc 'station-ai-fixer-console-window-cancel-action'}" />
+                    </BoxContainer>
 
-                    <controls:StripeBack VerticalExpand="True" HorizontalExpand="True" Margin="0 0 0 5">
-                    <PanelContainer VerticalExpand="True" HorizontalExpand="True">
-                        <BoxContainer VerticalExpand="True" HorizontalExpand="True" Orientation="Vertical">
-                            <Control VerticalExpand="True"/>
-                            <TextureRect VerticalAlignment="Center"
-                                         HorizontalAlignment="Center"
-                                         SetSize="64 64"
-                                         Stretch="KeepAspectCentered"
-                                         TexturePath="/Textures/Interface/VerbIcons/lock.svg.192dpi.png">
-                            </TextureRect>
-                            <Label Text="{Loc 'station-ai-fixer-console-window-controls-locked'}"
-                                   VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Margin="0 5 0 0"/>
-                            <Control VerticalExpand="True"/>
-                        </BoxContainer>
-                    </PanelContainer>
-                    </controls:StripeBack>
+                    <!-- Visible controls -->
+                    <BoxContainer Name="MainControls" VerticalExpand="True" Orientation="Vertical" SeparationOverride="6"
+                                  ReservesSpace="False" Visible="False">
+                        <Button Name="EjectButton" Text="{Loc 'station-ai-fixer-console-window-station-ai-eject'}" />
+                        <Button Name="RepairButton" Text="{Loc 'station-ai-fixer-console-window-station-ai-repair'}" />
+                        <Control VerticalExpand="True" />
+                        <Button Name="PurgeButton" StyleClasses="negative" Text="{Loc 'station-ai-fixer-console-window-station-ai-purge'}" />
+                    </BoxContainer>
                 </BoxContainer>
-
-                <!-- Action progress screen -->
-                <BoxContainer Name="ActionProgressScreen"
-                              VerticalExpand="True"
-                              HorizontalExpand="True"
-                              Orientation="Vertical"
-                              ReservesSpace="False"
-                              Visible="False">
-
-                    <Control VerticalExpand="True" Margin="0 0 0 0"/>
-                    <Label Name="ActionInProgressLabel" Text="???" HorizontalAlignment="Center"/>
-                    <ProgressBar Name="ActionProgressBar"
-                                 MinValue="0"
-                                 MaxValue="1"
-                                 SetHeight="20"
-                                 Margin="5 10 5 10">
-                    </ProgressBar>
-                    <Label Name="ActionProgressEtaLabel" Text="???" HorizontalAlignment="Center"/>
-
-                    <!-- Cancel button -->
-                    <Button Name="CancelButton" HorizontalExpand="True" Margin="0 20 0 10" SetHeight="40"
-                            Text="{Loc 'station-ai-fixer-console-window-cancel-action'}">
-                        <TextureRect HorizontalAlignment="Left"
-                                     VerticalAlignment="Center"
-                                     SetSize="24 24"
-                                     Stretch="KeepAspectCentered"
-                                     TexturePath="/Textures/Interface/Nano/cross.svg.png">
-                        </TextureRect>
-                    </Button>
-                </BoxContainer>
-
-                <!-- Visible controls -->
-                <BoxContainer Name="MainControls"
-                              VerticalExpand="True"
-                              HorizontalExpand="True"
-                              Orientation="Vertical"
-                              ReservesSpace="False"
-                              Visible="False">
-
-                    <controls:StripeBack>
-                        <PanelContainer>
-                            <Label Text="{Loc 'station-ai-fixer-console-window-controls'}"
-                                   HorizontalExpand="True"
-                                   HorizontalAlignment="Center"/>
-                        </PanelContainer>
-                    </controls:StripeBack>
-
-                    <!-- Eject button -->
-                    <Button Name="EjectButton" HorizontalExpand="True" Margin="0 10 0 0" SetHeight="40"
-                            Text="{Loc 'station-ai-fixer-console-window-station-ai-eject'}">
-                        <TextureRect HorizontalAlignment="Left"
-                                     VerticalAlignment="Center"
-                                     SetSize="32 32"
-                                     Stretch="KeepAspectCentered"
-                                     TexturePath="/Textures/Interface/VerbIcons/eject.svg.192dpi.png">
-                        </TextureRect>
-                    </Button>
-
-                    <!-- Repair button -->
-                    <Button Name="RepairButton" HorizontalExpand="True" Margin="0 10 0 0" SetHeight="40"
-                            Text="{Loc 'station-ai-fixer-console-window-station-ai-repair'}">
-                        <TextureRect HorizontalAlignment="Left"
-                                     VerticalAlignment="Center"
-                                     SetSize="32 32"
-                                     Stretch="KeepAspectCentered"
-                                     TexturePath="/Textures/Interface/hammer_scaled.svg.192dpi.png">
-                        </TextureRect>
-                    </Button>
-
-                    <!-- Purge button -->
-                    <Button Name="PurgeButton" HorizontalExpand="True" Margin="0 10 0 0" SetHeight="40"
-                            Text="{Loc 'station-ai-fixer-console-window-station-ai-purge'}">
-                        <TextureRect HorizontalAlignment="Left"
-                                     VerticalAlignment="Center"
-                                     SetSize="32 32"
-                                     Stretch="KeepAspectCentered"
-                                     TexturePath="/Textures/Interface/VerbIcons/delete_transparent.svg.192dpi.png">
-                        </TextureRect>
-                    </Button>
-
-                </BoxContainer>
-            </BoxContainer>
+            </terminal:TerminalSection>
         </BoxContainer>
-
-        <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'station-ai-fixer-console-window-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'station-ai-fixer-console-window-flavor-right'}" StyleClasses="WindowFooterText"
-                       HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                       VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
-        </BoxContainer>
+        <terminal:TerminalFooter Left="{Loc 'station-ai-fixer-console-window-flavor-left'}" Right="{Loc 'station-ai-fixer-console-window-flavor-right'}" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

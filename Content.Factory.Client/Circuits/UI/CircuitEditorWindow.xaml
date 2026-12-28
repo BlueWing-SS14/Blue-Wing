@@ -2,31 +2,26 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
         xmlns:controls="using:Content.Client.UserInterface.Controls"
-        xmlns:gfx="using:Robust.Client.Graphics"
-        MinSize="600 500"
-        Title="circuit editor console">
-    <BoxContainer Orientation="Vertical">
-        <PanelContainer>
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#1B1B1B"/>
-            </PanelContainer.PanelOverride>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" Align="Center" Margin="4">
-                <controls:ConfirmButton Name="ClearButton" Text="Clear" Disabled="True"/>
-                <controls:ConfirmButton Name="ImportButton" Text="Import"/>
-                <Button Name="ExportButton" Text="Export" Disabled="True"/>
-            </BoxContainer>
-        </PanelContainer>
-        <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
-            <ScrollContainer MinWidth="128" VerticalExpand="True">
-                <PanelContainer>
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="#333333"/>
-                    </PanelContainer.PanelOverride>
-                    <BoxContainer Name="NewGatesContainer" Orientation="Vertical"/>
-                </PanelContainer>
-            </ScrollContainer>
+        SetSize="1000 680"
+        MinSize="700 500"
+        Title="{Loc 'bw-terminal-circuit-title'}">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Label Name="GateCountLabel" Text="{Loc 'bw-terminal-circuit-none'}" HorizontalExpand="True"/>
+            <Button Name="ExportButton" Text="{Loc 'bw-terminal-circuit-export'}" Disabled="True"/>
+            <controls:ConfirmButton Name="ImportButton" Text="{Loc 'bw-terminal-circuit-import'}"/>
+            <controls:ConfirmButton Name="ClearButton" Text="{Loc 'bw-terminal-circuit-clear'}" StyleClasses="negative" Disabled="True"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-circuit-gates'}" SetWidth="190">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="NewGatesContainer" Orientation="Vertical" HorizontalExpand="True"/>
+                </ScrollContainer>
+            </terminal:TerminalSection>
             <BoxContainer Name="InputPortsContainer" Orientation="Vertical" VerticalExpand="True" Align="Center"/>
             <ScrollContainer Name="GatesScroll" HorizontalExpand="True" VerticalExpand="True">
                 <PanelContainer Name="GatesPanel" SetSize="1000 1000">
@@ -35,13 +30,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </ScrollContainer>
             <BoxContainer Name="OutputPortsContainer" Orientation="Vertical" VerticalExpand="True" Align="Center"/>
         </BoxContainer>
-        <PanelContainer>
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#1B1B1B"/>
-            </PanelContainer.PanelOverride>
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Name="GateCountLabel" Text="No circuit inserted!" Align="Center" HorizontalExpand="True" Margin="4"/>
-            </BoxContainer>
-        </PanelContainer>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

@@ -147,7 +147,7 @@
   description: 'A plain sheet of office paper.'
   components:
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
     backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
     contentMargin: 16.0, 16.0, 16.0, 16.0
@@ -200,7 +200,7 @@
     paperType: CaptainsPaper
   - type: PaperVisuals
     headerImagePath: "/Textures/Interface/Paper/paper_heading_captains_thoughts.svg.96dpi.png"
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     backgroundModulate: "#e6e6fa"
     backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
     contentMargin: 32.0, 0.0, 32.0, 16.0
@@ -238,7 +238,7 @@
     - Trash
     - Paper
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
     backgroundModulate: "#9ef5ff"
     contentImageModulate: "#9ef5ff"
@@ -314,7 +314,7 @@
     - Trash
     - Paper
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
     backgroundModulate: "#f7e574"
     contentImageModulate: "#f7e574"
@@ -363,7 +363,7 @@
     - Trash
     - Paper
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
     backgroundModulate: "#f7e574"
     contentImageModulate: "#f7e574"
@@ -402,7 +402,7 @@
         map: ["enum.PaperVisualLayers.Stamp"]
         visible: false
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
     backgroundModulate: "#cccccc"
     contentImageModulate: "#cccccc"

@@ -1,8 +1,8 @@
-ent-SmartlinkLeftHand = левая рука SmartLink
+ent-SmartlinkLeftHand = Левая рука SmartLink
     .desc = Кибернетическая левая рука, позволяющая стрелять «умными» пулями из любого оружия.
-ent-SmartlinkRightHand = правая рука SmartLink
+ent-SmartlinkRightHand = Правая рука SmartLink
     .desc = Кибернетическая правая рука, позволяющая стрелять «умными» пулями из любого оружия.
-ent-RecoilAbsorberLeftHand = левая рука с поглощением отдачи
+ent-RecoilAbsorberLeftHand = Левая рука с поглощением отдачи
     .desc = Кибернетическая левая рука, поглощающая большую часть отдачи дальнобойного оружия.
-ent-RecoilAbsorberRightHand = правая рука с поглощением отдачи
+ent-RecoilAbsorberRightHand = Правая рука с поглощением отдачи
     .desc = Кибернетическая правая рука, поглощающая большую часть отдачи дальнобойного оружия.

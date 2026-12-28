@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
 using Content.Goobstation.Shared.Xenobiology.XenobiologyBountyConsole;
@@ -8,7 +9,7 @@ using Robust.Shared.Timing;
 namespace Content.Goobstation.Client.Xenobiology.XenobiologyBountyConsole;
 
 [GenerateTypedNameReferences]
-public sealed partial class XenobiologyBountyMenu : FancyWindow
+public sealed partial class XenobiologyBountyMenu : TerminalWindow // BW: was FancyWindow
 {
     public Action<string>? OnFulfillButtonPressed;
     public Action<string>? OnSkipButtonPressed;

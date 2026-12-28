@@ -1,2 +1,2 @@
-ent-ClothingMaskBandRev = тёмно-зелёная бандана
+ent-ClothingMaskBandRev = Тёмно-зелёная бандана
     .desc = Чтобы скрыть личность или прикрыть волосы.

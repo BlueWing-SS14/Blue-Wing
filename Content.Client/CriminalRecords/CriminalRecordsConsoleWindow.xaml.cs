@@ -1,3 +1,5 @@
+using Content.Client._BW.Terminal; // BW
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration;
@@ -22,7 +24,7 @@ namespace Content.Client.CriminalRecords;
 
 // TODO: dedupe shitcode from general records theres a lot
 [GenerateTypedNameReferences]
-public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
+public sealed partial class CriminalRecordsConsoleWindow : TerminalWindow // BW: was FancyWindow
 {
     private readonly IPlayerManager _player;
     private readonly IPrototypeManager _proto;
@@ -250,7 +252,7 @@ public sealed partial class CriminalRecordsConsoleWindow : FancyWindow
             var message = FormattedMessage.FromMarkupOrThrow(Loc.GetString($"criminal-records-console-{criminalRecord.Status.ToString().ToLower()}-reason"));
             message.AddText($": {reason}");
 
-            WantedReason.SetMessage(message);
+            WantedReason.SetMessage(message, TerminalPalette.Text); // BW: console colour
             WantedReason.Visible = true;
         }
         else

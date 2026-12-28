@@ -1,4 +1,4 @@
-ent-MarkerBeacon = маячок-маркер
+ent-MarkerBeacon = Маячок-маркер
     .desc = Освещает вам путь сквозь тьму. Полезен, чтобы не заблудиться на обширных ландшафтах.
     .suffix = Незакреплён
 ent-MarkerBeaconActive = { ent-MarkerBeacon }
@@ -10,5 +10,5 @@ ent-MarkerBeaconAnchored = { ent-MarkerBeacon }
 ent-MarkerBeaconActiveAnchored = { ent-MarkerBeaconActive }
     .desc = { ent-MarkerBeaconActive.desc }
     .suffix = Закреплён, активен
-ent-BoxMarkerBeacons = раздатчик маячков-маркеров
+ent-BoxMarkerBeacons = Раздатчик маячков-маркеров
     .desc = Выдаёт 30 маячков-маркеров, крайне полезных для исследования космоса и планет.

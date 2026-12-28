@@ -21,10 +21,10 @@ public sealed class MailingUnitBoundUserInterface : BoundUserInterface
         SendPredictedMessage(new DisposalUnitUiButtonPressedMessage(button));
     }
 
-    private void TargetSelected(ItemList.ItemListSelectedEventArgs args)
+    // BW: the window has cards and not a list
+    private void TargetSelected(string target)
     {
-        var item = args.ItemList[args.ItemIndex];
-        SendPredictedMessage(new TargetSelectedMessage(item.Text));
+        SendPredictedMessage(new TargetSelectedMessage(target));
     }
 
     protected override void Open()
@@ -34,11 +34,11 @@ public sealed class MailingUnitBoundUserInterface : BoundUserInterface
         _mailingUnitWindow = this.CreateWindow<MailingUnitWindow>();
         _mailingUnitWindow.OpenCenteredRight();
 
-        _mailingUnitWindow.Eject.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Eject);
-        _mailingUnitWindow.Engage.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Engage);
-        _mailingUnitWindow.Power.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Power);
+        _mailingUnitWindow.Panel.Eject.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Eject);
+        _mailingUnitWindow.Panel.Engage.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Engage);
+        _mailingUnitWindow.Panel.Power.OnPressed += _ => ButtonPressed(DisposalUnitUiButton.Power);
 
-        _mailingUnitWindow.TargetListContainer.OnItemSelected += TargetSelected;
+        _mailingUnitWindow.OnTargetSelected += TargetSelected; // BW
 
         if (EntMan.TryGetComponent(Owner, out MailingUnitComponent? component))
         {
@@ -66,14 +66,7 @@ public sealed class MailingUnitBoundUserInterface : BoundUserInterface
         _mailingUnitWindow.Title = string.IsNullOrEmpty(entity.Comp.Tag)
             ? Loc.GetString("ui-mailing-unit-window-title", ("name", name))
             : Loc.GetString("ui-mailing-unit-window-title-tagged", ("tag", entity.Comp.Tag));
-        _mailingUnitWindow.Target.Text = entity.Comp.Target;
-
-        var entries = entity.Comp.TargetList.Select(target => new ItemList.Item(_mailingUnitWindow.TargetListContainer)
-        {
-            Text = target,
-            Selected = target == entity.Comp.Target
-        }).ToList();
-        _mailingUnitWindow.TargetListContainer.SetItems(entries);
+        _mailingUnitWindow.SetTargets(entity.Comp.TargetList, entity.Comp.Target); // BW
 
         if (!EntMan.TryGetComponent(entity.Owner, out DisposalUnitComponent? disposals))
             return;
@@ -83,11 +76,12 @@ public sealed class MailingUnitBoundUserInterface : BoundUserInterface
         var fullPressure = disposalSystem.EstimatedFullPressure((Owner, disposals));
         var pressurePerSecond = disposals.PressurePerSecond;
 
-        _mailingUnitWindow.UnitState.Text = Loc.GetString($"disposal-unit-state-{disposalState}");
-        _mailingUnitWindow.FullPressure = fullPressure;
-        _mailingUnitWindow.PressurePerSecond = pressurePerSecond;
-        _mailingUnitWindow.PressureBar.UpdatePressure(fullPressure, pressurePerSecond);
-        _mailingUnitWindow.Power.Pressed = EntMan.System<PowerReceiverSystem>().IsPowered(Owner);
-        _mailingUnitWindow.Engage.Pressed = disposals.Engaged;
+        // BW
+        _mailingUnitWindow.Panel.Populate(
+            EntMan.System<PowerReceiverSystem>().IsPowered(Owner),
+            disposals.Engaged,
+            disposalState,
+            fullPressure,
+            pressurePerSecond);
     }
 }

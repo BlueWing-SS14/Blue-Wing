@@ -26,6 +26,7 @@ public sealed class PowerChargeState : BoundUserInterfaceState
     public short PowerDraw;
     public short PowerDrawMax;
     public short EtaSeconds;
+    public short RatedPower; // BW: the mark on the wattmeter
 
     public PowerChargeState(
         bool on,
@@ -33,8 +34,10 @@ public sealed class PowerChargeState : BoundUserInterfaceState
         PowerChargePowerStatus powerStatus,
         short powerDraw,
         short powerDrawMax,
-        short etaSeconds)
+        short etaSeconds,
+        short ratedPower = 0) // BW
     {
+        RatedPower = ratedPower; // BW
         On = on;
         Charge = charge;
         PowerStatus = powerStatus;

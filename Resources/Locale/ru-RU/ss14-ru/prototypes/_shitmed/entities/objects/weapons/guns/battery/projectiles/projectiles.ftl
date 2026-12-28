@@ -1,4 +1,4 @@
 ent-BaseBulletStarlight = БазоваяПуля
     .desc = Если вы это видите, вы, вероятно, мертвы!
-ent-BulletDeclone = заряд деклонера
+ent-BulletDeclone = Заряд деклонера
     .desc = { ent-BaseBulletStarlight.desc }

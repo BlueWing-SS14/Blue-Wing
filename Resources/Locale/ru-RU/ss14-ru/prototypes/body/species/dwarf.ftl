@@ -1,4 +1,4 @@
-ent-AppearanceDwarf = внешность дворфа
+ent-AppearanceDwarf = Внешность дворфа
     .desc = { ent-AppearanceHuman.desc }
 ent-MobDwarf = Урист МакХэндс Дворф
     .desc = { ent-AppearanceDwarf.desc }

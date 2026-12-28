@@ -1,4 +1,4 @@
-ent-AppearanceHuman = внешность человека
+ent-AppearanceHuman = Внешность человека
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobHuman = Урист МакЧеловек
     .desc = { ent-AppearanceHuman.desc }

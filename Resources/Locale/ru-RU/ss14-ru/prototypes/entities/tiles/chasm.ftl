@@ -1,4 +1,4 @@
-ent-FloorChasmEntity = бездна
+ent-FloorChasmEntity = Бездна
     .desc = Дно даже не видно.
 ent-FloorChromiteChasm = { ent-FloorChasmEntity }
     .desc = { ent-FloorChasmEntity.desc }

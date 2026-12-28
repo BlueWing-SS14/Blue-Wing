@@ -8,6 +8,7 @@
   showInVote: false
   description: blood-cult-description
   rules:
+  - DegradationEventScheduler
   # No SubGamemodesRule because round ends when cultists die
   - BloodCult
   - BasicStationEventScheduler

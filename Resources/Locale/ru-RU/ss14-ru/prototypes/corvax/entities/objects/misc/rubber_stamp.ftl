@@ -1,5 +1,5 @@
-ent-RubberStampIAA = печать агента внутренних дел
+ent-RubberStampIAA = Печать агента внутренних дел
     .desc = { ent-RubberStampBase.desc }
     .suffix = НЕ МАППИТЬ
-ent-RubberStampMagistrate = печать магистрата
+ent-RubberStampMagistrate = Печать магистрата
     .desc = { ent-RubberStampBase.desc }

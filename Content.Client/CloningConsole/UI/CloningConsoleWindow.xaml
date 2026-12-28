@@ -7,62 +7,46 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
-            Title="{Loc 'comp-pda-ui-menu-title'}"
-            SetSize="400 400"
-            MinSize="400 400">
-    <TabContainer Name="MasterTabContainer">
-        <BoxContainer Name="Scanner"
-                      Orientation="Vertical"
-                      VerticalExpand="True"
-                      HorizontalExpand="True"
-                      MinSize="100 150">
-            <PanelContainer VerticalExpand="True" StyleClasses="BackgroundPanelDark">
-                <BoxContainer Name="GeneticScannerContents" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" Text="{Loc 'cloning-console-window-scanner-details-label'}" />
-                    <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
-                        <RichTextLabel Name="ScannerInfoLabel"
-                                       Access="Public"
-                                       HorizontalExpand="True" />
-                        <Button Name="CloneButton"
-                                Access="Public"
-                                Text="{Loc 'cloning-console-window-clone-button-text'}"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center" />
-                    </BoxContainer>
+<!-- BW: relaid as a terminal, one section for each linked machine -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+            xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+            Title="{Loc 'cloning-console-window-title'}"
+            SetSize="560 420"
+            MinSize="560 420">
+    <BoxContainer Name="Scanner" Orientation="Vertical" SeparationOverride="8">
+        <terminal:TerminalSection Title="{Loc 'cloning-console-window-scanner-details-label'}" VerticalExpand="True">
+            <Control>
+                <BoxContainer Name="GeneticScannerContents" Orientation="Vertical" SeparationOverride="6">
+                    <terminal:TerminalText Name="ScannerInfoLabel" Access="Public" HorizontalExpand="True" />
                     <Label Name="CloningActivity"
-                            Text="{Loc 'cloning-console-component-msg-empty'}"
-                            Access="Public"
-                            HorizontalAlignment="Center"
-                            HorizontalExpand="True" />
+                           Text="{Loc 'cloning-console-component-msg-empty'}"
+                           Access="Public"
+                           StyleClasses="TerminalWarning" />
+                    <Control VerticalExpand="True" />
+                    <Button Name="CloneButton" Access="Public" StyleClasses="positive"
+                            Text="{Loc 'cloning-console-window-clone-button-text'}" />
                 </BoxContainer>
-                <BoxContainer Name="GeneticScannerMissing" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Loc 'cloning-console-window-no-scanner-detected-label'}" />
+                <BoxContainer Name="GeneticScannerMissing" Orientation="Vertical">
+                    <terminal:TerminalText Text="{Loc 'cloning-console-window-no-scanner-detected-label'}" VerticalExpand="True" VerticalAlignment="Center" />
                 </BoxContainer>
-                <BoxContainer Name="GeneticScannerFar" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Loc 'cloning-console-window-scanner-far-label'}" />
+                <BoxContainer Name="GeneticScannerFar" Orientation="Vertical">
+                    <terminal:TerminalText Text="{Loc 'cloning-console-window-scanner-far-label'}" VerticalExpand="True" VerticalAlignment="Center" />
                 </BoxContainer>
-            </PanelContainer>
-            <Control MinSize="50 5" />
-            <PanelContainer VerticalExpand="True" StyleClasses="BackgroundPanelDark">
-                <BoxContainer Name="CloningPodContents" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" Text="{Loc 'cloning-console-window-pod-details-label'}" />
-                    <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                        <RichTextLabel Name="ClonerInfoLabel"
-                                Access="Public"
-                                HorizontalExpand="True" />
-                        <RichTextLabel Name="ClonerBrainActivity"
-                                Access="Public"
-                                HorizontalExpand="True"/>
-                    </BoxContainer>
+            </Control>
+        </terminal:TerminalSection>
+        <terminal:TerminalSection Title="{Loc 'cloning-console-window-pod-details-label'}" VerticalExpand="True">
+            <Control>
+                <BoxContainer Name="CloningPodContents" Orientation="Vertical" SeparationOverride="6">
+                    <terminal:TerminalText Name="ClonerInfoLabel" Access="Public" HorizontalExpand="True" />
+                    <terminal:TerminalText Name="ClonerBrainActivity" Access="Public" HorizontalExpand="True" />
                 </BoxContainer>
-                <BoxContainer Name="CloningPodMissing" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Loc 'cloning-console-window-no-clone-pod-detected-label'}" />
+                <BoxContainer Name="CloningPodMissing" Orientation="Vertical">
+                    <terminal:TerminalText Text="{Loc 'cloning-console-window-no-clone-pod-detected-label'}" VerticalExpand="True" VerticalAlignment="Center" />
                 </BoxContainer>
-                <BoxContainer Name="CloningPodFar" Margin="5 5 5 5" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
-                    <Label HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Loc 'cloning-console-window-clone-pod-far-label'}" />
+                <BoxContainer Name="CloningPodFar" Orientation="Vertical">
+                    <terminal:TerminalText Text="{Loc 'cloning-console-window-clone-pod-far-label'}" VerticalExpand="True" VerticalAlignment="Center" />
                 </BoxContainer>
-            </PanelContainer>
-        </BoxContainer>
-    </TabContainer>
-</DefaultWindow>
+            </Control>
+        </terminal:TerminalSection>
+    </BoxContainer>
+</terminal:TerminalWindow>

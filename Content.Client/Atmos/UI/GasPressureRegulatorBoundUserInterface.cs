@@ -1,3 +1,4 @@
+using Content.Client._BW.Device; // BW
 using Content.Shared.Atmos.Piping.Binary.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Localizations;
@@ -16,12 +17,16 @@ public sealed class GasPressureRegulatorBoundUserInterface(EntityUid owner, Enum
 
         _window = this.CreateWindow<GasPressureRegulatorWindow>();
 
-        _window.SetEntity(Owner);
 
         _window.ThresholdPressureChanged += OnThresholdChanged;
 
         if (EntMan.TryGetComponent(Owner, out GasPressureRegulatorComponent? comp))
+        // BW start
+        {
             _window.SetThresholdPressureInput(comp.Threshold);
+            _window.SetPlate(comp.MaxTransferRate, MakerPlate.Serial(EntMan, Owner));
+        }
+        // BW end
 
         Update();
     }

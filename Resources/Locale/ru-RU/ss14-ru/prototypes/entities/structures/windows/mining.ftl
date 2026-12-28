@@ -1,4 +1,4 @@
-ent-MiningWindow = шахтёрское окно
+ent-MiningWindow = Шахтёрское окно
     .desc = { ent-BaseWindowStructure.desc }
 ent-MiningWindowDiagonal = { ent-MiningWindow }
     .desc = { ent-MiningWindow.desc }

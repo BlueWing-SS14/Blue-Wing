@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets;
 using Content.Shared.Chat;
 using Content.Trauma.Common.CollectiveMind;
 
@@ -8,20 +9,15 @@ public sealed partial class ChannelSelectorButton
 {
     public void UpdateChannelSelectButton(ChatSelectChannel channel, Shared.Radio.RadioChannelPrototype? radio, CollectiveMindPrototype? collectiveMind = null)
     {
-        if (radio != null)
-        {
-            Text = Loc.GetString(radio.Name);
-            Modulate = radio?.Color ?? ChannelSelectColor(channel);
-        }
-        else if (collectiveMind != null)
-        {
-            Text = Loc.GetString(collectiveMind.Name);
-            Modulate = collectiveMind.Color;
-        }
-        else
-        {
-            Text = ChannelSelectorName(channel);
-            Modulate = ChannelSelectColor(channel);
-        }
+        // BW start: a prompt in the colour of the channel, tinting the whole key would mud it
+        var (name, color) = radio != null
+            ? (Loc.GetString(radio.Name), radio.Color)
+            : collectiveMind != null
+                ? (Loc.GetString(collectiveMind.Name), collectiveMind.Color)
+                : (ChannelSelectorName(channel), ChannelSelectColor(channel));
+
+        Text = Loc.GetString("bw-terminal-chat-prompt", ("channel", name));
+        Label.FontColorOverride = TerminalPalette.Readable(color);
+        // BW end
     }
 }

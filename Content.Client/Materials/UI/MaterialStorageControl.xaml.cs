@@ -27,9 +27,55 @@ public sealed partial class MaterialStorageControl : ScrollContainer
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         InitializeTrauma(); // Trauma
+        EjectHead.MinWidth = EjectSteps.Length * (EjectKeyWidth + 4) - 4; // BW
 
         _materialStorage = _entityManager.System<MaterialStorageSystem>();
     }
+
+    // BW start: what the chosen product takes
+    public static readonly int[] EjectSteps = { 1, 5, 10 };
+    public const float EjectKeyWidth = 32;
+
+    /// <summary>
+    ///     Whether the stocks are drawn as bars against the largest of them.
+    /// </summary>
+    public bool Compare { get; set; }
+
+    private void ApplyCompare()
+    {
+        CompareLabel.Visible = Compare && Head.Visible;
+        if (!Compare)
+            return;
+
+        var largest = 0f;
+        foreach (var child in MaterialList.Children)
+        {
+            if (child is MaterialDisplay display)
+                largest = MathF.Max(largest, display.Sheets);
+        }
+
+        foreach (var child in MaterialList.Children)
+        {
+            (child as MaterialDisplay)?.Compare(largest);
+        }
+    }
+
+    private Dictionary<string, int> _use = new();
+
+    public void SetUse(Dictionary<string, int> use)
+    {
+        _use = use;
+        ApplyUse();
+    }
+
+    private void ApplyUse()
+    {
+        foreach (var display in MaterialList.Children.OfType<MaterialDisplay>())
+        {
+            display.SetUse(_use.GetValueOrDefault(display.Material));
+        }
+    }
+    // BW end
 
     public void SetOwner(EntityUid owner)
     {
@@ -95,6 +141,12 @@ public sealed partial class MaterialStorageControl : ScrollContainer
 
         _currentMaterials = mats;
         NoMatsLabel.Visible = MaterialList.ChildCount == 1;
+        // BW start
+        Head.Visible = !NoMatsLabel.Visible;
+        EjectHead.Visible = canEject;
+        ApplyUse();
+        ApplyCompare();
+        // BW end
         SiloLinkedLabel.Visible = _entityManager.TryGetComponent<OreSiloClientComponent>(_owner.Value, out var client) && client.Silo != null;
     }
 }

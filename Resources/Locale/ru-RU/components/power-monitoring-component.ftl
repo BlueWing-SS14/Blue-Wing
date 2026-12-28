@@ -20,7 +20,7 @@ power-monitoring-window-show-inactive-consumers = Показать неакти�
 power-monitoring-window-show-cable-networks = Отображения электросетей различного вольтажа
 power-monitoring-window-show-hv-cable = Высокого
 power-monitoring-window-show-mv-cable = Среднего
-power-monitoring-window-show-lv-cable = Низкового
+power-monitoring-window-show-lv-cable = Низкого
 
 power-monitoring-window-flavor-left = [user@Нанотрейзен] $run power_net_query
 power-monitoring-window-flavor-right = v1.3ru

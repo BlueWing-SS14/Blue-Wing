@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using System.Linq;
 using System.Numerics;
 using Content.Client.Computer;
@@ -17,7 +18,7 @@ using IncrementalUIState = Content.Shared.SensorMonitoring.SensorMonitoringIncre
 namespace Content.Client.SensorMonitoring;
 
 [GenerateTypedNameReferences]
-public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindow<ConsoleUIState>
+public sealed partial class SensorMonitoringWindow : TerminalWindow, IComputerWindow<ConsoleUIState> // BW: was FancyWindow
 {
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private ILocalizationManager _loc = default!;
@@ -133,13 +134,13 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
 
         foreach (var sensor in _sensorData.Values)
         {
-            var labelName = new Label { Text = sensor.Name, StyleClasses = { StyleClass.LabelHeading } };
+            var labelName = new Label { Text = sensor.Name, StyleClasses = { TerminalClass.Title } /* BW */ };
             var labelAddress = new Label
             {
                 Text = sensor.Address,
                 Margin = new Thickness(4, 0),
                 VerticalAlignment = VAlignment.Bottom,
-                StyleClasses = { StyleClass.LabelWeak }
+                StyleClasses = { TerminalClass.Hint } // BW
             };
 
             Asdf.AddChild(new BoxContainer
@@ -158,15 +159,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
                 // TODO: Better way to do this?
                 var lastSample = stream.Samples.Last();
 
-                Asdf.AddChild(new BoxContainer
-                {
-                    Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                    Children =
-                    {
-                        new Label { Text = stream.Name, StyleClasses = { "Monospace" }, HorizontalExpand = true },
-                        new Label { Text = FormatValue(stream.Unit, lastSample.Value) }
-                    }
-                });
+                Asdf.AddChild(new TerminalField { Key = stream.Name, Value = FormatValue(stream.Unit, lastSample.Value) }); // BW
 
                 Asdf.AddChild(new GraphView(stream.Samples, startTime, curTime, maxValue * 1.1f, this) { MinHeight = 150 });
                 Asdf.AddChild(new Separator { StyleClasses = { StyleClass.LowDivider } });
@@ -259,7 +252,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
 
                 if (float.IsFinite(lastPoint.X))
                 {
-                    handle.DrawLine(lastPoint, newPoint, Color.White);
+                    handle.DrawLine(lastPoint, newPoint, TerminalPalette.Bright); // BW: was white
 
                     vertices[countVtx++] = lastPoint;
                     vertices[countVtx++] = lastPoint with { Y = PixelHeight };
@@ -273,7 +266,7 @@ public sealed partial class SensorMonitoringWindow : FancyWindow, IComputerWindo
             }
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList,
                 vertices.AsSpan(0, countVtx),
-                Color.White.WithAlpha(0.1f));
+                TerminalPalette.Text.WithAlpha(0.15f));
         }
     }
 }

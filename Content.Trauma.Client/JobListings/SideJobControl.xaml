@@ -12,8 +12,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 StyleClasses="negative"
                 MinWidth="64"
                 HorizontalAlignment="Right"
-                Text="Cancel"
-                ConfirmationText="Sure?"/>
+                Text="{Loc 'bw-window-cancel'}"
+                ConfirmationText="{Loc 'bw-window-sure'}"/> <!-- BW -->
             <Button
                 Name="AcceptButton"
                 MinWidth="64"

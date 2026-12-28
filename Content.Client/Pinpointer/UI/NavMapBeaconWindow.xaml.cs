@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
 using Content.Shared.Pinpointer;
@@ -46,6 +47,7 @@ public sealed partial class NavMapBeaconWindow : FancyWindow
         UpdateVisibleButton(navMap.Enabled);
         LabelLineEdit.Text = navMap.Text ?? string.Empty;
         ColorSelector.Color = navMap.Color;
+        TryEnableApplyButton(); // BW: shows the mark
     }
 
     private void UpdateVisibleButton(bool value)
@@ -68,6 +70,11 @@ public sealed partial class NavMapBeaconWindow : FancyWindow
 
     private void TryEnableApplyButton()
     {
+        // BW start
+        Preview.Text = LabelLineEdit.Text;
+        Preview.FontColorOverride = VisibleButton.Pressed ? ColorSelector.Color : DevicePalettes.TextFaint;
+        // BW end
+
         ApplyButton.Disabled = LabelLineEdit.Text == (_defaultLabel ?? string.Empty) &&
                                VisibleButton.Pressed == _defaultEnabled &&
                                ColorSelector.Color == _defaultColor;

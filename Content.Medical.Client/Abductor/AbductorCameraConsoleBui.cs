@@ -46,7 +46,7 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
         if (_window != null) return;
 
         _window = this.CreateWindow<AbductorCameraConsoleWindow>();
-        _window.Title = "Intercepted cameras.";
+        _window.Title = Loc.GetString("bw-window-abductor-cameras"); // BW
 
         _window.StationsButton.OnPressed += _ =>
         {
@@ -116,8 +116,8 @@ public sealed class AbductorCameraConsoleBui : BoundUserInterface
         _window.Title = State is not AbductorCameraConsoleBuiState state
             || _station == null
             || !state.Stations.TryGetValue(_station.Value, out var station)
-            ? "Stations"
-            : $"Station - {station.Name}";
+            ? Loc.GetString("bw-window-abductor-stations") // BW
+            : Loc.GetString("bw-window-abductor-station", ("name", station.Name)); // BW
     }
 
     private enum ViewType

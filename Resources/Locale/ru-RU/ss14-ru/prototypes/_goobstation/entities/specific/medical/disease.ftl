@@ -1,2 +1,2 @@
-ent-LiveInjector = живой инъектор
+ent-LiveInjector = Живой инъектор
     .desc = Заражает людей болезнью.

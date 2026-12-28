@@ -1,2 +1,2 @@
-ent-KitchenDeepFryer = фритюрница
+ent-KitchenDeepFryer = Фритюрница
     .desc = Во фритюре можно жарить что угодно! Я правда имею в виду ВСЁ.

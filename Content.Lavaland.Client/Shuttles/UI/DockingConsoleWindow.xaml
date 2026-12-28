@@ -2,22 +2,25 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        SetSize="500 500">
-    <BoxContainer Orientation="Vertical">
-	    <ScrollContainer SetHeight="256" HorizontalExpand="True">
-    	    <ItemList Name="Destinations"/> <!-- Populated from comp.Destinations -->
-	    </ScrollContainer>
-        <controls:StripeBack MinSize="48 48">
-            <Label Text="{Loc 'shuttle-console-ftl-label'}" VerticalExpand="True" HorizontalAlignment="Center"/>
-        </controls:StripeBack>
-	    <Label Name="MapFTLState" Text="{Loc 'shuttle-console-ftl-state-Available'}" VerticalAlignment="Stretch" HorizontalAlignment="Center"/>
-    	<ProgressBar Name="FTLBar" HorizontalExpand="True" Margin="5" MinValue="0.0" MaxValue="1.0" Value="1.0" SetHeight="32"/>
-	    <controls:StripeBack HorizontalExpand="True">
-    	    <Button Name="FTLButton" Text="{Loc 'docking-console-ftl'}" Disabled="False" SetSize="128 48" Margin="5" HorizontalAlignment="Left"/>
-            <Button Name="ShuttleCallButton" Text="{Loc 'docking-console-call'}" Disabled="False" SetSize="128 48" Margin="5" HorizontalAlignment="Right"/>
-		</controls:StripeBack>
-        <Label Name="MapFTLMessage" Text="{Loc 'docking-console-ftl-message-Unknown'}" VerticalAlignment="Bottom" HorizontalAlignment="Center"/>
-	</BoxContainer>
-</controls:FancyWindow>
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
+        SetSize="460 460"
+        MinSize="400 380">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-docking-destinations'}" VerticalExpand="True">
+            <ItemList Name="Destinations"/> <!-- Populated from comp.Destinations -->
+        </terminal:TerminalSection>
+        <terminal:TerminalSection Title="{Loc 'shuttle-console-ftl-label'}">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <Label Name="MapFTLState" Text="{Loc 'shuttle-console-ftl-state-Available'}" StyleClasses="TerminalBig" Align="Center"/>
+                <terminal:TerminalGauge Name="FTLBar" Low="0" Cells="36" Level="1" HorizontalAlignment="Center"/>
+                <Label Name="MapFTLMessage" Text="{Loc 'docking-console-ftl-message-Unknown'}" StyleClasses="TerminalHint" Align="Center"/>
+            </BoxContainer>
+        </terminal:TerminalSection>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="FTLButton" Text="{Loc 'bw-terminal-docking-launch'}" HorizontalExpand="True"/>
+            <Button Name="ShuttleCallButton" Text="{Loc 'docking-console-call'}" HorizontalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</terminal:TerminalWindow>

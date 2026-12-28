@@ -1,12 +1,12 @@
-ent-ClothingModsuitContractor = блок управления модсьютом контрактника
+ent-ClothingModsuitContractor = Блок управления модсьютом контрактника
     .desc = Главный контроллер модсьюта контрактника.
-ent-ClothingModsuitGauntletsContractor = перчатки модсьюта контрактника
+ent-ClothingModsuitGauntletsContractor = Перчатки модсьюта контрактника
     .desc = Пара перчаток для модсьюта контрактника.
-ent-ClothingModsuitHelmetContractor = шлем модсьюта контрактника
+ent-ClothingModsuitHelmetContractor = Шлем модсьюта контрактника
     .desc = Современный шлем, разработанный Синдикатом для модсьюта контрактника. Имеет встроенный ИЛС.
-ent-ClothingModsuitChestplateContractor = нагрудник модсьюта контрактника
+ent-ClothingModsuitChestplateContractor = Нагрудник модсьюта контрактника
     .desc = Современный нагрудник, разработанный Синдикатом для модсьюта контрактника. Включает приводные сервоприводы, снижающие нагрузку от снаряжения.
-ent-ClothingModsuitBootsContractor = ботинки модсьюта контрактника
+ent-ClothingModsuitBootsContractor = Ботинки модсьюта контрактника
     .desc = Современные магнитные ботинки для модсьюта контрактника. Пока костюм запитан, они не замедляют владельца.
 ent-SuitStorageContractor = { ent-SuitStorageBase }
     .desc = { ent-SuitStorageBase.desc }

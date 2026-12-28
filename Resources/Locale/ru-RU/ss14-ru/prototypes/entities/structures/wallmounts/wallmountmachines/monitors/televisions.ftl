@@ -1,5 +1,5 @@
-ent-WallmountTelevision = телевизор
+ent-WallmountTelevision = Телевизор
     .desc = Наконец-то тут появился нормальный сигнал...
     .suffix = Развлечения
-ent-WallmountTelevisionFrame = каркас телевизора
+ent-WallmountTelevisionFrame = Каркас телевизора
     .desc = О, плоский экран. И всё же просто рама...

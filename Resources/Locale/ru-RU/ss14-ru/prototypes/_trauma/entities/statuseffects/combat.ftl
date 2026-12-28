@@ -1,10 +1,10 @@
-ent-StatusEffectFlip = кувырок
+ent-StatusEffectFlip = Кувырок
     .desc = { ent-StatusEffectBase.desc }
-ent-StatusEffectProjectileImmunity = уклонение от пуль
+ent-StatusEffectProjectileImmunity = Уклонение от пуль
     .desc = { ent-StatusEffectBase.desc }
-ent-StatusEffectFlipDesword = кувырок и уклонение
+ent-StatusEffectFlipDesword = Кувырок и уклонение
     .desc = { ent-StatusEffectSpeed.desc }
-ent-CounterAttackingStatusEffect = контратака
+ent-CounterAttackingStatusEffect = Контратака
     .desc = { ent-StatusEffectBase.desc }
-ent-BlockCounterAttackStatusEffect = контратака заблокирована
+ent-BlockCounterAttackStatusEffect = Контратака заблокирована
     .desc = { ent-StatusEffectBase.desc }

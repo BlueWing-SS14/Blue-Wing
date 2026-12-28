@@ -1,40 +1,32 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                           xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                           xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                            Title="{Loc 'emergency-shuttle-console-window-title'}"
-                           MinSize="400 400">
-<BoxContainer Orientation="Vertical"
-              Margin="5">
-    <Label Name="Countdown"
-           HorizontalAlignment="Center"
-           Text="00:00"/>
-    <BoxContainer Name="EngineStatusContainer"
-                  HorizontalAlignment="Center">
-        <Label HorizontalAlignment="Center"
-               Text="{Loc 'emergency-shuttle-ui-engines'}"/>
-        <Label Name="EngineStatus"
-               HorizontalAlignment="Center"
-               FontColorOverride="#FFA500"
-               Text="{Loc 'emergency-shuttle-ui-idle'}"/>
+                           SetSize="460 440"
+                           MinSize="420 400">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-emergency-launch'}">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <Label Name="Countdown" Text="00:00" StyleClasses="TerminalBig" Align="Center" />
+                <terminal:TerminalField Name="EngineStatusContainer" Key="{Loc 'bw-terminal-emergency-engines'}">
+                    <Label Name="EngineStatus" Text="{Loc 'emergency-shuttle-ui-idle'}" StyleClasses="TerminalWarning" />
+                </terminal:TerminalField>
+            </BoxContainer>
+        </terminal:TerminalSection>
+        <terminal:TerminalSection Title="{Loc 'emergency-shuttle-ui-early-authorize'}" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <terminal:TerminalField Name="AuthorizationsTextContainer" Key="{Loc 'emergency-shuttle-ui-authorizations'}">
+                    <Label Name="AuthorizationCount" StyleClasses="TerminalValue" />
+                </terminal:TerminalField>
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="AuthorizationsContainer" Orientation="Vertical" />
+                </ScrollContainer>
+                <BoxContainer Name="AuthorizeContainer" Orientation="Horizontal" SeparationOverride="4">
+                    <Button Name="AuthorizeButton" Text="{Loc 'bw-terminal-emergency-authorize'}" HorizontalExpand="True" StyleClasses="positive" />
+                    <Button Name="RepealButton" Text="{Loc 'bw-terminal-emergency-repeal'}" HorizontalExpand="True" />
+                    <Button Name="RepealAllButton" Text="{Loc 'emergency-shuttle-ui-repeal-all'}" HorizontalExpand="True" StyleClasses="negative" />
+                </BoxContainer>
+            </BoxContainer>
+        </terminal:TerminalSection>
     </BoxContainer>
-    <BoxContainer Name="LaunchContainer">
-        <Label Text="{Loc 'emergency-shuttle-ui-early-authorize'}"/>
-        <Button Name="RepealAllButton" Text="{Loc 'emergency-shuttle-ui-repeal-all'}"/>
-    </BoxContainer>
-    <!-- Spacer -->
-    <BoxContainer Name="AuthorizeContainer">
-        <Button Name="AuthorizeButton"
-                Text="{Loc 'emergency-shuttle-ui-authorize'}"/>
-        <Button Name="RepealButton" Text="{Loc 'emergency-shuttle-ui-repeal'}"/>
-    </BoxContainer>
-    <BoxContainer Name="AuthorizationsTextContainer">
-        <Label Text="{Loc 'emergency-shuttle-ui-authorizations'}"/>
-        <Label Name="AuthorizationCount"
-               Text=""
-               HorizontalAlignment="Right"
-               Align="Right"
-               HorizontalExpand="True"/>
-    </BoxContainer>
-    <!-- Spacer -->
-    <BoxContainer Name="AuthorizationsContainer" Orientation="Vertical"/>
-</BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

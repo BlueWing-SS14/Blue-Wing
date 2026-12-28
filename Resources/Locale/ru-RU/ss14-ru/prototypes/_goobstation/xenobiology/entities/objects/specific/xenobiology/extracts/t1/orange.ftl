@@ -1,2 +1,2 @@
-ent-OrangeSlimeExtract = экстракт оранжевого слайма
+ent-OrangeSlimeExtract = Экстракт оранжевого слайма
     .desc = { ent-BaseSlimeExtract.desc }

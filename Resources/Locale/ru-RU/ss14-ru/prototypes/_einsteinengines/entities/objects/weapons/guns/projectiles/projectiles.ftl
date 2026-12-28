@@ -8,5 +8,5 @@ ent-BulletGrenadeSpread00Buckshot = { ent-PelletShotgun }
     .desc = { ent-PelletShotgun.desc }
 ent-BulletGrenadeSpread0000Buckshot = { ent-PelletShotgun }
     .desc = { ent-PelletShotgun.desc }
-ent-BulletGrenadeSlug = пулевая граната
+ent-BulletGrenadeSlug = Пулевая граната
     .desc = { ent-BaseBullet.desc }

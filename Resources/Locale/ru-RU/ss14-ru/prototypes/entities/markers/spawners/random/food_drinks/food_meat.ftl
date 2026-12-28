@@ -1,2 +1,2 @@
-ent-RandomMeat = спавнер случайный мясо
+ent-RandomMeat = Спавнер случайный мясо
     .desc = { ent-MarkerBase.desc }

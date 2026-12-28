@@ -1,5 +1,5 @@
-ent-ChemistryBottleFormaldehyde = бутылка бальзамирующей жидкости
+ent-ChemistryBottleFormaldehyde = Бутылка бальзамирующей жидкости
     .desc = { ent-BaseChemistryBottleFilled.desc }
     .suffix = формальдегид
-ent-CrateMorgue = ящик морговых припасов
+ent-CrateMorgue = Ящик морговых припасов
     .desc = Содержит: шприц, 3 бутылки бальзамирующей жидкости, 4 мешка для трупов.

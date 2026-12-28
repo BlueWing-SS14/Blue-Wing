@@ -7,10 +7,24 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a circuit board with jumpers -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                xmlns:ui="clr-namespace:Content.Client.UserInterface"
-                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                Title="{Loc door-electronics-configuration-title}">
-    <Control Name="AccessLevelControlContainer" />
-
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceMachine"
+    Title="{Loc door-electronics-configuration-title}" MinSize="480 320" SetSize="800 600">
+    <BoxContainer Orientation="Vertical" Margin="14 12 14 12">
+        <PanelContainer StyleClasses="DeviceBoard" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="12 12 12 14">
+                <PanelContainer StyleClasses="DeviceScreen">
+                    <Label Name="CountLabel" StyleClasses="DeviceReadoutGreen" Margin="6 2" />
+                </PanelContainer>
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                    <Control Name="AccessLevelControlContainer" HorizontalExpand="True" />
+                </ScrollContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="DeviceContacts" SetHeight="24" Margin="32 0" />
+        <PanelContainer StyleClasses="DeviceWell" SetHeight="14" Margin="16 0" />
+    </BoxContainer>
 </controls:FancyWindow>

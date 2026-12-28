@@ -1,28 +1,18 @@
+<!-- BW: relaid as a terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
-              xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-              Margin="10 10 10 0"
-              HorizontalExpand="True"
-              Visible="True">
-    <PanelContainer StyleClasses="AngleRect" HorizontalExpand="True">
-        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-            <BoxContainer HorizontalExpand="True" Orientation="Vertical" MaxWidth="380">
-                <RichTextLabel Name="NameLabel" StyleClasses="LabelKeyText"/>
-                <controls:Separator StyleClasses="LowDivider" Margin="0 0 0 5"/>
-                <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True"/>
-                <Control MinHeight="10"/>
-                <RichTextLabel Name="ManifestLabel"/>
-                <Control MinHeight="10"/>
-                <RichTextLabel Name="RewardLabel" VerticalExpand="True" VerticalAlignment="Bottom"/>
+              xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+              HorizontalExpand="True">
+    <PanelContainer StyleClasses="TerminalBlock" HorizontalExpand="True">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+            <BoxContainer SetWidth="380" Orientation="Vertical" SeparationOverride="6">
+                <terminal:TerminalText Name="NameLabel" />
+                <terminal:TerminalText Name="DescriptionLabel" />
+                <terminal:TerminalText Name="ManifestLabel" />
+                <terminal:TerminalText Name="RewardLabel" />
             </BoxContainer>
-            <BoxContainer HorizontalExpand="True" VerticalExpand="True" VerticalAlignment="Center">
-                <BoxContainer Orientation="Vertical" HorizontalExpand="True" HorizontalAlignment="Center">
-                    <TextureRect Name="IconRect" MinSize="64 64" HorizontalAlignment="Center"/>
-                    <Control MinHeight="20"/>
-                    <Button Name="PrintButton"
-                            Text="{Loc 'bounty-console-label-button-text'}"
-                            HorizontalExpand="False"
-                            HorizontalAlignment="Center"/>
-                </BoxContainer>
+            <BoxContainer HorizontalExpand="True" Orientation="Vertical" VerticalAlignment="Center" SeparationOverride="8">
+                <TextureRect Name="IconRect" MinSize="64 64" HorizontalAlignment="Center" />
+                <Button Name="PrintButton" Text="{Loc 'bounty-console-label-button-text'}" />
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

@@ -1,23 +1,21 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-            SetSize="300 150"
-            MinSize="300 150"
+<!-- BW: relaid as a terminal, the price is the headline -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+                      SetSize="440 260"
+                      MinSize="440 260"
                       Title="{Loc 'cargo-pallet-console-menu-title'}">
-    <BoxContainer Orientation="Vertical" Margin="5">
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'cargo-pallet-menu-appraisal-label'}"
-                   StyleClasses="LabelKeyText" />
-            <Label Name="AppraisalLabel" /> <!-- Trauma - removed invalid Text -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
+        <terminal:TerminalSection Title="{Loc 'cargo-pallet-menu-appraisal-label'}" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical">
+                <Label Name="AppraisalLabel" StyleClasses="TerminalBig" Align="Center" VerticalExpand="True" />
+                <terminal:TerminalField Key="{Loc 'cargo-pallet-menu-count-label'}">
+                    <Label Name="CountLabel" StyleClasses="TerminalValue" />
+                </terminal:TerminalField>
+            </BoxContainer>
+        </terminal:TerminalSection>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="AppraiseButton" HorizontalExpand="True" Text="{Loc 'cargo-pallet-appraise-button'}" />
+            <Button Name="SellButton" HorizontalExpand="True" StyleClasses="positive" Text="{Loc 'cargo-pallet-sell-button'}" />
         </BoxContainer>
-        <BoxContainer Orientation="Horizontal">
-            <Label Text="{Loc 'cargo-pallet-menu-count-label'}"
-                   StyleClasses="LabelKeyText" />
-            <Label Name="CountLabel" /> <!-- Trauma - removed invalid Text -->
-        </BoxContainer>
-        <Button Name="AppraiseButton"
-                Text="{Loc 'cargo-pallet-appraise-button'}"/>
-        <Button Name="SellButton"
-                Text="{Loc 'cargo-pallet-sell-button'}"/>
-        <TextureButton VerticalExpand="True" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

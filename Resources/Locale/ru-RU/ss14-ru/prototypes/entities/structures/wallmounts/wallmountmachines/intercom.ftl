@@ -1,6 +1,6 @@
-ent-BaseIntercom = интерком
+ent-BaseIntercom = Интерком
     .desc = Интерком. На случай, когда необходимо что-то сообщить станции.
-ent-IntercomAssembly = каркас интеркома
+ent-IntercomAssembly = Каркас интеркома
     .desc = Интерком. На данный момент он бесполезен.
 ent-IntercomConstructed = { ent-BaseIntercom }
     .desc = { ent-BaseIntercom.desc }

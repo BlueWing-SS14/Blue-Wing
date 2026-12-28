@@ -1,8 +1,8 @@
-ent-BaseReinforcedSecretDoor = укреплённая стена
+ent-BaseReinforcedSecretDoor = Укреплённая стена
     .desc = Держит воздух внутри, а тайдеров снаружи.
     .suffix = секретная дверь
-ent-ReinforcedSecretDoorAssembly = каркас укреплённой секретной двери
+ent-ReinforcedSecretDoorAssembly = Каркас укреплённой секретной двери
     .desc = { ent-BaseSecretDoorAssembly.desc }
-ent-ReinforcedSecretDoor = укреплённая стена
+ent-ReinforcedSecretDoor = Укреплённая стена
     .desc = { ent-BaseReinforcedSecretDoor.desc }
     .suffix = { ent-BaseReinforcedSecretDoor.suffix }

@@ -12,10 +12,8 @@ public sealed partial class GpsListEntry : Button
     {
         RobustXamlLoader.Load(this);
 
-        const int maxLength = 10;
-
         ToolTip = text;
-        NameableLabel.Text = text.Length > maxLength ? text.Substring(0, maxLength) : text;
+        NameableLabel.Text = text; // BW: there is room for the whole name
         EntryIcon.Texture = icon?.Default;
         TrackedEntity = trackedEntity;
 

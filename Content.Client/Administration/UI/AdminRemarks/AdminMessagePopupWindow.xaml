@@ -7,9 +7,10 @@
         </PanelContainer.PanelOverride>
 
         <Control HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="600">
-            <PanelContainer StyleClasses="BackgroundPanel" />
+            <!-- BW: device housing -->
+            <PanelContainer StyleClasses="DeviceHousing" />
 
-            <BoxContainer Orientation="Vertical" Margin="4">
+            <BoxContainer Orientation="Vertical" Margin="8"> <!-- BW: margin -->
                 <RichTextLabel Name="Description" />
 
                 <!-- Contains actual messages -->

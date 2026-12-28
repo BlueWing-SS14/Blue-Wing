@@ -1,3 +1,3 @@
-ent-RandomFoodBakedSingle = спавнер случайная выпечка
+ent-RandomFoodBakedSingle = Спавнер случайная выпечка
     .desc = { ent-MarkerBase.desc }
     .suffix = Одна порция

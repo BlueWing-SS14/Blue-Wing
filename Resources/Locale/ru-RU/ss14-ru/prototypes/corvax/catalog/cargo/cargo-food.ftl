@@ -1,2 +1,2 @@
-ent-FoodCrateKvassTank = ящик с баком кваса
+ent-FoodCrateKvassTank = Ящик с баком кваса
     .desc = Большой бак с квасом.

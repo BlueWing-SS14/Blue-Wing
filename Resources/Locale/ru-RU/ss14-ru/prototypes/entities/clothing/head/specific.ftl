@@ -1,5 +1,5 @@
-ent-ClothingHeadHatChameleon = берет
+ent-ClothingHeadHatChameleon = Берет
     .desc = Берет, любимый головной убор творцов.
     .suffix = Хамелеон
-ent-ClothingHeadHatDetGadget = гаджет-шляпа
+ent-ClothingHeadHatDetGadget = Гаджет-шляпа
     .desc = Инновационная шляпа со встроенным набором инструментов. Автоматически хранит и извлекает предметы по одной фразе!

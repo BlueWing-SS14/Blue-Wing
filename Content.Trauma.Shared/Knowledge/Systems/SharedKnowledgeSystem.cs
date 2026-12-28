@@ -671,7 +671,7 @@ public abstract partial class SharedKnowledgeSystem : CommonKnowledgeSystem
         => GetMasteryString(GetMastery(ent.Comp.NetLevel));
 
     public override string GetMasteryString(int mastery)
-        => MasteryNames[Math.Clamp(mastery, 0, 4)];
+        => Loc.GetString($"bw-mastery-{Math.Clamp(mastery, 0, 4)}"); // BW
 
     public override int GetMastery(int level)
         => level switch

@@ -1,8 +1,8 @@
-ent-ClothingOuterRobesMagistrate = роба магистрата
+ent-ClothingOuterRobesMagistrate = Роба магистрата
     .desc = Роба, внушающая авторитет.
-ent-ClothingOuterRobesMagistrateAlt = роба магистрата
+ent-ClothingOuterRobesMagistrateAlt = Роба магистрата
     .desc = Роба, внушающая авторитет.
-ent-ClothingOuterRobesMagistrateFancy = роскошная роба магистрата
+ent-ClothingOuterRobesMagistrateFancy = Роскошная роба магистрата
     .desc = Шикарная роба для шикарного мужчины! Или женщины...
-ent-ClothingOuterRobesMagistrateRed = кроваво-красная роба магистрата
+ent-ClothingOuterRobesMagistrateRed = Кроваво-красная роба магистрата
     .desc = Глядя на эту робу, легко поверить, что её владелец любит власть корпораций и Нанотрейзен и однажды сложит с себя чрезвычайные полномочия.

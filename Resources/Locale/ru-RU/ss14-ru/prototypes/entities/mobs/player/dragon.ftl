@@ -12,7 +12,7 @@ ent-ActionDevour = [color=red]Поглотить[/color]
     .desc = Попытаться разрушить конструкцию своими челюстями или проглотить существо.
 ent-ActionDragonsBreath = [color=orange]Дыхание дракона[/color]
     .desc = Извергайте пламя на всех, кто поимеет глупость напасть на вас!
-ent-BloodSmoke = дым
+ent-BloodSmoke = Дым
     .desc = { ent-Smoke.desc }
-ent-DragonsBreathGun = драконье лёгкое
+ent-DragonsBreathGun = Драконье лёгкое
     .desc = Для драконьего дыхания.

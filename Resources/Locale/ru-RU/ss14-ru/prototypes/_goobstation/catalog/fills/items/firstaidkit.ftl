@@ -1,4 +1,4 @@
-ent-MedkitCombatStasiziumFilled = футуристичная аптечка
+ent-MedkitCombatStasiziumFilled = Футуристичная аптечка
     .desc = Аптечка с лекарствами будущего
     .suffix = Стазисий
 ent-MedkitCombatBlueFilled = { ent-MedkitCombatBlue }

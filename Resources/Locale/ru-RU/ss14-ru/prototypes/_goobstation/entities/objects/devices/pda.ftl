@@ -1,7 +1,7 @@
-ent-ChronoPDA = футуристичный КПК
+ent-ChronoPDA = Футуристичный КПК
     .desc = Мощный квантовый компьютер, замаскированный под обычный КПК.
     .suffix = { ent-AdminPDA.suffix }
-ent-GmanPDA = странный КПК
+ent-GmanPDA = Странный КПК
     .desc = Ваш разум не способен это постичь.
     .suffix = { ent-AdminPDA.suffix }
 ent-HelldiverPDA = КПК водолаза-утилизатора

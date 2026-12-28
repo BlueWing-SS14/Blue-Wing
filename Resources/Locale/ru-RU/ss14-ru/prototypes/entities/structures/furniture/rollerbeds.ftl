@@ -1,14 +1,14 @@
-ent-RollerBed = каталка
+ent-RollerBed = Каталка
     .desc = Используется для транспортировки пациентов, не нанося вреда.
 ent-RollerBedSpawnFolded = { ent-RollerBed }
     .desc = { ent-RollerBed.desc }
     .suffix = Сложенный
-ent-CheapRollerBed = каталка
+ent-CheapRollerBed = Каталка
     .desc = Потёртая каталка. Используется для транспортировки пациентов.
 ent-CheapRollerBedSpawnFolded = { ent-CheapRollerBed }
     .desc = { ent-CheapRollerBed.desc }
     .suffix = Сложенный
-ent-EmergencyRollerBed = каталка
+ent-EmergencyRollerBed = Каталка
     .desc = Прочная на вид каталка, используемая в чрезвычайных ситуациях.
 ent-EmergencyRollerBedSpawnFolded = { ent-EmergencyRollerBed }
     .desc = { ent-EmergencyRollerBed.desc }

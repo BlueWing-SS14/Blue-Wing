@@ -26,12 +26,16 @@ public sealed partial class OreSiloComponent : Component
     public float Range = 20f;
 }
 
+// BW: the parts of a line on their own, so that they can stand in columns
+[Serializable, NetSerializable]
+public readonly record struct OreSiloClientEntry(NetEntity Client, string Name, string Beacon, bool Linked, bool InRange);
+
 [Serializable, NetSerializable]
 public sealed class OreSiloBuiState : BoundUserInterfaceState
 {
-    public readonly HashSet<(NetEntity, string, string)> Clients;
+    public readonly HashSet<OreSiloClientEntry> Clients;
 
-    public OreSiloBuiState(HashSet<(NetEntity, string, string)> clients)
+    public OreSiloBuiState(HashSet<OreSiloClientEntry> clients)
     {
         Clients = clients;
     }

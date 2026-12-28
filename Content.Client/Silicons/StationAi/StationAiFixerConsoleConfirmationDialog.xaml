@@ -1,22 +1,15 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow PowersOn="False" xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                       Title="{Loc 'station-ai-fixer-console-window-purge-warning-title'}"
                       Resizable="False">
-    <BoxContainer Orientation="Vertical" VerticalExpand="True" SetWidth="400">
-        <RichTextLabel Name="PurgeWarningLabel1" Margin="20 10 20 0"/>
-        <RichTextLabel Name="PurgeWarningLabel2" Margin="20 10 20 0"/>
-        <RichTextLabel Name="PurgeWarningLabel3" Margin="20 10 20 10"/>
-        <BoxContainer HorizontalExpand="True">
-            <Button Name="CancelPurge"
-                    Text="{Loc 'station-ai-fixer-console-window-cancel-action'}"
-                    SetWidth="150"
-                    Margin="20 10 0 10"/>
-            <Control HorizontalExpand="True"/>
-            <Button Name="ContinuePurge"
-                    Text="{Loc 'station-ai-fixer-console-window-continue-action'}"
-                    SetWidth="150"
-                    Margin="0 10 20 10"/>
+    <BoxContainer Orientation="Vertical" SetWidth="420" SeparationOverride="10">
+        <terminal:TerminalText Name="PurgeWarningLabel1" />
+        <terminal:TerminalText Name="PurgeWarningLabel2" />
+        <terminal:TerminalText Name="PurgeWarningLabel3" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="CancelPurge" Text="{Loc 'station-ai-fixer-console-window-cancel-action'}" HorizontalExpand="True" />
+            <Button Name="ContinuePurge" Text="{Loc 'station-ai-fixer-console-window-continue-action'}" HorizontalExpand="True" StyleClasses="negative" />
         </BoxContainer>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

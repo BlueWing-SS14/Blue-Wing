@@ -2,26 +2,26 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a cassette recorder -->
 <controls:FancyWindow
         xmlns="https://spacestation14.io"
         xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
-        MinSize="440 220"
-        SetSize="440 220"
+        xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+        xmlns:tape="clr-namespace:Content.Client._BW.Tape;assembly=Content.Client"
+        StyleClasses="DeviceCabinet"
         Title="{Loc 'tape-recorder-menu-title'}"
         Resizable="False">
-    <BoxContainer Margin="10 5" Orientation="Vertical" SeparationOverride="5">
-        <BoxContainer Orientation="Vertical">
-            <Label Margin="5 0" Name="CassetteLabel" Text="{Loc 'tape-recorder-menu-no-cassette-label'}" Align="Left" StyleClasses="StatusFieldTitle" />
-            <Slider Name="PlaybackSlider" HorizontalExpand="True" />
-        </BoxContainer>
-        <BoxContainer Name="Test" Margin="0 5 0 0" Orientation="Horizontal" VerticalExpand="True">
-            <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                <Label Text="{Loc 'tape-recorder-menu-controls-label'}" Align="Center" />
-                <BoxContainer Name="Buttons" Orientation="Horizontal" VerticalExpand="True" Align="Center"/> <!-- Populated in constructor -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 14">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+            <tape:TapeBay Name="Bay" />
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True" VerticalAlignment="Center">
+                <Label Text="{Loc 'bw-device-tape-counter'}" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceDrum Name="Counter" Digits="3" HorizontalAlignment="Center" />
+                <Label Name="TapeLength" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceSign Name="CassetteSign" Text="{Loc 'bw-device-tape-cassette'}" HorizontalAlignment="Center" />
             </BoxContainer>
         </BoxContainer>
-        <BoxContainer Margin="0 2 0 0" Orientation="Horizontal">
-            <Button Name="PrintButton" Text="{Loc 'tape-recorder-menu-print-button'}" TextAlign="Center" HorizontalExpand="True"/>
-        </BoxContainer>
+        <BoxContainer Name="Buttons" Orientation="Horizontal" SeparationOverride="4" /> <!-- Populated in constructor -->
+        <Button Name="PrintButton" Text="{Loc 'tape-recorder-menu-print-button'}" TextAlign="Center" HorizontalExpand="True"/>
     </BoxContainer>
 </controls:FancyWindow>

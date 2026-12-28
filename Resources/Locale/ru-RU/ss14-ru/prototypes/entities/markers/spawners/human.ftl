@@ -1,4 +1,4 @@
-ent-SpawnMobSyndicateFootSoldier = спавнер пехотинец Синдиката
+ent-SpawnMobSyndicateFootSoldier = Спавнер пехотинец Синдиката
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobSyndicateFootsoldierPilot = спавнер пилот шаттла Синдиката
+ent-SpawnMobSyndicateFootsoldierPilot = Спавнер пилот шаттла Синдиката
     .desc = { ent-SpawnMobSyndicateFootSoldier.desc }

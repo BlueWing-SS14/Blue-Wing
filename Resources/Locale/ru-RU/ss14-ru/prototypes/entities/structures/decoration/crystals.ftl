@@ -1,4 +1,4 @@
-ent-BaseCrystalStalagmite = кристалл
+ent-BaseCrystalStalagmite = Кристалл
     .desc = Твёрдое кристаллическое образование.
 ent-CrystalGreen = { ent-BaseCrystalStalagmite }
     .desc = { ent-BaseCrystalStalagmite.desc }

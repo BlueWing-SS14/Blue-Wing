@@ -1,2 +1,2 @@
-ent-WeepingAvulsion = плачущее отрывание
+ent-WeepingAvulsion = Плачущее отрывание
     .desc = { ent-WoundBase.desc }

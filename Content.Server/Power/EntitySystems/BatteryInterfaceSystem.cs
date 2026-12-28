@@ -113,6 +113,10 @@ public sealed partial class BatteryInterfaceSystem : EntitySystem
                 MinMaxChargeRate = batteryInterface.MinChargeRate,
                 SupplyingNetworkHasPower = CheckHasPower<BatteryChargerComponent>(uid),
                 LoadingNetworkHasPower = CheckHasPower<BatteryDischargerComponent>(uid),
+                // BW start
+                InputVoltage = CompOrNull<BatteryChargerComponent>(uid)?.Voltage ?? Voltage.High,
+                OutputVoltage = CompOrNull<BatteryDischargerComponent>(uid)?.Voltage ?? Voltage.High,
+                // BW end
             });
 
         return;

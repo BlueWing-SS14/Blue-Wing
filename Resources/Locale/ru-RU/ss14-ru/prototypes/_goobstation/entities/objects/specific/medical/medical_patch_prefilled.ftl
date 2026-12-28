@@ -1,8 +1,8 @@
-ent-MedicalPatchPrefilledBase = заполненный медицинский пластырь
+ent-MedicalPatchPrefilledBase = Заполненный медицинский пластырь
     .desc = Медицинский пластырь, заполненный химикатами
-ent-MedicalPatchPrefilledBicaridine = пластырь от ушибов
+ent-MedicalPatchPrefilledBicaridine = Пластырь от ушибов
     .desc = { ent-MedicalPatchPrefilledBase.desc }
     .suffix = Бикаридин
-ent-MedicalPatchPrefilledDermaline = пластырь от ожогов
+ent-MedicalPatchPrefilledDermaline = Пластырь от ожогов
     .desc = { ent-MedicalPatchPrefilledBase.desc }
     .suffix = Дермалин

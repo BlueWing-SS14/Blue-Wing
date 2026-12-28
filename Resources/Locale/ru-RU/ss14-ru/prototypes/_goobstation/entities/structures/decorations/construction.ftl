@@ -1,2 +1,2 @@
-ent-ConstructionBarricade = строительная баррикада
+ent-ConstructionBarricade = Строительная баррикада
     .desc = Надевайте шлем!

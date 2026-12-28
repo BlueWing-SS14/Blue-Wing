@@ -304,7 +304,7 @@ public sealed partial class GunSystem
                             }),
                             (_noMagazineLabel = new Label
                             {
-                                Text = "No Magazine!",
+                                Text = Robust.Shared.Localization.Loc.GetString("bw-window-no-magazine"), // BW
                                 StyleClasses = {StyleClass.ItemStatus}
                             })
                         }
@@ -463,7 +463,8 @@ public sealed partial class GunSystem
 
                 box.AddChild(new TextureRect
                 {
-                    Stretch = TextureRect.StretchMode.KeepCentered,
+                    HorizontalAlignment = Control.HAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
+                    VerticalAlignment = Control.VAlignment.Center,
                     Texture = bulletTexture,
                     ModulateSelfOverride = color,
                 });

@@ -152,8 +152,20 @@ public sealed partial class SignalTimerSystem : EntitySystem
         if (!IsMessageValid(uid, args))
             return;
 
-        component.Delay = Math.Min(args.Delay.TotalSeconds, component.MaxDuration);
+        component.Delay = Math.Clamp(args.Delay.TotalSeconds, 0, component.MaxDuration); // BW: was only limited from above
         _appearanceSystem.SetData(uid, TextScreenVisuals.TargetTime, component.Delay);
+        // BW start: the window must not show a delay that was not taken
+        if (component.Delay.Equals(args.Delay.TotalSeconds) || !_ui.HasUi(uid, SignalTimerUiKey.Key))
+            return;
+
+        var active = CompOrNull<ActiveSignalTimerComponent>(uid);
+        _ui.SetUiState(uid, SignalTimerUiKey.Key, new SignalTimerBoundUserInterfaceState(component.Label,
+            TimeSpan.FromSeconds(component.Delay),
+            component.CanEditLabel,
+            active?.TriggerTime ?? TimeSpan.Zero,
+            active != null,
+            true));
+        // BW end
     }
 
     /// <summary>

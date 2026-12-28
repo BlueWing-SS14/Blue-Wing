@@ -10,97 +10,29 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
+<!-- BW: relaid as a screen of the PDA -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      Title="{Loc 'comp-ringer-ui-menu-title'}"
-            MinSize="320 100"
-            SetSize="320 100">
-        <BoxContainer Orientation="Vertical"
-                    VerticalExpand="True"
-                    HorizontalExpand="True"
-                    HorizontalAlignment="Center"
-                    MinSize="50 50">
-            <PanelContainer>
-                <BoxContainer Orientation="Horizontal"
-                        VerticalExpand="True"
-                        HorizontalExpand="True"
-                        HorizontalAlignment="Center"
-                        MinSize="180 0">
-                    <Label Name = "Indent_0Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="♪" />
-                    <LineEdit Name ="RingerNoteOneInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"/>
-                    <Label Name = "Indent_1Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="-" />
-                    <LineEdit Name ="RingerNoteTwoInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    <Label Name = "Indent_2Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="-" />
-                    <LineEdit Name ="RingerNoteThreeInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    <Label Name = "Indent_3Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="-" />
-                    <LineEdit Name ="RingerNoteFourInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    <Label Name = "Indent_4Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="-" />
-                    <LineEdit Name ="RingerNoteFiveInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
-                    <Label Name = "Indent_5Label"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Text="-" />
-                    <LineEdit Name ="RingerNoteSixInput"
-                            Access="Public"
-                            MinSize="40 0"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center" />
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'comp-ringer-ui-menu-title'}" MinWidth="360" Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6">
+                <Label Text="{Loc 'bw-device-ringtone-notes'}" StyleClasses="DeviceMarking" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4" HorizontalAlignment="Center">
+                    <LineEdit Name="RingerNoteOneInput" Access="Public" SetWidth="46" />
+                    <LineEdit Name="RingerNoteTwoInput" Access="Public" SetWidth="46" />
+                    <LineEdit Name="RingerNoteThreeInput" Access="Public" SetWidth="46" />
+                    <LineEdit Name="RingerNoteFourInput" Access="Public" SetWidth="46" />
+                    <LineEdit Name="RingerNoteFiveInput" Access="Public" SetWidth="46" />
+                    <LineEdit Name="RingerNoteSixInput" Access="Public" SetWidth="46" />
                 </BoxContainer>
-            </PanelContainer>
-            <PanelContainer>
-                <BoxContainer Orientation="Horizontal"
-                            VerticalExpand="True"
-                            HorizontalExpand="True"
-                            HorizontalAlignment="Center"
-                            MinSize="120 50">
-                    <Button Name = "TestRingerButton"
-                            Access="Public"
-                            Text="{Loc 'comp-ringer-ui-test-ringtone-button'}"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            StyleClasses="OpenRight" />
-                    <Button Name = "SetRingerButton"
-                            Access="Public"
-                            Text="{Loc 'comp-ringer-ui-set-ringtone-button'}"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            StyleClasses="OpenLeft" />
-                </BoxContainer>
-            </PanelContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Button Name="TestRingerButton" Access="Public" Text="{Loc 'comp-ringer-ui-test-ringtone-button'}" HorizontalExpand="True" />
+            <Button Name="SetRingerButton" Access="Public" Text="{Loc 'comp-ringer-ui-set-ringtone-button'}" HorizontalExpand="True" />
         </BoxContainer>
+    </BoxContainer>
 </controls:FancyWindow>

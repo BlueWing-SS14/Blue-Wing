@@ -2,12 +2,15 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        Title="{Loc 'name-filter-window-title'}"
-        MinSize="350 100">
-    <BoxContainer Orientation="Horizontal">
-        <OptionButton Name="ModeButton" MaxHeight="50"/>
-        <LineEdit Name="NameEdit" HorizontalExpand="True"/>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'name-filter-window-title'}" SetWidth="360" Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="14 12 14 14">
+        <Label Text="{Loc 'bw-device-filter-name'}" StyleClasses="DeviceMarking" />
+        <OptionButton Name="ModeButton" HorizontalExpand="True" />
+        <LineEdit Name="NameEdit" StyleClasses="DevicePaperField" HorizontalExpand="True" />
     </BoxContainer>
 </controls:FancyWindow>

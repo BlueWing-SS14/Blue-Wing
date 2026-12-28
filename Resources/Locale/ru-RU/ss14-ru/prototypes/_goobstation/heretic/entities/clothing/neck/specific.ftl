@@ -1,9 +1,9 @@
-ent-ClothingNeckAmberFocus = янтарный фокус
+ent-ClothingNeckAmberFocus = Янтарный фокус
     .desc = Янтарное фокусирующее стекло, дающее связь с миром за гранью. Ожерелье словно дёргается, но лишь когда смотришь на него краем глаза.
     .suffix = Магический предмет
-ent-ClothingNeckSharpMedal = острая медаль
+ent-ClothingNeckSharpMedal = Острая медаль
     .desc = Выдаваемая многократно тем, кто доказал свою силу, отрезая пальцы тем, кто хоть раз сбился с пути.
     .suffix = { ent-ClothingNeckAmberFocus.suffix }
-ent-ClothingEldritchMedalion = тёплый потусторонний медальон
+ent-ClothingEldritchMedalion = Тёплый потусторонний медальон
     .desc = Странный медальон. Вглядываясь сквозь кристаллическую поверхность, вы видите, как мир вокруг тает. Вы видите своё бьющееся сердце и пульсацию тысячи других.
     .suffix = { ent-ClothingNeckAmberFocus.suffix }

@@ -1,6 +1,6 @@
 ent-BaseHandheldInstrument = { ent-BaseItem }
     .desc = Это музыкальный инструмент.
-ent-BasePlaceableInstrument = базовыйинструмент
+ent-BasePlaceableInstrument = Базовыйинструмент
     .desc = { ent-BaseStructureDynamic.desc }
-ent-BasePlaceableInstrumentRotatable = базовыйинструментповоротный
+ent-BasePlaceableInstrumentRotatable = Базовыйинструментповоротный
     .desc = { ent-BasePlaceableInstrument.desc }

@@ -1,2 +1,2 @@
-ent-BaseClockworkWindoor = часовое окно-дверь
+ent-BaseClockworkWindoor = Часовое окно-дверь
     .desc = { ent-BaseWindoorGeneric.desc }

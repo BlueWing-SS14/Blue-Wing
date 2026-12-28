@@ -1,6 +1,6 @@
-ent-CloakOfDarknessStatusEffect = плащ тьмы
+ent-CloakOfDarknessStatusEffect = Плащ тьмы
     .desc = { ent-MobStatusEffectBase.desc }
-ent-EternalDarknessStatusEffect = вечная тьма
+ent-EternalDarknessStatusEffect = Вечная тьма
     .desc = { ent-MobStatusEffectBase.desc }
-ent-EternalDarknessProjectileStatusEffect = снаряд вечной тьмы
+ent-EternalDarknessProjectileStatusEffect = Снаряд вечной тьмы
     .desc = { ent-MobStatusEffectDebuff.desc }

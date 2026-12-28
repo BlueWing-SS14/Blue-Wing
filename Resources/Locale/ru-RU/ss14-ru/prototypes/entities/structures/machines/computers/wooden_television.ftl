@@ -1,2 +1,2 @@
-ent-ComputerTelevision = деревянный телевизор
+ent-ComputerTelevision = Деревянный телевизор
     .desc = Наконец-то тут появился нормальный сигнал...

@@ -1,8 +1,8 @@
-ent-ClothingOuterHardsuitCombatStandard = боевой скафандр
+ent-ClothingOuterHardsuitCombatStandard = Боевой скафандр
     .desc = Специально созданный боевой скафандр, защищающий владельца от любых врагов в условиях низкого давления.
-ent-ClothingOuterHardsuitCombatOfficer = боевой скафандр СБ
+ent-ClothingOuterHardsuitCombatOfficer = Боевой скафандр СБ
     .desc = Специально созданный боевой скафандр, защищающий владельца от любых врагов в условиях низкого давления. Этот несёт опознавательные знаки охраны станции.
-ent-ClothingOuterHardsuitCombatMedical = боевой скафандр медика
+ent-ClothingOuterHardsuitCombatMedical = Боевой скафандр медика
     .desc = Специально созданный боевой скафандр, дающий владельцу большую подвижность для лучшей поддержки союзников в зонах боевых действий.
-ent-ClothingOuterHardsuitCombatRiot = антибунтовой боевой скафандр
+ent-ClothingOuterHardsuitCombatRiot = Антибунтовой боевой скафандр
     .desc = Специально созданный боевой скафандр для борьбы с толпой вооружённых противников в условиях низкого давления.

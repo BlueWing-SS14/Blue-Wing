@@ -1,0 +1,139 @@
+# Текст, который раньше был зашит в окна
+
+# Общее
+bw-window-search = Поиск
+bw-window-cancel = Отменить
+bw-window-sure = Точно?
+bw-window-none = Нет
+bw-window-na = Н/Д
+
+# Редактор персонажа
+bw-window-barks = Звук речи
+bw-window-barks-field = Звук речи:
+
+# Заголовки окон
+bw-window-network = Конфигуратор сети
+bw-window-canister = Канистра
+bw-window-filter = Газовый фильтр
+bw-window-mixer = Газовый смеситель
+bw-window-volume-pump = Объёмный насос
+bw-window-pressure-pump = Насос давления
+bw-window-stats = Характеристики
+bw-window-stripping = Обыск
+bw-window-material-filter = Фильтр материалов
+bw-window-entity-menu = Выбор объекта
+bw-window-classes = Специализация
+bw-window-magic-mirror = Волшебное зеркало
+bw-window-grant = Грант на безопасность
+
+# Отдельные окна
+bw-window-language-menu = Открыть меню языков
+bw-window-language-current = Текущий язык:
+bw-window-language-choose = Выбрать
+bw-window-cryo-hot = Температура слишком высокая.
+bw-window-login-tip = Совет
+bw-window-battery = Батарея: 
+bw-window-respec = Сбросить
+bw-window-specialize = Закрепить за собой выбранную специализацию.
+bw-window-grant-text = Партнёры Nanotrasen в оборонном секторе выделяют гранты службе безопасности. Когда все угрозы станции устранены, здесь выдаётся денежное вознаграждение.
+bw-window-grant-get = Получить грант
+bw-window-grant-note-1 = Nanotrasen и третьи стороны не несут ответственности
+bw-window-grant-note-2 = за тех, кто попытается похитить эти средства.
+bw-window-grant-reward = Текущее вознаграждение: ${ $reward }
+bw-window-no-magazine = Нет магазина
+bw-window-abductor-cameras = Перехваченные камеры
+bw-window-abductor-console = Консоль похитителей
+bw-window-abductor-stations = Станции
+bw-window-abductor-station = Станция { $name }
+bw-window-surgery = Операция
+bw-window-surgery-part = Операция: { $part }
+bw-window-surgery-full = Операция: { $part }, { $surgery }
+bw-window-list = Выбор из списка
+bw-window-polls-status = Активных: { $active }, закрытых: { $closed }
+bw-window-polls-multiple = Несколько вариантов
+bw-window-polls-vote = Голосовать
+bw-window-polls-votes = { $count } голосов ({ $percent }%)
+bw-window-mastery-level = Уровень
+bw-window-mastery-name = Мастерство
+
+# Анализатор растений
+bw-window-plant-delete = Удалить выбранное
+bw-window-plant-gene = { $name }{ $foreign }: от { $min } до { $max }, делитель силы { $divisor }
+bw-window-plant-foreign = { " " }[чужой]
+bw-window-plant-seed = Семена: { $value }
+bw-window-plant-plant = Растение: { $value }
+bw-window-plant-yield = Урожайность
+bw-window-plant-potency = Сила
+bw-window-plant-harvest = Сбор урожая
+bw-window-plant-endurance = Выносливость
+bw-window-plant-chemicals = Вещества
+bw-window-plant-exude = Выделяет газы
+bw-window-plant-consume = Поглощает газы
+bw-window-plant-lifespan = Срок жизни
+bw-window-plant-maturation = Созревание
+bw-window-plant-production = Плодоношение
+bw-window-plant-stages = Стадии роста
+bw-window-plant-nutrient = Расход удобрений
+bw-window-plant-water = Расход воды
+bw-window-plant-toxins = Терпимость к токсинам
+bw-window-plant-toxin-resistance = Сопротивление токсинам
+bw-window-plant-cold = Терпимость к холоду
+bw-window-plant-heat = Терпимость к жаре
+bw-window-plant-low-pressure = Терпимость к низкому давлению
+bw-window-plant-high-pressure = Терпимость к высокому давлению
+bw-window-plant-pest = Терпимость к вредителям
+bw-window-plant-weed = Терпимость к сорнякам
+bw-window-plant-mutations = Мутации
+bw-window-plant-subtypes = Возможные подвиды
+
+# Звуки речи
+bw-bark-alto = Альт
+bw-bark-baritone = Баритон
+bw-bark-bass = Бас
+bw-bark-tenor = Тенор
+bw-bark-arachnid = Арахнид
+bw-bark-lizard = Унатх
+bw-bark-slime = Слайм
+bw-bark-vox = Вокс
+bw-bark-pai = ПИИ
+bw-bark-borg = Киборг
+bw-bark-borgsyndie = Киборг Синдиката
+bw-bark-durk = Француз
+bw-bark-aviu1 = Дерзкий
+bw-bark-aviu2 = Грубый
+bw-bark-aviu3 = Чужой
+bw-bark-aviu4 = Этериал
+bw-window-plant-trait-NutrientConsumption = { bw-window-plant-nutrient }
+bw-window-plant-trait-WaterConsumption = { bw-window-plant-water }
+bw-window-plant-trait-ToxinsTolerance = { bw-window-plant-toxins }
+bw-window-plant-trait-ToxinUptakeDivisor = { bw-window-plant-toxin-resistance }
+bw-window-plant-trait-LowHeatTolerance = { bw-window-plant-cold }
+bw-window-plant-trait-HighHeatTolerance = { bw-window-plant-heat }
+bw-window-plant-trait-LowPressureTolerance = { bw-window-plant-low-pressure }
+bw-window-plant-trait-HighPressureTolerance = { bw-window-plant-high-pressure }
+bw-window-plant-trait-PestTolerance = { bw-window-plant-pest }
+bw-window-plant-trait-WeedTolerance = { bw-window-plant-weed }
+bw-window-plant-trait-Endurance = { bw-window-plant-endurance }
+bw-window-plant-trait-Lifespan = { bw-window-plant-lifespan }
+bw-window-plant-trait-Maturation = { bw-window-plant-maturation }
+bw-window-plant-trait-Production = { bw-window-plant-production }
+bw-window-plant-trait-HarvestType = { bw-window-plant-harvest }
+bw-window-plant-trait-Yield = { bw-window-plant-yield }
+bw-window-plant-trait-Potency = { bw-window-plant-potency }
+bw-window-plant-trait-Seedless = Без семян
+bw-window-plant-trait-Unviable = Нежизнеспособность
+bw-window-plant-trait-Ligneous = Одревеснение
+bw-window-plant-trait-CanScream = Крик
+bw-window-plant-trait-TurnIntoKudzu = Превращение в кудзу
+bw-window-plant-trait-ConsumeGases = Поглощаемые газы
+bw-window-plant-trait-ExudeGases = Выделяемые газы
+bw-window-plant-trait-Chemicals = Вещества
+bw-window-plant-kelvin = { $value } К
+bw-window-plant-kpa = { $value } кПа
+bw-window-plant-exchange = Состав и обмен
+bw-window-plant-yes = да
+bw-window-plant-no = нет
+bw-window-plant-bank-genes = Гены
+bw-window-plant-bank-consume = Поглощение
+bw-window-plant-bank-exude = Выделение
+bw-window-plant-bank-chemicals = Вещества

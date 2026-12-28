@@ -1,33 +1,27 @@
+<!-- BW: relaid as a terminal. Messages on the left, alert level and shuttle on the right -->
 <comms:CommunicationsConsoleMenu xmlns="https://spacestation14.io"
     xmlns:comms="clr-namespace:Content.Client.Communications.UI"
     xmlns:widgets="clr-namespace:Content.Client.Communications.UI.Widgets"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    MinSize="450 642" SetSize="450 642"
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+    MinSize="840 480" SetSize="900 520"
     Title="{Loc 'comms-console-menu-title'}">
-    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="12">
-        <PanelContainer StyleClasses="PanelDark" VerticalExpand="True">
-            <widgets:MessagingControls Name="MessagingControls" VerticalExpand="True" />
-        </PanelContainer>
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="10">
+            <widgets:MessagingControls Name="MessagingControls" HorizontalExpand="True" />
 
-        <controls:HSpacer Spacing="12" />
-
-        <PanelContainer StyleClasses="BackgroundPanelDark">
-            <widgets:AlertLevelControls Name="AlertLevelControls" Margin="0 12 0 12" />
-        </PanelContainer>
-
-        <controls:HSpacer Spacing="12" />
-
-        <PanelContainer StyleClasses="BackgroundPanelDark">
-            <!-- <Trauma> - add level unlock and wrap ShuttleControls in a container so they can't overlap -->
-            <BoxContainer Orientation="Vertical">
-                <widgets:ShuttleControls Name="ShuttleControls" Margin="0 12 0 12"/>
-                <BoxContainer Name="UnlockContainer" Margin="0 2" HorizontalAlignment="Center">
-                    <controls:StripeBack>
-                        <Label Name="UnlockLabel" Margin="8 4"/>
-                    </controls:StripeBack>
-                </BoxContainer>
+            <BoxContainer Orientation="Vertical" SetWidth="350" SeparationOverride="8">
+                <terminal:TerminalSection Title="{Loc 'comms-console-alert-current-level-header'}" VerticalExpand="True">
+                    <widgets:AlertLevelControls Name="AlertLevelControls" />
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-comms-shuttle'}" VerticalExpand="True">
+                    <widgets:ShuttleControls Name="ShuttleControls" />
+                </terminal:TerminalSection>
             </BoxContainer>
-            <!-- </Trauma> -->
-        </PanelContainer>
+        </BoxContainer>
+
+        <!-- Trauma: alert level unlock -->
+        <BoxContainer Name="UnlockContainer" HorizontalAlignment="Center">
+            <Label Name="UnlockLabel" StyleClasses="TerminalWarning" />
+        </BoxContainer>
     </BoxContainer>
 </comms:CommunicationsConsoleMenu>

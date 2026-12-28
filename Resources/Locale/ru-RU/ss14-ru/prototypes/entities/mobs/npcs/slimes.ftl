@@ -22,6 +22,6 @@ ent-MobAdultSlimesYellow = жёлтый слайм
 ent-MobAdultSlimesYellowAngry = жёлтый слайм
     .desc = { ent-MobAdultSlimesYellow.desc }
     .suffix = Злой
-ent-BaseAdultSlimesAngry = базовый злой слайм
+ent-BaseAdultSlimesAngry = Базовый злой слайм
     .desc = Он так похож на желе. Интересно, каков он на вкус?
     .suffix = { ent-BaseMobAdultSlimes.suffix }

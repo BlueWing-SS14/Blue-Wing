@@ -62,7 +62,7 @@ public sealed partial class PollVotingWindow : FancyWindow
         var closedCount = polls.Count - activeCount;
 
         if (closedCount > 0)
-            StatusLabel.Text = $"{activeCount} active, {closedCount} closed";
+            StatusLabel.Text = Loc.GetString("bw-window-polls-status", ("active", activeCount), ("closed", closedCount)); // BW
         else
             StatusLabel.Text = Loc.GetString("poll-voting-window-polls-count", ("count", polls.Count));
 
@@ -268,7 +268,7 @@ public sealed class PollControl : BoxContainer
         {
             var multiLabel = new Label
             {
-                Text = "Multiple Choice",
+                Text = Loc.GetString("bw-window-polls-multiple"), // BW
                 FontColorOverride = new Color(0.5f, 0.8f, 1.0f),
                 StyleClasses = { "LabelSubText" }
             };
@@ -388,7 +388,7 @@ public sealed class PollControl : BoxContainer
             {
                 var button = new Button
                 {
-                    Text = "Vote",
+                    Text = Loc.GetString("bw-window-polls-vote"), // BW
                     ToggleMode = true,
                     Pressed = hasVoted,
                     Group = buttonGroup,
@@ -457,7 +457,7 @@ public sealed class PollControl : BoxContainer
 
         var voteLabel = new Label
         {
-            Text = $"{option.VoteCount} votes ({percentage:F1}%)",
+            Text = Loc.GetString("bw-window-polls-votes", ("count", option.VoteCount), ("percent", $"{percentage:F1}")), // BW
             FontColorOverride = hasVoted ? new Color(0.5f, 0.9f, 0.6f) : new Color(0.6f, 0.6f, 0.7f),
             StyleClasses = { "LabelSubText" }
         };

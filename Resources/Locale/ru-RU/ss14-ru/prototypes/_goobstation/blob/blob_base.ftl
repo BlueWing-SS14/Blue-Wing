@@ -1,2 +1,2 @@
-ent-BaseBlob = базовый блоб
+ent-BaseBlob = Базовый блоб
     .desc = { "" }

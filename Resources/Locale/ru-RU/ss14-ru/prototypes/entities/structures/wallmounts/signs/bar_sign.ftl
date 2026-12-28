@@ -1,6 +1,6 @@
-ent-BaseBarSign = вывеска бара
+ent-BaseBarSign = Вывеска бара
     .desc = { ent-BaseWallmountGlass.desc }
-ent-BarSign = вывеска бара
+ent-BarSign = Вывеска бара
     .desc = { ent-BaseBarSign.desc }
     .suffix = Случайный
 ent-BarSignComboCafe = Комбо Кафе
@@ -53,5 +53,5 @@ ent-BarSignMaltroach = Пивная Моль
     .desc = Сквик!
 ent-BarSignWhiskeyEchoes = Виски Эхо
     .desc = Элитный бар для элитных опер... Подождите, это же станция Нанотрейзен. Почему эта вывеска в базе данных?
-ent-BarSignEmped = глючащая вывеска бара
+ent-BarSignEmped = Глючащая вывеска бара
     .desc = Кажется хороший удар все исправит.

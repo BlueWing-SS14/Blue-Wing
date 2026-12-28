@@ -1,2 +1,2 @@
-ent-OilSlimeExtract = экстракт масляного слайма
+ent-OilSlimeExtract = Экстракт масляного слайма
     .desc = { ent-BaseSlimeExtract.desc }

@@ -1,4 +1,4 @@
-ent-ClothingOuterHardsuitCBURNLeader = экзокостюм командира отряда РХБЗЗ
+ent-ClothingOuterHardsuitCBURNLeader = Экзокостюм командира отряда РХБЗЗ
     .desc = Легковесный но прочный экзокостюм, который используют специальные подразделения зачистки.
-ent-ClothingOuterHardsuitSecurityPilot = скафандр пилота службы безопасности
+ent-ClothingOuterHardsuitSecurityPilot = Скафандр пилота службы безопасности
     .desc = Специальный костюм, защищающий от опасной среды с низким давлением. Имеет дополнительный слой брони.

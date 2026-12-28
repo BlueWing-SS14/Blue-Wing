@@ -1,2 +1,2 @@
-ent-Resin = смола
+ent-Resin = Смола
     .desc = { ent-BaseFoam.desc }

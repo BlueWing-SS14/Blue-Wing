@@ -339,7 +339,7 @@ public sealed partial class BanPanel : DefaultWindow
             {
                 Texture = _entMan.System<SpriteSystem>().Frame0(iconProto.Icon),
                 TextureScale = new Vector2(2.5f, 2.5f),
-                Stretch = TextureRect.StretchMode.KeepCentered,
+                VerticalAlignment = VAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
                 Margin = new Thickness(5, 0, 0, 0),
             };
             roleCheckboxContainer.AddChild(jobIconTexture);

@@ -1,43 +1,22 @@
-<controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                      xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
                       xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
                       Title="{Loc 'shuttle-console-window-title'}"
-                      SetSize="960 782"
-                      MinSize="960 782">
-    <BoxContainer Orientation="Vertical">
+                      SetSize="1030 780"
+                      MinSize="1030 780">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8">
         <!-- Top row mode buttons -->
-        <BoxContainer Name="ModeButtons"
-                       Orientation="Horizontal"
-                       HorizontalAlignment="Stretch"
-                       MinSize="52 52"
-                       Margin="5">
-            <Button Name="NavModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="NAV"
-                    Margin="5"/>
-            <Button Name="MapModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="MAP"
-                    Margin="5"/>
-            <Button Name="DockModeButton"
-                    ToggleMode="True"
-                    HorizontalExpand="True"
-                    VerticalExpand="True"
-                    Text="DOCK"
-                    Margin="5"/>
+        <BoxContainer Name="ModeButtons" Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="NavModeButton" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'bw-terminal-shuttle-nav'}" />
+            <Button Name="MapModeButton" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'bw-terminal-shuttle-map'}" />
+            <Button Name="DockModeButton" ToggleMode="True" HorizontalExpand="True" Text="{Loc 'bw-terminal-shuttle-dock'}" />
         </BoxContainer>
         <!-- Contents box -->
-        <BoxContainer Name="Contents"
-                      HorizontalAlignment="Stretch"
-                      VerticalExpand="True"
-                      Margin="5">
-            <ui:NavScreen Name="NavContainer" Visible="False"/>
-            <ui:MapScreen Name="MapContainer" Visible="False"/>
-            <ui:DockingScreen Name="DockContainer" Visible="False"/>
+        <BoxContainer Name="Contents" VerticalExpand="True">
+            <ui:NavScreen Name="NavContainer" Visible="False" />
+            <ui:MapScreen Name="MapContainer" Visible="False" />
+            <ui:DockingScreen Name="DockContainer" Visible="False" />
         </BoxContainer>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

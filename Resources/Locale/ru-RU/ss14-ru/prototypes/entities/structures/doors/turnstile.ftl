@@ -1,4 +1,4 @@
-ent-Turnstile = турникет
+ent-Turnstile = Турникет
     .desc = Механическая дверь, пропускающая в одну сторону и не позволяющая проскакивать следом.
 ent-TurnstileGenpopEnter = { ent-Turnstile }
     .desc = { ent-Turnstile.desc }

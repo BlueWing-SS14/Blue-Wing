@@ -1,0 +1,26 @@
+<BoxContainer xmlns="https://spacestation14.io"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:disposal="clr-namespace:Content.Client._BW.Disposal"
+    Orientation="Vertical" SeparationOverride="10">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+        <BoxContainer Orientation="Vertical" SeparationOverride="6">
+            <Label Text="{Loc 'bw-device-disposal-pressure'}" StyleClasses="DeviceMarking" Align="Center" />
+            <device:DeviceDial Name="Gauge" MaxValue="100" Unit="%" HorizontalAlignment="Center" />
+            <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="6 0 0 0">
+                <device:DeviceSign Name="ReadySign" Text="{Loc 'disposal-unit-state-Ready'}" />
+                <device:DeviceSign Name="PumpSign" Text="{Loc 'disposal-unit-state-Pressurizing'}" />
+            </BoxContainer>
+        </BoxContainer>
+        <disposal:FlushHandle Name="Engage" Access="Public" />
+        <PanelContainer StyleClasses="DevicePlate">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="4">
+                <Label Text="{Loc 'ui-disposal-unit-button-power'}" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceBreaker Name="Power" Access="Public" />
+            </BoxContainer>
+        </PanelContainer>
+    </BoxContainer>
+    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+        <Button Name="Eject" Access="Public" Text="{Loc 'ui-disposal-unit-button-eject'}" HorizontalExpand="True" />
+        <Button Name="Routing" Access="Public" Text="{Loc 'ui-disposal-unit-button-routing'}" HorizontalExpand="True" Visible="False" />
+    </BoxContainer>
+</BoxContainer>

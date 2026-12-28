@@ -1,8 +1,8 @@
-ent-FoodBlackCaviar = чёрная икра
+ent-FoodBlackCaviar = Чёрная икра
     .desc = Банка чёрной икры с удобным кольцом. Выглядит дорого.
-ent-FoodBlackCaviarTrash = чёрная икра
+ent-FoodBlackCaviarTrash = Чёрная икра
     .desc = { ent-FoodTinBaseTrash.desc }
-ent-FoodRedCaviar = красная икра
+ent-FoodRedCaviar = Красная икра
     .desc = Банка красной икры с удобным кольцом.
-ent-FoodRedCaviarTrash = красная икра
+ent-FoodRedCaviarTrash = Красная икра
     .desc = { ent-FoodTinBaseTrash.desc }

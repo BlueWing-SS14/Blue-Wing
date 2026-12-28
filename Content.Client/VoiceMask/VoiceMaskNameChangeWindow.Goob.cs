@@ -70,7 +70,7 @@ public sealed partial class VoiceMaskNameChangeWindow
             {
                 Texture = _sprite.Frame0(jobIcon.Icon),
                 TextureScale = new Vector2(2.5f, 2.5f),
-                Stretch = TextureRect.StretchMode.KeepCentered,
+                SetSize = new Vector2(20, 20), // BW: KeepCentered is off at any UI scale but 100%
             };
 
             _jobIconButtons.Add(jobIcon.ID, jobIconButton);

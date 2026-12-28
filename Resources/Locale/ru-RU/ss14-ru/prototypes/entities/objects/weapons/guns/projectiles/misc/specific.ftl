@@ -1,10 +1,10 @@
-ent-BulletAcid = плевок кислоты
+ent-BulletAcid = Плевок кислоты
     .desc = { ent-BaseBullet.desc }
-ent-BulletWaterShot = вода
+ent-BulletWaterShot = Вода
     .desc = { ent-SolutionVapor.desc }
-ent-BulletHivebot = пуля ройбота
+ent-BulletHivebot = Пуля ройбота
     .desc = { ent-BaseBullet.desc }
-ent-GrapplingHook = якорь
+ent-GrapplingHook = Якорь
     .desc = { "" }
-ent-StickyHandPalm = ладонь руки липучки
+ent-StickyHandPalm = Ладонь руки липучки
     .desc = { ent-GrapplingHook.desc }

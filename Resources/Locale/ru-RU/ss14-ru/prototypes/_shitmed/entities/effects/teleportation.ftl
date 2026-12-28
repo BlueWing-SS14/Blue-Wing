@@ -1,4 +1,4 @@
-ent-BaseEffectTeleportation = телепортация
+ent-BaseEffectTeleportation = Телепортация
     .desc = Розовая дымка кружится вокруг, не похожая ни на что виденное вами...
 ent-EffectTeleportation = { ent-BaseEffectTeleportation }
     .desc = { ent-BaseEffectTeleportation.desc }

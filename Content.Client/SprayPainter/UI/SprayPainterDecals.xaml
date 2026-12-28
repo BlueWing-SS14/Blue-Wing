@@ -1,23 +1,28 @@
 <ui:SprayPainterDecals
     xmlns="https://spacestation14.io"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
     xmlns:ui="clr-namespace:Content.Client.SprayPainter.UI"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls">
     <BoxContainer Orientation="Vertical">
         <BoxContainer>
-            <Label Text="{Loc 'spray-painter-selected-decals'}" />
+            <Label Text="{Loc 'spray-painter-selected-decals'}" StyleClasses="DeviceMarking" /> <!-- BW -->
             <Label Name="SelectedDecalName" StyleClasses="Italic" Margin="4 0" />
         </BoxContainer>
-        <ScrollContainer VerticalExpand="True">
-            <GridContainer Columns="7" Name="DecalsGrid">
-                <!-- populated by code -->
-            </GridContainer>
-        </ScrollContainer>
+        <!-- BW: a sample stands by the list -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6" VerticalExpand="True">
+            <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                <GridContainer Columns="5" Name="DecalsGrid">
+                    <!-- populated by code -->
+                </GridContainer>
+            </ScrollContainer>
+            <screen:PaintSample Name="Sample" />
+        </BoxContainer>
 
         <controls:Separator StyleClasses="LowDivider"/>
         <BoxContainer Orientation="Vertical">
             <ColorSelectorSliders Name="ColorSelector" IsAlphaVisible="True">
                 <BoxContainer HorizontalAlignment="Right" VerticalAlignment="Top" SetHeight="29">
-                    <Button Name="ColorPalette" Text="Palette" />
+                    <Button Name="ColorPalette" Text="{Loc 'bw-device-painter-palette'}" />
                     <Button Name="ColorPicker" ToggleMode="True">
                         <TextureRect TexturePath="/Textures/Interface/eyedropper.svg.png" Stretch="KeepAspectCentered" SetSize="16 16" />
                     </Button>

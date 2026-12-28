@@ -60,7 +60,7 @@ comp-nuclear-reactor-ui-reactor-therm = Тепловая мощность
 
 comp-nuclear-reactor-ui-reactor-control = Управляющие стержни
 
-comp-nuclear-reactor-ui-therm-format = { POWERWATTS($power) }т
+comp-nuclear-reactor-ui-therm-format = { POWERWATTS($power) } тепл.
 
 comp-nuclear-reactor-ui-footer-left = Опасно: высокая радиация.
 

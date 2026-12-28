@@ -1,2 +1,2 @@
-ent-ShadowGrappleProjectile = теневой крюк
+ent-ShadowGrappleProjectile = Теневой крюк
     .desc = { "" }

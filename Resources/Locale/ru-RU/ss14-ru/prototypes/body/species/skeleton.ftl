@@ -1,4 +1,4 @@
-ent-AppearanceSkeletonPerson = внешность скелеточела
+ent-AppearanceSkeletonPerson = Внешность скелеточела
     .desc = { ent-BaseSpeciesAppearanceOrganless.desc }
 ent-MobSkeletonPerson = Урист МакСкелли
     .desc = { ent-AppearanceSkeletonPerson.desc }

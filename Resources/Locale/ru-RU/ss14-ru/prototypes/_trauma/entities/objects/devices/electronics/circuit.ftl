@@ -1,10 +1,10 @@
-ent-Circuit = интегральная схема
+ent-Circuit = Интегральная схема
     .desc = Программируемая вентильная матрица, возможности которой практически безграничны.
 ent-BaseCircuitSlot = { "" }
     .desc = { "" }
 ent-BaseCircuitHousing = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-CircuitHousing = корпус схем
+ent-CircuitHousing = Корпус схем
     .desc = Корпус для интегральной схемы, обеспечивающий её портами ввода-вывода с питанием LV.
-ent-CircuitHousingPortable = портативный корпус схем
+ent-CircuitHousingPortable = Портативный корпус схем
     .desc = Корпус интегральной схемы на батарее, способный работать в пути.

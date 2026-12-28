@@ -1,3 +1,5 @@
+using System.Linq; // BW
+using Content.Client._BW.Device; // BW
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Chemistry;
@@ -41,9 +43,23 @@ namespace Content.Client.Chemistry.UI
             if (ReagentList == null)
                 return;
 
-            ReagentList.Children.Clear();
             //Sort inventory by reagentLabel
             inventory.Sort((x, y) => x.ReagentLabel.CompareTo(y.ReagentLabel));
+
+            // BW start: the same jugs keep their keys, an update must not swallow a press
+            if (inventory.Count == ReagentList.ChildCount
+                && inventory.Zip(ReagentList.Children.Cast<ReagentCardControl>()).All(pair => pair.First.StorageLocation.Equals(pair.Second.StorageLocation)))
+            {
+                foreach (var (item, card) in inventory.Zip(ReagentList.Children.Cast<ReagentCardControl>()))
+                {
+                    card.Set(item);
+                }
+
+                return;
+            }
+
+            ReagentList.Children.Clear();
+            // BW end
 
             foreach (var item in inventory)
             {
@@ -77,8 +93,28 @@ namespace Content.Client.Chemistry.UI
                 ReagentDispenserDispenseAmount.U1000 => "MAX",
                 _ => ((int)castState.SelectedDispenseAmount).ToString(),
             };
+            ShowDose(castState);
             // BW end
         }
+
+        // BW start
+        private void ShowDose(ReagentDispenserBoundUserInterfaceState state)
+        {
+            var max = state.SelectedDispenseAmount == ReagentDispenserDispenseAmount.U1000;
+            var dose = (int) state.SelectedDispenseAmount;
+            DoseLabel.Text = max ? Loc.GetString("bw-device-dose-max") : Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", dose));
+
+            var glass = state.OutputContainer;
+            var free = glass == null ? 0 : (glass.MaxVolume - glass.CurrentVolume).Float();
+            FillBar.Visible = glass != null;
+            FillBar.Level = glass == null || glass.MaxVolume <= 0 ? 0 : (glass.CurrentVolume / glass.MaxVolume).Float();
+            FreeLabel.Text = glass == null ? string.Empty : Loc.GetString("bw-device-free", ("amount", $"{free:0.##}"));
+            var excess = glass != null && !max && dose > free;
+            ExcessLabel.Text = excess ? Loc.GetString("bw-device-dose-excess", ("amount", $"{dose - free:0.##}")) : string.Empty;
+            ExcessLabel.FontColorOverride = DevicePalettes.Rust;
+            DoseLabel.FontColorOverride = excess ? DevicePalettes.Rust : null;
+        }
+        // BW end
 
         /// <summary>
         /// Update the fill state and list of reagents held by the current reagent container, if applicable.
@@ -94,13 +130,13 @@ namespace Content.Client.Chemistry.UI
             {
                 ContainerInfoName.Text = "";
                 ContainerInfoFill.Text = "";
-                ContainerInfo.Children.Add(new Label { Text = Loc.GetString("reagent-dispenser-window-no-container-loaded-text") });
+                ContainerInfo.Children.Add(new Label { Text = Loc.GetString("reagent-dispenser-window-no-container-loaded-text"), StyleClasses = { DeviceClass.ReadoutGreen } });
                 return;
             }
 
             // Set Name of the container and its fill status (Ex: 44/100u)
             ContainerInfoName.Text = state.OutputContainer.DisplayName;
-            ContainerInfoFill.Text = state.OutputContainer.CurrentVolume + "/" + state.OutputContainer.MaxVolume;
+            ContainerInfoFill.Text = state.OutputContainer.CurrentVolume + " / " + state.OutputContainer.MaxVolume; // BW
 
             foreach (var (reagent, quantity) in state.OutputContainer.Reagents!)
             {
@@ -109,11 +145,11 @@ namespace Content.Client.Chemistry.UI
                     ? p.LocalizedName
                     : Loc.GetString("reagent-dispenser-window-reagent-name-not-found-text");
 
-                var nameLabel = new Label { Text = $"{localizedName}: " };
+                var nameLabel = new Label { Text = localizedName, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true }; // BW
                 var quantityLabel = new Label
                 {
                     Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", quantity)),
-                    StyleClasses = { StyleClass.LabelWeak },
+                    StyleClasses = { DeviceClass.ReadoutGreen }, // BW
                 };
 
                 ContainerInfo.Children.Add(new BoxContainer

@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Atmos.Monitor;
@@ -131,6 +132,26 @@ public sealed partial class ScrubberControl : BoxContainer
 
     }
 
+    // BW start: a numbered channel with its state beside the address
+    public int Number;
+    private readonly Label _state = new() { StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalAlignment = HAlignment.Right, VerticalAlignment = VAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+
+    public void SetNumber(int number, Action<int, string, bool> opened)
+    {
+        Number = number;
+        CAddress.Title = $"{number:D2}  {_address}";
+        CAddress.AddChild(_state);
+        CAddress.OnToggled += args => opened(number, _address, args.Pressed);
+        UpdateBWState();
+    }
+
+    private void UpdateBWState()
+    {
+        _state.Text = Loc.GetString(_dataPayload.Enabled ? $"air-alarm-ui-pump-direction-{_dataPayload.PumpDirection.ToString().ToLower()}" : "bw-device-alarm-channel-off");
+        _state.FontColorOverride = _dataPayload.Enabled ? DevicePalettes.Phosphor : DevicePalettes.PhosphorSoft;
+    }
+    // BW end
+
     public void ChangeData(GasVentScrubberData dataPayload)
     {
         _dataPayload.Enabled = dataPayload.Enabled;
@@ -151,5 +172,6 @@ public sealed partial class ScrubberControl : BoxContainer
         {
             _gasControls[value].Pressed = dataPayload.FilterGases.Contains(value);
         }
+        UpdateBWState(); // BW
     }
 }

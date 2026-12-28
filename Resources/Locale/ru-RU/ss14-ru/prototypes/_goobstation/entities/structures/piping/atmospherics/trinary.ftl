@@ -1,2 +1,2 @@
-ent-BaseGasFilterInline = встроенный газовый фильтр
+ent-BaseGasFilterInline = Встроенный газовый фильтр
     .desc = Фильтрует газы из трубосети, не разделяя её надвое.

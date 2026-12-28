@@ -1,2 +1,2 @@
-ent-ChronoPortal = тахионный портал
+ent-ChronoPortal = Тахионный портал
     .desc = Выглядит футуристично.

@@ -1,2 +1,2 @@
-ent-VGRoidInteriorRoomMarker = маркер интерьера VGRoid
+ent-VGRoidInteriorRoomMarker = Маркер интерьера VGRoid
     .desc = { ent-BaseRoomMarker.desc }

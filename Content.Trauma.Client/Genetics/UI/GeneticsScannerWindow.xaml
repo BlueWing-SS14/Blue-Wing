@@ -2,10 +2,12 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
+<!-- BW: terminal, shares its parts with the console -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
         xmlns:genetics="clr-namespace:Content.Trauma.Client.Genetics.UI"
         Title="{Loc 'genetics-scanner-window-title'}"
-        MinSize="700 350">
-    <genetics:GeneticSequencer Name="Sequencer"/>
-</controls:FancyWindow>
+        SetSize="820 440"
+        MinSize="760 380">
+    <genetics:GeneticSequencer Name="Sequencer" />
+</terminal:TerminalWindow>

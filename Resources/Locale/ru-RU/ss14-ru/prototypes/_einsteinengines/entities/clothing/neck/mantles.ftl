@@ -1,2 +1,2 @@
-ent-ClothingNeckOldClothWrap = старая тканевая обмотка
+ent-ClothingNeckOldClothWrap = Старая тканевая обмотка
     .desc = Потрёпанная тканевая обмотка, выцветшая за годы. Слабо пахнет сигарами.

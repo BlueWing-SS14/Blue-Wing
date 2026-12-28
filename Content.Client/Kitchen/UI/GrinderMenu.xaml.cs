@@ -1,4 +1,7 @@
+using Content.Client._BW.Screen; // BW
 using System.Linq;
+using Content.Client._BW.Device; // BW
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
@@ -47,10 +50,16 @@ public sealed partial class GrinderMenu : FancyWindow
         AutoModeButton.OnPressed += _ => OnToggleAuto?.Invoke();
         GrindButton.OnPressed += _ => OnGrind?.Invoke();
         JuiceButton.OnPressed += _ => OnJuice?.Invoke();
-        ChamberContentBox.EjectButton.OnPressed += _ => OnEjectAll?.Invoke();
-        BeakerContentBox.EjectButton.OnPressed += _ => OnEjectBeaker?.Invoke();
-        ChamberContentBox.BoxContents.OnItemSelected += OnChamberBoxContentsItemSelected;
-        BeakerContentBox.BoxContents.SelectMode = ItemList.ItemListSelectMode.None;
+        ChamberEjectButton.OnPressed += _ => OnEjectAll?.Invoke();
+        BeakerEjectButton.OnPressed += _ => OnEjectBeaker?.Invoke();
+        ChamberContents.OnItemSelected += OnChamberBoxContentsItemSelected;
+        // BW start
+        foreach (var (key, work) in new[] { (GrindButton, GrindFlow.Work.Grind), (JuiceButton, GrindFlow.Work.Juice) })
+        {
+            key.OnMouseEntered += _ => Point(work);
+            key.OnMouseExited += _ => Point(GrindFlow.Work.None);
+        }
+        // BW end
     }
 
     private void OnChamberBoxContentsItemSelected(ItemList.ItemListSelectedEventArgs args)
@@ -84,53 +93,118 @@ public sealed partial class GrinderMenu : FancyWindow
         var canGrind = hasInput && grinderComp.InputContainer.ContainedEntities.All(x => _grinder.CanGrind(x));
         var canJuice = hasInput && grinderComp.InputContainer.ContainedEntities.All(x => _grinder.CanJuice(x));
 
-        BeakerContentBox.EjectButton.Disabled = active || !beaker.HasValue;
-        ChamberContentBox.EjectButton.Disabled = active || !hasInput;
+        BeakerEjectButton.Disabled = active || !beaker.HasValue;
+        ChamberEjectButton.Disabled = active || !hasInput;
         GrindButton.Disabled = active || !canGrind || !powered || !beaker.HasValue;
         JuiceButton.Disabled = active || !canJuice || !powered || !beaker.HasValue;
-        GrindButton.Modulate = grinderComp.Program == GrinderProgram.Grind ? Color.Green : Color.White;
-        JuiceButton.Modulate = grinderComp.Program == GrinderProgram.Juice ? Color.Green : Color.White;
-
-        AutoModeButton.Text = grinderComp.AutoMode switch
+        // BW start
+        ShowState(grinderComp, active, powered, hasInput, canGrind, canJuice, beaker);
+        var solids = grinderComp.InputContainer.ContainedEntities;
+        ChamberHead.Text = Loc.GetString("bw-device-grinder-load", ("count", solids.Count));
+        // The same things stay where they are, so that an update does not swallow a press.
+        if (_chamberVisualContents.Count != solids.Count || !_chamberVisualContents.Values.SequenceEqual(solids))
         {
-            GrinderAutoMode.Grind => Loc.GetString("grinder-menu-grind-button"),
-            GrinderAutoMode.Juice => Loc.GetString("grinder-menu-juice-button"),
-            _ => Loc.GetString("grinder-menu-auto-button-off"),
-        };
-
+        // BW end
         //Refresh chamber contents
         _chamberVisualContents.Clear();
 
-        ChamberContentBox.BoxContents.Clear();
+        ChamberContents.Clear();
         foreach (var entity in grinderComp.InputContainer.ContainedEntities)
         {
             // TODO: Replace with SpriteView
             var texture = _entityManager.GetComponent<SpriteComponent>(entity).Icon?.Default;
-            var solidItem = ChamberContentBox.BoxContents.AddItem(_entityManager.GetComponent<MetaDataComponent>(entity).EntityName, texture);
-            var solidIndex = ChamberContentBox.BoxContents.IndexOf(solidItem);
+            var solidItem = ChamberContents.AddItem(_entityManager.GetComponent<MetaDataComponent>(entity).EntityName, texture);
+            var solidIndex = ChamberContents.IndexOf(solidItem);
             _chamberVisualContents.Add(solidIndex, entity);
         }
+        } // BW
 
-        //Refresh beaker contents
-        BeakerContentBox.BoxContents.Clear();
-        //if no beaker is attached use this guard to prevent hitting a null reference.
+        // BW start: the glass and what is in it
+        BeakerContents.RemoveAllChildren();
+        BeakerHead.Text = beaker is { } glass ? _entityManager.GetComponent<MetaDataComponent>(glass).EntityName : Loc.GetString("bw-device-grinder-no-glass");
+        BeakerHead.FontColorOverride = BeakerIcon.Ink = beaker == null ? DevicePalettes.Rust : null;
+        BeakerBar.Visible = BeakerVolume.Visible = beaker != null;
         if (!beaker.HasValue || !_solutionContainer.TryGetFitsInDispenser(beaker.Value, out _, out var reagents))
             return;
 
-        //Looks like we have a beaker attached.
+        BeakerBar.Level = reagents.MaxVolume > 0 ? (reagents.Volume / reagents.MaxVolume).Float() : 0;
+        BeakerVolume.Text = Loc.GetString("bw-device-chem-volume", ("current", reagents.Volume), ("max", reagents.MaxVolume), ("free", reagents.AvailableVolume));
         if (!reagents.Any())
         {
-            BeakerContentBox.BoxContents.AddItem(Loc.GetString("grinder-menu-beaker-content-box-is-empty"));
+            BeakerContents.AddChild(new Label { Text = Loc.GetString("grinder-menu-beaker-content-box-is-empty"), StyleClasses = { DeviceClass.ReadoutGreen } });
+            return;
         }
-        else
+
+        foreach (var (reagent, quantity) in reagents)
         {
-            foreach (var (reagent, quantity) in reagents)
+            var name = _prototypeManager.TryIndex(reagent.Prototype, out ReagentPrototype? proto) ? proto.LocalizedName : "???";
+            BeakerContents.AddChild(new BoxContainer
             {
-                var reagentName = _prototypeManager.TryIndex(reagent.Prototype, out ReagentPrototype? proto)
-                    ? $"{quantity} {proto.LocalizedName}"
-                    : "???";
-                BeakerContentBox.BoxContents.AddItem(reagentName);
-            }
+                Children =
+                {
+                    new Label { Text = name, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true },
+                    new Label { Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", quantity)), StyleClasses = { DeviceClass.ReadoutGreen } },
+                },
+            });
         }
     }
+
+    private GrindFlow.Work _pointed;
+    private GrindFlow.Work _automatic;
+    private GrindFlow.Work _running;
+
+    private void Point(GrindFlow.Work work)
+    {
+        _pointed = work;
+        UpdateWay();
+    }
+
+    /// <summary>
+    ///     What is being done comes first, then the key under the pointer, then what the machine does by itself.
+    /// </summary>
+    private void UpdateWay()
+    {
+        Way.Running = _running != GrindFlow.Work.None;
+        Way.Program = Way.Running ? _running : _pointed != GrindFlow.Work.None ? _pointed : _automatic;
+    }
+
+    /// <summary>
+    ///     One line that tells what it does now, or what it lacks to start.
+    /// </summary>
+    private void ShowState(ReagentGrinderComponent comp, bool active, bool powered, bool hasInput, bool canGrind, bool canJuice, EntityUid? beaker)
+    {
+        var state = active ? "work" : !powered ? "power" : beaker == null ? "glass" : !hasInput ? "empty" : !canGrind && !canJuice ? "wrong" : "ready";
+        StateSign.Active = state != "empty";
+        StateSign.Danger = state is "power" or "glass" or "wrong";
+        StateSign.Text = Loc.GetString(active
+            ? comp.Program == GrinderProgram.Juice ? "bw-device-grinder-juicing" : "bw-device-grinder-grinding"
+            : state is "ready" or "empty" ? "bw-device-grinder-ready" : "bw-device-grinder-blocked");
+        StateText.Text = state switch
+        {
+            "work" => string.Empty,
+            "ready" => Loc.GetString(canGrind && canJuice ? "bw-device-grinder-can-both" : canGrind ? "bw-device-grinder-can-grind" : "bw-device-grinder-can-juice"),
+            _ => Loc.GetString($"bw-device-grinder-{state}"),
+        };
+
+        _running = !active ? GrindFlow.Work.None : comp.Program == GrinderProgram.Juice ? GrindFlow.Work.Juice : GrindFlow.Work.Grind;
+        _automatic = comp.AutoMode switch
+        {
+            GrinderAutoMode.Grind => GrindFlow.Work.Grind,
+            GrinderAutoMode.Juice => GrindFlow.Work.Juice,
+            _ => GrindFlow.Work.None,
+        };
+        UpdateWay();
+
+        AutoModeButton.Active = comp.AutoMode != GrinderAutoMode.Off;
+        AutoModeButton.Text = Loc.GetString(comp.AutoMode switch
+        {
+            GrinderAutoMode.Grind => "grinder-menu-grind-button",
+            GrinderAutoMode.Juice => "grinder-menu-juice-button",
+            _ => "grinder-menu-auto-button-off",
+        });
+        AutoText.Text = Loc.GetString($"bw-device-grinder-auto-{comp.AutoMode}");
+        GrindIcon.Ink = GrindButton.Disabled ? DevicePalettes.TextDim : DevicePalettes.Text;
+        JuiceIcon.Ink = JuiceButton.Disabled ? DevicePalettes.TextDim : DevicePalettes.Text;
+    }
+    // BW end
 }

@@ -1,2 +1,2 @@
-ent-ClothingOuterWinterPilot = зимняя бронекуртка пилота
+ent-ClothingOuterWinterPilot = Зимняя бронекуртка пилота
     .desc = Бронированная утепленная куртка для пилотов службы безопасности.

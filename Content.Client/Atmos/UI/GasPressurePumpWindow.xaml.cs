@@ -20,8 +20,10 @@ namespace Content.Client.Atmos.UI
             set
             {
                 _maxPressure = value;
+                Dial.MaxValue = value; // BW
 
-                PumpPressureOutputInput.Value = MathF.Min(value, PumpPressureOutputInput.Value);
+                PumpPressureOutputInput.MaxValue = value; // BW
+                PlatePressure.Text = Loc.GetString("bw-device-pump-max", ("pressure", (int) value)); // BW
             }
         }
 
@@ -37,7 +39,6 @@ namespace Content.Client.Atmos.UI
 
             SetOutputPressureButton.OnPressed += _ =>
             {
-                PumpPressureOutputInput.Value = Math.Clamp(PumpPressureOutputInput.Value, 0f, _maxPressure);
                 PumpOutputPressureChanged?.Invoke(PumpPressureOutputInput.Value);
                 SetOutputPressureButton.Disabled = true;
             };
@@ -49,14 +50,24 @@ namespace Content.Client.Atmos.UI
             };
         }
 
+        // BW
+        public void SetSerial(int number)
+        {
+            PlateSerial.Text = Loc.GetString("bw-device-pump-serial", ("number", number.ToString("D6")));
+        }
+
         public void SetOutputPressure(float pressure)
         {
-            PumpPressureOutputInput.Value = pressure;
+            // BW: a number that has not been set yet stays
+            if (SetOutputPressureButton.Disabled)
+                PumpPressureOutputInput.Value = pressure;
+            Dial.Value = pressure; // BW
         }
 
         public void SetPumpStatus(bool enabled)
         {
             ToggleStatusButton.Pressed = enabled;
+            Scheme.Engaged = enabled; // BW
         }
     }
 }

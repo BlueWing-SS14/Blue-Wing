@@ -3,6 +3,9 @@ using Content.Shared.Body;
 // </Trauma>
 using System.Linq;
 using System.Numerics;
+using Content.Client._BW.Device; // BW
+using Content.Client._BW.Screen; // BW
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.EntitySystems;
@@ -59,40 +62,30 @@ public sealed partial class CryoPodWindow : FancyWindow
         // Atmosphere
         var hasCorrectPressure = (msg.GasMix.Pressure > Atmospherics.WarningLowPressure);
         var hasGas = (msg.GasMix.Pressure > Atmospherics.GasMinMoles);
-        var showsPressureWarning = !hasCorrectPressure;
-        LowPressureWarning.Visible = showsPressureWarning;
-        Pressure.Text = Loc.GetString("gas-analyzer-window-pressure-val-text",
-                                      ("pressure", $"{msg.GasMix.Pressure:0.00}"));
-        Temperature.Text = Loc.GetString("generic-not-available-shorthand");
+        // BW start: figures with what they have to be, the mixture as one bar
+        Pressure.Text = Loc.GetString("air-alarm-ui-window-pressure", ("pressure", $"{msg.GasMix.Pressure:0.0}"));
+        PressureBar.Least = Atmospherics.WarningLowPressure;
+        PressureBar.Working = Atmospherics.OneAtmosphere;
+        PressureBar.Pressure = msg.GasMix.Pressure;
+        Temperature.Text = hasGas ? $"{TemperatureHelpers.KelvinToCelsius(msg.GasMix.Temperature):0.0} {Loc.GetString("bw-device-unit-celsius")}" : "--";
 
-        if (hasGas)
+        GasMixList.RemoveAllChildren();
+        var gases = msg.GasMix.Gases ?? [];
+        var total = gases.Sum(gas => gas.Amount);
+        GasMixChart.SetParts(gases.Select(gas => ((int) gas.Gas, gas.Amount / total)));
+        foreach (var gas in gases)
         {
-            var celsius = TemperatureHelpers.KelvinToCelsius(msg.GasMix.Temperature);
-            Temperature.Text = Loc.GetString("gas-analyzer-window-temperature-val-text",
-                                             ("tempK", $"{msg.GasMix.Temperature:0.0}"),
-                                             ("tempC", $"{celsius:0.0}"));
-        }
-
-        // Gas mix segmented bar chart
-        GasMixChart.Clear();
-        GasMixChart.Visible = hasGas;
-
-        if (msg.GasMix.Gases != null)
-        {
-            var totalGasAmount = msg.GasMix.Gases.Sum(gas => gas.Amount);
-
-            foreach (var gasEntry in msg.GasMix.Gases)
+            GasMixList.AddChild(new BoxContainer
             {
-                var gasProto = _atmosphere.GetGas(gasEntry.Gas);
-                var percent = gasEntry.Amount / totalGasAmount * 100;
-                var localizedName = Loc.GetString(gasProto.Name);
-                var tooltip = Loc.GetString("gas-analyzer-window-molarity-percentage-text",
-                                            ("gasName", localizedName),
-                                            ("amount", $"{gasEntry.Amount:0.##}"),
-                                            ("percentage", $"{percent:0.#}"));
-                GasMixChart.SetEntry(gasProto.Name, gasEntry.Amount, gasProto.Color, tooltip: tooltip);
-            }
+                SeparationOverride = 6,
+                Children =
+                {
+                    new ScreenSwatch { Pattern = (int) gas.Gas },
+                    new Label { Text = $"{Loc.GetString(_atmosphere.GetGas(gas.Gas).Name)} {gas.Amount / total * 100:0.0} %", StyleClasses = { DeviceClass.ReadoutGreen } },
+                },
+            });
         }
+        // BW end
 
         // Health analyzer
         var maybePatient = _entityManager.GetEntity(msg.Health.TargetEntity);
@@ -176,28 +169,28 @@ public sealed partial class CryoPodWindow : FancyWindow
 
         // Temperature warning
         var hasCorrectTemperature = (lowestTempRequirement == null || lowestTempRequirement > msg.GasMix.Temperature);
-        var showsTemperatureWarning = (!showsPressureWarning && !hasCorrectTemperature);
-
-        HighTemperatureWarning.Visible = showsTemperatureWarning;
-
-        if (showsTemperatureWarning)
-        {
-            var reagentName = _prototypeManager.Index<ReagentPrototype>(lowestTempReagent!.Value.Prototype)
-                                               .LocalizedName;
-            HighTemperatureWarningText.Text = Loc.GetString("cryo-pod-window-high-temperature-warning",
-                ("reagent", reagentName),
-                ("temperature", lowestTempRequirement!));
-        }
-
         // Status checklist
         const float fallbackTemperatureRequirement = Atmospherics.T0C;
         var hasTemperatureCheck = (hasGas && hasCorrectTemperature
                 && (lowestTempRequirement != null || msg.GasMix.Temperature < fallbackTemperatureRequirement));
         var hasChemicals = (hasBeaker && !isBeakerEmpty);
 
-        UpdateChecklistItem(PressureCheck, Loc.GetString("cryo-pod-window-checklist-pressure"), hasCorrectPressure);
-        UpdateChecklistItem(ChemicalsCheck, Loc.GetString("cryo-pod-window-checklist-chemicals"), hasChemicals);
-        UpdateChecklistItem(TemperatureCheck, Loc.GetString("cryo-pod-window-checklist-temperature"), hasTemperatureCheck);
+        // BW start: the first failed check is the one to deal with
+        TemperatureNeed.Text = Loc.GetString("bw-device-cryo-temperature-need",
+            ("temperature", $"{TemperatureHelpers.KelvinToCelsius(lowestTempRequirement ?? fallbackTemperatureRequirement):0}"));
+        PressureCheck.Set(hasCorrectPressure ? ScreenCheck.CheckState.Done : ScreenCheck.CheckState.Failed);
+        ChemicalsCheck.Set(hasChemicals ? ScreenCheck.CheckState.Done : hasCorrectPressure ? ScreenCheck.CheckState.Failed : ScreenCheck.CheckState.Waiting);
+        TemperatureCheck.Set(hasTemperatureCheck ? ScreenCheck.CheckState.Done : hasCorrectPressure && hasChemicals ? ScreenCheck.CheckState.Failed : ScreenCheck.CheckState.Waiting);
+        _reason = !hasCorrectPressure ? Loc.GetString("bw-device-cryo-low", ("pressure", $"{Atmospherics.OneAtmosphere:0}"))
+            : !hasBeaker ? Loc.GetString("bw-device-cryo-no-beaker")
+            : isBeakerEmpty ? Loc.GetString("bw-device-cryo-empty-beaker")
+            : hasTemperatureCheck ? string.Empty
+            : lowestTempReagent == null || lowestTempRequirement == null ? Loc.GetString("bw-device-cryo-warm")
+            : Loc.GetString("bw-device-cryo-hot",
+                ("reagent", _prototypeManager.Index<ReagentPrototype>(lowestTempReagent.Value.Prototype).LocalizedName),
+                ("temperature", $"{TemperatureHelpers.KelvinToCelsius(lowestTempRequirement.Value):0}"));
+        UpdateReason();
+        // BW end
 
         var isReady = (hasCorrectPressure && hasChemicals && hasTemperatureCheck);
         var isCooling = (lowestTempRequirement != null && hasPatient
@@ -208,14 +201,19 @@ public sealed partial class CryoPodWindow : FancyWindow
                             isInjecting ? Loc.GetString("cryo-pod-window-status-injecting") :
                             hasPatient  ? Loc.GetString("cryo-pod-window-status-ready-to-inject") :
                                           Loc.GetString("cryo-pod-window-status-ready-for-patient"));
-        StatusLabel.FontColorOverride = (isReady ? Color.DeepSkyBlue : Color.Orange);
+        StatusLabel.Danger = !isReady; // BW
     }
 
-    private void UpdateChecklistItem(Label label, string text, bool isOkay)
+    // BW start
+    private string _reason = string.Empty;
+    private bool _ejectError;
+
+    private void UpdateReason()
     {
-        label.Text = (isOkay ? text : Loc.GetString("cryo-pod-window-checklist-fail", ("item", text)));
-        label.FontColorOverride = (isOkay ? null : Color.Orange);
+        // A locked hatch comes first, somebody is trying to get the patient out.
+        ReasonLabel.SetMessage(_ejectError ? Loc.GetString("cryo-pod-window-eject-error") : _reason, defaultColor: DevicePalettes.Rust);
     }
+    // BW end
 
     private float? TryFindMaxTemperatureRequirement(ReagentId reagent)
     {
@@ -251,7 +249,8 @@ public sealed partial class CryoPodWindow : FancyWindow
 
     public void SetEjectErrorVisible(bool isVisible)
     {
-        EjectError.Visible = isVisible;
+        _ejectError = isVisible; // BW
+        UpdateReason(); // BW
     }
 
     protected override Vector2 MeasureOverride(Vector2 availableSize)

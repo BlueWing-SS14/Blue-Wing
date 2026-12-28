@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -21,7 +22,7 @@ using static Robust.Client.UserInterface.Controls.BoxContainer;
 namespace Content.Client.Medical.CrewMonitoring;
 
 [GenerateTypedNameReferences]
-public sealed partial class CrewMonitoringWindow : FancyWindow
+public sealed partial class CrewMonitoringWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -118,20 +119,20 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
             {
                 var spacer = new Control()
                 {
-                    SetHeight = 20,
+                    SetHeight = 12, // BW: was 20
                 };
 
                 SensorsTable.AddChild(spacer);
             }
 
-            var deparmentLabel = new RichTextLabel()
+            var deparmentLabel = new Label() // BW: was RichTextLabel
             {
-                Margin = new Thickness(10, 0),
+                Margin = new Thickness(0, 0, 0, 2),
                 HorizontalExpand = true,
+                StyleClasses = { TerminalClass.Title },
             };
 
-            deparmentLabel.SetMessage(department);
-            deparmentLabel.StyleClasses.Add("font-large");
+            deparmentLabel.Text = department; // BW
 
             SensorsTable.AddChild(deparmentLabel);
 
@@ -145,18 +146,19 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
         {
             var spacer = new Control()
             {
-                SetHeight = 20,
+                SetHeight = 12, // BW: was 20
             };
 
             SensorsTable.AddChild(spacer);
 
-            var deparmentLabel = new RichTextLabel()
+            var deparmentLabel = new Label() // BW: was RichTextLabel
             {
-                Margin = new Thickness(10, 0),
+                Margin = new Thickness(0, 0, 0, 2),
                 HorizontalExpand = true,
+                StyleClasses = { TerminalClass.Title },
             };
 
-            deparmentLabel.SetMessage(Loc.GetString("crew-monitoring-ui-no-department-label"));
+            deparmentLabel.Text = Loc.GetString("crew-monitoring-ui-no-department-label"); // BW
 
             SensorsTable.AddChild(deparmentLabel);
 
@@ -194,7 +196,7 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
             };
 
             if (sensor.SuitSensorUid == _trackedEntity)
-                sensorButton.AddStyleClass(StyleClass.Positive);
+                sensorButton.AddStyleClass(TerminalClass.Selected);
 
             SensorsTable.AddChild(sensorButton);
 
@@ -364,10 +366,10 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
             var castSensor = (CrewMonitoringButton) sensor;
 
             if (castSensor.SuitSensorUid == prevTrackedEntity)
-                castSensor.RemoveStyleClass(StyleClass.Positive);
+                castSensor.RemoveStyleClass(TerminalClass.Selected);
 
             else if (castSensor.SuitSensorUid == currTrackedEntity)
-                castSensor.AddStyleClass(StyleClass.Positive);
+                castSensor.AddStyleClass(TerminalClass.Selected);
 
             if (castSensor?.Coordinates == null)
                 continue;

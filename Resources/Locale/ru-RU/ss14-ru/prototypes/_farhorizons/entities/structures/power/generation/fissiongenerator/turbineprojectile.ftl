@@ -1,2 +1,2 @@
-ent-TurbineBladeShrapnel = лопатка турбины
+ent-TurbineBladeShrapnel = Лопатка турбины
     .desc = { "" }

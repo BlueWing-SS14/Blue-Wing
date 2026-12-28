@@ -35,10 +35,12 @@ namespace Content.Shared.Research.Components
         /// Goobstation field - all researches and their availablities
         /// </summary>
         public Dictionary<string, ResearchAvailability> Researches;
-        public ResearchConsoleBoundInterfaceState(int points, Dictionary<string, ResearchAvailability> researches)   // Goobstation R&D console rework = researches field
+        public string? ServerName; // BW: null without a server
+        public ResearchConsoleBoundInterfaceState(int points, Dictionary<string, ResearchAvailability> researches, string? serverName = null)   // Goobstation R&D console rework = researches field
         {
             Points = points;
             Researches = researches;    // Goobstation R&D console rework
+            ServerName = serverName; // BW
         }
     }
 }

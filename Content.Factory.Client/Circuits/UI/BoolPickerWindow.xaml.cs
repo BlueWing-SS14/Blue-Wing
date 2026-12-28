@@ -15,7 +15,7 @@ public sealed partial class BoolPickerWindow : ConstPickerWindow
 
         ToggleButton.OnPressed += _ =>
         {
-            ToggleButton.Text = ToggleButton.Pressed.ToString();
+            ToggleButton.Text = Loc.GetString(ToggleButton.Pressed ? "bw-device-circuit-true" : "bw-device-circuit-false");
         };
         CreateButton.OnPressed += _ => Create();
     }

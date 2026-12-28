@@ -1,3 +1,3 @@
-ent-ChangelingClothingOuterHardsuit = органический космический скафандр
+ent-ChangelingClothingOuterHardsuit = Органический космический скафандр
     .desc = Пригодная для космоса биомасса из устойчивой к давлению и температуре ткани.
     .suffix = Несъёмный

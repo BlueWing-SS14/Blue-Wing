@@ -1,2 +1,2 @@
-ent-EmitterBolt = заряд эмиттера
+ent-EmitterBolt = Заряд эмиттера
     .desc = { ent-BaseBullet.desc }

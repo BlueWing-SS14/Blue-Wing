@@ -1,3 +1,3 @@
-ent-DebugEffectStick = отладочная палка эффекта
+ent-DebugEffectStick = Отладочная палка эффекта
     .desc = Монолит зовёт... ты хочешь разбогатеть
     .suffix = ОТЛАДКА

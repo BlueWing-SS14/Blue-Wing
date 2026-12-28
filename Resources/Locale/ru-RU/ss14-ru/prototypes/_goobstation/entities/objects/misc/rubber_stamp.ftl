@@ -1,2 +1,2 @@
-ent-RubberStampNanorep = резиновый штамп представителя Нанотрейзен
+ent-RubberStampNanorep = Резиновый штамп представителя Нанотрейзен
     .desc = { ent-RubberStampBase.desc }

@@ -5,13 +5,13 @@ using System.Linq;
 using Robust.Client.ResourceManagement;
 using Content.Client.Resources;
 using Content.Goobstation.Shared.GPS.Components;
-using Robust.Client.UserInterface.CustomControls;
+using Content.Client.UserInterface.Controls; // BW
 using Robust.Shared.Timing;
 
 namespace Content.Goobstation.Client.GPS;
 
 [GenerateTypedNameReferences]
-public sealed partial class GpsWindow : BaseWindow
+public sealed partial class GpsWindow : FancyWindow // BW: was a BaseWindow
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -49,7 +49,6 @@ public sealed partial class GpsWindow : BaseWindow
         GpsName.OnTextEntered += GpsNameOnOnTextEntered;
         DistressButton.OnPressed += _ => DistressPressed?.Invoke(!_inDistress);
         EnabledButton.OnPressed += _ => EnabledPressed?.Invoke(!_enabled);
-        CloseButton.OnPressed += _ => Close();
     }
 
     private void GpsNameOnOnTextEntered(LineEdit.LineEditEventArgs e)
@@ -71,7 +70,11 @@ public sealed partial class GpsWindow : BaseWindow
         _owner = owner;
 
         EnabledButton.Text = gps.Enabled ? Loc.GetString("gps-window-visibility-on") : Loc.GetString("gps-window-visibility-off");
-        DistressButton.ModulateSelfOverride = gps.InDistress ? Color.Red : null;
+        // BW start: the key stays down and says what it will do
+        DistressButton.Pressed = gps.InDistress;
+        DistressButton.Text = Loc.GetString(gps.InDistress ? "bw-device-gps-distress-on" : "bw-device-gps-distress");
+        ClearButton.Disabled = gps.TrackedEntity == null;
+        // BW end
 
         if (_lastEnteredText != gps.GpsName && _timing.IsFirstTimePredicted)
             GpsName.Text = _lastEnteredText;
@@ -97,13 +100,13 @@ public sealed partial class GpsWindow : BaseWindow
             if (trackedEntry != null)
             {
                 var coords = trackedEntry.Coordinates;
-                TrackedPositionLabel.Text = $"{coords.X:F0}, {coords.Y:F0}";
+                TrackedPositionLabel.Value = $"{coords.X:F0}, {coords.Y:F0}";
             }
             else
-                TrackedPositionLabel.Text = "?, ?";
+                TrackedPositionLabel.Value = "?, ?";
         }
         else
-            TrackedPositionLabel.Text = Loc.GetString("gps-window-position-none");
+            TrackedPositionLabel.Value = Loc.GetString("gps-window-position-none");
     }
 
     public void UpdateGpsEntries(List<GpsEntry> gpsEntries, NetEntity? trackedEntity)
@@ -166,6 +169,7 @@ public sealed partial class GpsWindow : BaseWindow
         {
             var entry = (GpsListEntry) control;
             entry.Pressed = trackedEntity == entry.TrackedEntity;
+            entry.Mark.Visible = entry.Pressed; // BW
         }
     }
 
@@ -174,12 +178,7 @@ public sealed partial class GpsWindow : BaseWindow
         base.FrameUpdate(args);
 
         var mapCoords = _transform.GetMapCoordinates(_owner);
-        GpsPositionLabel.Text = $"{mapCoords.Position.X:F0}, {mapCoords.Position.Y:F0}";
+        GpsPositionLabel.Value = $"{mapCoords.Position.X:F0}, {mapCoords.Position.Y:F0}";
         CompassContainer.UpdatePosition(mapCoords);
-    }
-
-    protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
-    {
-        return DragMode.Move;
     }
 }

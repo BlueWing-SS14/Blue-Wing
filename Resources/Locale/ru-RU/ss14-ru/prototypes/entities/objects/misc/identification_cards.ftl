@@ -1,4 +1,4 @@
-ent-IDCardStandard = идентификационная карта
+ent-IDCardStandard = Идентификационная карта
     .desc = Карта, необходимая для доступа к различным областям станции.
 ent-PassengerIDCard = ID-карта пассажира
     .desc = { ent-IDCardStandard.desc }
@@ -133,7 +133,7 @@ ent-SeniorPhysicianIDCard = ID-карта ведущего врача
     .desc = { ent-MedicalIDCard.desc }
 ent-SeniorOfficerIDCard = ID-карта инструктора СБ
     .desc = { ent-SecurityIDCard.desc }
-ent-UniversalIDCard = универсальная ID-карта
+ent-UniversalIDCard = Универсальная ID-карта
     .desc = ID-карта, которая позволит вам осуществить свои самые сокровенные желания.
     .suffix = Админ
 ent-BoxerIDCard = ID-карта боксёра

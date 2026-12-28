@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Client.Lobby.UI.Roles;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -165,14 +166,14 @@ public sealed partial class HumanoidProfileEditor
 
                 category.AddChild(new PanelContainer
                 {
-                    PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#464966") },
+                    StyleClasses = { DeviceClass.Nameplate }, // BW: department on a nameplate
                     Children =
                         {
                             new Label
                             {
                                 Text = Loc.GetString("humanoid-profile-editor-department-jobs-label",
                                     ("departmentName", departmentName)),
-                                Margin = new Thickness(5f, 0, 0, 0)
+                                StyleClasses = { StyleClass.LabelHeading }, // BW
                             }
                         }
                 });
@@ -304,7 +305,11 @@ public sealed partial class HumanoidProfileEditor
             ("humanoid-profile-editor-antag-preference-no-button", 1)
         };
 
-        AntagList.AddChild(new Label { Text = Loc.GetString("humanoid-profile-editor-antag-roll-before-jobs") }); // Trauma
+        // <Trauma>
+        var rollNote = new RichTextLabel { MaxWidth = 700, HorizontalAlignment = HAlignment.Left }; // BW: wraps
+        rollNote.SetMessage(Loc.GetString("humanoid-profile-editor-antag-roll-before-jobs"));
+        AntagList.AddChild(rollNote);
+        // </Trauma>
 
         foreach (var antag in _prototypeManager.EnumeratePrototypes<AntagPrototype>().OrderBy(a => Loc.GetString(a.Name)))
         {

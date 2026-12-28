@@ -1,11 +1,11 @@
 ent-ShowHealthRelatedIcons = { "" }
     .desc = { "" }
-ent-ClothingEyesHudChrono = футуристичное забрало
+ent-ClothingEyesHudChrono = Футуристичное забрало
     .desc = Забрало из будущего, способное отображать почти что угодно.
 ent-ClothingEyesHudChronoUnremoveable = { ent-ClothingEyesHudChrono }
     .desc = { ent-ClothingEyesHudChrono.desc }
     .suffix = Несъёмный
-ent-ClothingEyesHudDiagnosticMedical = медицинско-диагностический ИЛС
+ent-ClothingEyesHudDiagnosticMedical = Медицинско-диагностический ИЛС
     .desc = Дисплей, объединяющий медицинскую и диагностическую информацию.
-ent-ClothingEyesHudViro = вирусологический ИЛС
+ent-ClothingEyesHudViro = Вирусологический ИЛС
     .desc = Медицинский ИЛС, улучшенный продвинутым сканированием болезней.

@@ -1,2 +1,2 @@
-ent-CrateBingle = ящик бингла
+ent-CrateBingle = Ящик бингла
     .desc = { ent-CrateBaseWeldable.desc }

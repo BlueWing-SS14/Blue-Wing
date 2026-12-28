@@ -1,10 +1,10 @@
-ent-BaseMagazineTurret = магазин (.22 короткий)
+ent-BaseMagazineTurret = Магазин (.22 короткий)
     .desc = 60-зарядный малокалиберный магазин, часто используется в противопехотных турелях.
     .suffix = Полный
 ent-BaseMagazineTurretEmpty = { ent-BaseMagazineTurret }
     .desc = { ent-BaseMagazineTurret.desc }
     .suffix = Пустой
-ent-BaseMagazineTurretHeavy = дисковый магазин (.22 короткий)
+ent-BaseMagazineTurretHeavy = Дисковый магазин (.22 короткий)
     .desc = 240-зарядный малокалиберный дисковый магазин, часто используемый коммунистами и прочими ублюдками.
     .suffix = Полный
 ent-BaseMagazineTurretHeavyEmpty = { ent-BaseMagazineTurretHeavy }

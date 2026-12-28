@@ -1,3 +1,5 @@
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Shuttles.BUIStates;
@@ -11,7 +13,7 @@ using Robust.Shared.Timing;
 namespace Content.Client.Shuttles.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class EmergencyConsoleWindow : FancyWindow,
+public sealed partial class EmergencyConsoleWindow : TerminalWindow, // BW: was FancyWindow
     IComputerWindow<EmergencyConsoleBoundUserInterfaceState>
 {
     private readonly IGameTiming _timing;
@@ -68,7 +70,7 @@ public sealed partial class EmergencyConsoleWindow : FancyWindow,
             AuthorizationsContainer.AddChild(new Label
             {
                 Text = auth,
-                FontColorOverride = Color.Lime,
+                StyleClasses = { TerminalClass.Title }, // BW: was lime
             });
         }
     }

@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Linq;
 using System.Numerics;
 using Content.Client.Xenoarchaeology.Artifact;
@@ -48,11 +49,11 @@ public sealed partial class XenoArtifactGraphControl : BoxContainer
         _font = new VectorFont(fontResource, 16);
     }
 
-    public Color LockedNodeColor { get; set; } = Color.FromHex("#777777");
-    public Color ActiveNodeColor { get; set; } = Color.Plum;
-    public Color UnlockedNodeColor { get; set; } = Color.White;
-    public Color HoveredNodeColor { get; set; } = Color.DimGray;
-    public Color UnlockableNodeColor { get; set; } = Color.LightSlateGray;
+    public Color LockedNodeColor { get; set; } = TerminalPalette.Faint; // BW: was grey
+    public Color ActiveNodeColor { get; set; } = TerminalPalette.Amber; // BW: was plum
+    public Color UnlockedNodeColor { get; set; } = TerminalPalette.Bright; // BW: was white
+    public Color HoveredNodeColor { get; set; } = TerminalPalette.Line; // BW: was grey
+    public Color UnlockableNodeColor { get; set; } = TerminalPalette.Dim; // BW: was blue grey
 
     public void SetArtifact(Entity<XenoArtifactComponent>? artifact)
     {

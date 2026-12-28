@@ -1,8 +1,8 @@
 ent-BaseFloorTileAstro = { ent-FloorTileItemBase }
     .desc = { ent-FloorTileItemBase.desc }
-ent-FloorTileItemPlastic = пластиковая плитка
+ent-FloorTileItemPlastic = Пластиковая плитка
     .desc = { ent-BaseFloorTileAstro.desc }
-ent-FloorTileItemPlasticDark = тёмная пластиковая плитка
+ent-FloorTileItemPlasticDark = Тёмная пластиковая плитка
     .desc = { ent-FloorTileItemPlastic.desc }
-ent-FloorTileItemPlasticWhite = белая пластиковая плитка
+ent-FloorTileItemPlasticWhite = Белая пластиковая плитка
     .desc = { ent-FloorTileItemPlastic.desc }

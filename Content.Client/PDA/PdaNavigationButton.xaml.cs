@@ -17,17 +17,19 @@ public sealed partial class PdaNavigationButton : ContainerButton
     private Thickness _borderThickness = new(0, 0, 0, 2);
     private Thickness _currentTabBorderThickness = new(2, 0, 2, 0);
 
+    // BW start: navigation is drawn on the phosphor screen
     private readonly StyleBoxFlat _styleBox = new()
     {
-        BackgroundColor = Color.FromHex("#202023"),
-        BorderColor = Color.FromHex("#5a5a5a"),
+        BackgroundColor = Color.FromHex("#0F1411"),
+        BorderColor = Color.FromHex("#3F5440"),
         BorderThickness = new Thickness(0, 0, 0, 2)
     };
 
-    public string InactiveBgColor { get; set; } = "#202023";
-    public string ActiveBgColor { get; set; } = "#25252a";
-    public string InactiveFgColor { get; set; } = "#5a5a5a";
-    public string ActiveFgColor { get; set; } = "#FFFFFF";
+    public string InactiveBgColor { get; set; } = "#0F1411";
+    public string ActiveBgColor { get; set; } = "#18211A";
+    public string InactiveFgColor { get; set; } = "#64805F";
+    public string ActiveFgColor { get; set; } = "#86A77C";
+    // BW end
 
     public SpriteSpecifier? IconTexture
     {
@@ -105,5 +107,6 @@ public sealed partial class PdaNavigationButton : ContainerButton
     {
         RobustXamlLoader.Load(this);
         Background.PanelOverride = _styleBox;
+        IsActive = _isActive; // BW: apply the screen colours from the start
     }
 }

@@ -10,6 +10,7 @@ namespace Content.Client.Lathe.UI;
 public sealed partial class RecipeControl : Control
 {
     public Action<string>? OnButtonPressed;
+    public Action<ProtoId<LatheRecipePrototype>>? OnChosen; // BW
     public Func<string> TooltipTextSupplier;
 
     public ProtoId<LatheRecipePrototype> RecipeId { get; private set; }
@@ -31,6 +32,7 @@ public sealed partial class RecipeControl : Control
             OnButtonPressed?.Invoke(RecipeId);
         };
         Button.TooltipSupplier = SupplyTooltip;
+        Button.OnMouseEntered += _ => OnChosen?.Invoke(RecipeId); // BW
     }
 
     public void SetRecipe(LatheRecipePrototype recipe, string? recipeName = null)

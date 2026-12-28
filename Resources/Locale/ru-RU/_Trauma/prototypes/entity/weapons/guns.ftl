@@ -1,2 +1,2 @@
-ent-WeaponLaserCannon = лазерная пушка
+ent-WeaponLaserCannon = Лазерная пушка
     .desc = Тяжёлое сверхмощное лазерное оружие.

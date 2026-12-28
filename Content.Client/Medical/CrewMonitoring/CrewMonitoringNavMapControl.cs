@@ -31,7 +31,7 @@ public sealed partial class CrewMonitoringNavMapControl : NavMapControl
         {
             PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = BackgroundColor,
+                BackgroundColor = Color.FromHex("#080B09E6"), // BW: was the map background
             },
 
             Margin = new Thickness(5f, 10f),
@@ -39,6 +39,11 @@ public sealed partial class CrewMonitoringNavMapControl : NavMapControl
             VerticalAlignment = VAlignment.Bottom,
             Visible = false,
         };
+
+        // BW start: the map lays its children out by anchors, the alignment alone left this over the toolbar
+        SetAnchorPreset(_trackedEntityPanel, LayoutPreset.BottomLeft);
+        SetGrowVertical(_trackedEntityPanel, GrowDirection.Begin);
+        // BW end
 
         _trackedEntityPanel.AddChild(_trackedEntityLabel);
         this.AddChild(_trackedEntityPanel);

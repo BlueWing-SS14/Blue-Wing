@@ -1,4 +1,4 @@
-ent-FloorTileItemAstroIronsand = астро-железный песок
+ent-FloorTileItemAstroIronsand = Астро-железный песок
     .desc = Фальшивый красный песок. Импортирован с фальшивого Марса.
-ent-FloorTileItemAstroIronsandBorderless = безграничный астро-железный песок
+ent-FloorTileItemAstroIronsandBorderless = Безграничный астро-железный песок
     .desc = Фальшивый красный песок. Импортирован с фальшивого Марса.

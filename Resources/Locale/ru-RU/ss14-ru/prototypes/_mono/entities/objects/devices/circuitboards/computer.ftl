@@ -1,2 +1,2 @@
-ent-GunneryControlComputerCircuitboard = плата компьютера управления артиллерией
+ent-GunneryControlComputerCircuitboard = Плата компьютера управления артиллерией
     .desc = Печатная плата компьютера для компьютера управления артиллерией.

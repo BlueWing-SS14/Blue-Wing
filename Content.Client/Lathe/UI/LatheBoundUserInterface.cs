@@ -56,6 +56,7 @@ namespace Content.Client.Lathe.UI
                         _menu.Recipes = msg.Recipes;
                     _menu?.PopulateRecipes();
                     _menu?.UpdateCategories();
+                    _menu?.SetRunning(msg.Running, msg.CurrentlyProducing, msg.Queue); // BW
                     _menu?.PopulateQueueList(msg.Queue);
                     _menu?.SetQueueInfo(msg.CurrentlyProducing);
                     break;

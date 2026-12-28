@@ -5,21 +5,64 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<ui:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
-                SetSize="400 500" Title="{Loc 'jukebox-menu-title'}">
-    <BoxContainer Margin="4 0" Orientation="Vertical">
-        <ItemList Name="MusicList" SelectMode="Button" Margin="3 3 3 3"
-        HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="8"/>
-        <BoxContainer Orientation="Vertical">
-            <Label Name="SongSelected" Text="{Loc 'jukebox-menu-selectedsong'}" />
-            <Label Name="SongName" Text="---" />
-            <Slider Name="PlaybackSlider" HorizontalExpand="True" />
-        </BoxContainer>
-        <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
-        VerticalExpand="False" SizeFlagsStretchRatio="1">
-            <Button Name="PlayButton" Text="{Loc 'jukebox-menu-buttonplay'}" />
-            <Button Name="StopButton" Text="{Loc 'jukebox-menu-buttonstop'}" />
-            <Label Name="DurationLabel" Text="00:00 / 00:00" HorizontalAlignment="Right" HorizontalExpand="True"/>
-        </BoxContainer>
+<!-- BW: relaid as a jukebox -->
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:device="clr-namespace:Content.Client._BW.Device"
+                xmlns:jukebox="clr-namespace:Content.Client._BW.Jukebox"
+                StyleClasses="DeviceLacquer"
+                MinSize="600 520"
+                SetSize="600 680"
+                Title="{Loc 'jukebox-menu-title'}">
+    <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="16 10 16 14">
+        <!-- Behind the glass: the record, next to it what is playing -->
+        <Control>
+            <PanelContainer StyleClasses="DeviceWell" Margin="6" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="16 14">
+                <jukebox:JukeboxTurntable Name="Turntable" VerticalAlignment="Center" />
+                <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
+                    <!-- The insert of the record that is on, the counter below shows how long it is to the end -->
+                    <PanelContainer StyleClasses="DeviceTitleStrip" VerticalExpand="True">
+                        <!-- Nothing is chosen: a ruled insert with nothing typed on it -->
+                        <jukebox:LinedInsert Name="Blank">
+                            <Label Text="{Loc 'bw-device-jukebox-choose'}" StyleClasses="DeviceInk" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </jukebox:LinedInsert>
+                        <BoxContainer Name="Insert" Orientation="Horizontal" SeparationOverride="10" Visible="False">
+                            <Label Name="SongCode" StyleClasses="DeviceInkHeading" VerticalAlignment="Top" />
+                            <BoxContainer Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True">
+                                <RichTextLabel Name="SongName" HorizontalExpand="True" />
+                                <Label Name="SongArtist" StyleClasses="DeviceInkDim" ClipText="True" />
+                                <Control VerticalExpand="True" />
+                                <Label Name="SongLength" StyleClasses="DeviceInkDim" />
+                            </BoxContainer>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                        <device:DeviceSign Name="PlayingLamp" Text="{Loc 'bw-device-jukebox-playing'}" HorizontalExpand="True" />
+                        <Label Text="{Loc 'bw-device-jukebox-left'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
+                        <device:DeviceDrum Name="MinutesDrum" Digits="2" />
+                        <Label Text=":" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
+                        <device:DeviceDrum Name="SecondsDrum" Digits="2" />
+                    </BoxContainer>
+                    <Slider Name="PlaybackSlider" HorizontalExpand="True" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="2">
+                        <Button Name="PlayButton" Text="{Loc 'jukebox-menu-buttonplay'}" StyleClasses="positive ButtonBig" HorizontalExpand="True" TextAlign="Center" />
+                        <Button Name="StopButton" Text="{Loc 'jukebox-menu-buttonstop'}" StyleClasses="ButtonBig" HorizontalExpand="True" TextAlign="Center" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+            <PanelContainer StyleClasses="DeviceChrome" MouseFilter="Ignore" />
+        </Control>
+
+        <!-- The title cards -->
+        <Control VerticalExpand="True">
+            <PanelContainer StyleClasses="DeviceWell" Margin="6" />
+            <ScrollContainer HScrollEnabled="False" Margin="12 12">
+                <GridContainer Name="MusicList" Columns="2" HSeparationOverride="4" VSeparationOverride="4" HorizontalExpand="True" />
+            </ScrollContainer>
+            <PanelContainer StyleClasses="DeviceChrome" MouseFilter="Ignore" />
+        </Control>
+
+        <PanelContainer StyleClasses="DeviceGrille" SetHeight="32" Margin="4 0" />
     </BoxContainer>
 </ui:FancyWindow>

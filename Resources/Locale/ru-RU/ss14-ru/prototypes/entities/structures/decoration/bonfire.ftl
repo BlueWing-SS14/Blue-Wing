@@ -1,8 +1,8 @@
 ent-BaseBonfire = { ent-BaseStructure }
     .desc = { ent-BaseStructure.desc }
-ent-Bonfire = костёр
+ent-Bonfire = Костёр
     .desc = Что может быть лучше позднего вечера под открытым небом с гитарой и друзьями.
-ent-BonfireStake = костёр с колом
+ent-BonfireStake = Костёр с колом
     .desc = Зловещий костёр с колом для... церемониальных целей. Лучше не спрашивать.
-ent-LegionnaireBonfire = легионерский костёр
+ent-LegionnaireBonfire = Легионерский костёр
     .desc = Здесь, в мире лавы и пепла, есть место для готовки зефира и картофеля.

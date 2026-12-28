@@ -1,4 +1,4 @@
-ent-SpiritCandle = духовная свеча
+ent-SpiritCandle = Духовная свеча
     .desc = Что-то смутно зловещее!
-ent-SpiritCandleRevealArea = область духовной свечи
+ent-SpiritCandleRevealArea = Область духовной свечи
     .desc = Вы не должны этого видеть.

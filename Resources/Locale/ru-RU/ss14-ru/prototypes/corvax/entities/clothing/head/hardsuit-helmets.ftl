@@ -1,4 +1,4 @@
-ent-ClothingHeadHelmetCBURNLeader = шлем командира отряда РХБЗЗ
+ent-ClothingHeadHelmetCBURNLeader = Шлем командира отряда РХБЗЗ
     .desc = Огнеупорный, защищающий от давления шлем, который используют специальные подразделения зачистки.
-ent-ClothingHeadHelmetHardsuitSecurityPilot = шлем скафандра пилота службы безопасности
+ent-ClothingHeadHelmetHardsuitSecurityPilot = Шлем скафандра пилота службы безопасности
     .desc = Бронированный шлем скафандра для нужд службы безопасности.

@@ -1,7 +1,7 @@
 ent-WeaponTurretSyndicate = { ent-BaseWeaponBallisticTurret }
     .desc = { ent-BaseWeaponBallisticTurret.desc }
     .suffix = Синдикат
-ent-WeaponTurretSyndicateDisposable = баллистическая турель
+ent-WeaponTurretSyndicateDisposable = Баллистическая турель
     .desc = { ent-BaseWeaponBallisticTurretIndestructible.desc }
     .suffix = Синдикат, Тулбокс, Ящик
 ent-WeaponTurretNanoTrasen = { ent-BaseWeaponBallisticTurret }
@@ -13,6 +13,6 @@ ent-WeaponTurretHostile = { ent-BaseWeaponBallisticTurret }
 ent-WeaponTurretAllHostile = { ent-BaseWeaponBallisticTurret }
     .desc = { ent-BaseWeaponBallisticTurret.desc }
     .suffix = Враждебная всем
-ent-WeaponTurretXeno = ксено турель
+ent-WeaponTurretXeno = Ксено турель
     .desc = Стреляет кислотными зарядами калибра 9 мм.
     .suffix = Ксено

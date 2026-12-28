@@ -1,2 +1,2 @@
-ent-ClothingHeadHelmetSecurityMedic = шлем бригмедика
+ent-ClothingHeadHelmetSecurityMedic = Шлем бригмедика
     .desc = Стандартный боевой шлем медиков службы безопасности. Имеет достойный предел прочности и броню. Не задирайте голову.

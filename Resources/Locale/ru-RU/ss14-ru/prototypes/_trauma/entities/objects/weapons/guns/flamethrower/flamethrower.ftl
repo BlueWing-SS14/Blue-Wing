@@ -1,4 +1,4 @@
-ent-WeaponFlamethrower = огнемёт
+ent-WeaponFlamethrower = Огнемёт
     .desc = Огнемёт, берёт топливо из ранцевого бака.
-ent-FuelTankFlamethrower = топливный бак огнемёта
+ent-FuelTankFlamethrower = Топливный бак огнемёта
     .desc = Топливный бак для огнемёта. Заправлен напалмом, прилипающим к вашим свежеобугленным трупам, пока горит.

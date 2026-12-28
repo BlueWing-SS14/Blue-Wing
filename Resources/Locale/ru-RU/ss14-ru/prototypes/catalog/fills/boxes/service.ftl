@@ -1,10 +1,10 @@
-ent-BoxCleanerGrenades = коробка чистящих гранат
+ent-BoxCleanerGrenades = Коробка чистящих гранат
     .desc = Коробка чистящих гранат.
-ent-BoxMousetrap = коробка мышеловок
+ent-BoxMousetrap = Коробка мышеловок
     .desc = Коробка, наполненная мышеловками. Постарайтесь не поймать себя за руку.
-ent-BoxAgrichem = набор NT "АгроХимия это весело"
+ent-BoxAgrichem = Набор NT "АгроХимия это весело"
     .desc = Для начинающих ботаников, готовых узнать о том, как максимизировать урожайность растений. Этой выцветшей коробке лет 50, не меньше.
-ent-BoxLightbulbColorfulMixed = коробка разноцветных ламп накаливания
+ent-BoxLightbulbColorfulMixed = Коробка разноцветных ламп накаливания
     .desc = { ent-BoxLightbulb.desc }
-ent-BoxLighttubeColorfulMixed = коробка разноцветных ламп-трубок
+ent-BoxLighttubeColorfulMixed = Коробка разноцветных ламп-трубок
     .desc = { ent-BoxLighttube.desc }

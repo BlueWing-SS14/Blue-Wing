@@ -1,2 +1,2 @@
-ent-BlueprintExplosivePayload = чертёж взрывной полезной нагрузки
+ent-BlueprintExplosivePayload = Чертёж взрывной полезной нагрузки
     .desc = Чертёж со схемами множества взрывных компонентов.

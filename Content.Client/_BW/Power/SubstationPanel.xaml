@@ -1,0 +1,27 @@
+<BoxContainer xmlns="https://spacestation14.io"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:power="clr-namespace:Content.Client._BW.Power"
+    Orientation="Vertical" SeparationOverride="12">
+    <PanelContainer StyleClasses="DevicePlate">
+        <power:PowerBus Name="Bus" Margin="4" />
+    </PanelContainer>
+    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+        <PanelContainer StyleClasses="DevicePlate" HorizontalExpand="True">
+            <device:DeviceLimiter Name="ChargeLimiter" Title="{Loc 'bw-device-limit-charge'}" Margin="4" />
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate" HorizontalExpand="True">
+            <device:DeviceLimiter Name="SupplyLimiter" Title="{Loc 'bw-device-limit-supply'}" Margin="4" />
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate">
+            <device:DeviceClock Name="Clock" MinWidth="110" VerticalAlignment="Center" />
+        </PanelContainer>
+    </BoxContainer>
+    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+        <PanelContainer StyleClasses="DeviceHazard" HorizontalExpand="True" VerticalAlignment="Center">
+            <PanelContainer StyleClasses="DeviceNameplate">
+                <Label Text="{Loc 'battery-menu-footer-left'}" StyleClasses="DeviceMarking" Align="Center" />
+            </PanelContainer>
+        </PanelContainer>
+        <device:MakerPlate Name="Plate" />
+    </BoxContainer>
+</BoxContainer>

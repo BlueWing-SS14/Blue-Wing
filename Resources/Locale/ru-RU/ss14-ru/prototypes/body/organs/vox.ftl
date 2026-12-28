@@ -1,4 +1,4 @@
-ent-OrganVoxTongueA = язык
+ent-OrganVoxTongueA = Язык
     .desc = Мясная мышца, в основном используемая для крика.
-ent-OrganVoxTongueB = язык
+ent-OrganVoxTongueB = Язык
     .desc = Мясная мышца, в основном используемая для крика.

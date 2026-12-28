@@ -1,2 +1,2 @@
-ent-MagistrateGavel = судейский молоточек
+ent-MagistrateGavel = Судейский молоточек
     .desc = Вынеси им вердикт.

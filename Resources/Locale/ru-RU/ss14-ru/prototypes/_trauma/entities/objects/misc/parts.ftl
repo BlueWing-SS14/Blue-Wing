@@ -1,2 +1,2 @@
-ent-PartCapacitor = конденсатор
+ent-PartCapacitor = Конденсатор
     .desc = Конденсатор для электронных устройств.

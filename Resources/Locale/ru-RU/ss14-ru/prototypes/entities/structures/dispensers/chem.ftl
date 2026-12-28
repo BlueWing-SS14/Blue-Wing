@@ -1,4 +1,4 @@
-ent-ChemDispenserEmpty = раздатчик химикатов
+ent-ChemDispenserEmpty = Раздатчик химикатов
     .desc = Химический дозатор промышленного класса.
     .suffix = Пустой
 ent-ChemDispenser = { ent-ChemDispenserEmpty }

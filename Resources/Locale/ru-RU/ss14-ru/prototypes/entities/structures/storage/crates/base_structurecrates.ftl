@@ -1,4 +1,4 @@
-ent-BaseCrate = ящик
+ent-BaseCrate = Ящик
     .desc = Большой контейнер для предметов.
 ent-CrateGeneric = { ent-BaseCrate }
     .desc = { ent-BaseCrate.desc }

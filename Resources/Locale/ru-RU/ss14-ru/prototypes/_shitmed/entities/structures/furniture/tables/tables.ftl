@@ -1,2 +1,2 @@
-ent-AbductorOperatingTable = операционный стол похитителя
+ent-AbductorOperatingTable = Операционный стол похитителя
     .desc = { ent-OperatingTable.desc }

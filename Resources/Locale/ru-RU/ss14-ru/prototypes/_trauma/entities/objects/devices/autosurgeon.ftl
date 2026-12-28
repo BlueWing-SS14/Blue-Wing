@@ -1,2 +1,2 @@
-ent-AutosurgeonStatvekaSandevistan = автохирург Синдиката (сандевистан «Статвека»)
+ent-AutosurgeonStatvekaSandevistan = Автохирург Синдиката (сандевистан «Статвека»)
     .desc = { ent-BaseAutosurgeonSyndicate.desc }

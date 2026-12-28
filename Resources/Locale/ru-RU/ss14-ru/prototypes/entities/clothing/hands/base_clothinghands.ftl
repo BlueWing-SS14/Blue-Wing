@@ -8,5 +8,5 @@ ent-RingBase = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
 ent-GoldRingBase = { "" }
     .desc = { "" }
-ent-SilverRingBase = серебряное кольцо
+ent-SilverRingBase = Серебряное кольцо
     .desc = Выглядит немного дешевле золотого.

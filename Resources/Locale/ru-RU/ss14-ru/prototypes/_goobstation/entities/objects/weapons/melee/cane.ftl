@@ -1,4 +1,4 @@
-ent-CaneBladeNanotrasen = трость-клинок
+ent-CaneBladeNanotrasen = Трость-клинок
     .desc = Острый клинок с рукоятью в форме трости; на клинке выгравирован логотип Нанотрейзен.
     .suffix = Нанотрейзен
 ent-CaneSheathFilledNanotrasen = { ent-CaneSheath }

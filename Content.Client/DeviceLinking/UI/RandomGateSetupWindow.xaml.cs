@@ -18,11 +18,32 @@ public sealed partial class RandomGateSetupWindow : FancyWindow
     public RandomGateSetupWindow()
     {
         RobustXamlLoader.Load(this);
-        ApplyButton.OnPressed += _ => OnApplyPressed?.Invoke(ProbabilityInput.Text);
+        // BW start
+        Knob.OnTurned += value =>
+        {
+            ProbabilityInput.Value = value;
+            ApplyButton.Disabled = false;
+        };
+        ProbabilityInput.OnValueChanged += value =>
+        {
+            Knob.Value = (int) MathF.Round(value);
+            ApplyButton.Disabled = false;
+        };
+        ApplyButton.OnPressed += _ =>
+        {
+            ApplyButton.Disabled = true;
+            OnApplyPressed?.Invoke(ProbabilityInput.Value.ToString());
+        };
+        // BW end
     }
 
     public void SetProbability(float probability)
     {
-        ProbabilityInput.Text = probability.ToString("0.00");
+        // BW: a number that has not been set yet stays
+        if (!ApplyButton.Disabled)
+            return;
+
+        ProbabilityInput.Value = probability;
+        Knob.Value = (int) MathF.Round(probability);
     }
 }

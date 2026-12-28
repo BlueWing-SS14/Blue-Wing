@@ -1,56 +1,52 @@
-<!--
-SPDX-FileCopyrightText: 2021 Alex Evgrashin <aevgrashin@yandex.ru>
-SPDX-FileCopyrightText: 2021 Alexander Evgrashin <evgrashin.adl@gmail.com>
-SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: MIT
--->
-
-<DefaultWindow xmlns="https://spacestation14.io"
-            xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-            Title="{Loc 'nuke-user-interface-title'}"
-            MinSize="256 256"
-            SetSize="256 256">
-    <BoxContainer Orientation="Vertical"
-                  HorizontalExpand="True"
-                  VerticalExpand="True">
-        <!-- First status label -->
-        <PanelContainer Margin="0 0 0 5">
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#001c00" />
-            </PanelContainer.PanelOverride>
-            <Label Name="FirstStatusLabel"/>
-        </PanelContainer>
-        <!-- Second status label -->
-        <PanelContainer Margin="0 0 0 5">
-            <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#001c00" />
-            </PanelContainer.PanelOverride>
-            <Label Name="SecondStatusLabel"/>
-        </PanelContainer>
-        <BoxContainer Orientation="Horizontal" >
-            <GridContainer Columns="3"
-                           Name="KeypadGrid">
-                <!-- Keypad is filled by code -->
-            </GridContainer>
-            <BoxContainer Orientation="Vertical"
-                          HorizontalExpand="True"
-                          Margin="5 0">
-                <Button Name="EjectButton"
-                        Text="{Loc 'nuke-user-interface-eject-button'}"
-                        Margin="0 0 0 5"
-                        Access="Public"/>
-                <Button Name="AnchorButton"
-                        Text="{Loc 'nuke-user-interface-anchor-button'}"
-                        Margin="0 0 0 5"
-                        Access="Public"/>
-                <Button Name="ArmButton"
-                        Text="{Loc 'nuke-user-interface-arm-button'}"
-                        Access="Public"
-                        StyleClasses="negative"/>
+<!-- BW: relaid as a bomb panel -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+    StyleClasses="DeviceCabinet"
+    Title="{Loc 'nuke-user-interface-title'}"
+    MinSize="400 0" Resizable="False">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceHazard" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="10" Margin="14 12 14 16">
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4">
+                    <Label Name="FirstStatusLabel" StyleClasses="DeviceReadoutGreen" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                        <Label Name="SecondStatusLabel" StyleClasses="DeviceMarking" HorizontalExpand="True" VerticalAlignment="Center" />
+                        <Label Name="ValueLabel" StyleClasses="DeviceReadoutGreenBig" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <PanelContainer StyleClasses="DevicePlate">
+                    <!-- Keypad is filled by code -->
+                    <GridContainer Name="KeypadGrid" Columns="3" HSeparationOverride="3" VSeparationOverride="3" />
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <!-- What is in place, next to the key that changes it. The guard of the arming key never covers it -->
+                    <PanelContainer StyleClasses="DeviceScreen">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="6 4">
+                            <screen:ScreenIcon Name="DiskIcon" Kind="Disk" />
+                            <Label Name="DiskLabel" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                    </PanelContainer>
+                    <Button Name="EjectButton" Access="Public" Text="{Loc 'nuke-user-interface-eject-button'}" />
+                    <PanelContainer StyleClasses="DeviceScreen">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="6 4">
+                            <screen:ScreenIcon Name="BoltIcon" Kind="Bolt" />
+                            <Label Name="BoltLabel" StyleClasses="DeviceReadoutGreen" />
+                        </BoxContainer>
+                    </PanelContainer>
+                    <Button Name="AnchorButton" Access="Public" Text="{Loc 'nuke-user-interface-anchor-button'}" />
+                    <Control VerticalExpand="True" />
+                    <PanelContainer StyleClasses="DeviceHazard">
+                        <device:DeviceGuard Name="ArmGuard">
+                            <Button Name="ArmButton" Access="Public" Text="{Loc 'nuke-user-interface-arm-button'}" StyleClasses="negative ButtonBig" />
+                        </device:DeviceGuard>
+                    </PanelContainer>
+                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

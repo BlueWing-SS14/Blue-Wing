@@ -103,13 +103,16 @@ public sealed class PortableGeneratorComponentBuiState : BoundUserInterfaceState
     public float MaximumPower;
     public float OptimalPower;
     public bool On;
+    public float FuelCapacity; // BW: for the gauge glass
 
     public PortableGeneratorComponentBuiState(
         FuelGeneratorComponent component,
         float remainingFuel,
         bool clogged,
-        (float Demand, float Supply)? networkStats)
+        (float Demand, float Supply)? networkStats,
+        float fuelCapacity = 0) // BW
     {
+        FuelCapacity = fuelCapacity; // BW
         RemainingFuel = remainingFuel;
         Clogged = clogged;
         TargetPower = component.TargetPower;

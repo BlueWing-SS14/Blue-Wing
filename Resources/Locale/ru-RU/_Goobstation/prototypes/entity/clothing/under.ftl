@@ -4,4 +4,4 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-ent-ClothingUnderSocksCoder = носки для программистов
+ent-ClothingUnderSocksCoder = Носки для программистов

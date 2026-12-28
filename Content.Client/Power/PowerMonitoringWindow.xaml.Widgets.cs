@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Stylesheets;
 using Content.Shared.Power;
 using Robust.Client.Graphics;
@@ -85,10 +86,10 @@ public sealed partial class PowerMonitoringWindow
 
         // Update button style
         if (netEntity == _focusEntity)
-            button.AddStyleClass(StyleClass.Positive);
+            button.AddStyleClass(TerminalClass.Selected);
 
         else
-            button.RemoveStyleClass(StyleClass.Positive);
+            button.RemoveStyleClass(TerminalClass.Selected);
 
         // Update sprite
         if (entry.MetaData.Value.SpritePath != string.Empty && entry.MetaData.Value.SpriteState != string.Empty)
@@ -109,22 +110,15 @@ public sealed partial class PowerMonitoringWindow
         // Update battery level if applicable
         if (entry.BatteryLevel != null)
         {
-            button.BatteryLevel.Value = entry.BatteryLevel.Value;
+            // BW start: gauge instead of a bar with a number over it
+            button.BatteryLevel.Level = entry.BatteryLevel.Value;
             button.BatteryLevel.Visible = true;
-
-            button.BatteryPercentage.Text = entry.BatteryLevel.Value.ToString("P0");
-            button.BatteryPercentage.Visible = true;
-
-            // Set progress bar color based on percentage
-            var color = Color.FromHsv(new Vector4(entry.BatteryLevel.Value * 0.33f, 1, 1, 1));
-
-            button.BatteryLevel.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = color };
         }
         else
         {
             button.BatteryLevel.Visible = false;
-            button.BatteryPercentage.Visible = false;
         }
+        // BW end
     }
 
     private void UpdateEntrySourcesOrLoads(BoxContainer masterContainer, BoxContainer currentContainer, PowerMonitoringConsoleEntry[]? entries, SpriteSpecifier.Texture icon)
@@ -186,7 +180,7 @@ public sealed partial class PowerMonitoringWindow
         // Toggle off button?
         if (entry.NetEntity == _focusEntity)
         {
-            entry.Button.RemoveStyleClass(StyleClass.Positive);
+            entry.Button.RemoveStyleClass(TerminalClass.Selected);
             _focusEntity = null;
 
             // Request an update from the power monitoring system
@@ -196,7 +190,7 @@ public sealed partial class PowerMonitoringWindow
         }
 
         // Otherwise, toggle on
-        entry.Button.AddStyleClass(StyleClass.Positive);
+        entry.Button.AddStyleClass(TerminalClass.Selected);
 
         ActivateAutoScrollToFocus();
 
@@ -207,7 +201,7 @@ public sealed partial class PowerMonitoringWindow
             {
                 if (sibling.NetEntity == _focusEntity)
                 {
-                    sibling.Button.RemoveStyleClass(StyleClass.Positive);
+                    sibling.Button.RemoveStyleClass(TerminalClass.Selected);
                     break;
                 }
             }
@@ -301,9 +295,11 @@ public sealed partial class PowerMonitoringWindow
         {
             SystemWarningPanel.PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = Color.Red,
-                BorderColor = Color.DarkRed,
+                // BW start
+                BackgroundColor = TerminalPalette.Glass,
+                BorderColor = TerminalPalette.Red,
                 BorderThickness = new Thickness(2),
+                // BW end
             };
 
             msg.AddMarkupOrThrow(Loc.GetString("power-monitoring-window-rogue-power-consumer"));
@@ -314,9 +310,11 @@ public sealed partial class PowerMonitoringWindow
         {
             SystemWarningPanel.PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = Color.Orange,
-                BorderColor = Color.DarkOrange,
+                // BW start
+                BackgroundColor = TerminalPalette.Glass,
+                BorderColor = TerminalPalette.Amber,
                 BorderThickness = new Thickness(2),
+                // BW end
             };
 
             msg.AddMarkupOrThrow(Loc.GetString("power-monitoring-window-power-net-abnormalities"));
@@ -441,9 +439,7 @@ public sealed class PowerMonitoringButton : Button
     public TextureRect TextureRect;
     public Label NameLocalized;
 
-    public ProgressBar BatteryLevel;
-    public PanelContainer BackgroundPanel;
-    public Label BatteryPercentage;
+    public TerminalGauge BatteryLevel; // BW: was ProgressBar
 
     public Label PowerValue;
 
@@ -457,7 +453,7 @@ public sealed class PowerMonitoringButton : Button
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             HorizontalExpand = true,
-            SetHeight = 32f,
+            SetHeight = 24f, // BW: was 32
         };
 
         AddChild(MainContainer);
@@ -466,7 +462,8 @@ public sealed class PowerMonitoringButton : Button
         {
             HorizontalAlignment = HAlignment.Center,
             VerticalAlignment = VAlignment.Center,
-            SetSize = new Vector2(32f, 32f),
+            SetSize = new Vector2(24f, 24f), // BW: was 32
+            Stretch = TextureRect.StretchMode.KeepAspectCentered, // BW
             Margin = new Thickness(0f, 0f, 5f, 0f),
         };
 
@@ -480,54 +477,22 @@ public sealed class PowerMonitoringButton : Button
 
         MainContainer.AddChild(NameLocalized);
 
-        BatteryLevel = new ProgressBar()
+        // BW start
+        BatteryLevel = new TerminalGauge()
         {
-            SetWidth = 47f,
-            SetHeight = 20f,
-            Margin = new Thickness(15, 0, 0, 0),
-            MaxValue = 1,
+            Cells = 5,
+            Margin = new Thickness(10, 0, 0, 0),
             Visible = false,
-            BackgroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = Color.Black },
         };
 
         MainContainer.AddChild(BatteryLevel);
-
-        BackgroundPanel = new PanelContainer
-        {
-            // Draw a half-transparent box over the battery level to make the text more readable.
-            PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = new Color(0, 0, 0, 0.9f)
-            },
-            HorizontalAlignment = HAlignment.Center,
-            VerticalAlignment = VAlignment.Center,
-            HorizontalExpand = true,
-            VerticalExpand = true,
-            // Box is undersized perfectly compared to the progress bar, so a little bit of the unaffected progress bar is visible.
-            SetSize = new Vector2(43f, 16f)
-        };
-
-        BatteryLevel.AddChild(BackgroundPanel);
-
-        BatteryPercentage = new Label()
-        {
-            VerticalAlignment = VAlignment.Center,
-            HorizontalAlignment = HAlignment.Center,
-            Align = Label.AlignMode.Center,
-            SetWidth = 45f,
-            MinWidth = 20f,
-            Margin = new Thickness(10, -4, 10, 0),
-            ClipText = true,
-            Visible = false,
-        };
-
-        BackgroundPanel.AddChild(BatteryPercentage);
+        // BW end
 
         PowerValue = new Label()
         {
             HorizontalAlignment = HAlignment.Right,
             Align = Label.AlignMode.Right,
-            SetWidth = 80f,
+            SetWidth = 110f, // BW: was 80
             Margin = new Thickness(10, 0, 0, 0),
             ClipText = true,
         };

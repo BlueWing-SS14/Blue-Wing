@@ -1,4 +1,4 @@
-using System.Numerics;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.Chat;
 
 namespace Content.Client.UserInterface.Systems.Chat.Controls;
@@ -8,8 +8,6 @@ public sealed partial class ChannelSelectorButton : ChatPopupButton<ChannelSelec
     public event Action<ChatSelectChannel>? OnChannelSelect;
 
     public ChatSelectChannel SelectedChannel { get; private set; }
-
-    private const int SelectorDropdownOffset = 38;
 
     public ChannelSelectorButton()
     {
@@ -25,11 +23,7 @@ public sealed partial class ChannelSelectorButton : ChatPopupButton<ChannelSelec
 
     protected override UIBox2 GetPopupPosition()
     {
-        var globalLeft = GlobalPosition.X;
-        var globalBot = GlobalPosition.Y + Height;
-        return UIBox2.FromDimensions(
-            new Vector2(globalLeft, globalBot),
-            new Vector2(SizeBox.Width, SelectorDropdownOffset));
+        return PlacePopup(alignRight: false); // BW
     }
 
     private void OnChannelSelected(ChatSelectChannel channel)
@@ -64,7 +58,7 @@ public sealed partial class ChannelSelectorButton : ChatPopupButton<ChannelSelec
             ChatSelectChannel.OOC => Color.LightSkyBlue,
             ChatSelectChannel.Dead => Color.MediumPurple,
             ChatSelectChannel.Admin => Color.HotPink,
-            _ => Color.DarkGray
+            _ => TerminalPalette.Bright // BW
         };
     }
 }

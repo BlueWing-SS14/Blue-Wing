@@ -1,30 +1,58 @@
 <windows:CharacterWindow
     xmlns="https://spacestation14.io"
-    xmlns:cc="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:windows="clr-namespace:Content.Client.UserInterface.Systems.Character.Windows"
     Title="{Loc 'character-info-title'}"
-    MinWidth="400"
-    MinHeight="545">
+    MinWidth="480"
+    MinHeight="560">
     <!--Trauma
     A tab container has been added here to facilitate the injection of the knowledge tab into the Character UI menu.
     -->
     <TabContainer Name="Tabs" Access="Public">
         <Control Name="CharacterTab" Access="Public">
-            <ScrollContainer>
-                <BoxContainer Orientation="Vertical">
-                    <Label Name="RoleType" VerticalAlignment="Top" Margin="0 6 0 10" HorizontalAlignment="Center" StyleClasses="LabelHeading" Access="Public"/>
-                    <BoxContainer Orientation="Horizontal">
-                        <SpriteView OverrideDirection="South" Scale="2 2" Name="SpriteView" Access="Public" SetSize="64 64"/>
-                        <BoxContainer Orientation="Vertical" VerticalAlignment="Top">
-                            <Label Name="NameLabel" Access="Public"/>
-                            <Label Name="SubText" VerticalAlignment="Top" StyleClasses="LabelSubText" Access="Public"/>
+            <!-- BW start: a personnel file -->
+            <PanelContainer StyleClasses="DeviceFolder">
+                <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                    <PanelContainer StyleClasses="DeviceSheet">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                            <PanelContainer StyleClasses="DeviceWell" VerticalAlignment="Top">
+                                <SpriteView OverrideDirection="South" Scale="3 3" Name="SpriteView" Access="Public" SetSize="96 96"/>
+                            </PanelContainer>
+                            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center" SeparationOverride="4">
+                                <BoxContainer Name="NameRow" Orientation="Horizontal">
+                                    <Label Text="{Loc 'bw-device-file-name'}" StyleClasses="DeviceInkDim" VerticalAlignment="Top" MinWidth="96" Margin="0 4 0 0"/>
+                                    <RichTextLabel Name="NameLabel" HorizontalExpand="True"/>
+                                </BoxContainer>
+                                <BoxContainer Name="JobRow" Orientation="Horizontal">
+                                    <Label Text="{Loc 'bw-device-file-job'}" StyleClasses="DeviceInkDim" VerticalAlignment="Top" MinWidth="96" Margin="0 4 0 0"/>
+                                    <RichTextLabel Name="JobLabel" HorizontalExpand="True"/>
+                                </BoxContainer>
+                                <BoxContainer Name="DepartmentRow" Orientation="Horizontal">
+                                    <Label Text="{Loc 'bw-device-file-department'}" StyleClasses="DeviceInkDim" VerticalAlignment="Top" MinWidth="96" Margin="0 4 0 0"/>
+                                    <RichTextLabel Name="DepartmentLabel" HorizontalExpand="True"/>
+                                </BoxContainer>
+                                <BoxContainer Name="SupervisorsRow" Orientation="Horizontal">
+                                    <Label Text="{Loc 'bw-device-file-supervisors'}" StyleClasses="DeviceInkDim" VerticalAlignment="Top" MinWidth="96" Margin="0 4 0 0"/>
+                                    <RichTextLabel Name="SupervisorsLabel" HorizontalExpand="True"/>
+                                </BoxContainer>
+                            </BoxContainer>
                         </BoxContainer>
-                    </BoxContainer>
-                    <Label Name="ObjectivesLabel" Access="Public" Text="{Loc 'character-info-objectives-label'}" HorizontalAlignment="Center"/>
-                    <BoxContainer Orientation="Vertical" Name="Objectives" Access="Public"/>
-                    <cc:Placeholder Name="RolePlaceholder" Access="Public" PlaceholderText="{Loc 'character-info-roles-antagonist-text'}"/>
+                    </PanelContainer>
+                    <PanelContainer StyleClasses="DeviceNameplate">
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'character-info-objectives-label'}" StyleClasses="DeviceMarking" HorizontalExpand="True"/>
+                            <Label Name="RoleType" StyleClasses="DeviceMarking" Access="Public"/>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True">
+                        <Label Name="RolePlaceholder" Access="Public" Text="{Loc 'character-info-roles-antagonist-text'}"
+                               StyleClasses="DeviceMarking" HorizontalAlignment="Center"/>
+                        <ScrollContainer HScrollEnabled="False">
+                            <BoxContainer Orientation="Vertical" Name="Objectives" Access="Public" Margin="6 4" SeparationOverride="8"/>
+                        </ScrollContainer>
+                    </PanelContainer>
                 </BoxContainer>
-            </ScrollContainer>
+            </PanelContainer>
+            <!-- BW end -->
         </Control>
     </TabContainer>
     <!--/Trauma-->

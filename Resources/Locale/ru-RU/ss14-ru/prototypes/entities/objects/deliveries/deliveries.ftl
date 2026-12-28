@@ -1,8 +1,8 @@
 ent-BaseDelivery = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
-ent-PackageDelivery = посылка
+ent-PackageDelivery = Посылка
     .desc = { ent-BaseDelivery.desc }
-ent-LetterDelivery = письмо
+ent-LetterDelivery = Письмо
     .desc = { ent-BaseDelivery.desc }
 ent-DeliveryModifierPriority = { "" }
     .desc = Компоненты, которые добавляются приоритетным посылкам.

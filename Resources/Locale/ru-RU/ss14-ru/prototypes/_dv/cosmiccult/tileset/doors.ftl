@@ -1,2 +1,2 @@
-ent-DoorCosmicCult = зловещий проход
+ent-DoorCosmicCult = Зловещий проход
     .desc = Странная, тревожная конструкция.

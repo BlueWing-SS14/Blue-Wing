@@ -1,2 +1,2 @@
-ent-ClothingMaskMadHeretic = бездонная маска
+ent-ClothingMaskMadHeretic = Бездонная маска
     .desc = Маска, созданная из страдания. Когда вы смотрите в её глаза, она смотрит в ответ.

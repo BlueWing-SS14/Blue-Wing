@@ -1,11 +1,11 @@
 ent-DrinkBasePlastic = { ent-DrinkBase }
     .desc = { ent-DrinkBase.desc }
-ent-DrinkFitnessShakerBlack = фитнес-шейкер
+ent-DrinkFitnessShakerBlack = Фитнес-шейкер
     .desc = Достаточно большой, чтобы вместить столько протеина, чтобы идеально накачаться. Не обращайте внимания на комочки.
 ent-DrinkFitnessShakerRed = { ent-DrinkFitnessShakerBlack }
     .desc = { ent-DrinkFitnessShakerBlack.desc }
 ent-DrinkFitnessShakerBlue = { ent-DrinkFitnessShakerBlack }
     .desc = { ent-DrinkFitnessShakerBlack.desc }
-ent-DrinkMilkBottleFull = бутылка молока
+ent-DrinkMilkBottleFull = Бутылка молока
     .desc = Как вообще плазмамены это пьют?
     .suffix = { ent-DrinkBottlePlasticSmallBaseFull.suffix }

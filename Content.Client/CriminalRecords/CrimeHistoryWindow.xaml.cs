@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Shared.Administration;
 using Content.Shared.CriminalRecords;
 using Content.Client.UserInterface.Controls;
@@ -10,7 +11,7 @@ namespace Content.Client.CriminalRecords;
 /// Window opened when Crime History button is pressed
 /// </summary>
 [GenerateTypedNameReferences]
-public sealed partial class CrimeHistoryWindow : FancyWindow
+public sealed partial class CrimeHistoryWindow : TerminalWindow // BW: was FancyWindow
 {
     public Action<string>? OnAddHistory;
     public Action<uint>? OnDeleteHistory;

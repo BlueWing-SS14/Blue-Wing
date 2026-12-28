@@ -14,24 +14,28 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<controls:FancyWindow
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow
     xmlns="https://spacestation14.io"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+    xmlns:vending="clr-namespace:Content.Client._BW.Vending"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-    MinHeight="210">
-    <BoxContainer Name="MainContainer" Orientation="Vertical">
-        <LineEdit Name="SearchBar" PlaceHolder="{Loc 'vending-machine-component-search-filter'}" HorizontalExpand="True"  Margin ="4 4"/>
-        <controls:SearchListContainer Name="VendingContents" VerticalExpand="True" Margin="4 4"/>
-         <!-- Footer -->
-        <BoxContainer Orientation="Vertical">
-            <controls:Separator StyleClasses="LowDivider"/>
-            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'vending-machine-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'vending-machine-flavor-right'}" StyleClasses="WindowFooterText"
-                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
-                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
-                        VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
-            </BoxContainer>
+    MinSize="560 420"
+    SetSize="680 520">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-vending-goods'}" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <LineEdit Name="SearchBar" PlaceHolder="{Loc 'vending-machine-component-search-filter'}" />
+                    <Control VerticalExpand="True">
+                        <Label Name="EmptyLabel" StyleClasses="TerminalHint" Visible="False"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <controls:SearchListContainer Name="VendingContents" SeparationOverride="0" />
+                    </Control>
+                </BoxContainer>
+            </terminal:TerminalSection>
+            <vending:VendingShowcase Name="Showcase" />
         </BoxContainer>
+        <terminal:TerminalFooter Left="{Loc 'vending-machine-flavor-left'}" Right="{Loc 'vending-machine-flavor-right'}" />
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

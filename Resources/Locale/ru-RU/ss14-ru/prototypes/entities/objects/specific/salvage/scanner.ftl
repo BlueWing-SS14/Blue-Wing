@@ -1,4 +1,4 @@
-ent-MineralScannerUnpowered = сканер минералов
+ent-MineralScannerUnpowered = Сканер минералов
     .desc = Устройство, сканирующее окружающую породу на наличие полезных минералов. Для работы он должен находиться в руке или кармане.
     .suffix = Всегда запитан
 ent-MineralScanner = { ent-MineralScannerUnpowered }
@@ -6,7 +6,7 @@ ent-MineralScanner = { ent-MineralScannerUnpowered }
 ent-MineralScannerEmpty = { ent-MineralScanner }
     .desc = { ent-MineralScanner.desc }
     .suffix = Пустой
-ent-AdvancedMineralScannerUnpowered = продвинутый сканер минералов
+ent-AdvancedMineralScannerUnpowered = Продвинутый сканер минералов
     .desc = Устройство, сканирующее окружающую породу на наличие полезных минералов. Для работы он должен находиться в руке или кармане. У этого сканера увеличенный радиус действия.
     .suffix = Всегда запитан
 ent-AdvancedMineralScanner = { ent-AdvancedMineralScannerUnpowered }

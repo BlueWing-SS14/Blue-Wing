@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Atmos;
@@ -67,7 +68,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 : Loc.GetString("health-analyzer-window-scan-mode-inactive")
             : Loc.GetString("health-analyzer-window-entity-unknown-text");
 
-        ScanModeLabel.FontColorOverride = state.ScanMode.HasValue && state.ScanMode.Value ? Color.Green : Color.Red;
+        ScanModeLabel.FontColorOverride = state.ScanMode.HasValue && state.ScanMode.Value ? DevicePalettes.Phosphor : DevicePalettes.Rust; // BW
 
         // Patient Information
 
@@ -76,7 +77,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         NoDataTex.Visible = !SpriteView.Visible;
 
         var name = new FormattedMessage();
-        name.PushColor(Color.White);
+        name.PushColor(DevicePalettes.Text); // BW
         name.AddText(_entityManager.HasComponent<MetaDataComponent>(target.Value)
             ? Identity.Name(target.Value, _entityManager)
             : Loc.GetString("health-analyzer-window-entity-unknown-text"));
@@ -118,20 +119,10 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             AlertsContainer.RemoveAllChildren();
 
         if (state.Unrevivable == true)
-            AlertsContainer.AddChild(new RichTextLabel
-            {
-                Text = Loc.GetString("health-analyzer-window-entity-unrevivable-text"),
-                Margin = new Thickness(0, 4),
-                MaxWidth = 300
-            });
+            AlertsContainer.AddChild(CreateReadout(Loc.GetString("health-analyzer-window-entity-unrevivable-text"))); // BW
 
         if (state.Bleeding.Count > 0)
-            AlertsContainer.AddChild(new RichTextLabel
-            {
-                Text = Loc.GetString("health-analyzer-window-entity-bleeding-text"),
-                Margin = new Thickness(0, 4),
-                MaxWidth = 300
-            });
+            AlertsContainer.AddChild(CreateReadout(Loc.GetString("health-analyzer-window-entity-bleeding-text"))); // BW
 
         // Damage Groups
 

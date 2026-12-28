@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Message;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Salvage.JobBoard;
@@ -8,7 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client.Salvage.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class SalvageJobBoardMenu : FancyWindow
+public sealed partial class SalvageJobBoardMenu : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entityManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -24,7 +25,7 @@ public sealed partial class SalvageJobBoardMenu : FancyWindow
     public void Update(SalvageJobBoardConsoleState state)
     {
         RankLabel.SetMarkup(Loc.GetString(state.Title));
-        RankProgressBar.Value = state.Progression;
+        RankProgressBar.Level = state.Progression;
 
         CurrentJobContainer.Children.Clear();
         foreach (var job in state.AvailableJobs)

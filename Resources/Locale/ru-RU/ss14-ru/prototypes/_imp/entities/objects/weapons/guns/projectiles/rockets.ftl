@@ -1,6 +1,6 @@
-ent-BulletBazookaExp = ракета
+ent-BulletBazookaExp = Ракета
     .desc = { ent-BaseBulletTrigger.desc }
-ent-BulletBazookaCon = ракета
+ent-BulletBazookaCon = Ракета
     .desc = { ent-BaseBullet.desc }
-ent-BulletBazookaIncendiary = ракета
+ent-BulletBazookaIncendiary = Ракета
     .desc = { ent-BaseBulletTrigger.desc }

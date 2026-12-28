@@ -1,2 +1,2 @@
-ent-Garbage = мусор
+ent-Garbage = Мусор
     .desc = Он кишит личинками!

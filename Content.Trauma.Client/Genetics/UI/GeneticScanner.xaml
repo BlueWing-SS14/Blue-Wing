@@ -2,14 +2,13 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
         Orientation="Vertical"
         Align="Center"
+        SeparationOverride="12"
         VerticalExpand="True"
         HorizontalExpand="True">
-    <controls:StripeBack>
-        <Label Name="ErrorLabel" Text="{Loc 'genetics-console-no-scanner'}" HorizontalAlignment="Center" Margin="8"/>
-    </controls:StripeBack>
-    <Button Name="ScanButton" Text="{Loc 'genetics-console-scan'}" MaxWidth="80" Disabled="True"/>
+    <Label Name="ErrorLabel" Text="{Loc 'genetics-console-no-scanner'}" StyleClasses="TerminalWarning" Align="Center" />
+    <Button Name="ScanButton" Text="{Loc 'genetics-console-scan'}" MinWidth="200" HorizontalAlignment="Center" Disabled="True" />
 </BoxContainer>

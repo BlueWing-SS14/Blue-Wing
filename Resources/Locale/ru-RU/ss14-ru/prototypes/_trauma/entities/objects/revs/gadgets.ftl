@@ -1,9 +1,9 @@
-ent-RevRadioJammer = революционный радиоглушитель
+ent-RevRadioJammer = Революционный радиоглушитель
     .desc = { ent-RadioJammer.desc }
-ent-RevIDCard = революционная карта доступа
+ent-RevIDCard = Революционная карта доступа
     .desc = { ent-AgentIDCard.desc }
     .suffix = { ent-AgentIDCard.suffix }
-ent-RevDoorFlatpack = упаковка революционного шлюза
+ent-RevDoorFlatpack = Упаковка революционного шлюза
     .desc = Упаковка для сборки шлюза, открывающегося только революционными картами доступа.
 ent-AirlockRevolutionary = { ent-AirlockSyndicate }
     .desc = { ent-AirlockSyndicate.desc }

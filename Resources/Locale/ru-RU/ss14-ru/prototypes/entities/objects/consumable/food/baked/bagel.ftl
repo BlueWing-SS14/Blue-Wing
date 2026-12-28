@@ -1,8 +1,8 @@
 ent-FoodBagelBase = { ent-SolutionVeryTiny }
     .desc = Вкуснейший бублик.
-ent-FoodBagel = бублик
+ent-FoodBagel = Бублик
     .desc = { ent-FoodBagelBase.desc }
-ent-FoodBagelPoppy = бублик с маком
+ent-FoodBagelPoppy = Бублик с маком
     .desc = Вкуснейший бублик с маковыми семечками, содержащими бикаридин.
-ent-FoodBagelCotton = хлопковый бублик
+ent-FoodBagelCotton = Хлопковый бублик
     .desc = Вкуснейший бублик из хлопкового теста.

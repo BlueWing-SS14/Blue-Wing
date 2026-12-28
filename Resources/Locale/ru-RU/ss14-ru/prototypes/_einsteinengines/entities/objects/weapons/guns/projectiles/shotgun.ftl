@@ -1,12 +1,12 @@
-ent-PelletShotgunBirdshot = дробина (.50, птичья дробь)
+ent-PelletShotgunBirdshot = Дробина (.50, птичья дробь)
     .desc = { ent-BaseBullet.desc }
 ent-PelletShotgunSpreadBirdshot = { ent-PelletShotgun }
     .desc = { ent-PelletShotgun.desc }
-ent-PelletShotgun00Buckshot = дробина (.50, картечь 00)
+ent-PelletShotgun00Buckshot = Дробина (.50, картечь 00)
     .desc = { ent-BaseBullet.desc }
 ent-PelletShotgunSpread00Buckshot = { ent-PelletShotgun }
     .desc = { ent-PelletShotgun.desc }
-ent-PelletShotgun0000Buckshot = дробина (.50, картечь 0000)
+ent-PelletShotgun0000Buckshot = Дробина (.50, картечь 0000)
     .desc = { ent-BaseBullet.desc }
 ent-PelletShotgunSpread0000Buckshot = { ent-PelletShotgun }
     .desc = { ent-PelletShotgun.desc }

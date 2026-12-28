@@ -33,6 +33,7 @@ public sealed class AnomalyScannerBoundUserInterface : BoundUserInterface
             return;
 
         _menu.LastMessage = msg.Message;
+        _menu.Reading = msg.Reading; // BW
         _menu.NextPulseTime = msg.NextPulseTime;
         _menu.UpdateMenu();
     }

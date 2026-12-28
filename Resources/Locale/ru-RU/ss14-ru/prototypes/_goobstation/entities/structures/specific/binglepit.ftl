@@ -1,4 +1,4 @@
-ent-BinglePit = яма бинглов
+ent-BinglePit = Яма бинглов
     .desc = Выглядит голодным
 ent-BinglePitBingleless = { ent-BinglePit }
     .desc = { ent-BinglePit.desc }

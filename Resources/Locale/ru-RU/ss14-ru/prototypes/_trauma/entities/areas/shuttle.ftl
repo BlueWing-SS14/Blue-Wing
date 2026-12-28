@@ -1,9 +1,9 @@
 ent-BaseAreaShuttle = { ent-BaseArea }
     .desc = { ent-BaseArea.desc }
     .suffix = { ent-BaseArea.suffix }
-ent-AreaShuttleAbductor = шаттл похитителей
+ent-AreaShuttleAbductor = Шаттл похитителей
     .desc = { ent-BaseAreaShuttle.desc }
     .suffix = { ent-BaseAreaShuttle.suffix }
-ent-AreaShuttleNukie = шаттл ядерных оперативников
+ent-AreaShuttleNukie = Шаттл ядерных оперативников
     .desc = { ent-BaseAreaShuttle.desc }
     .suffix = { ent-BaseAreaShuttle.suffix }

@@ -1,4 +1,4 @@
-ent-ClothingOuterHardsuitCosmicCult = энтропийная броня
+ent-ClothingOuterHardsuitCosmicCult = Энтропийная броня
     .desc = Тревожный скафандр, онемляющий на ощупь. Он пульсирует свечением, от которого кажется, будто вы что-то забыли..
-ent-ClothingHeadHelmetCosmicCult = энтропийный шлем
+ent-ClothingHeadHelmetCosmicCult = Энтропийный шлем
     .desc = Этот шлем будто выдавливается из скафандра, к которому прикреплён, словно материал — единое неразрывное целое.

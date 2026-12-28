@@ -1,0 +1,63 @@
+<BoxContainer xmlns="https://spacestation14.io"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:power="clr-namespace:Content.Client._BW.Power"
+    Orientation="Horizontal" SeparationOverride="12">
+    <!-- The switches -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="10">
+        <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="4">
+                <device:DeviceBreaker Name="InBreaker" />
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
+                    <Label Name="InLabel" StyleClasses="DeviceMarking" />
+                    <device:DeviceDrum Name="InDrum" Digits="3" Decimals="1" HorizontalAlignment="Left" />
+                    <device:DeviceSign Name="InLamp" Text="{Loc 'bw-device-line-live'}" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="4">
+                <device:DeviceBreaker Name="OutBreaker" />
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalAlignment="Center">
+                    <Label Name="OutLabel" StyleClasses="DeviceMarking" />
+                    <device:DeviceDrum Name="OutDrum" Digits="3" Decimals="1" HorizontalAlignment="Left" />
+                    <device:DeviceSign Name="OutLamp" Text="{Loc 'bw-device-line-live'}" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <device:MakerPlate Name="Plate" />
+    </BoxContainer>
+    <!-- The coil -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="10">
+        <PanelContainer StyleClasses="DeviceWell" HorizontalAlignment="Center" Margin="4 4 4 0">
+            <power:StorageCoil Name="Coil" />
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                    <Label Text="{Loc 'bw-device-storage-energy'}" StyleClasses="DeviceMarking" Align="Center" />
+                    <device:DeviceDrum Name="EnergyDrum" Digits="2" Decimals="2" />
+                </BoxContainer>
+                <device:DeviceClock Name="Clock" MinWidth="104" />
+            </BoxContainer>
+        </PanelContainer>
+    </BoxContainer>
+    <!-- The balance and the limits -->
+    <BoxContainer Orientation="Vertical" SeparationOverride="10">
+        <PanelContainer StyleClasses="DevicePlate" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="4" VerticalAlignment="Center">
+                <Label Text="{Loc 'bw-device-storage-balance'}" StyleClasses="DeviceMarking" Align="Center" />
+                <device:DeviceDial Name="BalanceDial" Balanced="True" SetSize="244 136" Unit="{Loc 'bw-device-unit-kilowatt'}" HorizontalAlignment="Center" />
+                <BoxContainer Orientation="Horizontal">
+                    <Label Text="{Loc 'bw-device-storage-out'}" StyleClasses="DeviceMarking" HorizontalExpand="True" />
+                    <Label Text="{Loc 'bw-device-storage-in'}" StyleClasses="DeviceMarking" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate">
+            <device:DeviceLimiter Name="ChargeLimiter" Title="{Loc 'bw-device-limit-charge'}" Margin="4" />
+        </PanelContainer>
+        <PanelContainer StyleClasses="DevicePlate">
+            <device:DeviceLimiter Name="SupplyLimiter" Title="{Loc 'bw-device-limit-supply'}" Margin="4" />
+        </PanelContainer>
+    </BoxContainer>
+</BoxContainer>

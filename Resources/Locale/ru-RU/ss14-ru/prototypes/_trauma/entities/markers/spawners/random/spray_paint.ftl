@@ -1,2 +1,2 @@
-ent-MarkerSpawnerSprayPaint = спавнер баллончика с краской
+ent-MarkerSpawnerSprayPaint = Спавнер баллончика с краской
     .desc = { ent-MarkerBase.desc }

@@ -1,5 +1,5 @@
-ent-DartGunXenoborg = дротикомёт
+ent-DartGunXenoborg = Дротикомёт
     .desc = Стреляет дротиками, усыпляющими органику.
     .suffix = Несъёмный
-ent-XenoborgDart = дротик
+ent-XenoborgDart = Дротик
     .desc = Тонкая игла с химикатами внутри.

@@ -1,8 +1,8 @@
-ent-ForcedStealthStatusEffect = камуфляж
+ent-ForcedStealthStatusEffect = Камуфляж
     .desc = { ent-MobStatusEffectBase.desc }
-ent-ChangeFactionStatusEffect = смена фракции
+ent-ChangeFactionStatusEffect = Смена фракции
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectFireImmune = иммунитет к горению
+ent-StatusEffectFireImmune = Иммунитет к горению
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectAshStormImmune = иммунитет к пепельной буре
+ent-StatusEffectAshStormImmune = Иммунитет к пепельной буре
     .desc = { ent-MobStatusEffectBase.desc }

@@ -1,4 +1,4 @@
-ent-WeaponEnergyTurretStationBase = охранная турель
+ent-WeaponEnergyTurretStationBase = Охранная турель
     .desc = Высокотехнологичная автономная система вооружения, предназначенная для предотвращения проникновений посторонних лиц в важные зоны.
 ent-WeaponEnergyTurretAI = { ent-WeaponEnergyTurretStationBase }
     .desc = { ent-WeaponEnergyTurretStationBase.desc }

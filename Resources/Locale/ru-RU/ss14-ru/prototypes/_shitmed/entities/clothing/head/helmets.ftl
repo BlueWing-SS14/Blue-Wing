@@ -1,2 +1,2 @@
-ent-ClothingHeadHelmetAbductor = чужой шлем
+ent-ClothingHeadHelmetAbductor = Чужой шлем
     .desc = Зип Глорп!

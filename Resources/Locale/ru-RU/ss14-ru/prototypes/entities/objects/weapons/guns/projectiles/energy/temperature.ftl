@@ -1,4 +1,4 @@
-ent-BoltTempgunCold = замораживающий заряд
+ent-BoltTempgunCold = Замораживающий заряд
     .desc = { ent-WatcherBolt.desc }
-ent-BoltTempgunHot = пылающий заряд
+ent-BoltTempgunHot = Пылающий заряд
     .desc = { ent-WatcherBoltMagmawing.desc }

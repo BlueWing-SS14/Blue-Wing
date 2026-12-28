@@ -1,2 +1,2 @@
-ent-WallDirectional = направленная стена
+ent-WallDirectional = Направленная стена
     .desc = Дешёвая и весёлая металлическая обшивка.

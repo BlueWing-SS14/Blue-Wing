@@ -1,12 +1,12 @@
-ent-AutodocCircuitboard = плата автодока
+ent-AutodocCircuitboard = Плата автодока
     .desc = Машинная печатная плата для автодока.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
 ent-AutodocSyndieCircuitboard = { ent-AutodocCircuitboard }
     .desc = { ent-AutodocCircuitboard.desc }
     .suffix = Синди
-ent-OperatingTableCircuitboard = плата операционного стола
+ent-OperatingTableCircuitboard = Плата операционного стола
     .desc = Машинная печатная плата для операционного стола.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-MedicalBiofabMachineBoard = плата медицинского биофаба
+ent-MedicalBiofabMachineBoard = Плата медицинского биофаба
     .desc = Машинная печатная плата для медицинского биофаба.
     .suffix = { ent-BaseMachineCircuitboard.suffix }

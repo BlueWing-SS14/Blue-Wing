@@ -1,4 +1,4 @@
-ent-BloodCultBarrier = культовый барьер
+ent-BloodCultBarrier = Культовый барьер
     .desc = Потусторонний культовый барьер.
-ent-WallForceCult = светящаяся стена
+ent-WallForceCult = Светящаяся стена
     .desc = Нечестивый щит, блокирующий все атаки.

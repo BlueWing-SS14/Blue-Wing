@@ -1,8 +1,8 @@
-ent-ClothingOuterVestHazard = светоотражающий жилет
+ent-ClothingOuterVestHazard = Светоотражающий жилет
     .desc = Жилет повышенной видимости, используемый в производственных зонах.
-ent-ClothingOuterVest = жилет
+ent-ClothingOuterVest = Жилет
     .desc = Плотный жилет с прорезиненной, водонепроницаемой оболочкой.
-ent-ClothingOuterVestTank = обвязка для баллона
+ent-ClothingOuterVestTank = Обвязка для баллона
     .desc = Простая обвязка, которая может удерживать газовый баллон.
-ent-ClothingOuterVestPress = жилет прессы
+ent-ClothingOuterVestPress = Жилет прессы
     .desc = Жилет из ткани для бесстрашного репортера в полевых условиях. Вперёд, берись за интервью с этим космическим драконом!

@@ -1,4 +1,4 @@
-ent-BaseAnts = муравейник
+ent-BaseAnts = Муравейник
     .desc = Лучше их не провоцировать.
 ent-Ants1 = { ent-BaseAnts }
     .desc = { ent-BaseAnts.desc }

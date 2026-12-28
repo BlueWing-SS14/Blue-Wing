@@ -1,6 +1,6 @@
-ent-ClockworkWindow = часовое окно
+ent-ClockworkWindow = Часовое окно
     .desc = Не пачкайте там латунь.
-ent-WindowClockworkDirectional = направленное часовое окно
+ent-WindowClockworkDirectional = Направленное часовое окно
     .desc = Не пачкайте там латунь.
 ent-ClockworkWindowDiagonal = { ent-ClockworkWindow }
     .desc = { ent-ClockworkWindow.desc }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Mobs.Components;
 using Content.Trauma.Shared.Genetics.Console;
@@ -9,7 +10,7 @@ using Robust.Shared.Timing;
 namespace Content.Trauma.Client.Genetics.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class GeneticsConsoleWindow : FancyWindow
+public sealed partial class GeneticsConsoleWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -52,6 +53,13 @@ public sealed partial class GeneticsConsoleWindow : FancyWindow
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
+
+        // BW start: tabs were named after their classes
+        TabContainer.SetTabTitle(Sequencer, Loc.GetString("bw-terminal-genetics-sequencer"));
+        TabContainer.SetTabTitle(Storage, Loc.GetString("bw-terminal-genetics-storage"));
+        TabContainer.SetTabTitle(Combiner, Loc.GetString("bw-terminal-genetics-combiner"));
+        TabContainer.SetTabTitle(Enzymes, Loc.GetString("bw-terminal-genetics-enzymes"));
+        // BW end
 
         _disk = _entMan.System<GeneticsDiskSystem>();
         _mutation = _entMan.System<MutationSystem>();

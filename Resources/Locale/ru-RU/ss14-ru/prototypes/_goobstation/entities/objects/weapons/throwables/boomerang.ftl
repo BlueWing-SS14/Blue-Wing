@@ -1,4 +1,4 @@
-ent-boomerang = бумеранг
+ent-boomerang = Бумеранг
     .desc = Сделан из дерева. Отдайте его обезьяне.
-ent-boomerangIncomplete = недоделанный бумеранг
+ent-boomerangIncomplete = Недоделанный бумеранг
     .desc = Примените нож, чтобы получить свежий бумеранг.

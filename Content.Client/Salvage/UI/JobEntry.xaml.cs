@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Numerics;
 using Content.Client.Message;
 using Content.Shared.Cargo.Prototypes;
@@ -17,6 +18,8 @@ public sealed partial class JobEntry : BoxContainer
     {
         RobustXamlLoader.Load(this);
 
+        NameLabel.TextColor = TerminalPalette.Bright; // BW
+        DescriptionLabel.TextColor = TerminalPalette.Dim; // BW
         NameLabel.SetMarkup(Loc.GetString($"salv-job-board-name-{job.ID}"));
 
         var items = new List<string>();

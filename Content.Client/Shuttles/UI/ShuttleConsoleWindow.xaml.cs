@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using System.Numerics;
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
@@ -10,7 +11,7 @@ using Robust.Shared.Map;
 namespace Content.Client.Shuttles.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class ShuttleConsoleWindow : FancyWindow,
+public sealed partial class ShuttleConsoleWindow : TerminalWindow, // BW: was FancyWindow
     IComputerWindow<ShuttleBoundUserInterfaceState>
 {
     [Dependency] private IEntityManager _entManager = default!;

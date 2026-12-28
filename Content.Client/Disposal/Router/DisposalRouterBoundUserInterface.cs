@@ -32,6 +32,7 @@ namespace Content.Client.Disposal.Router
                 router.Tags.Count > 0)
             {
                 _window.TagInput.Text = string.Join(",", router.Tags);
+                _window.ShowTags(_window.TagInput.Text); // BW
             }
         }
 

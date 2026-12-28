@@ -1,10 +1,10 @@
-ent-ClothingUniformJumpskirtVirtualSinger = блузка виртуального певца
+ent-ClothingUniformJumpskirtVirtualSinger = Блузка виртуального певца
     .desc = Рубашка без рукавов с ярко-бирюзовым галстуком; где-то на ней присутствует маркировка "CV01". Дизайн изделия напоминает модный синтезатор.
-ent-ClothingUniformJumpskirtVirtualChimera = блузка певца химеры
+ent-ClothingUniformJumpskirtVirtualChimera = Блузка певца химеры
     .desc = Одежда в военном стиле с розовой отделкой. К боковой части юбки прикреплён розовый пояс. Где-то на спине должны быть крылья.
-ent-ClothingUniformJumpskirtVirtualFan = блузка певца-фанатки
+ent-ClothingUniformJumpskirtVirtualFan = Блузка певца-фанатки
     .desc = Наряд сделан из материалов, купленных в магазине "всё по 100 спесо". И всё же ткани не хватило, поэтому верх не скрывает живот, галстук получился коротким, а на спине две дырки.
-ent-ClothingUniformJumpskirtVirtualForeigner = платье иностранного певца
+ent-ClothingUniformJumpskirtVirtualForeigner = Платье иностранного певца
     .desc = Платье было задумано так, чтобы выглядеть старомодным и напоминать поклонникам о прошлом. Если присмотреться, на плече можно заметить код "CV03".
-ent-ClothingUniformJumpskirtTramDriver = юбка-комбинезон водителя трамвая
+ent-ClothingUniformJumpskirtTramDriver = Юбка-комбинезон водителя трамвая
     .desc = Безупречно выглаженная юбка-комбинезон для настоящих профессионалов.

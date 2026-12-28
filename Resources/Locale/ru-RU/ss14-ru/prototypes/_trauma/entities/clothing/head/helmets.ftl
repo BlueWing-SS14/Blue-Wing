@@ -1,10 +1,10 @@
-ent-ClothingHeadHelmetRev = шлем
+ent-ClothingHeadHelmetRev = Шлем
     .desc = Этот боевой шлем часто используют революционеры; он прочный и лёгкий.
-ent-ClothingHelmetRevFlame = шлем огнеметчика
+ent-ClothingHelmetRevFlame = Шлем огнеметчика
     .desc = { ent-ClothingHeadHelmetArmoredBase.desc }
-ent-ClothingHeadHatHelmetVenerator = головной убор почитателя
+ent-ClothingHeadHatHelmetVenerator = Головной убор почитателя
     .desc = Свет Христов, странным образом не светящийся.
-ent-ClothingHeadHatHelmetMamluk = шлем мамлюка
+ent-ClothingHeadHatHelmetMamluk = Шлем мамлюка
     .desc = Койф, остановивший тысячи стрел.
-ent-ClothingHeadHelmetCsij = капюшон биокостюма CSIJ
+ent-ClothingHeadHelmetCsij = Капюшон биокостюма CSIJ
     .desc = Костюм из извивающейся плоти, который... нет, погодите, это пена.

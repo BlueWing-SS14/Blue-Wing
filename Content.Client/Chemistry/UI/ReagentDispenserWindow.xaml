@@ -1,93 +1,62 @@
-<!--
-SPDX-FileCopyrightText: 2021 Paul <ritter.paul1+git@googlemail.com>
-SPDX-FileCopyrightText: 2022 Paul Ritter <ritter.paul1@googlemail.com>
-SPDX-FileCopyrightText: 2022 Ygg01 <y.laughing.man.y@gmail.com>
-SPDX-FileCopyrightText: 2022 wrexbe <81056464+wrexbe@users.noreply.github.com>
-SPDX-FileCopyrightText: 2023 Itzbenz <49940811+Itzbenz@users.noreply.github.com>
-SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
-SPDX-FileCopyrightText: 2024 Brandon Li <48413902+aspiringLich@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 GitHubUser53123 <110841413+GitHubUser53123@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Kevin Zheng <kevinz5000@gmail.com>
-SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
-SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
-SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
-
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
+<!-- BW: relaid as a dispenser -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:ui="clr-namespace:Content.Client.Chemistry.UI"
-                      Title="{Loc 'reagent-dispenser-bound-user-interface-title'}"
-                      MinSize="600 300"
-                      SetSize="800 500">
-    <BoxContainer Orientation="Horizontal">
-        <BoxContainer Orientation="Vertical" MinWidth="170">
-            <Label Text="{Loc 'reagent-dispenser-window-amount-to-dispense-label'}" HorizontalAlignment="Center" />
-            <!-- BW start: dispense amounts -->
-            <ui:ButtonGrid
-                Name="AmountGrid"
-                Access="Public"
-                Columns="3"
-                HorizontalAlignment="Center"
-                Margin="5"
-                ButtonList="1,5,10,15,20,25,30,40,50,60,100,120,MAX"
-                RadioGroup="True">
-            </ui:ButtonGrid>
-            <!-- BW end -->
-            <Control VerticalExpand="True" />
-            <Label Name="ContainerInfoName"
-                   Access="Public"
-                   Text=""
-                   HorizontalAlignment="Center" />
-            <Label Name="ContainerInfoFill"
-                   Access="Public"
-                   Text=""
-                   HorizontalAlignment="Center"
-                   StyleClasses="LabelSubText" />
-            <SpriteView Name="View"
-                        Scale="4 4"
-                        HorizontalAlignment="Center" />
-            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
-                <Button Name="ClearButton"
-                        Access="Public"
-                        Text="{Loc 'reagent-dispenser-window-clear-button'}"
-                        StyleClasses="OpenRight" />
-                <Button Name="EjectButton"
-                        Access="Public"
-                        Text="{Loc 'reagent-dispenser-window-eject-button'}"
-                        StyleClasses="OpenLeft" />
-            </BoxContainer>
-        </BoxContainer>
-        <SplitContainer Orientation="Vertical"
-                        HorizontalExpand="True"
-                        VerticalExpand="True"
-                        MouseFilter="Ignore">
-            <ScrollContainer HScrollEnabled="False"
-                             HorizontalExpand="True"
-                             VerticalExpand="True"
-                             MinHeight="50"
-                             SizeFlagsStretchRatio="2.5">
-                <GridContainer Name="ReagentList"
-                               HorizontalExpand="True"
-                               VerticalExpand="True"
-                               Access="Public"
-                               Columns="3" />
-            </ScrollContainer>
-            <ScrollContainer HScrollEnabled="False"
-                             HorizontalExpand="True"
-                             VerticalExpand="True"
-                             MinHeight="50">
-                <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                    <BoxContainer Name="ContainerInfo"
-                                  Orientation="Vertical"
-                                  HorizontalExpand="True"
-                                  VerticalExpand="True"
-                                  Margin="5">
-                        <Label Text="{Loc 'reagent-dispenser-window-no-container-loaded-text'}" />
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:device="clr-namespace:Content.Client._BW.Device"
+    xmlns:ui="clr-namespace:Content.Client.Chemistry.UI"
+    StyleClasses="DeviceMachine"
+    Title="{Loc 'reagent-dispenser-bound-user-interface-title'}"
+    MinSize="640 440"
+    SetSize="860 600">
+    <BoxContainer Orientation="Vertical">
+        <PanelContainer StyleClasses="DeviceBand BandMedical" />
+        <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="12" Margin="14 12 14 14">
+            <!-- The dose keypad and the glass under the nozzle -->
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" MinWidth="180">
+                <PanelContainer StyleClasses="DeviceScreen" HorizontalAlignment="Center">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Text="{Loc 'bw-device-dose'}" StyleClasses="DeviceMarking" />
+                        <Control>
+                            <ui:ButtonGrid Name="AmountGrid" Access="Public" Columns="3"
+                                           ButtonList="1,5,10,15,20,25,30,40,50,60,100,120,MAX" RadioGroup="True" />
+                            <!-- The dose stands in the free place beside MAX -->
+                            <Label Name="DoseLabel" StyleClasses="DeviceReadoutGreenBig" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 4 0" />
+                        </Control>
                     </BoxContainer>
                 </PanelContainer>
-            </ScrollContainer>
-        </SplitContainer>
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                        <Label Name="ContainerInfoName" Access="Public" Align="Center" ClipText="True" StyleClasses="DeviceReadoutGreen" />
+                        <SpriteView Name="View" Scale="3 3" VerticalExpand="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <device:DeviceSegments Name="FillBar" />
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Name="ContainerInfoFill" Access="Public" StyleClasses="DeviceReadoutGreen" HorizontalExpand="True" />
+                            <Label Name="FreeLabel" StyleClasses="DeviceMarking" />
+                        </BoxContainer>
+                        <!-- Always takes its line, so that nothing jumps -->
+                        <Label Name="ExcessLabel" StyleClasses="DeviceReadoutGreen" MinHeight="16" />
+                    </BoxContainer>
+                </PanelContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Button Name="ClearButton" Access="Public" Text="{Loc 'reagent-dispenser-window-clear-button'}" HorizontalExpand="True" StyleClasses="negative" />
+                    <Button Name="EjectButton" Access="Public" Text="{Loc 'reagent-dispenser-window-eject-button'}" HorizontalExpand="True" />
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <!-- The jugs -->
+                <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True" SizeFlagsStretchRatio="2.5">
+                    <ScrollContainer HScrollEnabled="False" MinHeight="50">
+                        <GridContainer Name="ReagentList" Access="Public" HorizontalExpand="True" Columns="3" HSeparationOverride="4" VSeparationOverride="4" />
+                    </ScrollContainer>
+                </PanelContainer>
+                <!-- What is in the glass -->
+                <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False" MinHeight="50">
+                        <BoxContainer Margin="4" Name="ContainerInfo" Orientation="Vertical" HorizontalExpand="True">
+                            <Label Text="{Loc 'reagent-dispenser-window-no-container-loaded-text'}" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

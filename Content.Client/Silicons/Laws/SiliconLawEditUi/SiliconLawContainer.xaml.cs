@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 namespace Content.Client.Silicons.Laws.SiliconLawEditUi;
 
 [GenerateTypedNameReferences]
-public sealed partial class SiliconLawContainer : BoxContainer
+public sealed partial class SiliconLawContainer : PanelContainer // BW: was a BoxContainer
 {
     [Dependency] private IRobustRandom _random = default!;
 

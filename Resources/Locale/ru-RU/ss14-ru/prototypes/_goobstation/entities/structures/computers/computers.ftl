@@ -1,2 +1,2 @@
-ent-ComputerScienceXenobiologyBounty = консоль ксенобиологических заказов
+ent-ComputerScienceXenobiologyBounty = Консоль ксенобиологических заказов
     .desc = Используется для управления текущими заказами на ксенобиологические товары.

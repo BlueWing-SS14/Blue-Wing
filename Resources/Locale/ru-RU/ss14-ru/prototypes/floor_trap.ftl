@@ -1,10 +1,10 @@
 ent-CollideFloorTrap = { "" }
     .desc = { "" }
-ent-CollideFloorTrapSpawn = напольная ловушка-спавнер
+ent-CollideFloorTrapSpawn = Напольная ловушка-спавнер
     .desc = { ent-CollideFloorTrap.desc }
-ent-FloorTrapExplosion = взрывная напольная ловушка
+ent-FloorTrapExplosion = Взрывная напольная ловушка
     .desc = { ent-CollideFloorTrap.desc }
-ent-FloorTrapEMP = напольная ЭМИ-ловушка
+ent-FloorTrapEMP = Напольная ЭМИ-ловушка
     .desc = { ent-CollideFloorTrap.desc }
 ent-SpawnFloorTrapCarp = { ent-CollideFloorTrapSpawn }
     .desc = { ent-CollideFloorTrapSpawn.desc }

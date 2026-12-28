@@ -12,6 +12,9 @@ public sealed partial class MechGrabberUiFragment : BoxContainer
 
     public event Action<EntityUid>? OnEjectAction;
 
+    /// <summary>BW: how full it is, shown by the name of the clamp.</summary>
+    public string? Load { get; private set; }
+
     public MechGrabberUiFragment()
     {
         RobustXamlLoader.Load(this);
@@ -20,7 +23,11 @@ public sealed partial class MechGrabberUiFragment : BoxContainer
 
     public void UpdateContents(MechGrabberUiState state)
     {
-        SpaceLabel.Text = $"{state.Contents.Count}/{state.MaxContents}";
+        // BW start
+        Load = $"{state.Contents.Count}/{state.MaxContents}";
+        EmptyLabel.Visible = state.Contents.Count == 0;
+        ItemList.Visible = !EmptyLabel.Visible;
+        // BW end
         for (var i = 0; i < state.Contents.Count; i++)
         {
             var ent = _entity.GetEntity(state.Contents[i]);

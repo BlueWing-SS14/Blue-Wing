@@ -1,6 +1,6 @@
-ent-Hypoport = гипопорт
+ent-Hypoport = Гипопорт
     .desc = Герметичный порт для приёма стерильных инъекций без иглы. Совместим со всеми гипоспреями.
-ent-HypoportSecure = защищённый гипопорт
+ent-HypoportSecure = Защищённый гипопорт
     .desc = Герметичный порт для приёма стерильных инъекций без иглы. Улучшенная модель, проверяющая доступ, который можно настроить мультитулом.
 ent-HypoportSecureNukie = { ent-HypoportSecure }
     .desc = { ent-HypoportSecure.desc }

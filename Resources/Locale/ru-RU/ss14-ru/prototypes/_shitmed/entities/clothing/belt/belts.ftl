@@ -1,2 +1,2 @@
-ent-ClothingAbductorBelt = чужой пояс
+ent-ClothingAbductorBelt = Чужой пояс
     .desc = Вмещает разные НАШИ вещи.

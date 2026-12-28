@@ -3,59 +3,49 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <!-- All rights reserved. Relicensed under AGPL with permission -->
-
-<controls:FancyWindow xmlns="https://spacestation14.io"
-            xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-            xmlns:controls="using:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+            xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
             xmlns:ui="using:Content.Trauma.Client.FireControl.UI"
             Title="{Loc 'gunnery-window-title'}"
-            SetSize="1000 800"
-            MinSize="1000 800">
-    <BoxContainer Name="RootBox" Orientation="Horizontal">
-        <BoxContainer Name="ControlsBox" Orientation="Vertical" MinWidth="256" MaxWidth="256" HorizontalExpand="False" Margin="5 0 5 5">
+            SetSize="1000 720"
+            MinSize="1000 720">
+    <BoxContainer Name="RootBox" Orientation="Horizontal" SeparationOverride="10">
+        <BoxContainer Name="ControlsBox" Orientation="Vertical" SetWidth="300" SeparationOverride="6">
             <!-- Status Section -->
-            <controls:StripeBack MinSize="48 48">
-                <Label Name="ServerStatus" Text="{Loc 'gunnery-window-disconnected'}"
-                       StyleClasses="LabelKeyText" HorizontalAlignment="Center"/>
-            </controls:StripeBack>
-            <Button Name="RefreshButton" Access="Public" Text="{Loc admin-logs-refresh}"
-                    StyleClasses="ButtonSquare OpenRight" Margin="0 0"/>
+            <terminal:TerminalSection Title="{Loc 'bw-terminal-gunnery-server'}">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Label Name="ServerStatus" Text="{Loc 'gunnery-window-disconnected'}" StyleClasses="TerminalValue" Align="Center"/>
+                    <Button Name="RefreshButton" Access="Public" Text="{Loc admin-logs-refresh}"/>
+                </BoxContainer>
+            </terminal:TerminalSection>
 
             <!-- Weapons Control Section -->
-            <controls:StripeBack MinSize="48 48" Margin="0 0 0 0">
-                <Label Name="WeaponsLabel" Text="{Loc 'gunnery-guns'}" HorizontalAlignment="Center"/>
-            </controls:StripeBack>
-            <BoxContainer Orientation="Horizontal" Margin="0 0">
-                <Button Name="SelectAllButton" Access="Public" Text="{Loc 'gunnery-select-all'}"
-                        StyleClasses="OpenRight" HorizontalExpand="True"/>
-                <Button Name="UnselectAllButton" Access="Public" Text="{Loc 'gunnery-unselect-all'}"
-                        StyleClasses="OpenLeft" HorizontalExpand="True"/>
-            </BoxContainer>
-            <Button Name="SelectBallisticButton" Access="Public" Text="{Loc 'gunnery-select-ballistics'}"
-                    StyleClasses="ButtonSquare OpenRight" HorizontalExpand="True" Margin="0 1"/>
-            <Button Name="SelectEnergyButton" Access="Public" Text="{Loc 'gunnery-select-energy'}"
-                    StyleClasses="ButtonSquare OpenRight" HorizontalExpand="True" Margin="0 1"/>
-            <Button Name="SelectMissileButton" Access="Public" Text="{Loc 'gunnery-select-missiles'}"
-                    StyleClasses="ButtonSquare OpenRight" HorizontalExpand="True" Margin="0 0"/>
-            <!--Lua Addition-->
-            <Button Name="SelectMiningButton" Access="Public" Text="{Loc 'gunnery-select-mining'}"
-                    StyleClasses="ButtonSquare OpenRight" HorizontalExpand="True" Margin="0 0"/>
+            <terminal:TerminalSection Name="WeaponsLabel" Title="{Loc 'bw-terminal-gunnery-select'}">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <Button Name="SelectAllButton" Access="Public" Text="{Loc 'gunnery-select-all'}"/>
+                    <GridContainer Columns="2">
+                        <Button Name="SelectBallisticButton" Access="Public" Text="{Loc 'gunnery-select-ballistics'}" HorizontalExpand="True"/>
+                        <Button Name="SelectEnergyButton" Access="Public" Text="{Loc 'gunnery-select-energy'}" HorizontalExpand="True"/>
+                        <Button Name="SelectMissileButton" Access="Public" Text="{Loc 'gunnery-select-missiles'}" HorizontalExpand="True"/>
+                        <!--Lua Addition-->
+                        <Button Name="SelectMiningButton" Access="Public" Text="{Loc 'gunnery-select-mining'}" HorizontalExpand="True"/>
+                    </GridContainer>
+                    <Button Name="UnselectAllButton" Access="Public" Text="{Loc 'gunnery-unselect-all'}"/>
+                </BoxContainer>
+            </terminal:TerminalSection>
 
             <!-- Weapons List -->
-            <PanelContainer VerticalExpand="True" Margin="0 3">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#111111" />
-                </PanelContainer.PanelOverride>
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Name="ControllablesBox" Orientation="Vertical"
-                                 HorizontalExpand="True" StyleClasses="transparentItemList"/>
+            <terminal:TerminalSection Title="{Loc 'gunnery-guns'}" VerticalExpand="True">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="ControllablesBox" Orientation="Vertical" HorizontalExpand="True"/>
                 </ScrollContainer>
-            </PanelContainer>
+            </terminal:TerminalSection>
         </BoxContainer>
 
         <!-- Radar Display -->
-        <BoxContainer Name="RadarContainer" Orientation="Horizontal" HorizontalExpand="True" Margin="50 50 50 50">
+        <BoxContainer Name="RadarContainer" Orientation="Horizontal" HorizontalExpand="True">
             <ui:FireControlNavControl Name="NavRadar" />
         </BoxContainer>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

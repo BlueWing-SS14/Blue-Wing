@@ -1,4 +1,4 @@
-ent-ArmHammerChangeling = рука-молот
+ent-ArmHammerChangeling = Рука-молот
     .desc = Молот из плоти и кости, достаточно тяжёлый, чтобы разбивать и конструкции, и людей.
     .suffix = Несъёмный
 ent-ArmHammerShattered = { ent-ArmHammerChangeling }

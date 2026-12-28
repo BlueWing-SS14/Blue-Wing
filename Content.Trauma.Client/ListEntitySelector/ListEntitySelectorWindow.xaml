@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     HorizontalExpand="True"
     VerticalExpand="True"
     MinSize="350 400"
-    Title="Entity Menu">
+    Title="{Loc 'bw-window-entity-menu'}"> <!-- BW -->
     <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
         <BoxContainer Name="EntityContainer" Orientation="Vertical"/>
     </ScrollContainer>

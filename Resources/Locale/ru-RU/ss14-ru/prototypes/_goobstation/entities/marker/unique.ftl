@@ -1,2 +1,2 @@
-ent-UniqueMarkerNanorepLocker = уникальный маркер шкафчика представителя Нанотрейзен
+ent-UniqueMarkerNanorepLocker = Уникальный маркер шкафчика представителя Нанотрейзен
     .desc = { ent-MarkerBase.desc }

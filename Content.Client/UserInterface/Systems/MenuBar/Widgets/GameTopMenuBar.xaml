@@ -80,7 +80,7 @@
         Access="Public"
         Icon="{xe:Tex '/Textures/_EinsteinEngines/Interface/language.png'}"
         BoundKey = "{x:Static it:TraumaKeyFunctions.OpenLanguageMenu}"
-        ToolTip="Open the Language Menu"
+        ToolTip="{Loc 'bw-window-language-menu'}"
         MinSize="42 64"
         HorizontalExpand="True"
         AppendStyleClass="{x:Static style:StyleClass.ButtonSquare}"

@@ -1,4 +1,4 @@
-ent-AppearanceIpc = внешность КПБ
+ent-AppearanceIpc = Внешность КПБ
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobIpc = Урист МакКПБ
     .desc = { ent-AppearanceIpc.desc }

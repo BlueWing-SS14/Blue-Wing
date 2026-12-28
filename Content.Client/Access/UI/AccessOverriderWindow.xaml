@@ -5,26 +5,37 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<DefaultWindow xmlns="https://spacestation14.io"
-            MinSize="650 290">
-    <BoxContainer Orientation="Vertical">
-        <GridContainer Columns="2">
-            <GridContainer Name="PrivilegedIdGrid" Columns="3" HorizontalExpand="True">
-                <Label Text="{Loc 'access-overrider-window-privileged-id'}" />
-                <Button Name="PrivilegedIdButton" Access="Public"/>
-                <Label Name="PrivilegedIdLabel" />
-            </GridContainer>
-        </GridContainer>
-        <Label Name="TargetNameLabel" />
-        <Control MinSize="0 8"/>
-        <GridContainer Name="AccessLevelGrid" Columns="5" HorizontalAlignment="Center">
+<!-- BW: relaid as a handheld programmer -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:screen="clr-namespace:Content.Client._BW.Screen"
+    StyleClasses="DeviceHandheld"
+    MinSize="480 260">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="6 8">
+                <screen:AccessRoute Name="Route" />
+                <!-- What it is plugged into, or what is still to be done -->
+                <Label Name="TargetNameLabel" StyleClasses="DeviceReadoutGreen" ClipText="True" HorizontalExpand="True" Align="Center" />
+                <Label Name="WantLabel" StyleClasses="DeviceMarking" ClipText="True" HorizontalExpand="True" Align="Center" />
+                <RichTextLabel Name="MissingPrivilegesLabel" HorizontalExpand="True" />
+                <RichTextLabel Name="MissingPrivilegesText" HorizontalExpand="True" />
+            </BoxContainer>
+        </PanelContainer>
+        <PanelContainer Name="PrivilegedIdGrid" StyleClasses="DevicePlate">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8" Margin="6">
+                <Label Text="{Loc 'access-overrider-window-privileged-id'}" StyleClasses="DeviceMarking" VerticalAlignment="Center" />
+                <Label Name="PrivilegedIdLabel" HorizontalExpand="True" ClipText="True" VerticalAlignment="Center" />
+                <Button Name="PrivilegedIdButton" Access="Public" MinWidth="120" />
+            </BoxContainer>
+        </PanelContainer>
+        <!-- There is nothing to choose from until a device is connected -->
+        <ScrollContainer Name="AccessScroll" HScrollEnabled="False" VerticalExpand="True">
+            <BoxContainer Name="AccessLevelGrid" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" Margin="0 0 10 0">
 
-            <!-- Access level buttons are added here by the C# code -->
+                <!-- Access level buttons are added here by the C# code -->
 
-        </GridContainer>
-        <Control MinSize="0 8"/>
-        <Label Name="MissingPrivilegesLabel" />
-        <Control MinSize="0 4"/>
-        <Label Name="MissingPrivilegesText" />
+            </BoxContainer>
+        </ScrollContainer>
     </BoxContainer>
-</DefaultWindow>
+</controls:FancyWindow>

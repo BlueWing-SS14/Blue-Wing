@@ -41,7 +41,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 </BoxContainer>
                 <RichTextLabel Name="RespecText" HorizontalAlignment="Center" />
                 <controls:ConfirmButton Name="RespecButton"
-                        Text="Respec"
+                        Text="{Loc 'bw-window-respec'}"
                         StyleClasses="ButtonColorPurpleAndCool"
                         Margin="5"
                         SetWidth="80"

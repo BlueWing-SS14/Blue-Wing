@@ -396,11 +396,11 @@ public sealed partial class SurgeryWindow : FancyWindow
 
         if (_ent.TryGetComponent(_part, out MetaDataComponent? partMeta) &&
             _ent.TryGetComponent(_surgery?.Ent, out MetaDataComponent? surgeryMeta))
-            Title = $"Surgery - {partMeta.EntityName}, {surgeryMeta.EntityName}";
+            Title = Loc.GetString("bw-window-surgery-full", ("part", partMeta.EntityName), ("surgery", surgeryMeta.EntityName)); // BW
         else if (partMeta != null)
-            Title = $"Surgery - {partMeta.EntityName}";
+            Title = Loc.GetString("bw-window-surgery-part", ("part", partMeta.EntityName)); // BW
         else
-            Title = "Surgery";
+            Title = Loc.GetString("bw-window-surgery"); // BW
     }
 
     private enum ViewType : byte

@@ -1,11 +1,11 @@
-ent-AppearanceBananaMen = внешность бананомена
+ent-AppearanceBananaMen = Внешность бананомена
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobBananaMen = Урист Мак-Банан
     .desc = { ent-AppearanceBananaMen.desc }
 ent-OrganBananaMen = { ent-OrganBase }
     .desc = { ent-OrganBase.desc }
     .suffix = бананомен
-ent-OrganBananaMenInternal = банан
+ent-OrganBananaMenInternal = Банан
     .desc = { ent-OrganBananaMen.desc }
     .suffix = { ent-OrganBananaMen.suffix }
 ent-OrganBananaMenExternal = { ent-OrganBananaMen }

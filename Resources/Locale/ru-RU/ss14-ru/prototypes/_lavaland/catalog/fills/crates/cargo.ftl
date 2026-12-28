@@ -1,2 +1,2 @@
-ent-CrateCargoGatewayLavaland = ящик с лаваландскими вратами
+ent-CrateCargoGatewayLavaland = Ящик с лаваландскими вратами
     .desc = Позволяет телепортироваться прямо на Лаваленд.

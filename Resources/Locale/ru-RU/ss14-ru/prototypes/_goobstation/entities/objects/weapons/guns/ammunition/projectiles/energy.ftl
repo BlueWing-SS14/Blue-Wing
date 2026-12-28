@@ -1,7 +1,7 @@
-ent-RifleBulletEnergyGunIon = ионный заряд винтовки
+ent-RifleBulletEnergyGunIon = Ионный заряд винтовки
     .desc = { ent-BaseBulletTrigger.desc }
-ent-RifleBulletEnergyGunAsh = заряд пеплификации
+ent-RifleBulletEnergyGunAsh = Заряд пеплификации
     .desc = { ent-BaseBullet.desc }
     .suffix = ОТЛАДКА
-ent-RifleBulletEnergyGunOverchargeLethal = заряд перегрузки винтовки
+ent-RifleBulletEnergyGunOverchargeLethal = Заряд перегрузки винтовки
     .desc = { ent-BaseBulletIncendiary.desc }

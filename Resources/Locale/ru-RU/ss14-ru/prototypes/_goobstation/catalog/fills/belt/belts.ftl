@@ -1,7 +1,7 @@
 ent-ClothingBeltMilitaryWebbingCMOFilled = { ent-ClothingBeltMilitaryWebbingCMO }
     .desc = { ent-ClothingBeltMilitaryWebbingCMO.desc }
     .suffix = Заполнен, НЕ МАППИТЬ
-ent-ClothingBeltDeathsquadWebbingFilled = нагрудная разгрузка оперативника эскадрона смерти
+ent-ClothingBeltDeathsquadWebbingFilled = Нагрудная разгрузка оперативника эскадрона смерти
     .desc = Прочная и долговечная нагрудная разгрузка со всем необходимым, чтобы оставаться в строю. Вам, вероятно, не придётся ей пользоваться.
     .suffix = Заполнен, НЕ МАППИТЬ
 ent-ClothingBeltHolsterFilledCentComm = { ent-ClothingBeltHolster }

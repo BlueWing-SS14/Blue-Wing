@@ -1,2 +1,2 @@
-ent-AdamantineSlimeExtract = экстракт адамантинового слайма
+ent-AdamantineSlimeExtract = Экстракт адамантинового слайма
     .desc = { ent-BaseSlimeExtract.desc }

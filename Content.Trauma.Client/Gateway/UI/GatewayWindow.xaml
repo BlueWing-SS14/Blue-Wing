@@ -2,24 +2,27 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a machine with an electronic panel -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                      xmlns:controls="using:Content.Client.UserInterface.Controls"
-                      Title="{Loc 'gateway-window-title'}"
-                      MinSize="800 360">
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceMachine"
+    Title="{Loc 'gateway-window-title'}" MinSize="420 320" SetSize="520 420">
     <BoxContainer Orientation="Vertical">
-        <BoxContainer Orientation="Horizontal">
-            <Label Name="NextReadyLabel"
-                   Text="{Loc 'gateway-window-portal-cooldown'}"
-                   Margin="5"
-                   SetWidth="128"/>
-	        <ProgressBar Name="NextReadyBar"
-	                     HorizontalExpand="True"
-	                     MinValue="0"
-	                     MaxValue="1"
-	                     SetHeight="25"/>
-	        <Label Name="NextCloseText" Text="0" Margin="5"/>
-	    </BoxContainer>
-	    <controls:Separator ColorOverride="#404040" Margin="0 5 0 5"/>
-	    <BoxContainer Name="Container" Orientation="Vertical" Margin="5 0 5 0"/>
+        <PanelContainer StyleClasses="DeviceBand BandScience" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14" VerticalExpand="True">
+            <PanelContainer StyleClasses="DeviceScreen">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6">
+                    <device:DeviceField Name="NextCloseText" Key="{Loc 'gateway-window-portal-cooldown'}" />
+                    <device:DeviceSegments Name="NextReadyBar" />
+                </BoxContainer>
+            </PanelContainer>
+            <Label Text="{Loc 'bw-device-gateway-destinations'}" StyleClasses="DeviceMarking" />
+            <PanelContainer StyleClasses="DeviceWell" VerticalExpand="True">
+                <ScrollContainer HScrollEnabled="False">
+                    <BoxContainer Name="Container" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
+                </ScrollContainer>
+            </PanelContainer>
+        </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

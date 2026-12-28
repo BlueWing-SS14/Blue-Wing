@@ -1,4 +1,4 @@
-ent-RapidBulletKinetic = скоростной кинетический заряд
+ent-RapidBulletKinetic = Скоростной кинетический заряд
     .desc = { ent-BulletKinetic.desc }
 ent-WeakBulletKinetic = { ent-RapidBulletKinetic }
     .desc = { ent-RapidBulletKinetic.desc }

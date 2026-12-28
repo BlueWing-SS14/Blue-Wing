@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Russian pages of the beginner section. The upstream documents stay untouched.
+- type: guideEntry
+  id: NewPlayer
+  text: "/ServerInfo/_BW/Guidebook/NewPlayer.xml"
+
+- type: guideEntry
+  id: Controls
+  text: "/ServerInfo/_BW/Guidebook/Controls.xml"
+
+- type: guideEntry
+  id: Radio
+  text: "/ServerInfo/_BW/Guidebook/Radio.xml"
+
+- type: guideEntry
+  id: CharacterCreation
+  text: "/ServerInfo/_BW/Guidebook/CharacterCreation.xml"
+
+- type: guideEntry
+  id: YourFirstCharacter
+  text: "/ServerInfo/_BW/Guidebook/YourFirstCharacter.xml"
+
+- type: guideEntry
+  id: Survival
+  text: "/ServerInfo/_BW/Guidebook/Survival.xml"
+
+- type: guideEntry
+  id: Writing
+  text: "/ServerInfo/_BW/Guidebook/Writing.xml"

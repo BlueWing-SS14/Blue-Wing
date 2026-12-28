@@ -5,16 +5,18 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-<Control xmlns="https://spacestation14.io">
-    <BoxContainer Orientation="Vertical" Margin="5">
-        <Label Name="RecordName" StyleClasses="LabelBig"/>
-        <Label Name="Age"/>
-        <Label Name="Title"/>
-        <Label Name="Job"/>
-        <Label Name="Species"/>
-        <Label Name="Gender"/>
-        <Label Name="Fingerprint"/>
-        <Label Name="Dna"/>
-        <Button Visible="False" Name="DeleteButton" Text="{Loc 'general-station-record-console-delete'}"/>
+<!-- BW: relaid as a terminal readout -->
+<Control xmlns="https://spacestation14.io"
+         xmlns:terminal="clr-namespace:Content.Client._BW.Terminal">
+    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+        <Label Name="RecordName" StyleClasses="TerminalBig" ClipText="True" Margin="0 0 0 8" />
+        <terminal:TerminalField Name="Title" Key="{Loc 'general-station-record-job-filter'}" />
+        <terminal:TerminalField Name="Age" Key="{Loc 'bw-terminal-records-age'}" />
+        <terminal:TerminalField Name="Species" Key="{Loc 'general-station-record-species-filter'}" />
+        <terminal:TerminalField Name="Gender" Key="{Loc 'bw-terminal-records-gender'}" />
+        <terminal:TerminalField Name="Fingerprint" Key="{Loc 'general-station-record-prints-filter'}" />
+        <terminal:TerminalField Name="Dna" Key="{Loc 'general-station-record-dna-filter'}" />
+        <Control VerticalExpand="True" />
+        <Button Visible="False" Name="DeleteButton" StyleClasses="negative" Text="{Loc 'general-station-record-console-delete'}" />
     </BoxContainer>
 </Control>

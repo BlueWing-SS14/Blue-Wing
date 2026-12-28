@@ -1,3 +1,7 @@
+using System.Linq; // BW
+using Content.Client._BW.Atmos; // BW
+using Content.Client._BW.Screen; // BW
+using Content.Client.Stylesheets; // BW
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
@@ -15,7 +19,7 @@ using Direction = Robust.Shared.Maths.Direction;
 namespace Content.Client.Atmos.UI
 {
     [GenerateTypedNameReferences]
-    public sealed partial class GasAnalyzerWindow : DefaultWindow
+    public sealed partial class GasAnalyzerWindow : FancyWindow // BW
     {
         private readonly SharedAtmosphereSystem _atmosphere;
         private NetEntity _currentEntity = NetEntity.Invalid;
@@ -28,15 +32,11 @@ namespace Content.Client.Atmos.UI
 
         public void Populate(GasAnalyzerUserMessage msg)
         {
+            // BW: one line and not a new one every time
+            CTopBox.Visible = msg.NodeGasMixes.Length == 0;
+            CTabContainer.Visible = !CTopBox.Visible;
             if (msg.NodeGasMixes.Length == 0)
-            {
-                CTopBox.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-no-data")
-                });
-                MinSize = new Vector2(CTopBox.DesiredSize.X + 40, MinSize.Y);
                 return;
-            }
 
             Vector2 minSize;
 
@@ -45,7 +45,7 @@ namespace Content.Client.Atmos.UI
 
             CTabContainer.SetTabTitle(1, envMix.Name);
             CEnvironmentMix.RemoveAllChildren();
-            GenerateGasDisplay(envMix, CEnvironmentMix);
+            GenerateGasDisplay(envMix, CEnvironmentMix, false); // BW
 
             // Device Tab
             if (msg.NodeGasMixes.Length > 1)
@@ -152,14 +152,14 @@ namespace Content.Client.Atmos.UI
             MinSize = minSize;
         }
 
-        private void GenerateGasDisplay(GasMixEntry gasMix, Control parent)
+        private void GenerateGasDisplay(GasMixEntry gasMix, Control parent, bool pipe = true) // BW: pipe
         {
             var panel = new PanelContainer
             {
                 VerticalExpand = true,
                 HorizontalExpand = true,
                 Margin = new Thickness(4),
-                PanelOverride = new StyleBoxFlat{BorderColor = Color.FromHex("#4f4f4f"), BorderThickness = new Thickness(1)}
+                StyleClasses = { DeviceClass.Screen }, // BW
             };
             var dataContainer = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, VerticalExpand = true, Margin = new Thickness(4)};
 
@@ -167,195 +167,120 @@ namespace Content.Client.Atmos.UI
             parent.AddChild(panel);
             panel.AddChild(dataContainer);
 
-            // Volume label
-            var volBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
-
-            volBox.AddChild(new Label
+            // BW start: a digital instrument, two big readouts and lines of text
+            dataContainer.AddChild(new BoxContainer
             {
-                Text = Loc.GetString("gas-analyzer-window-volume-text")
-            });
-            volBox.AddChild(new Control
-            {
-                MinSize = new Vector2(10, 0),
-                HorizontalExpand = true
-            });
-            volBox.AddChild(new Label
-            {
-                Text = Loc.GetString("gas-analyzer-window-volume-val-text", ("volume", $"{gasMix.Volume:0.##}")),
-                Align = Label.AlignMode.Right,
-                HorizontalExpand = true
-            });
-            dataContainer.AddChild(volBox);
-
-            // Pressure label
-            var presBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
-
-            presBox.AddChild(new Label
-            {
-                Text = Loc.GetString("gas-analyzer-window-pressure-text")
-            });
-            presBox.AddChild(new Control
-            {
-                MinSize = new Vector2(10, 0),
-                HorizontalExpand = true
-            });
-            presBox.AddChild(new Label
-            {
-                Text = Loc.GetString("gas-analyzer-window-pressure-val-text", ("pressure", $"{gasMix.Pressure:0.00}")),
-                Align = Label.AlignMode.Right,
-                HorizontalExpand = true
-            });
-            dataContainer.AddChild(presBox);
-
-            // If there is no gas, it doesn't really have a temperature, so skip displaying it
-            if (gasMix.Pressure > Atmospherics.GasMinMoles)
-            {
-                // Temperature label
-                var tempBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
-
-                tempBox.AddChild(new Label
+                SeparationOverride = 8,
+                Margin = new Thickness(0, 0, 0, 6),
+                Children =
                 {
-                    Text = Loc.GetString("gas-analyzer-window-temperature-text")
-                });
-                tempBox.AddChild(new Control
-                {
-                    MinSize = new Vector2(10, 0),
-                    HorizontalExpand = true
-                });
-                tempBox.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-temperature-val-text",
-                        ("tempK", $"{gasMix.Temperature:0.0}"),
-                        ("tempC", $"{TemperatureHelpers.KelvinToCelsius(gasMix.Temperature):0.0}")),
-                    Align = Label.AlignMode.Right,
-                    HorizontalExpand = true
-                });
-                dataContainer.AddChild(tempBox);
-            }
-
-            if (gasMix.Gases == null || gasMix.Gases?.Length == 0)
-            {
-                // Separator
-                dataContainer.AddChild(new Control
-                {
-                    MinSize = new Vector2(0, 10)
-                });
-
-                // Add a label that there are no gases so it's less confusing
-                dataContainer.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-no-gas-text"),
-                    FontColorOverride = Color.Gray
-                });
-                // return, everything below is for the fancy gas display stuff
-                return;
-            }
-            // Separator
-            dataContainer.AddChild(new Control
-            {
-                MinSize = new Vector2(0, 10)
+                    new SampleIcon { Pipe = pipe },
+                    new Label { Text = Loc.GetString("bw-device-sample"), StyleClasses = { DeviceClass.Marking } },
+                    new Label { Text = gasMix.Name, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true },
+                },
             });
-
-            // Add a table with all the gases
-            var tableKey = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Vertical
-            };
-            var tableVal = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Vertical
-            };
-            var tablePercent = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Vertical
-            };
+            var hasGas = gasMix.Pressure > Atmospherics.GasMinMoles;
             dataContainer.AddChild(new BoxContainer
             {
                 Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                SeparationOverride = 12,
+                Margin = new Thickness(0, 0, 0, 8),
                 Children =
                 {
-                    tableKey,
-                    new Control
-                    {
-                        MinSize = new Vector2(10, 0),
-                        HorizontalExpand = true
-                    },
-                    tableVal,
-                    new Control
-                    {
-                        MinSize = new Vector2(10, 0),
-                        HorizontalExpand = true
-                    },
-                    tablePercent
-                }
-            });
-            // This is the gas bar thingy
-            var height = 30;
-            var gasBar = new SegmentedBarChart
-            {
-                StyleClasses = { SegmentedBarChart.StyleClassClassicSplitBar },
-                MinHeight = height,
-                MinEntryWidth = 12,
-                Gap = 3
-            };
-            // Separator
-            dataContainer.AddChild(new Control
-            {
-                MinSize = new Vector2(0, 10),
-                VerticalExpand = true
+                    Readout("gas-analyzer-window-pressure-text",
+                        $"{gasMix.Pressure:0.00}",
+                        Loc.GetString("bw-device-unit-pressure"),
+                        gasMix.Pressure is >= Atmospherics.HazardHighPressure or <= Atmospherics.HazardLowPressure),
+                    // Without gas there is no temperature.
+                    Readout("gas-analyzer-window-temperature-text",
+                        hasGas ? $"{TemperatureHelpers.KelvinToCelsius(gasMix.Temperature):0.0}" : "--",
+                        Loc.GetString("bw-device-unit-celsius"),
+                        hasGas && gasMix.Temperature is >= HotFrom or <= ColdTo),
+                },
             });
 
-            var totalGasAmount = 0f;
-            foreach (var gas in gasMix.Gases!)
+            if (hasGas)
+                dataContainer.AddChild(Line("bw-device-kelvins", $"{gasMix.Temperature:0.0} {Loc.GetString("bw-device-unit-kelvin")}"));
+            dataContainer.AddChild(Line("gas-analyzer-window-volume-text", Loc.GetString("gas-analyzer-window-volume-val-text", ("volume", $"{gasMix.Volume:0.##}"))));
+            // BW end
+
+            // BW start: one bar for the whole mixture, then a line to a gas
+            var bar = new ScreenMixBar { Margin = new Thickness(0, 8, 0, 6) };
+            dataContainer.AddChild(bar);
+
+            if (gasMix.Gases is not { Length: > 0 })
             {
-                totalGasAmount += gas.Amount;
+                dataContainer.AddChild(new Label
+                {
+                    Text = Loc.GetString("bw-device-sample-empty"),
+                    StyleClasses = { DeviceClass.ReadoutGreen },
+                });
+                return;
             }
 
-            tableKey.AddChild(new Label
-                { Text = Loc.GetString("gas-analyzer-window-gas-column-name"), Align = Label.AlignMode.Center });
-            tableVal.AddChild(new Label
-                { Text = Loc.GetString("gas-analyzer-window-molarity-column-name"), Align = Label.AlignMode.Center });
-            tablePercent.AddChild(new Label
-                { Text = Loc.GetString("gas-analyzer-window-percentage-column-name"), Align = Label.AlignMode.Center });
-
-            tableKey.AddChild(new StripeBack());
-            tableVal.AddChild(new StripeBack());
-            tablePercent.AddChild(new StripeBack());
-
-            for (var j = 0; j < gasMix.Gases.Length; j++)
+            var parts = GasMix.Parts(gasMix.Gases.Select(gas => (gas.Gas, gas.Amount)));
+            bar.SetParts(parts.Select(gas => ((int) gas.Gas, gas.Share)));
+            foreach (var (gas, amount, share) in parts)
             {
-                var gasEntry = gasMix.Gases[j];
-                var gasProto = _atmosphere.GetGas(gasEntry.Gas);
-                var localizedName = Loc.GetString(gasProto.Name);
-
-                // Add to the table
-                tableKey.AddChild(new Label
+                dataContainer.AddChild(new BoxContainer
                 {
-                    Text = localizedName
+                    SeparationOverride = 8,
+                    Margin = new Thickness(0, 2),
+                    Children =
+                    {
+                        new ScreenSwatch { Pattern = (int) gas },
+                        new Label { Text = Loc.GetString(_atmosphere.GetGas(gas).Name), StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true },
+                        new Label { Text = GasMix.Moles(amount), StyleClasses = { DeviceClass.Marking } },
+                        new Label { Text = GasMix.Percent(share), StyleClasses = { DeviceClass.ReadoutGreen }, MinWidth = 64, Align = Label.AlignMode.Right },
+                    },
                 });
-                tableVal.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-molarity-text",
-                        ("mol", $"{gasEntry.Amount:0.00}")),
-                    Align = Label.AlignMode.Right,
-                });
-                tablePercent.AddChild(new Label
-                {
-                    Text = Loc.GetString("gas-analyzer-window-percentage-text",
-                        ("percentage", $"{(gasEntry.Amount / totalGasAmount * 100):0.0}")),
-                    Align = Label.AlignMode.Right
-                });
-
-                // Add to the gas bar
-                var tooltip = Loc.GetString("gas-analyzer-window-molarity-percentage-text",
-                    ("gasName", localizedName),
-                    ("amount", $"{gasEntry.Amount:0.##}"),
-                    ("percentage", $"{(gasEntry.Amount / totalGasAmount * 100):0.#}"));
-
-                gasBar.SetEntry(gasProto.Name, gasEntry.Amount, gasProto.Color, text: localizedName, tooltip: tooltip);
             }
-
-            dataContainer.AddChild(gasBar);
+            // BW end
         }
+
+        // BW start
+        /// <summary>Air that burns the skin and air that freezes it, in kelvins.</summary>
+        private const float HotFrom = 360;
+        private const float ColdTo = 260;
+
+        private static BoxContainer Readout(string name, string value, string unit, bool danger)
+        {
+            return new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Vertical,
+                HorizontalExpand = true,
+                Children =
+                {
+                    new Label { Text = Loc.GetString(name), StyleClasses = { DeviceClass.Marking } },
+                    new BoxContainer
+                    {
+                        SeparationOverride = 6,
+                        Children =
+                        {
+                            new Label
+                            {
+                                Text = value,
+                                StyleClasses = { DeviceClass.ReadoutGreenBig },
+                                FontColorOverride = danger ? DevicePalettes.Rust : null,
+                            },
+                            new Label { Text = unit, StyleClasses = { DeviceClass.Marking }, VerticalAlignment = VAlignment.Bottom },
+                        },
+                    },
+                },
+            };
+        }
+
+        private static BoxContainer Line(string name, string value)
+        {
+            return new BoxContainer
+            {
+                Children =
+                {
+                    new Label { Text = Loc.GetString(name), StyleClasses = { DeviceClass.Marking }, HorizontalExpand = true },
+                    new Label { Text = value, StyleClasses = { DeviceClass.ReadoutGreen } },
+                },
+            };
+        }
+        // BW end
     }
 }

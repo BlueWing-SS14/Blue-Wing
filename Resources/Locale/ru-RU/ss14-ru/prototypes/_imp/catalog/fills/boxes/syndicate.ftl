@@ -1,12 +1,12 @@
-ent-LeviathanExplosiveRocketBox = ракетная коробка «Левиафан» (взрывные)
+ent-LeviathanExplosiveRocketBox = Ракетная коробка «Левиафан» (взрывные)
     .desc = 4 крайне разрушительные ракеты в тревожно хрупком контейнере.
-ent-LeviathanIncendiaryRocketBox = ракетная коробка «Левиафан» (зажигательные)
+ent-LeviathanIncendiaryRocketBox = Ракетная коробка «Левиафан» (зажигательные)
     .desc = 4 ракеты с легковоспламеняющимся топливом в тревожно хрупком контейнере.
-ent-LeviathanConcussionRocketBox = ракетная коробка «Левиафан» (контузионные)
+ent-LeviathanConcussionRocketBox = Ракетная коробка «Левиафан» (контузионные)
     .desc = 4 вольфрамовых снаряда в хлипком контейнере. Кажется, они вот-вот прорвут дно.
-ent-AdderBox = ящик с защищённой «Гадюкой»
+ent-AdderBox = Ящик с защищённой «Гадюкой»
     .desc = { ent-BriefcaseWeaponSmall.desc }
     .suffix = { ent-BriefcaseWeaponSmall.suffix }
-ent-AkurraBox = ящик с защищённой «Аккурой»
+ent-AkurraBox = Ящик с защищённой «Аккурой»
     .desc = { ent-BriefcaseWeapon.desc }
     .suffix = { ent-BriefcaseWeapon.suffix }

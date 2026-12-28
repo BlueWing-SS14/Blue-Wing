@@ -1,2 +1,2 @@
-ent-InstrumentsBeacon = маяк инструментов
+ent-InstrumentsBeacon = Маяк инструментов
     .desc = Призовите музыкальный инструмент на ваш выбор.

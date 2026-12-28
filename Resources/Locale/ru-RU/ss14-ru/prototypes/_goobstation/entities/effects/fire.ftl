@@ -1,2 +1,2 @@
-ent-FireEffect = огонь
+ent-FireEffect = Огонь
     .desc = Всплеск пламени!

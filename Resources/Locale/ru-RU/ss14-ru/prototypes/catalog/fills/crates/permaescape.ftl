@@ -1,4 +1,4 @@
-ent-CratePermaEscapeSpawner = спавнер ящика побега из пермы
+ent-CratePermaEscapeSpawner = Спавнер ящика побега из пермы
     .desc = { ent-CrateEmptySpawner.desc }
 ent-CratePermaEscapeDigging = { ent-CrateGenericSteel }
     .desc = { ent-CrateGenericSteel.desc }

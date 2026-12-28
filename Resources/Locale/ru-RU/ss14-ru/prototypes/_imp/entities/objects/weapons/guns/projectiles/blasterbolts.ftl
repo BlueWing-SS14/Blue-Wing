@@ -1,4 +1,4 @@
-ent-BulletPlasmaAdder = плазменный заряд «Гадюки»
+ent-BulletPlasmaAdder = Плазменный заряд «Гадюки»
     .desc = { ent-BaseBullet.desc }
-ent-BulletPlasmaAkurra = плазменный заряд «Аккуры»
+ent-BulletPlasmaAkurra = Плазменный заряд «Аккуры»
     .desc = { ent-BulletPlasmaAdder.desc }

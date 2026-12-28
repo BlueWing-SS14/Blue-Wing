@@ -27,6 +27,6 @@ ent-OrganRaptorFootLeft = { ent-OrganBaseFootLeft }
 ent-OrganRaptorFootRight = { ent-OrganBaseFootRight }
     .desc = { ent-OrganBaseFootRight.desc }
     .suffix = { ent-OrganRaptorExternal.suffix }
-ent-OrganLaserEyes = глаза лазерного ящера
+ent-OrganLaserEyes = Глаза лазерного ящера
     .desc = { ent-OrganBaseEyes.desc }
     .suffix = { ent-OrganRaptorInternal.suffix }

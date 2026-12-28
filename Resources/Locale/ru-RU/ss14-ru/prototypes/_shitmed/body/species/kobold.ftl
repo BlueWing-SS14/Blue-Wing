@@ -1,4 +1,4 @@
-ent-AppearanceKobold = внешность кобольда
+ent-AppearanceKobold = Внешность кобольда
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-OrganKobold = { ent-OrganBaseFleshy }
     .desc = { ent-OrganBaseFleshy.desc }

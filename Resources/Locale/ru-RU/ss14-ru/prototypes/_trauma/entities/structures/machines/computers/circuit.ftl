@@ -1,2 +1,2 @@
-ent-ComputerCircuitEditor = консоль редактора схем
+ent-ComputerCircuitEditor = Консоль редактора схем
     .desc = { ent-BaseComputerAiAccess.desc }

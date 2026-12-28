@@ -9,93 +9,67 @@ SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
 SPDX-License-Identifier: MIT
 -->
 
-<controls:FancyWindow xmlns="https://spacestation14.io"
-    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+<!-- BW: relaid as a terminal -->
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+    xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
     xmlns:ui="clr-namespace:Content.Client.Xenoarchaeology.Ui"
     Title="{Loc 'analysis-console-menu-title'}"
-    MinSize="700 350"
-    SetSize="980 550">
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
-        <BoxContainer Margin="10 10 10 10" MaxWidth="240" SetWidth="240" Orientation="Vertical" HorizontalExpand="False" VerticalExpand="True">
-            <PanelContainer Name="BackPanel" HorizontalAlignment="Center">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxTexture Modulate="#1B1B1E" PatchMarginBottom="10" PatchMarginLeft="10" PatchMarginRight="10" PatchMarginTop="10"/>
-                </PanelContainer.PanelOverride>
-                <BoxContainer HorizontalExpand="True" VerticalExpand="True" MinSize="128 128">
-                    <SpriteView Name="ArtifactView" Scale="4 4" HorizontalAlignment="Center" VerticalAlignment="Center" HorizontalExpand="True" VerticalExpand="True"/>
+    MinSize="800 420"
+    SetSize="1080 620">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+        <BoxContainer Orientation="Vertical" SetWidth="340" SeparationOverride="8">
+            <terminal:TerminalSection Name="BackPanel" Title="{Loc 'bw-terminal-artifact-object'}">
+                <SpriteView Name="ArtifactView" Scale="3 3" MinSize="96 96" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </terminal:TerminalSection>
+            <terminal:TerminalSection Name="ExtractContainer" Title="{Loc 'bw-terminal-artifact-extract'}" VerticalExpand="True" Visible="False">
+                <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <terminal:TerminalText Name="ExtractionResearchLabel" VerticalAlignment="Top" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <terminal:TerminalText Name="ExtractionSumLabel" />
                 </BoxContainer>
-            </PanelContainer>
-            <controls:Separator StyleClasses="HighDivider" Margin="0 15 0 10"/>
-            <BoxContainer Name="ExtractContainer" Orientation="Vertical" VerticalExpand="True" Visible="False">
-                <PanelContainer HorizontalExpand="True" VerticalExpand="True" RectClipContent="True">
-                    <PanelContainer.PanelOverride>
-                        <gfx:StyleBoxFlat BackgroundColor="#000000FF" />
-                    </PanelContainer.PanelOverride>
-                    <BoxContainer Margin="10 10 10 5" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-                        <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
-                            <BoxContainer HorizontalExpand="True" VerticalExpand="True">
-                                <RichTextLabel Name="ExtractionResearchLabel" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+            </terminal:TerminalSection>
+            <BoxContainer Name="NodeViewContainer" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
+                <terminal:TerminalSection Title="{Loc 'bw-terminal-artifact-node'}" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                            <Label Name="NoneSelectedLabel" Text="{Loc 'analysis-console-no-node'}" StyleClasses="TerminalHint" Align="Center"
+                                   VerticalExpand="True" Visible="False" />
+                            <BoxContainer Name="InfoContainer" Orientation="Vertical" SeparationOverride="4">
+                                <terminal:TerminalField Key="{Loc 'bw-terminal-artifact-id'}">
+                                    <terminal:TerminalText Name="IDValueLabel" />
+                                </terminal:TerminalField>
+                                <terminal:TerminalField Key="{Loc 'bw-terminal-artifact-class'}">
+                                    <terminal:TerminalText Name="ClassValueLabel" />
+                                </terminal:TerminalField>
+                                <terminal:TerminalField Key="{Loc 'bw-terminal-artifact-state'}">
+                                    <terminal:TerminalText Name="LockedValueLabel" />
+                                </terminal:TerminalField>
+                                <terminal:TerminalField Key="{Loc 'bw-terminal-artifact-durability'}">
+                                    <terminal:TerminalText Name="DurabilityValueLabel" />
+                                </terminal:TerminalField>
+                                <Label Text="{Loc 'bw-terminal-artifact-effect'}" StyleClasses="TerminalKey" Margin="0 10 0 0" />
+                                <terminal:TerminalText Name="EffectValueLabel" HorizontalExpand="True" />
+                                <Label Text="{Loc 'bw-terminal-artifact-trigger'}" StyleClasses="TerminalKey" Margin="0 10 0 0" />
+                                <terminal:TerminalText Name="TriggerValueLabel" HorizontalExpand="True" />
                             </BoxContainer>
-                        </ScrollContainer>
-                        <Control MinHeight="5"/>
-                        <RichTextLabel Name="ExtractionSumLabel" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
-                    </BoxContainer>
-                </PanelContainer>
-            </BoxContainer>
-            <BoxContainer Name="NodeViewContainer" Orientation="Vertical" VerticalExpand="True">
-                <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="False" VerticalExpand="True">
-                        <Label Name="NoneSelectedLabel" Text="{Loc 'analysis-console-no-node'}" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True" Visible="False"/>
-                        <BoxContainer Name="InfoContainer" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-                            <BoxContainer HorizontalExpand="True">
-                                <RichTextLabel Name="IDLabel" HorizontalExpand="True" Text="{Loc 'analysis-console-info-id'}"/>
-                                <RichTextLabel Name="IDValueLabel" HorizontalAlignment="Right"/>
-                            </BoxContainer>
-                            <BoxContainer HorizontalExpand="True">
-                                <RichTextLabel Name="ClassLabel" HorizontalExpand="True" Text="{Loc 'analysis-console-info-class'}"/>
-                                <RichTextLabel Name="ClassValueLabel" HorizontalAlignment="Right"/>
-                            </BoxContainer>
-                            <BoxContainer HorizontalExpand="True">
-                                <RichTextLabel Name="LockedLabel" HorizontalExpand="True" Text="{Loc 'analysis-console-info-locked'}"/>
-                                <RichTextLabel Name="LockedValueLabel" HorizontalAlignment="Right"/>
-                            </BoxContainer>
-                            <BoxContainer HorizontalExpand="True">
-                                <RichTextLabel Name="DurabilityLabel" HorizontalExpand="True" Text="{Loc 'analysis-console-info-durability'}"/>
-                                <RichTextLabel Name="DurabilityValueLabel" HorizontalAlignment="Right"/>
-                            </BoxContainer>
-                            <Control MinHeight="20"/>
-                            <RichTextLabel Name="EffectLabel" Text="{Loc 'analysis-console-info-effect'}"/>
-                            <RichTextLabel Name="EffectValueLabel" HorizontalExpand="True"/>
-                            <RichTextLabel Name="TriggerLabel" Text="{Loc 'analysis-console-info-trigger'}"/>
-                            <RichTextLabel Name="TriggerValueLabel" HorizontalExpand="True"/>
                         </BoxContainer>
-                    </BoxContainer>
-                </ScrollContainer>
-                <Control MinHeight="5"/>
-                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                    <Button Name="ServerButton" Text="{Loc 'analysis-console-server-list-button'}" StyleClasses="OpenRight" HorizontalExpand="True" MinHeight="35"/>
-                    <Button Name="ExtractButton" Text="{Loc 'analysis-console-extract-button'}" StyleClasses="OpenLeft" HorizontalExpand="True" MinHeight="35"/>
+                    </ScrollContainer>
+                </terminal:TerminalSection>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Button Name="ServerButton" Text="{Loc 'analysis-console-server-list-button'}" HorizontalExpand="True" />
+                    <Button Name="ExtractButton" Text="{Loc 'analysis-console-extract-button'}" HorizontalExpand="True" StyleClasses="positive" />
                 </BoxContainer>
             </BoxContainer>
         </BoxContainer>
-        <controls:Separator StyleClasses="LowDivider" Orientation="Vertical" MinHeight="5"/>
-        <BoxContainer HorizontalExpand="True" VerticalExpand="True">
-            <PanelContainer Margin="10 10 10 10" HorizontalExpand="True" RectClipContent="True">
-                <PanelContainer.PanelOverride>
-                    <gfx:StyleBoxFlat BackgroundColor="#000000FF" />
-                </PanelContainer.PanelOverride>
-                <BoxContainer Margin="10 10 10 10" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
-                    <ui:XenoArtifactGraphControl Name="GraphControl" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                        <Label Name="NoArtiLabel"
-                               Text="{Loc 'analysis-console-info-no-artifact'}"
-                               HorizontalExpand="True"
-                               VerticalExpand="True"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
-                    </ui:XenoArtifactGraphControl>
-                </BoxContainer>
+        <terminal:TerminalSection Title="{Loc 'bw-terminal-artifact-graph'}" HorizontalExpand="True">
+            <PanelContainer RectClipContent="True">
+                <ui:XenoArtifactGraphControl Name="GraphControl" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <terminal:TerminalText Name="NoArtiLabel" Text="{Loc 'analysis-console-info-no-artifact'}"
+                           HorizontalExpand="True" VerticalExpand="True"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </ui:XenoArtifactGraphControl>
             </PanelContainer>
-        </BoxContainer>
+        </terminal:TerminalSection>
     </BoxContainer>
-</controls:FancyWindow>
+</terminal:TerminalWindow>

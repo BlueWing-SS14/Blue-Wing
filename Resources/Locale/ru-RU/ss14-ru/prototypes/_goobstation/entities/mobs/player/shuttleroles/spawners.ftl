@@ -1,2 +1,2 @@
-ent-VisitorAlienSpawner = спавнер посетившего инопланетянина
+ent-VisitorAlienSpawner = Спавнер посетившего инопланетянина
     .desc = { ent-MarkerBase.desc }

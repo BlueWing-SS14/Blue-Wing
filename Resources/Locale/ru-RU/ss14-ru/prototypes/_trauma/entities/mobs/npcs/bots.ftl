@@ -1,4 +1,4 @@
-ent-BoogieBotSpawner = буги-бот
+ent-BoogieBotSpawner = Буги-бот
     .desc = Оторвись по полной!
 ent-BaseMobBoogieBot = буги-бот
     .desc = Оторвись по полной!
@@ -10,5 +10,5 @@ ent-MobBoogieBotD3 = { ent-BaseMobBoogieBot }
     .desc = { ent-BaseMobBoogieBot.desc }
 ent-MobED209 = ED-209
     .desc = Старший брат офицера Бипски
-ent-ED209Endoskeleton = эндоскелет ЭД-209
+ent-ED209Endoskeleton = Эндоскелет ЭД-209
     .desc = Каркас, на котором строится ЭД-209.

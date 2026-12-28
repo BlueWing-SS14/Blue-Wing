@@ -1,2 +1,2 @@
-ent-TorchWall = факел
+ent-TorchWall = Факел
     .desc = Факел

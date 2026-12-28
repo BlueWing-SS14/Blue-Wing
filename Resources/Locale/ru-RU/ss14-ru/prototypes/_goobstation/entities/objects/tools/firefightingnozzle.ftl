@@ -1,4 +1,4 @@
-ent-FirefighterNozzle = пожарный ствол
+ent-FirefighterNozzle = Пожарный ствол
     .desc = Специализированный ствол для тушения пожаров.
-ent-AtmosResin = атмос-смола
+ent-AtmosResin = Атмос-смола
     .desc = Специальная граната для атмос-техников.

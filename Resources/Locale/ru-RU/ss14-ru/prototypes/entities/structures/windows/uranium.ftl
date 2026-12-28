@@ -1,6 +1,6 @@
-ent-UraniumWindow = урановое окно
+ent-UraniumWindow = Урановое окно
     .desc = { ent-BaseWindowStructure.desc }
-ent-UraniumWindowDirectional = направленное урановое окно
+ent-UraniumWindowDirectional = Направленное урановое окно
     .desc = { ent-BaseWindowStructureDirectional.desc }
 ent-UraniumWindowDiagonal = { ent-UraniumWindow }
     .desc = { ent-UraniumWindow.desc }

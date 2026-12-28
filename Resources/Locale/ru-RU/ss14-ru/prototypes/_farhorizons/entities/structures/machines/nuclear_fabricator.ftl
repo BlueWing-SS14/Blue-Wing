@@ -1,2 +1,2 @@
-ent-NuclearFabricator = ядерный фабрикатор
+ent-NuclearFabricator = Ядерный фабрикатор
     .desc = Делает ядерные детали.

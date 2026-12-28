@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Pinpointer.UI;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos.Components;
@@ -18,7 +19,7 @@ using System.Numerics;
 namespace Content.Client.Atmos.Consoles;
 
 [GenerateTypedNameReferences]
-public sealed partial class AtmosMonitoringConsoleWindow : FancyWindow
+public sealed partial class AtmosMonitoringConsoleWindow : TerminalWindow // BW: was FancyWindow
 {
     private readonly IEntityManager _entManager;
     private readonly IPrototypeManager _protoManager;

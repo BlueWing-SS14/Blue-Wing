@@ -1,3 +1,3 @@
-ent-ChangelingClothingHeadHelmet = хитиновый шлем
+ent-ChangelingClothingHeadHelmet = Хитиновый шлем
     .desc = Всепоглощающая хитиновая броневая масса.
     .suffix = Несъёмный

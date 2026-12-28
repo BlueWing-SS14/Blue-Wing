@@ -57,6 +57,7 @@ public sealed partial class JukeboxBoundUserInterface : BoundUserInterface
             return;
 
         _menu.SetAudioStream(jukebox.AudioStream);
+        _menu.SelectCard(jukebox.SelectedSongId?.Id); // BW
 
         if (_protoManager.Resolve(jukebox.SelectedSongId, out var songProto))
         {

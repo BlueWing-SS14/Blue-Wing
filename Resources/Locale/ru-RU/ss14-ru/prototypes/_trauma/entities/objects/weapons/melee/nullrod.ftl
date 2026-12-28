@@ -1,4 +1,4 @@
-ent-WeaponPistolIradomini = ирадомини
+ent-WeaponPistolIradomini = Ирадомини
     .desc = Мощный арбалет для стильного крестоносца.
-ent-WeaponPistolFaith = вера
+ent-WeaponPistolFaith = Вера
     .desc = Ведь у тебя должна быть Вера.

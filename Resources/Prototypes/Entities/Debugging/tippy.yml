@@ -24,7 +24,7 @@
   # visuals for the speech bubble.
   # only supports background image.
   - type: PaperVisuals
-    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    backgroundImagePath: "/Textures/_BW/Interface/Device/page.png" # BW
     backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
     backgroundModulate: "#ffffcc"
     defaultTextColor: "#000000"

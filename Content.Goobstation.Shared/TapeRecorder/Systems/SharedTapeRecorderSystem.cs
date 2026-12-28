@@ -378,7 +378,7 @@ public abstract partial class SharedTapeRecorderSystem : EntitySystem
         var hasData = false;
         var currentTime = 0f;
         var maxTime = 0f;
-        var cassetteName = "Unnamed";
+        var cassetteName = Loc.GetString("bw-device-tape-unnamed"); // BW: was only in English
         var cooldown = comp.PrintCooldown;
 
         if (hasCassette)

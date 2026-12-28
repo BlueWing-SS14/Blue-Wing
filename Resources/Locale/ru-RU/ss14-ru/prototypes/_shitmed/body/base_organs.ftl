@@ -18,5 +18,5 @@ ent-OrganBaseHeadBald = { ent-OrganBaseHead }
     .desc = { ent-OrganBaseHead.desc }
 ent-OrganBaseTorsoAnimalTailed = { ent-OrganBaseTorso }
     .desc = { ent-OrganBaseTorso.desc }
-ent-OrganBaseTail = хвост
+ent-OrganBaseTail = Хвост
     .desc = { ent-OrganBaseExternal.desc }

@@ -1,2 +1,2 @@
-ent-AbductorAlienPad = инопланетный пэд
+ent-AbductorAlienPad = Инопланетный пэд
     .desc = Телепортируйте низшие формы жизни и окапывайтесь.

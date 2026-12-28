@@ -1,8 +1,10 @@
+using System.Linq; // BW
+using Content.Client._BW.Screen; // BW
 using Content.Client.Atmos.Monitor.UI.Widgets;
-using Content.Client.Message;
-using Content.Client.Stylesheets.Palette;
+using Content.Client.Stylesheets; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Atmos;
+using Content.Shared.Atmos.EntitySystems; // BW
 using Content.Shared.Atmos.Monitor;
 using Content.Shared.Atmos.Monitor.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
@@ -23,12 +25,6 @@ public sealed partial class AirAlarmWindow : FancyWindow
     public event Action<bool>? AutoModeChanged;
     public event Action? ResyncAllRequested;
 
-    private RichTextLabel _address => CDeviceAddress;
-    private RichTextLabel _deviceTotal => CDeviceTotal;
-    private RichTextLabel _pressure => CPressureLabel;
-    private RichTextLabel _temperature => CTemperatureLabel;
-    private RichTextLabel _alarmState => CStatusLabel;
-
     private TabContainer _tabContainer => CTabContainer;
     private BoxContainer _ventDevices => CVentContainer;
     private BoxContainer _scrubberDevices => CScrubberContainer;
@@ -39,40 +35,37 @@ public sealed partial class AirAlarmWindow : FancyWindow
     private Button _resyncDevices => CResyncButton;
 
 
-    private Dictionary<Gas, Label> _gasLabels = new();
-
-    private OptionButton _modes => CModeButton;
-
-    private CheckBox _autoMode => AutoModeCheckBox;
+    // BW start
+    [Dependency] private IEntityManager _entities = default!;
+    private readonly Dictionary<AirAlarmMode, ScreenKey> _modeKeys = new();
+    // BW end
 
     public AirAlarmWindow()
     {
         RobustXamlLoader.Load(this);
+        IoCManager.InjectDependencies(this); // BW
 
         foreach (var mode in Enum.GetValues<AirAlarmMode>())
         {
             var text = mode switch
             {
                 AirAlarmMode.Filtering => "air-alarm-ui-mode-filtering",
-                AirAlarmMode.WideFiltering => "air-alarm-ui-mode-wide-filtering",
+                AirAlarmMode.WideFiltering => "bw-device-alarm-mode-wide",
                 AirAlarmMode.Fill => "air-alarm-ui-mode-fill",
                 AirAlarmMode.Panic => "air-alarm-ui-mode-panic",
                 AirAlarmMode.None => "air-alarm-ui-mode-none",
                 _ => "error",
             };
-            _modes.AddItem(Loc.GetString(text));
+            // BW start
+            var key = new ScreenKey { Text = Loc.GetString(text), Danger = mode == AirAlarmMode.Panic };
+            key.OnPressed += _ => AirAlarmModeChanged?.Invoke(mode);
+            CModeKeys.AddChild(_modeKeys[mode] = key);
         }
 
-        _modes.OnItemSelected += args =>
-        {
-            _modes.SelectId(args.Id);
-            AirAlarmModeChanged!.Invoke((AirAlarmMode) args.Id);
-        };
-
-        _autoMode.OnToggled += _ =>
-        {
-            AutoModeChanged!.Invoke(_autoMode.Pressed);
-        };
+        AutoKey.OnPressed += _ => AutoModeChanged?.Invoke(true);
+        ManualKey.OnPressed += _ => AutoModeChanged?.Invoke(false);
+        CStatus.Active = true;
+        // BW end
 
         _tabContainer.SetTabTitle(0, Loc.GetString("air-alarm-ui-window-tab-vents"));
         _tabContainer.SetTabTitle(1, Loc.GetString("air-alarm-ui-window-tab-scrubbers"));
@@ -90,39 +83,141 @@ public sealed partial class AirAlarmWindow : FancyWindow
         };
     }
 
-    public void SetEntity(EntityUid uid)
-    {
-        EntityView.SetEntity(uid);
-    }
-
+    // BW start: every value has its own status, and an alarm says what has raised it
     public void UpdateState(AirAlarmUIState state)
     {
-        _address.SetMarkup(state.Address);
-        _deviceTotal.SetMarkup($"{state.DeviceCount}");
-        _pressure.SetMarkup(Loc.GetString("air-alarm-ui-window-pressure", ("pressure", $"{state.PressureAverage:0.##}")));
-        _temperature.SetMarkup(Loc.GetString("air-alarm-ui-window-temperature", ("tempC", $"{TemperatureHelpers.KelvinToCelsius(state.TemperatureAverage):0.#}"), ("temperature", $"{state.TemperatureAverage:0.##}")));
-        _alarmState.SetMarkup(Loc.GetString("air-alarm-ui-window-alarm-state",
-                    ("color", ColorForAlarm(state.AlarmType)),
-                    ("state", state.AlarmType)));
-        UpdateModeSelector(state.Mode);
-        UpdateAutoMode(state.AutoMode);
+        CDeviceAddress.Text = state.Address;
+        CDeviceTotal.Text = Loc.GetString("bw-device-alarm-devices", ("count", state.DeviceCount));
+
         foreach (var (addr, dev) in state.DeviceData)
         {
             UpdateDeviceData(addr, dev);
         }
-        _modes.Visible = !state.PanicWireCut;
+
+        UpdateSummary(state);
+        UpdateModeSelector(state.Mode);
+        UpdateAutoMode(state.AutoMode);
+        CModeKeys.Visible = !state.PanicWireCut;
         CModeSelectLocked.Visible = state.PanicWireCut;
+        CModeSelectLocked.FontColorOverride = DevicePalettes.Rust;
+    }
+
+    private void UpdateSummary(AirAlarmUIState state)
+    {
+        var pressure = AtmosAlarmType.Normal;
+        var temperature = AtmosAlarmType.Normal;
+        var mix = AtmosAlarmType.Normal;
+        var worst = AtmosAlarmType.Normal;
+        var cause = string.Empty;
+        var gases = new Dictionary<Gas, float>();
+        var sensors = 0;
+
+        foreach (var (address, device) in state.DeviceData)
+        {
+            if (device is not AtmosMonitorData sensor)
+                continue;
+
+            sensors++;
+            var number = _sensors.TryGetValue(address, out var control) ? control.Number : sensors;
+            Check(sensor.PressureThreshold, sensor.Pressure, ref pressure, Loc.GetString("air-alarm-ui-window-pressure-label"));
+            Check(sensor.TemperatureThreshold, sensor.Temperature, ref temperature, Loc.GetString("air-alarm-ui-window-temperature-label"));
+            foreach (var (gas, amount) in sensor.Gases)
+            {
+                gases[gas] = gases.GetValueOrDefault(gas) + amount;
+                if (sensor.TotalMoles > 0 && sensor.GasThresholds.TryGetValue(gas, out var threshold))
+                    Check(threshold, amount / sensor.TotalMoles, ref mix, GasName(gas));
+            }
+
+            continue;
+
+            void Check(AtmosAlarmThreshold threshold, float value, ref AtmosAlarmType result, string what)
+            {
+                threshold.CheckThreshold(value, out var alarm);
+                if (alarm > result)
+                    result = alarm;
+                if (alarm <= worst)
+                    return;
+
+                worst = alarm;
+                cause = Loc.GetString("bw-device-alarm-cause", ("what", what), ("channel", number.ToString("D2")), ("address", address));
+            }
+        }
+
+        var known = sensors > 0;
+        CPressure.Text = known ? Loc.GetString("air-alarm-ui-window-pressure", ("pressure", $"{state.PressureAverage:0.0}")) : "--";
+        CTemperature.Text = known ? $"{TemperatureHelpers.KelvinToCelsius(state.TemperatureAverage):0.0} {Loc.GetString("bw-device-unit-celsius")}" : "--";
+        SetStatus(CPressureStatus, pressure, known);
+        SetStatus(CTemperatureStatus, temperature, known);
+        SetStatus(CMixStatus, mix, known);
+
+        CStatus.Text = StatusName(state.AlarmType);
+        CStatus.Danger = state.AlarmType >= AtmosAlarmType.Danger;
+
+        // All is well is said once, on top. This line is only for what is wrong and why.
+        CCause.Visible = !known || worst != AtmosAlarmType.Normal || state.AlarmType != AtmosAlarmType.Normal;
+        CCause.Text = !known
+            ? Loc.GetString("bw-device-alarm-no-sensors")
+            : cause.Length > 0 ? cause : Loc.GetString("bw-device-alarm-outside");
+        CCause.FontColorOverride = known ? ColorForAlarm(worst > AtmosAlarmType.Normal ? worst : state.AlarmType) : DevicePalettes.Rust;
+
+        // In the same order and with the same patterns as on a gas analyzer.
+        var parts = GasMix.Parts(gases.Select(gas => (gas.Key, gas.Value)));
+        CMixBar.SetParts(parts.Select(gas => ((int) gas.Gas, gas.Share)));
+        CMixList.RemoveAllChildren();
+        foreach (var (gas, _, share) in parts)
+        {
+            CMixList.AddChild(new BoxContainer
+            {
+                SeparationOverride = 6,
+                Children =
+                {
+                    new ScreenSwatch { Pattern = (int) gas },
+                    new Label { Text = $"{GasName(gas)} {GasMix.Percent(share)}", StyleClasses = { DeviceClass.ReadoutGreen } },
+                },
+            });
+        }
+    }
+
+    private string GasName(Gas gas)
+    {
+        return Loc.GetString(_entities.System<SharedAtmosphereSystem>().GetGas(gas).Name);
+    }
+
+    private static void SetStatus(Label label, AtmosAlarmType alarm, bool known)
+    {
+        label.Text = known ? StatusName(alarm) : Loc.GetString("bw-device-alarm-no-data");
+        label.FontColorOverride = known ? ColorForAlarm(alarm) : DevicePalettes.Rust;
+        // Nobody has to read three times that nothing has happened.
+        label.Visible = !known || alarm != AtmosAlarmType.Normal;
+    }
+
+    public static string StatusName(AtmosAlarmType alarm)
+    {
+        return Loc.GetString($"bw-device-alarm-{alarm}");
     }
 
     public void UpdateModeSelector(AirAlarmMode mode)
     {
-        _modes.SelectId((int) mode);
+        foreach (var (value, key) in _modeKeys)
+        {
+            key.Active = value == mode;
+        }
     }
 
     public void UpdateAutoMode(bool enabled)
     {
-        _autoMode.Pressed = enabled;
+        AutoKey.Active = enabled;
+        ManualKey.Active = !enabled;
     }
+
+    /// <summary>
+    ///     Keeps the address of the channel that is being set up in sight when its settings are scrolled.
+    /// </summary>
+    private void ShowChannel(int number, string address, bool open)
+    {
+        CChannel.Text = open ? Loc.GetString("bw-device-alarm-channel", ("channel", number.ToString("D2")), ("address", address)) : string.Empty;
+    }
+    // BW end
 
     public void UpdateDeviceData(string addr, IAtmosDeviceData device)
     {
@@ -135,6 +230,7 @@ public sealed partial class AirAlarmWindow : FancyWindow
                     control.PumpDataChanged += AtmosDeviceDataChanged;
                     control.PumpDataCopied += AtmosDeviceDataCopied;
                     _pumps.Add(addr, control);
+                    control.SetNumber(_pumps.Count, ShowChannel); // BW
                     CVentContainer.AddChild(control);
                 }
                 else
@@ -150,6 +246,7 @@ public sealed partial class AirAlarmWindow : FancyWindow
                     control.ScrubberDataChanged += AtmosDeviceDataChanged;
 					control.ScrubberDataCopied += AtmosDeviceDataCopied;
                     _scrubbers.Add(addr, control);
+                    control.SetNumber(_scrubbers.Count, ShowChannel); // BW
                     CScrubberContainer.AddChild(control);
                 }
                 else
@@ -165,6 +262,7 @@ public sealed partial class AirAlarmWindow : FancyWindow
                     control.OnThresholdUpdate += AtmosAlarmThresholdChanged;
                     control.SensorDataCopied += AtmosDeviceDataCopied;
                     _sensors.Add(addr, control);
+                    control.SetNumber(_sensors.Count, ShowChannel); // BW
                     CSensorContainer.AddChild(control);
                 }
                 else
@@ -186,9 +284,9 @@ public sealed partial class AirAlarmWindow : FancyWindow
     {
         return curAlarm switch
         {
-            AtmosAlarmType.Danger => Palettes.Status.Critical,
-            AtmosAlarmType.Warning => Palettes.Status.Warning,
-            _ => Palettes.Status.Good,
+            AtmosAlarmType.Danger => DevicePalettes.Rust,
+            AtmosAlarmType.Warning => DevicePalettes.FuelLight,
+            _ => DevicePalettes.Phosphor,
         };
     }
 }

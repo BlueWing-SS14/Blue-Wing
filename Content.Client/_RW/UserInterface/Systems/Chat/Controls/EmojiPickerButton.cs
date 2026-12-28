@@ -1,7 +1,4 @@
 using System.Numerics;
-using Content.Client._RW.UserInterface.Systems.Chat.RichText;
-using Content.Shared.Chat;
-using Robust.Client.ResourceManagement;
 using Content.Client.UserInterface.Systems.Chat.Controls;
 using Robust.Client.UserInterface;
 
@@ -9,7 +6,6 @@ namespace Content.Client._RW.UserInterface.Systems.Chat.Controls;
 
 public sealed partial class EmojiPickerButton : ChatPopupButton<EmojiPickerPopup>
 {
-    [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private IUserInterfaceManager _uiManager = default!;
 
     private const float PopupMargin = 8f;
@@ -20,9 +16,8 @@ public sealed partial class EmojiPickerButton : ChatPopupButton<EmojiPickerPopup
     {
         IoCManager.InjectDependencies(this);
 
-        MinWidth = 34;
         ToolTip = Loc.GetString("hud-chatbox-emoji-button-tooltip");
-        AddChild(ChatEmojiRichText.CreateCategoryTextureRect(_resourceCache, ChatEmojiCategory.Smileys));
+        Text = Loc.GetString("bw-terminal-chat-emoji"); // BW: a picture made the input row taller
         Popup.OnEmojiPicked += HandleEmojiPicked;
     }
 
@@ -36,7 +31,11 @@ public sealed partial class EmojiPickerButton : ChatPopupButton<EmojiPickerPopup
         var preferredX = globalPos.X + Size.X - popupWidth;
         var maxX = Math.Max(0f, rootSize.X - popupWidth);
         var x = Math.Clamp(preferredX, 0f, maxX);
-        var y = Math.Max(0f, globalPos.Y - popupHeight - PopupMargin);
+        // BW start: the chat is at the top of the screen, do not cover it
+        var y = globalPos.Y - popupHeight - PopupMargin;
+        if (y < 0f)
+            y = Math.Min(globalPos.Y + Size.Y + PopupMargin, Math.Max(0f, rootSize.Y - popupHeight));
+        // BW end
 
         return UIBox2.FromDimensions(
             new Vector2(x, y),

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Linq;
+using Content.Client._BW.Screen; // BW
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Goobstation.Shared.Chemistry;
@@ -11,7 +12,6 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
-using Robust.Shared.Collections;
 using Robust.Shared.Timing;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
@@ -90,14 +90,11 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
             ? _batteryCharge * 100 / max
             : 0;
 
-        BatteryStatusLabel.Text = $"{_batteryCharge,3:F0}/{max,3:F0} ({batteryPercent,3:F0}%)";
-        BatteryStatusLabel.StyleClasses.Clear();
-        BatteryStatusLabel.StyleClasses.Add(batteryPercent switch
-        {
-            > 60 => "Good",
-            > 30 => "Caution",
-            _ => "Danger",
-        });
+        // BW start
+        BatteryBar.Level = batteryPercent / 100;
+        BatteryStatusLabel.Value = Loc.GetString("bw-device-dispenser-charge", ("charge", $"{_batteryCharge:F0}"), ("max", $"{max:F0}"));
+        BatteryStatusLabel.ValueColor = batteryPercent < 30 ? DevicePalettes.Rust : DevicePalettes.Phosphor;
+        // BW end
     }
 
     private void BeakerChanged()
@@ -109,9 +106,15 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
         ClearButton.Disabled = empty;
         EjectButton.Disabled = empty;
         ContainerReagents.Visible = !empty;
+        // BW start: the next vessel may hold just as much
+        _lastVolume = -1;
+        _lastContentsHash = 0;
+        _patterns.Clear();
+        Scheme.Clear();
+        // BW end
         if (_beaker is not { } beaker)
         {
-            ContainerInfoName.Text = string.Empty;
+            ContainerInfoName.Text = Loc.GetString("bw-device-dispenser-no-vessel"); // BW
             ContainerInfoFill.Text = string.Empty;
             ContainerReagents.RemoveAllChildren();
             return;
@@ -128,12 +131,16 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
 
         OnChanged(ref _lastVolume, sol.Volume, () => VolumeChanged(sol));
 
-        var contents = new ValueList<(string, FixedPoint2)>();
+        // BW start: the hash of a ValueList is new every time, and the list was rebuilt every frame
+        var hash = new HashCode();
+        hash.Add(sol.Contents.Count);
         foreach (var quantity in sol.Contents)
         {
-            contents.Add((quantity.Reagent.Prototype, quantity.Quantity));
+            hash.Add(quantity.Reagent.Prototype);
+            hash.Add(quantity.Quantity);
         }
-        var contentsHash = contents.GetHashCode();
+        var contentsHash = hash.ToHashCode();
+        // BW end
         OnChanged(ref _lastContentsHash, contentsHash, () => SolutionChanged(sol));
     }
 
@@ -142,8 +149,39 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
         ContainerInfoFill.Text = $"{sol.Volume} / {sol.MaxVolume}";
     }
 
+    // BW start: a substance keeps its pattern while it is in the vessel
+    private readonly Dictionary<string, int> _patterns = new();
+
+    private void UpdatePatterns(Solution sol)
+    {
+        foreach (var gone in _patterns.Keys.Where(id => sol.Contents.All(q => q.Reagent.Prototype != id)).ToList())
+        {
+            _patterns.Remove(gone);
+        }
+
+        foreach (var quantity in sol.Contents)
+        {
+            if (_patterns.ContainsKey(quantity.Reagent.Prototype))
+                continue;
+
+            var free = 0;
+            while (free < ScreenPattern.Count - 1 && _patterns.ContainsValue(free))
+            {
+                free++;
+            }
+
+            _patterns[quantity.Reagent.Prototype] = free;
+        }
+    }
+    // BW end
+
     private void SolutionChanged(Solution sol)
     {
+        // BW start
+        UpdatePatterns(sol);
+        var max = sol.MaxVolume.Float();
+        Scheme.SetParts(sol.Contents.Select(q => (_patterns[q.Reagent.Prototype], max > 0 ? q.Quantity.Float() / max : 0)));
+        // BW end
         ContainerReagents.RemoveAllChildren();
         foreach (var pair in sol.Contents)
         {
@@ -152,18 +190,22 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
                 ? proto.LocalizedName
                 : $"??? {id} ???";
 
-            var nameLabel = new Label { Text = $"{localizedName}: " };
+            // BW start: a table with the marks of the scheme
+            var nameLabel = new Label { Text = localizedName, StyleClasses = { DeviceClass.ReadoutGreen }, HorizontalExpand = true, ClipText = true };
             var quantityLabel = new Label
             {
                 Text = Loc.GetString("reagent-dispenser-window-quantity-label-text", ("quantity", pair.Quantity)),
-                StyleClasses = { StyleNano.StyleClassLabelSecondaryColor },
+                StyleClasses = { DeviceClass.ReadoutGreen },
             };
+            // BW end
 
             ContainerReagents.Children.Add(new BoxContainer
             {
                 Orientation = LayoutOrientation.Horizontal,
+                SeparationOverride = 8, // BW
                 Children =
                 {
+                    new ScreenSwatch { Pattern = _patterns[id] }, // BW
                     nameLabel,
                     quantityLabel
                 }
@@ -227,7 +269,7 @@ public sealed partial class EnergyReagentDispenserWindow : FancyWindow
 
             var totalCost = card.EnergyCost * _selectedAmount;
             card.SetAmount(_selectedAmount);
-            card.SetDisabled(totalCost > _batteryCharge, "Insufficient energy");
+            card.SetDisabled(totalCost > _batteryCharge, Loc.GetString("bw-device-dispenser-no-energy"));
         }
     }
 }

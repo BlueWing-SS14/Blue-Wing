@@ -1,2 +1,2 @@
-ent-BluespaceSlimeExtract = экстракт блюспейс-слайма
+ent-BluespaceSlimeExtract = Экстракт блюспейс-слайма
     .desc = { ent-BaseSlimeExtract.desc }

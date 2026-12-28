@@ -1,6 +1,6 @@
-ent-Solution = раствор
+ent-Solution = Раствор
     .desc = { "" }
-ent-SolutionCryo = раствор
+ent-SolutionCryo = Раствор
     .desc = { "" }
 ent-SolutionBeaker = { ent-Solution }
     .desc = { ent-Solution.desc }

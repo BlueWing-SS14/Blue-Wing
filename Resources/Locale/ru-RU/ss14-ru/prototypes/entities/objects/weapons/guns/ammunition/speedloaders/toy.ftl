@@ -1,4 +1,4 @@
-ent-BaseSpeedLoaderCap = зарядник пистонов
+ent-BaseSpeedLoaderCap = Зарядник пистонов
     .desc = { ent-BaseItem.desc }
-ent-SpeedLoaderCap = зарядник пистонов
+ent-SpeedLoaderCap = Зарядник пистонов
     .desc = Предназначен для быстрой загрузки до шести картриджей в пустую обойму.

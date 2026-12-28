@@ -1,4 +1,4 @@
-ent-CableDetStack = детонационный шнур
+ent-CableDetStack = Детонационный шнур
     .desc = Детонационный шнур для удаления любых препятствий на вашем пути.
     .suffix = Полный
 ent-CableDetStack10 = { ent-CableDetStack }

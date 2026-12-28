@@ -42,6 +42,11 @@ public sealed class BatteryBuiState : BoundUserInterfaceState
     // Storage
     public float Charge;
     public float Capacity;
+
+    // BW start: the panel shows what the machine is connected to
+    public Voltage InputVoltage;
+    public Voltage OutputVoltage;
+    // BW end
 }
 
 /// <summary>

@@ -1,4 +1,4 @@
-ent-AppearanceMonkey = внешность обезьяны
+ent-AppearanceMonkey = Внешность обезьяны
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-OrganMonkey = { ent-OrganBaseFleshy }
     .desc = { ent-OrganBaseFleshy.desc }

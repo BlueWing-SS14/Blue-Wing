@@ -10,6 +10,7 @@
   description: insurgency-description
   showInVote: false
   rules:
+  - DegradationEventScheduler
   - BasicRoundstartVariation
   - BasicStationEventScheduler
   - BasicAntagEventScheduler
@@ -28,6 +29,7 @@
   description: heretics-description
   showInVote: false
   rules:
+  - DegradationEventScheduler
   - BasicRoundstartVariation
   - BasicStationEventScheduler
   - BasicAntagEventScheduler
@@ -46,6 +48,7 @@
   description: shadowling-description
   showInVote: false
   rules:
+  - DegradationEventScheduler
   - BasicRoundstartVariation
   - BasicStationEventScheduler
   - BasicAntagEventScheduler
@@ -64,6 +67,7 @@
   description: spies-description
   showInVote: false
   rules:
+  - DegradationEventScheduler
   - BasicRoundstartVariation
   - BasicStationEventScheduler
   - BasicAntagEventScheduler

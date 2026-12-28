@@ -24,3 +24,7 @@
     spawnedStorageContainer: storagebase
     approveSound:
       collection: storageRustle
+  - type: UserInterface # BW: a bag, not a device
+    interfaces:
+      enum.SetSelectorUIKey.Key:
+        type: BackpackSelectorBoundUserInterface

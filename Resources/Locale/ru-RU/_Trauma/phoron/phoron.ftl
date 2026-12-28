@@ -1,21 +1,21 @@
 gas-phoron = Плазма
 
-ent-PlasmaReactorFuelRod = топливный стержень из плазмы
+ent-PlasmaReactorFuelRod = Топливный стержень из плазмы
 
-ent-PlasmaGlassReactorGasChannel = газовый канал реактора из плазменного стекла
+ent-PlasmaGlassReactorGasChannel = Газовый канал реактора из плазменного стекла
 
-ent-PlasmaGlassReactorHeatExchanger = теплообменный стержень реактора из плазменного стекла
+ent-PlasmaGlassReactorHeatExchanger = Теплообменный стержень реактора из плазменного стекла
 
-ent-WeaponPlasmaCutter = плазменный резак
+ent-WeaponPlasmaCutter = Плазменный резак
     .desc = Оружие самообороны, которое ослабляет живые цели до потери сознания. Плазменные заряды также подходят для добычи руды.
 
-ent-WeaponPlasmaRifle = плазменная винтовка
+ent-WeaponPlasmaRifle = Плазменная винтовка
     .desc = Может взорваться прямо перед носом. А может и не взорваться.
 
-ent-WindoorAssemblySecurePlasma = сборка защищённого плазменного окна-двери
+ent-WindoorAssemblySecurePlasma = Сборка защищённого плазменного окна-двери
 
-ent-WindoorSecurePlasma = защищённое плазменное окно-дверь
+ent-WindoorSecurePlasma = Защищённое плазменное окно-дверь
     .desc = Это прочное фиолетовое окно *и* раздвижная дверь. Великолепно!
 
-ent-EnergySwordXenoborg = энергетический меч
+ent-EnergySwordXenoborg = Энергетический меч
     .desc = Очень громкий и опасный меч с лучом из чистой концентрированной плазмы. Рассекает незащищённые цели, как масло.

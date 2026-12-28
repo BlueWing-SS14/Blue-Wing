@@ -1,4 +1,4 @@
-ent-ClothingOuterChameleonArmor = жилет
+ent-ClothingOuterChameleonArmor = Жилет
     .desc = Толстый жилет с резиновой водостойкой оболочкой.
     .suffix = Хамелеон, броня
 ent-ClothingOuterHardsuitEVAChameleon = { ent-ClothingOuterHardsuitEVA }

@@ -1,2 +1,2 @@
-ent-HellHand = адская рука
+ent-HellHand = Адская рука
     .desc = Адская рука снизу!

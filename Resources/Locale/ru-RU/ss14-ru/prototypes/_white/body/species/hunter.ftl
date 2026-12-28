@@ -1,5 +1,5 @@
 ent-AppearanceXenomorphHunter = { ent-AppearanceXenomorphBase }
     .desc = { ent-AppearanceXenomorphBase.desc }
-ent-OrganXenomorphPlasmaVesselSmall = малый плазменный сосуд
+ent-OrganXenomorphPlasmaVesselSmall = Малый плазменный сосуд
     .desc = { ent-OrganXenomorphPlasmaVessel.desc }
     .suffix = { ent-OrganXenomorphPlasmaVessel.suffix }

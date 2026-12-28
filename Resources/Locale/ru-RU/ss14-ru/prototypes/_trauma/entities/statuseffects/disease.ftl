@@ -1,2 +1,2 @@
-ent-StatusEffectHeartAttack = сердечный приступ
+ent-StatusEffectHeartAttack = Сердечный приступ
     .desc = { ent-StatusEffectBase.desc }

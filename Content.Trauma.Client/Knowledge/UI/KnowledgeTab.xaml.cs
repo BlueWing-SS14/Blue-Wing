@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Client.UserInterface.Controls;
+using Content.Client.Stylesheets;
+using Content.Trauma.Common.Knowledge.Prototypes;
 
 namespace Content.Trauma.Client.Knowledge.UI;
 
@@ -10,6 +11,10 @@ public sealed partial class KnowledgeTab : Control
     [Dependency] private IEntitySystemManager _system = default!;
     private readonly KnowledgeSystem _knowledge;
     private readonly SpriteSystem _sprite;
+    [Dependency] private IPrototypeManager _proto = default!;
+
+    /// <summary>Categories the player has folded. The list is built anew on every change.</summary>
+    private readonly HashSet<string> _folded = new();
 
     public KnowledgeTab()
     {
@@ -28,6 +33,16 @@ public sealed partial class KnowledgeTab : Control
     {
         TabContainer.SetTabTitle(this, Loc.GetString("trauma-knowledge-title"));
 
+        foreach (var child in KnowledgeBox.Children)
+        {
+            if (child is not Collapsible { Name: { } id } category)
+                continue;
+            if (category.BodyVisible)
+                _folded.Remove(id);
+            else
+                _folded.Add(id);
+        }
+
         KnowledgeBox.RemoveAllChildren();
         KnowledgePlaceholder.Visible = true;
 
@@ -35,7 +50,7 @@ public sealed partial class KnowledgeTab : Control
             return;
 
         KnowledgePlaceholder.Visible = false;
-        KnowledgeBox.SeparationOverride = 10;
+        KnowledgeBox.SeparationOverride = 4;
         foreach (var (groupId, conditions) in groups)
         {
             var boxContainer = new BoxContainer
@@ -47,32 +62,30 @@ public sealed partial class KnowledgeTab : Control
 
             var textRect = new TextureRect
             {
-                Margin = new Thickness(0, 8, 0, 0),
+                Margin = new Thickness(0, 2, 10, 0),
+                VerticalAlignment = VAlignment.Top,
             };
             if (conditions.Sprite is { } sprite)
                 textRect.Texture = _sprite.Frame0(sprite);
 
             var box = new BoxContainer
             {
-                MinSize = new Vector2(10, 0),
                 Orientation = BoxContainer.LayoutOrientation.Vertical,
+                HorizontalExpand = true,
+                SeparationOverride = 2,
             };
 
             var skillText = new RichTextLabel
             {
                 Text = conditions.Name,
                 Modulate = conditions.Color,
-                SetWidth = 325,
-                HorizontalAlignment = HAlignment.Left,
             };
 
-            var masteryText = new RichTextLabel
+            var masteryText = new Label
             {
                 Text = conditions.LevelString,
-                Modulate = conditions.Color,
-                SetWidth = 325,
-                HorizontalAlignment = HAlignment.Left,
-                StyleClasses = { "LabelSubText" }
+                ClipText = true,
+                StyleClasses = { DeviceClass.Marking },
             };
 
             var progressBar = new ProgressBar
@@ -80,20 +93,14 @@ public sealed partial class KnowledgeTab : Control
                 MinValue = 0,
                 MaxValue = conditions.ExpCost,
                 Value = conditions.CurrentExp,
-                MinSize = new Vector2(200, 20)
-            };
-
-            var horizontalContainer = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal
+                SetHeight = 12,
             };
 
             box.AddChild(skillText);
             box.AddChild(masteryText);
-            horizontalContainer.AddChild(box);
-            horizontalContainer.AddChild(progressBar);
+            box.AddChild(progressBar);
             boxContainer.AddChild(textRect);
-            boxContainer.AddChild(horizontalContainer);
+            boxContainer.AddChild(box);
 
             //Find category.
             Collapsible? groupContainer = null;
@@ -113,11 +120,15 @@ public sealed partial class KnowledgeTab : Control
                 {
                     Orientation = BoxContainer.LayoutOrientation.Vertical,
                     Name = "InnerStack",
-                    SeparationOverride = 10
+                    SeparationOverride = 10,
+                    Margin = new Thickness(6, 6, 6, 10),
                 };
                 body.AddChild(innerStack);
-                groupContainer = new Collapsible(groupId.Id, body);
-                groupContainer.Name = groupId.Id;
+                groupContainer = new Collapsible(Loc.GetString(_proto.Index(groupId).Name), body)
+                {
+                    Name = groupId.Id,
+                    BodyVisible = !_folded.Contains(groupId.Id),
+                };
                 KnowledgeBox.AddChild(groupContainer);
             }
 

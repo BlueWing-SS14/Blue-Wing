@@ -1,4 +1,4 @@
-ent-AppearanceDiona = внешность дионы
+ent-AppearanceDiona = Внешность дионы
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobDiona = Урист МакДиона
     .desc = { ent-AppearanceDiona.desc }

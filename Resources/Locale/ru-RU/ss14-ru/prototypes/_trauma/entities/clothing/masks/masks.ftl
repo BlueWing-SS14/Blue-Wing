@@ -1,6 +1,6 @@
-ent-ClothingMaskGasRev = противогаз
+ent-ClothingMaskGasRev = Противогаз
     .desc = Надёжный военный противогаз.
-ent-KnittedBalaclava = вязаная балаклава с 3 отверстиями
+ent-KnittedBalaclava = Вязаная балаклава с 3 отверстиями
     .desc = Для начинающего грабителя или опытного террориста.
-ent-ClothingHunterMaskGasSwat = противогаз спецназа СпейсПола
+ent-ClothingHunterMaskGasSwat = Противогаз спецназа СпейсПола
     .desc = Стандартный противогаз для офицеров СпейсПола

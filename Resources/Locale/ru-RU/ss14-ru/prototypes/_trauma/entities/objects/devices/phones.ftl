@@ -1,10 +1,10 @@
-ent-RotaryPhone = телефон
+ent-RotaryPhone = Телефон
     .desc = это телефон
-ent-RotaryPhoneStand = подставка для телефона
+ent-RotaryPhoneStand = Подставка для телефона
     .desc = это подставка для телефона
 ent-RotaryPhoneStandNoRot = { ent-RotaryPhoneStand }
     .desc = { ent-RotaryPhoneStand.desc }
-ent-RMCRotaryPhoneWallmount = настенный телефон
+ent-RMCRotaryPhoneWallmount = Настенный телефон
     .desc = Это настенный телефон. Мелким шрифтом написано: чтобы зарегистрировать свои данные в мейнфрейме, вставьте ключ-карту в слот ниже. К сожалению, слот заклинило. Но телефоном всё равно можно пользоваться.
 ent-RotaryPhoneCommand = { ent-RotaryPhone }
     .desc = { ent-RotaryPhone.desc }

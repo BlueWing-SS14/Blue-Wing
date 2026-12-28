@@ -1,8 +1,8 @@
-ent-LootSpawnerContrabandLow = спавнер контрабанда
+ent-LootSpawnerContrabandLow = Спавнер контрабанда
     .desc = { ent-MarkerBase.desc }
     .suffix = Низкая ценность
-ent-LootSpawnerContraband = спавнер контрабанда
+ent-LootSpawnerContraband = Спавнер контрабанда
     .desc = { ent-MarkerBase.desc }
-ent-LootSpawnerContrabandHigh = спавнер контрабанда
+ent-LootSpawnerContrabandHigh = Спавнер контрабанда
     .desc = { ent-MarkerBase.desc }
     .suffix = Высокая ценность

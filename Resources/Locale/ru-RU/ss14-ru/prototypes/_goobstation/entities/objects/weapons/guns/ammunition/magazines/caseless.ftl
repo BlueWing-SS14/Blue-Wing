@@ -1,2 +1,2 @@
-ent-MagazinePistolCaselessRifleEmpty = магазин пистолета (9,5 мм любой)
+ent-MagazinePistolCaselessRifleEmpty = Магазин пистолета (9,5 мм любой)
     .desc = { ent-BaseMagazinePistolCaselessRifle.desc }

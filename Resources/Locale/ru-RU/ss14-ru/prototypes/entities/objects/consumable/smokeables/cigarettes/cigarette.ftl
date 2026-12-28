@@ -1,12 +1,12 @@
-ent-Cigarette = сигарета
+ent-Cigarette = Сигарета
     .desc = Скрутка с табаком и никотином.
-ent-SoakedCigarette = сигарета
+ent-SoakedCigarette = Сигарета
     .desc = Скрутка с табаком и никотином, пропитанная какими-то химикатами.
     .suffix = Пропитанная
 ent-CigaretteSpent = { ent-Cigarette }
     .desc = { ent-Cigarette.desc }
     .suffix = Окурок
-ent-CigaretteSyndicate = сигарета
+ent-CigaretteSyndicate = Сигарета
     .desc = { ent-Cigarette.desc }
     .suffix = Синдикат
 ent-CigaretteOmnizine = Взрыв вкуса воды хот-дога

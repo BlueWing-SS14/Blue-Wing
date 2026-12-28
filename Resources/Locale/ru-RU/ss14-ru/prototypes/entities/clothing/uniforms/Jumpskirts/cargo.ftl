@@ -1,2 +1,2 @@
-ent-ClothingUniformJumpskirtQMFormalDress = парадная форма квартирмейстера
+ent-ClothingUniformJumpskirtQMFormalDress = Парадная форма квартирмейстера
     .desc = Вдохновлённый военными квартирмейстерами прошлого, прекрасный наряд для торжественных случаев.

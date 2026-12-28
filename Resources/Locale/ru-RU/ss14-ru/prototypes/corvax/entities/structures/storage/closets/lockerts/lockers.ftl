@@ -1,2 +1,2 @@
-ent-LockerPilot = шкаф пилота
+ent-LockerPilot = Шкаф пилота
     .desc = { ent-LockerBase.desc }

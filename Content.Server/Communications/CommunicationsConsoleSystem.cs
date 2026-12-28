@@ -238,6 +238,7 @@ namespace Content.Server.Communications
 
             var ev = new CommunicationConsoleAnnouncementEvent(uid, comp, msg, message.Actor);
             RaiseLocalEvent(ref ev);
+            msg = ev.Text; // Trauma - let subscribers replace it
 
             // allow admemes with vv
             Loc.TryGetString(comp.Title, out var title);

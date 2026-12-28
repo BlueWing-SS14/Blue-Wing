@@ -62,7 +62,7 @@ public sealed partial class AnomalyScannerSystem : SharedAnomalyScannerSystem
         if (TryComp<AnomalyComponent>(component.ScannedAnomaly, out var anomalyComponent))
             nextPulse = anomalyComponent.NextPulseTime;
 
-        var state = new AnomalyScannerUserInterfaceState(_anomaly.GetScannerMessage(component), nextPulse);
+        var state = new AnomalyScannerUserInterfaceState(_anomaly.GetScannerMessage(component), nextPulse) { Reading = _anomaly.GetScannerReading(component) }; // BW: the reading
         UI.SetUiState(uid, AnomalyScannerUiKey.Key, state);
     }
 

@@ -1,6 +1,6 @@
 ent-BaseDispenser = { ent-SolutionTank }
     .desc = { ent-SolutionTank.desc }
-ent-CleanerDispenser = раздатчик космического очистителя
+ent-CleanerDispenser = Раздатчик космического очистителя
     .desc = Настенный раздатчик космического очистителя.
-ent-FuelDispenser = раздатчик сварочного топлива
+ent-FuelDispenser = Раздатчик сварочного топлива
     .desc = Настенный раздатчик сварочного топлива.

@@ -59,6 +59,7 @@ public sealed partial class RequirementsSelector : BoxContainer
             HorizontalExpand = true,
             HasMargins = false,
             MouseFilter = MouseFilterMode.Stop,
+            StyleClasses = { DeviceClass.Well }, // BW: a blank recess where the keys would be
             Children =
             {
                 requirementsLabel

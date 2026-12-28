@@ -1,4 +1,4 @@
-ent-FloorCarpetItemRed = ковёр
+ent-FloorCarpetItemRed = Ковёр
     .desc = { ent-FloorTileItemBase.desc }
     .suffix = Красный
 ent-FloorCarpetItemBlack = { ent-FloorCarpetItemRed }

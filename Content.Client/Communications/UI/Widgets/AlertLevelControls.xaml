@@ -1,21 +1,18 @@
+<!-- BW: the current level is the biggest thing here -->
 <BoxContainer xmlns="https://spacestation14.io"
     Orientation="Vertical">
-    <!-- Info about the current alert level -->
-    <BoxContainer HorizontalAlignment="Center">
-        <Label StyleClasses="StatusFieldTitle" Margin="0 0 9 0"
-            Text="{Loc 'comms-console-alert-current-level-header'}" />
-        <Label Name="CurrentAlertLevelLabel" Margin="9 0 0 0"/>
-    </BoxContainer>
-
-    <Label Name="CurrentAlertLevelFlavorLabel" Align="Center" />
+    <Control VerticalExpand="True" />
+    <Label Name="CurrentAlertLevelLabel" Align="Center" StyleClasses="TerminalBig" />
+    <Label Name="CurrentAlertLevelFlavorLabel" Align="Center" StyleClasses="TerminalHint" />
+    <Control VerticalExpand="True" />
 
     <!-- Controls for changing the alert level -->
-    <BoxContainer Margin="9 12 9 6">
-        <OptionButton Name="AlertLevelSelector" StyleClasses="OpenRight"
+    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+        <OptionButton Name="AlertLevelSelector"
             ToolTip="{Loc 'comms-console-menu-alert-level-button-tooltip'}"
-            HorizontalExpand="True" SizeFlagsStretchRatio="4" />
-        <Button Name="ConfirmAlertLevelButton" StyleClasses="OpenLeft"
-            HorizontalExpand="True" SizeFlagsStretchRatio="1"
+            HorizontalExpand="True" />
+        <Button Name="ConfirmAlertLevelButton" StyleClasses="positive"
+            HorizontalExpand="True"
             Text="{Loc 'comms-console-confirm-alert-level-button'}"
             Disabled="True" />
     </BoxContainer>

@@ -1,6 +1,6 @@
-ent-LavalandHierophantSquare = квадрат иерофанта
+ent-LavalandHierophantSquare = Квадрат иерофанта
     .desc = { "" }
-ent-LavalandHierophantChaser = преследователь иерофанта
+ent-LavalandHierophantChaser = Преследователь иерофанта
     .desc = { "" }
     .suffix = НЕ МАППИТЬ
 ent-LavalandHierophantSquareSafe = { ent-LavalandHierophantSquare }

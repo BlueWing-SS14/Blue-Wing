@@ -1,4 +1,4 @@
-ent-CharcoalForgeUnlit = незажжённая угольная кузница
+ent-CharcoalForgeUnlit = Незажжённая угольная кузница
     .desc = Угольная кузница, будет гореть долго после розжига.
-ent-CharcoalForgeLit = угольная кузница
+ent-CharcoalForgeLit = Угольная кузница
     .desc = Угольная кузница, будет гореть ещё довольно долго.

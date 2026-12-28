@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Access.Systems;
 using Content.Lavaland.Shared.Shuttles;
@@ -12,7 +14,7 @@ using Robust.Shared.Timing;
 namespace Content.Lavaland.Client.Shuttles.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class DockingConsoleWindow : FancyWindow
+public sealed partial class DockingConsoleWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -23,7 +25,6 @@ public sealed partial class DockingConsoleWindow : FancyWindow
     public event Action<bool>? OnShuttleCall;
 
     private readonly EntityUid _owner;
-    private readonly StyleBoxFlat _ftlStyle;
 
     private FTLState _state;
     private int? _selected;
@@ -40,9 +41,6 @@ public sealed partial class DockingConsoleWindow : FancyWindow
         FTLButton.Disabled = false;
         ShuttleCallButton.Disabled = true;
 
-        _ftlStyle = new StyleBoxFlat(Color.LimeGreen);
-        FTLBar.ForegroundStyleBoxOverride = _ftlStyle;
-
         if (!_entMan.TryGetComponent<DockingConsoleComponent>(owner, out var comp))
             return;
 
@@ -51,7 +49,7 @@ public sealed partial class DockingConsoleWindow : FancyWindow
         if (!comp.HasShuttle)
         {
             MapFTLState.Text = Loc.GetString("docking-console-no-shuttle");
-            _ftlStyle.BackgroundColor = Color.FromHex("#B02E26");
+            MapFTLState.FontColorOverride = TerminalPalette.Red; // BW
 
             FTLButton.Disabled = true;
             ShuttleCallButton.Disabled = false;
@@ -89,14 +87,14 @@ public sealed partial class DockingConsoleWindow : FancyWindow
         _ftlTime = state.FTLTime;
 
         MapFTLState.Text = Loc.GetString($"shuttle-console-ftl-state-{_state.ToString()}");
-        _ftlStyle.BackgroundColor = Color.FromHex(_state switch
+        // BW start: the bar had a colour for every state
+        MapFTLState.FontColorOverride = _state switch
         {
-            FTLState.Available => "#80C71F",
-            FTLState.Starting => "#169C9C",
-            FTLState.Travelling => "#8932B8",
-            FTLState.Arriving => "#F9801D",
-            _ => "#B02E26" // cooldown and fallback
-        });
+            FTLState.Available => null,
+            FTLState.Invalid => TerminalPalette.Red,
+            _ => TerminalPalette.Amber,
+        };
+        // BW end
 
         UpdateButton();
 
@@ -142,7 +140,7 @@ public sealed partial class DockingConsoleWindow : FancyWindow
     {
         base.FrameUpdate(args);
         var progress = _ftlTime.ProgressAt(_timing.CurTime);
-        FTLBar.Value = float.IsFinite(progress) ? progress : 1;
+        FTLBar.Level = float.IsFinite(progress) ? progress : 1; // BW: was ProgressBar
     }
 
     private enum MiningFtlState

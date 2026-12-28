@@ -1,10 +1,10 @@
-ent-BulletLaser = лазерный заряд
+ent-BulletLaser = Лазерный заряд
     .desc = { ent-BaseBullet.desc }
-ent-BulletLaserSpread = широкий лазерный залп
+ent-BulletLaserSpread = Широкий лазерный залп
     .desc = { ent-BulletLaser.desc }
-ent-BulletLaserSpreadNarrow = летальный лазерный залп
+ent-BulletLaserSpreadNarrow = Летальный лазерный залп
     .desc = { ent-BulletLaser.desc }
-ent-BulletLaserMagnum = лазерный заряд магнума
+ent-BulletLaserMagnum = Лазерный заряд магнума
     .desc = { ent-BulletLaser.desc }
-ent-BulletLaserWindowPiercingMagnum = пролетающий окна заряд магнума
+ent-BulletLaserWindowPiercingMagnum = Пролетающий окна заряд магнума
     .desc = { ent-BulletLaser.desc }

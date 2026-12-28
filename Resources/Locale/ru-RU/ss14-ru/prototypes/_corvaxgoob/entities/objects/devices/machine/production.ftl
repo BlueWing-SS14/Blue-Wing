@@ -1,3 +1,3 @@
-ent-StasisOperatingTableCircuitboard = плата операционного стола стазиса
+ent-StasisOperatingTableCircuitboard = Плата операционного стола стазиса
     .desc = Машинная плата для операционного стола стазиса.
     .suffix = { ent-BaseMachineCircuitboard.suffix }

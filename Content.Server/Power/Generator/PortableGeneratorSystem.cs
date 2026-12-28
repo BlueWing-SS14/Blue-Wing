@@ -222,6 +222,6 @@ public sealed partial class PortableGeneratorSystem : SharedPortableGeneratorSys
         _uiSystem.SetUiState(
             uid,
             GeneratorComponentUiKey.Key,
-            new PortableGeneratorComponentBuiState(fuelComp, fuel, clogged, networkStats));
+            new PortableGeneratorComponentBuiState(fuelComp, fuel, clogged, networkStats, _generator.GetFuelCapacity(uid))); // BW: fuel capacity
     }
 }

@@ -23,28 +23,40 @@ namespace Content.Client.Atmos.UI
 
             ToggleStatusButton.OnToggled += _ => ToggleStatusButtonPressed?.Invoke(ToggleStatusButton.Pressed);
 
-            PumpTransferRateInput.OnTextChanged += _ => SetTransferRateButton.Disabled = false;
+            PumpTransferRateInput.OnValueChanged += _ => SetTransferRateButton.Disabled = false;
             SetTransferRateButton.OnPressed += _ =>
             {
-                PumpTransferRateChanged?.Invoke(PumpTransferRateInput.Text ??= "");
+                PumpTransferRateChanged?.Invoke(PumpTransferRateInput.Value.ToString(CultureInfo.InvariantCulture)); // BW: drums
                 SetTransferRateButton.Disabled = true;
             };
 
             SetMaxRateButton.OnPressed += _ =>
             {
-                PumpTransferRateInput.Text = Atmospherics.MaxTransferRate.ToString(CultureInfo.CurrentCulture);
+                PumpTransferRateInput.Value = PumpTransferRateInput.MaxValue; // BW
                 SetTransferRateButton.Disabled = false;
             };
         }
 
-        public void SetTransferRate(float rate)
+        public void SetTransferRate(float rate, float maxRate) // BW: maxRate
         {
-            PumpTransferRateInput.Text = rate.ToString(CultureInfo.CurrentCulture);
+            // BW: drums
+            PumpTransferRateInput.MaxValue = maxRate;
+            if (SetTransferRateButton.Disabled) // a number that has not been set yet stays
+                PumpTransferRateInput.Value = rate;
+            Dial.MaxValue = maxRate; // BW
+            Dial.Value = rate; // BW
+        }
+
+        // BW
+        public void SetPlate(float maxRate, string serial)
+        {
+            Plate.SetLines(Loc.GetString("bw-device-volume-pump-model"), Loc.GetString("bw-device-max-rate", ("rate", (int) maxRate)), serial);
         }
 
         public void SetPumpStatus(bool enabled)
         {
             ToggleStatusButton.Pressed = enabled;
+            Scheme.Engaged = enabled; // BW
         }
     }
 }

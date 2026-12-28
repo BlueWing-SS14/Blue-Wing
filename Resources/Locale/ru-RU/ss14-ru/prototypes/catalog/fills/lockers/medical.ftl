@@ -1,13 +1,13 @@
 ent-LockerMedicineFilled = { ent-LockerMedicine }
     .desc = { ent-LockerMedicine.desc }
     .suffix = Заполненный
-ent-LockerWallMedicalFilled = настенный шкафчик с лекарствами
+ent-LockerWallMedicalFilled = Настенный шкафчик с лекарствами
     .desc = { ent-LockerWallMedical.desc }
     .suffix = Заполненный
 ent-LockerMedicalFilled = { ent-LockerMedical }
     .desc = { ent-LockerMedical.desc }
     .suffix = Заполненный
-ent-LockerWallMedicalDoctorFilled = настенный шкафчик врача
+ent-LockerWallMedicalDoctorFilled = Настенный шкафчик врача
     .desc = { ent-LockerWallMedical.desc }
     .suffix = Заполненный
 ent-LockerChemistryFilled = { ent-LockerChemistry }

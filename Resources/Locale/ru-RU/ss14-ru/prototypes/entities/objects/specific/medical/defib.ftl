@@ -1,4 +1,4 @@
-ent-BaseDefibrillator = дефибриллятор
+ent-BaseDefibrillator = Дефибриллятор
     .desc = ЧИСТО! РАЗРЯД!
 ent-Defibrillator = { ent-BaseManualDefibrillator }
     .desc = { ent-BaseManualDefibrillator.desc }
@@ -8,7 +8,7 @@ ent-DefibrillatorEmpty = { ent-Defibrillator }
 ent-DefibrillatorOneHandedUnpowered = { ent-BaseDefibrillator }
     .desc = { ent-BaseDefibrillator.desc }
     .suffix = Одноручный, Всегда запитан
-ent-DefibrillatorCompact = автоматический дефибриллятор
+ent-DefibrillatorCompact = Автоматический дефибриллятор
     .desc = Автоматический дефибриллятор, который сам стабилизирует пациента. Теперь и в весёлом размере!
-ent-DefibrillatorSyndicate = дефибриллятор Interdyne
+ent-DefibrillatorSyndicate = Дефибриллятор Interdyne
     .desc = Так же служит оружием самообороны против склонных к военным преступлениям тайдеров. Заряжается дольше, зато сам подстраивается под пульс пациента.

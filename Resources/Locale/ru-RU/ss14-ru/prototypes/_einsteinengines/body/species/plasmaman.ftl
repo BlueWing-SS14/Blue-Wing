@@ -1,4 +1,4 @@
-ent-AppearancePlasmaman = внешность плазмамена
+ent-AppearancePlasmaman = Внешность плазмамена
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobPlasmaman = Урист Мак-Плазма
     .desc = { ent-AppearancePlasmaman.desc }

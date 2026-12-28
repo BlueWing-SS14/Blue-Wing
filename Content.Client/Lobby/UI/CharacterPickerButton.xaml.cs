@@ -1,3 +1,4 @@
+using Content.Client.Stylesheets; // BW
 using System.Linq;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
@@ -31,6 +32,7 @@ public sealed partial class CharacterPickerButton : ContainerButton
     {
         RobustXamlLoader.Load(this);
         AddStyleClass(StyleClassButton);
+        AddStyleClass(DeviceClass.Card); // BW
         ToggleMode = true;
         Group = group;
         var description = profile.Name;

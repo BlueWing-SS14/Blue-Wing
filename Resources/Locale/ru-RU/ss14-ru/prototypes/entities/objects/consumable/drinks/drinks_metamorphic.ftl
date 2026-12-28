@@ -1,6 +1,6 @@
-ent-DrinkGlass = стакан-метаморф
+ent-DrinkGlass = Стакан-метаморф
     .desc = Стакан-метаморф, который автоматически превращается в ёмкость, соответствующую находящемуся в нём напитку. На донышке виден затёртый номер патента.
-ent-DrinkJar = банка
+ent-DrinkJar = Банка
     .desc = Стакан хипстера.
 ent-DrinkAbsintheGlass = { ent-DrinkGlass }
     .desc = { ent-DrinkGlass.desc }

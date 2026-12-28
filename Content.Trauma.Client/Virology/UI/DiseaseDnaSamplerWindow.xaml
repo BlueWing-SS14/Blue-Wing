@@ -2,19 +2,23 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a handheld sampler -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        Title="{Loc 'disease-dna-sampler-window-title'}"
-        SetSize="600 300">
-    <BoxContainer Orientation="Horizontal">
-        <BoxContainer Orientation="Vertical">
-            <Label Name="DiseaseLabel" Text="{Loc 'disease-dna-sampler-no-disease'}" Margin="4"/>
-            <Button Name="CreateInjector" Text="{Loc 'disease-dna-sampler-create-injector'}" Margin="4" Disabled="True"/>
-        </BoxContainer>
-        <ScrollContainer HorizontalExpand="True">
-            <PanelContainer HorizontalExpand="True">
-                <Label Name="TargetsLabel" Text="{Loc 'disease-dna-sampler-no-dna'}" Margin="8"/>
-            </PanelContainer>
-        </ScrollContainer>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'disease-dna-sampler-window-title'}" MinSize="340 280" SetSize="400 360">
+    <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="14 12 14 14">
+        <PanelContainer StyleClasses="DeviceScreen" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="6">
+                <Label Text="{Loc 'bw-device-dna-virus'}" StyleClasses="DeviceMarking" />
+                <Label Name="DiseaseLabel" Text="{Loc 'bw-device-dna-no-virus'}" StyleClasses="DeviceReadoutGreen" ClipText="True" />
+                <Label Name="TargetsTitle" StyleClasses="DeviceMarking" Margin="0 6 0 0" />
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                    <RichTextLabel Name="TargetsLabel" HorizontalExpand="True" VerticalAlignment="Top" />
+                </ScrollContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <Button Name="CreateInjector" Text="{Loc 'bw-device-dna-create'}" StyleClasses="positive ButtonBig" Disabled="True" />
     </BoxContainer>
 </controls:FancyWindow>

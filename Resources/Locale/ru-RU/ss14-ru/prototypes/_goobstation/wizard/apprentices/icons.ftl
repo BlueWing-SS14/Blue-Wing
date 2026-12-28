@@ -1,2 +1,2 @@
-ent-ApprenticeIconChaos = хаос
+ent-ApprenticeIconChaos = Хаос
     .desc = { "" }

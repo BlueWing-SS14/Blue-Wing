@@ -1,3 +1,3 @@
-ent-SpawnerRandomTendrilLavaland = спавнер щупалец
+ent-SpawnerRandomTendrilLavaland = Спавнер щупалец
     .desc = { ent-MarkerBase.desc }
     .suffix = Лаваленд

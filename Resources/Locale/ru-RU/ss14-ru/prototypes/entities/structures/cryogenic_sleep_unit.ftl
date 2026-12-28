@@ -1,4 +1,4 @@
-ent-CryogenicSleepUnit = капсула криогенного сна
+ent-CryogenicSleepUnit = Капсула криогенного сна
     .desc = Сверхохлаждаемый контейнер, обеспечивающий сохранность членов экипажа во время космических путешествий.
 ent-CryogenicSleepUnitSpawner = { ent-CryogenicSleepUnit }
     .desc = { ent-CryogenicSleepUnit.desc }

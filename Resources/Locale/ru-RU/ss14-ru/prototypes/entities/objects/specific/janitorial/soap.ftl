@@ -1,4 +1,4 @@
-ent-BaseSoap = мыло
+ent-BaseSoap = Мыло
     .desc = { ent-SolutionSoapBase.desc }
 ent-SolutionSoapBase = { ent-SolutionFood }
     .desc = { ent-SolutionFood.desc }
@@ -10,9 +10,9 @@ ent-SoapDeluxe = { ent-Soap }
     .desc = Брусок мыла престижного бренда Waffle Co. Пахнет земляникой.
 ent-SoapSyndie = { ent-Soap }
     .desc = Не вызывающий доверия кусок мыла. Пахнет страхом.
-ent-SoapletSyndie = обмылок
+ent-SoapletSyndie = Обмылок
     .desc = Маленький кусочек мыла Синдиката.
 ent-SoapHomemade = { ent-Soap }
     .desc = Самодельный брусок мыла. Пахнет... уф....
-ent-SoapOmega = омега мыло
+ent-SoapOmega = Омега мыло
     .desc = Самое совершенное мыло, известное человечеству. Пахнет блюспейсом.

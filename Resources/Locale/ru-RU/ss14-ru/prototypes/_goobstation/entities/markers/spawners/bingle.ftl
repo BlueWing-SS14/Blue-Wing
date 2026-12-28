@@ -1,6 +1,6 @@
-ent-BaseSpawnPointGhostBingle = точка появления бингла
+ent-BaseSpawnPointGhostBingle = Точка появления бингла
     .desc = { ent-MarkerBase.desc }
-ent-SpawnPointGhostBingle = случайный спавнер бингла
+ent-SpawnPointGhostBingle = Случайный спавнер бингла
     .desc = { ent-MarkerBase.desc }
 ent-SpawnPointGhostBingleHunk = { ent-BaseSpawnPointGhostBingle }
     .desc = { ent-BaseSpawnPointGhostBingle.desc }

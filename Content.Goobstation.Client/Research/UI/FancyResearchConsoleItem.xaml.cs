@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client.Stylesheets; // BW
 using Content.Goobstation.Common.Research;
 using Content.Shared.Research.Prototypes;
 
@@ -14,13 +15,11 @@ public sealed partial class FancyResearchConsoleItem : LayoutContainer
     public ResearchAvailability Availability;
 
     // Some visuals
-    public static readonly Color DefaultColor = Color.FromHex("#141F2F");
-    public static readonly Color DefaultBorderColor = Color.FromHex("#4972A1");
-    public static readonly Color DefaultHoveredColor = Color.FromHex("#4972A1");
-
-    public Color Color = DefaultColor;
-    public Color BorderColor = DefaultBorderColor;
-    public Color HoveredColor = DefaultHoveredColor;
+    // BW start
+    public Color Color = TerminalPalette.Glass;
+    public Color BorderColor = TerminalPalette.Line;
+    public Color HoveredColor = TerminalPalette.GlassHover;
+    // BW end
 
     public FancyResearchConsoleItem(TechnologyPrototype proto, SpriteSystem sprite, ResearchAvailability availability)
     {
@@ -34,17 +33,30 @@ public sealed partial class FancyResearchConsoleItem : LayoutContainer
         Button.OnPressed += Selected;
         Button.OnDrawModeChanged += UpdateColor;
 
-        (Color, HoveredColor, BorderColor) = availability switch
-        {
-            ResearchAvailability.Researched => (Color.DarkOliveGreen, Color.PaleGreen, Color.LimeGreen),
-            ResearchAvailability.Available => (Color.FromHex("#7c7d2a"), Color.FromHex("#ecfa52"), Color.FromHex("#e8fa25")),
-            ResearchAvailability.PrereqsMet => (Color.FromHex("#6b572f"), Color.FromHex("#fad398"), Color.FromHex("#cca031")),
-            ResearchAvailability.Unavailable => (Color.DarkRed, Color.PaleVioletRed, Color.Crimson),
-            _ => (Color.DarkRed, Color.PaleVioletRed, Color.Crimson)
-        };
+        // BW start: the legend takes them from the same place
+        (Color, HoveredColor, BorderColor) = ColorsOf(availability);
+        Button.OnMouseEntered += _ => OnHover?.Invoke(this, true);
+        Button.OnMouseExited += _ => OnHover?.Invoke(this, false);
+        // BW end
 
         UpdateColor();
     }
+
+    // BW start
+    public Action<FancyResearchConsoleItem, bool>? OnHover;
+
+    public static (Color Back, Color Hovered, Color Border) ColorsOf(ResearchAvailability availability)
+    {
+        return availability switch
+        {
+            // Lit when done, amber when it can be bought, plain when points are missing, dark otherwise
+            ResearchAvailability.Researched => (TerminalPalette.Line, TerminalPalette.Dim, TerminalPalette.Text),
+            ResearchAvailability.Available => (TerminalPalette.GlassHover, TerminalPalette.Line, TerminalPalette.Amber),
+            ResearchAvailability.PrereqsMet => (TerminalPalette.GlassField, TerminalPalette.GlassHover, TerminalPalette.Dim),
+            _ => (TerminalPalette.Glass, TerminalPalette.GlassHover, TerminalPalette.Red),
+        };
+    }
+    // BW end
 
     private void UpdateColor()
     {

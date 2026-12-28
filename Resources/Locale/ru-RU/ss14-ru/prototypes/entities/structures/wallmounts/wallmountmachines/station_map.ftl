@@ -1,10 +1,10 @@
-ent-StationMapBroken = карта станции
+ent-StationMapBroken = Карта станции
     .desc = Бывшая карта окрестностей станции.
     .suffix = Настенный, Сломано
-ent-StationMap = карта станции
+ent-StationMap = Карта станции
     .desc = Виртуальная карта окрестностей станции.
     .suffix = Стена
-ent-StationMapAssembly = каркас карты станции
+ent-StationMapAssembly = Каркас карты станции
     .desc = Каркас карты станции.
 ent-BaseStationMap = { ent-BaseWallmountMetallic }
     .desc = { ent-BaseWallmountMetallic.desc }

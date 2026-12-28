@@ -1,4 +1,4 @@
-ent-BaseCrowbar = монтировка
+ent-BaseCrowbar = Монтировка
     .desc = Многофункциональный инструмент для различных задач, таких как открывание дверей или борьба с межпространственными захватчиками.
 ent-Crowbar = { ent-BaseCrowbar }
     .desc = { ent-BaseCrowbar.desc }

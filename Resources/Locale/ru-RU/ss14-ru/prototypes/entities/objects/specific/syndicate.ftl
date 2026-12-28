@@ -1,4 +1,4 @@
-ent-Telecrystal = телекристалл
+ent-Telecrystal = Телекристалл
     .desc = Похоже, он переливается подозрительно манящей энергией.
     .suffix = 20 ТК
 ent-Telecrystal1 = { ent-Telecrystal }
@@ -10,7 +10,7 @@ ent-Telecrystal5 = { ent-Telecrystal }
 ent-Telecrystal10 = { ent-Telecrystal }
     .desc = { ent-Telecrystal.desc }
     .suffix = 10 ТК
-ent-BaseUplinkRadio = аплинк синдиката
+ent-BaseUplinkRadio = Аплинк синдиката
     .desc = Подозрительно выглядящее старое радио...
     .suffix = Пустой
 ent-BaseUplinkRadio50TC = { ent-BaseUplinkRadio }

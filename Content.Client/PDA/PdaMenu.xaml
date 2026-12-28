@@ -27,6 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <pda:PdaWindow  xmlns="https://spacestation14.io"
                 xmlns:pda="clr-namespace:Content.Client.PDA"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:device="clr-namespace:Content.Client._BW.Device"
                 MinSize="576 450"
                 SetSize="576 450">
     <!-- This: (Margin="1 1 3 0") is necessary so the navigation bar doesn't sticks into the black content border. -->
@@ -36,7 +37,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <pda:PdaNavigationButton Name="SettingsButton" MinWidth="100" LabelText="{Loc 'comp-pda-io-settings-button'}"/>
 
         <pda:PdaNavigationButton Name="ProgramTitle" Access="Public" BorderThickness="0 0 0 2" CurrentTabBorderThickness="2 0 0 2"
-                                 ActiveBgColor="#202023" Visible="False"/>
+                                 Visible="False"/>
 
         <pda:PdaNavigationButton HorizontalExpand="True"/>
 
@@ -49,35 +50,43 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <pda:PdaNavigationButton Name="EjectPaiButton" Access="Public" SetWidth="32"/>
     </BoxContainer>
     <BoxContainer Name="ViewContainer" HorizontalExpand="True" VerticalExpand="True" Access="Public">
-        <BoxContainer Orientation="Vertical"
-                      VerticalExpand="True"
-                      HorizontalExpand="True"
-                      MinSize="50 50"
-                      Margin="8">
+        <!-- BW start: the time and the alert level are large, the rest is a list -->
+        <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="12 10" SeparationOverride="4">
+            <!-- Whose the device is, and apart from it whose card is in it -->
             <ContainerButton Name="PdaOwnerButton">
-                <RichTextLabel Name="PdaOwnerLabel" Access="Public"/>
+                <device:DeviceField Name="PdaOwnerLabel" Key="{Loc 'bw-device-pda-owner'}" />
             </ContainerButton>
             <ContainerButton Name="IdInfoButton">
-                <RichTextLabel Name="IdInfoLabel" Access="Public"/>
+                <device:DeviceField Name="IdInfoLabel" Key="{Loc 'bw-device-pda-card'}" />
             </ContainerButton>
-            <ContainerButton Name="StationNameButton">
-                <RichTextLabel Name="StationNameLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationAlertLevelButton">
-                <RichTextLabel Name="StationAlertLevelLabel" Access="Public"/>
-            </ContainerButton>
-            <ContainerButton Name="StationTimeButton">
-                <RichTextLabel Name="StationTimeLabel" Access="Public"/>
-            </ContainerButton>
-            <!-- Begin DeltaV changes -->
-            <ContainerButton Name="CurrentDateButton">
-                <RichTextLabel Name="CurrentDateLabel" Access="Public"/>
-            </ContainerButton>
-            <!-- End DeltaV changes -->
+            <controls:Separator StyleClasses="LowDivider" Margin="0 6" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <ContainerButton Name="StationTimeButton" HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical">
+                        <Label Text="{Loc 'bw-device-pda-shift'}" StyleClasses="DeviceMarking" />
+                        <Label Name="StationTimeLabel" Access="Public" StyleClasses="DeviceReadoutGreenBig" />
+                    </BoxContainer>
+                </ContainerButton>
+                <ContainerButton Name="StationAlertLevelButton" HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical">
+                        <Label Text="{Loc 'bw-device-pda-alert'}" StyleClasses="DeviceMarking" />
+                        <Label Name="StationAlertLevelLabel" Access="Public" StyleClasses="DeviceReadoutGreenBig" ClipText="True" />
+                    </BoxContainer>
+                </ContainerButton>
+            </BoxContainer>
             <ContainerButton Name="StationAlertLevelInstructionsButton">
                 <RichTextLabel Name="StationAlertLevelInstructions" Access="Public"/>
             </ContainerButton>
+            <Control VerticalExpand="True" />
+            <controls:Separator StyleClasses="LowDivider" Margin="0 6" />
+            <ContainerButton Name="StationNameButton">
+                <RichTextLabel Name="StationNameLabel" Access="Public"/>
+            </ContainerButton>
+            <ContainerButton Name="CurrentDateButton"> <!-- DeltaV -->
+                <RichTextLabel Name="CurrentDateLabel" Access="Public"/>
+            </ContainerButton>
         </BoxContainer>
+        <!-- BW end -->
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="True">
             <GridContainer VerticalExpand="True"
                            HorizontalExpand="True"

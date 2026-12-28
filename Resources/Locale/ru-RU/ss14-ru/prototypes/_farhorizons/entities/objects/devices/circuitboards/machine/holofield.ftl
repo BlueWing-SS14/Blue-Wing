@@ -1,10 +1,10 @@
-ent-HolographicFieldGeneratorCircuitboard = плата генератора голографического поля
+ent-HolographicFieldGeneratorCircuitboard = Плата генератора голографического поля
     .desc = Машинная печатная плата для генератора голографического поля.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-HolographicBarrierGeneratorCircuitboard = плата генератора голографического барьера
+ent-HolographicBarrierGeneratorCircuitboard = Плата генератора голографического барьера
     .desc = Машинная печатная плата для генератора голографического барьера.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-HolographicFieldGeneratorFlatpack = упаковка генератора голографического поля
+ent-HolographicFieldGeneratorFlatpack = Упаковка генератора голографического поля
     .desc = Упаковка для сборки генератора голографического поля.
-ent-HolographicBarrierGeneratorFlatpack = упаковка генератора голографического барьера
+ent-HolographicBarrierGeneratorFlatpack = Упаковка генератора голографического барьера
     .desc = Упаковка для сборки генератора голографического барьера.

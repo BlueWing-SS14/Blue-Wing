@@ -1,2 +1,2 @@
-ent-AdminCamera = админ камера
+ent-AdminCamera = Админ камера
     .desc = Мы смотрим за тобой.

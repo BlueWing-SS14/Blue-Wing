@@ -1,2 +1,2 @@
-ent-SalvageShuttleMarker = маркер утилизаторский шаттл
+ent-SalvageShuttleMarker = Маркер утилизаторский шаттл
     .desc = { ent-FTLPoint.desc }

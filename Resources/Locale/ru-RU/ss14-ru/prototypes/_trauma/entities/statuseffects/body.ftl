@@ -1,6 +1,6 @@
-ent-StatusEffectCocaineStamina = кокаиновый раш
+ent-StatusEffectCocaineStamina = Кокаиновый раш
     .desc = { ent-StaminaModifierStatusEffect.desc }
-ent-StatusEffectBlurryVision = помутнение зрения
+ent-StatusEffectBlurryVision = Помутнение зрения
     .desc = { ent-MobStatusEffectBase.desc }
-ent-StatusEffectWingsOpen = раскрытые крылья
+ent-StatusEffectWingsOpen = Раскрытые крылья
     .desc = { ent-MobStatusEffectBase.desc }

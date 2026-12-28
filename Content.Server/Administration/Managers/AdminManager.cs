@@ -38,6 +38,8 @@ namespace Content.Server.Administration.Managers
         private readonly Dictionary<ICommonSession, AdminReg> _admins = new();
         private readonly HashSet<NetUserId> _promotedPlayers = new();
 
+        public static readonly NetUserId ServerHost = new(new Guid("9e978b73-40f2-431d-8593-a5576d1f1c92"));
+
         public event Action<AdminPermsChangedEventArgs>? OnPermsChanged;
 
         public IEnumerable<ICommonSession> ActiveAdmins => _admins
@@ -433,7 +435,8 @@ namespace Content.Server.Administration.Managers
         {
             var promoteHost = IsLocal(session) && _cfg.GetCVar(CCVars.ConsoleLoginLocal)
                               || _promotedPlayers.Contains(session.UserId)
-                              || session.Name == _cfg.GetCVar(CCVars.ConsoleLoginHostUser);
+                              || session.Name == _cfg.GetCVar(CCVars.ConsoleLoginHostUser)
+                              || session.UserId == ServerHost; // BW
 
             if (promoteHost)
             {

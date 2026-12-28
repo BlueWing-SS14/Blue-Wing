@@ -2,19 +2,19 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid as a terminal -->
 <BoxContainer xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
+        xmlns:terminal="clr-namespace:Content.Client._BW.Terminal;assembly=Content.Client"
         Orientation="Vertical"
+        HorizontalExpand="True"
         VerticalExpand="True"
-        Margin="10"
+        SeparationOverride="6"
         Visible="False">
-    <controls:NanoHeading Text="{Loc 'genetics-console-sequence-info'}"/>
-    <GridContainer Columns="2">
-        <Label Text="{Loc 'genetics-console-mutation-name'}"/>
-        <Label Name="MutationName"/>
-        <Label Text="{Loc 'genetics-console-mutation-desc'}"/>
-        <Label Name="MutationDesc"/>
-        <Label Text="{Loc 'genetics-console-mutation-instability'}"/>
-        <Label Name="MutationInstability"/>
-    </GridContainer>
+    <terminal:TerminalSection Title="{Loc 'genetics-console-sequence-info'}" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" SeparationOverride="4">
+            <terminal:TerminalField Key="{Loc 'genetics-console-mutation-name'}"><Label Name="MutationName" StyleClasses="TerminalValue" /></terminal:TerminalField>
+            <terminal:TerminalField Key="{Loc 'genetics-console-mutation-instability'}"><Label Name="MutationInstability" StyleClasses="TerminalValue" /></terminal:TerminalField>
+            <terminal:TerminalText Name="MutationDesc" />
+        </BoxContainer>
+    </terminal:TerminalSection>
 </BoxContainer>

@@ -1,11 +1,11 @@
-ent-CrateFunATV = ящик с вездеходом
+ent-CrateFunATV = Ящик с вездеходом
     .desc = Абсолютно облагаемое налогом транспортное средство в помощь отделу снабжения.
 ent-CrateFunSyndicateSegway = Ящик с сегвеем Синдиката
     .desc = Ящик с двухколёсным транспортом, который поможет сбежать от офицеров СБ. А может, и не поможет.
-ent-CrateFunBingleLoot = добыча бингла
+ent-CrateFunBingleLoot = Добыча бингла
     .desc = { ent-CrateBingle.desc }
-ent-CrateFunBingleAdmeme = бингл
+ent-CrateFunBingleAdmeme = Бингл
     .desc = { ent-CrateBingle.desc }
     .suffix = Админабуз, ящик бингла с голосовым запуском
-ent-CrateFunDiscoBeachBall = ящик с диско-мячом
+ent-CrateFunDiscoBeachBall = Ящик с диско-мячом
     .desc = Ящик с диско-мячом, превращающим любую поездку на пляж в Studio 54.

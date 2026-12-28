@@ -1,4 +1,4 @@
-ent-BaseReinforcementCaller = устройство вызова подкрепления
+ent-BaseReinforcementCaller = Устройство вызова подкрепления
     .desc = Устройство, вызывающее подкрепление на станцию.
 ent-ReinforcementCallerHos = { ent-BaseReinforcementCaller }
     .desc = { ent-BaseReinforcementCaller.desc }

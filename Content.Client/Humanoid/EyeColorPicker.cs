@@ -1,6 +1,7 @@
 // <Trauma>
 using Robust.Shared.Timing;
 // </Trauma>
+using Content.Client.Stylesheets; // BW
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 
@@ -36,6 +37,7 @@ public sealed partial class EyeColorPicker : Control
         AddChild(vBox);
 
         vBox.AddChild(_colorSelectors = new ColorSelectorSliders());
+        DeviceColorSliders.Square(_colorSelectors); // BW
         _colorSelectors.SelectorType = ColorSelectorSliders.ColorSelectorType.Hsv; // defaults color selector to HSV
 
         _colorSelectors.OnColorChanged += ColorValueChanged;

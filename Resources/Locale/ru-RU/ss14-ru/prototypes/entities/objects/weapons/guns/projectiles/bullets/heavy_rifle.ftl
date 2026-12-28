@@ -1,4 +1,4 @@
-ent-BulletHeavyRifle = пуля (.10 винтовочная)
+ent-BulletHeavyRifle = Пуля (.10 винтовочная)
     .desc = { ent-BaseBulletKinetic.desc }
-ent-BulletMinigun = пуля минигана (.10 винтовочная)
+ent-BulletMinigun = Пуля минигана (.10 винтовочная)
     .desc = { ent-BulletHeavyRifle.desc }

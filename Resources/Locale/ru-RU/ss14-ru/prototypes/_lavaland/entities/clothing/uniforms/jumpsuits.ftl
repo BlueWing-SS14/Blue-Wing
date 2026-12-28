@@ -1,2 +1,2 @@
-ent-ClothingUniformJumpsuitShaftMiner = комбинезон шахтёра
+ent-ClothingUniformJumpsuitShaftMiner = Комбинезон шахтёра
     .desc = Щегольский комбинезон с прочным набором рабочих штанов. Выглядит немного подпалённым.

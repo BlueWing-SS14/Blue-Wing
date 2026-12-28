@@ -2,9 +2,14 @@
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+<!-- BW: relaid -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
-        xmlns:controls="using:Content.Client.UserInterface.Controls"
-        Title="{Loc 'label-filter-window-title'}"
-        MinSize="300 100">
-    <LineEdit Name="LabelEdit" PlaceHolder="{Loc 'label-filter-placeholder'}"/>
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
+    xmlns:device="clr-namespace:Content.Client._BW.Device;assembly=Content.Client"
+    StyleClasses="DeviceHandheld"
+    Title="{Loc 'label-filter-window-title'}" SetWidth="360" Resizable="False">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="14 12 14 14">
+        <Label Text="{Loc 'bw-device-filter-label'}" StyleClasses="DeviceMarking" />
+        <LineEdit Name="LabelEdit" StyleClasses="DevicePaperField" PlaceHolder="{Loc 'label-filter-placeholder'}" />
+    </BoxContainer>
 </controls:FancyWindow>

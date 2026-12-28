@@ -1,4 +1,4 @@
 ent-BaseWeaponHeavyMachineGun = БазовоеТяжёлоеПулемётноеОружие
     .desc = Пали и моли.
-ent-WeaponMinigun = миниган
+ent-WeaponMinigun = Миниган
     .desc = Вззззззт! Рахрахрахрах! Врррр! Использует патроны калибра .10 винтовочный.

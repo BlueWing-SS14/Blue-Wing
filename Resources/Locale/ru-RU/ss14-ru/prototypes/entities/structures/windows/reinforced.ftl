@@ -1,6 +1,6 @@
-ent-ReinforcedWindow = бронированное окно
+ent-ReinforcedWindow = Бронированное окно
     .desc = { ent-BaseWindowStructure.desc }
-ent-WindowReinforcedDirectional = направленное бронеокно
+ent-WindowReinforcedDirectional = Направленное бронеокно
     .desc = { ent-BaseWindowStructureDirectional.desc }
 ent-ReinforcedWindowDiagonal = { ent-ReinforcedWindow }
     .desc = { ent-ReinforcedWindow.desc }

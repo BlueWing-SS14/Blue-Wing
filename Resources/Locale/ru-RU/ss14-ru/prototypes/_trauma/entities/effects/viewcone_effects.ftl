@@ -1,6 +1,6 @@
 ent-BaseViewconeEffect = { "" }
     .desc = { "" }
-ent-ViewconeMemory = воспоминание
+ent-ViewconeMemory = Воспоминание
     .desc = Вы помните, что это было здесь совсем недавно.
 ent-ViewconeEffectFootstep = { ent-BaseViewconeEffect }
     .desc = { ent-BaseViewconeEffect.desc }

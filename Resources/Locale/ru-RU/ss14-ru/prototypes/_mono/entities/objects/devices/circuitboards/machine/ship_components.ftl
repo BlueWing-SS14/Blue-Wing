@@ -1,12 +1,12 @@
-ent-MachineGCSLowCircuitboard = плата маломощного сервера управления артиллерией
+ent-MachineGCSLowCircuitboard = Плата маломощного сервера управления артиллерией
     .desc = Машинная плата для СУА.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-MachineGCSMediumCircuitboard = плата сервера управления артиллерией средней мощности
+ent-MachineGCSMediumCircuitboard = Плата сервера управления артиллерией средней мощности
     .desc = Машинная плата для СУА.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-MachineGCSHighCircuitboard = плата мощного сервера управления артиллерией
+ent-MachineGCSHighCircuitboard = Плата мощного сервера управления артиллерией
     .desc = Машинная плата для СУА.
     .suffix = { ent-BaseMachineCircuitboard.suffix }
-ent-MachineGCSUltraCircuitboard = плата сверхмощного сервера управления артиллерией
+ent-MachineGCSUltraCircuitboard = Плата сверхмощного сервера управления артиллерией
     .desc = Машинная плата для СУА.
     .suffix = { ent-BaseMachineCircuitboard.suffix }

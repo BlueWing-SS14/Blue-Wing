@@ -1,2 +1,2 @@
-ent-ClothingHandsGlovesKravMaga = перчатки Крав-Мага
+ent-ClothingHandsGlovesKravMaga = Перчатки Крав-Мага
     .desc = Эти перчатки могут научить вас Крав-Мага с помощью наночипов, пока вы их носите.

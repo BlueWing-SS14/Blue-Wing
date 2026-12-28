@@ -24,6 +24,6 @@ ent-OrganSlaughterDemonHandLeft = { ent-OrganBaseHandLeft }
 ent-OrganSlaughterDemonHandRight = { ent-OrganBaseHandRight }
     .desc = { ent-OrganBaseHandRight.desc }
     .suffix = { ent-OrganSlaughterDemonExternal.suffix }
-ent-OrganSlaughterDemonHeart = демоническое сердце
+ent-OrganSlaughterDemonHeart = Демоническое сердце
     .desc = { ent-OrganAnimalHeart.desc }
     .suffix = { ent-OrganAnimalHeart.suffix }

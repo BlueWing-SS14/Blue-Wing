@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 
 <controls:FancyWindow xmlns="https://spacestation14.io"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                Title="Network Configurator" MinSize="620 400" RectClipContent="True">
+                Title="{Loc 'bw-window-network'}" MinSize="620 400" RectClipContent="True"> <!-- BW -->
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
         <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
             <Label Margin="12 0" Text="{Loc signal-port-selector-help}"/>

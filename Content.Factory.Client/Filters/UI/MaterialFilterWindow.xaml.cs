@@ -38,21 +38,26 @@ public sealed partial class MaterialFilterWindow : FancyWindow
             var icon = new TextureRect()
             {
                 Texture = _sprite.Frame0(proto.Icon),
-                TextureScale = new(2, 2),
-                Margin = new(6)
+                // BW start: smaller, the list is long
+                SetSize = new(32, 32),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                Margin = new(4, 0)
+                // BW end
             };
             var label = new Label()
             {
-                Text = name
+                Text = name,
+                ClipText = true, // BW
+                HorizontalExpand = true // BW
             };
             var button = new ContainerButton()
             {
+                StyleClasses = { ContainerButton.StyleClassButton, Content.Client.Stylesheets.DeviceClass.Row }, // BW
                 HorizontalExpand = true,
                 ToggleMode = true
             };
             button.OnPressed += _ => OnToggle?.Invoke(id);
-            button.AddChild(icon);
-            button.AddChild(label);
+            button.AddChild(new BoxContainer { Children = { icon, label } }); // BW
 
             _materials.Add((id, name.ToLowerInvariant(), button));
             Materials.AddChild(button);
@@ -74,7 +79,7 @@ public sealed partial class MaterialFilterWindow : FancyWindow
 
     private void Update()
     {
-        InvertButton.Text = _comp.Inverted ? "Denying" : "Allowing";
+        InvertButton.Text = Loc.GetString(_comp.Inverted ? "bw-device-filter-deny" : "bw-device-filter-allow"); // BW: was only in English
         var whitelist = _comp.Whitelist;
         foreach (var (id, _, button) in _materials)
         {

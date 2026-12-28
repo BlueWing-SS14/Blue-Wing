@@ -1,6 +1,5 @@
-using Content.Client.Message;
+using Content.Client.Stylesheets; // BW
 using Content.Shared.StationTeleporter;
-using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
@@ -13,10 +12,6 @@ namespace Content.Client.StationTeleporter;
 /// </summary>
 public sealed class TeleporterRowControl : PanelContainer
 {
-    private static readonly Color LinkedBackgroundColor = new(18, 61, 82); //TODO: UI palette usage
-    private static readonly Color UnlinkedBackgroundColor = new(30, 30, 34); //TODO: UI palette usage
-    private static readonly Color SelectedBackgroundColor = new(49, 117, 7); //TODO: UI palette usage
-
     public readonly NetEntity TeleporterUid;
     public readonly EntityCoordinates? Coordinates;
     public readonly TeleporterButton LocateButton;
@@ -29,54 +24,39 @@ public sealed class TeleporterRowControl : PanelContainer
 
         var linked = teleporter.LinkCoordinates is not null;
 
-        var bgColor = linked ? LinkedBackgroundColor : UnlinkedBackgroundColor;
-        if (selected)
-            bgColor = SelectedBackgroundColor;
-
-        HorizontalAlignment = HAlignment.Center;
-        VerticalAlignment = VAlignment.Center;
+        // BW start: name on top, both keys under it in one line
         HorizontalExpand = true;
-        Margin = new Thickness(10);
-        PanelOverride = new StyleBoxFlat
-        {
-            BackgroundColor = bgColor,
-            BorderColor = Color.Black,
-            BorderThickness = new(2),
-        };
+        AddStyleClass(TerminalClass.Block);
 
         var mainBox = new BoxContainer
         {
             Orientation = LayoutOrientation.Vertical,
             HorizontalExpand = true,
+            SeparationOverride = 6,
         };
         AddChild(mainBox);
 
-        // Teleporter name
-        var nameLabel = new RichTextLabel
+        var nameLabel = new Label
         {
-            HorizontalExpand = true,
-            HorizontalAlignment = HAlignment.Center,
-            Margin = new Thickness(0, 5),
+            Text = teleporter.Name,
+            ClipText = true,
         };
-        nameLabel.SetMarkup($"[bold]{teleporter.Name}[/bold]");
+
+        if (selected)
+            nameLabel.AddStyleClass(TerminalClass.Warning);
+        else if (linked)
+            nameLabel.AddStyleClass(TerminalClass.Title);
+
         mainBox.AddChild(nameLabel);
 
-        // Left subpart
-        var leftBox = new BoxContainer
-        {
-            SetWidth = 30,
-            Orientation = LayoutOrientation.Vertical,
-            HorizontalExpand = true,
-        };
-        mainBox.AddChild(leftBox);
-
-        // Right subpart
         var rightBox = new BoxContainer
         {
-            Orientation = LayoutOrientation.Vertical,
+            Orientation = LayoutOrientation.Horizontal,
             HorizontalExpand = true,
+            SeparationOverride = 4,
         };
         mainBox.AddChild(rightBox);
+        // BW end
 
         // Locating button
         LocateButton = new TeleporterButton
@@ -84,8 +64,7 @@ public sealed class TeleporterRowControl : PanelContainer
             Text = Loc.GetString("teleporter-console-user-interface-locate"),
             TeleporterUid = teleporter.TeleporterUid,
             Coordinates = coordinates,
-            HorizontalAlignment = HAlignment.Right,
-            SetWidth = 200f,
+            HorizontalExpand = true, // BW
         };
         rightBox.AddChild(LocateButton);
 
@@ -101,8 +80,7 @@ public sealed class TeleporterRowControl : PanelContainer
             Text = Loc.GetString(buttonLoc),
             TeleporterUid = teleporter.TeleporterUid,
             Coordinates = coordinates,
-            HorizontalAlignment = HAlignment.Right,
-            SetWidth = 200f,
+            HorizontalExpand = true, // BW
             Disabled = !teleporter.Powered,
         };
         rightBox.AddChild(LinkButton);

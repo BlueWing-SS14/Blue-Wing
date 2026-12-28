@@ -1,2 +1,2 @@
-ent-FloraAshtree = пепельное дерево
+ent-FloraAshtree = Пепельное дерево
     .desc = { ent-BaseTree.desc }

@@ -1,4 +1,4 @@
-ent-RunedMetal = рунический металл
+ent-RunedMetal = Рунический металл
     .desc = Необычный лист металла с пульсирующей руной.
     .suffix = Полный
 ent-RunedMetal1 = { ent-RunedMetal }

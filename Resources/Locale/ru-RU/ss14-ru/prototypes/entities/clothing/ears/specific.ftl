@@ -1,3 +1,3 @@
-ent-ClothingHeadsetChameleon = гарнитура пассажира
+ent-ClothingHeadsetChameleon = Гарнитура пассажира
     .desc = Обновлённая модульная рация, надеваемая на голову. Принимает ключи шифрования.
     .suffix = Хамелеон

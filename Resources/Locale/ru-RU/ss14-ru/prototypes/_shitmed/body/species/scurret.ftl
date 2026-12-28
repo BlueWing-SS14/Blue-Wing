@@ -1,4 +1,4 @@
-ent-AppearanceScurret = внешность скуррета
+ent-AppearanceScurret = Внешность скуррета
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-OrganScurret = { ent-OrganBaseFleshy }
     .desc = { ent-OrganBaseFleshy.desc }

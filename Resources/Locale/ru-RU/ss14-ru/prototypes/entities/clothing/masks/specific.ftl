@@ -1,8 +1,8 @@
-ent-ClothingMaskGasChameleon = противогаз
+ent-ClothingMaskGasChameleon = Противогаз
     .desc = Закрывающая лицо маска, которую можно подключить к дыхательному баллону.
     .suffix = Хамелеон
 ent-ClothingMaskGasVoiceChameleon = { ent-ClothingMaskGasChameleon }
     .desc = { ent-ClothingMaskGasChameleon.desc }
     .suffix = Голосовая маска, Хамелеон
-ent-ClothingMaskGoldenCursed = золотая маска
+ent-ClothingMaskGoldenCursed = Золотая маска
     .desc = Раньше использовались в странных пантомимах, но после того, как один из актёров сошёл с ума на сцене, эти маски перестали использовать. Вы можете поклясться, что её лицо искажается, когда вы не смотрите.

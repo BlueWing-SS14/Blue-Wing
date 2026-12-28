@@ -1,5 +1,5 @@
-ent-RandomInkSpawner = случайные магические чернила
+ent-RandomInkSpawner = Случайные магические чернила
     .desc = { ent-MarkerBase.desc }
-ent-RandomInkSpawnerCurse = случайные магические чернила
+ent-RandomInkSpawnerCurse = Случайные магические чернила
     .desc = { ent-MarkerBase.desc }
     .suffix = Упс, одни проклятия!

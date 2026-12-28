@@ -96,7 +96,7 @@ public sealed partial class DockingScreen : BoxContainer
                 Text = dockText.ToString(),
                 ToggleMode = true,
                 Group = buttonGroup,
-                Margin = new Thickness(0f, 3f),
+                Margin = new Thickness(0f, 2f), // BW: was 3
             };
 
             button.OnMouseEntered += args =>
@@ -108,8 +108,6 @@ public sealed partial class DockingScreen : BoxContainer
             {
                 DockingControl.HighlightedDock = null;
             };
-
-            button.Label.Margin = new Thickness(3f);
 
             if (currentDock == dock.Entity)
             {

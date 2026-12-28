@@ -513,6 +513,7 @@ public abstract partial class SharedAutodocSystem : EntitySystem
         }
 
         Dirty(ent.Owner, ent.Comp1);
+        Dirty(ent.Owner, ent.Comp2); // BW
         return false;
     }
 

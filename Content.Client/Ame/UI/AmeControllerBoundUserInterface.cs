@@ -1,3 +1,5 @@
+using Content.Client._BW.Device; // BW
+using Content.Shared.Containers.ItemSlots; // BW
 using Content.Shared.Ame.Components;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
@@ -33,7 +35,11 @@ namespace Content.Client.Ame.UI
             base.UpdateState(state);
 
             var castState = (AmeControllerBoundUserInterfaceState) state;
-            _window?.UpdateState(castState); //Update window state
+            // BW start: the size of the jar and the number of the machine
+            var capacity = EntMan.System<ItemSlotsSystem>().TryGetSlot(Owner, SharedAmeControllerComponent.FuelSlotId, out var slot)
+                && EntMan.TryGetComponent(slot.Item, out AmeFuelContainerComponent? jar) ? jar.FuelCapacity : 0;
+            _window?.UpdateState(castState, capacity, MakerPlate.Serial(EntMan, Owner));
+            // BW end
         }
 
         public void ButtonPressed(UiButton button)

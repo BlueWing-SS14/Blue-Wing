@@ -1,4 +1,4 @@
-ent-FloorTileItemWhiteMarbleMono = белая мраморная плита
+ent-FloorTileItemWhiteMarbleMono = Белая мраморная плита
     .desc = { ent-FloorTileItemWhiteMarble.desc }
-ent-FloorTileItemDarkMarbleMono = чёрная мраморная плита
+ent-FloorTileItemDarkMarbleMono = Чёрная мраморная плита
     .desc = { ent-FloorTileItemWhiteMarble.desc }

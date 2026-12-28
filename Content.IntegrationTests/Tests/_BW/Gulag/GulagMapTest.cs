@@ -1,3 +1,4 @@
+using Content.IntegrationTests.Fixtures;
 using Content.Server._BW.Gulag.Components;
 using Content.Shared.Materials;
 using Content.Shared.Mining;
@@ -17,7 +18,7 @@ namespace Content.IntegrationTests.Tests._BW.Gulag;
 
 [TestFixture]
 [Category("MapTests")]
-public sealed class GulagMapTest
+public sealed class GulagMapTest : GameTest
 {
     private static readonly ResPath GulagMap = new("/Maps/_BW/Gulag/gulag.yml");
     private static readonly ProtoId<TagPrototype> OreTag = "Ore";
@@ -26,8 +27,7 @@ public sealed class GulagMapTest
     [Test]
     public async Task GulagMapLoads()
     {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
+        var server = Pair.Server;
         var entManager = server.ResolveDependency<IEntityManager>();
         var protoManager = server.ResolveDependency<IPrototypeManager>();
         var mapLoader = entManager.System<MapLoaderSystem>();
@@ -111,8 +111,6 @@ public sealed class GulagMapTest
                     mapSystem.DeleteMap(mapId);
             }
         });
-
-        await pair.CleanReturnAsync();
     }
 
     private static bool HasEntityOnMap<T>(IEntityManager entManager, MapId mapId) where T : IComponent

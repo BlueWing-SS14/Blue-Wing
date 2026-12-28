@@ -127,7 +127,7 @@ public sealed partial class ChameleonControllerMenu : FancyWindow
         {
             Texture = _sprite.Frame0(jobIconProto.Icon),
             TextureScale = new Vector2(2.5f, 2.5f),
-            Stretch = TextureRect.StretchMode.KeepCentered,
+            VerticalAlignment = VAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
             Margin = new Thickness(0, 0, 5, 0),
         };
 

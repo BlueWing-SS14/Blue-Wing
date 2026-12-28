@@ -1,8 +1,8 @@
-ent-BulletRifle = пуля (.20 винтовочная)
+ent-BulletRifle = Пуля (.20 винтовочная)
     .desc = { ent-BaseBullet.desc }
-ent-BulletRiflePractice = пуля (.20 винтовочная учебная)
+ent-BulletRiflePractice = Пуля (.20 винтовочная учебная)
     .desc = { ent-BaseBulletPractice.desc }
-ent-BulletRifleIncendiary = пуля (.20 винтовочная зажигательная)
+ent-BulletRifleIncendiary = Пуля (.20 винтовочная зажигательная)
     .desc = { ent-BaseBulletIncendiary.desc }
-ent-BulletRifleUranium = пуля (.20 винтовочная урановая)
+ent-BulletRifleUranium = Пуля (.20 винтовочная урановая)
     .desc = { ent-BaseBulletUranium.desc }

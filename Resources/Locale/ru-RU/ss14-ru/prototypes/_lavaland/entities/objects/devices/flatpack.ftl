@@ -1,2 +1,2 @@
-ent-GatewayFlatpackLavaland = упаковка лаваландских врат
+ent-GatewayFlatpackLavaland = Упаковка лаваландских врат
     .desc = Упаковка для блюспейс-доставки врат для путешествия на Лаваленд.

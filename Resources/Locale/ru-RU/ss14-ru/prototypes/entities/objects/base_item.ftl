@@ -1,8 +1,8 @@
-ent-BaseItem = предмет
+ent-BaseItem = Предмет
     .desc = { "" }
 ent-BaseItemDestructible = { "" }
     .desc = { "" }
-ent-BaseStorageItem = предмет хранения
+ent-BaseStorageItem = Предмет хранения
     .desc = { ent-BaseItem.desc }
 ent-BaseBagOpenClose = { "" }
     .desc = { "" }

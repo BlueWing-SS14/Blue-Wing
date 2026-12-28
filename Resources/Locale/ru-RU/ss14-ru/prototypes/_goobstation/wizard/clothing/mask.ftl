@@ -1,8 +1,8 @@
-ent-ClothingMaskPig = свиная маска
+ent-ClothingMaskPig = Свиная маска
     .desc = Резиновая свиная маска со встроенным модулятором голоса.
-ent-ClothingMaskFrog = лягушачья маска
+ent-ClothingMaskFrog = Лягушачья маска
     .desc = Древняя маска, вырезанная в форме лягушки. Рассудок как гравитация: ему нужен лишь толчок.
-ent-ClothingMaskCow = коровья маска
+ent-ClothingMaskCow = Коровья маска
     .desc = Маска из мягкого винила и латекса, изображающая голову коровы.
-ent-ClothingMaskHorse = лошадиная маска
+ent-ClothingMaskHorse = Лошадиная маска
     .desc = Маска из мягкого винила и латекса, изображающая голову лошади.

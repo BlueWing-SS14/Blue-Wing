@@ -1,3 +1,4 @@
+using Content.Client._BW.Terminal; // BW
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Shuttles.BUIStates;
@@ -7,7 +8,7 @@ using Robust.Client.UserInterface.XAML;
 namespace Content.Client.Shuttles.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class RadarConsoleWindow : FancyWindow,
+public sealed partial class RadarConsoleWindow : TerminalWindow, // BW: was FancyWindow
     IComputerWindow<NavInterfaceState>
 {
     public RadarConsoleWindow()

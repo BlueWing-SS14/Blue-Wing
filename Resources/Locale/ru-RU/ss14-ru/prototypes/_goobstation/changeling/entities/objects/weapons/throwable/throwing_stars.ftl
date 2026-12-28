@@ -1,2 +1,2 @@
-ent-ThrowingStarChangeling = костяной осколок
+ent-ThrowingStarChangeling = Костяной осколок
     .desc = { ent-ThrowingStar.desc }

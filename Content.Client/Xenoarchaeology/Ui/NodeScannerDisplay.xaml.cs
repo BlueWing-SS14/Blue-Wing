@@ -1,3 +1,4 @@
+using Content.Client._BW.Screen; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Shared.NameIdentifier;
 using Content.Shared.Xenoarchaeology.Artifact;
@@ -104,6 +105,10 @@ public sealed partial class NodeScannerDisplay : FancyWindow
         NodeScannerState.Text = isConnected
             ? Loc.GetString("node-scanner-artifact-connected")
             : Loc.GetString("node-scanner-artifact-non-connected");
+        // BW start
+        NodeScannerState.Active = true;
+        NodeScannerState.Danger = !isConnected;
+        // BW end
 
         ActiveNodesList.Children.Clear();
 
@@ -118,13 +123,7 @@ public sealed partial class NodeScannerDisplay : FancyWindow
 
             foreach (var nodeId in triggeredNodeNames)
             {
-                var nodeLabel = new Button
-                {
-                    Text = nodeId,
-                    Margin = new Thickness(15, 5, 0, 0),
-                    MaxHeight = 40,
-                    Disabled = true
-                };
+                var nodeLabel = new ScreenKey { Text = nodeId, Active = true, MouseFilter = MouseFilterMode.Ignore, MinWidth = 60 }; // BW
                 ActiveNodesList.Children.Add(nodeLabel);
             }
         }

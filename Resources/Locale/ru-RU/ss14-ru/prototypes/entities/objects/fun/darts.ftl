@@ -1,4 +1,4 @@
-ent-Dart = дротик
+ent-Dart = Дротик
     .desc = Лёгкий метательный дротик для игры в дартс. Не попадите в глаз!
 ent-SolutionDart = { ent-Solution }
     .desc = { ent-Solution.desc }
@@ -11,8 +11,8 @@ ent-DartYellow = { ent-Dart }
 ent-HypoDart = { ent-Dart }
     .desc = { ent-Dart.desc }
     .suffix = Гиподротик
-ent-TargetDarts = доска для дартса
+ent-TargetDarts = Доска для дартса
     .desc = Мишень для игры в дартс.
-ent-HypoDartBox = футляр гиподротика
+ent-HypoDartBox = Футляр гиподротика
     .desc = Небольшая коробочка, содержащая гиподротик. После вскрытия упаковка дезинтегрируется, не оставив улик.
     .suffix = Гиподротик

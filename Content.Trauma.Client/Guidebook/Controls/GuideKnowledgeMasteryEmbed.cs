@@ -31,8 +31,8 @@ public sealed partial class GuideKnowledgeMasteryEmbed : BoxContainer, IDocument
             VerticalExpand = true
         };
 
-        table.AddChild(new Label { Text = "Level", FontColorOverride = Color.Gray });
-        table.AddChild(new Label { Text = "Mastery", FontColorOverride = Color.Gray });
+        table.AddChild(new Label { Text = Loc.GetString("bw-window-mastery-level"), FontColorOverride = Color.Gray }); // BW
+        table.AddChild(new Label { Text = Loc.GetString("bw-window-mastery-name"), FontColorOverride = Color.Gray }); // BW
 
         for (int i = 0; i < 6; i++)
         {

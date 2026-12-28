@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Client._BW.Terminal; // BW
 using Content.Client.UserInterface.Controls;
 using Content.Trauma.Shared.Genetics.Console;
 using Content.Trauma.Shared.Genetics.Mutations;
@@ -8,7 +9,7 @@ using Robust.Shared.Timing;
 namespace Content.Trauma.Client.Genetics.UI;
 
 [GenerateTypedNameReferences]
-public sealed partial class GeneticsScannerWindow : FancyWindow
+public sealed partial class GeneticsScannerWindow : TerminalWindow // BW: was FancyWindow
 {
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IGameTiming _timing = default!;

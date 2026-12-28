@@ -1,2 +1,2 @@
-ent-HysteriaStatusEffect = истерия
+ent-HysteriaStatusEffect = Истерия
     .desc = { ent-MobStatusEffectDebuff.desc }

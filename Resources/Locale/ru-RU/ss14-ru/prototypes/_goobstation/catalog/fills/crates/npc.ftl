@@ -1,4 +1,4 @@
-ent-CrateNPCGondola = ящик с гондолой
+ent-CrateNPCGondola = Ящик с гондолой
     .desc = Ящик с гондолой.
-ent-CrateNPCLootbug = ящик с лутбагами
+ent-CrateNPCLootbug = Ящик с лутбагами
     .desc = Ящик с тремя лутбагами.

@@ -1,2 +1,2 @@
-ent-LockerRoboticist = шкафчик робототехника
+ent-LockerRoboticist = Шкафчик робототехника
     .desc = { ent-LockerScientist.desc }

@@ -1,4 +1,4 @@
-ent-BulletFoam = поролоновый дротик
+ent-BulletFoam = Поролоновый дротик
     .desc = Надеюсь, вы носите защиту для глаз.
-ent-BulletCap = фальшивая пуля
+ent-BulletCap = Фальшивая пуля
     .desc = { ent-BaseBullet.desc }

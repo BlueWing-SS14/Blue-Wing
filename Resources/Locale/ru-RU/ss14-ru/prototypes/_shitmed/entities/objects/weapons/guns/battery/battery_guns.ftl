@@ -1,4 +1,4 @@
-ent-WeaponAlien = инопланетный пистолет
+ent-WeaponAlien = Инопланетный пистолет
     .desc = Это военное преступление? Скорее всего.
-ent-WeaponDecloner = деклонер
+ent-WeaponDecloner = Деклонер
     .desc = Это военное преступление? Безусловно.

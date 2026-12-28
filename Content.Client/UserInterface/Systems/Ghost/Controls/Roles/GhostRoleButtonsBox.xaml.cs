@@ -41,7 +41,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                     button.RequestButton.AddChild(new TextureRect
                     {
                         TextureScale = new Vector2(0.4f, 0.4f),
-                        Stretch = TextureRect.StretchMode.KeepCentered,
+                        VerticalAlignment = VAlignment.Center, // BW: KeepCentered is off at any UI scale but 100%
                         Texture = _spriteSystem.Frame0(new SpriteSpecifier.Texture(new ("/Textures/Interface/Nano/lock.svg.192dpi.png"))),
                         HorizontalExpand = true,
                         HorizontalAlignment = HAlignment.Right,

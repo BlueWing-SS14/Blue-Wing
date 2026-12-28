@@ -1,6 +1,6 @@
-ent-ClothingBackpackRev = рюкзак МОЛЛЕ
+ent-ClothingBackpackRev = Рюкзак МОЛЛЕ
     .desc = Рюкзак, созданный для боевого применения; повидал много войн во многих местах.
-ent-ClothingBackpackFlamethrower = топливный бак огнемёта за спину
+ent-ClothingBackpackFlamethrower = Топливный бак огнемёта за спину
     .desc = Принимает особые топливные баки для заправки огнемёта.
-ent-ClothingBackpackHolyFirefighterTank = святой огненный ранец
+ent-ClothingBackpackHolyFirefighterTank = Святой огненный ранец
     .desc = Ранцевый бак, освящённый лучшими священниками, чью лояльность смогла купить Нанотрейзен. Этот изначально полон CLF3 и горит божественной праведностью.

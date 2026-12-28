@@ -52,16 +52,17 @@ public sealed partial class PlumbingFilterWindow : FancyWindow
     private void UpdateSelectButton()
     {
         SelectButton.Disabled = _selected == _current;
-        if (SelectButton.Disabled)
-        {
-            SelectButton.Text = Loc.GetString("plumbing-filter-window-default");
-            return;
-        }
-
-        SelectButton.Text = _selected is {} id
-            ? Loc.GetString("plumbing-filter-window-change", ("reagent", _proto.Index(id).LocalizedName))
-            : Loc.GetString("plumbing-filter-window-remove");
+        // BW start: names are on the screen, they did not fit on the button
+        CurrentLabel.Text = Describe(_current);
+        SelectedLabel.Text = Describe(_selected);
+        SelectButton.Text = Loc.GetString(_selected == null && _current != null ? "bw-device-plumbing-remove" : "bw-device-set");
     }
+
+    private string Describe(ProtoId<ReagentPrototype>? reagent)
+    {
+        return reagent is {} id ? _proto.Index(id).LocalizedName : Loc.GetString("bw-device-plumbing-any");
+    }
+    // BW end
 
     private void UpdateReagentPrototypes(string? filter = null)
     {

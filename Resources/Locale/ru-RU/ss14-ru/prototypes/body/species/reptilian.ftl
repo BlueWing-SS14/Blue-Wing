@@ -1,4 +1,4 @@
-ent-AppearanceReptilian = внешность унатха
+ent-AppearanceReptilian = Внешность унатха
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobReptilian = Урист МакХэндс Унатх
     .desc = { ent-AppearanceReptilian.desc }

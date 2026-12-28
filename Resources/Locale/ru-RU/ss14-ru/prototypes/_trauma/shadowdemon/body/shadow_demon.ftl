@@ -6,6 +6,6 @@ ent-OrganShadowDemon = { ent-OrganBase }
 ent-OrganShadowDemonInternal = { ent-OrganShadowDemon }
     .desc = { ent-OrganShadowDemon.desc }
     .suffix = { ent-OrganShadowDemon.suffix }
-ent-OrganShadowDemonHeart = сердце тьмы
+ent-OrganShadowDemonHeart = Сердце тьмы
     .desc = Оно всё ещё яростно бьётся, излучая ауру страха.
     .suffix = { ent-OrganAnimalHeart.suffix }

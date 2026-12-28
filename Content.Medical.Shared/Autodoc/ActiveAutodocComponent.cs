@@ -10,20 +10,20 @@ namespace Content.Medical.Shared.Autodoc;
 /// Only usable serverside, only thing that can be predicted is a surgery being active.
 /// </summary>
 [RegisterComponent, NetworkedComponent, Access(typeof(SharedAutodocSystem))]
-[AutoGenerateComponentPause]
+[AutoGenerateComponentPause, AutoGenerateComponentState] // BW: the screen shows the running step
 public sealed partial class ActiveAutodocComponent : Component
 {
     /// <summary>
     /// The program index that is being used.
     /// <c>AutodocComponent.Programs</c> is frozen while an autodoc is active.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // BW
     public int CurrentProgram;
 
     /// <summary>
     /// Index of the current program's step it is trying to do.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // BW
     public int ProgramStep;
 
     /// <summary>

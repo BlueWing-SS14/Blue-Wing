@@ -1,6 +1,6 @@
-ent-BaseImplanter = имплантер
+ent-BaseImplanter = Имплантер
     .desc = { ent-BaseItem.desc }
-ent-Implanter = экстрактор имплантов
+ent-Implanter = Экстрактор имплантов
     .desc =
         Шприц двойного назначения, предназначенный для удаления определённых подкожных имплантатов. После извлечения имплант хранится внутри и может быть повторно введён.
         ПРЕДУПРЕЖДЕНИЕ: Ошибка оператора, такая как выбор отсутствующего типа импланта, приведёт к серьёзной генетической травме оператора.
@@ -9,7 +9,7 @@ ent-ImplanterAdmeme = { ent-Implanter }
     .suffix = Адмемы
 ent-BaseImplantOnlyImplanter = { ent-Implanter }
     .desc = Одноразовый шприц, специально предназначенный для введения подкожных имплантов.
-ent-BaseImplantOnlyImplanterSyndi = имплантер Синдиката
+ent-BaseImplantOnlyImplanterSyndi = Имплантер Синдиката
     .desc = Компактный одноразовый шприц, специально предназначенный для введения подкожных имплантов. Не забудьте почистить его мылом после использования, чтобы удалить остатки ДНК.
 ent-SadTromboneImplanter = { ent-BaseImplantOnlyImplanter }
     .desc = { ent-BaseImplantOnlyImplanter.desc }
@@ -47,7 +47,7 @@ ent-DnaScramblerImplanter = { ent-BaseImplantOnlyImplanterSyndi }
 ent-ChameleonControllerImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
     .suffix = Контроллер хамелеона
-ent-VoiceMaskImplanter = имплантер "Голосовая маска"
+ent-VoiceMaskImplanter = Имплантер "Голосовая маска"
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 ent-MicroBombImplanter = { ent-BaseImplantOnlyImplanterSyndi }
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }

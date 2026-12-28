@@ -1,6 +1,6 @@
-ent-VehicleClowncarBase = клоунская машина
+ent-VehicleClowncarBase = Клоунская машина
     .desc = { ent-BaseGroundVehicle.desc }
 ent-VehicleClowncarAntag = { ent-VehicleClowncarBase }
     .desc = Как там вообще кто-то помещается — выше моего понимания.
-ent-VehicleClowncarTrainee = клоунская машина стажёра
+ent-VehicleClowncarTrainee = Клоунская машина стажёра
     .desc = Возите пассажиров, преимущественно добровольцев! И постарайтесь ни во что не врезаться!

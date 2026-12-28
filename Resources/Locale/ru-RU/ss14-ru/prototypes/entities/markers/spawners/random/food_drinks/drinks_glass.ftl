@@ -1,3 +1,3 @@
-ent-RandomDrinkGlass = спавнер случайный напиток
+ent-RandomDrinkGlass = Спавнер случайный напиток
     .desc = { ent-MarkerBase.desc }
     .suffix = Стакан

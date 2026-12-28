@@ -1,6 +1,6 @@
-ent-Nevcotta = бревно невкотты
+ent-Nevcotta = Бревно невкотты
     .desc = При посадке вне родной среды обитания вырастает в совершенно другое растение.
-ent-NevcottaBark = кора невкотты
+ent-NevcottaBark = Кора невкотты
     .desc = Кора дерева невкотты.
-ent-FoodBluespaceTomato = блюспейс-помидор
+ent-FoodBluespaceTomato = Блюспейс-помидор
     .desc = Осторожно с ним.

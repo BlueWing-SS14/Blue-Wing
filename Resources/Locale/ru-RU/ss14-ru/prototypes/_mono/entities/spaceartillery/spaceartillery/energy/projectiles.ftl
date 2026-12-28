@@ -1,4 +1,4 @@
-ent-ShipMediumPlasmaProjectile = плазменный снаряд
+ent-ShipMediumPlasmaProjectile = Плазменный снаряд
     .desc = { ent-BaseBulletTrigger.desc }
 ent-ShipRubiconProjectile = ЭМИ-снаряд
     .desc = { ent-BaseBulletTrigger.desc }

@@ -1,5 +1,5 @@
-ent-MailCapsulePrimed = почтовая капсула
+ent-MailCapsulePrimed = Почтовая капсула
     .desc = { ent-BaseItem.desc }
     .suffix = Взведена
-ent-BoxMailCapsulePrimed = коробка почтовых капсул
+ent-BoxMailCapsulePrimed = Коробка почтовых капсул
     .desc = Коробка взведённых почтовых капсул.

@@ -53,7 +53,7 @@ public sealed partial class ListViewSelectorBUI(EntityUid owner, Enum uiKey) : B
             VerticalExpand = true,
             MinWidth = 350,
             MinHeight = 400,
-            Title = "List selector"
+            Title = Loc.GetString("bw-window-list") // BW
         };
 
         var scrollContainer = new ScrollContainer

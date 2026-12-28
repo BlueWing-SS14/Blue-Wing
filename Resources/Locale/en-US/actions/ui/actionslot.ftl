@@ -6,4 +6,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ui-actionslot-charges = Uses left: {$charges}
-ui-actionslot-duration = [color=#a10505] {$duration} sec cooldown ({$timeLeft} sec remaining)[/color]
+# BW: lighter red, reads on the dark tooltip
+ui-actionslot-duration = [color=#D0604F] {$duration} sec cooldown ({$timeLeft} sec remaining)[/color]

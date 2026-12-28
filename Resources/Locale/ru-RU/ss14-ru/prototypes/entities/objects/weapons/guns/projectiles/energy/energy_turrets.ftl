@@ -1,8 +1,8 @@
-ent-BulletEnergyTurretBase = энергетический заряд
+ent-BulletEnergyTurretBase = Энергетический заряд
     .desc = { ent-BaseBullet.desc }
-ent-BulletEnergyTurretLaser = лазерный заряд
+ent-BulletEnergyTurretLaser = Лазерный заряд
     .desc = { ent-BulletEnergyTurretBase.desc }
-ent-BulletEnergyTurretDisabler = заряд станнера
+ent-BulletEnergyTurretDisabler = Заряд станнера
     .desc = { ent-BulletEnergyTurretBase.desc }
-ent-TeslaGunBullet = молния Тесла-пушки
+ent-TeslaGunBullet = Молния Тесла-пушки
     .desc = { ent-BaseBullet.desc }

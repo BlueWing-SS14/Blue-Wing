@@ -21,6 +21,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                           Name="View"
                                           SetSize="64 64"/>
         <Label Name="DescriptionLabel"
+               StyleClasses="DeviceInk"
                ClipText="True"
                HorizontalExpand="True"/>
         <Button Name="DeleteButton"

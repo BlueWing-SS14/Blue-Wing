@@ -55,7 +55,7 @@ public sealed class AbductorConsoleBui : BoundUserInterface
     {
         if (_window != null) return;
         _window = this.CreateWindow<AbductorConsoleWindow>();
-        _window.Title = "console";
+        _window.Title = Loc.GetString("bw-window-abductor-console"); // BW
 
         _window.TeleportTabButton.OnPressed += _ => View(ViewType.Teleport);
 

@@ -1,4 +1,4 @@
-ent-BulletCoconut = кокос, но типа пуля
+ent-BulletCoconut = Кокос, но типа пуля
     .desc = { ent-BaseBullet.desc }
-ent-BulletBubble = пузырь
+ent-BulletBubble = Пузырь
     .desc = { ent-BaseBullet.desc }

@@ -1,6 +1,6 @@
-ent-BaseBarrel = чёрная бочка
+ent-BaseBarrel = Чёрная бочка
     .desc = Сделай бочку!
 ent-BarrelPlanks = { ent-BaseBarrel }
     .desc = { ent-BaseBarrel.desc }
-ent-BarrelFire = горящая бочка
+ent-BarrelFire = Горящая бочка
     .desc = Идеально тёплая для идеально безработных!

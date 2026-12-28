@@ -35,7 +35,8 @@ namespace Content.Client.UserInterface.Controls
         public string? Title
         {
             get => WindowTitle.Text;
-            set => WindowTitle.Text = value;
+            // BW: most titles are names of things, which start with a small letter
+            set => WindowTitle.Text = string.IsNullOrEmpty(value) ? value : value.Substring(0, 1).ToUpper() + value.Substring(1);
         }
 
         private string? _stylesheet;
