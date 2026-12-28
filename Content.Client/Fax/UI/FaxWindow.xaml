@@ -34,15 +34,15 @@
                             <screen:ScreenKey Name="RefreshButton" Text="{Loc 'fax-machine-ui-refresh-button'}" />
                         </BoxContainer>
                         <Control VerticalExpand="True">
-                            <!-- An empty book and the way to fill it -->
+                            <ScrollContainer HScrollEnabled="False">
+                                <BoxContainer Name="PeerKeys" Orientation="Vertical" HorizontalExpand="True" />
+                            </ScrollContainer>
+                            <!-- An empty book and the way to fill it, above the list or the list takes its clicks -->
                             <BoxContainer Name="EmptyBook" Orientation="Vertical" SeparationOverride="8" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Label Text="{Loc 'fax-machine-ui-no-peers'}" StyleClasses="DeviceReadoutGreen" Align="Center" />
                                 <Label Text="{Loc 'bw-device-fax-ask'}" StyleClasses="DeviceMarking" Align="Center" />
                                 <screen:ScreenKey Name="AskButton" Text="{Loc 'fax-machine-ui-refresh-button'}" MinWidth="140" HorizontalAlignment="Center" />
                             </BoxContainer>
-                            <ScrollContainer HScrollEnabled="False">
-                                <BoxContainer Name="PeerKeys" Orientation="Vertical" HorizontalExpand="True" />
-                            </ScrollContainer>
                         </Control>
                     </BoxContainer>
 
