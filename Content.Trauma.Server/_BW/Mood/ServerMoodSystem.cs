@@ -299,8 +299,17 @@ public sealed partial class ServerMoodSystem : MoodSystem
         var instruments = EntityQueryEnumerator<ActiveInstrumentComponent, InstrumentComponent>();
         while (instruments.MoveNext(out var uid, out _, out var instrument))
         {
-            if (instrument.Playing)
-                _music.Add(_transform.GetMapCoordinates(uid));
+            if (!instrument.Playing)
+                continue;
+
+            // Joining a band sets Playing even when the master is silent.
+            if (instrument.Master is { } master &&
+                (!HasComp<ActiveInstrumentComponent>(master) ||
+                 !TryComp<InstrumentComponent>(master, out var leader) ||
+                 !leader.Playing))
+                continue;
+
+            _music.Add(_transform.GetMapCoordinates(uid));
         }
 
         var jukeboxes = EntityQueryEnumerator<JukeboxComponent>();
@@ -535,6 +544,9 @@ public sealed partial class ServerMoodSystem : MoodSystem
 
     private void OnInteractionSuccess(Entity<InteractionPopupComponent> ent, ref InteractionSuccessEvent args)
     {
+        if (!HasComp<MobStateComponent>(ent.Owner))
+            return;
+
         AddEffect(ent.Owner, Hugged);
         AddEffect(args.User, _humanoidQuery.HasComp(ent) ? Hugged : PetAnimal);
     }
