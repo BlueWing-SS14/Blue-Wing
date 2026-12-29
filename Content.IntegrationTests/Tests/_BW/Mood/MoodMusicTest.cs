@@ -13,6 +13,7 @@ using Robust.Server.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.IntegrationTests.Tests._BW.Mood;
 
@@ -51,6 +52,15 @@ public sealed class MoodMusicTest : GameTest
         Assert.That(HearsMusic(near), Is.False, "Silence counted as music");
 
         await Server.WaitPost(() => Play(player));
+        if (source == "HarmonicaInstrument")
+        {
+            await RunSeconds(2);
+            Assert.That(HearsMusic(near), Is.False, "Opening a silent instrument gave a bonus");
+            await Server.WaitPost(() =>
+            {
+                SComp<InstrumentComponent>(player).LastNoteAt = Server.ResolveDependency<IGameTiming>().CurTime;
+            });
+        }
         await RunSeconds(2);
         Assert.Multiple(() =>
         {
