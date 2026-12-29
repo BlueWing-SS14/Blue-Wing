@@ -450,3 +450,12 @@ Entries:
   id: 12
   time: '2026-12-28T22:28:25.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/34
+- author: ca4tuk
+  changes:
+  - type: Add
+    message: >-
+      Настроение: гуманоиды теперь имеют состояние морального удовлетворения.
+      Иконка над здоровьем.
+  id: 13
+  time: '2026-12-29T08:21:25.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/35
