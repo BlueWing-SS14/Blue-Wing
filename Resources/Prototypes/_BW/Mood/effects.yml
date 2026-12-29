@@ -1,0 +1,176 @@
+- type: moodEffect
+  id: MoodStarving
+  description: mood-effect-starving
+  change: -2
+
+- type: moodEffect
+  id: MoodParched
+  description: mood-effect-parched
+  change: -2
+
+- type: moodEffect
+  id: MoodHealthLight
+  description: mood-effect-health-light
+  change: -5
+
+- type: moodEffect
+  id: MoodHealthModerate
+  description: mood-effect-health-moderate
+  change: -12
+
+- type: moodEffect
+  id: MoodHealthHeavy
+  description: mood-effect-health-heavy
+  change: -22
+
+- type: moodEffect
+  id: MoodHandcuffed
+  description: mood-effect-handcuffed
+  change: -6
+
+- type: moodEffect
+  id: MoodOnFire
+  description: mood-effect-on-fire
+  change: -15
+
+- type: moodEffect
+  id: MoodCreamPied
+  description: mood-effect-cream-pied
+  change: -4
+
+- type: moodEffect
+  id: MoodAttacked
+  description: mood-effect-attacked
+  change: -8
+  duration: 240
+
+- type: moodEffect
+  id: MoodDefeated
+  description: mood-effect-defeated
+  change: -14
+  duration: 600
+
+- type: moodEffect
+  id: MoodVictorious
+  description: mood-effect-victorious
+  change: 12
+  duration: 420
+
+- type: moodEffect
+  id: MoodWitnessedDeath
+  description: mood-effect-witnessed-death
+  change: -10
+  duration: 480
+
+- type: moodEffect
+  id: MoodSuffocating
+  description: mood-effect-suffocating
+  change: -10
+  duration: 15
+
+- type: moodEffect
+  id: MoodSlipped
+  description: mood-effect-slipped
+  change: -3
+  duration: 180
+
+- type: moodEffect
+  id: MoodVomited
+  description: mood-effect-vomited
+  change: -5
+  duration: 300
+
+- type: moodEffect
+  id: MoodHugged
+  description: mood-effect-hugged
+  change: 5
+  duration: 240
+
+- type: moodEffect
+  id: MoodPetAnimal
+  description: mood-effect-pet-animal
+  change: 5
+  duration: 240
+
+- type: moodEffect
+  id: MoodEthanol
+  description: mood-effect-ethanol
+  change: 6
+  duration: 180
+
+- type: moodEffect
+  id: MoodNarcotic
+  description: mood-effect-narcotic
+  change: 10
+  duration: 180
+
+- type: moodEffect
+  id: MoodPsicodine
+  description: mood-effect-psicodine
+  change: 15
+  duration: 180
+
+- type: moodEffect
+  id: MoodHappiness
+  description: mood-effect-happiness
+  change: 30
+  duration: 180
+
+- type: moodEffect
+  id: MoodTastyMeal
+  description: mood-effect-tasty-meal
+  change: 7
+  duration: 600
+
+- type: moodEffect
+  id: MoodTastySnack
+  description: mood-effect-tasty-snack
+  change: 3
+  duration: 300
+
+- type: moodEffect
+  id: MoodTastyDrink
+  description: mood-effect-tasty-drink
+  change: 4
+  duration: 300
+
+- type: moodEffect
+  id: MoodAwfulFood
+  description: mood-effect-awful-food
+  change: -4
+  duration: 300
+
+- type: moodEffect
+  id: MoodMusic
+  description: mood-effect-music
+  change: 6
+  duration: 60
+
+- type: moodEffect
+  id: MoodRested
+  description: mood-effect-rested
+  change: 6
+  duration: 900
+
+- type: moodEffect
+  id: MoodSmoking
+  description: mood-effect-smoking
+  change: 4
+
+- type: moodEffect
+  id: MoodPlushie
+  description: mood-effect-plushie
+  change: 3
+  duration: 180
+
+- type: moodEffect
+  id: MoodSavedLife
+  description: mood-effect-saved-life
+  change: 12
+  duration: 600
+
+- type: moodEffect
+  id: MoodRevived
+  description: mood-effect-revived
+  change: 10
+  duration: 600

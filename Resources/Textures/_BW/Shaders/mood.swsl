@@ -1,0 +1,12 @@
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float saturation;
+uniform highp float vignette;
+uniform highp vec3 tint;
+
+void fragment() {
+    highp vec4 color = zTextureSpec(SCREEN_TEXTURE, UV);
+    highp vec3 gray = vec3(zGrayscale(color.rgb));
+    highp vec3 result = max(mix(gray, color.rgb, saturation), vec3(0.0)) * tint;
+    highp float edge = smoothstep(0.3, 0.75, distance(UV, vec2(0.5)));
+    COLOR = vec4(result * (1.0 - edge * vignette), color.a);
+}

@@ -1,0 +1,35 @@
+- type: localizedDataset
+  id: MoodThoughtsBadPerson
+  values:
+    prefix: mood-thought-bad-person-
+    count: 10
+
+- type: localizedDataset
+  id: MoodThoughtsBadCorpse
+  values:
+    prefix: mood-thought-bad-corpse-
+    count: 4
+
+- type: localizedDataset
+  id: MoodThoughtsBadPlace
+  values:
+    prefix: mood-thought-bad-place-
+    count: 8
+
+- type: localizedDataset
+  id: MoodThoughtsGoodPerson
+  values:
+    prefix: mood-thought-good-person-
+    count: 8
+
+- type: localizedDataset
+  id: MoodThoughtsGoodCorpse
+  values:
+    prefix: mood-thought-good-corpse-
+    count: 3
+
+- type: localizedDataset
+  id: MoodThoughtsGoodPlace
+  values:
+    prefix: mood-thought-good-place-
+    count: 6

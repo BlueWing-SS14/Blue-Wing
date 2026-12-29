@@ -1,0 +1,215 @@
+- type: entity
+  id: FoodBurgerBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBowlBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodMealBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodCakeBaseNoSecretStash
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodPieBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodPieSliceBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodPizzaBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodPizzaSliceBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodNoodlesBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodTacoBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBagelBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBakedBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBakedMuffin
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodDonutBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodFrozenBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodMeatCookedBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodKebabSkewer
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBreakfastAmerican
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodBreakfastEnglish
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodChickenParm
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodCornDog
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodHotDog
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodSnackMothdog
+  components:
+  - type: MoodItem
+    eaten: MoodTastyMeal
+
+- type: entity
+  id: FoodSnackHealthyBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: FoodSnackLollypopBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: FoodDonkpocketBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: FoodBreadBase
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: FoodRedCaviar
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: FoodBlackCaviar
+  components:
+  - type: MoodItem
+    eaten: MoodTastySnack
+
+- type: entity
+  id: DisgustingSweptSoup
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: FoodBreadMoldySlice
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: FoodBadRecipe
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: FoodBurned
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: FoodRot
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: FoodMeatRotten
+  components:
+  - type: MoodItem
+    eaten: MoodAwfulFood
+
+- type: entity
+  id: BasePlushie
+  components:
+  - type: MoodItem
+    used: MoodPlushie

@@ -1,0 +1,39 @@
+- type: reagent
+  id: Ethanol
+  metabolisms:
+    Metabolites:
+      effects:
+      - !type:AddMoodEffect
+        effect: MoodEthanol
+
+- type: reagent
+  id: THC
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AddMoodEffect
+        effect: MoodNarcotic
+
+- type: reagent
+  id: SpaceDrugs
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AddMoodEffect
+        effect: MoodNarcotic
+
+- type: reagent
+  id: Psicodine
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AddMoodEffect
+        effect: MoodPsicodine
+
+- type: reagent
+  id: Happiness
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AddMoodEffect
+        effect: MoodHappiness

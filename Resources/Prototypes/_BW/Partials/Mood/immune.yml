@@ -1,0 +1,34 @@
+- type: entity
+  id: MobRobotic
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: MobIPC
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: BaseBorgChassisNotIonStormable
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: PersonalAI
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: MobAncientRepairBot
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: MothershipCore
+  components:
+  - type: MoodImmune
+
+- type: entity
+  id: PositronicBrain
+  components:
+  - type: MoodImmune

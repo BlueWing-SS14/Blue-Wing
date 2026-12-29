@@ -1,0 +1,30 @@
+- type: alertCategory
+  id: Mood
+
+- type: alert
+  id: Mood
+  category: Mood
+  clickEvent: !type:ShowMoodAlertEvent
+  icons:
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood1
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood2
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood3
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood4
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood5
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood6
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood7
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood8
+  - sprite: /Textures/_BW/Interface/Alerts/mood.rsi
+    state: mood9
+  name: alerts-mood-name
+  description: alerts-mood-desc
+  minSeverity: 1
+  maxSeverity: 9
