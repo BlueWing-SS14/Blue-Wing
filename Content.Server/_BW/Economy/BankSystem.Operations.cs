@@ -225,11 +225,11 @@ public sealed partial class BankSystem
             $"{ToPrettyString(user):player} transferred {amount} from bank account {accountId} to {targetAccount}, fee: {fee}, balance: {result.SourceBalance}");
         Notify(user, Loc.GetString("bank-transfer-success", ("amount", amount), ("account", FormatAccount(targetAccount)), ("fee", fee)));
 
-        ReceiveTransfer(targetAccount, result.TargetBalance, accountId, amount);
+        ReceiveTransfer(targetAccount, accountId, amount);
         await RefreshLobbyBalance(targetAccount);
     }
 
-    private void ReceiveTransfer(int accountId, int balance, int sourceAccount, int amount)
+    private void ReceiveTransfer(int accountId, int sourceAccount, int amount)
     {
         var query = EntityQueryEnumerator<BankAccountComponent, MindComponent>();
         while (query.MoveNext(out var uid, out var account, out var mind))
@@ -237,8 +237,11 @@ public sealed partial class BankSystem
             if (account.AccountId != accountId)
                 continue;
 
-            account.Balance = balance;
-            SendAccountInfo((uid, account));
+            // The order of database commits can differ from the order of callbacks.
+            if (account.Busy)
+                account.RefreshAfterOperation = true;
+            else
+                Track(RefreshAccount((uid, account)));
 
             if (mind.CurrentEntity is not { } body)
                 continue;

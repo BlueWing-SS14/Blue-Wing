@@ -21,6 +21,16 @@ public sealed partial class BankAccountComponent : Component
     public TimeSpan JoinedAt;
 
     [ViewVariables]
+    public TimeSpan InactiveTime;
+
+    [ViewVariables]
+    public TimeSpan? InactiveSince;
+
+    // Discard stale asynchronous reads when another operation updates the balance.
+    public int Revision;
+    public bool RefreshAfterOperation;
+
+    [ViewVariables]
     public bool Busy;
 
     [ViewVariables]

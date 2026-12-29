@@ -39,6 +39,8 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
         if (ejectComponent.NextItemToEject is not { } item)
         {
             ejectComponent.ThrowNextItem = false;
+            if (!forceEject)
+                CompleteDelivery(uid, false);
             return;
         }
 
@@ -53,7 +55,25 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
             spawnCoordinates = spawnCoordinates.Offset(offset);
         }
 
-        var ent = Spawn(item, spawnCoordinates);
+        EntityUid ent;
+        try
+        {
+            ent = Spawn(item, spawnCoordinates);
+        }
+        catch
+        {
+            if (!forceEject)
+            {
+                ejectComponent.NextItemToEject = null;
+                CompleteDelivery(uid, false);
+            }
+            throw;
+        }
+
+        // Forced ejections (e.g. a hit) are independent of the paid order.
+        if (!forceEject)
+            CompleteDelivery(uid, true);
+        ejectComponent.NextItemToEject = null;
 
         if (ejectComponent.ThrowNextItem)
         {
@@ -63,7 +83,6 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
                 predicted: false); // Trauma
         }
 
-        ejectComponent.NextItemToEject = null;
         ejectComponent.ThrowNextItem = false;
     }
 
@@ -235,9 +254,15 @@ public sealed partial class VendingMachineSystem : SharedVendingMachineSystem
                 UpdateUI((uid, vendComponent));
             }
 
-            EjectItem((uid, vendComponent, ejectComponent), forceEject);
-            ejectComponent.NextItemToEject = pendingItem; // BW
-            ejectComponent.ThrowNextItem = pendingThrow; // BW
+            try
+            {
+                EjectItem((uid, vendComponent, ejectComponent), forceEject);
+            }
+            finally
+            {
+                ejectComponent.NextItemToEject = pendingItem;
+                ejectComponent.ThrowNextItem = pendingThrow;
+            }
         }
         else
         {

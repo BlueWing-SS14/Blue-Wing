@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Shared.Afk.Events;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
@@ -8,7 +9,9 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
+using Robust.Shared.Enums;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._BW.Economy;
@@ -26,11 +29,47 @@ public sealed partial class BankSystem
             : 0;
     }
 
+    private void InitializeAttendance()
+    {
+        _player.PlayerStatusChanged += OnSessionStatus;
+        SubscribeLocalEvent<AfkEvent>((ref AfkEvent ev) => SetInactive(ev.Session.UserId, true));
+        SubscribeLocalEvent<UnAfkEvent>((ref UnAfkEvent ev) => SetInactive(ev.Session.UserId, false));
+    }
+
+    private void OnSessionStatus(object? sender, SessionStatusEventArgs ev)
+    {
+        if (ev.NewStatus is SessionStatus.Disconnected or SessionStatus.InGame)
+            SetInactive(ev.Session.UserId, ev.NewStatus == SessionStatus.Disconnected);
+    }
+
+    private void SetInactive(NetUserId user, bool inactive)
+    {
+        if (_ticker.RunLevel != GameRunLevel.InRound)
+            return;
+
+        var now = _ticker.RoundDuration();
+        var query = EntityQueryEnumerator<BankAccountComponent>();
+        while (query.MoveNext(out _, out var account))
+        {
+            if (account.UserId != user)
+                continue;
+
+            if (inactive)
+                account.InactiveSince ??= now;
+            else if (account.InactiveSince is { } start)
+            {
+                account.InactiveTime += now - start;
+                account.InactiveSince = null;
+            }
+        }
+    }
+
     private double GetWorkedShare(BankAccountComponent account)
     {
         var duration = _ticker.RoundDuration();
+        var worked = (account.InactiveSince ?? duration) - account.JoinedAt - account.InactiveTime;
         return duration > TimeSpan.Zero
-            ? Math.Clamp((duration - account.JoinedAt) / duration, 0, 1)
+            ? Math.Clamp(worked / duration, 0, 1)
             : 1;
     }
 
@@ -73,6 +112,10 @@ public sealed partial class BankSystem
 
     private async Task PaySalaries(int roundId, List<SalaryPayment> payments)
     {
+        // Snapshot before Track adds this payout. A failed operation is logged by Track
+        // and must not prevent everyone else from being paid.
+        await Task.WhenAll(_pending).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing | ConfigureAwaitOptions.ContinueOnCapturedContext);
+
         foreach (var payment in payments.Where(p => p.Account.Comp.AccountId == null))
         {
             await RefreshAccount(payment.Account);
@@ -95,6 +138,7 @@ public sealed partial class BankSystem
             if (account.Comp.AccountId is not { } id || !results.Remove(id, out var result))
                 continue;
 
+            account.Comp.Revision++;
             account.Comp.Balance = result.Balance;
             SendAccountInfo(account);
 

@@ -7,6 +7,7 @@ using Content.Server.GameTicking;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._BW.Economy;
+using Content.Shared.Afk.Events;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -293,6 +294,21 @@ public sealed class BankTest : GameTest
     }
 
     [Test]
+    public async Task PostRoundBankOperationsAreRejected()
+    {
+        var atm = await SpawnAtm();
+        await Server.WaitAssertion(() =>
+        {
+            var cash = SpawnHeld("BWCrown1000");
+            Server.System<ServerGameTicker>().EndRound();
+            Assert.That(Bank.TryDeposit(User, atm, cash), Is.False);
+            Assert.That(Bank.TryWithdraw(User, atm, 1), Is.False);
+            Assert.That(Bank.TryTransfer(User, 123, 1), Is.False);
+            Assert.That(GetCashInHands(), Is.EqualTo(1000));
+        });
+    }
+
+    [Test]
     public async Task SalaryIsTaxed()
     {
         await SetBalance(2000);
@@ -393,6 +409,31 @@ public sealed class BankTest : GameTest
         await Pair.RunTicksSync(5);
 
         Assert.That((await Db.GetBankAccount(account))!.Value.Balance, Is.EqualTo(paid ? salary : 0));
+    }
+
+    [Test]
+    public async Task AfkTimeIsExcludedFromSalary()
+    {
+        await Pair.RunSeconds(2);
+        var started = TimeSpan.Zero;
+        var expected = 0;
+        await Server.WaitAssertion(() =>
+        {
+            SetJoinedAt(TimeSpan.Zero);
+            started = Server.System<ServerGameTicker>().RoundDuration();
+            var ev = new AfkEvent(ServerSession!);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
+        });
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            var ticker = Server.System<ServerGameTicker>();
+            Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+            expected = (int) Math.Round(Bank.GetSalary(account.Owner) * (started / ticker.RoundDuration()));
+            ticker.EndRound();
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(expected));
     }
 
     [Test]

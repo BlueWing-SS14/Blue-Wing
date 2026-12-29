@@ -54,6 +54,7 @@ public sealed partial class BankSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
 
+        InitializeAttendance();
         InitializeCash();
         InitializeTerminals();
         InitializeLobby();
@@ -66,6 +67,7 @@ public sealed partial class BankSystem : EntitySystem
     {
         base.Shutdown();
 
+        _player.PlayerStatusChanged -= OnSessionStatus;
         EntityManager.AfterEntityFlush -= WaitForOperations;
         WaitForOperations();
     }
@@ -103,17 +105,21 @@ public sealed partial class BankSystem : EntitySystem
         account.AccountId = null;
         account.Balance = 0;
         account.JoinedAt = _ticker.RoundDuration();
+        account.InactiveTime = TimeSpan.Zero;
+        account.InactiveSince = null;
+        account.Revision++;
 
         Track(RefreshAccount((mindId, account)));
     }
 
     private async Task RefreshAccount(Entity<BankAccountComponent> account)
     {
+        var revision = ++account.Comp.Revision;
         var record = account.Comp.AccountId is { } id
             ? await _db.GetBankAccount(id)
             : await _db.GetOrCreateBankAccount(account.Comp.UserId, account.Comp.CharacterSlot);
 
-        if (record is not { } loaded || account.Comp.Busy)
+        if (record is not { } loaded || account.Comp.Busy || revision != account.Comp.Revision)
             return;
 
         account.Comp.AccountId = loaded.Id;
@@ -163,7 +169,10 @@ public sealed partial class BankSystem : EntitySystem
         out Entity<BankAccountComponent> account,
         out int accountId)
     {
+        account = default;
         accountId = default;
+        if (_ticker.RunLevel != GameRunLevel.InRound)
+            return false;
 
         if (!TryGetAccount(user, out account) || account.Comp.AccountId is not { } id)
         {
@@ -184,6 +193,7 @@ public sealed partial class BankSystem : EntitySystem
         }
 
         accountId = id;
+        account.Comp.Revision++;
         account.Comp.Busy = true;
         account.Comp.NextRequest = _timing.CurTime + RequestCooldown;
         return true;
@@ -192,6 +202,12 @@ public sealed partial class BankSystem : EntitySystem
     private void EndOperation(Entity<BankAccountComponent> account, int? balance)
     {
         account.Comp.Busy = false;
+        if (account.Comp.RefreshAfterOperation)
+        {
+            account.Comp.RefreshAfterOperation = false;
+            Track(RefreshAccount(account));
+            return;
+        }
 
         if (balance is { } value)
             account.Comp.Balance = value;
