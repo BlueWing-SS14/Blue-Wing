@@ -354,6 +354,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
             RaiseNetworkEvent(new InstrumentStopMidiEvent(netUid));
         }
 
+        instrument.LastNoteAt = null;
         instrument.Playing = false;
         instrument.Master = null;
         instrument.FilteredChannels.SetAll(false);
@@ -431,6 +432,16 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
+            foreach (var note in msg.MidiEvent)
+            {
+                if (note.MidiCommand != RobustMidiCommand.NoteOn || note.Velocity is 0 or > 127 ||
+                    note.Key > 127 || instrument.FilteredChannels[note.Channel])
+                    continue;
+
+                instrument.LastNoteAt = _timing.CurTime;
+                break;
+            }
+
             RaiseNetworkEvent(msg);
         }
     }

@@ -5,6 +5,8 @@ using Content.Goobstation.Shared.StationRadio.Components;
 using Content.Medical.Common.Vomiting;
 using Content.Server.Body.Systems;
 using Content.Server.Instruments;
+using Content.Server.Sound;
+using Content.Shared.FixedPoint;
 using Content.Shared.Alert;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Rotting;
@@ -69,7 +71,6 @@ public sealed partial class ServerMoodSystem : MoodSystem
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private EntityQuery<BlindableComponent> _blindableQuery = default!;
     [Dependency] private EntityQuery<BuckleComponent> _buckleQuery = default!;
-    [Dependency] private EntityQuery<CombatModeComponent> _combatQuery = default!;
     [Dependency] private EntityQuery<CreamPiedComponent> _creamPiedQuery = default!;
     [Dependency] private EntityQuery<CuffableComponent> _cuffableQuery = default!;
     [Dependency] private EntityQuery<DeafComponent> _deafQuery = default!;
@@ -143,7 +144,9 @@ public sealed partial class ServerMoodSystem : MoodSystem
         SubscribeLocalEvent<MoodComponent, VomitedEvent>(OnVomited);
         SubscribeLocalEvent<MoodComponent, IngestingEvent>(OnIngesting);
         SubscribeLocalEvent<MoodComponent, SleepStateChangedEvent>(OnSleepStateChanged);
-        SubscribeLocalEvent<MoodItemComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<MoodComponent, BuckledEvent>(OnBuckled);
+        SubscribeLocalEvent<MoodComponent, UnbuckledEvent>(OnUnbuckled);
+        SubscribeLocalEvent<MoodItemComponent, UseInHandEvent>(OnUseInHand, after: [typeof(EmitSoundSystem)]);
         SubscribeLocalEvent<SlipperyComponent, SlipEvent>(OnSlip);
         SubscribeLocalEvent<InteractionPopupComponent, InteractionSuccessEvent>(OnInteractionSuccess);
 
@@ -302,11 +305,18 @@ public sealed partial class ServerMoodSystem : MoodSystem
             if (!instrument.Playing)
                 continue;
 
-            // Joining a band sets Playing even when the master is silent.
-            if (instrument.Master is { } master &&
-                (!HasComp<ActiveInstrumentComponent>(master) ||
-                 !TryComp<InstrumentComponent>(master, out var leader) ||
-                 !leader.Playing))
+            // Starting the renderer alone is silent. Band members follow the leader's notes.
+            var lastNote = instrument.LastNoteAt;
+            if (instrument.Master is { } master)
+            {
+                if (!HasComp<ActiveInstrumentComponent>(master) ||
+                    !TryComp<InstrumentComponent>(master, out var leader) || !leader.Playing)
+                    continue;
+
+                lastNote = leader.LastNoteAt;
+            }
+
+            if (lastNote == null || _timing.CurTime - lastNote.Value > TimeSpan.FromSeconds(2))
                 continue;
 
             _music.Add(_transform.GetMapCoordinates(uid));
@@ -358,13 +368,15 @@ public sealed partial class ServerMoodSystem : MoodSystem
 
     private bool HasTastyDrink(Solution solution)
     {
-        foreach (var reagent in solution.GetReagentPrototypes(ProtoMan).Keys)
+        var tasty = FixedPoint2.Zero;
+        foreach (var (reagent, quantity) in solution.GetReagentPrototypes(ProtoMan))
         {
             if (DrinkGroups.Contains(reagent.Group) && !PlainDrinks.Contains(reagent.ID))
-                return true;
+                tasty += quantity;
         }
 
-        return false;
+        // At least 10% of the sip must be an actual drink.
+        return tasty > 0 && tasty * 10 >= solution.Volume;
     }
 
     private ProtoId<MoodEffectPrototype>? GetHealthEffect(EntityUid uid)
@@ -458,7 +470,7 @@ public sealed partial class ServerMoodSystem : MoodSystem
         {
             AddEffect(args.Target, Defeated);
 
-            if (_combatQuery.HasComp(args.Target))
+            if (_query.HasComp(args.Target) && _combat.IsInCombatMode(args.Target))
                 AddEffect(args.Origin!.Value, Victorious);
         }
 
@@ -518,7 +530,9 @@ public sealed partial class ServerMoodSystem : MoodSystem
     {
         if (args.FellAsleep)
         {
-            ent.Comp.SleepStart = _timing.CurTime;
+            ent.Comp.SleepStart = _buckleQuery.TryComp(ent, out var seat) && _bedQuery.HasComp(seat.BuckledTo)
+                ? _timing.CurTime
+                : null;
             return;
         }
 
@@ -531,9 +545,20 @@ public sealed partial class ServerMoodSystem : MoodSystem
         ent.Comp.SleepStart = null;
     }
 
+    private void OnBuckled(Entity<MoodComponent> ent, ref BuckledEvent args)
+    {
+        if (HasComp<SleepingComponent>(ent) && _bedQuery.HasComp(args.Strap.Owner))
+            ent.Comp.SleepStart = _timing.CurTime;
+    }
+
+    private void OnUnbuckled(Entity<MoodComponent> ent, ref UnbuckledEvent args)
+    {
+        ent.Comp.SleepStart = null;
+    }
+
     private void OnUseInHand(Entity<MoodItemComponent> ent, ref UseInHandEvent args)
     {
-        if (ent.Comp.Used is { } effect)
+        if (args.Handled && ent.Comp.Used is { } effect)
             AddEffect(args.User, effect);
     }
 

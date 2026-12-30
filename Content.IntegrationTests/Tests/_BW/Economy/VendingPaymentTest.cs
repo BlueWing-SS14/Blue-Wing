@@ -172,8 +172,9 @@ public sealed class VendingPaymentTest : GameTest
         Assert.That(CountItems(Item) + CountItems(OtherItem), Is.Zero);
     }
 
-    [Test]
-    public async Task FailedDeliveryIsRefunded()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task FailedDeliveryIsRefunded(bool throws)
     {
         await SetBalance(1000);
         var machine = await SpawnMachine(PaidMachine);
@@ -181,7 +182,7 @@ public sealed class VendingPaymentTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(Bank.TryPurchase(User, machine, Item, Price, () => false, result => delivered = result), Is.True);
+            Assert.That(Bank.TryPurchase(User, machine, Item, Price, () => throws ? throw new InvalidOperationException() : Task.FromResult(false), result => delivered = result), Is.True);
         });
         await Pair.RunTicksSync(10);
 
@@ -263,6 +264,21 @@ public sealed class VendingPaymentTest : GameTest
         await Pair.RunSeconds(2);
         Assert.That(CountItems(Item), Is.EqualTo(1));
         Assert.That(CountItems(OtherItem), Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task DeletedMachineRefundsPendingPurchase()
+    {
+        await SetBalance(1000);
+        var machine = await SpawnMachine(SlowMachine);
+        await Server.WaitPost(() => RaiseEject(machine, Item));
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(1000 - Price));
+
+        await Server.WaitPost(() => SDeleteNow(machine));
+        await Pair.RunTicksSync(10);
+        Assert.That(CountItems(Item), Is.Zero);
+        Assert.That(await GetBalance(), Is.EqualTo(1000));
     }
 
     [Test]

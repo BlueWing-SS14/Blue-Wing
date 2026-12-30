@@ -16,7 +16,7 @@ public sealed partial class BankSystem
         EntityUid seller,
         string item,
         int price,
-        Func<bool> deliver,
+        Func<Task<bool>> deliver,
         Action<bool> finished)
     {
         if (!TryBeginOperation(user, price, out var account, out var accountId))
@@ -33,7 +33,7 @@ public sealed partial class BankSystem
         EntityUid seller,
         string item,
         int price,
-        Func<bool> deliver,
+        Func<Task<bool>> deliver,
         Action<bool> finished)
     {
         int? balance = null;
@@ -47,7 +47,14 @@ public sealed partial class BankSystem
 
             if (charged)
             {
-                delivered = deliver();
+                try
+                {
+                    delivered = await deliver();
+                }
+                catch (Exception e)
+                {
+                    Log.Warning($"Delivery of {item} failed for account {accountId}: {e}");
+                }
 
                 if (!delivered)
                     balance = await RefundPurchase(accountId, price);

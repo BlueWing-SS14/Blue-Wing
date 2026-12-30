@@ -8,6 +8,7 @@ using Content.Shared.Alert;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
@@ -194,6 +195,13 @@ public sealed class MoodTest : GameTest
             Assert.That(SComp<MoodComponent>(victim).Effects.Keys, Is.EquivalentTo(new[] { Attacked }));
             Assert.That(SComp<MoodComponent>(attacker).Effects, Is.Empty);
 
+            var passive = SSpawnAtPosition(Human, map.GridCoords);
+            SEntMan.EnsureComponent<MoodComponent>(passive);
+            Hurt(passive, 110, attacker);
+            Assert.That(_mobState.IsAlive(passive), Is.False);
+            Assert.That(HasEffect(attacker, "MoodVictorious"), Is.False);
+
+            _combat.SetInCombatMode(victim, true);
             Hurt(victim, 110, attacker);
             Assert.That(_mobState.IsAlive(victim), Is.False);
             Assert.That(SComp<MoodComponent>(victim).Effects.Keys, Is.EquivalentTo(new[] { Attacked, Defeated }));
@@ -353,6 +361,25 @@ public sealed class MoodTest : GameTest
     }
 
     [Test]
+    public async Task TraceAmountsDoNotMakeWaterTasty()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            var mob = SSpawnAtPosition(Human, map.GridCoords);
+            SEntMan.EnsureComponent<MoodComponent>(mob);
+            var drink = SSpawnAtPosition("DrinkWaterBottleFull", map.GridCoords);
+            const string water = "Water";
+            const string beer = "Beer";
+            var sip = new Solution(water, 99);
+            sip.AddReagent(beer, 1);
+            var ev = new IngestingEvent(drink, sip, false);
+            SEntMan.EventBus.RaiseLocalEvent(mob, ref ev);
+            Assert.That(HasEffect(mob, "MoodTastyDrink"), Is.False);
+        });
+    }
+
+    [Test]
     public async Task EatingRaisesMood()
     {
         var map = await Pair.CreateTestMap();
@@ -401,6 +428,8 @@ public sealed class MoodTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(_sleeping.TryWaking(mob, true));
+            var secondBed = SSpawnAtPosition("Bed", map.GridCoords);
+            Assert.That(_buckle.TryBuckle(floor, mob, secondBed));
             Assert.That(_sleeping.TryWaking(floor, true));
             Assert.That(HasEffect(mob, "MoodRested"), "Sleeping in a bed gave nothing");
             Assert.That(HasEffect(floor, "MoodRested"), Is.False, "Sleeping on the floor counted as rest");
