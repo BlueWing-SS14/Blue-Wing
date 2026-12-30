@@ -7,4 +7,7 @@ public readonly record struct NanoPartyTestBuiltEvent(IReadOnlyList<EntityUid> C
 public readonly record struct NanoPartyTestStartedEvent;
 
 [ByRefEvent]
+public readonly record struct NanoPartyTestEndedEvent;
+
+[ByRefEvent]
 public readonly record struct NanoPartyContestantOutEvent(EntityUid Body);

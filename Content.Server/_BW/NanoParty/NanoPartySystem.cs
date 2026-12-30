@@ -290,7 +290,11 @@ public sealed partial class NanoPartySystem : SharedNanoPartySystem
     private void EndRound(Entity<NanoPartyShowComponent> show)
     {
         if (_arena is { } arena)
+        {
             arena.Comp2.InPlay = false;
+            var ended = new NanoPartyTestEndedEvent();
+            RaiseLocalEvent(arena, ref ended);
+        }
 
         for (var i = 0; i < _outOrder.Count; i++)
         {

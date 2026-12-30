@@ -118,6 +118,14 @@ public sealed partial class NanoPartyTunnelSystem : NanoPartyRuleSystem<NanoPart
         Switch(ent.Comp1, NanoPartyTunnelPhase.Wait, ent.Comp1.WaitTime);
     }
 
+    protected override void Ended(Entity<NanoPartyTunnelComponent, NanoPartyArenaComponent> ent)
+    {
+        foreach (var car in ent.Comp1.Train)
+        {
+            _physics.SetLinearVelocity(car, Vector2.Zero);
+        }
+    }
+
     protected override void Tick(Entity<NanoPartyTunnelComponent, NanoPartyArenaComponent> ent, float frameTime)
     {
         var (_, rule, arena) = ent;

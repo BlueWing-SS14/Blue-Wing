@@ -88,6 +88,12 @@ public sealed partial class NanoPartyDeviceSystem : NanoPartyRuleSystem<NanoPart
         ent.Comp1.NextDevice = Timing.CurTime + TimeSpan.FromSeconds(1.5);
     }
 
+    protected override void Ended(Entity<NanoPartyDeviceComponent, NanoPartyArenaComponent> ent)
+    {
+        if (ent.Comp1.Active is { } device && Exists(device))
+            _physics.SetLinearVelocity(device, Vector2.Zero);
+    }
+
     protected override void Tick(Entity<NanoPartyDeviceComponent, NanoPartyArenaComponent> ent, float frameTime)
     {
         var (_, rule, arena) = ent;

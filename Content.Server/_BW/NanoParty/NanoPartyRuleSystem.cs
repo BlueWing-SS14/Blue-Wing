@@ -18,6 +18,7 @@ public abstract partial class NanoPartyRuleSystem<T> : EntitySystem where T : IC
 
         SubscribeLocalEvent<T, NanoPartyTestBuiltEvent>(OnBuilt);
         SubscribeLocalEvent<T, NanoPartyTestStartedEvent>(OnStarted);
+        SubscribeLocalEvent<T, NanoPartyTestEndedEvent>(OnEnded);
         SubscribeLocalEvent<T, NanoPartyContestantOutEvent>(OnOut);
     }
 
@@ -29,6 +30,11 @@ public abstract partial class NanoPartyRuleSystem<T> : EntitySystem where T : IC
     private void OnStarted(Entity<T> ent, ref NanoPartyTestStartedEvent args)
     {
         Started((ent, ent.Comp, Comp<NanoPartyArenaComponent>(ent)));
+    }
+
+    private void OnEnded(Entity<T> ent, ref NanoPartyTestEndedEvent args)
+    {
+        Ended((ent, ent.Comp, Comp<NanoPartyArenaComponent>(ent)));
     }
 
     private void OnOut(Entity<T> ent, ref NanoPartyContestantOutEvent args)
@@ -53,6 +59,10 @@ public abstract partial class NanoPartyRuleSystem<T> : EntitySystem where T : IC
     }
 
     protected virtual void Started(Entity<T, NanoPartyArenaComponent> ent)
+    {
+    }
+
+    protected virtual void Ended(Entity<T, NanoPartyArenaComponent> ent)
     {
     }
 

@@ -13,6 +13,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 
 namespace Content.IntegrationTests.Tests._BW.NanoParty;
@@ -79,6 +80,62 @@ public sealed class NanoPartyRulesTest : NanoPartyTestBase
         });
         await RunTicksSync(3);
         Assert.That(IsOut(players[0].Session), "The saw went through a contestant");
+    }
+
+    [TestCase("BWNanoPartyTestSaws")]
+    [TestCase("BWNanoPartyTestTunnel")]
+    [TestCase("BWNanoPartyTestMinefield")]
+    [TestCase("BWNanoPartyTestDevice")]
+    public async Task HazardsStopWithTest(string test)
+    {
+        var players = await CreatePlayers(3);
+        await Play(players.Select(player => player.Session), test);
+        await Server.WaitPost(() =>
+        {
+            if (SEntMan.TryGetComponent(Party.Arena!.Value, out NanoPartySawsComponent? saws))
+                saws.WarmUp = TimeSpan.Zero;
+            else if (SEntMan.TryGetComponent(Party.Arena!.Value, out NanoPartyMinefieldComponent? field))
+                field.HarvesterStart = SGameTiming.CurTime;
+            else if (SEntMan.TryGetComponent(Party.Arena!.Value, out NanoPartyDeviceComponent? device))
+                device.NextDevice = SGameTiming.CurTime;
+        });
+
+        // Two phases of the tunnel pass before the train comes.
+        for (var i = 0; i < 2; i++)
+        {
+            await Server.WaitPost(() =>
+            {
+                if (SEntMan.TryGetComponent(Party.Arena!.Value, out NanoPartyTunnelComponent? tunnel))
+                    tunnel.NextPhase = SGameTiming.CurTime;
+            });
+            await RunTicksSync(2);
+        }
+
+        for (var i = 0; i < 120 && GetMoving() == 0; i++)
+        {
+            await RunTicksSync(1);
+        }
+
+        Assert.That(GetMoving(), Is.GreaterThan(0), "Nothing moved during the test");
+        await Skip(NanoPartyStage.Results);
+        Assert.That(GetMoving(), Is.Zero, "A hazard moves after the end");
+    }
+
+    private int GetMoving()
+    {
+        var count = 0;
+        var query = SEntMan.EntityQueryEnumerator<PhysicsComponent, TransformComponent, MetaDataComponent>();
+        while (query.MoveNext(out _, out var physics, out var xform, out var meta))
+        {
+            if (xform.MapID == Arena.MapId
+                && meta.EntityPrototype?.ID is "BWNanoPartySaw" or "BWNanoPartyLocomotive" or "BWNanoPartyHarvester" or "BWNanoPartyDevice"
+                && physics.LinearVelocity != Vector2.Zero)
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     [Test]

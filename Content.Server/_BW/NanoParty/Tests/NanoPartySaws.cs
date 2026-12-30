@@ -70,6 +70,14 @@ public sealed partial class NanoPartySawsSystem : NanoPartyRuleSystem<NanoPartyS
         ent.Comp1.NextSaw = Timing.CurTime;
     }
 
+    protected override void Ended(Entity<NanoPartySawsComponent, NanoPartyArenaComponent> ent)
+    {
+        foreach (var saw in ent.Comp1.Saws)
+        {
+            _physics.SetLinearVelocity(saw.Uid, Vector2.Zero);
+        }
+    }
+
     protected override void Tick(Entity<NanoPartySawsComponent, NanoPartyArenaComponent> ent, float frameTime)
     {
         var (_, rule, arena) = ent;

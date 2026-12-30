@@ -133,6 +133,14 @@ public sealed partial class NanoPartyMinefieldSystem : NanoPartyRuleSystem<NanoP
         ent.Comp1.HarvesterStart = Timing.CurTime + ent.Comp1.HarvesterDelay;
     }
 
+    protected override void Ended(Entity<NanoPartyMinefieldComponent, NanoPartyArenaComponent> ent)
+    {
+        foreach (var blade in ent.Comp1.Blades)
+        {
+            _physics.SetLinearVelocity(blade, Vector2.Zero);
+        }
+    }
+
     protected override void Tick(Entity<NanoPartyMinefieldComponent, NanoPartyArenaComponent> ent, float frameTime)
     {
         var (_, rule, arena) = ent;
