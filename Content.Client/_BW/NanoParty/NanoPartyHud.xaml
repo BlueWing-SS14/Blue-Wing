@@ -1,0 +1,15 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:nano="clr-namespace:Content.Client._BW.NanoParty"
+         MouseFilter="Ignore">
+    <BoxContainer Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Top" SeparationOverride="4" Margin="0 76 0 0">
+        <PanelContainer Name="Card" HorizontalAlignment="Center" MouseFilter="Ignore">
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <Label Name="Heading" HorizontalAlignment="Center" />
+                <Label Name="Hint" HorizontalAlignment="Center" />
+                <nano:BroadcastRules Name="Rules" SetWidth="520" />
+                <nano:BroadcastTable Name="Table" HorizontalAlignment="Center" />
+            </BoxContainer>
+        </PanelContainer>
+        <Label Name="Count" HorizontalAlignment="Center" />
+    </BoxContainer>
+</Control>

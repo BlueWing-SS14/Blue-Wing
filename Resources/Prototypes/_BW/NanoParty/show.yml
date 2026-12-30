@@ -1,0 +1,71 @@
+- type: entity
+  id: BWNanoPartyShow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NanoPartyShow
+
+- type: entity
+  id: BWNanoPartyCamera
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Eye
+    drawFov: false
+    pvsScale: 1.6
+
+- type: entity
+  id: BWNanoPartySpectator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Eye
+    drawFov: false
+    pvsScale: 1.6
+  - type: ContentEye
+  - type: Input
+    context: ghost
+  - type: MindContainer
+  - type: Examiner
+    skipChecks: true
+  - type: GhostHearing
+  - type: NanoPartySpectator
+
+- type: cloningSettings
+  parent: Body
+  id: BWNanoPartyDouble
+  forceCloning: true
+  copyEquipment: null
+  copyInternalStorage: false
+  copyImplants: false
+  copyStatusEffects: false
+  raiseEntityRenamedEvent: false
+
+- type: startingGear
+  id: BWNanoPartyGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPrisoner
+    shoes: ClothingShoesBootsWork
+
+- type: entity
+  id: BWNanoPartyBlast
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1.4
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: Effects/explosion.rsi
+    layers:
+    - state: explosionfast
+      map: [ enum.EffectLayers.Unshaded ]
+      shader: unshaded
+  - type: EffectVisuals
+  - type: PointLight
+    radius: 6
+    energy: 8
+    color: "#D0803C"
+  - type: LightFade
+    duration: 0.8
+  - type: Tag
+    tags:
+    - HideContextMenu
+  - type: AnimationPlayer

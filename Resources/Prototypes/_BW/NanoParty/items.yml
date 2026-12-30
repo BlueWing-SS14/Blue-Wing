@@ -1,0 +1,120 @@
+- type: entity
+  parent: BaseItem
+  id: BWNanoPartySonar
+  name: mine sonar
+  description: Shows mines within a few steps. For a second.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _BW/NanoParty/sonar.rsi
+    state: icon
+  - type: Item
+    size: Small
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: walkietalkie
+  - type: UseDelay
+    delay: 2
+  - type: NanoPartySonar
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseBWNanoPartyPart
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _BW/NanoParty/parts.rsi
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: BaseBWNanoPartyPart
+  id: BWNanoPartyPartFrame
+  name: pistol frame
+  description: One of three. The other two are someone else's problem.
+  components:
+  - type: Sprite
+    state: frame
+  - type: NanoPartyPart
+    kind: Frame
+
+- type: entity
+  parent: BaseBWNanoPartyPart
+  id: BWNanoPartyPartBarrel
+  name: pistol barrel
+  description: Still smells of the last season.
+  components:
+  - type: Sprite
+    state: barrel
+  - type: NanoPartyPart
+    kind: Barrel
+
+- type: entity
+  parent: BaseBWNanoPartyPart
+  id: BWNanoPartyPartBolt
+  name: pistol bolt
+  description: Slides well. Somebody took care of it.
+  components:
+  - type: Sprite
+    state: bolt
+  - type: NanoPartyPart
+    kind: Bolt
+
+- type: entity
+  id: BWNanoPartyBench
+  name: workbench
+  description: It takes a frame, a barrel and a bolt. It gives back a pistol.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    sprite: _BW/NanoParty/bench.rsi
+    layers:
+    - state: bench
+    - state: frame
+      map: [ frame ]
+      shader: unshaded
+      visible: false
+    - state: barrel
+      map: [ barrel ]
+      shader: unshaded
+      visible: false
+    - state: bolt
+      map: [ bolt ]
+      shader: unshaded
+      visible: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.4,0.45,0.35"
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.BenchFrame:
+        frame:
+          True: { visible: true }
+          False: { visible: false }
+      enum.NanoPartyVisuals.BenchBarrel:
+        barrel:
+          True: { visible: true }
+          False: { visible: false }
+      enum.NanoPartyVisuals.BenchBolt:
+        bolt:
+          True: { visible: true }
+          False: { visible: false }
+  - type: NanoPartyBench

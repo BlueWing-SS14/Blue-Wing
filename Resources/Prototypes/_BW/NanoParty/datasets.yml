@@ -1,0 +1,113 @@
+- type: localizedDataset
+  id: NanoPartyHostOpening
+  values:
+    prefix: nanoparty-host-opening-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostStopped
+  values:
+    prefix: nanoparty-host-stopped-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostBriefing
+  values:
+    prefix: nanoparty-host-briefing-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostResults
+  values:
+    prefix: nanoparty-host-results-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostNobody
+  values:
+    prefix: nanoparty-host-nobody-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostWinner
+  values:
+    prefix: nanoparty-host-winner-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostDeath
+  values:
+    prefix: nanoparty-host-death-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostFinish
+  values:
+    prefix: nanoparty-host-finish-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostSaw
+  values:
+    prefix: nanoparty-host-saw-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostFall
+  values:
+    prefix: nanoparty-host-fall-
+    count: 3
+
+- type: localizedDataset
+  id: NanoPartyHostTrain
+  values:
+    prefix: nanoparty-host-train-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostDeviceTarget
+  values:
+    prefix: nanoparty-host-device-target-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostDevicePass
+  values:
+    prefix: nanoparty-host-device-pass-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostDevice
+  values:
+    prefix: nanoparty-host-device-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostHarvesterStart
+  values:
+    prefix: nanoparty-host-harvester-start-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostHarvester
+  values:
+    prefix: nanoparty-host-harvester-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostMine
+  values:
+    prefix: nanoparty-host-mine-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostMineHit
+  values:
+    prefix: nanoparty-host-mine-hit-
+    count: 2
+
+- type: localizedDataset
+  id: NanoPartyHostArmed
+  values:
+    prefix: nanoparty-host-armed-
+    count: 2

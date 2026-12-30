@@ -1,0 +1,190 @@
+- type: entity
+  abstract: true
+  parent: BaseBWNanoPartyThing
+  id: BaseBWNanoPartyMover
+  components:
+  - type: Physics
+    bodyType: Kinematic
+    linearDamping: 0
+    angularDamping: 0
+    sleepingAllowed: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+  - type: Clickable
+
+- type: entity
+  parent: BaseBWNanoPartyMover
+  id: BWNanoPartySaw
+  name: circular saw
+  description: A blade the size of a person.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: OverMobs
+    sprite: _BW/NanoParty/saw.rsi
+    layers:
+    - state: idle
+      map: [ saw ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.Saw:
+        saw:
+          True: { state: spin }
+  - type: AmbientSound
+    volume: -7
+    range: 6
+    sound:
+      path: /Audio/Ambience/Objects/circular_saw.ogg
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyPlate
+  name: floor plate
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: HighFloorObjects
+    sprite: _BW/NanoParty/plate.rsi
+    layers:
+    - state: blank
+      map: [ plate ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.Plate:
+        plate:
+          Blank: { state: blank }
+          Cross: { state: cross }
+          Square: { state: square }
+          Circle: { state: circle }
+          Down: { state: down }
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyPit
+  name: pit
+  components:
+  - type: Chasm
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyLamp
+  name: niche lamp
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    noRot: true
+    drawdepth: HighFloorObjects
+    sprite: _BW/NanoParty/lamp.rsi
+    layers:
+    - state: "off"
+      map: [ lamp ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.Lamp:
+        lamp:
+          Off: { state: "off" }
+          Free: { state: free }
+          Taken: { state: taken }
+
+- type: entity
+  parent: BaseBWNanoPartyMover
+  id: BWNanoPartyLocomotive
+  name: ore train
+  description: It does not brake. It has never braked.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: LargeObjects
+    sprite: _BW/NanoParty/train.rsi
+    state: loco
+  - type: PointLight
+    radius: 9
+    energy: 4
+    color: "#F0E2B0"
+    offset: "4, 0"
+    castShadows: false
+  - type: AmbientSound
+    volume: 2
+    range: 14
+    sound:
+      path: /Audio/Ambience/Objects/reclaimer_ambience.ogg
+
+- type: entity
+  parent: BWNanoPartyLocomotive
+  id: BWNanoPartyCarOre
+  components:
+  - type: Sprite
+    state: ore
+  - type: PointLight
+    enabled: false
+
+- type: entity
+  parent: BWNanoPartyCarOre
+  id: BWNanoPartyCarTank
+  components:
+  - type: Sprite
+    state: tank
+
+- type: entity
+  parent: BaseBWNanoPartyMover
+  id: BWNanoPartyDevice
+  name: device
+  description: It wants a hug.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: OverMobs
+    sprite: _BW/NanoParty/device.rsi
+    layers:
+    - state: hunt
+      map: [ device ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.Device:
+        device:
+          True: { state: armed }
+          False: { state: hunt }
+  - type: PointLight
+    radius: 2
+    energy: 1.5
+    color: "#D0A052"
+    castShadows: false
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyMineBlip
+  name: mine
+  components:
+  - type: TimedDespawn
+    lifetime: 1.3
+  - type: Sprite
+    noRot: true
+    drawdepth: Effects
+    sprite: _BW/NanoParty/mine.rsi
+    layers:
+    - state: blip
+      shader: unshaded
+
+- type: entity
+  parent: BaseBWNanoPartyMover
+  id: BWNanoPartyHarvester
+  name: harvester
+  description: The harvest is late this year.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: LargeObjects
+    sprite: _BW/NanoParty/harvester.rsi
+    state: move

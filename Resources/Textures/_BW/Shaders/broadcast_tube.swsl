@@ -1,0 +1,52 @@
+light_mode unshaded;
+
+uniform highp vec2 pixels;
+uniform highp float motion;
+uniform highp float lit;
+
+const highp vec3 GLASS = vec3(0.043, 0.055, 0.050);
+const highp vec3 RIM = vec3(0.090, 0.098, 0.102);
+
+highp vec2 bulge(highp vec2 p) {
+    return p * (1.0 + 0.030 * p.yx * p.yx);
+}
+
+highp vec3 sample_picture(highp vec2 q) {
+    highp vec2 r = q * (0.970 + 0.030 * dot(q, q));
+    if (abs(r.x) > 1.0 || abs(r.y) > 1.0)
+        return vec3(0.0);
+
+    return zToSrgb(zTexture(r * 0.5 + 0.5)).rgb;
+}
+
+void fragment() {
+    highp vec2 p = UV2 * 2.0 - 1.0;
+    highp vec2 q = bulge(p);
+    highp vec2 texel = 2.0 / pixels;
+    highp float time = TIME * motion;
+
+    highp float aspect = pixels.x / pixels.y;
+    highp vec2 corner = vec2(abs(q.x) * aspect, abs(q.y)) - vec2(aspect - 0.20, 0.80);
+    highp float edge = length(max(corner, 0.0)) + min(max(corner.x, corner.y), 0.0) - 0.20;
+    highp float inside = 1.0 - smoothstep(-texel.y, texel.y * 0.5, edge);
+
+    highp vec2 off = texel * 0.22;
+    highp vec3 picture = 0.25 * (sample_picture(q + off) + sample_picture(q - off)
+        + sample_picture(q + vec2(off.x, -off.y)) + sample_picture(q + vec2(-off.x, off.y)));
+
+    highp float light = dot(picture, vec3(0.30, 0.59, 0.11));
+    picture = mix(picture, light * vec3(0.90, 1.04, 0.92), 0.26);
+
+    highp float line = 0.5 + 0.5 * sin(6.2831853 * (q.y * pixels.y / 8.0 + time * 0.25));
+    picture *= mix(0.84, 1.05, line);
+
+    highp float wave = sin(q.y * 3.2 + time * 0.8);
+    picture *= 1.0 + 0.035 * wave;
+
+    highp vec3 color = GLASS + picture * lit * 0.96;
+    color *= 1.0 - 0.42 * smoothstep(0.60, 1.38, length(q));
+    color += 0.035 * smoothstep(0.55, 0.0, length((q - vec2(-0.42, 0.62)) * vec2(0.9, 1.7)));
+    color = mix(color, RIM, smoothstep(-3.0 * texel.y, -1.6 * texel.y, edge));
+
+    COLOR = zFromSrgb(vec4(clamp(color, 0.0, 1.0), inside));
+}

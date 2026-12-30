@@ -1,0 +1,64 @@
+<Control xmlns="https://spacestation14.io"
+         xmlns:nano="clr-namespace:Content.Client._BW.NanoParty"
+         MouseFilter="Ignore">
+    <PanelContainer Name="Background" />
+    <nano:BroadcastPicture Name="Picture" />
+    <PanelContainer Name="Shade" Visible="False" />
+    <nano:BroadcastTestCard Name="TestCard" />
+
+    <Control Name="Overlay" Margin="38 26">
+        <BoxContainer Orientation="Vertical" VerticalAlignment="Top" SeparationOverride="8">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <PanelContainer Name="LogoPanel">
+                    <Label Name="Logo" Text="NanoParty" />
+                </PanelContainer>
+                <PanelContainer Name="LivePanel">
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <PanelContainer Name="LiveLamp" SetSize="8 8" VerticalAlignment="Center" />
+                        <Label Name="Live" Text="{Loc 'nanoparty-screen-live'}" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Control HorizontalExpand="True" />
+                <PanelContainer Name="TimerPanel">
+                    <Label Name="Timer" />
+                </PanelContainer>
+            </BoxContainer>
+            <PanelContainer Name="SignalPanel" HorizontalAlignment="Center">
+                <Label Name="Signal" />
+            </PanelContainer>
+        </BoxContainer>
+
+        <Label Name="Count" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+        <BoxContainer Name="Opening" Orientation="Vertical" VerticalAlignment="Center" SeparationOverride="4" Margin="24 0">
+            <Label Name="OpeningTitle" Text="NanoParty" />
+            <Label Name="OpeningHint" Text="{Loc 'nanoparty-screen-opening'}" />
+            <Control MinHeight="6" />
+            <Label Name="OpeningList" Text="{Loc 'nanoparty-screen-opening-contestants'}" />
+            <nano:BroadcastTable Name="Chosen" />
+        </BoxContainer>
+
+        <nano:BroadcastRules Name="Rules" VerticalAlignment="Center" Margin="24 0" />
+
+        <BoxContainer Name="Results" Orientation="Vertical" VerticalAlignment="Center" SeparationOverride="10" Margin="24 0">
+            <Label Name="ResultsTitle" Text="{Loc 'nanoparty-screen-results'}" />
+            <nano:BroadcastTable Name="Table" />
+        </BoxContainer>
+
+        <BoxContainer Name="Bottom" Orientation="Vertical" VerticalAlignment="Bottom" SeparationOverride="4">
+            <PanelContainer Name="WinnerPanel" HorizontalAlignment="Left">
+                <BoxContainer Orientation="Vertical">
+                    <Label Name="WinnerTitle" />
+                    <Label Name="WinnerName" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer Name="CameraPanel" HorizontalAlignment="Left">
+                <Label Name="CameraName" />
+            </PanelContainer>
+            <BoxContainer Name="Numbers" Orientation="Horizontal" SeparationOverride="3" />
+            <PanelContainer Name="HostPanel">
+                <nano:BroadcastText Name="Host" />
+            </PanelContainer>
+        </BoxContainer>
+    </Control>
+</Control>
