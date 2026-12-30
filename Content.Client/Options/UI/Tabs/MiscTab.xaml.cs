@@ -11,6 +11,7 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client.Options.UI.Tabs;
@@ -23,6 +24,7 @@ public sealed partial class MiscTab : Control
     //[Dependency] private IPlayerManager _playerManager = default!; // no longer used
     // </Trauma>
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _config = default!;
 
     public MiscTab()
     {
@@ -47,6 +49,11 @@ public sealed partial class MiscTab : Control
         // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
         ShowOocPatronColor.Visible = _linkAccount.IsPatron(); // Trauma - use rmc patron system
 
+        Control.AddOptionDropDown(BWCVars.Language, LanguageChoice,
+            [new("ru-RU", "Русский"), new("en-US", "English")]);
+        Control.AddOptionCheckBox(BWCVars.TranslateIncoming, TranslateIncoming);
+        Control.AddOptionCheckBox(BWCVars.TranslateOutgoing, TranslateOutgoing);
+
         Control.AddOptionDropDown(CVars.InterfaceTheme, DropDownHudTheme, themeEntries);
         Control.AddOptionDropDown(CCVars.UILayout, DropDownHudLayout, layoutEntries);
 
@@ -68,5 +75,22 @@ public sealed partial class MiscTab : Control
         Control.AddOptionCheckBox(CCVars.InterfaceChatFollowButton, ChatFollowButton);
 
         Control.Initialize();
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        _config.OnValueChanged(BWCVars.ChatTranslationEnabled, UpdateTranslationStatus, true);
+    }
+
+    protected override void ExitedTree()
+    {
+        _config.UnsubValueChanged(BWCVars.ChatTranslationEnabled, UpdateTranslationStatus);
+        base.ExitedTree();
+    }
+
+    private void UpdateTranslationStatus(bool enabled)
+    {
+        TranslationUnavailable.Visible = !enabled;
     }
 }

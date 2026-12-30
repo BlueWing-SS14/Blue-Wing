@@ -73,6 +73,7 @@ internal sealed partial class ChatManager : IChatManager
     public void Initialize()
     {
         _netManager.RegisterNetMessage<MsgChatMessage>();
+        _netManager.RegisterNetMessage<MsgChatTranslation>();
         _netManager.RegisterNetMessage<MsgDeleteChatMessagesBy>();
 
         _configurationManager.OnValueChanged(CCVars.OocEnabled, OnOocEnabledChanged, true);
@@ -363,7 +364,7 @@ internal sealed partial class ChatManager : IChatManager
     }
 
     public void ChatMessageToOne(ChatChannel channel, string message, string wrappedMessage, EntityUid source, bool hideChat, INetChannel client, Color? colorOverride = null, bool recordReplay = false, string? audioPath = null, float audioVolume = 0, NetUserId? author = null,
-        bool canCoalesce = true, bool hidePopup = false) // Trauma
+        bool canCoalesce = true, bool hidePopup = false, bool translate = false) // Trauma
     {
         ApplyEmojiPolicy(channel, ref message, ref wrappedMessage); // RW
 
@@ -374,7 +375,10 @@ internal sealed partial class ChatManager : IChatManager
         wrappedMessage = PrependFollowButtonIfAppropriate(wrappedMessage, source, client);
         var msg = new ChatMessage(channel, message, wrappedMessage, netSource, user?.Key, hideChat, colorOverride, audioPath, audioVolume,
             canCoalesce, hidePopup); // Trauma
-        _netManager.ServerSendMessage(new MsgChatMessage() { Message = msg }, client);
+        if (translate)
+            SendWithTranslation(msg, client, source, author);
+        else
+            _netManager.ServerSendMessage(new MsgChatMessage { Message = msg }, client);
 
         if (!recordReplay)
             return;
@@ -439,7 +443,13 @@ internal sealed partial class ChatManager : IChatManager
         user?.AddEntity(netSource);
 
         var msg = new ChatMessage(channel, message, wrappedMessage, netSource, user?.Key, hideChat, colorOverride, audioPath, audioVolume);
-        _netManager.ServerSendToAll(new MsgChatMessage() { Message = msg });
+        if (channel == ChatChannel.OOC && author != null && _configurationManager.GetCVar(BWCVars.ChatTranslationEnabled))
+        {
+            foreach (var client in _netManager.Channels)
+                SendWithTranslation(msg, client, source, author);
+        }
+        else
+            _netManager.ServerSendToAll(new MsgChatMessage { Message = msg });
 
         if (!recordReplay)
             return;

@@ -24,14 +24,18 @@ namespace Content.Shared.Localizations
             @"mm"
         };
 
-        public void Initialize()
+        public void Initialize(bool english = false)
         {
             var culture = new CultureInfo(Culture);
             var fallbackCulture = new CultureInfo(FallbackCulture);
 
             _loc.LoadCulture(culture);
             _loc.LoadCulture(fallbackCulture);
-            _loc.SetFallbackCulture(fallbackCulture);
+            // English entity names come from prototypes. A Russian fallback would override them.
+            if (english)
+                _loc.SetCulture(fallbackCulture);
+            else
+                _loc.SetFallbackCulture(fallbackCulture);
 
             AddCommonFunctions(culture);
             AddCommonFunctions(fallbackCulture);

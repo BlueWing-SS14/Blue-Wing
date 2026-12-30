@@ -25,6 +25,9 @@ namespace Content.Server.Chat.Managers
         void SendAdminAnnouncement(string message, AdminFlags? flagBlacklist = null, AdminFlags? flagWhitelist = null);
         void SendAdminAnnouncementMessage(ICommonSession player, string message, bool suppressLog = true);
 
+        /// <summary>Send a line only after all hearing and language checks have passed.</summary>
+        void SendWithTranslation(ChatMessage msg, INetChannel client, EntityUid source, NetUserId? author = null);
+
         // Trauma - moved ChatMessageToOne into ISharedChatManager
 
         void ChatMessageToMany(ChatChannel channel, string message, string wrappedMessage, EntityUid source, bool hideChat, bool recordReplay,

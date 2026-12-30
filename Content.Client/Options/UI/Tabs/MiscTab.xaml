@@ -5,6 +5,11 @@
     <BoxContainer Orientation="Vertical">
         <ScrollContainer VerticalExpand="True" HorizontalExpand="True">
             <BoxContainer Orientation="Vertical" Margin="8 8 8 8" VerticalExpand="True">
+                <Label Text="{Loc 'bw-language-title'}" StyleClasses="LabelKeyText"/>
+                <ui:OptionDropDown Name="LanguageChoice" Title="{Loc 'bw-language-choice'}" />
+                <CheckBox Name="TranslateIncoming" Text="{Loc 'bw-translate-incoming'}" />
+                <CheckBox Name="TranslateOutgoing" Text="{Loc 'bw-translate-outgoing'}" />
+                <Label Name="TranslationUnavailable" Text="{Loc 'bw-translate-unavailable'}" />
                 <Label Text="{Loc 'ui-options-general-ui-style'}"
                        StyleClasses="LabelKeyText"/>
                 <ui:OptionDropDown Name="DropDownHudTheme" Title="{Loc 'ui-options-hud-theme'}" />

@@ -89,6 +89,22 @@ public partial class ChatBox : UIWidget
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
         var wrappedMessage = PrepareEmojiMarkup(msg.WrappedMessage, _controller.IsEmojiAllowed(msg.Channel)); // RW
 
+        // Translations arrive independently, so each translated line needs its own slot.
+        if (msg.TranslationId != 0)
+        {
+            _lastLine = null;
+            _lastLineRepeatCount = 0;
+            if (msg.Translation == null)
+            {
+                // A failed request never sends a follow-up. Keep only the recent display slots.
+                if (_translationSlots.Count >= ChatUIController.TranslationWindow)
+                    _translationSlots.Dequeue();
+                _translationSlots.Enqueue((msg.TranslationId, Contents.EntryCount));
+            }
+            Contents.AddMessage(FormatLine(wrappedMessage, color, translation: msg.Translation), tagsAllowed: null);
+            return;
+        }
+
         // WD EDIT START
         (string, Color) tup = (wrappedMessage, color); // RW
 
@@ -157,7 +173,26 @@ public partial class ChatBox : UIWidget
         _controller.UpdateHighlights(highlighs);
     }
 
+    private readonly Queue<(long Id, int Index)> _translationSlots = new();
+
+    internal void UpdateTranslation(ChatMessage msg)
+    {
+        foreach (var (id, index) in _translationSlots)
+        {
+            if (id != msg.TranslationId || index >= Contents.EntryCount)
+                continue;
+
+            var wrapped = PrepareEmojiMarkup(msg.WrappedMessage, _controller.IsEmojiAllowed(msg.Channel));
+            var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
+            Contents.ReplaceMessage(index, FormatLine(wrapped, color, translation: msg.Translation));
+            return;
+        }
+    }
+
     public void AddLine(string message, Color color, int repeat = 0)
+        => Contents.AddMessage(FormatLine(message, color, repeat), tagsAllowed: null);
+
+    private FormattedMessage FormatLine(string message, Color color, int repeat = 0, string? translation = null)
     {
         var formatted = new FormattedMessage(4); // WD EDIT // specifying size beforehand smells like a useless microoptimisation, but i'll give them the benefit of doubt
         formatted.PushColor(color);
@@ -172,7 +207,13 @@ public partial class ChatBox : UIWidget
                                 ("size", 8+sizeIncrease)
                                 ));
         } // WD EDIT END
-        Contents.AddMessage(formatted, tagsAllowed: null);
+        if (translation != null)
+        {
+            formatted.PushColor(Color.LightSkyBlue);
+            formatted.AddText("  ↳ " + translation);
+            formatted.Pop();
+        }
+        return formatted;
     }
 
     public void Focus(ChatSelectChannel? channel = null)

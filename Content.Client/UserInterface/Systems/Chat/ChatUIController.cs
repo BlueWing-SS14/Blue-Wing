@@ -197,6 +197,7 @@ public sealed partial class ChatUIController : UIController
         _player.LocalPlayerDetached += OnAttachedChanged;
         _state.OnStateChanged += StateChanged;
         _net.RegisterNetMessage<MsgChatMessage>(OnChatMessage);
+        _net.RegisterNetMessage<MsgChatTranslation>(OnChatTranslation);
         _net.RegisterNetMessage<MsgDeleteChatMessagesBy>(OnDeleteChatMessagesBy);
         SubscribeNetworkEvent<DamageForceSayEvent>(OnDamageForceSay);
         _config.OnValueChanged(CCVars.ChatEnableColorName, (value) => { _chatNameColorsEnabled = value; });
@@ -889,9 +890,30 @@ public sealed partial class ChatUIController : UIController
         chatBox.ChatInput.Input.ForceSubmitText();
     }
 
+    internal const int TranslationWindow = 512;
+
+    private void OnChatTranslation(MsgChatTranslation message)
+    {
+        // Ignore erased lines and late responses. Never replay sounds, highlights or speech bubbles.
+        if (message.Id == 0)
+            return;
+        for (var i = History.Count - 1; i >= Math.Max(0, History.Count - TranslationWindow); i--)
+        {
+            var msg = History[i].Msg;
+            if (msg.TranslationId != message.Id)
+                continue;
+
+            msg.Translation = message.Text;
+            foreach (var chat in _chats)
+                chat.UpdateTranslation(msg);
+            return;
+        }
+    }
+
     private void OnChatMessage(MsgChatMessage message)
     {
         var msg = message.Message;
+        msg.TranslationId = message.TranslationId;
         ProcessChatMessage(msg, !msg.HidePopup); // Trauma - added msg.HidePopup
 
         if ((msg.Channel & ChatChannel.AdminRelated) == 0 ||

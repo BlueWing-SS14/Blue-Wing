@@ -40,6 +40,20 @@ public sealed partial class CustomOutputPanel : Control
 
     public int EntryCount => _entries.Count;
 
+    public void ReplaceMessage(int index, FormattedMessage message)
+    {
+        var follow = _isAtBottom && ScrollFollowing;
+        var old = _entries[index];
+        old.RemoveControls();
+        var entry = new CustomRichTextEntry(message, this, _tagManager, _entManager, tagsAllowed: null);
+        entry.Update(_tagManager, _getFont(), _getContentBox().Width, UIScale);
+        _entries[index] = entry;
+        _totalContentHeight += entry.Height - old.Height;
+        _scrollBar.MaxValue = Math.Max(_scrollBar.Page, _totalContentHeight);
+        if (follow)
+            ScrollToBottom();
+    }
+
     public void UpdateLastMessage(FormattedMessage message)
     {
         var newEnt = new CustomRichTextEntry(message, this, _tagManager, _entManager);
