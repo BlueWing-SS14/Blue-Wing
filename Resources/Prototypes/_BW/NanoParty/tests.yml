@@ -1,0 +1,254 @@
+- type: entity
+  abstract: true
+  id: BaseBWNanoPartyTest
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestSaws
+  components:
+  - type: NanoPartyTest
+    order: 1
+    title: nanoparty-test-saws
+    tagline: nanoparty-test-saws-tagline
+    rules:
+    - nanoparty-test-saws-rule-1
+    - nanoparty-test-saws-rule-2
+    - nanoparty-test-saws-rule-3
+    duration: 90
+    zoom: 1.05
+    light: "#7F868B"
+    tiles:
+      ".": FloorSteelDirty
+      "S": FloorSteelDirty
+      "L": FloorSteelDirty
+      "C": FloorTechMaintDark
+      "#": Plating
+    entities:
+      "C": BWNanoPartyHatch
+      "L": BWNanoPartySpot
+    layout:
+    - "#####################"
+    - "#...................#"
+    - "#.S..S..S...S..S..S.#"
+    - "#....L.........L....#"
+    - "#...................#"
+    - "#.S...##.....##...S.#"
+    - "#.........C.........#"
+    - "#S......C.L.C......S#"
+    - "#.........C.........#"
+    - "#.S...##.....##...S.#"
+    - "#...................#"
+    - "#....L.........L....#"
+    - "#.S..S..S...S..S..S.#"
+    - "#...................#"
+    - "#####################"
+  - type: NanoPartySaws
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestPlates
+  components:
+  - type: NanoPartyTest
+    order: 2
+    title: nanoparty-test-plates
+    tagline: nanoparty-test-plates-tagline
+    rules:
+    - nanoparty-test-plates-rule-1
+    - nanoparty-test-plates-rule-2
+    - nanoparty-test-plates-rule-3
+    duration: 150
+    zoom: 0.95
+    solid: "#Q"
+    light: "#868D91"
+    tiles:
+      "P": Plating
+      "S": Plating
+      "#": Plating
+      "Q": Plating
+    entities:
+      "Q": BWNanoPartySign
+    layout:
+    - "###Q####QQ####Q###"
+    - "#PPPPPPPPPPPPPPPP#"
+    - "#PPSPPPSPPSPPPSPP#"
+    - "#PPPPPPPPPPPPPPPP#"
+    - "#PPPPSPPPPPPSPPPP#"
+    - "QPPPPPPPPPPPPPPPPQ"
+    - "QPPSPPPSPPSPPPSPPQ"
+    - "#PPPPPPPPPPPPPPPP#"
+    - "#PPPPSPPPPPPSPPPP#"
+    - "#PPPPPPPPPPPPPPPP#"
+    - "#PPSPPPSPPSPPPSPP#"
+    - "###Q####QQ####Q###"
+  - type: NanoPartyPlates
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestTunnel
+  components:
+  - type: NanoPartyTest
+    order: 3
+    title: nanoparty-test-tunnel
+    tagline: nanoparty-test-tunnel-tagline
+    rules:
+    - nanoparty-test-tunnel-rule-1
+    - nanoparty-test-tunnel-rule-2
+    - nanoparty-test-tunnel-rule-3
+    duration: 180
+    zoom: 1.25
+    light: "#6A6F73"
+    tiles:
+      "=": FloorConcrete
+      "S": FloorConcrete
+      "t": FloorConcrete
+      "b": FloorConcrete
+      "D": FloorTechMaintDark
+      "N": FloorTechMaintDark
+      "#": Plating
+    entities:
+      "=": BWNanoPartySleepers
+      "S": BWNanoPartySleepers
+      "t": BWNanoPartyRailTop
+      "b": BWNanoPartyRailBottom
+    layout:
+    - "#########################"
+    - "#########################"
+    - "#########################"
+    - "##N##N##N##N#N##N##N##N##"
+    - "##D##D##D##D#D##D##D##D##"
+    - "#ttttttttttttttttttttttt#"
+    - "#SS=SS=SS=SS=SS=SS=SS=SS#"
+    - "#bbbbbbbbbbbbbbbbbbbbbbb#"
+    - "##D##D##D##D#D##D##D##D##"
+    - "##N##N##N##N#N##N##N##N##"
+    - "#########################"
+    - "#########################"
+    - "#########################"
+  - type: NanoPartyTunnel
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestDevice
+  components:
+  - type: NanoPartyTest
+    order: 4
+    title: nanoparty-test-device
+    tagline: nanoparty-test-device-tagline
+    rules:
+    - nanoparty-test-device-rule-1
+    - nanoparty-test-device-rule-2
+    - nanoparty-test-device-rule-3
+    duration: 180
+    zoom: 1
+    light: "#83897F"
+    tiles:
+      ".": FloorSteelDirty
+      "S": FloorSteelDirty
+      "C": FloorTechMaintDark
+      "K": FloorSteelDirty
+      "#": Plating
+    entities:
+      "C": BWNanoPartyHatch
+      "K": BWNanoPartyCover
+    layout:
+    - "###################"
+    - "#S...S...S...S...S#"
+    - "#.................#"
+    - "#..K...KK.KK...K..#"
+    - "#..K...........K..#"
+    - "#S..............S.#"
+    - "#.....K.....K.....#"
+    - "#........C........#"
+    - "#.....K.....K.....#"
+    - "#S..............S.#"
+    - "#..K...........K..#"
+    - "#..K...KK.KK...K..#"
+    - "#.................#"
+    - "#S...S...S...S...S#"
+    - "###################"
+  - type: NanoPartyDevice
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestMinefield
+  components:
+  - type: NanoPartyTest
+    order: 5
+    title: nanoparty-test-minefield
+    tagline: nanoparty-test-minefield-tagline
+    rules:
+    - nanoparty-test-minefield-rule-1
+    - nanoparty-test-minefield-rule-2
+    - nanoparty-test-minefield-rule-3
+    duration: 120
+    race: true
+    zoom: 0.8
+    light: "#7C7A6C"
+    tiles:
+      "m": FloorDirt
+      "S": FloorConcrete
+      "H": FloorConcrete
+      "-": FloorConcrete
+      "F": FloorConcrete
+      "#": Plating
+    entities:
+      "F": BWNanoPartyFinish
+    layout:
+    - "################################################"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "#H---SS-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-FF#"
+    - "################################################"
+  - type: NanoPartyMinefield
+    damage:
+      types:
+        Blunt: 25
+
+- type: entity
+  parent: BaseBWNanoPartyTest
+  id: BWNanoPartyTestFactory
+  components:
+  - type: NanoPartyTest
+    order: 6
+    title: nanoparty-test-factory
+    tagline: nanoparty-test-factory-tagline
+    rules:
+    - nanoparty-test-factory-rule-1
+    - nanoparty-test-factory-rule-2
+    - nanoparty-test-factory-rule-3
+    duration: 180
+    zoom: 1.18
+    light: "#85806F"
+    tiles:
+      ".": FloorSteelDirty
+      "S": FloorSteelDirty
+      "B": FloorSteelDirty
+      "K": FloorSteelDirty
+      "p": FloorTechMaint
+      "#": Plating
+    entities:
+      "K": BWNanoPartyCover
+    layout:
+    - "#######################"
+    - "#..B...B...B...B...B..#"
+    - "#.....................#"
+    - "#....S....S.S....S....#"
+    - "#B...KK.........KK...B#"
+    - "#......p.p.p.p.p......#"
+    - "#..K...............K..#"
+    - "#B.K..p.p.KKK.p.p..K.B#"
+    - "#..K...............K..#"
+    - "#......p.p.p.p.p......#"
+    - "#B...KK.........KK...B#"
+    - "#....S....S.S....S....#"
+    - "#.....................#"
+    - "#..B...B...B...B...B..#"
+    - "#######################"
+  - type: NanoPartyFactory

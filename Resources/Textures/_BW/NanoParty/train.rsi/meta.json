@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made for Blue Wing by Tools/_BW/nanoparty_sprites.py",
+  "size": {
+    "x": 160,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "loco"
+    },
+    {
+      "name": "ore"
+    },
+    {
+      "name": "tank"
+    }
+  ]
+}

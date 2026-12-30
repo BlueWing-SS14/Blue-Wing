@@ -1,0 +1,176 @@
+- type: entity
+  abstract: true
+  id: BaseBWNanoPartyThing
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyWall
+  name: bulkhead
+  description: Someone has scratched a tally into the paint.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    noRot: true
+    drawdepth: Walls
+    sprite: _BW/NanoParty/wall.rsi
+    state: wall
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Occluder
+
+- type: entity
+  parent: BWNanoPartyWall
+  id: BWNanoPartySign
+  name: symbol panel
+  description: Shows the symbol that is safe to stand on.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Walls
+    sprite: _BW/NanoParty/sign.rsi
+    layers:
+    - state: blank
+      map: [ sign ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NanoPartyVisuals.Plate:
+        sign:
+          Blank: { state: blank }
+          Cross: { state: cross }
+          Square: { state: square }
+          Circle: { state: circle }
+  - type: NanoPartySign
+
+- type: entity
+  parent: BWNanoPartyWall
+  id: BWNanoPartyShutter
+  name: niche shutter
+  description: It opens only when the show needs it to.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Doors
+    sprite: _BW/NanoParty/shutter.rsi
+    state: closed
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+
+- type: entity
+  parent: BWNanoPartyWall
+  id: BWNanoPartyCover
+  name: concrete block
+  description: Full of chips. Most of them are bullet holes.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: Objects
+    sprite: _BW/NanoParty/cover.rsi
+    state: block
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Occluder
+    enabled: false
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyHatch
+  name: supply hatch
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _BW/NanoParty/hatch.rsi
+    state: hatch
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartyFinish
+  name: finish
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _BW/NanoParty/hatch.rsi
+    state: finish
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartySleepers
+  name: rails
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    noRot: true
+    drawdepth: FloorObjects
+    sprite: _BW/NanoParty/rails.rsi
+    state: middle
+
+- type: entity
+  parent: BWNanoPartySleepers
+  id: BWNanoPartyRailTop
+  components:
+  - type: Sprite
+    state: top
+
+- type: entity
+  parent: BWNanoPartySleepers
+  id: BWNanoPartyRailBottom
+  components:
+  - type: Sprite
+    state: bottom
+
+- type: entity
+  parent: BaseBWNanoPartyThing
+  id: BWNanoPartySpot
+  name: spotlight
+  components:
+  - type: Transform
+    anchored: true
+  - type: PointLight
+    radius: 6
+    energy: 1.4
+    color: "#D9CFAE"
+    castShadows: false

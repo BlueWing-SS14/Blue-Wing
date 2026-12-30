@@ -1,0 +1,25 @@
+- type: entity
+  id: ComputerTelevision
+  components:
+  - type: NanoPartyTelevision
+    picture:
+      sprite: _BW/NanoParty/television.rsi
+      state: wooden
+  - type: Speech
+    speechVerb: Default
+  - type: UserInterface
+    interfaces:
+      enum.NanoPartyTelevisionUiKey.Key:
+        type: NanoPartyTelevisionBoundUserInterface
+
+- type: entity
+  id: WallmountTelevision
+  components:
+  - type: NanoPartyTelevision
+    picture:
+      sprite: _BW/NanoParty/television_wall.rsi
+      state: wall
+  - type: UserInterface
+    interfaces:
+      enum.NanoPartyTelevisionUiKey.Key:
+        type: NanoPartyTelevisionBoundUserInterface

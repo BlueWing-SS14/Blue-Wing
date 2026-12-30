@@ -1,0 +1,51 @@
+<terminal:TerminalWindow xmlns="https://spacestation14.io"
+                         xmlns:terminal="clr-namespace:Content.Client._BW.Terminal"
+                         MinSize="820 560"
+                         SetSize="860 620"
+                         Title="{Loc 'nanoparty-control-title'}">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalExpand="True">
+            <terminal:TerminalSection Title="{Loc 'nanoparty-control-contestants'}" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                    <LineEdit Name="Search" PlaceHolder="{Loc 'nanoparty-control-search'}" />
+                    <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                        <BoxContainer Orientation="Vertical">
+                            <Label Name="Nobody" Text="{Loc 'nanoparty-control-nobody'}" StyleClasses="TerminalHint" HorizontalAlignment="Center" Margin="0 12" />
+                            <BoxContainer Name="Candidates" Orientation="Vertical" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                    <Label Name="Chosen" StyleClasses="TerminalHint" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                        <Button Name="ChooseAll" Text="{Loc 'nanoparty-control-choose-all'}" HorizontalExpand="True" />
+                        <Button Name="Clear" Text="{Loc 'nanoparty-control-clear'}" HorizontalExpand="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </terminal:TerminalSection>
+            <BoxContainer Orientation="Vertical" SeparationOverride="6" SetWidth="370">
+                <terminal:TerminalSection Title="{Loc 'nanoparty-control-programme'}" VerticalExpand="True">
+                    <ScrollContainer HScrollEnabled="False">
+                        <BoxContainer Name="Programme" Orientation="Vertical" />
+                    </ScrollContainer>
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'nanoparty-control-conditions'}">
+                    <BoxContainer Orientation="Vertical">
+                        <CheckBox Name="Announce" Text="{Loc 'nanoparty-control-announce'}" Pressed="True" />
+                        <CheckBox Name="Shuffle" Text="{Loc 'nanoparty-control-shuffle'}" />
+                        <CheckBox Name="LosersStay" Text="{Loc 'nanoparty-control-losers-stay'}" />
+                        <terminal:TerminalText Name="LosersHint" Visible="False" />
+                    </BoxContainer>
+                </terminal:TerminalSection>
+                <terminal:TerminalSection Title="{Loc 'nanoparty-control-state'}">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="4">
+                        <Label Name="Stage" StyleClasses="TerminalBig" HorizontalAlignment="Center" />
+                        <Label Name="Detail" StyleClasses="TerminalHint" HorizontalAlignment="Center" />
+                        <Label Name="Reply" HorizontalAlignment="Center" Visible="False" />
+                        <Button Name="Start" Text="{Loc 'nanoparty-control-start'}" StyleClasses="positive" />
+                        <Button Name="Stop" Text="{Loc 'nanoparty-control-stop'}" StyleClasses="negative" />
+                    </BoxContainer>
+                </terminal:TerminalSection>
+            </BoxContainer>
+        </BoxContainer>
+        <terminal:TerminalFooter Left="NanoParty" Right="{Loc 'nanoparty-control-footer'}" />
+    </BoxContainer>
+</terminal:TerminalWindow>
