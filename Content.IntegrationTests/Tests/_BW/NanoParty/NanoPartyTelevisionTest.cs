@@ -67,6 +67,59 @@ public sealed class NanoPartyTelevisionTest : NanoPartyTestBase
     }
 
     [Test]
+    public async Task ViewFollowsWatcher()
+    {
+        var players = await CreatePlayers(3);
+        var (watcher, body) = players[0];
+        var televisions = new EntityUid[2];
+        var ui = Server.System<UserInterfaceSystem>();
+        await Server.WaitPost(() =>
+        {
+            for (var i = 0; i < televisions.Length; i++)
+            {
+                televisions[i] = SSpawnAtPosition("ComputerTelevision", SComp<TransformComponent>(body).Coordinates.Offset(new Vector2(0.5f, 0)));
+                SEntMan.RemoveComponent<Content.Server.Power.Components.ApcPowerReceiverComponent>(televisions[i]);
+            }
+        });
+        await RunTicksSync(10);
+
+        await Play(players.Skip(1).Select(player => player.Session), "BWNanoPartyTestSaws");
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var television in televisions)
+            {
+                Assert.That(ui.TryOpenUi(television, NanoPartyTelevisionUiKey.Key, body));
+            }
+        });
+        await RunTicksSync(5);
+        var camera = SGetEntity(Show.Camera);
+        Assert.That(watcher.ViewSubscriptions, Has.Member(camera));
+
+        await Server.WaitPost(() => ui.CloseUi(televisions[0], NanoPartyTelevisionUiKey.Key, body));
+        await RunTicksSync(5);
+        Assert.That(watcher.ViewSubscriptions, Has.Member(camera), "Closing one set turned off the other");
+
+        EntityUid other = default;
+        await Server.WaitPost(() =>
+        {
+            other = SSpawnAtPosition("MobHuman", SComp<TransformComponent>(body).Coordinates);
+            Minds.Visit(Minds.GetMind(body)!.Value, other);
+        });
+        await RunTicksSync(5);
+        Assert.That(watcher.AttachedEntity, Is.EqualTo(other));
+        Assert.That(watcher.ViewSubscriptions, Has.No.Member(camera), "The picture followed the watcher into another body");
+
+        await Server.WaitPost(() => Minds.UnVisit(Minds.GetMind(body)!.Value));
+        await RunTicksSync(5);
+        Assert.That(watcher.AttachedEntity, Is.EqualTo(body));
+        Assert.That(watcher.ViewSubscriptions, Has.Member(camera), "The open set shows nothing after the return");
+
+        await Server.WaitPost(() => ui.CloseUi(televisions[1], NanoPartyTelevisionUiKey.Key, body));
+        await RunTicksSync(5);
+        Assert.That(watcher.ViewSubscriptions, Is.Empty);
+    }
+
+    [Test]
     public async Task ContestantSeesHud()
     {
         var players = await CreatePlayers(2);

@@ -28,6 +28,8 @@ public sealed partial class NanoPartySystem
         SubscribeLocalEvent<NanoPartyTelevisionComponent, ComponentShutdown>(OnTelevisionShutdown);
         SubscribeLocalEvent<NanoPartyTelevisionComponent, PowerChangedEvent>(OnTelevisionPowerChanged);
         SubscribeLocalEvent<NanoPartyContestantComponent, EntitySpokeEvent>(OnContestantSpoke);
+        SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
 
         Subs.BuiEvents<NanoPartyTelevisionComponent>(NanoPartyTelevisionUiKey.Key, subs =>
         {
@@ -75,6 +77,27 @@ public sealed partial class NanoPartySystem
             if (key.Session.AttachedEntity is { } watcher && watcher != args.Actor)
                 continue;
 
+            SetView(key, null);
+            _viewers.Remove(key);
+        }
+    }
+
+    private void OnPlayerAttached(PlayerAttachedEvent args)
+    {
+        foreach (var (uid, key) in Ui.GetActorUis(args.Entity))
+        {
+            if (key is not NanoPartyTelevisionUiKey.Key || !TryComp<NanoPartyTelevisionComponent>(uid, out var television))
+                continue;
+
+            _viewers.TryAdd((uid, args.Player), null);
+            UpdateViewers((uid, television));
+        }
+    }
+
+    private void OnPlayerDetached(PlayerDetachedEvent args)
+    {
+        foreach (var key in _viewers.Keys.Where(key => key.Session == args.Player).ToArray())
+        {
             SetView(key, null);
             _viewers.Remove(key);
         }
@@ -146,13 +169,17 @@ public sealed partial class NanoPartySystem
         if (old == camera)
             return;
 
-        if (old is { } previous && Exists(previous))
+        _viewers[key] = camera;
+
+        if (old is { } previous
+            && Exists(previous)
+            && !_viewers.Any(viewer => viewer.Key.Session == key.Session && viewer.Value == previous))
+        {
             _viewSubscriber.RemoveViewSubscriber(previous, key.Session);
+        }
 
         if (camera is { } next && Exists(next))
             _viewSubscriber.AddViewSubscriber(next, key.Session);
-
-        _viewers[key] = camera;
     }
 
     public void Say(ProtoId<LocalizedDatasetPrototype> lines, params (string, object)[] args)
