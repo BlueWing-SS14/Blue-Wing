@@ -5,6 +5,10 @@
 # This configuration file contains **some popular** options most often changed by sandboxers and server hosts, along with a description of what they do.
 # Look at the end of the file for a list of all options available if it's not listed here.
 
+# Optional local LibreTranslate service. See Tools/_BW/Translation/README.md.
+[bw.translation]
+enabled = false
+
 [net]
 # The ticks per second the server runs at.
 # Lower values mean less load on the server, but also less responsiveness.

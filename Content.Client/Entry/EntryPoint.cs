@@ -25,6 +25,7 @@ using Content.Client.UserInterface;
 using Content.Client.Viewport;
 using Content.Client.Voting;
 using Content.Shared.Ame.Components;
+using Content.Shared.CCVar;
 using Content.Shared.Localizations;
 using Robust.Client;
 using Robust.Client.Graphics;
@@ -94,7 +95,7 @@ namespace Content.Client.Entry
             Dependencies.BuildGraph();
             Dependencies.InjectDependencies(this);
 
-            _contentLoc.Initialize();
+            _contentLoc.Initialize(english: _configManager.GetCVar(BWCVars.Language) == "en-US");
             _componentFactory.DoAutoRegistrations();
             _componentFactory.IgnoreMissingComponents();
 

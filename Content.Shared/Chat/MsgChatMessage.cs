@@ -43,6 +43,10 @@ namespace Content.Shared.Chat
         [NonSerialized]
         public bool Read;
 
+        // Only used for live chat, never serialized into replays.
+        [NonSerialized] public long TranslationId;
+        [NonSerialized] public string? Translation;
+
         // Goobstation Edit - Coalescing Chat, Trauma added HidePopup
         public ChatMessage(ChatChannel channel, string message, string wrappedMessage, NetEntity source, int? senderKey, bool hideChat = false, Color? colorOverride = null, string? audioPath = null, float audioVolume = 0, bool canCoalesce = true, bool hidePopup = false)
         {
@@ -83,9 +87,11 @@ namespace Content.Shared.Chat
         public override MsgGroups MsgGroup => MsgGroups.Command;
 
         public ChatMessage Message = default!;
+        public long TranslationId;
 
         public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
         {
+            TranslationId = buffer.ReadInt64();
             var length = buffer.ReadVariableInt32();
             buffer.AssertAtLeastSize(length);
             using var stream = new MemoryStream(length);
@@ -95,6 +101,7 @@ namespace Content.Shared.Chat
 
         public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
         {
+            buffer.Write(TranslationId);
             var stream = new MemoryStream();
             serializer.SerializeDirect(stream, Message);
             buffer.WriteVariableInt32((int) stream.Length);

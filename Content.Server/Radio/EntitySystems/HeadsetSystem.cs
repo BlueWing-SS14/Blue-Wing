@@ -2,6 +2,7 @@
 using Content.Shared.Whitelist;
 using Content.Trauma.Common.Language.Systems;
 // </Trauma>
+using Content.Server.Chat.Managers;
 using Content.Shared.Chat;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Radio;
@@ -18,6 +19,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     [Dependency] private CommonLanguageSystem _language = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     // </Trauma>
+    [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private RadioSystem _radio = default!;
 
@@ -122,11 +124,10 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         // <Trauma> - check if the mob understands the language and choose the message to show
         {
             var canUnderstand = _language.CanUnderstand(parent, args.Language.ID);
-            var msg = new MsgChatMessage
-            {
-                Message = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
-            };
-            _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
+            if (canUnderstand)
+                _chatManager.SendWithTranslation(args.OriginalChatMsg, actor.PlayerSession.Channel, args.MessageSource);
+            else
+                _netMan.ServerSendMessage(new MsgChatMessage { Message = args.LanguageObfuscatedChatMsg }, actor.PlayerSession.Channel);
         }
         // </Trauma>
     }

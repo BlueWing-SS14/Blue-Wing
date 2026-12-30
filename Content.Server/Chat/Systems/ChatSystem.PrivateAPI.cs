@@ -180,6 +180,7 @@ public sealed partial class ChatSystem
 
             // Result is the intermediate message derived from the perceived one via obfuscation
             // Wrapped message is the result wrapped in an "x says y" string
+            var translate = false;
             string result, wrappedMessage;
             if (!language.SpeechOverride.RequireLOS && data.Range <= WhisperClearRange
                 || _examineSystem.InRangeUnOccluded(source, listener, WhisperClearRange)
@@ -187,6 +188,7 @@ public sealed partial class ChatSystem
             {
                 // Scenario 1: the listener can clearly understand the message
                 result = perceivedMessage;
+                translate = canUnderstandLanguage;
                 wrappedMessage = WrapWhisperMessage(source, "chat-manager-entity-whisper-wrap-message", name, result, language, colorOverride);
             }
             else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
@@ -205,7 +207,7 @@ public sealed partial class ChatSystem
                 wrappedMessage = WrapWhisperMessage(source, "chat-manager-entity-whisper-unknown-wrap-message", string.Empty, result, language, colorOverride);
             }
 
-            _chatManager.ChatMessageToOne(ChatChannel.Whisper, result, wrappedMessage, source, false, session.Channel);
+            _chatManager.ChatMessageToOne(ChatChannel.Whisper, result, wrappedMessage, source, false, session.Channel, translate: translate);
             // </Trauma>
         }
 

@@ -86,9 +86,9 @@ public sealed partial class RadioSystem : SharedRadioSystem
         }
 
         if (!_language.CanUnderstand(uid, args.Language.ID))
-            msg = args.LanguageObfuscatedChatMsg;
-
-        _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
+            _netMan.ServerSendMessage(new MsgChatMessage { Message = args.LanguageObfuscatedChatMsg }, actor.PlayerSession.Channel);
+        else
+            _chatManager.SendWithTranslation(msg, actor.PlayerSession.Channel, args.MessageSource);
         // <Trauma>
     }
 

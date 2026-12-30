@@ -5,6 +5,18 @@ namespace Content.Shared.CCVar;
 [CVarDefs]
 public sealed class BWCVars
 {
+    public static readonly CVarDef<string> Language =
+        CVarDef.Create("bw.language", "ru-RU", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> ChatTranslationEnabled =
+        CVarDef.Create("bw.translation.enabled", false, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<bool> TranslateIncoming =
+        CVarDef.Create("bw.translation.incoming", false, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
+    public static readonly CVarDef<bool> TranslateOutgoing =
+        CVarDef.Create("bw.translation.outgoing", false, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
     /// <summary>
     /// Scale for how dark the out-of-vision blind spot is, 0 is no darkening and 1 is completely black.
     /// </summary>

@@ -22,6 +22,7 @@ public partial class ChatBox
     // BW start: the line it would merge into is gone after a clear, merging anyway throws
     private void ResetCoalescence()
     {
+        _translationSlots.Clear();
         _lastLine = null;
         _lastLineRepeatCount = 0;
     }
