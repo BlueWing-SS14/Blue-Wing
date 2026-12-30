@@ -4,8 +4,11 @@ using Content.Server._BW.Gulag;
 using Content.Server.Atmos.Components;
 using Content.Server.Cloning;
 using Content.Server.Ghost;
+using Content.Server.Mech.Systems;
+using Content.Server.Medical;
 using Content.Server.Mind;
 using Content.Server.Preferences.Managers;
+using Content.Server.Storage.EntitySystems;
 using Content.Medical.Common.Body;
 using Content.Shared._BW.NanoParty;
 using Content.Shared.ActionBlocker;
@@ -21,6 +24,8 @@ using Content.Shared.Ghost.Systems;
 using Content.Shared.Gibbing;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Components;
+using Content.Shared.Mech.Components;
+using Content.Shared.Medical.Cryogenics;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -30,6 +35,7 @@ using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.Station.Systems;
+using Content.Shared.Storage.Components;
 using Content.Shared.Temperature.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -56,10 +62,13 @@ public sealed partial class NanoPartySystem
 
     [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private CloningSystem _cloning = default!;
+    [Dependency] private CryoPodSystem _cryoPod = default!;
+    [Dependency] private EntityStorageSystem _entityStorage = default!;
     [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private GibbingSystem _gibbing = default!;
     [Dependency] private GulagSystem _gulag = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
+    [Dependency] private MechSystem _mech = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -246,6 +255,9 @@ public sealed partial class NanoPartySystem
         }
 
         _buckle.TryUnbuckle(original, original, popup: false);
+        if (_container.TryGetContainingContainer(original, out var container))
+            contestant.Container = (container.Owner, container.ID);
+
         _container.TryRemoveFromContainer(original, true);
 
         var from = Transform(original).Coordinates;
@@ -375,7 +387,7 @@ public sealed partial class NanoPartySystem
             if (contestant.Original is { } original && !TerminatingOrDeleted(original) && contestant.ReturnTo is { } place)
             {
                 if (returns(contestant))
-                    PutBack(original, place);
+                    PutBack(contestant, original, place);
                 else
                     Erase(contestant, original);
             }
@@ -391,13 +403,41 @@ public sealed partial class NanoPartySystem
             : _ticker.GetObserverSpawnPoint();
     }
 
-    private void PutBack(EntityUid original, EntityCoordinates place)
+    private void PutBack(NanoPartyContestant contestant, EntityUid original, EntityCoordinates place)
     {
-        place = GetReturnPlace(place);
-        _transform.SetCoordinates(original, place);
+        _transform.SetCoordinates(original, GetReturnPlace(place));
         _transform.AttachToGridOrMap(original);
-        SpawnAtPosition(FlashId, place);
-        _audio.PlayPvs(ArriveSound, place);
+        if (contestant.Container is { } container)
+            PutInside(original, container.Owner, container.Id);
+
+        var arrived = _transform.GetMoverCoordinates(original);
+        SpawnAtPosition(FlashId, arrived);
+        _audio.PlayPvs(ArriveSound, arrived);
+    }
+
+    private void PutInside(EntityUid original, EntityUid owner, string id)
+    {
+        if (TerminatingOrDeleted(owner) || !_container.TryGetContainer(owner, id, out var container))
+            return;
+
+        // These set the occupant up on their own, a bare insert would leave a pilot without controls.
+        if (TryComp<MechComponent>(owner, out var mech) && container == mech.PilotSlot)
+        {
+            _mech.TryInsert(owner, original, mech);
+        }
+        else if (TryComp<CryoPodComponent>(owner, out var pod) && container == pod.BodyContainer)
+        {
+            _cryoPod.InsertBody(owner, original, pod);
+        }
+        else if (TryComp<EntityStorageComponent>(owner, out var storage) && container == storage.Contents)
+        {
+            if (_entityStorage.CanInsert(original, owner, storage))
+                _entityStorage.Insert(original, owner, storage);
+        }
+        else
+        {
+            _container.Insert(original, container);
+        }
     }
 
     private void Erase(NanoPartyContestant contestant, EntityUid original)

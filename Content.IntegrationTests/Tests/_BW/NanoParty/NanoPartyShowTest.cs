@@ -3,13 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Server._BW.NanoParty;
 using Content.Server.GameTicking;
+using Content.Server.Mech.Systems;
+using Content.Server.Medical;
+using Content.Server.Storage.EntitySystems;
 using Content.Shared._BW.NanoParty;
 using Content.Shared.Ghost.Components;
 using Content.Shared.Ghost.Systems;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
+using Content.Shared.Mech.Components;
+using Content.Shared.Medical.Cryogenics;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Components;
+using Content.Shared.Silicons.StationAi;
+using Content.Shared.Storage.Components;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -157,6 +166,105 @@ public sealed class NanoPartyShowTest : NanoPartyTestBase
                 Assert.That(session.AttachedEntity, Is.EqualTo(body));
                 Assert.That(SMetaData(body).EntityPaused, Is.False);
             }
+        });
+    }
+
+    [TestCase("MechRipley")]
+    [TestCase("CryoPod")]
+    [TestCase("LockerSteel")]
+    public async Task ContainedBodyReturnsInside(string prototype)
+    {
+        var players = await CreatePlayers(2);
+        var body = players[0].Body;
+        EntityUid holder = default;
+        await Server.WaitAssertion(() =>
+        {
+            holder = SSpawnAtPosition(prototype, SComp<TransformComponent>(body).Coordinates);
+            var inside = prototype switch
+            {
+                "MechRipley" => Server.System<MechSystem>().TryInsert(holder, body),
+                "CryoPod" => Server.System<CryoPodSystem>().InsertBody(holder, body, SComp<CryoPodComponent>(holder)),
+                _ => Server.System<EntityStorageSystem>().Insert(body, holder),
+            };
+            Assert.That(inside);
+        });
+        await RunTicksSync(5);
+        CheckInside(body, holder);
+
+        await Play(players.Select(player => player.Session), Saws);
+        Assert.That(SMetaData(body).EntityPaused, "The real body is not put away");
+        Assert.That(SHasComp<MechPilotComponent>(body), Is.False);
+
+        await Server.WaitPost(() => Party.Stop(null));
+        await RunTicksSync(5);
+        Assert.That(players[0].Session.AttachedEntity, Is.EqualTo(body));
+        Assert.That(SMetaData(body).EntityPaused, Is.False);
+        CheckInside(body, holder);
+    }
+
+    private void CheckInside(EntityUid body, EntityUid holder)
+    {
+        Assert.That(Server.System<SharedContainerSystem>().TryGetContainingContainer(body, out var container), "The body is outside");
+        Assert.Multiple(() =>
+        {
+            Assert.That(container!.Owner, Is.EqualTo(holder));
+            Assert.That(SHasComp<MechPilotComponent>(body), Is.EqualTo(SHasComp<MechComponent>(holder)));
+            Assert.That(SHasComp<RelayInputMoverComponent>(body), Is.EqualTo(SHasComp<MechComponent>(holder)));
+            Assert.That(SHasComp<InsideCryoPodComponent>(body), Is.EqualTo(SHasComp<CryoPodComponent>(holder)));
+            Assert.That(SHasComp<InsideEntityStorageComponent>(body), Is.EqualTo(SHasComp<EntityStorageComponent>(holder)));
+        });
+    }
+
+    [Test]
+    public async Task StationAiReturnsToCore()
+    {
+        var players = await CreatePlayers(2);
+        var session = players[0].Session;
+        EntityUid core = default;
+        EntityUid brain = default;
+        await Server.WaitAssertion(() =>
+        {
+            var place = SComp<TransformComponent>(players[0].Body).Coordinates;
+            core = SSpawnAtPosition("PlayerStationAiEmpty", place);
+            brain = SSpawnAtPosition("StationAiBrain", place);
+            var containers = Server.System<SharedContainerSystem>();
+            Assert.That(containers.Insert(brain, containers.GetContainer(core, StationAiCoreComponent.Container)));
+            Minds.TransferTo(Minds.GetMind(players[0].Body)!.Value, brain);
+        });
+        await RunTicksSync(5);
+        Assert.That(session.AttachedEntity, Is.EqualTo(brain));
+
+        await Play(players.Select(player => player.Session), Saws);
+        Assert.That(session.AttachedEntity, Is.EqualTo(Body(session)));
+
+        await Server.WaitPost(() => Party.Stop(null));
+        await RunTicksSync(5);
+        Assert.That(session.AttachedEntity, Is.EqualTo(brain));
+        Assert.That(Server.System<SharedStationAiSystem>().TryGetHeld(new Entity<StationAiCoreComponent?>(core, null), out var held), "The core is empty");
+        Assert.That(held, Is.EqualTo(brain));
+        Assert.That(SHasComp<RelayInputMoverComponent>(brain), "The AI cannot move its eye");
+    }
+
+    [Test]
+    public async Task LostContainerLeavesBodyOutside()
+    {
+        var players = await CreatePlayers(2);
+        var body = players[0].Body;
+        EntityUid locker = default;
+        await Server.WaitAssertion(() =>
+        {
+            locker = SSpawnAtPosition("LockerSteel", SComp<TransformComponent>(body).Coordinates);
+            Assert.That(Server.System<EntityStorageSystem>().Insert(body, locker));
+        });
+        await Play(players.Select(player => player.Session), Saws);
+        await Server.WaitPost(() => SDeleteNow(locker));
+        await Server.WaitPost(() => Party.Stop(null));
+        await RunTicksSync(5);
+        Assert.Multiple(() =>
+        {
+            Assert.That(players[0].Session.AttachedEntity, Is.EqualTo(body));
+            Assert.That(SMetaData(body).EntityPaused, Is.False);
+            Assert.That(Server.System<SharedContainerSystem>().IsEntityInContainer(body), Is.False);
         });
     }
 

@@ -14,6 +14,7 @@ public sealed class NanoPartyContestant(int number, NetUserId user, string name)
     public EntityUid Mind;
     public EntityUid? Original;
     public EntityCoordinates? ReturnTo;
+    public (EntityUid Owner, string Id)? Container;
     public EntityUid? Body;
     public EntityUid? Spectator;
     public EntityUid? Camera;
