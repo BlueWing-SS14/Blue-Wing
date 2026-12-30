@@ -474,3 +474,12 @@ Entries:
   id: 14
   time: '2026-12-30T00:35:00.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/37
+- author: AwareFoxy
+  changes:
+  - type: Add
+    message: >-
+      Добавлен автоперевод чата для иностранцев и выбор английского языка
+      интерфейса.
+  id: 15
+  time: '2026-12-30T13:08:44.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/39
