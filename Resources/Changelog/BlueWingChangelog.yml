@@ -459,3 +459,18 @@ Entries:
   id: 13
   time: '2026-12-29T08:21:25.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/35
+- author: AwareFoxy
+  changes:
+  - type: Fix
+    message: Автоматы возвращают деньги, если оплаченный товар не удалось выдать.
+  - type: Tweak
+    message: >-
+      Банк закрывается с окончанием раунда. Время в AFK и отключения больше не
+      оплачивается.
+  - type: Fix
+    message: >-
+      Исправлены условия получения бонусов настроения за музыку, победу,
+      напитки, отдых и игрушки.
+  id: 14
+  time: '2026-12-30T00:35:00.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/37
