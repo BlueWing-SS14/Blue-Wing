@@ -1,0 +1,122 @@
+<Document>
+  # Формы нуль-жезла
+  Если применить Нуль-жезл на алтаре, он может принять одну из особых форм.
+
+  ## Замена алтаря
+  Алтарю можно придать другой вид: примените к обычному нужный предмет. Чтобы вернуть всё как было, снимите предмет монтировкой. ВНИМАНИЕ: Нуль-жезл обратно уже не превратить, так что выбирайте с умом.
+
+  ## Нуль-жезл
+  Старый добрый жезл, с которым вы прибываете на станцию. Обычно его тут же меняют, потому что особых способностей у него нет. Но остаться с ним — значит показать всем, насколько вы круты.
+  <Box>
+    <GuideEntityEmbed Entity="Nullrod"/>
+    <GuideEntityEmbed Entity="AltarConvert"/>
+    <GuideEntityEmbed Entity="Crowbar"/>
+  </Box>
+
+  ## Аритмичный нож
+  Время от времени случайно меняет вашу скорость. Поможет догнать нечисть, а может и заставить ползти, когда вы от неё убегаете.
+  <Box>
+    <GuideEntityEmbed Entity="ArrythmicKnife"/>
+    <GuideEntityEmbed Entity="AltarFangs"/>
+    <GuideEntityEmbed Entity="FoodMeatBacon"/>
+  </Box>
+
+  ## Бастион
+  Станьте лордом-защитником. По-настоящему мощный щит: если установить его на плитку, он остановит любую атаку. Ещё с ним можно время от времени делать короткий рывок, который ранит и отбрасывает всех на пути.
+  <Box>
+    <GuideEntityEmbed Entity="Bulwark"/>
+    <GuideEntityEmbed Entity="AltarConvertBlue"/>
+    <GuideEntityEmbed Entity="MakeshiftShield"/>
+  </Box>
+
+  ## Касулл и Шакал
+  Пара святых пистолетов и шикарный пояс к ним. Стреляют только вместе. Чтобы перезарядить, помолитесь.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingBeltHolsterFilledChaplain"/>
+    <GuideEntityEmbed Entity="WeaponPistolCasul"/>
+    <GuideEntityEmbed Entity="WeaponPistolJackal"/>
+    <GuideEntityEmbed Entity="AltarTechnology"/>
+    <GuideEntityEmbed Entity="MicroManipulatorStockPart"/>
+  </Box>
+
+  ## Вера
+  Крохотный пистолет, который лечит людей пулями, и не спрашивайте как. Нечисти те же пули наносят святой урон. Чтобы перезарядить, помолитесь.
+  <Box>
+    <GuideEntityEmbed Entity="WeaponPistolFaith"/>
+    <GuideEntityEmbed Entity="AltarConvertWhite"/>
+    <GuideEntityEmbed Entity="IngotSilver1"/>
+  </Box>
+
+  ## Рука Бога
+  Божье благословение самому верному священнику. Поджигает обычным и святым огнём. Вскрывает двери не хуже монтировки. Снять нельзя.
+  <Box>
+    <GuideEntityEmbed Entity="GodHand"/>
+    <GuideEntityEmbed Entity="AltarChaos"/>
+    <GuideEntityEmbed Entity="SheetPlasma1"/>
+  </Box>
+
+  ## Перчатка Серого императора
+  Ведите грейтайдеров к божьему свету. Изолированная перчатка, в которой есть почти все инструменты, нужные для этого дела. Применяйте в руке, чтобы их переключать. Снять нельзя.
+  <Box>
+    <GuideEntityEmbed Entity="UristHand"/>
+    <GuideEntityEmbed Entity="AltarConvertMaint"/>
+    <GuideEntityEmbed Entity="ClothingHandsGlovesColorYellowBudget"/>
+  </Box>
+
+  ## Пасть Хонкоматери
+  ХОНК! Огромная клоунская маска, в которой живёт сила Хонкоматери. Сбивает с ног ударом. Не удивляйтесь, если клоун её украдёт.
+  <Box>
+    <GuideEntityEmbed Entity="HonkmotherMaw"/>
+    <GuideEntityEmbed Entity="AltarBananium"/>
+    <GuideEntityEmbed Entity="MaterialBananium1"/>
+  </Box>
+
+  ## Святая бензопила
+  Бензопила, которую нельзя снять. Чтобы бить, возьмите её двумя руками. Ну, это бензопила, которая наносит святой урон. Что тут ещё сказать.
+  <Box>
+    <GuideEntityEmbed Entity="HolyChainsaw"/>
+    <GuideEntityEmbed Entity="AltarToolbox"/>
+    <GuideEntityEmbed Entity="ToolboxEmergency"/>
+  </Box>
+
+  ## Святой клеймор
+  DEUS VULT! Выпускает снаряд, который ставит метку. Бейте помеченного, и ваши ушибы, удушье и кровопотеря начнут проходить.
+  <Box>
+    <GuideEntityEmbed Entity="HolyClaymore"/>
+    <GuideEntityEmbed Entity="AltarHeaven"/>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetTemplar"/>
+  </Box>
+
+  ## Ирадомини
+  Мощный арбалет, стреляет только с двух рук. Выпускает одну ОЧЕНЬ мощную святую стрелу, которая исчезает через минуту. Перезаряжается молитвой, и это долго, так что выбирайте место с умом.
+  <Box>
+    <GuideEntityEmbed Entity="WeaponPistolIradomini"/>
+    <GuideEntityEmbed Entity="AltarConvertOrange"/>
+    <GuideEntityEmbed Entity="BowImprovised"/>
+  </Box>
+
+  ## Посох монаха
+  Проще говоря, большая палка. Обрушьте на врага град ударов и отнимите у него выносливость. Отлично подходит, чтобы гоняться за нечистью.
+  <Box>
+    <GuideEntityEmbed Entity="MonkStaff"/>
+    <GuideEntityEmbed Entity="AltarDruid"/>
+    <GuideEntityEmbed Entity="MaterialWoodPlank1"/>
+  </Box>
+
+  ## Копьё Ратвара
+  О, вам больше по душе старые боги? Тогда это ваш Нуль-жезл. Одноручное копьё с силой Ратвара. Вмещает больше химикатов, чем обычные копья, а при броске наносит большой святой урон.
+  <Box>
+    <GuideEntityEmbed Entity="RatvarianSpear"/>
+    <GuideEntityEmbed Entity="AltarClock"/>
+    <GuideEntityEmbed Entity="PowerCellSmallPrinted"/>
+  </Box>
+
+  ## Чётки
+  Любители поддержки, ликуйте. Молитва лечит всех вокруг, а нечисть поблизости, наоборот, ранит.
+  <Box>
+    <GuideEntityEmbed Entity="Rosary"/>
+    <GuideEntityEmbed Entity="AltarSpaceChristian"/>
+    <GuideEntityEmbed Entity="ClothingHeadHatHoodNunHood"/>
+  </Box>
+
+</Document>

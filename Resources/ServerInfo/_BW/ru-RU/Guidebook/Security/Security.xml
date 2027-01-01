@@ -1,0 +1,59 @@
+<!--
+SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 Myakot <30875116+Myakot@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 TurboTrackerss14 <130304754+TurboTrackerss14@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 faint <46868845+ficcialfaint@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aviu00 <93730715+Aviu00@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Ilya246 <57039557+Ilya246@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Служба безопасности
+Для [color=#cb0000]службы безопасности[/color] нет ничего важнее станции и экипажа. Она готова ко всему, а ещё [color=#cb0000]СБ[/color] следит за порядком и сдерживает толпу.
+
+Ей противостоят [textlink="агенты Синдиката" link="Traitors"], [textlink="ядерные оперативники" link="NuclearOperatives"], [textlink="зомби" link="Zombies"] и буйный персонал.
+
+## Состав
+В [color=#cb0000]СБ[/color] работают кадеты, офицеры, детектив и бригмедик. Руководят [color=#cb0000]СБ[/color] смотритель и глава службы безопасности.
+
+  <Box>
+    <GuideEntityEmbed Entity="ToyFigurineSecurity" Caption="Офицер СБ"/>
+    <GuideEntityEmbed Entity="ToyFigurineDetective" Caption="Детектив"/>
+    <GuideEntityEmbed Entity="ToyFigurineBrigmedic" Caption="Бригмедик"/>
+    <GuideEntityEmbed Entity="ToyFigurineWarden" Caption="Смотритель"/>
+    <GuideEntityEmbed Entity="ToyFigurineHeadOfSecurity" Caption="ГСБ"/>
+  </Box>
+
+## Снаряжение
+Если словами не вышло, начните с нелетального. И дубинка-шокер, и станнер замедляют и останавливают нападающего, а наручники не дадут преступнику сбежать и пользоваться руками.
+
+Дубинка бьёт по-разному в зависимости от удара. Лёгкий удар ([color=yellow]левая кнопка[/color]) сразу наносит 60 урона выносливости и через 2 секунды сбивает с ног на 4 секунды. Броня и стимуляторы могут это ослабить или отменить. Между лёгкими ударами проходит 2,5 секунды, и заряда они тратят вдвое больше. Тяжёлый удар ([color=yellow]правая кнопка[/color]) сразу наносит 15 урона выносливости и ещё 40 постепенно. После двух таких ударов накопленный урон доходит до предела (для большинства видов это 100), и цель падает. Она ещё может ползти, но любой новый урон выносливости обездвижит её полностью, и тогда можно надевать наручники. Итого тяжёлыми ударами: либо ударьте дважды, дождитесь падения и ударьте ещё раз, либо быстро ударьте четыре раза подряд.
+  <Box>
+    <GuideEntityEmbed Entity="Stunbaton"/>
+    <GuideEntityEmbed Entity="Handcuffs"/>
+   <GuideEntityEmbed Entity="WeaponDisabler"/>
+  </Box>
+
+## Вспышки
+[color=#a4885c]Вспышка[/color] разгоняет толпу и помогает ловить самых увёртливых: она ослепляет всех вокруг, у кого нет защиты. Ей можно осветить всё вокруг (клавиша [color=yellow]Z[/color]) или ударить кого-то одного в [color=red]режиме вреда[/color]. Во втором случае цель слепнет в [color=yellow]2,5[/color] раза дольше. У [color=#cb0000]СБ[/color] и [color=#a4885c]некоторых[/color] других сотрудников есть защита глаз от вспышек и светошумовых гранат.
+
+Светошумовая граната взрывается с грохотом и сбивает с ног всех вокруг: чем ближе к ней, тем дольше лежать. Некоторые шлемы и полноразмерные гарнитуры, которые есть у [color=#cb0000]СБ[/color] и [color=#a4885c]всего[/color] командования, немного заглушают грохот. С ними можно спокойно бросать гранаты на расстоянии, но не взрывать у себя в руках.
+  <Box>
+    <GuideEntityEmbed Entity="Flash"/>
+    <GuideEntityEmbed Entity="ClothingEyesGlassesSecurity"/>
+    <GuideEntityEmbed Entity="GrenadeFlashBang"/>
+  </Box>
+
+## Летальное оружие
+Если дойдёт до этого, у [color=#cb0000]СБ[/color] есть лазерные карабины, дробовики, пистолеты и автоматы. Огня хватит на любого, кто пойдёт против станции.
+  <Box>
+    <GuideEntityEmbed Entity="WeaponLaserCarbine"/>
+    <GuideEntityEmbed Entity="WeaponShotgunKammerer"/>
+    <GuideEntityEmbed Entity="WeaponPistolMk58"/>
+    <GuideEntityEmbed Entity="WeaponRifleLecter"/>
+  </Box>
+</Document>

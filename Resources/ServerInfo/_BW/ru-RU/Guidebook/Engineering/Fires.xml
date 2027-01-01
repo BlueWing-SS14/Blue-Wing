@@ -1,0 +1,36 @@
+<!--
+SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 Myakot <30875116+Myakot@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 end <72604018+laok233@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Iztok Bajcar <50874197+iztokbajcar@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 MjrLandWhale <brandonemitch@gmail.com>
+SPDX-FileCopyrightText: 2024 Terraspark4941 <terraspark4941@gmail.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Пожары
+  Пожар, пожалуй, самая опасная атмосферная катастрофа на станции.
+
+  <Box>
+    <GuideEntityEmbed Entity="Firelock" Caption=""/>
+    <GuideEntityEmbed Entity="FirelockGlass" Caption=""/>
+  </Box>
+
+  От него газ раскаляется и сильно сжимается. Стоит неосторожно открыть пожарный шлюз или дверь хоть на миг, и всё это хлынет дальше.
+
+  Человек в огне быстро теряет сознание, умирает, а потом и сгорает в пепел. После этого его уже не воскресить.
+
+  ## Как бороться с пожаром
+  Огню нужны топливо и кислород. Уберите что-то одно, и он погаснет: без притока кислорода пожар постепенно задохнётся, без топлива тоже.
+
+  Пожар погаснет и в том случае, если открыть его в космос: весь газ просто улетит. Потом останется [textlink="заделать" link="ExpandingRepairingStation"] [textlink="дыру" link="Spacing"] и снова накачать воздух.
+
+  ## Советы
+  - [bold]Научитесь замечать будущий пожар.[/bold] Если помещение полно горючего газа, рано или поздно какой-нибудь беспечный пассажир его подожжёт. Как можно скорее перекройте туда вход и откачайте газ.
+  - [bold]Сдерживайте газ атмос-голопроектором.[/bold] Если хоть на мгновение пустить газ через пожарный шлюз, опасно станет и в соседних комнатах. И чинить придётся уже их все.
+</Document>

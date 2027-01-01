@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._BW.Guidebook; // BW
 using Content.Client.Guidebook.RichText;
 using Content.Client.UserInterface.ControlExtensions;
 using Content.Client.UserInterface.Controls;
@@ -138,7 +139,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         EntryContainer.Visible = true;
         SearchBar.Text = "";
         EntryContainer.RemoveAllChildren();
-        using var file = _resourceManager.ContentFileReadText(entry.Text);
+        using var file = _resourceManager.ContentFileReadText(TranslatedPages.Translate(_resourceManager, entry.Text)); // BW
 
         SearchContainer.Visible = entry.FilterEnabled;
 

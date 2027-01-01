@@ -1,0 +1,45 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Расширение и починка станции
+  В Space Station 14 игроки часто достраивают станцию или латают дыры после метеоров и прочих неприятностей.
+
+  ## Решётка
+  Решётка — голый каркас из стержней в пустом космосе. Это основа, на которой строят и к которой крепят всё остальное.
+
+  <Box>
+    <GuideEntityEmbed Entity="SheetSteel" Caption=""/>
+    <GuideEntityEmbed Entity="PartRodMetal" Caption=""/>
+  </Box>
+
+  Чтобы положить её, примените стержни к пустому космосу клавишей [color=yellow][bold][keybind="Use"][/bold][/color]. Стержни можно сделать из листов стали в меню строительства.
+
+  Давление решётка не держит: весь газ уйдёт сквозь неё в космос.
+
+  Убрать решётку можно кусачками: примените их клавишей [color=yellow][bold][keybind="Use"][/bold][/color].
+
+  Если игра не даёт положить решётку, значит, рядом с вами висит другой, отдельный кусок. Уберите мешающий кусок кусачками.
+
+  ## Обшивка
+  Обшивка — прочная основа, на которой стоит вся станция.
+
+  <Box>
+    <GuideEntityEmbed Entity="SheetSteel" Caption=""/>
+    <GuideEntityEmbed Entity="FloorTileItemSteel" Caption=""/>
+    <GuideEntityEmbed Entity="FloorTileItemDark" Caption=""/>
+    <GuideEntityEmbed Entity="FloorTileItemWhite" Caption=""/>
+  </Box>
+
+  Чтобы получить её из решётки, примените к решётке сталь или почти любую напольную плитку клавишей [color=yellow][bold][keybind="Use"][/bold][/color]. Обшивка уже держит давление и газы.
+
+  Советуем брать плитку, а не листы стали: из одного листа получается 4 плитки.
+
+  Разобрать обшивку до решётки можно с помощью РСУ.
+
+
+</Document>

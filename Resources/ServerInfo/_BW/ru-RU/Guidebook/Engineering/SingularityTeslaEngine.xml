@@ -1,0 +1,100 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Сингулярность и Тесла
+
+  Эти двигатели дают [color=#a4885c]бесконечную энергию[/color] на всю смену, и ценнее их на станции мало что есть.
+
+  С той же лёгкостью они могут и [color=red]уничтожить всю станцию[/color], поэтому готовьтесь тщательно и следите за ними, чтобы они не [bold]вырвались[/bold].
+
+  # Сборка
+  Начало у обоих двигателей одинаковое, а вот дальше у каждого свои системы и требования.
+
+  ## Сдерживающее поле
+  Поле отталкивает сингулярность или Теслу и не даёт им сбежать.
+
+  Лазеры эмиттеров и само поле могут ранить вас или отбросить далеко в космос. [color=#a4885c]Не касайтесь их[/color], пока они включены.
+
+  <Box>
+    <GuideEntityEmbed Entity="Emitter"/>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator"/>
+    <GuideEntityEmbed Entity="ContainmentField"/>
+  </Box>
+
+  Поле возникает между включёнными генераторами сдерживающего поля, которые питают эмиттеры.
+
+  Генератор создаст поле, если:
+  - он включён,
+  - в пределах 8 плиток есть ещё один генератор поля,
+  - и они стоят на одной прямой.
+
+  То есть поле бывает не длиннее 7 плиток.
+
+  Чтобы включить генератор поля, нажмите на него [color=yellow][bold][keybind="Use"][/bold][/color]. Выключенный не заработает, сколько ни стреляй в него эмиттер. Не забудьте его включить!
+
+  У генератора есть запас энергии, который пополняют выстрелы эмиттера. Когда её достаточно, появляется поле.
+
+  Запас постепенно тает, и вскоре после того, как он дойдёт до нуля, поле исчезнет.
+
+  Пока поле есть, генератор нельзя ни выключить, ни открутить. Сначала дождитесь, пока поле пропадёт.
+
+  <Box>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption=""/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Rotation="90" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Rotation="90" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Rotation="90" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption=""/>
+  </Box>
+
+  ## Эмиттеры
+  Эмиттеры питают генераторы сдерживающего поля.
+
+  <Box>
+    <GuideEntityEmbed Entity="Emitter"/>
+  </Box>
+
+  Их подключают к СВ-кабелю, и они стреляют лазером, пока включены и получают энергию.
+
+  Советуем [color=#a4885c]заблокировать эмиттеры[/color] клавишей [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color], чтобы никакой злоумышленник не выпустил сингулярность или Теслу, просто выключив их.
+
+  ## Ускоритель частиц
+  Ускоритель частиц (УЧ) состоит из нескольких частей и выстреливает разогнанными частицами.
+
+  <Box>
+    <GuideEntityEmbed Entity="ParticleAcceleratorEndCap" Caption="" Margin="0"/>
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="ParticleAcceleratorControlBox" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ParticleAcceleratorFuelChamber" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="CableMV" Caption="" Margin="0"/>
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="ParticleAcceleratorPowerBox" Caption="" Margin="0"/>
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="ParticleAcceleratorEmitterStarboard" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ParticleAcceleratorEmitterFore" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ParticleAcceleratorEmitterPort" Caption="" Margin="0"/>
+  </Box>
+
+  На некоторых станциях уже стоит недостроенный УЧ. Чтобы закончить его, проверьте, что под силовой установкой УЧ лежит СВ-кабель, прикрутите все части и добавьте в каждую НВ-кабель.
+
+  <Box>
+    <GuideEntityEmbed Entity="CableApcStack"/>
+  </Box>
+
+  Потом закройте панели отвёрткой и [color=#a4885c]отсканируйте части[/color] с консоли управления УЧ, чтобы проверить, всё ли работает (без этого УЧ не заработает!). Если консоль говорит, что он не собран, осмотрите части и найдите, чего не хватает.
+
+  <Box>
+    <GuideEntityEmbed Entity="ParticleAcceleratorControlBox"/>
+  </Box>
+
+</Document>
