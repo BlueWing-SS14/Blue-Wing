@@ -16,7 +16,7 @@ evolutionmenu-combat-armclaw-desc =
     Перестраивает одну из ваших рук в чудовищный коготь из кости и плоти: при ударе он впрыскивает длительный яд, который лишает жертву голоса и наносит урон.
     Стоимость: 15 химикатов.
 
-evolutionmenu-combat-dartgun-name = Дартган
+evolutionmenu-combat-dartgun-name = Дротикомёт
 
 evolutionmenu-combat-dartgun-desc =
     Перестраивает одну из ваших рук в жало, которое стреляет дротиками, применяя половину эффекта одного из ваших открытых жал с реагентами.
@@ -71,7 +71,7 @@ evolutionmenu-combat-strainedmuscles-desc =
     Пока способность активна, вы постепенно получаете урон выносливости и в конце концов теряете сознание.
     Бесплатно.
 
-evolutionmenu-sting-blind-name = Жало ослепления
+evolutionmenu-sting-blind-name = Слепящее жало
 
 evolutionmenu-sting-blind-desc =
     Беззвучно ужалить органическую цель, полностью ослепив её на короткое время.
@@ -85,7 +85,7 @@ evolutionmenu-sting-cryo-desc =
     Можно использовать под действием низшей формы.
     Стоимость: 20 химикатов.
 
-evolutionmenu-sting-lethargic-name = Жало апатии
+evolutionmenu-sting-lethargic-name = Летаргическое жало
 
 evolutionmenu-sting-lethargic-desc =
     Впрыснуть органической цели коктейль из анестетиков, который замедляет жертву и на заметное время наносит урон выносливости.
@@ -99,7 +99,7 @@ evolutionmenu-sting-mute-desc =
     Можно использовать под действием низшей формы.
     Стоимость: 20 химикатов.
 
-evolutionmenu-sting-transform-name = Жало превращения
+evolutionmenu-sting-transform-name = Жало трансформации
 
 evolutionmenu-sting-transform-desc =
     Впрыснуть органической цели часть вашего генома, заставляя её тело принять форму того, кого вы выбрали способностью «Смена ДНК».
@@ -135,14 +135,14 @@ evolutionmenu-utility-eyesight-desc =
     Развивает в глазах дополнительные возможности, например включаемое тепловое зрение и защиту от вспышек. В режиме теплового зрения вы становитесь более уязвимы для устройств, выпускающих вспышки.
     Бесплатно.
 
-evolutionmenu-utility-biodegrade-name = Биодеградация
+evolutionmenu-utility-biodegrade-name = Биоразложение
 
 evolutionmenu-utility-biodegrade-desc =
     Вы выплёвываете едкое вещество на любые надетые на вас оковы, позволяя освободиться.
     Если использовать способность, когда вас держат, вы плюнете кислотой в лицо хватающему, ослепив и сбив его с ног.
     Стоимость: 30 химикатов.
 
-evolutionmenu-utility-chameleon-name = Хамелеонья кожа
+evolutionmenu-utility-chameleon-name = Кожа хамелеона
 
 evolutionmenu-utility-chameleon-desc =
     Меняете пигмент кожи под окружение, делая себя невидимым.
@@ -157,14 +157,14 @@ evolutionmenu-utility-voidadapt-desc =
     ВНИМАНИЕ: для использования требуется поглотить не менее 2 органических существ.
     Бесплатно.
 
-evolutionmenu-utility-stims-name = Адреналиновые резервы
+evolutionmenu-utility-stims-name = Запас адреналина
 
 evolutionmenu-utility-stims-desc =
     Выбрасываете дополнительный адреналин в кровь, делая вас почти невосприимчивым к усталости, сбиванию с ног и оглушению.
     Постоянные инъекции ядовиты.
     Стоимость: 30 химикатов.
 
-evolutionmenu-utility-fleshmend-name = Сращивание плоти
+evolutionmenu-utility-fleshmend-name = Заживление плоти
 
 evolutionmenu-utility-fleshmend-desc =
     Накладывает эффект «сращивание плоти», который быстро залечивает механические повреждения, а ожоги и удушье — в меньшем объёме.
@@ -173,7 +173,7 @@ evolutionmenu-utility-fleshmend-desc =
     Исцеление прекращается, пока вы горите.
     Стоимость: 35 химикатов.
 
-evolutionmenu-utility-lastresort-name = Крайняя мера
+evolutionmenu-utility-lastresort-name = Последнее средство
 
 evolutionmenu-utility-lastresort-desc =
     Бросаете текущее тело и сбегаете в виде головного слизня.
@@ -197,7 +197,7 @@ evolutionmenu-utility-hivemindaccess-desc =
     Настраиваете хеморецепторы на связь с ульем, позволяя распознавать и общаться с другими генокрадами, которые также получили эту способность.
     Клавиша по умолчанию: +h
 
-evolutionmenu-utility-absorbbiomatter-name = Поглощение биоматериала
+evolutionmenu-utility-absorbbiomatter-name = Поглощение биоматерии
 
 evolutionmenu-utility-absorbbiomatter-desc =
     Поглощает органический пищевой продукт, позволяя восстановить химикаты в зависимости от его состава.

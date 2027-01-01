@@ -52,7 +52,7 @@ spellbook-event-global-tile-toggle-name = Глобальное перемеще�
 
 spellbook-event-global-tile-toggle-description = Станции это не понравится.
 
-spellbook-apprentice-name = Контракт ученичества
+spellbook-apprentice-name = Договор ученичества
 
 spellbook-apprentice-desc =
     Магический контракт, привязывающий ученика-мага к вашей службе: при использовании он призывает ученика к вам.

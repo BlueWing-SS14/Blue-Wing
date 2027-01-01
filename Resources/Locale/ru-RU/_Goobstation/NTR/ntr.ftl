@@ -21,9 +21,9 @@ ntr-executive-emergency-meds-name = Экстренные медицинские 
 
 ntr-executive-emergency-meds-desc = Небольшой ящик с травматологическими аптечками. После покупки будьте готовы объяснить, зачем вам это понадобилось.
 
-ntr-executive-disablers-name = Ящик с дизейблерами
+ntr-executive-disablers-name = Ящик со станнерами
 
-ntr-executive-disablers-desc = Ящик с 3 дизейблерами и 1 пистолетом-пулемётом-дизейблером. Нанотрейзен не несёт ответственности за любой ущерб, причинённый этим оружием.
+ntr-executive-disablers-desc = Ящик с 3 станнерами и 1 пистолетом-пулемётом-станнером. Нанотрейзен не несёт ответственности за любой ущерб, причинённый этим оружием.
 
 ntr-executive-mats-name = Заказ материалов
 
@@ -73,7 +73,7 @@ ntr-executive-combatmed-name = Боевая аптечка
 
 ntr-executive-combatmed-desc = Для случаев, когда базовой первой помощи уже недостаточно.
 
-ntr-executive-cassette-name = Кассетный плеер руководителя
+ntr-executive-cassette-name = Директорский кассетный плеер
 
 ntr-executive-cassette-desc = Кассетный плеер, чтобы слушать музыку во время важных сделок.
 
@@ -125,7 +125,7 @@ ntr-executive-monitoring-name = Плата сервера мониторинга
 
 ntr-executive-monitoring-desc = Плата для систем мониторинга экипажа. Обращайтесь аккуратно: замена обходится дорого.
 
-ntr-executive-rnd-name = Машинная плата сервера РнД
+ntr-executive-rnd-name = Плата сервера РнД
 
 ntr-executive-rnd-desc = Машинная плата для сборки сервера РнД.
 
@@ -145,7 +145,7 @@ ntr-executive-shuttle-name = Набор для постройки шаттла
 
 ntr-executive-shuttle-desc = Стандартный ящик с 4 плоскими упаковками двигателей, 1 платой бортового компьютера шаттла и 1 плоской упаковкой гироскопа.
 
-ntr-executive-id-name = Плата компьютера для ID-карт
+ntr-executive-id-name = Плата консоли ID-карт
 
 ntr-executive-id-desc = Ценная компьютерная плата для консоли создания ID-карт.
 

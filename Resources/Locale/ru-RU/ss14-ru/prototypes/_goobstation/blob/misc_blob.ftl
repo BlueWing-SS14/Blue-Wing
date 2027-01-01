@@ -1,6 +1,7 @@
 ent-MobMouseBlob = { ent-MobMouse }
     .desc = { ent-MobMouse.desc }
     .suffix = Блоб
+    .gender = female
 ent-SpawnPointGhostBlobRat = Точка появления мыши-блоба
     .desc = { ent-BaseAntagSpawner.desc }
     .suffix = Роль призрака блоба

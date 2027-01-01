@@ -9,5 +9,5 @@ ent-PinpointerGeneric = Универсальный пинпоинтер
     .suffix = Админ
 ent-PinpointerStationGoob = Пинпоинтер станций
     .desc = Ручное отслеживающее устройство, отслеживающее все ближайшие станции. Держите прямо для сохранения точности.
-ent-PinpointerSyndicateNuclearFission = Ядерный пинпоинтер Синдиката
+ent-PinpointerSyndicateNuclearFission = Пинпоинтер ядерной бомбы Синдиката
     .desc = Создан специально для миссий ядерных оперативников: найдите эту ядерную бомбу!

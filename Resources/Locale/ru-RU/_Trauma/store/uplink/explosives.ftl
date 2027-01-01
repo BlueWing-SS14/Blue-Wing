@@ -18,11 +18,11 @@ uplink-flashbang-pen-name = Ручка-светошумовая граната
 
 uplink-flashbang-pen-desc = Светошумовое устройство, спрятанное в обычной ручке. Запал — 4 секунды.
 
-uplink-viscerators-delivery-grenade-name = Граната-доставщик висцераторов
+uplink-viscerators-delivery-grenade-name = Граната с висцераторами
 
 uplink-viscerators-delivery-grenade-desc = Граната, которая при активации выпускает рой висцераторов. Они будут преследовать и кромсать всех, кто не является агентом, в радиусе действия.
 
-uplink-viscerators-delivery-grenade-box-name = Коробка гранат-доставщиков висцераторов
+uplink-viscerators-delivery-grenade-box-name = Коробка гранат с висцераторами
 
 uplink-viscerators-delivery-grenade-box-desc = Коробка с уникальными гранатами: при активации выпускают рой висцераторов, которые будут преследовать и кромсать всех, кто не является оперативником, в радиусе действия.
 

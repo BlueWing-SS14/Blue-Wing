@@ -4,7 +4,7 @@ miner-weapon-selector-pka-description =
     Классический ускоритель снарядов ближнего радиуса, который
     наносит стабильный урон с высокой точностью.
 
-miner-weapon-selector-repeater-name = Протокинетический репитер
+miner-weapon-selector-repeater-name = Прото-кинетический репитер
 
 miner-weapon-selector-repeater-description =
     Оружие средней дальности с очередью: выпускает 3 пули подряд,

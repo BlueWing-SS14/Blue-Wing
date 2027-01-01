@@ -1,10 +1,10 @@
 ent-ClothingOuterArmorRev = Нагрудная пластина
     .desc = Наспех сделанная броня для народа.
-ent-ClothingOuterVestWebRev = Плетёный жилет
+ent-ClothingOuterVestWebRev = Тактический жилет
     .desc = Качественный бронежилет из твёрдого синтетического материала. Удивительно гибкий и лёгкий, несмотря на внушительное бронирование.
 ent-ClothingOuterVestReflectRev = Отражающий жилет
     .desc = Бронежилет с продвинутым экранированием для защиты от энергетического оружия.
-ent-ClothingOuterArmorRevFlame = Броня огнеметчика
+ent-ClothingOuterArmorRevFlame = Броня огнемётчика
     .desc = Тяжёлая броня, полностью защищающая владельца от огня.
 ent-ClothingOuterArmorVenerator = Плащ почитателя
     .desc = Воровство — грех, но святой Бенедикт даже не заметил пропажи.

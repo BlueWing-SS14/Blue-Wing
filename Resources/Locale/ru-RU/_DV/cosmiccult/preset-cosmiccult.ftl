@@ -135,7 +135,7 @@ cosmiccult-ui-deconverted-title = Обращение отменено
 
 cosmiccult-ui-converted-title = Обращён
 
-cosmiccult-ui-roundstart-title = Неведомое
+cosmiccult-ui-roundstart-title = Неизвестное
 
 cosmiccult-ui-converted-text-1 =
     Вас обратили в космического слугу.

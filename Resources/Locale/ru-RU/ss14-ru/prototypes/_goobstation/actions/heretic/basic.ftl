@@ -12,5 +12,5 @@ ent-ActionHereticShapeshift = Смена облика
     .desc = Заклинание, позволяющее принять облик другого существа и получить его способности.
 ent-DisguiseRevertAction = Возврат
     .desc = Вернуться к своей исходной личности.
-ent-ActionToggleAbyssalMask = Переключить маску бездны
+ent-ActionToggleAbyssalMask = Маска бездны
     .desc = Переключает режим ночного видения и режим защиты от страха и вспышек

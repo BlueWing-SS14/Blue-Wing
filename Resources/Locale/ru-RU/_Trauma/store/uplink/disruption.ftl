@@ -2,7 +2,7 @@ uplink-syndicate-access-config-name = Конфигуратор «Cybersun»
 
 uplink-syndicate-access-config-desc = Конфигуратор доступа с логотипом «Cybersun», совместимый со всеми ID, кроме ID Нанотрейзен. Теперь с функцией быстрой смены!
 
-uplink-syndicate-remote-name = Пульт двери Синдиката
+uplink-syndicate-remote-name = Пульт дверей Синдиката
 
 uplink-syndicate-remote-desc = Пульт двери с логотипом Синдиката. Этот работает с доступами агентов Синдиката.
 

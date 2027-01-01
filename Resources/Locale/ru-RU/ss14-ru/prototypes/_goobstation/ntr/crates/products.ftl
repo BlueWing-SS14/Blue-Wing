@@ -1,4 +1,4 @@
-ent-NTRCrateSpesosSmall = Бонус к Спесо
+ent-NTRCrateSpesosSmall = Бонус спесо
     .desc = Тяжёлые времена требуют капиталистических решений.
     .suffix = { ent-CratePrivateSecure.suffix }
 ent-NTRCratePointDisks = Бонус к очкам дисков
@@ -7,8 +7,8 @@ ent-NTRCratePointDisks = Бонус к очкам дисков
 ent-NTRCrateEmergencyMed = Аварийные медицинские припасы
     .desc = Подумайте, как вы объясните это НТ.
     .suffix = { ent-CrateMedicalSecure.suffix }
-ent-NTRCrateDisablers = Ящик с разоружителями
-    .desc = Ящик с разоружителями, зачем они вам?
+ent-NTRCrateDisablers = Ящик со станнерами
+    .desc = Ящик со станнерами, зачем они вам?
     .suffix = { ent-CrateCommandSecure.suffix }
 ent-NTRCrateToolsSmall = Ящик с инструментами
     .desc = Ящик со стандартными инструментами Нанотрейзен.

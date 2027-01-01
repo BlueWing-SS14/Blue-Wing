@@ -1,6 +1,6 @@
 ent-ArcaneBarrage = Тайный шквал
     .desc = Пью-пью-пью.
-ent-WeaponBoltActionEnchanted = Зачарованная винтовка с затвором
+ent-WeaponBoltActionEnchanted = Зачарованная болтовая винтовка
     .desc = Осторожно, не потеряйте голову.
 ent-SupermatterHalberd = Суперматериевая алебарда
     .desc = Почитаемое оружие Вершителей забвения, используемое для воплощения воли Ордена.

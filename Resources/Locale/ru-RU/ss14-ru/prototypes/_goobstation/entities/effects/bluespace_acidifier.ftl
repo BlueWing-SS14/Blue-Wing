@@ -1,4 +1,4 @@
-ent-BluespaceLifeline = Блюспейс-спасательный трос
+ent-BluespaceLifeline = Спасательный блюспейс-трос
     .desc = Телепортирует ваше тело, чтобы спасти вам жизнь!
-ent-BluespaceLifelineSpawnCore = Блюспейс-спасательный трос
+ent-BluespaceLifelineSpawnCore = Спасательный блюспейс-трос
     .desc = Телепортирует ваше тело, чтобы спасти вам жизнь!

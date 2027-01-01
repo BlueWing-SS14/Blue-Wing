@@ -6,7 +6,7 @@ ghost-role-information-wailing-horse-name = Воющая лошадь
 
 ghost-role-information-wailing-horse-desc = Больно... Почему же так больно?
 
-ghost-role-information-ratma-name = Крысьма
+ghost-role-information-ratma-name = Ратма
 
 ghost-role-information-ratma-desc = Охотиться и убивать.
 
@@ -40,7 +40,7 @@ ghost-role-information-animal-rules = Вы — [color={role-type-animal-color}][
                                          Вы можете помнить общие знания об игре, например как готовить или пользоваться предметами.
                                          Вам ни в коем случае [color=red]НЕЛЬЗЯ[/color] помнить имя, внешность и прочие сведения о своём прежнем персонаже.
 
-role-type-security-aligned-rules = Вы — [color={role-type-security-aligned-color}][bold]{role-type-security-aligned-name}[/bold][/color]. Вы обязаны прежде всего выполнять приказы главы службы безопасности и следить за соблюдением корпоративного закона. Если вас уволили из СБ или приказали иное, вы на стороне экипажа. Хорошие офицеры СБ выполняют приказы.
+role-type-security-aligned-rules = Вы — [color={role-type-security-aligned-color}][bold]{role-type-security-aligned-name}[/bold][/color]. Вы обязаны прежде всего выполнять приказы главы службы безопасности и следить за соблюдением космического закона. Если вас уволили из СБ или приказали иное, вы на стороне экипажа. Хорошие офицеры СБ выполняют приказы.
                                          Вы не помните ничего из своей прежней жизни и ничего из того, что узнали в роли призрака.
                                          Вы можете помнить общие знания об игре, например как готовить или пользоваться предметами.
                                          Вам ни в коем случае [color=red]НЕЛЬЗЯ[/color] помнить имя, внешность и прочие сведения о своём прежнем персонаже.

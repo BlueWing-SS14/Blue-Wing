@@ -3,4 +3,4 @@ ent-BaseSalvageObjective = { ent-BaseObjective }
 ent-SalvageMineObjective = Обогатить компанию
     .desc = { ent-BaseSalvageObjective.desc }
 ent-SecurityAlignedObjective = Хорошие офицеры СБ выполняют приказы
-    .desc = Прежде всего выполняйте приказы главы службы безопасности и следите за соблюдением корпоративного закона.
+    .desc = Прежде всего выполняйте приказы главы службы безопасности и следите за соблюдением космического закона.

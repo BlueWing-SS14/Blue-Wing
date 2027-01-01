@@ -1,6 +1,6 @@
 ent-ClothingOuterSuitHEV = Скафандр ГЭВ
     .desc = Полнотелый защитный костюм, оберегающий владельца от радиации, энергетических разрядов и тупых травм при работе с опасными материалами.
-ent-SurveillanceWirelessCameraBodyEntertainment = Камера без защиты
+ent-SurveillanceWirelessCameraBodyEntertainment = Камера «НоуПро»
     .desc = Камера, закрепляемая на теле. Она за вами наблюдает.
 ent-WhiteRobes = Мантия избранного
     .desc = Эти белые мантии носят только лучшие из отдела специальных операций Нанотрейзен.

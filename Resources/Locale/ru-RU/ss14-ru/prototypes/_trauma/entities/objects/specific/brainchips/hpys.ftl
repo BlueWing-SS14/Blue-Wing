@@ -1,4 +1,4 @@
 ent-SkillChipThrowing = ХПИС-чип (координация рук и глаз)
     .desc = { ent-BaseSkillChipHPYS.desc }
-ent-SkillChipThrowingTampered = ХПИС-чип (повреждённая координация рук и глаз)
+ent-SkillChipThrowingTampered = ХПИС-чип (взломанная координация рук и глаз)
     .desc = { ent-BaseSkillChipHPYS.desc }

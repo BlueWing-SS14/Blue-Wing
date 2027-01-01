@@ -1,4 +1,4 @@
-ent-AppearanceBananaMen = Внешность бананомена
+ent-AppearanceBananaMen = Внешность бананочеловека
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobBananaMen = Урист Мак-Банан
     .desc = { ent-AppearanceBananaMen.desc }

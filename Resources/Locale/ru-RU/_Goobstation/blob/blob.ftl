@@ -1,6 +1,6 @@
 objective-issuer-blob = Блоб
 
-ghost-role-information-blobbernaut-name = Блоббернаут
+ghost-role-information-blobbernaut-name = Блобернавт
 
 ghost-role-information-blobbernaut-description = Вы — блоббернаут. Защищайте ядро блоба. Используйте + или +e в чате, чтобы говорить в Блоб-разуме.
 

@@ -3,6 +3,6 @@ ent-DiseaseBehaviorCancer = Рак
 ent-DiseaseBehaviorPoison = Яд
     .desc = Наносит урон ядом со временем.
 ent-DiseaseBehaviorBlunt = Деградация тканей
-    .desc = Наносит тупой урон со временем.
+    .desc = Постепенно наносит ушибы.
 ent-DiseaseBehaviorGunemia = Пулемия
     .desc = Заставляет вас кашлять пулями. Механизм неизвестен.

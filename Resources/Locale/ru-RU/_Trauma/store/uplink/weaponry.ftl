@@ -14,7 +14,7 @@ uplink-foam-cutlass-name = Острый пенный тесак
 
 uplink-foam-cutlass-desc = Клинок, замаскированный под игрушечный пенный тесак. Идеально для убийц, которые притворяются, что просто балуются.
 
-uplink-bulk-mosin-name-trauma = Ящик оптовых винтовок Синдиката
+uplink-bulk-mosin-name-trauma = Ящик с винтовками Синдиката оптом
 
 uplink-fire-axe-flaming-name = Пожарный топор
 
@@ -32,6 +32,6 @@ uplink-weapon-smartgun-name = Умный ПП «Абьель»
 
 uplink-weapon-smartgun-desc = Экспериментальное оружие: если держать его в руках, выстрелы самонаводятся на ту цель, в которую вы целились.
 
-uplink-spy-fedora-name = Шпионская шляпа-федора
+uplink-spy-fedora-name = Шпионская федора
 
 uplink-spy-fedora-desc = Стильное оружие-одежда в виде бумеранга, которым можно резать жертв как в ближнем бою, так и на расстоянии.

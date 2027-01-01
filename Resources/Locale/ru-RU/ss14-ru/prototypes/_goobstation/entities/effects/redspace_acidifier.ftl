@@ -1,4 +1,4 @@
-ent-RedspaceLifeline = Редспейс-спасательный трос
+ent-RedspaceLifeline = Спасательный редспейс-трос
     .desc = Телепортирует ваше тело, чтобы спасти вам жизнь!
-ent-RedspaceLifelineSpawnCore = Редспейс-спасательный трос
+ent-RedspaceLifelineSpawnCore = Спасательный редспейс-трос
     .desc = Телепортирует ваше тело, чтобы спасти вам жизнь!

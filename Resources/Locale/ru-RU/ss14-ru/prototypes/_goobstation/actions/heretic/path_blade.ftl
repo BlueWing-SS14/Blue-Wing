@@ -1,4 +1,4 @@
-ent-ActionHereticSacraments = Таинства власти
+ent-ActionHereticSacraments = Таинства силы
     .desc = Временно станьте невосприимчивы ко всему урону, возвращая его нападающим.
 ent-ActionHereticFuriousSteel = Яростная сталь
     .desc = Призовите три вращающихся защитных клинка вокруг себя.

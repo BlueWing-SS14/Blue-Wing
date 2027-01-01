@@ -46,10 +46,10 @@ uplink-behonker-name = Телепортер оперативника-бехон�
 
 uplink-behonker-desc = Вызывает специально обученного оперативника-бехонкера, который поможет вам.
 
-uplink-lube-grenade-name = Смазочная граната
+uplink-lube-grenade-name = Граната со смазкой
 
 uplink-lube-grenade-desc = Сделайте пол скользким!
 
-uplink-glue-grenade-name = Клеевая граната
+uplink-glue-grenade-name = Граната с клеем
 
 uplink-glue-grenade-desc = Сделайте так, чтобы по полу было трудно ходить!

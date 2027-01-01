@@ -1,4 +1,4 @@
-ghost-role-information-plutonium-rod-name = Топливный стержень из плутония
+ghost-role-information-plutonium-rod-name = Плутониевый топливный стержень
 
 ghost-role-information-plutonium-rod-description = Не хочет становиться энергией.
 

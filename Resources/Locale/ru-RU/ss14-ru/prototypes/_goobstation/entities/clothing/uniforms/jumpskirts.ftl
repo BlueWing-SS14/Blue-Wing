@@ -6,5 +6,5 @@ ent-ClothingUniformSkirtMailCarrier = Комбинезон-юбка почтал
     .desc = Враг собак повсюду.
 ent-ClothingUniformJumpskirtReporter = Платье репортёра
     .desc = Экстравагантное чёрное платье, призванное привлекать внимание как можно большего числа людей.
-ent-ClothingUniformJumpskirtCommandMaid = Униформа командной горничной
+ent-ClothingUniformJumpskirtCommandMaid = Униформа горничной командования
     .desc = Стильная форма горничной, специально разработанная для элитных Командных Горничных. Сочетает профессионализм с долей элегантности.

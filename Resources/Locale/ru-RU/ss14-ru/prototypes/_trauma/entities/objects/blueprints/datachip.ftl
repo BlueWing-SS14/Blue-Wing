@@ -6,5 +6,5 @@ ent-DataChipReflectivePlate = Чип данных (отражающая плас
     .desc = { ent-BaseBlueprintDatachip.desc }
 ent-DataChipFakeMindshield = Чип данных (поддельная защита разума)
     .desc = { ent-BaseBlueprintDatachip.desc }
-ent-DataChipShieldRipper = Чип данных (взломщик защиты разума)
+ent-DataChipShieldRipper = Чип данных (выдиратель защиты)
     .desc = { ent-BaseBlueprintDatachip.desc }

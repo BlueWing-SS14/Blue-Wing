@@ -30,11 +30,11 @@ ghost-role-information-homunculus-name = гомункул
 
 ghost-role-information-homunculus-description = Подчиняйтесь тому, кто вас создал; если его нигде не найти, делайте что хотите.
 
-ghost-role-information-huborg-name = Урист МакБорг
+ghost-role-information-huborg-name = Урист Мак-Борг
 
 ghost-role-information-huborg-description = Вы — жуткая пародия на киборга.
 
-ghost-role-information-c4-name = Композиция C-4
+ghost-role-information-c4-name = Взрывчатка C-4
 
 ghost-role-information-c4-description = Помогайте вашему пользователю подрывать всё подряд.
 
@@ -72,7 +72,7 @@ ghost-role-intern-rules = Выполняйте приказы [color=yellow][bol
 ghost-role-lead-intern-rules = Выполняйте приказы [color=yellow][bold]представителя Нанотрейзен[/bold][/color] и ЦК, защищайте командование, отдавайте приказы другим стажёрам.
 
 # cargo bingle
-ghost-role-cargo-bingle-name = Бингл снабжения
+ghost-role-cargo-bingle-name = Грузовой бингл
 
 ghost-role-cargo-bingle-desc = Служите представителю Нанотрейзен и его интересам, не причиняйте вреда членам экипажа, помогайте снабжению и станции.
 
@@ -163,7 +163,7 @@ objective-condition-other-alive-title = Убедитесь, что член эк
 
 objective-issuer-self = [color=#7851A9]Ради собственных интересов[/color]
 
-ghost-role-information-vox-raider-name = Вокс-рейдер
+ghost-role-information-vox-raider-name = Налётчик-вокс
 
 ghost-role-information-vox-raider-description = Воксы, которые клянутся в верности Стае. Неясно, каковы их намерения и собираются ли они торговать или воровать на станции. Лучше всего соблюдать осторожность, когда они появляются.
 

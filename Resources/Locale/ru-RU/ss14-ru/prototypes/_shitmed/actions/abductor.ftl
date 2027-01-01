@@ -1,8 +1,8 @@
-ent-ActionExitConsole = Консоль выхода
+ent-ActionExitConsole = Выйти из консоли
     .desc = Консоль выхода.
 ent-ActionSendYourself = Отправить себя
     .desc = Вам нужно совершить ФТЛ-прыжок на ту же карту, что и станция, чтобы использовать эту способность!
 ent-ActionReturnToShip = Возврат
     .desc = вернуться на корабль.
-ent-ActionSendPad = Отправить с пэда
+ent-ActionSendPad = Отправить с телепада
     .desc = Телепортирует всех, кто прикреплён к инопланетному пэду, в целевое место.

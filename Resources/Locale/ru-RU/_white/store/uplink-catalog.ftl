@@ -6,7 +6,7 @@ uplink-thermal-vision-name = Очки теплового видения
 
 uplink-thermal-vision-desc = Позволяют видеть живых существ сквозь препятствия.
 
-uplink-betrayal-knife-name = Нож предательства
+uplink-betrayal-knife-name = Нож предателя
 
 uplink-betrayal-knife-desc =
     Нож предательства позволяет владельцу телепортироваться на короткое расстояние, сбивая с ног людей в небольшом радиусе вокруг точки телепортации.

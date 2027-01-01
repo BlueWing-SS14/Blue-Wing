@@ -1,4 +1,4 @@
-ent-MindRoleWizard = Роль призрак
+ent-MindRoleWizard = Роль волшебника
     .desc = { ent-BaseMindRoleAntag.desc }
 ent-MindRoleApprentice = Роль ученика
     .desc = { ent-BaseMindRoleAntag.desc }

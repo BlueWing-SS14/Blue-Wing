@@ -1,8 +1,8 @@
-ent-BibleQuaran = Карантин
+ent-BibleQuaran = Коран
     .desc = Иншалла.
 ent-BibleTanakh = Танах
     .desc = Избери жизнь, чтобы жили ты и потомство твоё.
-ent-BibleSlabClockwork = Часовая плита
+ent-BibleSlabClockwork = Заводная скрижаль
     .desc = Странная металлическая табличка. Часы в центре крутятся и крутятся.
-ent-ChaplainUndeterminedBible = Блюспейс-маяк писания
+ent-ChaplainUndeterminedBible = Блюспейс-маяк писаний
     .desc = Если я пойду и долиной смертной тени, не убоюсь зла, потому что Ты со мной.

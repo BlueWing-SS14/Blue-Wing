@@ -1,2 +1,2 @@
-ent-ChevalTranslatorImplant = Имплант переводчика с шеваля
+ent-ChevalTranslatorImplant = Имплант-переводчик (Шевальский)
     .desc = Имплант, позволяющий понимать и говорить на шевале.

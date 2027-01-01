@@ -1,4 +1,4 @@
-ent-ClothingBackpackXenoBioTank = Контейнерный бак ксеновака
+ent-ClothingBackpackXenoBioTank = Резервуар ксеновака
     .desc = Содержит ксенофауну. Также имеет сбоку вакуумную насадку. Прямо как в Slime Rancher.
 ent-ClothingBackpackXenoBioTankFilled = { ent-ClothingBackpackXenoBioTank }
     .desc = { ent-ClothingBackpackXenoBioTank.desc }

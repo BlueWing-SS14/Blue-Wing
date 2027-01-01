@@ -24,7 +24,7 @@ tape-recorder-voice-unintelligible = Неразборчиво
 
 tape-recorder-message-corruption = #
 
-tape-recorder-menu-title = Магнитофон
+tape-recorder-menu-title = Диктофон
 
 tape-recorder-menu-controls-label = Управление:
 

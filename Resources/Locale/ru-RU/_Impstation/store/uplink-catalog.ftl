@@ -14,7 +14,7 @@ uplink-leviathan-name = Набор «Левиафан»
 
 uplink-leviathan-desc = Иногда и правда важен размер.
 
-uplink-magazine-echion-name = Канистра «Эхион»
+uplink-magazine-echion-name = Баллон эхиона
 
 uplink-magazine-echion-desc = Специальная канистра для дозаправки, содержащая 75 единиц «Эхиона». Совместима с «Аддером» и «Акуррой».
 

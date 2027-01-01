@@ -48,6 +48,6 @@ species-name-shadow = Тень
 shadowling-examine-self = [color=#D22B2B]Свет обжигает вас: вы получаете {$damage} урона от ожогов[/color]
 
 # UI
-asc-broadcast-title = Трансляция вознёсшегося
+asc-broadcast-title = Вещание вознёсшегося
 
 asc-broadcast-prompt = Сообщение
