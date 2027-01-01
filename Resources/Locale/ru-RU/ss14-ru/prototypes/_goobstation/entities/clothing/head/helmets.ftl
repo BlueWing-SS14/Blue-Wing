@@ -1,5 +1,5 @@
 ent-ClothingHeadHelmetHelldiver = Тактический шлем НТ-01 утилизатора
-    .desc = Эта броня — стандарт НаноТрейзен, из того же титанового сплава, что и корпус Голиафа.
+    .desc = Стандартная броня Нанотрейзен из того же титанового сплава, что и корпус «Голиафа».
 ent-ClothingHeadHelmetHEV = Шлем ГЭВ
     .desc = В комплект с монтировкой, модулем длинного прыжка и устройством манипуляции гравитацией не входит.
 ent-ClothingHeadHelmetBasicAlt = { ent-ClothingHeadHelmetBasic }
@@ -16,7 +16,7 @@ ent-ClothingHeadHatCowboyBrownRobust = Настоящая коричневая �
 ent-ClothingHeadHatHelmetTemplar = Шлем крестоносца
     .desc = Деус Вульт.
 ent-ClothingHeadHatHelmetCage = Клетка
-    .desc = Клетка, сковывающая волю личности и позволяющая увидеть мирской мир таким, какой он есть.
+    .desc = Клетка, сковывающая волю личности и позволяющая увидеть бренный мир таким, какой он есть.
 ent-ClothingHeadHatHelmetAncient = Древний шлем
     .desc = Не пройдёте!
 ent-ClothingHeadHatHelmetWitchhunter = Шляпа охотника на ведьм

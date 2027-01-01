@@ -22,15 +22,15 @@ uplink-reinforcement-radio-cyborg-medical-desc = Вызывает слабо б�
 
 uplink-magic-carp-dehydrated-name = Обезвоженный магический карп
 
-uplink-magic-carp-dehydrated-desc = Выглядит как плюшевый карп, но если добавить воды, он превращается в настоящего магического карпа!
+uplink-magic-carp-dehydrated-desc = На вид — плюшевый карп, но добавьте воды, и он превратится в настоящего магического карпа!
 
-uplink-holo-carp-dehydrated-name = Обезвоженный голо-карп
+uplink-holo-carp-dehydrated-name = Обезвоженный голокарп
 
-uplink-holo-carp-dehydrated-desc = Выглядит как плюшевый карп, но если добавить воды, он превращается в настоящего голо-карпа!
+uplink-holo-carp-dehydrated-desc = На вид — плюшевый карп, но добавьте воды, и он превратится в настоящего голокарпа!
 
 uplink-reinforcement-radio-ancestor-name-trauma = Телепортер генетического предка
 
-uplink-syndicate-pai-name-trauma = Персональное ИИ-устройство Синдиката
+uplink-syndicate-pai-name-trauma = Персональный ИИ Синдиката
 
 uplink-necronomicon-name = Некрономикон
 

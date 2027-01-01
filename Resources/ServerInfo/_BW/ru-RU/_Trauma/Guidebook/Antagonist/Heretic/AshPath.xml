@@ -46,7 +46,7 @@
     <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Бьёт в ближайшую цель огненным лучом и поджигает её. Если она не потушит себя, огонь перекинется на других.</Box></ColorBox>
 
     <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Треснувший фонарь</Box></ColorBox>
-    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Фонарь, сигнальная ракета, пепел, зажигалка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Фонарь, фальшфейер, пепел, зажигалка</Box></ColorBox>
     <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт треснувший фонарь, который работает как вспышка. Пока он в руке, появляется подсказка.</Box></ColorBox>
 
     <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Огненный клинок</Box></ColorBox>

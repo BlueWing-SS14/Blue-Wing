@@ -1,6 +1,6 @@
 blood-swell-effect-name = Кровавое набухание
 
-blood-swell-effect-description = Вы получаете меньше дробящего урона, урона от ожогов и урона по выносливости, но не можете пользоваться огнестрельным оружием.
+blood-swell-effect-description = Вы получаете меньше ушибов, ожогов и урона по выносливости, но не можете пользоваться огнестрельным оружием.
 
 blood-rush-effect-name = Кровавый рывок
 
@@ -12,7 +12,7 @@ gladiator-effect-description = Вы постоянно исцеляетесь н
 
 cloak-darkness-effect-name = Плащ тьмы
 
-cloak-darkness-effect-description = Вы получаете дополнительную скорость передвижения и невидимость в темноте. Однако вы легко воспламеняетесь.
+cloak-darkness-effect-description = В темноте вы невидимы и двигаетесь быстрее. Зато легко загораетесь.
 
 blood-bond-effect-name = Кровавая связь
 

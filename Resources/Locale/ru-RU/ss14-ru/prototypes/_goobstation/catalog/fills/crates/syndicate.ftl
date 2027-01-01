@@ -1,10 +1,10 @@
 ent-CrateCybersunDarkGygaxBundle = Набор «Гигакс» Киберсан
-    .desc = Содержит набор лёгких бронированных мехов Киберсан.
+    .desc = Содержит комплект лёгких мехов Киберсан.
     .suffix = Заполненный
 ent-CrateCybersunMaulerBundle = Набор «Маулер» Киберсан
-    .desc = Содержит набор тяжёлых бронированных мехов Киберсан.
+    .desc = Содержит комплект тяжёлых мехов Киберсан.
     .suffix = Заполненный
-ent-CrateSyndicateBulkMosin = Оптовый ящик винтовок Синдиката
+ent-CrateSyndicateBulkMosin = Ящик винтовок Синдиката оптом
     .desc = Просто используйте больше винтовок, товарищ.
     .suffix = Заполненный
 ent-CrateSyndicateDreadnought = Набор дредноута Киберсан

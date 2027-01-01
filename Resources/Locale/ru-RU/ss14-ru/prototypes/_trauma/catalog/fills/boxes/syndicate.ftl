@@ -1,7 +1,7 @@
 ent-ObservationKitSyndie = Набор наблюдения
     .desc = { ent-BoxCardboard.desc }
     .suffix = Заполненный
-ent-BombCollarKit = Набор с бомбовым ошейником
+ent-BombCollarKit = Набор с ошейником-бомбой
     .desc = { ent-BoxCardboard.desc }
     .suffix = Заполненный
 ent-BoxGrenadeViscerators = Коробка гранат с висцераторами

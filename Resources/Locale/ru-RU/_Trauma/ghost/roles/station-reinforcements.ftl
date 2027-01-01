@@ -16,7 +16,7 @@ ghost-role-information-reinforcement-specialist-heavy-laser-name = Подкре�
 
 ghost-role-information-reinforcement-specialist-shield-name = Подкрепление станции (специалист СБ, щит)
 
-ghost-role-information-reinforcement-specialist-brigmedic-name = Подкрепление станции (специалист СБ, бриг-медик)
+ghost-role-information-reinforcement-specialist-brigmedic-name = Подкрепление станции (специалист СБ, бригмедик)
 
 ghost-role-information-reinforcement-cadet-name = Подкрепление станции (кадет СБ)
 
@@ -24,13 +24,13 @@ ghost-role-information-reinforcement-doctor-name = Подкрепление ст
 
 ghost-role-information-reinforcement-chemist-name = Подкрепление станции (химик)
 
-ghost-role-information-reinforcement-paramedic-name = Подкрепление станции (фельдшер)
+ghost-role-information-reinforcement-paramedic-name = Подкрепление станции (парамедик)
 
 ghost-role-information-reinforcement-virologist-name = Подкрепление станции (вирусолог)
 
 ghost-role-information-reinforcement-psychologist-name = Подкрепление станции (психолог)
 
-ghost-role-information-reinforcement-medical-intern-name = Подкрепление станции (медицинский стажёр)
+ghost-role-information-reinforcement-medical-intern-name = Подкрепление станции (интерн)
 
 ghost-role-information-reinforcement-sci-name = Подкрепление станции (учёный)
 
@@ -54,7 +54,7 @@ ghost-role-information-reinforcement-technician-name = Подкрепление 
 
 ghost-role-information-reinforcement-bartender-name = Подкрепление станции (бармен)
 
-ghost-role-information-reinforcement-chef-name = Подкрепление станции (повар)
+ghost-role-information-reinforcement-chef-name = Подкрепление станции (шеф-повар)
 
 ghost-role-information-reinforcement-botanist-name = Подкрепление станции (ботаник)
 
@@ -66,7 +66,7 @@ ghost-role-information-reinforcement-clown-name = Подкрепление ст�
 
 ghost-role-information-reinforcement-mime-name = Подкрепление станции (мим)
 
-ghost-role-information-reinforcement-chaplain-name = Подкрепление станции (капеллан)
+ghost-role-information-reinforcement-chaplain-name = Подкрепление станции (священник)
 
 ghost-role-information-reinforcement-librarian-name = Подкрепление станции (библиотекарь)
 
@@ -74,7 +74,7 @@ ghost-role-information-reinforcement-musician-name = Подкрепление с
 
 ghost-role-information-reinforcement-reporter-name = Подкрепление станции (репортёр)
 
-ghost-role-information-reinforcement-service-worker-name = Подкрепление станции (работник сервиса)
+ghost-role-information-reinforcement-service-worker-name = Подкрепление станции (сервисный работник)
 
 ghost-role-information-reinforcement-assistant-name = Подкрепление станции (ассистент)
 

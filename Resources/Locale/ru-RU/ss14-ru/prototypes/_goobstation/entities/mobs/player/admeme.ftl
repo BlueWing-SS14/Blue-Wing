@@ -6,6 +6,6 @@ ent-RandomHumanoidHECUSpawner = Оперативник HECU
 ent-TheGmanSpawer = Джи-Мен
     .desc = { "" }
     .suffix = Админабуз
-ent-ConquestSpawner = Завоевание
+ent-ConquestSpawner = Конквест
     .desc = { "" }
     .suffix = Админабуз

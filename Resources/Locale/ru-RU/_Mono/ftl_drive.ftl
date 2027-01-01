@@ -1,1 +1,1 @@
-ftl-drive-window-title = FTL-привод
+ftl-drive-window-title = БСС-двигатель

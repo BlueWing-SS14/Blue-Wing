@@ -5,6 +5,6 @@ ent-BaseCircuitSlot = { "" }
 ent-BaseCircuitHousing = { ent-BaseItem }
     .desc = { ent-BaseItem.desc }
 ent-CircuitHousing = Корпус схем
-    .desc = Корпус для интегральной схемы, обеспечивающий её портами ввода-вывода с питанием LV.
+    .desc = Корпус для интегральной схемы с портами ввода-вывода. Питается от сети НВ.
 ent-CircuitHousingPortable = Портативный корпус схем
     .desc = Корпус интегральной схемы на батарее, способный работать в пути.

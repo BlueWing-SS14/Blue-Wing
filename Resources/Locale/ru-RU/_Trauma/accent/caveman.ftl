@@ -1290,7 +1290,7 @@ accent-caveman-words-305 = (?:баллон|баллона|баллоны)
 
 accent-caveman-words-replace-305 = воздушный мешок
 
-accent-caveman-words-306 = (?:реактивный ранец|джетпак|джетпака|ранец)
+accent-caveman-words-306 = (?:джетпак|джетпак|джетпака|ранец)
 
 accent-caveman-words-replace-306 = летающий мешок
 

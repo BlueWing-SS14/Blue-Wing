@@ -6,11 +6,11 @@ ghost-role-information-xenomorph-hunter-name = Охотник ксеноморф
 
 ghost-role-information-xenomorph-hunter-description = Вы — ксеноморф-охотник. Охотьтесь на гуманоидов и заражайте их с помощью лицехватов.
 
-ghost-role-information-xenomorph-larva-name = личинка ксеноморфа
+ghost-role-information-xenomorph-larva-name = Личинка ксеноморфа
 
 ghost-role-information-xenomorph-larva-description = Вы — личинка ксеноморфа. Помогите улью расшириться и эволюционировать в высшую касту.
 
-ghost-role-information-xenomorph-maid-name = ксеноморф-горничная
+ghost-role-information-xenomorph-maid-name = Ксеноморф-горничная
 
 ghost-role-information-xenomorph-maid-description = Вы — ксеноморф-горничная. Выполняйте важнейшую работу в улье: поддерживайте в нём чистоту.
 
@@ -24,7 +24,7 @@ ghost-role-information-xenomorph-queen-description = Вы — ксеноморф
 
 ghost-role-information-xenomorph-sentinel-name = Часовой ксеноморфов
 
-ghost-role-information-xenomorph-sentinel-description = Вы — ксеноморф-страж. Помогайте преторианцу защищать улей и при необходимости атакуйте гуманоидов.
+ghost-role-information-xenomorph-sentinel-description = Вы — ксеноморф-часовой. Помогайте преторианцу защищать улей и при необходимости атакуйте гуманоидов.
 
 ghost-role-information-xenomorph-facehugger-name = Лицехват ксеноморфов
 

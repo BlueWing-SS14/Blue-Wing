@@ -6,17 +6,17 @@ tape-cassette-position = Кассета прокручена примерно н
 
 tape-cassette-damaged = Кассета размоталась: почините её ручкой или отвёрткой.
 
-tape-recorder-playing = Магнитофон в режиме [color=green]воспроизведения[/color].
+tape-recorder-playing = Диктофон в режиме [color=green]воспроизведения[/color].
 
-tape-recorder-stopped = Магнитофон остановлен.
+tape-recorder-stopped = Диктофон остановлен.
 
-tape-recorder-empty = Магнитофон пуст.
+tape-recorder-empty = Диктофон пуст.
 
-tape-recorder-recording = Магнитофон в режиме [color=red]записи[/color].
+tape-recorder-recording = Диктофон в режиме [color=red]записи[/color].
 
-tape-recorder-rewinding = Магнитофон в режиме [color=yellow]перемотки[/color].
+tape-recorder-rewinding = Диктофон в режиме [color=yellow]перемотки[/color].
 
-tape-recorder-locked = Нельзя извлечь кассету, пока магнитофон работает.
+tape-recorder-locked = Нельзя извлечь кассету, пока диктофон работает.
 
 tape-recorder-voice-unknown = Неизвестно
 

@@ -1,4 +1,4 @@
-ghost-role-information-theunknown-name = Неизвестное
+ghost-role-information-theunknown-name = Неведомое
 
 ghost-role-information-theunknown-description = Космический культ одержал победу. Фрагмент космической силы прорывается в реальное пространство.
 

@@ -1,1 +1,1 @@
-station-ai-hologram-scurret = Внешность скурета
+station-ai-hologram-scurret = Внешность слизенька

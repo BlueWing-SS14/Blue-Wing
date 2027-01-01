@@ -50,9 +50,9 @@ reagent-effect-guidebook-has-status-effect =
         *[false] есть статус-эффект
     } «{$effect}»
 
-entity-condition-guidebook-nullrod-protected = цель защищена нуллродом
+entity-condition-guidebook-nullrod-protected = цель защищена нуль-жезлом
 
-entity-condition-guidebook-nullrod-not-protected = цель не защищена нуллродом
+entity-condition-guidebook-nullrod-not-protected = цель не защищена нуль-жезлом
 
 reagent-effect-guidebook-deconvert-ghoul = освобождает существо от превращения в гуля
 

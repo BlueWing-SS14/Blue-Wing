@@ -8,7 +8,7 @@ ghost-role-information-syndicate-reinforcement-hitman-description = Кому-т�
 
 ghost-role-information-syndicate-behonker-name = Бехонкер Синдиката
 
-ghost-role-information-syndicate-behonker-desc = Последователь Хонкоматери нуждается в вас. Помогите ему в трудную минуту.
+ghost-role-information-syndicate-behonker-desc = Вы нужны последователю Хонкоматери. Помогите ему в трудную минуту.
 
 ghost-role-information-nukie-carp-name = Ядерный карп
 

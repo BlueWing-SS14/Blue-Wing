@@ -18,6 +18,6 @@ docking-console-ftl-message-NoSelection = Выберите один из пун�
 
 docking-console-ftl-message-NoAccess = ОШИБКА: доступ запрещён.
 
-docking-console-ftl-message-RechargingFtl = ВНИМАНИЕ: система БСС ещё перезаряжается.
+docking-console-ftl-message-RechargingFtl = ВНИМАНИЕ: двигатель БСС ещё перезаряжается.
 
-docking-console-ftl-message-InFtl = БСС запущен!
+docking-console-ftl-message-InFtl = Шаттл уже в БСС!

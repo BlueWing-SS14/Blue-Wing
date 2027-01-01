@@ -2,7 +2,7 @@ objective-issuer-blob = Блоб
 
 ghost-role-information-blobbernaut-name = Блобернавт
 
-ghost-role-information-blobbernaut-description = Вы — блоббернаут. Защищайте ядро блоба. Используйте + или +e в чате, чтобы говорить в Блоб-разуме.
+ghost-role-information-blobbernaut-description = Вы — блобернавт. Защищайте ядро блоба. Используйте + или +e в чате, чтобы говорить в Блоб-разуме.
 
 ghost-role-information-blobbernaut-rules = Вы — антагонист, защищайте ядро блоба!
 
@@ -29,7 +29,7 @@ blob-target-close-to-resource = Слишком близко к другому б
 
 blob-target-nearby-not-node = Поблизости нет блоба-узла или блоба-ресурса.
 
-blob-target-already-produce-blobbernaut = Эта фабрика уже произвела блоббернаута.
+blob-target-already-produce-blobbernaut = Эта фабрика уже произвела блобернавта.
 
 blob-cant-split = Нельзя отделить ядро блоба.
 
@@ -47,7 +47,7 @@ blob-get-resource = +{ $point }
 
 blob-spent-resource = -{ $point }
 
-blobberaut-not-on-blob-tile = Вы погибаете, находясь не на плитках блоба.
+blobberaut-not-on-blob-tile = Вне плиток блоба вы погибаете.
 
 carrier-blob-alert = До превращения осталось секунд: { $second }.
 
@@ -69,7 +69,7 @@ blob-chem-swap-ui-window-name = Замена химикатов
 blob-alert-out-off-station = Блоб удалён, так как его обнаружили за пределами станции!
 
 # Announcment
-blob-alert-recall-shuttle = Аварийный шаттл нельзя отправить, пока на станции присутствует биоопасность пятого уровня.
+blob-alert-recall-shuttle = Эвакуационный шаттл нельзя отправить, пока на станции присутствует биоопасность пятого уровня.
 
 blob-alert-detect = Подтверждена вспышка биоопасности пятого уровня на борту станции. Весь персонал обязан локализовать вспышку.
 

@@ -1,8 +1,8 @@
-ent-AppearanceScurret = Внешность скуррета
+ent-AppearanceScurret = Внешность слизенька
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-OrganScurret = { ent-OrganBaseFleshy }
     .desc = { ent-OrganBaseFleshy.desc }
-    .suffix = скуррет
+    .suffix = слизенёк
 ent-OrganScurretExternal = { ent-OrganScurret }
     .desc = { ent-OrganScurret.desc }
     .suffix = { ent-OrganScurret.suffix }

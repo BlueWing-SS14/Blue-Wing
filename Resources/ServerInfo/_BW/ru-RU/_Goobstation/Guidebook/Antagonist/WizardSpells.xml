@@ -1060,7 +1060,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        Силовой барьер
+        Магический барьер
       </Box>
     </ColorBox>
     <ColorBox>
@@ -1120,7 +1120,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ColorBox>
     <ColorBox>
       <Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="2">
-        Перенос разума
+        Обмен разумами
       </Box>
     </ColorBox>
     <ColorBox>

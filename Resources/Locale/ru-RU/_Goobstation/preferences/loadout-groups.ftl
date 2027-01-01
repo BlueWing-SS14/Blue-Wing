@@ -47,4 +47,4 @@ loadout-group-virologist-outerclothing = Вирусолог, верхняя од
 
 loadout-group-virologist-id = Вирусолог, ID-карта
 
-loadout-group-radiohost-jumpsuit = Рубашка
+loadout-group-radiohost-jumpsuit = Радиоведущий, комбинезон
