@@ -1042,7 +1042,7 @@ public sealed partial class ChatUIController : UIController
     public void RegisterChat(ChatBox chat)
     {
         _chats.Add(chat);
-        UpdateSelectedChannel(chat); // RW
+        UpdateEmojiAvailability(chat, ChatSelectChannel.None); // RW, BW: no channel is selected yet
     }
 
     public void UnregisterChat(ChatBox chat)
