@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: loadoutEffectGroup
+  id: OxygenBreather
+  effects:
+  - !CombineIndex:0
+    species:
+    - Felinid
+
+- type: weightedRandomSpecies
+  id: SpeciesWeights
+  weights:
+    Felinid: 2
+
+- type: weightedRandomEntity
+  id: WabbajackSpecies
+  weights:
+    MobFelinidRandom: 1
+
+- type: entity
+  id: WizardMirror
+  components:
+  - type: WizardMirror
+    allowedSpecies:
+    - Felinid
+
+- type: guideEntry
+  id: Species
+  children:
+  - Felinid
+
+- type: latheRecipePack
+  id: HumanoidCubesStatic
+  recipes:
+  - FelinidCube
+
+- type: entity
+  id: MobMouse
+  components:
+  - type: FelinidFood
+
+- type: entity
+  id: MutationMonkified
+  components:
+  - type: PolymorphMutation
+    prototypes:
+      Felinid: MutationMonkey

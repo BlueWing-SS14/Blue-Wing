@@ -17,6 +17,7 @@
     <GuideEntityEmbed Entity="AppearanceSlimePerson" Caption="Slime Person"/>
   </Box>
   <Box>
+    <GuideEntityEmbed Entity="AppearanceFelinid" Caption="Felinid"/> <!-- BW -->
     <GuideEntityEmbed Entity="AppearanceIPC" Caption="IPC"/>
   <GuideEntityEmbed Entity="MobDecapoid" Caption="Decapoid"/>
   </Box>

@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceFelinid
+  name: felinid appearance
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganFelinidTorso
+      Head: OrganFelinidHead
+      Tail: OrganFelinidTail
+      ArmLeft: OrganHumanArmLeft
+      ArmRight: OrganHumanArmRight
+      LegLeft: OrganHumanLegLeft
+      LegRight: OrganHumanLegRight
+      Brain: OrganHumanBrain
+      Eyes: OrganHumanEyes
+      Tongue: OrganHumanTongue
+      Appendix: OrganHumanAppendix
+      Ears: OrganFelinidEars
+      Lungs: OrganHumanLungs
+      Heart: OrganFelinidHeart
+      Stomach: OrganFelinidStomach
+      Liver: OrganFelinidLiver
+      Kidneys: OrganHumanKidneys
+  - type: HumanoidProfile
+    species: Felinid
+
+- type: entity
+  parent: [ AppearanceFelinid, MobHuman ]
+  id: MobFelinid
+  name: Urist McFelinid
+  components:
+  - type: Felinid
+  - type: FelinidHairball
+  - type: LanguageSpeaker
+    speaks:
+    - TauCetiBasic
+    - Nekomimetic
+    understands:
+    - TauCetiBasic
+    - Nekomimetic
+  - type: Damageable
+    damageModifierSet: Felinid
+  - type: Stamina
+    baseCritThreshold: 75 # 100 for humans
+  - type: DamageOnHighSpeedImpact # lands on all fours
+    damage:
+      types:
+        Blunt: 1
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 4
+        Piercing: 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 140
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: NoShoesSilentFootsteps
+  - type: PseudoItem # fits into bags
+    storedOffset: 0,17
+    shape:
+    - 0,0,1,4
+    - 0,2,3,4
+    - 4,0,5,4
+  - type: Vocal
+    emoteSounds: MaleFelinid
+  - type: Speech
+    speechSounds: Alto
+    speechVerb: Felinid
+    allowedEmotes: [ Hiss, Growl, Meow, Mew, Purr ]
+  - type: TypingIndicator
+    proto: felinid
+
+- type: entity
+  parent: MobFelinid
+  id: MobFelinidRandom
+  suffix: Random Appearance
+  components:
+  - type: RandomHumanoidAppearance
+  - type: RandomMetadata
+    nameSegments:
+    - NamesFirst
+    - NamesLast
+    nameFormat: name-format-standard
+
+- type: damageModifierSet
+  id: Felinid
+  coefficients:
+    Blunt: 1.15
+    Slash: 1.15
+    Piercing: 1.15
+  ignoreArmorPierceFlags: All
