@@ -612,3 +612,12 @@ Entries:
   id: 17
   time: '2027-01-02T14:00:17.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/45
+- author: AwareFoxy
+  changes:
+  - type: Add
+    message: >-
+      На станциях появились банкоматы. Ищите их на стенах в коридорах: от одного
+      до шести, смотря какого размера станция.
+  id: 18
+  time: '2027-01-02T14:02:32.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/41
