@@ -1,0 +1,26 @@
+<Document>
+
+# Сервисный отдел
+<!-- Trauma - moved non-service jobs into Civilian guidebook -->
+У [color=#9fed58]сервисного отдела[/color], пожалуй, самая важная работа на станции: чтобы экипаж был сыт и не просыхал.
+
+## Состав
+В [color=#9fed58]сервисном отделе[/color] работают бармены, ботаники, повара и сервисные работники. Руководит ими [bold]глава персонала[/bold], который понемногу присматривает и за [textlink="остальными мелкими должностями" link="Civilian"/].
+
+  <Box>
+    <GuideEntityEmbed Entity="ToyFigurineBotanist" Caption="Ботаник"/>
+    <GuideEntityEmbed Entity="ToyFigurineBartender" Caption="Бармен"/>
+    <GuideEntityEmbed Entity="ToyFigurineChef" Caption="Шеф-повар"/>
+    <GuideEntityEmbed Entity="PlushieLizardJobServiceworker" Caption="Сервисный работник"/> <!-- TODO: replace with figurine if someone ever makes that -->
+    <GuideEntityEmbed Entity="ToyFigurineHeadOfPersonnel" Caption="ГП"/>
+  </Box>
+
+## Работа вместе
+Ни в одном отделе работа не [color=#a4885c]переплетена[/color] так тесно, как в [color=#9fed58]сервисном[/color]. Почти всем здесь нужна [color=#a4885c]помощь[/color] друг друга, и [color=#9fed58]повара[/color] это знают: им нужны продукты, которые хорошо умеют растить только ботаники. А бармен может попросить бананы для особых коктейлей.
+
+[color=#a4885c]Помогать[/color] приходится и своим, и чужим. [color=#9fed58]Сервисный отдел[/color] нужен многим, так что [color=#9fed58]сервисным работникам[/color] лучше быть наготове.
+
+<!-- <Trauma> - added this -->
+Чаще всего [color=#9fed58]сервисный отдел[/color] работает с [color=#a46106]отделом снабжения[/color] и [color=#5b97bc]медиками[/color].
+<!-- </Trauma> -->
+</Document>

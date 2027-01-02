@@ -70,7 +70,7 @@ chuuni-invocation-confirm-popup = Это действие заставит ва�
 
 spell-soul-tap-dead-message-others = {CAPITALIZE($uid)} внезапно умирает!
 
-spell-soul-tap-dead-message-user = Ваша ослабленная душа полностью поглощена вытяжкой!
+spell-soul-tap-dead-message-user = Вытяжка полностью поглотила вашу ослабленную душу!
 
 spell-soul-tap-almost-dead-message = Ваше тело невероятно истощено, а жжение в груди почти невозможно терпеть!
 
@@ -82,7 +82,7 @@ spell-charge-no-spells-to-charge-pulled = На мгновение вам ста�
 
 spell-charge-spells-charged-entity = {CAPITALIZE($entity)} внезапно становится очень жарко!
 
-spell-summon-simians-maxed-out-message = Ваша обезьянья сила достигла предела! Теперь вы можете творить это заклинание голым и дополнительно получили заклинание превращения в гориллу!
+spell-summon-simians-maxed-out-message = Ваша обезьянья сила достигла предела! Теперь вы можете творить это заклинание даже нагишом, а ещё получили заклинание превращения в гориллу!
 
 ghosts-summoned-message = Призраки призваны!
 

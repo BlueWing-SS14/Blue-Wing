@@ -24,7 +24,7 @@ popup-grab-no-others = {CAPITALIZE($puller)} отпускает {CAPITALIZE($tar
 
 popup-grab-release-too-soon = Вы ещё не отошли после прошлой попытки.
 
-popup-grab-release-fail-self = Вы пытаетесь вырваться.
+popup-grab-release-fail-self = Вы пытаетесь вырваться!
 
 popup-grab-release-success-self = Вы вырвались из захвата!
 

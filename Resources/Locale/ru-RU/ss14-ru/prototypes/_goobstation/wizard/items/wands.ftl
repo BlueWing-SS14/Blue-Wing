@@ -1,5 +1,5 @@
 ent-MultiWand = Палочка волшебника
-    .desc = По-видимому, палочка, используемая волшебником.
+    .desc = Судя по всему, это палочка волшебника.
     .suffix = НЕ МАППИТЬ
 ent-MultiWandWizard = { ent-MultiWand }
     .desc = { ent-MultiWand.desc }

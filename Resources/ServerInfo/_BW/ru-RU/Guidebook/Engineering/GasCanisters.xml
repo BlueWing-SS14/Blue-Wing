@@ -1,0 +1,34 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Газовые канистры
+  <Box>
+    <GuideEntityEmbed Entity="AirCanister"/>
+    <GuideEntityEmbed Entity="OxygenCanister"/>
+    <GuideEntityEmbed Entity="NitrogenCanister"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="CarbonDioxideCanister"/>
+    <GuideEntityEmbed Entity="StorageCanister"/>
+    <GuideEntityEmbed Entity="GasPort"/>
+  </Box>
+
+  В канистрах газ хранят и возят с места на место. В одну помещается [color=orange][protodata="StorageCanister" comp="GasCanister" member="Volume"/] л[/color] газа.
+
+  К канистре можно подключить ручной баллон и заправить его через выпускной клапан. У клапана есть регулятор: он задаёт, до какого давления наполнить баллон.
+
+  Если открыть клапан без баллона, газ выйдет прямо в воздух с заданным давлением.
+
+  [bold]Обязательно закройте клапан, прежде чем вынимать баллон![/bold]
+
+  ## Соединительные порты
+  Канистру и [textlink="переносной скруббер" link="PortableScrubber"] можно подключить к [textlink="сети труб" link="PipeNetworks"]: поставьте их на соединительный порт и прикрутите. Тогда газ будет свободно ходить туда и обратно, пока давление, температура и состав не сравняются.
+
+  Если поставить рядом насос, канистру можно полностью наполнить или опустошить.
+
+</Document>

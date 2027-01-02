@@ -92,7 +92,7 @@ fugitive-crime-28 = Заговор
 
 fugitive-crime-29 = Пособничество и подстрекательство
 
-fugitive-crime-30 = Уклонение
+fugitive-crime-30 = Попытка скрыться
 
 fugitive-crime-31 = Препятствование работе
 

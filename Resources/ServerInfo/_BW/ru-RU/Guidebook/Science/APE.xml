@@ -1,0 +1,31 @@
+<!--
+SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 Nemanja <98561806+EmoGarbage404@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Iztok Bajcar <50874197+iztokbajcar@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Winkarst <74284083+Winkarst-cpu@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# М.А.К.А.К.
+
+М.А.К.А.К. — это излучатель аномальных частиц, который действует на аномалии. Именно им чаще всего меняют их свойства.
+
+<Box>
+<GuideEntityEmbed Entity="MachineAPE"/>
+</Box>
+
+Он стреляет четырьмя видами частиц: дельта, эпсилон, сигма и дзета. У каждой своё действие:
+
+- [color=crimson]Опасный тип:[/color] усиливает опасность аномалии.
+- [color=plum]Нестабильный тип:[/color] делает аномалию менее стабильной.
+- [color=goldenrod]Сдерживающий тип:[/color] стабилизирует аномалию, но отнимает у неё здоровье. Если частиц будет слишком много, она исчезнет и оставит после себя ядро аномалии.
+- [color=#6b75fa]Трансформирующий тип:[/color] усиливает опасность и может изменить поведение аномалии.
+
+Какая частица что делает, у каждой аномалии своё: узнать это можно, просканировав её.
+
+Тот, у кого есть научный доступ, может заблокировать М.А.К.А.К.: тогда его нельзя будет ни разобрать, ни включить или выключить, ни переключить на другие частицы.
+
+</Document>

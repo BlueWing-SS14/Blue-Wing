@@ -1,0 +1,119 @@
+<!--
+SPDX-FileCopyrightText: 2023 Derby <Derby@ss14>
+SPDX-FileCopyrightText: 2023 DerbyX <50932435+DerbyX@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 liltenhead <104418166+liltenhead@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Aiden <aiden@djkraz.com>
+SPDX-FileCopyrightText: 2024 Aidenkrz <aiden@djkraz.com>
+SPDX-FileCopyrightText: 2024 Boaz1111 <149967078+Boaz1111@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Errant <35878406+Errant-4@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Ghagliiarghii <68826635+Ghagliiarghii@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Piras314 <92357316+Piras314@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Ted Lukin <66275205+pheenty@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Предатели
+
+  <Box>
+    [color=#999999][italic]«УЛЬЯНА. ИВАН. СЕМЁН. КОНСТАНТИН. ИВАН. АГЕНТ, ВЫ АКТИВИРОВАНЫ»[/italic][/color]
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandSyndicateRecruitment" Caption=""/>
+  </Box>
+  Предатели работают на [color=#ff0000]Синдикат.[/color] Вы спящий агент, и через [bold]аплинк[/bold] вам доступны всевозможные инструменты и оружие. Ещё вы знаете [bold]кодовые слова[/bold], по которым можно узнать других агентов. Слаженная команда предателей способна на [italic]страшные вещи.[/italic]
+
+  Предателем может оказаться кто угодно, кроме [textlink="глав отделов" link="Command"] и сотрудников [textlink="службы безопасности" link="Security"].
+
+  ## Аплинк и активация
+  [color=cyan]Аплинк[/color] — ваш главный инструмент. В начале у вас 100 [color=red]телекристаллов[/color] (ТК), и на них можно купить всё, что поможет выполнить цели.
+
+  Нажмите [color=yellow][bold][keybind="OpenCharacterMenu"][/bold][/color], чтобы узнать личный код аплинка. Поставьте этот код рингтоном КПК, и аплинк откроется. Подойдёт [bold]любой КПК, и ввести код может кто угодно[/bold], так что будьте осторожны и не делитесь им! В окне [color=yellow][bold][keybind="OpenCharacterMenu"][/bold][/color] видны также ваши цели и кодовые слова.
+
+  Если в момент активации КПК у вас не было, вы получите [color=cyan]имплант «Аплинк»[/color], [bold]но за него спишут полную цену в [color=red]ТК[/color].[/bold] Открывается он с панели быстрого доступа.
+  <Box>
+    <GuideEntityEmbed Entity="PassengerPDA" Caption="КПК"/>
+    <GuideEntityEmbed Entity="Telecrystal" Caption="Телекристаллы"/>
+    <GuideEntityEmbed Entity="BaseUplinkRadio" Caption="Имплант «Аплинк»"/>
+  </Box>
+
+  [bold]Не забывайте закрывать аплинк, чтобы его никто не увидел.[/bold] Вы же не хотите, чтобы [color=#cb0000]служба безопасности[/color] его заметила и отобрала!
+
+  Вживлённый аплинк другие обычно открыть не могут, поэтому и защиты у него нет. Зато его можно извлечь пустым имплантером.
+
+  <Box>
+    <GuideEntityEmbed Entity="WeaponPistolViper" Caption="Оружие"/>
+    <GuideEntityEmbed Entity="FireAxe" State="icon" Caption="Ближний бой"/>
+    <GuideEntityEmbed Entity="C4" Caption="Взрывчатка"/>
+    <GuideEntityEmbed Entity="Syringe" Caption="Импланты"/>
+    <GuideEntityEmbed Entity="ClothingBackpackDuffelSyndicate" Caption="Наборы"/>
+  </Box>
+
+  Покупайте то, что поможет выполнить цели. Кое-что вам не пригодится, и придётся решить, действовать скрытно или в открытую.
+
+  ## Совместная работа
+  Кодовые слова знает каждый предатель. С ними можно незаметно узнать своего или выйти с ним на связь. Это особенно важно, если ваша цель — [italic][color=cyan]помочь другому предателю.[/color][/italic]
+
+  Когда найдёте друзей, [bold]можете вывести [color=red]телекристаллы[/color] из аплинка и отдать им.[/bold] Они вставят их в свой аплинк и потратят сами.
+
+  Некоторые товары стоят больше 20 ТК, и, чтобы их купить, придётся скинуться.
+
+  ## Убийство
+  Вам могут поручить [italic][color=cyan]убить члена экипажа или не дать ему покинуть станцию.[/color][/italic]
+
+  [color=cyan]Не дать покинуть[/color] — значит [bold]не пустить цель в ЦК[/bold] ни на эвакуационном шаттле, ни в спасательной капсуле.
+
+  Если это невозможно или цель слишком важна, чтобы оставлять её в живых, придётся замарать руки и [color=cyan]убить[/color] её. Проследите, чтобы она была мертва, [bold]когда шаттл прилетит в ЦК,[/bold] и чтобы её не воскресили.
+
+  Помните: Синдикату нужна смерть только ваших целей. [color=red]Старайтесь не убивать всех подряд и не разносить станцию[/color]: чем больше невинных погибнет, тем больше от вас проблем.
+
+  ## Побег и самоликвидация
+  Вас могут попросить [italic][color=cyan]добраться до ЦК живым и на свободе.[/color][/italic] Не дайте [color=#cb0000]службе безопасности[/color] вас остановить, выполните остальные цели и [bold]возвращайтесь живыми.[/bold]
+
+  А могут, наоборот, приказать [italic][color=cyan]умереть славной смертью.[/color][/italic] [bold]Проследите, чтобы вас не воскресили,[/bold] иначе рискуете очнуться в наручниках.
+
+  ## Присвоение
+  Чаще всего вам нужно [italic][color=cyan]украсть что-нибудь у главы отдела.[/color][/italic]
+
+  Вещь может лежать в кабинете или быть у хозяина при себе. Если вытащить её незаметно не выходит, возможно, придётся убить того, кто её носит.
+
+  Вот что вам могут поручить:
+  - Украсть [bold]ID-карту[/bold], [bold]антикварный лазерный пистолет[/bold], [bold]джетпак[/bold] или [bold]диск ядерной аутентификации[/bold] [color=yellow]капитана[/color].
+  <Box>
+    <GuideEntityEmbed Entity="CaptainIDCard" Caption=""/>
+    <GuideEntityEmbed Entity="WeaponAntiqueLaser" Caption=""/>
+    <GuideEntityEmbed Entity="JetpackCaptainFilled" Caption=""/>
+    <GuideEntityEmbed Entity="NukeDisk" Caption=""/>
+  </Box>
+  - Украсть [bold]гипоспрей[/bold] или [bold]скорострельный шприцемёт[/bold] [color=#5b97bc]главного врача[/color].
+  <Box>
+    <GuideEntityEmbed Entity="Hypospray" Caption=""/>
+    <GuideEntityEmbed Entity="RapidSyringeGun" Caption=""/>
+  </Box>
+  - Украсть [bold]экспериментальный скафандр[/bold] или [bold]ручной телепортер[/bold] [color=#c96dbf]научного руководителя[/color].
+  <Box>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitRd" Caption=""/>
+    <GuideEntityEmbed Entity="HandTeleporter" Caption=""/>
+  </Box>
+  - Украсть [bold]энергетический магнум[/bold] [color=#cb0000]главы службы безопасности[/color].
+  <Box>
+    <GuideEntityEmbed Entity="WeaponEnergyMagnum" Caption=""/>
+  </Box>
+  - Украсть [bold]продвинутые магнитные сапоги[/bold] [color=#f39f27]старшего инженера[/color].
+  <Box>
+    <GuideEntityEmbed Entity="ClothingShoesBootsMagAdv" Caption=""/>
+  </Box>
+  - Украсть [bold]цифровой планшет заявок[/bold] [color=#b18644]квартирмейстера[/color].
+  <Box>
+    <GuideEntityEmbed Entity="BoxFolderQmClipboard" Caption=""/>
+  </Box>
+  - Разделать Иана, собаку [color=#9fed58]главы персонала[/color], и забрать [bold]мясо корги[/bold].
+  <Box>
+    <GuideEntityEmbed Entity="MobCorgiIan" Caption=""/>
+    <GuideEntityEmbed Entity="FoodMeatCorgi" Caption=""/>
+  </Box>
+
+</Document>

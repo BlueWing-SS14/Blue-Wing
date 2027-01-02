@@ -6,13 +6,13 @@ marking-FaceFullblush = Яркий румянец
 
 marking-FaceFullblush-fullblush = Яркий румянец
 
-marking-FaceCheekspotRight = Пятно на щёке (справа)
+marking-FaceCheekspotRight = Пятно на щеке (справа)
 
-marking-FaceCheekspotRight-cheekspot_r = Пятно на щёке (справа)
+marking-FaceCheekspotRight-cheekspot_r = Пятно на щеке (справа)
 
-marking-FaceCheekspotLeft = Пятно на щёке (слева)
+marking-FaceCheekspotLeft = Пятно на щеке (слева)
 
-marking-FaceCheekspotLeft-cheekspot_l = Пятно на щёке (слева)
+marking-FaceCheekspotLeft-cheekspot_l = Пятно на щеке (слева)
 
 marking-FaceChesireRight = Чеширская улыбка (справа)
 
@@ -82,13 +82,13 @@ marking-FaceGlabella = Переносица
 
 marking-FaceGlabella-blabella = Переносица
 
-marking-FaceLowercheekRight = Нижняя щека (справа)
+marking-FaceLowercheekRight = Низ щеки (справа)
 
-marking-FaceLowercheekRight-lowercheek_r = Нижняя щека (справа)
+marking-FaceLowercheekRight-lowercheek_r = Низ щеки (справа)
 
-marking-FaceLowercheekLeft = Нижняя щека (слева)
+marking-FaceLowercheekLeft = Низ щеки (слева)
 
-marking-FaceLowercheekLeft-lowercheek_l = Нижняя щека (слева)
+marking-FaceLowercheekLeft-lowercheek_l = Низ щеки (слева)
 
 marking-FaceNosetape = Пластырь на носу
 

@@ -1,0 +1,60 @@
+<!--
+SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Командование
+Главы всех отделов вместе образуют [color=#1b67a5]командование[/color] — серьёзную силу, которая управляет станцией. Обычно у них есть особое снаряжение и собственные кабинеты. И довольно часто кто-то желает им смерти.
+
+## Состав
+В [color=#1b67a5]командование[/color] входят главы отделов: [color=#9fed58]глава персонала[/color], [color=#cb0000]глава службы безопасности[/color], [color=#5b97bc]главный врач[/color], [color=#f39f27]старший инженер[/color], [color=#c96dbf]научный руководитель[/color], [color=#b18644]квартирмейстер[/color], а над всеми ними — [color=#1b67a5]капитан[/color].
+  <Box>
+    <GuideEntityEmbed Entity="ToyFigurineCaptain" Caption="Капитан"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ToyFigurineHeadOfPersonnel" Caption="ГП"/>
+    <GuideEntityEmbed Entity="ToyFigurineHeadOfSecurity" Caption="ГСБ"/>
+    <GuideEntityEmbed Entity="ToyFigurineChiefMedicalOfficer" Caption="ГВ"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ToyFigurineChiefEngineer" Caption="СИ"/>
+    <GuideEntityEmbed Entity="ToyFigurineResearchDirector" Caption="НР"/>
+    <GuideEntityEmbed Entity="ToyFigurineQuartermaster" Caption="КМ"/>
+  </Box>
+
+## Берём власть в свои руки
+Поздравляем с повышением! Помимо горы бумаг, в ваши новые [color=#a4885c]обязанности[/color] входит руководить отделом, решать, что важнее, беречь людей и оборудование, а ещё бездельничать, пока подчинённые всё делают за вас.
+
+Но не забывайте: работа у вас всё ещё есть! Модные инструменты не дают права на выходной. Если людей не хватает, заменять их придётся вам, как и помогать тем, кто не справляется, и учить новичков.
+
+Можно, конечно, просто сидеть и копить на себе чужую злость, но умнее работать вместе со всеми. Старайтесь ставить людей туда, где им нравится или где они сильнее всего.
+
+## Ваш шкафчик
+
+Чтобы справиться с новой изматывающей работой, каждый глава получает особые вещи. Почти все блестящие новинки лежат в вашем [color=#a4885c]шкафчике[/color].
+  <Box>
+    <GuideEntityEmbed Entity="LockerCaptain"/>
+  </Box>
+
+[color=#a4885c]Пульт[/color] очень прост, но его сильно недооценивают. Он открывает и закрывает [color=#a4885c]шлюзы[/color], опускает [color=#a4885c]болты[/color], чтобы их заблокировать, и включает [color=#a4885c]аварийный доступ[/color]. И всё это на расстоянии.
+  <Box>
+    <GuideEntityEmbed Entity="DoorRemoteCommand"/>
+  </Box>
+Пультом вы решаете, кто куда пройдёт. Можно закрыть людям дорогу в опасное место или впустить кого-то на минутку, чтобы он забрал нужное.
+
+У вас есть и собственный канал — [color=#1b67a5]командный[/color], как у любого другого отдела. Но ваш особенный: у каждого, кто вас слышит, под рукой [color=#a4885c]целый отдел[/color]. Договаривайтесь по нему с другими главами и говорите о том, чего хотят и в чём нуждаются ваши люди.
+
+У [color=#1b67a5]капитана[/color] и [color=#9fed58]главы персонала[/color] есть ценнейшая вещь — [color=#a4885c]универсальный ключ шифрования[/color], с которым слышны все радиоканалы станции. С ним вы сами можете согласовывать работу отделов. [color=#a4885c]Не упускайте такое преимущество![/color]
+  <Box>
+    <GuideEntityEmbed Entity="ClothingHeadsetCommand"/>
+    <GuideEntityEmbed Entity="EncryptionKeyStationMaster"/>
+  </Box>
+
+Чтобы вы совсем утонули в бумагах (а вы утонете), в шкафчик вам щедро положили [color=#a4885c]печать[/color]. Ею заверяют документы. После печати бумагу уже не изменить, так что сначала прочитайте её.
+  <Box>
+    <GuideEntityEmbed Entity="RubberStampCaptain"/>
+  </Box>
+</Document>

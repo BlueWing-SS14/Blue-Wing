@@ -1,3 +1,3 @@
-viewcone-modifier-examine-increase = Ношение этого увеличит угол вашего поля зрения на [color=green]{$percent}[/color]%.
+viewcone-modifier-examine-increase = Если это надеть, угол обзора увеличится на [color=green]{$percent}[/color]%.
 
-viewcone-modifier-examine-decrease = Ношение этого уменьшит угол вашего поля зрения на [color=crimson]{$percent}[/color]%.
+viewcone-modifier-examine-decrease = Если это надеть, угол обзора уменьшится на [color=crimson]{$percent}[/color]%.

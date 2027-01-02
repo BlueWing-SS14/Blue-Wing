@@ -1,0 +1,106 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Двигатель Теслы
+  Это мощный генератор, который питает станцию энергией пойманной шаровой молнии.
+  <Box>
+    <GuideEntityEmbed Entity="TeslaGenerator"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="TeslaEnergyBall"/>
+  </Box>
+
+  Молния бьёт в катушки Теслы, а те превращают удары в электричество.
+
+  ## Сдерживающее поле
+  Без сдерживающего поля шаровая молния сбежит и уничтожит станцию.
+
+  Для Теслы советуем поле наименьшего размера. В большом она может подойти близко к важному оборудованию и ударить по нему, несмотря на стержни и катушки.
+
+  <Box>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Rotation="90" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption="" Margin="0"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="TeslaGenerator" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Margin="0"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption="" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentField" Caption="" Rotation="90" Margin="0"/>
+    <GuideEntityEmbed Entity="ContainmentFieldGenerator" Caption="" Margin="0"/>
+  </Box>
+
+  ## Удары молний
+  Пока двигатель работает, шаровая молния время от времени бьёт по тому, что вокруг.
+
+  Одни цели ей нравятся больше других: в первую очередь это катушки Теслы и заземляющие стержни.
+
+  Если ни катушек, ни стержней рядом нет, она ударит почти по чему угодно, что работает от электричества: подстанциям, ЛКП и прочим машинам.
+
+  По батареям, лампам, КПК и другим ручным вещам молния не бьёт.
+
+  Бьёт она и по людям с животными. Прежде чем подходить, наденьте изолированные перчатки.
+
+  ## Катушки Теслы
+  Катушки ловят удары молний и превращают их в электричество для станции.
+
+  <Box>
+    <GuideEntityEmbed Entity="TeslaCoil" Caption=""/>
+    <GuideEntityEmbed Entity="TeslaCoil"/>
+    <GuideEntityEmbed Entity="TeslaCoil" Caption=""/>
+  </Box>
+
+  Поставьте их вокруг шаровой молнии. Так вы и энергию соберёте, и убережёте оборудование, которое стоит дальше.
+
+  От каждого удара катушка понемногу портится и, если её не чинить, сломается. Следите за катушками и вовремя их ремонтируйте.
+
+  От удара заряжается батарея внутри катушки и тут же отдаёт всё в сеть, даже если энергию некому забрать. Поэтому поставьте рядом СМЭС: он её сохранит и будет отдавать понемногу.
+
+  ## Заземляющие стержни
+  Стержни берегут важное оборудование от ударов и не дают Тесле вырваться.
+
+  <Box>
+    <Box>
+      <GuideEntityEmbed Entity="TeslaGroundingRod" Caption=""/>
+    </Box>
+    <Box>
+      <GuideEntityEmbed Entity="TeslaGroundingRod"/>
+    </Box>
+    <Box>
+      <GuideEntityEmbed Entity="TeslaGroundingRod" Caption=""/>
+    </Box>
+  </Box>
+
+  Молния им не вредит. Поэтому они хорошо подстрахуют, если катушки сломаются или их уничтожат.
+
+  Защитите стержнями всё важное, например эмиттеры, которые питают генераторы сдерживающего поля.
+
+  ## Тесла на свободе
+  Так говорят, когда шаровая молния вырвалась из сдерживающего поля.
+
+  Тогда она блуждает по станции, и её тянет ко всему электрическому: ЛКП, подстанциям, машинам. По людям и животным она тоже бьёт с удовольствием.
+
+  Изолированные перчатки защитят от разряда, но бить в вас молния не перестанет.
+
+  <Box>
+    <GuideEntityEmbed Entity="ClothingHandsGlovesColorYellow"/>
+  </Box>
+
+  Теслу можно уничтожить, стреляя в неё античастицами из портативного замедлителя частиц. Но она намного сильнее сингулярности, и античастиц понадобится много. Лучше идти целой группой.
+
+  Замедлители можно изучить и сделать в научном отделе или купить через отдел снабжения.
+
+  <Box>
+    <GuideEntityEmbed Entity="WeaponParticleDecelerator"/>
+  </Box>
+
+
+</Document>

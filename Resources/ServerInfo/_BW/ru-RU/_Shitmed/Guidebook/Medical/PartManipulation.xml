@@ -1,0 +1,42 @@
+<!--
+SPDX-FileCopyrightText: 2024 gluesniffler <159397573+gluesniffler@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Piras314 <p1r4s@proton.me>
+SPDX-FileCopyrightText: 2025 SX-7 <92227810+SX-7@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Манипуляции с частями тела
+  Так можно превратить таяра в человека. Или наоборот, если настроение особенно жестокое.
+
+  ## Анатомия
+  Обычно тело состоит из 11 главных частей:
+
+  <Box>
+<GuideEntityEmbed Entity="OrganHumanHead" Caption="голова"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="OrganHumanHandRight" Caption="Правая кисть"/>
+<GuideEntityEmbed Entity="OrganHumanArmRight" Caption="Правая рука"/>
+<GuideEntityEmbed Entity="OrganHumanTorso" Caption="торс"/>
+<GuideEntityEmbed Entity="OrganHumanArmLeft" Caption="Левая рука"/>
+<GuideEntityEmbed Entity="OrganHumanHandLeft" Caption="Левая кисть"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="OrganHumanFootRight" Caption="Правая стопа"/>
+<GuideEntityEmbed Entity="OrganHumanLegRight" Caption="Правая нога"/>
+<GuideEntityEmbed Entity="OrganHumanLegLeft" Caption="Левая нога"/>
+<GuideEntityEmbed Entity="OrganHumanFootLeft" Caption="Левая стопа"/>
+</Box>
+
+У некоторых видов их больше или меньше: бывают хвосты, крылья и лишние конечности. Но в целом вы увидите примерно это. Чтобы отделить конечность, проведите операцию «Удалить часть», и пациент не пострадает.
+
+А чтобы вернуть её на место, проведите операцию «Прикрепить часть» там, где она должна быть. Кисти крепятся к рукам, ступни — к ногам, а всё остальное — к торсу.
+
+## Я пришил конечность, а она не работает. Почему?
+
+Пациент получил столько урона, что нервы сильно повреждены, и сначала их нужно вылечить. Попробуйте операцию «Обработать раны» или обычные мази и бинты.
+
+</Document>

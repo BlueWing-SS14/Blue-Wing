@@ -1,2 +1,2 @@
-ent-ActionGhostShowRadar = Интерфейс массового сканера
-    .desc = Открыть интерфейс массового сканера.
+ent-ActionGhostShowRadar = Сканер массы
+    .desc = Открыть интерфейс сканера массы.

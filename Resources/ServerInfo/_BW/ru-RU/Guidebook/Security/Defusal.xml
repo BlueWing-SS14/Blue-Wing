@@ -1,0 +1,82 @@
+<!--
+SPDX-FileCopyrightText: 2023 Kara <lunarautomaton6@gmail.com>
+SPDX-FileCopyrightText: 2023 eclips_e <67359748+Just-a-Unity-Dev@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Обезвреживание крупной бомбы
+  Итак, вы нашли большую бомбу, и она пищит. Такие бомбы взрываются не сразу, зато пробивают в корпусе огромную дыру. Читайте дальше, и никто не взорвётся.
+
+  ## Снаряжение
+  Для работы нужны отвёртка и кусачки. Очень пригодится ещё мультитул: с ним проще понять, какой провод за что отвечает.
+  <Box>
+    <GuideEntityEmbed Entity="Wirecutter"/>
+    <GuideEntityEmbed Entity="Screwdriver"/>
+    <GuideEntityEmbed Entity="Multitool"/>
+  </Box>
+
+  Чтобы вас не разорвало на куски, наденьте [color=yellow]сапёрный костюм[/color] или хотя бы другую защиту.
+  <Box>
+    <GuideEntityEmbed Entity="ClothingHeadHelmetBombSuit"/>
+    <GuideEntityEmbed Entity="ClothingOuterSuitBomb"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitRd"/>
+    <GuideEntityEmbed Entity="ClothingOuterHardsuitAtmos"/>
+  </Box>
+
+  ## Какие бывают бомбы
+  Чаще всего вам попадутся две. Учебная бомба лишь слегка повредит корпус и вряд ли вас убьёт. А вот бомба Синдиката пробьёт огромную дыру и разорвёт вас на куски, если на вас нет защиты.
+  <Box>
+    <GuideEntityEmbed Entity="SyndicateBomb"/>
+    <GuideEntityEmbed Entity="TrainingBomb"/>
+  </Box>
+
+  ## Запуск
+  Чтобы запустить бомбу, нажмите на неё [color=yellow]правой кнопкой[/color] и выберите [color=yellow]«Начать обратный отсчёт»[/color] или щёлкните по ней [color=yellow]с зажатым Alt[/color]. Она начнёт пищать.
+
+  ## Время
+  Отсчёт длится от [protodata="SyndicateBomb" comp="TimerTrigger" member="ShortestDelayOption"/] до [protodata="SyndicateBomb" comp="TimerTrigger" member="LongestDelayOption"/] секунд. Осмотрите бомбу, чтобы увидеть таймер, если никто не перерезал провод PRCD. Когда таймер дойдёт до нуля, бомба взорвётся.
+
+  ## Болты
+  После запуска бомба сама прикручивается болтами к полу. Найдите провод BOLT и перережьте его, чтобы отключить болты. После этого бомбу можно открутить и выбросить в космос.
+
+  ## Провода
+  Чтобы обезвредить бомбу, нужно добраться до проводов. Откройте панель [color=yellow]отвёрткой[/color], внутри много разных проводов. В обычной бомбе Синдиката их около [color=yellow]10[/color]: 3 пустышки, [color=red]3 вызывают взрыв[/color], остальные описаны ниже (как и BOOM). С каждым проводом можно сделать три вещи:
+  - [color=yellow]Подать импульс[/color] мультитулом. Так безопаснее всего узнать, что это за провод, хотя и не всегда.
+  - [color=red]Перерезать[/color] кусачками. Последствия бывают разными, не режьте просто так!
+  - [color=green]Починить[/color] кусачками. Если бомба не одноразовая, это вернёт ей часть функций.
+
+  Теперь о самих проводах.
+
+  ## Виды проводов
+  [color=#a4885c]Провод активации (LIVE)[/color]
+  - [color=yellow]Импульс[/color]: провод затрещит, и взрыв отложится на 30 секунд.
+  - [color=red]Перерезать[/color]: активная бомба обезврежена, неактивная начнёт отсчёт.
+  - [color=green]Починить[/color]: ничего.
+
+  [color=#a4885c]Провод ускорения (PRCD)[/color]
+  - [color=yellow]Импульс[/color]: таймер перескочит на 15 секунд вперёд.
+  - [color=red]Перерезать[/color]: таймер больше не будет виден при осмотре.
+  - [color=green]Починить[/color]: ничего.
+
+  [color=#a4885c]Провод задержки (DLAY)[/color]
+  - [color=yellow]Импульс[/color]: взрыв отложится на 30 секунд.
+  - [color=red]Перерезать[/color]: ничего.
+  - [color=green]Починить[/color]: ничего.
+
+  [color=#a4885c]Провод взрыва (BOOM)[/color]
+  - [color=yellow]Импульс[/color]: [color=red]если бомба запущена, она взорвётся![/color]
+  - [color=red]Перерезать[/color]: [color=red]если бомба запущена, она взорвётся![/color] Если нет, бомба отключится.
+  - [color=green]Починить[/color]: снова включает отключённую бомбу.
+
+  [color=#a4885c]Провод болтов (BOLT)[/color]
+  - [color=yellow]Импульс[/color]: болты провернутся на месте.
+  - [color=red]Перерезать[/color]: болты отключатся, выбрасывайте бомбу в космос!
+  - [color=green]Починить[/color]: болты снова заработают.
+
+  [color=#a4885c]Пустышка[/color]
+  - Пустышки не делают ничего. Их можно как угодно щупать, резать и чинить, бомбе всё равно.
+</Document>

@@ -1,5 +1,5 @@
 ent-BloodBoilProjectile = Концентрированная кровь
-    .desc = Oh no.
+    .desc = О нет.
 ent-BloodBoltProjectile = Кровавый заряд
     .desc = { ent-BaseBullet.desc }
 ent-ProjectileGauntletEcho = Эхо перчатки

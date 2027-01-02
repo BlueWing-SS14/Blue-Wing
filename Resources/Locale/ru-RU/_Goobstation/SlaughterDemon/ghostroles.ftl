@@ -1,9 +1,9 @@
 ghost-role-information-slaughter-demon-name = Демон резни
 
-ghost-role-information-slaughter-demon-description = КАКОЕ ЧУДЕСНОЕ ВРЕМЯ, ЧТОБЫ ЖИТЬ! ПУСТЬ ЖАЛКИЕ СМЕРТНЫЕ УВИДЯТ МОЙ ИСТИННЫЙ ГНЕВ!
+ghost-role-information-slaughter-demon-description = КАК ЖЕ ХОРОШО ЖИТЬ! ПУСТЬ ЖАЛКИЕ СМЕРТНЫЕ УВИДЯТ МОЙ ИСТИННЫЙ ГНЕВ!
 
 ghost-role-information-slaughter-demon-rules =
-    ПРОСТО РАССЛАБЬТЕСЬ И НАСЛАЖДАЙТЕСЬ УБИЙСТВАМИ, ВЕДЬ БОЛЬШЕ НИКТО ЭТОГО НЕ СДЕЛАЕТ. НО ЕСТЬ ПАРА ВЕЩЕЙ, КОТОРЫЕ СТОИТ ПОМНИТЬ, ДЕМОН ДЕМОНУ.
+    ПРОСТО РАССЛАБЬТЕСЬ И НАСЛАЖДАЙТЕСЬ УБИЙСТВАМИ, ВЕДЬ БОЛЬШЕ ЭТИМ НИКТО НЕ ЗАЙМЁТСЯ. НО ЕСТЬ ПАРА ВЕЩЕЙ, КОТОРЫЕ СТОИТ ПОМНИТЬ. ГОВОРЮ КАК ДЕМОН ДЕМОНУ.
         ИЕРАРХИЯ:
         ВОТ КАК ОНА УСТРОЕНА
             САТАНА
@@ -16,4 +16,4 @@ ghost-role-information-slaughter-demon-rules =
 
 ghost-role-information-laughter-demon-name = Демон смеха
 
-ghost-role-information-laughter-demon-description = КАКОЕ ЧУДЕСНОЕ ВРЕМЯ, ЧТОБЫ ЖИТЬ! ВАМ ЛУЧШЕ ОБНЯТЬ ВСЕХ, КОГО ВИДИТЕ, И ПОКАЗАТЬ, КАК НА САМОМ ДЕЛЕ ВЫГЛЯДИТ НАСТОЯЩАЯ ЛЮБОВЬ!
+ghost-role-information-laughter-demon-description = КАК ЖЕ ХОРОШО ЖИТЬ! ОБНИМИТЕ ВСЕХ, КОГО УВИДИТЕ, И ПОКАЖИТЕ, КАКОЙ БЫВАЕТ НАСТОЯЩАЯ ЛЮБОВЬ!

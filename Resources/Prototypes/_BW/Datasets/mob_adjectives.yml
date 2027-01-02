@@ -1,0 +1,6 @@
+# Adjectives put before the names of small mobs. Takes $ent, so a language can agree them with the name.
+- type: localizedDataset
+  id: MobAdjectives
+  values:
+    prefix: mob-adjectives-dataset-
+    count: 312

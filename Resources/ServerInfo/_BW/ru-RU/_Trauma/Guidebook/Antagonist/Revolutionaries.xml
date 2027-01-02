@@ -1,0 +1,150 @@
+<Document>
+  # Революционеры
+
+  <Box>
+    [color=#999999][italic]«¡Viva la revolución!»[/italic][/color]
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="PosterContrabandRevolt" Caption=""/>
+  </Box>
+
+  Революционеры — антагонисты из рабочего класса Нанотрейзен, которые перетягивают людей на свою сторону. Им нужно захватить станцию, построив огромные военные фабрики.
+
+  ## Самое важное!
+  Глава революции — вождь, а не рядовой боец. Раздавайте задания своим революционерам, иначе они не будут знать, что делать.
+
+  ## Цели
+  Убейте, обратите или изгоните со станции всё [textlink="командование" link="Command"], в любом порядке.
+
+  Станцию нужно не уничтожить, а [italic]захватить[/italic], так что по возможности не ломайте лишнего.
+
+  [bold]Революция провалится[/bold], если погибнут все [bold][color=#5e9cff]главы революции[/color][/bold]: тогда все [color=red]революционеры[/color] вернутся к прежней жизни.
+
+  ## Главы революции и вербовка
+  [bold][color=#5e9cff]Глав революции[/color][/bold] выбирают в начале смены. С собой у них [color=cyan]булава[/color], [color=cyan]две пропагандистские брошюры[/color], [color=cyan]наручники[/color] и немного [color=cyan]деталей[/color].
+
+  <Box>
+    <GuideEntityEmbed Entity="RevMace"/>
+    <GuideEntityEmbed Entity="Handcuffs"/>
+    <GuideEntityEmbed Entity="RevPropaganda"/>
+    <GuideEntityEmbed Entity="RevGear"/>
+  </Box>
+
+  Вы можете быть не один. У всех глав есть особый имплант-рация: говорите на канале [color=red]глав революции[/color] через [bold]:j[/bold].
+
+  Чтобы завербовать члена экипажа, оглушите его [color=#ff0000]булавой[/color], наденьте наручники и прочитайте ему [color=#ff0000]пропаганду[/color] (нажмите на него брошюрой). И обязательно снимите с него гарнитуру, иначе он позовёт на помощь!
+
+  Ещё одно препятствие — [color=cyan]импланты «Щит разума»[/color]. Вот что они делают:
+  - Человека с таким имплантом нельзя превратить в [color=red]революционера[/color]
+  - Революционер, которому его поставят, вернётся к прежней жизни и перестанет быть вам верен
+  - А имплант, вживлённый [bold][color=#5e9cff]главе революции[/color][/bold], заметно меняет вид, выдаёт его и лишает возможности вербовать
+
+  Считайте, что у всей [color=#cb0000]службы безопасности[/color] и всего [color=#1b67a5]командования[/color] защита уже стоит.
+
+  Удалить имплант можно [color=red]выдирателем защиты[/color], когда вы его откроете.
+
+  <Box>
+    <GuideEntityEmbed Entity="RevShieldRipper"/>
+  </Box>
+
+  ## Фабрики и технологии
+
+  [bold][color=red]Самое важное[/color][/bold] для главы революции — построить хорошие фабрики. Они открывают новые технологии, а с ними [color=red]опасное[/color] и мощное оружие для ваших людей. Помните: постройки революции [color=red][bold]очень шумные[/bold][/color], так что нужны уединённое место и, довольно скоро, оборона!
+
+  ### Промышленная кузница
+
+  [bold][color=red]ВСЕГДА[/color][/bold] начинайте с кузницы, а лучше с нескольких, если хватает средств. На хорошей базе 4–5 кузниц делают детали без остановки.
+
+  <Box>
+    <GuideEntityEmbed Entity="RevForge"/>
+  </Box>
+
+  Она [color=cyan]делает детали[/color] для других машин, простую броню и оружие. В том числе булаву, ваше главное средство оглушения.
+
+  Вот что, например, она умеет:
+  <Box>
+    <GuideEntityEmbed Entity="RevGear"/>
+    <GuideEntityEmbed Entity="RevNut"/>
+    <GuideEntityEmbed Entity="RevBolt"/>
+    <GuideEntityEmbed Entity="ClothingOuterArmorRev"/>
+    <GuideEntityEmbed Entity="RevSwordBlade"/>
+  </Box>
+
+  ### Печатный станок
+
+  Второй по важности. Он [color=cyan]печатает пропаганду[/color], с которой вы вербуете. Правда, очень медленно, так что ставьте несколько.
+
+ <Box>
+    <GuideEntityEmbed Entity="RevPrintingPress"/>
+  </Box>
+
+  Бумагу могут добыть ваши люди: пусть печатают задачи в КПК и делают из них бумагу для станка. Не стесняйтесь поручать!
+
+  <Box>
+    <GuideEntityEmbed Entity="PaperNanoTaskItem"/>
+    <GuideEntityEmbed Entity="SheetPaper"/>
+    <GuideEntityEmbed Entity="RevPropaganda"/>
+  </Box>
+
+  ### Технологии второго уровня
+
+  Когда простая фабрика готова, двигайтесь дальше по древу технологий, ко второму уровню.
+
+  <Box>
+    <GuideEntityEmbed Entity="RevPrinter"/>
+    <GuideEntityEmbed Entity="RevRadioBench"/>
+    <GuideEntityEmbed Entity="RevMicroelectronicsAssembler"/>
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="RevUniformPrinter"/>
+    <GuideEntityEmbed Entity="RevBulletPress"/>
+  </Box>
+
+  Для каждой такой постройки нужно что-то особое: например, для телекоммуникационной мастерской — ключ шифрования службы безопасности. Достанете нужное — сможете строить.
+
+  Они открывают уникальные и мощные вещи. Вот несколько примеров:
+
+  <Box>
+    <GuideEntityEmbed Entity="PinpointerCommand"/>
+    <GuideEntityEmbed Entity="RevGunParts"/>
+    <GuideEntityEmbed Entity="ClothingBeltRevWebbing"/>
+    <GuideEntityEmbed Entity="EncryptionKeyRev"/>
+  </Box>
+
+  ### Технологии третьего уровня
+
+  Лучшее, что революция может собрать из подручного хлама. Каждая постройка открывает самые сильные вещи, доступные революционерам.
+
+  <Box>
+    <GuideEntityEmbed Entity="RevTelesphere"/>
+    <GuideEntityEmbed Entity="RevTechAnalyzer"/>
+    <GuideEntityEmbed Entity="RevPlasmaFoundry"/>
+  </Box>
+
+  Но для любой из них придётся убить главу отдела! Нужны предметы, которые есть только у них.
+
+  <Box>
+    <GuideEntityEmbed Entity="HandTeleporter"/>
+    <GuideEntityEmbed Entity="ClothingShoesBootsMagAdv"/>
+    <GuideEntityEmbed Entity="BoxFolderQmClipboard"/>
+  </Box>
+
+  Отправьте ударную группу убить их и забрать нужное: любая такая вещь может всё изменить!
+
+  Вот несколько примеров:
+
+  <Box>
+    <GuideEntityEmbed Entity="RevCircuitBoard"/>
+    <GuideEntityEmbed Entity="Killdozer"/>
+    <GuideEntityEmbed Entity="CartridgeRocketRPG2HE"/>
+  </Box>
+
+  ## Революционер
+  [bold][color=red]Революционер[/color][/bold] — это член экипажа, которого завербовал [bold][color=#5e9cff]глава революции[/color][/bold].
+
+  [bold][color=red]Революционеры[/color] сами никого вербовать не могут,[/bold] зато прекрасно делают грязную работу и выполняют приказы.
+
+  Если вы [bold][color=red]революционер[/color][/bold], слушайтесь глав революции!
+
+</Document>

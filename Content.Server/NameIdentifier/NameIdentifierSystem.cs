@@ -84,7 +84,7 @@ public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
     /// <param name="proto">The <see cref="NameIdentifierGroupPrototype"/> prototype to retrieve from.</param>
     /// <param name="randomVal">The index value of the randomly selected modifier.</param>
     /// <returns>A formatted and/or localized modifier. Empty string if invalid.</returns>
-    public string GenerateUniqueNameModifier(NameIdentifierGroupPrototype proto, out int randomVal)
+    public string GenerateUniqueNameModifier(NameIdentifierGroupPrototype proto, out int randomVal, EntityUid? ent = null) // BW
     {
         randomVal = -1;
         if (!CurrentIds.TryGetValue(proto.ID, out var set))
@@ -99,7 +99,7 @@ public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
         randomVal = set[^1];
         set.RemoveAt(set.Count - 1);
 
-        return FormatAndLocalize(randomVal, proto);
+        return FormatAndLocalize(randomVal, proto, ent); // BW
     }
 
     /// <summary>
@@ -108,14 +108,14 @@ public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
     /// <param name="value">The selected value to process.</param>
     /// <param name="proto">The prototype that defines optional localization and formatting.</param>
     /// <returns>A formatted and/or localized string.</returns>
-    private string FormatAndLocalize(int value, NameIdentifierGroupPrototype proto)
+    private string FormatAndLocalize(int value, NameIdentifierGroupPrototype proto, EntityUid? ent = null) // BW
     {
         var formatted = value.ToString();
 
         if (proto.IdentifierDataset is not null)
         {
             var identifiers = ProtoMan.Index(proto.IdentifierDataset);
-            formatted = Loc.GetString(identifiers.Values.Prefix+formatted);
+            formatted = Loc.GetString(identifiers.Values.Prefix+formatted, ("ent", ent ?? EntityUid.Invalid)); // BW
         }
 
         return proto.Format is not null
@@ -142,11 +142,11 @@ public sealed partial class NameIdentifierSystem : SharedNameIdentifierSystem
             CurrentIds.TryGetValue(ent.Comp.Group, out var ids) &&
             ids.Remove(ent.Comp.Identifier))
         {
-            ent.Comp.FullIdentifier = FormatAndLocalize(ent.Comp.Identifier, group);
+            ent.Comp.FullIdentifier = FormatAndLocalize(ent.Comp.Identifier, group, ent); // BW
         }
         else
         {
-            ent.Comp.FullIdentifier = GenerateUniqueNameModifier(group, out ent.Comp.Identifier);
+            ent.Comp.FullIdentifier = GenerateUniqueNameModifier(group, out ent.Comp.Identifier, ent); // BW
         }
 
         Dirty(ent);

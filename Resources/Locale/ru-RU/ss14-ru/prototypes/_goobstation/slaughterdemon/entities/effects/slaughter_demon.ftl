@@ -1,4 +1,4 @@
-ent-SlaughterDemonJauntEffect = Прыжок демона-убийцы
+ent-SlaughterDemonJauntEffect = Прыжок демона резни
     .desc = { "" }
-ent-SlaughterDemonJauntUpEffect = Прыжок демона-убийцы вверх
+ent-SlaughterDemonJauntUpEffect = Прыжок демона резни вверх
     .desc = { "" }

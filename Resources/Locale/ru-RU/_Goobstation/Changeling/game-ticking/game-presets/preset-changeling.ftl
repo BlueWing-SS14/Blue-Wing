@@ -6,9 +6,9 @@ roundend-prepend-changeling-absorbed-named = [color=white]{$name}[/color] — в
 
 roundend-prepend-changeling-stolen-named = [color=white]{$name}[/color] — всего извлечено образцов ДНК: [color=orange]{$number}[/color].
 
-roundend-prepend-changeling-absorbed = Кем-то всего поглощено органических существ: [color=red]{$number}[/color].
+roundend-prepend-changeling-absorbed = Некто поглотил органических существ: [color=red]{$number}[/color].
 
-roundend-prepend-changeling-stolen = Кем-то всего извлечено образцов ДНК: [color=orange]{$number}[/color].
+roundend-prepend-changeling-stolen = Некто извлёк образцов ДНК: [color=orange]{$number}[/color].
 
 changeling-gamemode-title = Генокрады
 

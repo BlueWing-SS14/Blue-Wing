@@ -8,9 +8,9 @@ enchanted-rifle-guns-left = Осталось стволов: [color=yellow]{$gun
 
 teleport-scroll-uses-left = Осталось использований: [color=yellow]{$uses}[/color].
 
-teleport-scroll-no-charges = Свиток исчерпывает свои применения и рассыпается в прах!
+teleport-scroll-no-charges = Свиток исчерпан и рассыпается в прах!
 
-sanguine-strike-end = {CAPITALIZE($item)} теряет красное свечение.
+sanguine-strike-end = {CAPITALIZE($item)} больше не светится красным.
 
 sanguine-strike-examine = [color=#c41515]Это оружие усилено кровавой магией.[/color]
 

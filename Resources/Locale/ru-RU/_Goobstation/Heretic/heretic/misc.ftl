@@ -44,10 +44,10 @@ injector-component-drain-mode-name = Выкачивание
 
 species-name-shattered = расколотый восставший
 
-mawed-crucible-examine-anchored = Тигель можно [bold]открепить и переместить[/bold] с помощью [bold]Кодекса Цикатрикс[/bold] или [bold]Хватки Мансуса[/bold].
+mawed-crucible-examine-anchored = Тигель можно [bold]открепить и переместить[/bold] с помощью [bold]Кодекса шрамов[/bold] или [bold]Хватки Мансуса[/bold].
 
 mawed-crucible-examine-unanchored =
-    Тигель можно [bold]закрепить на месте[/bold] с помощью [bold]Кодекса Цикатрикс[/bold] или [bold]Хватки Мансуса[/bold].
+    Тигель можно [bold]закрепить на месте[/bold] с помощью [bold]Кодекса шрамов[/bold] или [bold]Хватки Мансуса[/bold].
     Иначе он не будет работать.
 
 mawed-crucible-examine-can-refill-flask = Этим можно наполнить потустороннюю колбу.

@@ -1,0 +1,19 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Пассивная вентиляция
+  Самая простая вентиляция: она напрямую соединяет трубы с воздухом вокруг.
+  <Box>
+    <GuideEntityEmbed Entity="GasPassiveVent"/>
+  </Box>
+  Газ через неё свободно ходит в обе стороны. [textlink="Электричество" link="Power"] ей не нужно.
+
+  Обычно она стоит в [textlink="хранилищах газов" link="GasMiningAndStorage"] и на выходе сети отходов. Это простой и надёжный способ забрать газ у газодобытчика или безопасно выбросить ненужный в космос.
+
+  Чтобы она перестала работать, её можно заварить сваркой.
+</Document>

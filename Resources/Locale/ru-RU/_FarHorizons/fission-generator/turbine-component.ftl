@@ -19,7 +19,7 @@ turbine-ruined = [color=red]Полностью вышла из строя![/colo
 # Shown when an event occurs
 turbine-overheat = {$owner} открывает аварийный клапан сброса перегрева!
 
-turbine-explode = {$owner} разрывает сама себя на части!
+turbine-explode = {$owner} разлетается на части!
 
 # Shown when damage occurs
 turbine-spark = {$owner} начинает искрить!

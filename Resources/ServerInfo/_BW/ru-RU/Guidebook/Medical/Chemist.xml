@@ -1,0 +1,61 @@
+<!--
+SPDX-FileCopyrightText: 2023 Sir Winters <7543955+Owai-Seek@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Iztok Bajcar <50874197+iztokbajcar@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Tunguso4ka <71643624+Tunguso4ka@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 UBlueberry <161545003+UBlueberry@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Химик
+Ну вот, доигрались: вы выбрали единственную работу, где -математика- обязательна. Берите мензурку, пододвигайте стул и за дело, пора варить химию.
+
+Прежде всего химики делают лекарства, но веществ намного больше, и все они описаны в разделе «Химические вещества».
+
+[textlink="Открыть полный список химических веществ." link="Chemicals"]
+
+## Оборудование:
+
+  <Box>
+    <GuideEntityEmbed Entity="ChemDispenser"/>
+    <GuideEntityEmbed Entity="ChemBag"/>
+    <GuideEntityEmbed Entity="KitchenReagentGrinder"/>
+    <GuideEntityEmbed Entity="ChemMaster"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="LargeBeaker"/>
+    <GuideEntityEmbed Entity="ChemistryEmptyBottle01"/>
+    <GuideEntityEmbed Entity="HandLabeler"/>
+    <GuideEntityEmbed Entity="Syringe"/>
+    <GuideEntityEmbed Entity="PillCanister"/>
+  </Box>
+
+## Основы:
+Химия довольно проста, если знать, чего ждать. Вот с чего начать, шаг за шагом.
+
+- Возьмите мензурку, баночку для таблеток и, если хотите, несколько бутылочек.
+- Мензурку поставьте в раздатчик химикатов, а баночку (или бутылочку) в ХимМастер.
+- Откройте окно раздатчика и сделайте смесь. Рецепты есть в других разделах руководства.
+- Нажмите на раздатчик с зажатым Alt, чтобы забрать мензурку, и поставьте её в ХимМастер.
+- Откройте окно ХимМастера. На вкладке «Вход» перенесите смесь в буфер.
+- На вкладке «Выход» настройте таблетку и нажмите «Создать».
+- Нажмите на ХимМастер с зажатым Alt, чтобы забрать баночку. Возможно, сначала придётся вынуть мензурку.
+- Если хотите высыпать таблетки, нажмите баночкой на стол, ящик или что-то ещё. Или просто переложите их в другую ёмкость.
+
+Вот и всё, первые таблетки готовы! Спросите врачей и экипаж, что ещё им нужно, пополните аптечки на складе медотсека или просто экспериментируйте!
+
+Ручным этикетировщиком можно подписывать отдельные бутылочки и пакеты без помощи ХимМастера.
+
+## Кое-что ещё:
+
+Раз уж речь зашла об экспериментах: в химии есть и другие игрушки. Тут многое приходится пробовать наугад, но знать о них полезно! А что с ними делать, решать вам.
+
+  <Box>
+    <GuideEntityEmbed Entity="ModularGrenade"/>
+    <GuideEntityEmbed Entity="CableApcStack"/>
+    <GuideEntityEmbed Entity="ChemicalPayload"/>
+    <GuideEntityEmbed Entity="TimerTrigger"/>
+  </Box>
+</Document>

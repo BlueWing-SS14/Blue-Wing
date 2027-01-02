@@ -3,4 +3,4 @@ ent-HolopadCommandNTR = { ent-Holopad }
     .suffix = НТР
 ent-HolopadCentComm = { ent-HolopadBluespace }
     .desc = { ent-HolopadBluespace.desc }
-    .suffix = Центком
+    .suffix = ЦентКом

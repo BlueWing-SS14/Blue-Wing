@@ -12,7 +12,7 @@ condition-body-trauma-VeinsDamage = • {$woundable}: повреждены ве�
 
 condition-body-trauma-Dismemberment = • {$source}: часть тела отрублена!
 
-condition-body-unrevivable = • У {$entity} особенно слабая конституция. Организм не выдержит удара дефибриллятора.
+condition-body-unrevivable = • У {$entity} особенно хрупкий организм. Удара дефибриллятора он не выдержит.
 
 condition-body-bleeding = • {$entity} истекает кровью.
 

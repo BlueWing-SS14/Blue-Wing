@@ -8,7 +8,7 @@ alerts-morph-biomass-desc = Мясо и жир, собранные с погло
 
 alerts-fultoned-name = [color=yellow]Фултон[/color]
 
-alerts-fultoned-desc = Вас [color=yellow]фултонят[/color] в удалённое место! Нажмите, чтобы быстро убрать.
+alerts-fultoned-desc = Вас [color=yellow]уносит фултоном[/color] куда-то далеко! Нажмите, чтобы быстро его отцепить.
 
 alerts-blood-spells-name = Кровавые заклинания
 

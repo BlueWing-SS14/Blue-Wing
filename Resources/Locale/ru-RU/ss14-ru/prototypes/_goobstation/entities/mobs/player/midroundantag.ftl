@@ -12,5 +12,5 @@ ent-MobHumanMimeAssassin = Мим-убийца
     .desc = { ent-MobHuman.desc }
 ent-MobHumanDarkPriest = Тёмный жрец
     .desc = { ent-MobHuman.desc }
-ent-MobVoxRaider = Налётчик-вокс
+ent-MobVoxRaider = Вокс-рейдер
     .desc = { ent-MobVox.desc }

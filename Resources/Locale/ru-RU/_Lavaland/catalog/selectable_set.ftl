@@ -7,7 +7,7 @@ miner-weapon-selector-pka-description =
 miner-weapon-selector-repeater-name = Протокинетический репитер
 
 miner-weapon-selector-repeater-description =
-    Оружие средней дальности с очередью: выпускает 3 пули подряд,
+    Оружие средней дальности: выпускает очередь из 3 пуль,
     нанося высокий урон.
 
 miner-weapon-selector-pistols-name = Протокинетические пистолеты

@@ -1,0 +1,31 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  #Подача и откачка воздуха
+  Подавать газ в помещение и откачивать его оттуда — важная часть работы атмосферного техника.
+  <Box>
+    <GuideEntityEmbed Entity="GasVentPump"/>
+    <GuideEntityEmbed Entity="GasPassiveVent"/>
+    <GuideEntityEmbed Entity="GasOutletInjector"/>
+    <GuideEntityEmbed Entity="GasVentScrubber"/>
+    <GuideEntityEmbed Entity="PortableScrubber"/>
+  </Box>
+
+  С этими устройствами можно добавить, убрать или отфильтровать любой газ где угодно. Так на станции и сохраняется воздух, которым можно дышать.
+
+  Некоторым из них нужно [textlink="электричество" link="Power"], и многие можно связать с [textlink="воздушной сигнализацией." link="AirAlarms"]
+
+  Если [textlink="связать" link="Networking"] их с сигнализацией, откроется больше настроек. Иначе устройства просто работают так, как описано в своих статьях.
+
+  <Box>
+    <GuideEntityEmbed Entity="AirAlarm"/>
+    <GuideEntityEmbed Entity="Multitool"/>
+    <GuideEntityEmbed Entity="NetworkConfigurator"/>
+  </Box>
+
+</Document>
