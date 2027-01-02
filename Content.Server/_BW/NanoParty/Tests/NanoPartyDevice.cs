@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared._BW.NanoParty;
+using Content.Shared.Sprite;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
@@ -78,10 +79,9 @@ public sealed partial class NanoPartyDeviceComponent : Component
 
 public sealed partial class NanoPartyDeviceSystem : NanoPartyRuleSystem<NanoPartyDeviceComponent>
 {
-    private static readonly Vector2 Seat = new(0, 0.35f);
-
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedScaleVisualsSystem _scale = default!;
 
     protected override void Started(Entity<NanoPartyDeviceComponent, NanoPartyArenaComponent> ent)
     {
@@ -200,7 +200,9 @@ public sealed partial class NanoPartyDeviceSystem : NanoPartyRuleSystem<NanoPart
         rule.CanPassAt = Timing.CurTime + rule.PassPause;
         rule.NextBeep = Timing.CurTime;
         _physics.SetLinearVelocity(device, Vector2.Zero);
-        Xform.SetCoordinates(device, new EntityCoordinates(carrier, Seat));
+        // The armed sprite uses the same canvas as a worn hat. A local offset would orbit the wearer.
+        Xform.SetCoordinates(device, new EntityCoordinates(carrier, Vector2.Zero));
+        _scale.SetSpriteScale(device, _scale.GetSpriteScale(carrier));
         _appearance.SetData(device, NanoPartyVisuals.Device, true);
         Audio.PlayPvs(rule.CatchSound, carrier);
     }
@@ -208,6 +210,7 @@ public sealed partial class NanoPartyDeviceSystem : NanoPartyRuleSystem<NanoPart
     private void Unseat(NanoPartyArenaComponent arena, EntityUid device)
     {
         Xform.SetCoordinates(device, arena.At(Where(device)));
+        _scale.SetSpriteScale(device, Vector2.One);
         _appearance.SetData(device, NanoPartyVisuals.Device, false);
     }
 

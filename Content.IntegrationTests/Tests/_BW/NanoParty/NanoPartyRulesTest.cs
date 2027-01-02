@@ -249,6 +249,9 @@ public sealed class NanoPartyRulesTest : NanoPartyTestBase
         await Server.WaitPost(() => Next<NanoPartyDeviceComponent>(rule => rule.CanPassAt = SGameTiming.CurTime));
         await RunTicksSync(2);
         Assert.That(Rule<NanoPartyDeviceComponent>().Carrier, Is.EqualTo(Body(players[1].Session)), "The device was not passed on");
+        var attachment = SComp<TransformComponent>(Rule<NanoPartyDeviceComponent>().Active!.Value);
+        Assert.That(attachment.ParentUid, Is.EqualTo(Body(players[1].Session)));
+        Assert.That(attachment.LocalPosition, Is.EqualTo(Vector2.Zero), "The headgear must stay centered when the carrier turns");
 
         await Server.WaitPost(() => Next<NanoPartyDeviceComponent>(rule => rule.BlowsAt = SGameTiming.CurTime));
         await RunTicksSync(3);
@@ -362,7 +365,8 @@ public sealed class NanoPartyRulesTest : NanoPartyTestBase
                 interaction.InteractUsing(body, item, own, SComp<TransformComponent>(own).Coordinates, checkCanInteract: false, checkCanUse: false);
             }
 
-            Assert.That(hands.EnumerateHeld(body).Any(held => SHasComp<GunComponent>(held)), "The bench gave no pistol");
+            var pistol = hands.EnumerateHeld(body).Single(held => SHasComp<GunComponent>(held));
+            Assert.That(SComp<MetaDataComponent>(pistol).EntityPrototype?.ID, Is.EqualTo("BWNanoPartyPistol"));
             Assert.That(SComp<NanoPartyBenchComponent>(own).Parts, Is.Empty);
         });
     }
