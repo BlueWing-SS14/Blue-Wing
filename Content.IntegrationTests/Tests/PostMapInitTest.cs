@@ -46,7 +46,11 @@ namespace Content.IntegrationTests.Tests
         // BW: maps without corridors
         private static readonly string[] NoAtmMaps =
         {
-            "Lavatest"
+            "Barratry",
+            "Core",
+            "Dev",
+            "Lavatest",
+            "Submarine"
         };
 
         private static readonly string[] Grids =
