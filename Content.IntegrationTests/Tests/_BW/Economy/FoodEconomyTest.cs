@@ -27,6 +27,9 @@ public sealed class FoodEconomyTest : GameTest
     private const string Tin = "FoodTinMRE";
     private const int SurvivalPrice = 5;
 
+    private static readonly ProtoId<VendingMachineInventoryPrototype> ChefInventory = "ChefvendInventory";
+    private static readonly ProtoId<EntityTablePrototype> ChefCloset = "FillClosetChef";
+
     // Everything a random snack or drink spawner on a station can turn into.
     private static readonly string[] FoodMachines =
     [
@@ -119,12 +122,12 @@ public sealed class FoodEconomyTest : GameTest
         var map = await Pair.CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var stock = SProtoMan.Index<VendingMachineInventoryPrototype>("ChefvendInventory").StartingInventory;
+            var stock = SProtoMan.Index(ChefInventory).StartingInventory;
             Assert.That(stock.Keys.Select(x => x.Id), Does.Not.Contain("FoodMeat"));
             Assert.That(stock.Keys.Select(x => x.Id), Does.Not.Contain("VariantCubeBox"));
             Assert.That(stock.Keys.Select(x => x.Id), Does.Contain("FoodMeatSynth"));
 
-            var closet = Server.System<EntityTableSystem>().GetSpawns(SProtoMan.Index<EntityTablePrototype>("FillClosetChef")).Select(x => x.Id).ToArray();
+            var closet = Server.System<EntityTableSystem>().GetSpawns(SProtoMan.Index(ChefCloset)).Select(x => x.Id).ToArray();
             Assert.That(closet, Does.Not.Contain("VariantCubeBox"));
             Assert.That(closet, Does.Contain("FoodBoxCloth"));
 
