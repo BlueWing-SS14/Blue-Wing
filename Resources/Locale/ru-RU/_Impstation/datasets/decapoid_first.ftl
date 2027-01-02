@@ -46,4 +46,4 @@ names-decapoid-first-dataset-23 = Тэп'атэт
 
 names-decapoid-first-dataset-24 = Я'ак
 
-names-decapoid-first-dataset-25 = 'Уутдекапоид
+names-decapoid-first-dataset-25 = 'Уут

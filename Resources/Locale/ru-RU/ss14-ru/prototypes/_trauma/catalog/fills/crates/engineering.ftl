@@ -1,5 +1,11 @@
 ent-CrateCement = Ящик цемента
     .desc = Ящик с 3 мешками цемента.
-ent-CrateSkillChipsEngi = Ящик инженерных скиллчипов
-    .desc = Ящик с инженерными скиллчипами. Для открытия требуется инженерный доступ.
+ent-CrateSkillChipsEngi = Ящик инженерных чипов навыков
+    .desc = Ящик с инженерными чипами навыков. Для открытия требуется инженерный доступ.
+    .suffix = { ent-CrateEngineeringSecure.suffix }
+ent-CrateUranium = Ящик урана
+    .desc = Ящик с ураном.
+    .suffix = { ent-CrateRadiationSecure.suffix }
+ent-CrateLead = Ящик свинца
+    .desc = Ящик со свинцовыми листами.
     .suffix = { ent-CrateEngineeringSecure.suffix }

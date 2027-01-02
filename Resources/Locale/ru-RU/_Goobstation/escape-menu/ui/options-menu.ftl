@@ -21,7 +21,7 @@ ui-options-coalesce-identical-messages = Объединять одинаковы
 
 ui-options-detailed-examine = Показывать подробное описание при осмотре
 
-ui-options-auto-focus-search-on-build-menu = Автоматически фокусировать поиск при открытии меню строительства
+ui-options-auto-focus-search-on-build-menu = Сразу переходить к строке поиска при открытии меню строительства
 
 ui-options-hud-theme-coscult = Космический культ
 

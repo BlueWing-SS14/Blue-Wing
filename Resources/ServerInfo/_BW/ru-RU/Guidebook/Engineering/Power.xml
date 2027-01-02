@@ -1,0 +1,43 @@
+<!--
+SPDX-FileCopyrightText: 2023 Leon Friedrich <60421075+ElectroJr@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 Myakot <30875116+Myakot@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 end <72604018+laok233@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Tayrtahn <tayrtahn@gmail.com>
+SPDX-FileCopyrightText: 2024 Terraspark4941 <terraspark4941@gmail.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Электропитание
+  Электричество — кровь станции. Без него всё быстро погружается в хаос. Инженеры следят за сетью: чтобы энергия вырабатывалась, доходила куда нужно и никто не жаловался.
+
+  <Box>
+    <GuideEntityEmbed Entity="SingularityGenerator" Caption=""/>
+    <GuideEntityEmbed Entity="TeslaGenerator" Caption=""/>
+    <GuideEntityEmbed Entity="AmeController" Caption=""/>
+    <GuideEntityEmbed Entity="SMESBasic" Caption=""/>
+    <GuideEntityEmbed Entity="SubstationBasic" Caption=""/>
+    <GuideEntityEmbed Entity="APCBasic" Caption=""/>
+  </Box>
+
+  Электросеть в Space Station 14 устроена непросто, и на ней держится вся игра за инженера.
+
+  Вот что важно помнить:
+  - [textlink="Генераторы" link="Generators"] делятся на уровни. Чем ниже уровень, тем проще запуск, но тем на меньшее время его хватит. Чем выше — тем надёжнее генератор, но тем сложнее его собрать.
+  - По станции энергия расходится через [textlink="сети напряжения" link="VoltageNetworks"]. Машины понижают напряжение ступенями, чтобы им могли пользоваться остальные.
+  - У [textlink="генераторов" link="Generators"] есть [textlink="разгон" link="Ramping"]: им нужно время, чтобы подстроиться под потребность сети.
+
+  ## С чего начать
+  В начале смены станция живёт только на [textlink="батареях" link="PowerStorage"]. Их хватит минут на 5–10, смотря сколько энергии она тратит.
+
+  Чтобы выиграть время, запустите [textlink="двигатель антиматерии" link="AME"], он же [textlink="ДАМ." link="AME"] С ним батареи продержатся намного дольше, и вы успеете собрать [textlink="генератор" link="Generators"] посерьёзнее. Ещё больше времени дадут [textlink="солнечные панели" link="SolarPanels"], которые работают бесплатно.
+
+  Когда [textlink="ДАМ" link="AME"] и [textlink="панели" link="SolarPanels"] запущены, энергии уже достаточно.
+
+  Теперь можно спокойно заняться [textlink="генератором" link="Generators"] высокого уровня, например [textlink="сингулярностью" link="SingularityEngine"]: её хватит до конца смены.
+
+</Document>

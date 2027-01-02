@@ -1,0 +1,48 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+# Насосы
+  Насосы — главный способ двигать газ по [textlink="трубам." link="PipeNetworks"] Они забирают его с одной стороны и толкают в другую. Насосы бывают двух видов:
+
+  <Box>
+    <GuideEntityEmbed Entity="GasPressurePump" Caption="насос давления"/>
+    <GuideEntityEmbed Entity="GasVolumePump" Caption="объёмный насос"/>
+  </Box>
+
+  Что важно знать о насосах:
+  - Им [color=#a4885c]нужно питание[/color] от ближайшего НВ-кабеля.
+  - Выход — со стороны красной полосы.
+  - Назад через насос газ не пойдёт. Но если насос нужен вам только для этого, поставьте лучше [textlink="пассивный клапан" link="PassiveGate"].
+  - Если давление или объём в трубе больше [color=#a4885c]предела[/color], насос туда не качает, он [color=red]заблокирован[/color].
+
+  Работающий насос мигает цветными огоньками. Если качать нечего или насос заблокирован, он мигает [color=red]красным[/color]. Выключенный, обесточенный или откручённый насос не мигает вовсе.
+
+  ## Насосы давления
+  Это самые обычные насосы. Они ориентируются на [color=#a4885c]давление[/color], поэтому хороши, когда его нужно выдержать точно или создать вакуум.
+
+  <Box>
+    <GuideEntityEmbed Entity="GasPressurePump" Caption="насос давления"/>
+  </Box>
+
+  Такой насос [color=red]не может[/color] качать в трубу, где давление такое же, как задано на нём, или выше.
+
+  Например, насос, настроенный на 500 кПа, не станет качать в трубу, где уже 500 кПа.
+
+  Наибольшее давление, которое он создаст, — [color=orange][protodata="GasPressurePump" comp="GasPressurePump" member="MaxTargetPressure"/] кПа[/color]. Если в трубе выше, насос [color=red]блокируется[/color].
+
+  ## Объёмные насосы
+  Это другой вид насосов: они ориентируются на [color=#a4885c]объём[/color].
+
+  <Box>
+    <GuideEntityEmbed Entity="GasVolumePump" Caption="объёмный насос"/>
+  </Box>
+
+  Они отлично подходят, чтобы быстро перегнать много газа, и обычно создают давление выше, чем насосы давления.
+
+  Хотя считают они объём, предел есть и у них: если в трубе выше [color=orange][protodata="GasVolumePump" comp="GasVolumePump" member="HigherThreshold"/] кПа[/color], насос [color=red]блокируется[/color].
+</Document>

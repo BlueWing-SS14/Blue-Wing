@@ -1,0 +1,72 @@
+<!--
+SPDX-FileCopyrightText: 2023 AJCM-git <60196617+AJCM-git@users.noreply.github.com>
+SPDX-FileCopyrightText: 2023 Julian Giebel <juliangiebel@live.de>
+SPDX-FileCopyrightText: 2023 end <72604018+laok233@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Iztok Bajcar <50874197+iztokbajcar@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Kira Bridgeton <161087999+Verbalase@users.noreply.github.com>
+SPDX-FileCopyrightText: 2024 Terraspark4941 <terraspark4941@gmail.com>
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Сетевые соединения
+  Многим устройствам на станции нужно общаться друг с другом. [textlink="Воздушные сигнализации" link="AirAlarms"] управляют своими устройствами, [textlink="двери" link="Airlocks"] связывают между собой, чтобы получился настоящий шлюз, и так далее.
+
+  Для этого есть две системы: соединения и списки.
+
+  Работать с обеими можно мультитулом или конфигуратором сетей. Между ними переключаются клавишей [color=yellow][bold][keybind="AltActivateItemInHand"][/bold][/color] или [color=yellow][bold][keybind="AltActivateItemInWorld"][/bold][/color], если навести курсор на устройство.
+
+  <Box HorizontalAlignment="Stretch">
+    <Box>
+      <GuideEntityEmbed Entity="Multitool"/>
+    </Box>
+    <Box>
+      <GuideEntityEmbed Entity="NetworkConfigurator"/>
+    </Box>
+  </Box>
+
+  Чтобы связывать некоторые устройства, нужен доступ. Например, для [textlink="воздушной сигнализации" link="AirAlarms"] нужен доступ атмосферного отсека, а для двери — тот же доступ, что и для прохода через неё.
+
+  ## Соединения
+  Соединение напрямую связывает два устройства, например одну дверь с другой.
+
+  <Box>
+    <GuideEntityEmbed Entity="AirlockExternal"/>
+    <GuideEntityEmbed Entity="AirlockEngineering"/>
+    <GuideEntityEmbed Entity="BlastDoor"/>
+    <GuideEntityEmbed Entity="SignalButton"/>
+  </Box>
+
+  У устройств есть [bold]порты[/bold]: одни отправляют сигналы, другие принимают.
+
+  Наведите курсор на порт, чтобы увидеть, что он делает. У выхода написано, когда он подаёт сигнал, у входа — что произойдёт, когда сигнал придёт.
+
+  ## Списки
+  Список связывает сразу много устройств с одним главным, например всю вентиляцию комнаты с воздушной сигнализацией.
+
+  <Box>
+    <GuideEntityEmbed Entity="AirAlarm" Caption=""/>
+    <GuideEntityEmbed Entity="GasVentPump" Caption=""/>
+    <GuideEntityEmbed Entity="GasVentScrubber" Caption=""/>
+    <GuideEntityEmbed Entity="AirSensor" Caption=""/>
+    <GuideEntityEmbed Entity="Firelock" Caption=""/>
+  </Box>
+
+  У каждого устройства свой адрес, по которому его узнают. Связывая устройства, вы добавляете их адреса в список тех, с кем общается главное.
+
+  Чтобы сохранить адрес в инструмент, примените его к устройству клавишей [color=yellow][bold][keybind="Use"][/bold][/color].
+
+  Собрав нужные адреса, примените инструмент к главному устройству той же клавишей [color=yellow][bold][keybind="Use"][/bold][/color], и откроется окно.
+
+  В нём есть кнопки:
+  - «Установить»: заменяет весь список тем, что сохранено в инструменте.
+  - «Добавить»: добавляет сохранённое к тому, что уже в списке.
+  - «Очистить»: убирает все связанные устройства.
+  - «Копировать»: сохраняет текущий список в инструмент.
+  - «Отображать»: рисует линии от главного устройства ко всем связанным. Так легко увидеть, что оно охватывает.
+
+  Чтобы очистить сам инструмент, нажмите на него [color=yellow][bold][keybind="Use"][/bold][/color] или используйте [color=yellow][bold][keybind="ActivateItemInHand"][/bold][/color], чтобы открыть список сохранённого, а затем нажмите «Очистить».
+</Document>

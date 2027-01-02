@@ -36,7 +36,7 @@ reagent-popup-copium-3 = Вы никогда не ошибаетесь.
 
 reagent-popup-copium-4 = Вы — герой этой истории.
 
-reagent-popup-copium-5 = Ваши инвестиции летят на луну.
+reagent-popup-copium-5 = Ваши вложения вот-вот взлетят до небес.
 
 reagent-popup-copium-6 = Вы тот самый парень.
 

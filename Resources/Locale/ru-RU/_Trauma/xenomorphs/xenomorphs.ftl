@@ -2,7 +2,7 @@ xenomorphs-acid-not-corrodible = { $target } нельзя разъесть.
 
 xenomorphs-acid-already-corroding = { $target } уже разъедается!
 
-xenomorphs-acid-apply = наносит едкую кислоту на { $target }.
+xenomorphs-acid-apply = плюёт едкой кислотой: { $target }.
 
 queen-roar-start = Вы начинаете готовить мощный рёв!
 

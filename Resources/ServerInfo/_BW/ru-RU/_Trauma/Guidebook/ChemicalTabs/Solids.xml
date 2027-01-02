@@ -1,0 +1,140 @@
+<Document>
+
+# Твёрдые вещества
+
+Здесь рецепты твёрдых предметов, которые получают с помощью химии.
+
+## Крем с алоэ
+  <Box>
+    <GuideEntityEmbed Entity="FoodAloe" Caption="Сырое алоэ"/>
+    <GuideEntityEmbed Entity="AloeCream" Caption="Алоэ крем"/>
+  </Box>
+
+Чтобы получить крем, подержите сырое алоэ в микроволновке 10 секунд.
+
+## Кристаллы
+  <Box>
+    <GuideEntityEmbed Entity="ShardCrystalBlue" Caption="Кристалл"/>
+  </Box>
+
+Чтобы получить кристалл, смешайте:
+- 15 сахара
+- 15 воды
+- 5 этанола
+
+## ЭМИ
+  <Box>
+    <GuideEntityEmbed Entity="EmpGrenade" Caption="ЭМИ"/>
+  </Box>
+
+Чтобы вызвать ЭМИ, смешайте:
+- 1 урана
+- 1 железа
+- 1 алюминия
+
+## Пена
+  <Box>
+    <GuideEntityEmbed Entity="CleanerGrenade" Caption="Пена"/>
+  </Box>
+
+Чтобы получить облако пены, смешайте:
+- 1 воды
+- 1 фторсурфактанта
+
+Пена работает как дым: переносит другие вещества, но не больше, чем получилось самой пены.
+
+## Порох
+  <Box>
+    <GuideEntityEmbed Entity="MaterialGunpowder" Caption="Чёрный порох"/>
+  </Box>
+
+Чтобы получить порох, смешайте:
+- 6 калия
+- 2 серы
+- 2 угля
+- И нагрейте до 374 К
+
+## Пластик
+  <Box>
+    <GuideEntityEmbed Entity="SheetPlastic" Caption="Листы пластика"/>
+  </Box>
+
+Пластик делают в два этапа, из этилена.
+
+Сначала получите этилен. Для него нужны:
+- 10 масла
+- 6 пепла
+- 4 серной кислоты
+- Нагрейте смесь до 374 К
+
+Потом смешайте этилен с кислородом и нагрейте до 453 К. За раз выходит 5 листов пластика.
+
+## Регенеративная сеть
+  <Box>
+    <GuideEntityEmbed Entity="RegenerativeMesh" Caption="Сеть"/>
+  </Box>
+
+Чтобы получить сеть, подержите в микроволновке 10 секунд:
+
+  <Box>
+    <GuideEntityEmbed Entity="FoodAloe" Caption="Сырое алоэ"/>
+    <GuideEntityEmbed Entity="Ointment" Caption="Мазь"/>
+    <GuideEntityEmbed Entity="MaterialCloth" Caption="Ткань"/>
+  </Box>
+
+- 1 сырое алоэ
+- 1 мазь
+- 1 ткань
+- 20 ед. сигината
+- 20 ед. дермалина
+
+
+## Дым
+  <Box>
+    <GuideEntityEmbed Entity="SmokeGrenade" Caption="Дым"/>
+  </Box>
+
+Чтобы получить облако дыма, смешайте:
+- 1 сахара
+- 1 калия
+- 1 фосфора
+
+Дым переносит всё, что ещё было в смеси, но не больше, чем получилось самого дыма. Например,
+
+смесь 5-5-5 унесёт 5 ед. мутагена и передаст его всем, кто войдёт в облако.
+
+## Шовный материал
+  <Box>
+    <GuideEntityEmbed Entity="MedicatedSuture" Caption="Шовный материал"/>
+  </Box>
+
+Чтобы получить шовный материал, подержите в микроволновке 10 секунд:
+
+  <Box>
+    <GuideEntityEmbed Entity="FoodPoppy" Caption="Мак"/>
+    <GuideEntityEmbed Entity="MaterialCloth" Caption="Ткань"/>
+    <GuideEntityEmbed Entity="Brutepack" Caption="Бинты"/>
+  </Box>
+
+- 1 мак
+- 1 бинт
+- 1 ткань
+- 20 ед. транексамовой кислоты
+- 20 ед. криптобиолина
+
+  ## Синтмясо
+    <Box>
+      <GuideEntityEmbed Entity="FoodSynthMeat" Caption="Синтмясо"/>
+    </Box>
+
+  Чтобы получить синтмясо, смешайте:
+  - 10 полиакрилата натрия
+  - 5 фенола
+  - 5 крови
+  - 10 углерода
+
+  Синтмясо можно измельчить в синтплоть, а её в центрифуге превратить в синтклетки. Если распылить их на пациента, они отлично лечат урон от токсинов
+
+  <GuideReagentGroupEmbed Group="Solids"/>
+
+</Document>

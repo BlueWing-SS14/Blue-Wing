@@ -16,7 +16,7 @@ reagent-effect-guidebook-deal-stamina-damage =
 
 reagent-effect-guidebook-stealth-entities = Маскирует живых существ поблизости.
 
-reagent-effect-guidebook-change-faction = Меняет фракцию моба на {$faction}.
+reagent-effect-guidebook-change-faction = Меняет фракцию существа на {$faction}.
 
 reagent-effect-guidebook-mutate-plants-nearby = Случайным образом мутирует растения поблизости.
 

@@ -1,2 +1,2 @@
-ent-ClothingBackpackDuffelAbductor = Чужой вещмешок
+ent-ClothingBackpackDuffelAbductor = Инопланетный вещмешок
     .desc = Обычный вещмешок, сплетённый из прочного волокна.

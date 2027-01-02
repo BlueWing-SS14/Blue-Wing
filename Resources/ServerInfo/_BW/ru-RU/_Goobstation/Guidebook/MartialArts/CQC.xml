@@ -1,0 +1,69 @@
+<Document>
+
+  # Рукопашный бой
+
+  <Box>
+    <GuideEntityEmbed Entity="CQCManual" Caption=""/>
+  </Box>
+
+  Рукопашный бой, он же CQC, — это [textlink="боевое искусство" link="MartialArts"], цель которого — быстро и без лишних движений вывести противника из строя. Приёмы простые, но мощные, без вычурности других школ. Стиль это напористый: он выматывает противника, давит и добивает тяжёлыми ударами. Чтобы им владеть, нужно хорошо разбираться в намерениях.
+
+  Обычно им пользуются агенты Синдиката, но доступен он и поварам. Правда, в их случае CQC — это «Кулинария ближнего боя», а повара не готовят вне кухни, так что и драться так могут только на ней.
+
+  ## Комбинации
+
+  ### Бросок
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Швыряет противника на пол и наносит ушибы. Работает, только если он стоит.
+
+  ### Пинок
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Отбрасывает противника, наносит ушибы и отнимает выносливость. Если сил у него уже не осталось, он отключится.
+
+  ### Захват
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+  </Box>
+
+  Сбивает противника с ног, обездвиживает и отнимает выносливость.
+
+  ### Давление
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+  </Box>
+
+  Отнимает выносливость и то, что противник держит в активной руке.
+
+  ### Серия ударов
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Отнимает много выносливости и наносит немного ушибов.
+
+  ### Подсечка
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Работает, только когда вы лежите. Сбивает противника с ног, а вас ставит на ноги, даже если вы ползли нарочно.
+
+</Document>

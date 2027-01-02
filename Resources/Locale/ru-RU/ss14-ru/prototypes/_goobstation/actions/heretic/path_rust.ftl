@@ -1,4 +1,4 @@
-ent-ActionHereticRustConstruction = Образование ржавчины
+ent-ActionHereticRustConstruction = Ржавое строительство
     .desc = Превращает проржавевший пол в целую стену ржавчины. Создание стены под существом ранит его.
 ent-ActionHereticAggressiveSpread = Агрессивное распространение
     .desc = Распространяет ржавчину на ближайшие поверхности.

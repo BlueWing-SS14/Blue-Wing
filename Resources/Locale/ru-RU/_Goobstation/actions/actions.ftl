@@ -1,4 +1,4 @@
-world-target-out-of-range = Ваша цель находится не на одной карте с вами. Попробуйте добраться туда по FTL.
+world-target-out-of-range = Ваша цель находится не на одной карте с вами. Попробуйте добраться туда на БСС.
 
 action-speech-implant-vaporize = Это всё.
 

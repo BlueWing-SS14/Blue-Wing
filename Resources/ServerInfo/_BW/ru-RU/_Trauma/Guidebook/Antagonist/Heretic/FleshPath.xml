@@ -1,0 +1,100 @@
+<Document>
+
+  # Путь плоти
+
+  Сложность: [color=yellow]по-разному[/color]
+
+  Путь плоти — это гули и чудовища, которые вам служат. Выбирайте его, если мечтали стать некромантом и повелевать легионами.
+
+  ## Плюсы
+
+  - Превращаете мёртвых гуманоидов в хрупких, но верных гулей.
+  - Мощная метка.
+  - Много разных приспешников на выбор.
+  - Приспешники хороши в любом деле и, если действовать слаженно, быстро одолеют экипаж
+  - Поедая органы и части тела, вы получаете разные усиления (какие — зависит от того, как далеко вы прошли по пути).
+
+  ## Минусы
+
+  - Почти всё ваше развитие — это новые чудовища.
+  - Без них вы мало что умеете.
+  - Своих заклинаний для защиты, нападения и перемещения у вас нет.
+  - В основном вы помогаете приспешникам.
+
+  ## Знания
+
+  <Table Columns="3">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Ингредиенты/Тип</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Описание</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Принцип голода</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Нож, кровь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Создаёт кровавый клинок.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Хватка плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка поднимает мёртвых верными гулями.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Метка плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваша хватка оставляет метку плоти. Сработав, она создаёт двойника жертвы из плоти, который на неё нападает.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Несовершенный ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Труп, намордник</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Поднимает труп Безгласным мертвецом. Он силён, но молчит.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Сращивание плоти</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Активная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Заклинание заменяет все хирургические инструменты, лечит приспешников и показывает здоровье других.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Сырой ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Глаза, желудок, кровь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает Сырого пророка, который объединяет разумы приспешников через Связь Мансуса. Ещё он отличный разведчик и лечит еретиков и чудовищ вокруг.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Кровоточащая сталь</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Пассивная способность</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Ваши кровавые клинки вызывают сильное кровотечение.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Одинокий ритуал</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Сердце, желудок, лёгкое, ручка</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Призывает Преследователя плоти: он силён в бою, меняет облик и рассекает врагов.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Последний гимн жреца</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Четыре трупа</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Вы можете превращаться в невероятно сильное существо. Гулей можно держать больше. «Сшить плоть», применённое в руке, лечит всех гулей рядом.</Box></ColorBox>
+  </Table>
+
+
+  ## Броня и пассивные способности
+
+  <Table Columns="2">
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="5">Название</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="5">Действие</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивная, ур. 1</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5"> Сырое мясо и органы вас лечат, а болезни и яды не страшны.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Извивающиеся объятия</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Получив урон, вы иногда отделяете от себя верного двойника из плоти.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивная, ур. 2</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Гулей можно держать больше.</Box></ColorBox>
+
+    <ColorBox><Box HorizontalAlignment="Center" VerticalAlignment="Center" Margin="5">Пассивная, ур. 3</Box></ColorBox>
+    <ColorBox><Box HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="5">Медицинский визор.</Box></ColorBox>
+  </Table>
+
+
+  ## Советы
+
+  - Хватка Мансуса превращает мёртвых гуманоидов в гулей (даже тех, у кого защищён разум, например офицеров СБ и капитана). А ещё оставляет метку: когда кровавый клинок её активирует, появится верный двойник из плоти.
+  - Для вас нет друзей лучше, чем органы и трупы! Их можно тратить на ритуалы, лечение и усиления.
+  - Гулей и призванных существ можно позвать обратно: нажмите на ритуальную руну Хваткой Мансуса с зажатым [color=yellow]Alt[/color].
+  - «Сшить плоть» лечит приспешников. Это и хороший хирургический инструмент: он пропускает этапы операции и работает сквозь одежду.
+  - Сырые пророки связывают вас и приспешников телепатически, так что действовать сообща можно на любом расстоянии. И лечат всех вокруг.
+  - Преследователи плоти неплохо дерутся и умеют притворяться разными существами. Ещё у них есть «Багровое рассечение».
+  - Ваш успех зависит от того, насколько опытны и живучи приспешники. Но сила и в числе: чем их больше, тем выше шансы.
+  - Приспешников не так жалко, как вас. Смело посылайте их на смерть. Потом вернёте... наверное.
+
+</Document>

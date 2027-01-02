@@ -1,4 +1,4 @@
-disease-swab-unclean = Этот мазок выглядит грязным.
+disease-swab-unclean = Похоже, этой палочкой уже кто-то пользовался.
 
 disease-swab-cant-swab = Вы не можете взять мазок у {$target}.
 

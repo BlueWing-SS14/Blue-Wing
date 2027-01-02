@@ -1,9 +1,9 @@
-job-supervisors-ntr-centcom = представитель Нанотрейзен и Центральное командование
+job-supervisors-ntr-centcom = представителю Нанотрейзен и Центральному командованию
 
-job-supervisors-command = командный состав станции
+job-supervisors-command = командному составу станции
 
-job-supervisors-null = никто, кроме вас самих.
+job-supervisors-null = никому, кроме вас самих.
 
-job-supervisor-syndicate = Спинвардский Синдикат
+job-supervisor-syndicate = Спинвардскому Синдикату
 
-job-supervisors-credits = Тот, кто больше заплатит
+job-supervisors-credits = тому, кто больше заплатит

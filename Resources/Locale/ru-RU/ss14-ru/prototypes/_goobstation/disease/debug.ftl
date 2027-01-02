@@ -1,13 +1,13 @@
 ent-DiseaseBehaviorDebug = { ent-DiseaseBehaviorBase }
     .desc = { ent-DiseaseBehaviorBase.desc }
 ent-DiseaseBehaviorTurboCancer = Турборак
-    .desc = Наносит генетический и тупой урон со временем. Короткое время.
+    .desc = Постепенно наносит генетический урон и ушибы. Очень недолго.
 ent-DiseaseBehaviorSpreadDebug = Отладочное распространение
     .desc = Чума.
 ent-DiseaseBehaviorForceSpreadDebug = Омега-распространение
     .desc = Миры сгниют.
 ent-DiseaseBehaviorTurboBlunt = Яд
-    .desc = Наносит много тупого урона со временем.
+    .desc = Постепенно наносит много ушибов.
 ent-DiseaseBehaviorDeconstructFloor = Вскрытие плитки
     .desc = Разбирает пол.
 ent-DiseaseTurboCancer = Турборак

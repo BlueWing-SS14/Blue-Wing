@@ -1,0 +1,37 @@
+<Document>
+# Химические вещества
+
+Вещества — мощный инструмент: в организме они действуют самым разным образом. Одни есть в растениях, другие можно купить через отдел снабжения, третьи получают смешиванием.
+
+Если знать, какие бывают вещества и что они делают, легче справляться с ранами и опасностями.
+
+## Элементы
+<GuideReagentGroupEmbed Group="Elements"/>
+
+## Медицина
+<GuideReagentGroupEmbed Group="Medicine"/>
+
+## Наркотики
+<GuideReagentGroupEmbed Group="Narcotics"/>
+
+## Пиротехника
+<GuideReagentGroupEmbed Group="Pyrotechnic"/>
+
+## Токсины
+<GuideReagentGroupEmbed Group="Toxins"/>
+
+## Пищевые
+<GuideReagentGroupEmbed Group="Foods"/>
+
+## Ботанические
+<GuideReagentGroupEmbed Group="Botanical"/>
+
+## Биологические
+<GuideReagentGroupEmbed Group="Biological"/>
+
+## Особые
+<GuideReagentGroupEmbed Group="Special"/>
+
+## Прочие
+<GuideReagentGroupEmbed Group="Unknown"/>
+</Document>

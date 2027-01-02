@@ -1,0 +1,21 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  #Инжектор
+  Инжектор — особая вентиляция, которая силой загоняет газ в окружающий воздух.
+  <Box>
+    <GuideEntityEmbed Entity="GasOutletInjector"/>
+  </Box>
+  В основном он нужен для помещений с высоким давлением, таких как [textlink="хранилища газов" link="GasMiningAndStorage"] и камеры сжигания.
+
+  [textlink="Электричество" link="Power"] инжектору не требуется.
+
+  Он подаёт газ, пока давление вокруг не дойдёт до [color=orange][protodata="GasOutletInjector" comp="GasOutletInjector" member="MaxPressure"/] кПа[/color].
+
+  Чем больше газа внутри инжектора, тем быстрее он работает.
+</Document>

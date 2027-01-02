@@ -1,8 +1,8 @@
-marking-ChestChimeraFemaleMoth = Грудь мотылька (химера)
+marking-ChestChimeraFemaleMoth = Грудь ниана (химера)
 
 marking-ChestChimeraFemaleMoth-chimeraf = Химера
 
-marking-ChestChimeraMaleMoth = Грудь мотылька (химера)
+marking-ChestChimeraMaleMoth = Грудь ниана (химера)
 
 marking-ChestChimeraMaleMoth-chimeram = Химера
 
@@ -30,7 +30,7 @@ marking-MothBodyClaw = Шрам (когти)
 
 marking-MothBodyClaw-claw = Шрамы от когтей
 
-marking-MothChestGlow = Биолюминесценция мотылька (грудь)
+marking-MothChestGlow = Биолюминесценция ниана (грудь)
 
 marking-MothChestGlow-glow = Свечение
 
@@ -46,7 +46,7 @@ marking-EyebagsMoth = Глаза (мешки)
 
 marking-EyebagsMoth-eyebags = Мешки под глазами
 
-marking-HeadChimeraMoth = Голова мотылька (химера)
+marking-HeadChimeraMoth = Голова ниана (химера)
 
 marking-HeadChimeraMoth-chimera = Химера
 
@@ -66,7 +66,7 @@ marking-MothFaceClaw = Шрамы от когтей (лицо)
 
 marking-MothFaceClaw-claw = Шрамы от когтей (лицо)
 
-marking-MothHeadGlow = Биолюминесценция мотылька (голова)
+marking-MothHeadGlow = Биолюминесценция ниана (голова)
 
 marking-MothHeadGlow-glow = Свечение
 
@@ -112,7 +112,7 @@ marking-TwistingArmRightMoth = Шрам (витой, правая рука)
 
 marking-TwistingArmRightMoth-twisting = Витой шрам (правая рука)
 
-marking-ChimeraArmLeftMoth = Левая рука мотылька (химера)
+marking-ChimeraArmLeftMoth = Левая рука ниана (химера)
 
 marking-ChimeraArmLeftMoth-chimera = Химера (рука)
 
@@ -132,7 +132,7 @@ marking-LegTwistingRightMoth = Шрам (витой, правая нога)
 
 marking-LegTwistingRightMoth-twisting = Витой шрам (правая)
 
-marking-LegChimeraLeftMoth = Левая нога мотылька (химера)
+marking-LegChimeraLeftMoth = Левая нога ниана (химера)
 
 marking-LegChimeraLeftMoth-chimera = Химера (нога)
 
@@ -144,7 +144,7 @@ marking-LegTwistingLeftMoth = Шрам (витой, левая нога)
 
 marking-LegTwistingLeftMoth-twisting = Витой шрам (левая)
 
-marking-FootChimeraLeftMoth = Левая стопа мотылька (химера)
+marking-FootChimeraLeftMoth = Левая стопа ниана (химера)
 
 marking-FootChimeraLeftMoth-chimera = Химера (стопа)
 
@@ -156,7 +156,7 @@ marking-FootProstheticRightMoth = Протез (правая стопа)
 
 marking-FootProstheticRightMoth-prosthetic = Протез (правая стопа)
 
-marking-HandChimeraLeftMoth = Левая кисть мотылька (химера)
+marking-HandChimeraLeftMoth = Левая кисть ниана (химера)
 
 marking-HandChimeraLeftMoth-chimera = Химера (кисть)
 

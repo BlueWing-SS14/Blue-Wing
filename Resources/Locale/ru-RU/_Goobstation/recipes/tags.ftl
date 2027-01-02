@@ -6,17 +6,17 @@ construction-graph-tag-medsec-hud = мед-охранный визор
 
 construction-graph-tag-diagnostic-hud = диагностический визор
 
-construction-graph-tag-mod-core = ядро модкостюма
+construction-graph-tag-mod-core = ядро модсьюта
 
-construction-graph-tag-mod-helmet = шлем модкостюма
+construction-graph-tag-mod-helmet = шлем модсьюта
 
-construction-graph-tag-mod-chestplate = нагрудник модкостюма
+construction-graph-tag-mod-chestplate = нагрудник модсьюта
 
-construction-graph-tag-mod-gauntlets = перчатки модкостюма
+construction-graph-tag-mod-gauntlets = перчатки модсьюта
 
-construction-graph-tag-mod-boots = ботинки модкостюма
+construction-graph-tag-mod-boots = ботинки модсьюта
 
-construction-graph-tag-mod-plating = обшивка модкостюма
+construction-graph-tag-mod-plating = обшивка модсьюта
 
 construction-graph-tag-gas-mask = противогаз
 
@@ -26,7 +26,7 @@ construction-graph-tag-templar-helmet = шлем тамплиера
 
 construction-graph-tag-blue = самодельный щит
 
-construction-graph-tag-budget-insuls = бюджетные изольки
+construction-graph-tag-budget-insuls = бюджетные изолированные перчатки
 
 construction-graph-tag-nun-hood = капюшон монахини
 
@@ -72,7 +72,7 @@ construction-graph-tag-meat = мясо
 
 construction-graph-tag-book = книга
 
-construction-graph-tag-welding-tool = сварочный инструмент
+construction-graph-tag-welding-tool = сварочный аппарат
 
 construction-graph-tag-welding-mask = сварочная маска
 

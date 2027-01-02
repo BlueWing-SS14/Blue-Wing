@@ -1,7 +1,7 @@
 ent-DrinkBasePlastic = { ent-DrinkBase }
     .desc = { ent-DrinkBase.desc }
 ent-DrinkFitnessShakerBlack = Фитнес-шейкер
-    .desc = Достаточно большой, чтобы вместить столько протеина, чтобы идеально накачаться. Не обращайте внимания на комочки.
+    .desc = Вмещает ровно столько протеина, сколько нужно, чтобы идеально накачаться. Не обращайте внимания на комочки.
 ent-DrinkFitnessShakerRed = { ent-DrinkFitnessShakerBlack }
     .desc = { ent-DrinkFitnessShakerBlack.desc }
 ent-DrinkFitnessShakerBlue = { ent-DrinkFitnessShakerBlack }

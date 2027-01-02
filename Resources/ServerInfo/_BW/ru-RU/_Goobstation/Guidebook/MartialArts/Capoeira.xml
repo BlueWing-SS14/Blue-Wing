@@ -1,0 +1,74 @@
+<Document>
+
+  # Капоэйра
+
+  <Box>
+    <GuideEntityEmbed Entity="CapoeiraManual" Caption=""/>
+  </Box>
+
+  Капоэйра — боевой танец Синдиката родом из Бразилии, [textlink="боевое искусство" link="MartialArts"], которое прячет жестокость за красотой. Быстрые удары сливаются в плавные комбинации, и каждое движение быстрее и сильнее прошлого.
+
+  ## Особые способности
+
+  ### Стойка капоэйры
+
+  Пока вы исполняете джингу, вы не останавливаетесь ни на миг. Поэтому в бою вы очень подвижны.
+
+  Мастер капоэйры превращает скорость в силу: чем быстрее движения, тем смертоноснее комбинации. Остановите его, и сила исчезнет. А лёжа он почти беспомощен.
+
+  ### Разгон
+
+  Каждая удачная комбинация возвращает вам выносливость. Чем больше попаданий, тем дольше, быстрее и сильнее вы можете драться без передышки.
+
+  Чем тяжелее комбинация, тем больше сил она возвращает. От скорости это не зависит.
+
+  ### Ритм
+
+  Попали или нет, неважно: это часть танца! А самое интересное только начинается!
+
+  Если вы промахнулись голой рукой, следующий удар выйдет быстрее и сильнее.
+
+  ## Комбинации
+
+  ### Толчок ногой
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Отталкивает цель и пробивает её защиту: на время она становится уязвимее в ближнем бою.
+
+  ### Круговой удар
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Наносит ушибы и сильно замедляет противника.
+
+  ### Подметающий удар
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+  </Box>
+
+  Сбивает с ног, наносит ушибы и отнимает выносливость. На время ускоряет ваши удары. Не сработает, если вы двигаетесь слишком медленно.
+
+  ### Удар с разворота
+
+  <Box>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="grab"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="disarm"/>
+    <TextureEmbed Sprite="_Goobstation/Interface/Misc/intents.rsi" State="harm"/>
+  </Box>
+
+  Наносит много урона, сбивает противника с ног и вырывает того, кого он схватил. Вы при этом делаете сальто, а ваши удары ускоряются. Работает, только если противник стоит, а вы двигаетесь достаточно быстро.
+
+</Document>

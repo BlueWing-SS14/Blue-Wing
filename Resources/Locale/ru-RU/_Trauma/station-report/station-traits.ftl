@@ -62,7 +62,7 @@ station-trait-MeteorSwarm-name = Метеоритный рой
 station-trait-MeteorSwarm-report = Вокруг вашей станции на орбите звезды необычно много астероидов.
 
 station-trait-RandomSpawns-name = Высадка на ходу
-station-trait-RandomSpawns-report = Извините, мы промахнулись мимо вашей станции на пару миль, так что просто запустили вас к ней в капсулах. Надеемся, вы не против!
+station-trait-RandomSpawns-report = Извините, мы промахнулись мимо вашей станции на несколько миль, так что просто запустили вас к ней в капсулах. Надеемся, вы не против!
 
 station-trait-OverflowJobMistake-name = Бюрократическая ошибка
 station-trait-OverflowJobMistake-report = По какой-то причине мы разместили не ту вакансию для резервной должности в эту смену...

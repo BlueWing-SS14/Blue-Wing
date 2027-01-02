@@ -1,3 +1,12 @@
 ent-SheetSteel15 = { ent-SheetSteel }
     .desc = { ent-SheetSteel.desc }
     .suffix = 15
+ent-SheetLead = Свинец
+    .desc = Чрезвычайно стойкий к радиации сплав форона и свинца, к тому же весьма дорогой. Любимец живых и здоровых инженеров.
+    .suffix = Полный
+ent-SheetLead10 = { ent-SheetLead }
+    .desc = { ent-SheetLead.desc }
+    .suffix = 10
+ent-SheetLead1 = { ent-SheetLead }
+    .desc = { ent-SheetLead.desc }
+    .suffix = Один

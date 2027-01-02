@@ -1,0 +1,51 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Скруббер
+  Скруббер чистит воздух от лишних газов, которые выдыхает экипаж или которые появились из-за аварии. Без него хорошего воздуха на станции не будет.
+  <Box>
+    <GuideEntityEmbed Entity="GasVentScrubber"/>
+  </Box>
+  Для работы ему нужно [textlink="электричество" link="Power"] от ближайшего [textlink="НВ-кабеля" link="VoltageNetworks"].
+
+  По умолчанию скруббер убирает из воздуха все газы, кроме азота и кислорода. Так он и работает, пока [textlink="связанная" link="Networking"] с ним [textlink="воздушная сигнализация" link="AirAlarms"] не прикажет иначе.
+
+  Чтобы скруббер перестал работать, его можно заварить сваркой.
+
+  ## Настройки
+  Если [textlink="связать" link="Networking"] скруббер с [textlink="воздушной сигнализацией" link="AirAlarms"], он сможет больше.
+
+  Какие газы убирать, выбирают в списке «Фильтр газов». Учтите: при смене режима [textlink="сигнализации" link="AirAlarms"] он сбрасывается.
+
+  У скруббера два направления: «Фильтрация» и «Откачка».
+  - «Фильтрация» убирает только газы, выбранные в фильтре.
+  - «Откачка» не смотрит на фильтр и вытягивает вообще весь воздух.
+
+  Скорость в обоих случаях задаёт параметр «Объём»: сколько литров воздуха скруббер забирает за раз.
+
+  Есть и настройка «Широкая зона», которая увеличивает охват. Обычно скруббер чистит только плитку, на которой стоит. С «Широкой зоной» он чистит ещё и 4 соседние:
+
+  <Box>
+    <GuideEntityEmbed Entity="FloorTileItemSteel" Caption=""/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FloorTileItemSteel" Caption=""/>
+    <GuideEntityEmbed Entity="GasVentScrubber" Caption=""/>
+    <GuideEntityEmbed Entity="FloorTileItemSteel" Caption=""/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="FloorTileItemSteel" Caption=""/>
+  </Box>
+
+  По сути, скорость вырастает в несколько раз: скруббер работает сразу на 5 плитках.
+
+  Если скруббер [textlink="связан" link="Networking"] с [textlink="сигнализацией" link="AirAlarms"] в авто-режиме, «Широкая зона» включится сама: когда лишних газов станет много, [textlink="сигнализация" link="AirAlarms"] перейдёт в режим «Фильтрация (широкая)».
+
+  «Широкая зона» отлично помогает быстро собрать много трития из камеры сжигания плазмы.
+
+</Document>

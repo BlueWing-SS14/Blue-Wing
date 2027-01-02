@@ -4,8 +4,8 @@ wraith-plaguerat-channel = Вы начинаете направлять силу
 
 wraith-poison-success = Вы успешно отравили { CAPITALIZE(SUBJECT($target)) }.
 
-wraith-rot-hulk-too-clean = Здесь слишком чисто, чтобы призвать гниющего громилу.
+wraith-rot-hulk-too-clean = Здесь слишком чисто, чтобы призвать гнилую громадину.
 
-wraith-rot-hulk-emerge = Из сгустка грязи медленно поднимается гниющий громила!
+wraith-rot-hulk-emerge = Из сгустка грязи медленно поднимается гнилая громадина!
 
 wraith-plague-absorb-corpse = Вы поглотили труп. Да начнётся гниение.

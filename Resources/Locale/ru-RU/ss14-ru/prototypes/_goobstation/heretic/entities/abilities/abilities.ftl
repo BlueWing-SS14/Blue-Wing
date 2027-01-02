@@ -35,6 +35,6 @@ ent-EffectGazerOrb = { "" }
 ent-EffectVoidPrisonEnd = { "" }
     .desc = { "" }
 ent-VoidConduit = Канал пустоты
-    .desc = Открытые врата в небытие. Испускает импульсы, от которых вам не стоит получать удар.
+    .desc = Открытые врата в небытие. Испускает импульсы, под которые лучше не попадать.
 ent-TentacleProjectile = Щупальце
     .desc = { "" }

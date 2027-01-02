@@ -1,0 +1,137 @@
+<!--
+SPDX-FileCopyrightText: 2025 Aiden <28298836+Aidenkrz@users.noreply.github.com>
+SPDX-FileCopyrightText: 2025 ArtisticRoomba <145879011+ArtisticRoomba@users.noreply.github.com>
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<Document>
+  # Шлюзы
+  Шлюзы решают, кто в какую часть станции может попасть.
+
+  <Box>
+    <GuideEntityEmbed Entity="Airlock" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockGlass" Caption=""/>
+  </Box>
+
+  Чтобы открыть шлюз, нажмите [color=yellow][bold][keybind="Use"][/bold][/color] пустой рукой, [color=yellow][bold][keybind="ActivateItemInWorld"][/bold][/color], если руки заняты, или просто идите прямо в него.
+
+  Шлюз откроется, только если у вас есть ID-карта с нужным доступом. Она должна быть в руке или в слоте для ID-карты. Если карт несколько, шлюз проверит все. С картой внутри КПК всё точно так же.
+
+  Изменить нужный доступ можно конфигуратором доступа или мультитулом, применив его к микросхеме шлюза (для этого шлюз придётся разобрать).
+
+  <Box>
+    <GuideEntityEmbed Entity="AccessConfigurator" Caption=""/>
+    <GuideEntityEmbed Entity="Multitool" Caption=""/>
+    <GuideEntityEmbed Entity="DoorElectronics" Caption=""/>
+  </Box>
+
+  Шлюзы не пропускают газ, поэтому ими можно отрезать место [textlink="пробоины" link="Spacing"] или [textlink="пожара." link="Fires"] При этом даже в закрытом шлюзе на его плитке остаётся газ, так что открывайте осторожно, если была утечка.
+
+  ## Болты и аварийный доступ
+  Шлюз можно заболтировать, чтобы его нельзя было открыть ни картой, ни монтировкой. Тогда над дверью горят красные огни.
+
+  Ещё на шлюзе можно включить аварийный доступ. С ним пройти может кто угодно, независимо от карты. Тогда над дверью мигают жёлтые огни.
+
+  ## Управление на расстоянии
+  Шлюзами можно управлять издалека: это умеют станционный ИИ и пульт от шлюзов.
+  <Box>
+    <GuideEntityEmbed Entity="PlayerStationAiEmpty" Caption=""/>
+  </Box>
+  <Box>
+    [color=#999999][italic]Станционный ИИ: ему подвластны все шлюзы станции[italic][/color]
+  </Box>
+
+  <Box>
+    <GuideEntityEmbed Entity="DoorRemoteEngineering" Caption=""/>
+    <GuideEntityEmbed Entity="DoorRemoteCommand" Caption=""/>
+    <GuideEntityEmbed Entity="DoorRemoteMedical" Caption=""/>
+    <GuideEntityEmbed Entity="DoorRemoteService" Caption=""/>
+    <GuideEntityEmbed Entity="DoorRemoteSecurity" Caption=""/>
+    <GuideEntityEmbed Entity="DoorRemoteResearch" Caption=""/>
+  </Box>
+  <Box>
+    [color=#999999][italic]Драгоценные пульты. Безграничная власть...[italic][/color]
+  </Box>
+
+
+  Обычно у каждого главы есть пульт от шлюзов своего отдела.
+
+  Им можно открывать, закрывать и болтировать шлюзы, а также включать аварийный доступ.
+
+  ## Связывание
+  Шлюзы можно [textlink="связывать" link="Networking"] с другими устройствами и друг с другом. Так делают, например, правильные шлюзы для выхода в космос.
+
+  ## Внешний вид
+  Шлюзы бывают разных цветов, обычно под цвет отдела. Чаще всего по виду можно понять, какой доступ нужен.
+
+  <Box>
+    <GuideEntityEmbed Entity="Airlock" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockCargo" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockCommand" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockEngineering" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockMedical" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockScience" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockSecurity" Caption=""/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="AirlockGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockCargoGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockCommandGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockEngineeringGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockMedicalGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockScienceGlass" Caption=""/>
+    <GuideEntityEmbed Entity="AirlockSecurityGlass" Caption=""/>
+  </Box>
+
+  Перекрасить шлюз можно краскопультом.
+  <Box>
+    <GuideEntityEmbed Entity="SprayPainter" Caption=""/>
+  </Box>
+
+  ## Провода
+  Под технической панелью шлюза есть провода, добраться до них можно отвёрткой. Каждый отвечает за что-то своё. Если подать импульс, перерезать или починить провод, шлюз поведёт себя по-разному.
+
+  Огоньки рядом с проводами показывают состояние системы:
+  - Горит ровно — всё работает как надо.
+  - Мигает — система неисправна: не работает или работает не так.
+  - Не горит — нет питания.
+
+  Вот все провода и что они делают:
+
+  [color=#a4885c]Провод болтов (BOLT)[/color]
+  - [color=yellow]Импульс[/color]: опускает или поднимает болты.
+  - [color=red]Перерезать[/color]: опускает болты.
+  - [color=green]Починить[/color]: ничего.
+
+  [color=#a4885c]Провод питания (POWR)[/color]
+  - [color=yellow]Импульс[/color]: ненадолго обесточивает шлюз.
+  - [color=red]Перерезать[/color]: если перерезаны оба провода питания, шлюз обесточен. Если только один, случится замыкание, и всех без изолированных перчаток будет бить током.
+  - [color=green]Починить[/color]: возвращает питание, если перерезаны оба, или прекращает замыкание, если один.
+
+  [color=#a4885c]Провод записей (LOG)[/color]
+  - [color=yellow]Импульс[/color]: шлюз ненадолго перестаёт записывать, кто прошёл.
+  - [color=red]Перерезать[/color]: шлюз перестаёт записывать, кто прошёл.
+  - [color=green]Починить[/color]: запись возобновляется.
+
+  [color=#a4885c]Огни болтов (BLIT)[/color]
+  - [color=yellow]Импульс[/color]: ненадолго выключает систему или включает её обратно.
+  - [color=red]Перерезать[/color]: огни болтов больше не загорятся, и будет не видно, заболтирован ли шлюз.
+  - [color=green]Починить[/color]: огни снова работают.
+
+  [color=#a4885c]Таймер (TIMR)[/color]
+  - [color=yellow]Импульс[/color]: шлюз на время начинает закрываться быстрее.
+  - [color=red]Перерезать[/color]: отключает таймер. Шлюз закроется, как только это станет безопасно.
+  - [color=green]Починить[/color]: таймер снова работает.
+
+  [color=#a4885c]Безопасность (SAFE)[/color]
+  - [color=yellow]Импульс[/color]: ненадолго отключает защиту.
+  - [color=red]Перерезать[/color]: отключает защиту. Шлюз закроется, даже если в проёме кто-то стоит.
+  - [color=green]Починить[/color]: защита снова работает.
+
+  [color=#a4885c]Доступ ИИ (AIA)[/color]
+  - [color=yellow]Импульс[/color]: ничего.
+  - [color=red]Перерезать[/color]: ИИ больше не может управлять шлюзом.
+  - [color=green]Починить[/color]: ИИ снова может управлять шлюзом.
+
+</Document>

@@ -1,2 +1,2 @@
-ent-MindRoleSlaughterDemon = Роль демона-убийцы
+ent-MindRoleSlaughterDemon = Роль демона резни
     .desc = { ent-BaseMindRoleAntag.desc }

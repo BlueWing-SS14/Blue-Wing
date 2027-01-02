@@ -1,7 +1,7 @@
 ent-BaseGlovesTackle = { ent-ClothingHandsBase }
     .desc = { ent-ClothingHandsBase.desc }
 ent-ClothingHandsGlovesSecurity = Перчатки улучшенного перехвата
-    .desc = Специальные перчатки, манипулирующие кровеносными сосудами в руках владельца, давая возможность лететь головой вперёд в стены и сбивать с ног убегающих преступников одним прыжком.
+    .desc = Особые перчатки, воздействующие на сосуды в руках владельца. Позволяют одним прыжком сбить с ног убегающего преступника или влететь головой в стену.
 ent-ClothingHandsGlovesSecurityBlue = { ent-ClothingHandsGlovesSecurity }
     .desc = { ent-ClothingHandsGlovesSecurity.desc }
     .suffix = Синий
