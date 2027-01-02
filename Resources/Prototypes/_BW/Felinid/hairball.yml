@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: SolutionTiny
+  id: SolutionHairball
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Solution
+    id: hairball
+    solution:
+      maxVol: 25
+      reagents:
+      - ReagentId: Protein
+        Quantity: 2
+
+- type: entity
+  parent: BaseItem
+  id: Hairball
+  name: hairball
+  description: Felinids, man...
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Specific/hairball.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Hairball
+  - type: SolutionManager
+    solutions:
+    - SolutionHairball
+  - type: Extractable
+    grindableSolutionName: hairball
+  - type: Tag
+    tags:
+    - Recyclable
+    - Trash
+
+- type: entity
+  parent: BaseAction
+  id: ActionFelinidHairball
+  name: Cough Up Hairball
+  description: Purge some of your chemstream, and gain a cool hairball to throw at people.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 30
+  - type: LimitedCharges
+    maxCharges: 1
+  - type: InstantAction
+    event: !type:FelinidHairballActionEvent
+  - type: Sprite
+    sprite: _BW/Objects/Specific/hairball.rsi
+    layers:
+    - state: icon
+      map: [ "enum.ActionVisuals.Icon" ]
+
+- type: entity
+  parent: BaseAction
+  id: ActionFelinidEatMouse
+  name: Eat Mouse
+  description: Eat the mouse in your hand, gaining nutriment and a hairball charge.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    event: !type:FelinidEatMouseActionEvent
+  - type: Sprite
+    sprite: Mobs/Animals/mouse.rsi
+    layers:
+    - state: icon-0
+      map: [ "enum.ActionVisuals.Icon" ]

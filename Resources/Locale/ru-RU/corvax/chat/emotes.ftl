@@ -1,4 +1,4 @@
 # Имена
 chat-emote-name-purr = Мурлыкать
 # Сообщение
-chat-emote-msg-purr = мурлычет
+chat-emote-msg-purr = мурлычет.

@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Cat-girl jargon, spoken by felinids.
+- type: language
+  id: Nekomimetic
+  isVisibleLanguage: true
+  speech:
+    color: "#df57aaee"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - neko
+    - nyan
+    - mimi
+    - moe
+    - mofu
+    - fuwa
+    - kyaa
+    - kawaii
+    - poka
+    - munya
+    - puni
+    - munyu
+    - ufufu
+    - icha
+    - doki
+    - kyun
+    - kusu
+    - nya
+    - nyaa
+    - desu
+    - kis
+    - ama
+    - chuu
+    - baka
+    - hewo
+    - boop
+    - gato
+    - kit
+    - sune
+    - yori
+    - sou
+    - chan
+    - san
+    - kun
+    - mahou
+    - yatta
+    - suki
+    - usagi
+    - domo
+    - ori
+    - uwa
+    - zaazaa
+    - shiku
+    - puru
+    - ira
+    - heto
+    - etto
+
+- type: trait
+  id: Nekomimetic
+  name: language-Nekomimetic-name
+  description: language-Nekomimetic-description
+  category: LanguageTraits
+  cost: 2
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Nekomimetic
+  languagesUnderstood:
+  - Nekomimetic
+
+- type: entity
+  parent: TranslatorPoweredBase
+  id: NekomimeticTranslator
+  name: Nekomimetic translator
+  description: Translates speech between Nekomimetic and Tau-Ceti Basic. Helps to find out what the felinid wants this time.
+  components:
+  - type: HandheldTranslator
+    spoken:
+    - TauCetiBasic
+    - Nekomimetic
+    understood:
+    - TauCetiBasic
+    - Nekomimetic
+    requires:
+    - TauCetiBasic
+    - Nekomimetic
+
+- type: entity
+  parent: BaseSubdermalImplant
+  id: NekomimeticTranslatorImplant
+  name: nekomimetic translator implant
+  description: An implant giving the ability to understand and speak Nekomimetic. Cat ears are not included.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: KnowledgeGrantOnWear
+    skills:
+      LanguageNekomimetic: 50
+
+- type: entity
+  parent: BaseTranslatorImplanter
+  id: NekomimeticTranslatorImplanter
+  suffix: Nekomimetic
+  components:
+  - type: Implanter
+    implant: NekomimeticTranslatorImplant
+
+- type: latheRecipe
+  id: NekomimeticTranslator
+  result: NekomimeticTranslator
+  completetime: 2
+  materials:
+    Steel: 500
+    Glass: 100
+    Plastic: 50
+    Gold: 50
+
+- type: latheRecipe
+  parent: BaseTranslatorImplanter
+  id: NekomimeticTranslatorImplanter
+  subname: lathe-recipe-NekomimeticTranslatorImplanter-subname
+  result: NekomimeticTranslatorImplanter

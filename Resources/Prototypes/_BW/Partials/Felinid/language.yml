@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: latheRecipePack
+  id: Translators
+  recipes:
+  - NekomimeticTranslator
+
+- type: latheRecipePack
+  id: TranslatorImplanters
+  recipes:
+  - NekomimeticTranslatorImplanter
+
+- type: technology
+  id: BasicTranslation
+  recipeUnlocks:
+  - NekomimeticTranslator
+
+- type: technology
+  id: AdvancedTranslation
+  recipeUnlocks:
+  - NekomimeticTranslatorImplanter
+
+- type: entity
+  id: PersonalAI
+  components:
+  - type: LanguageSpeaker
+    speaks:
+    - Nekomimetic
+    understands:
+    - Nekomimetic
+
+- type: entity
+  id: CurseBabel
+  components:
+  - type: ComponentsEnchant
+    added:
+    - type: KnowledgeGrantOnWear
+      skills:
+        LanguageNekomimetic: -100
+
+- type: entity
+  id: SkillChipLibrarian
+  components:
+  - type: KnowledgeGrantOnWear
+    skills:
+      LanguageNekomimetic: 50

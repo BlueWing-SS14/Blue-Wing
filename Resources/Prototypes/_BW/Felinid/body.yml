@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: markingsGroup
+  id: Felinid
+  limits:
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: true
+      default: [ FelinidEarsBasic ]
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ FelinidTailBasic ]
+
+- type: entity
+  abstract: true
+  parent: OrganBaseOrganic
+  id: OrganFelinid
+  suffix: Felinid
+
+- type: entity
+  abstract: true
+  id: OrganFelinidMetabolizer
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Animal ]
+
+# The ears and the tail have no sprites of their own, markings draw them.
+- type: entity
+  abstract: true
+  parent: OrganFelinid
+  id: OrganFelinidMarked
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _Trauma/empty.rsi
+      state: empty
+    secondData:
+      sprite: _Trauma/empty.rsi
+      state: empty
+  - type: VisualOrganMarkings
+    markingData:
+      group: Felinid
+
+# Parts
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorsoTailed, OrganFelinid, OrganHumanExternal ]
+  id: OrganFelinidTorso
+
+- type: entity
+  parent: [ OrganFelinid, OrganHumanHead ]
+  id: OrganFelinidHead
+  components:
+  - type: VisualOrganMarkings
+    markingData:
+      layers: # same as human but without HeadTop, that belongs to the ears
+      - Head
+      - Hair
+      - FacialHair
+      - Snout
+      - SnoutCover
+      - HeadSide
+      - Face
+
+- type: entity
+  parent: [ OrganFelinidMarked, OrganBaseTail ]
+  id: OrganFelinidTail
+  components:
+  - type: Sprite
+    sprite: _Trauma/Mobs/Species/Cat/parts.rsi
+    state: tail
+
+# Organs
+
+- type: entity
+  parent: [ OrganFelinidMarked, OrganBaseEars, OrganHumanInternal ]
+  id: OrganFelinidEars
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Hats/catears.rsi
+    layers:
+    - state: icon
+  - type: VisualOrgan
+    layer: enum.HumanoidVisualLayers.Special
+  - type: VisualOrganMarkings
+    markingData:
+      layers:
+      - HeadTop
+    hideableLayers:
+    - enum.HumanoidVisualLayers.HeadTop
+
+- type: entity
+  parent: [ OrganFelinid, OrganFelinidMetabolizer, OrganHumanHeart ]
+  id: OrganFelinidHeart
+
+- type: entity
+  parent: [ OrganFelinid, OrganFelinidMetabolizer, OrganHumanStomach ]
+  id: OrganFelinidStomach
+
+- type: entity
+  parent: [ OrganFelinid, OrganFelinidMetabolizer, OrganHumanLiver ]
+  id: OrganFelinidLiver

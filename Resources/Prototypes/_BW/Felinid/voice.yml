@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: FelinidScreams
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_scream2.ogg
+  - /Audio/_BW/Voice/Felinid/cat_scream3.ogg
+
+- type: soundCollection
+  id: FelinidHisses
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_hiss1.ogg
+  - /Audio/_BW/Voice/Felinid/cat_hiss2.ogg
+
+- type: soundCollection
+  id: FelinidMeows
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_meow1.ogg
+  - /Audio/_BW/Voice/Felinid/cat_meow2.ogg
+  - /Audio/_BW/Voice/Felinid/cat_meow3.ogg
+
+- type: soundCollection
+  id: FelinidMews
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_mew1.ogg
+  - /Audio/_BW/Voice/Felinid/cat_mew2.ogg
+
+- type: soundCollection
+  id: FelinidGrowls
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_growl1.ogg
+
+- type: soundCollection
+  id: FelinidPurrs
+  files:
+  - /Audio/_BW/Voice/Felinid/cat_purr1.ogg
+
+- type: emoteSounds
+  parent: MaleHuman
+  id: MaleFelinid
+  voiceSelectorName: humanoid-profile-editor-voice-masculine
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: FelinidScreams
+    Hiss:
+      collection: FelinidHisses
+    Growl:
+      collection: FelinidGrowls
+    Meow:
+      collection: FelinidMeows
+    Mew:
+      collection: FelinidMews
+    Purr:
+      collection: FelinidPurrs
+
+- type: emoteSounds
+  parent: FemaleHuman
+  id: FemaleFelinid
+  voiceSelectorName: humanoid-profile-editor-voice-feminine
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: FelinidScreams
+    Hiss:
+      collection: FelinidHisses
+    Growl:
+      collection: FelinidGrowls
+    Meow:
+      collection: FelinidMeows
+    Mew:
+      collection: FelinidMews
+    Purr:
+      collection: FelinidPurrs
+
+- type: emote
+  id: Meow
+  name: chat-emote-name-meow
+  category: Vocal
+  icon: _Goobstation/Interface/Emotes/meow.png
+  available: false # only for species that list it in allowedEmotes
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [ chat-emote-msg-meow ]
+  chatTriggers:
+  - meow
+  - meows
+  - meowing
+  - meowed
+  - miau
+  - miaus
+  - nya
+  - nyas
+  - mraow
+  - mraows
+  - мяу
+  - мяукает
+  - мяукнул
+  - мяукнула
+  - мяукнуло
+
+- type: emote
+  id: Mew
+  name: chat-emote-name-mew
+  category: Vocal
+  icon: _Goobstation/Interface/Emotes/mew.png
+  available: false # only for species that list it in allowedEmotes
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [ chat-emote-msg-mew ]
+  chatTriggers:
+  - mew
+  - mews
+  - mewing
+  - mewed
+  - мяв
+  - мявкает
+  - мявкнул
+  - мявкнула
+  - мявкнуло
+
+- type: emote
+  id: Purr
+  name: chat-emote-name-purr
+  category: Vocal
+  icon: _Goobstation/Interface/Emotes/purr.png
+  available: false # only for species that list it in allowedEmotes
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [ chat-emote-msg-purr ]
+  chatTriggers:
+  - purr
+  - purrs
+  - purring
+  - purred
+  - мур
+  - мурлычет
+  - мурчит
+  - урчит
+
+- type: speechVerb
+  id: Felinid
+  name: chat-speech-verb-name-felinid
+  speechVerbStrings:
+  - chat-speech-verb-felinid-1
+  - chat-speech-verb-felinid-2
+  - chat-speech-verb-felinid-3
+  - chat-speech-verb-felinid-4
+
+- type: typingIndicator
+  id: felinid
+  spritePath: /Textures/_BW/Effects/speech_felinid.rsi
+  typingState: felinid0
+  idleState: felinid0
+  offset: 0, 0.2
