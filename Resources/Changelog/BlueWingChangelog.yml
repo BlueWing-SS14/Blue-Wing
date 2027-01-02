@@ -641,3 +641,12 @@ Entries:
   id: 19
   time: '2027-01-02T14:02:51.0000000+00:00'
   url: https://github.com/BlueWing-SS14/Blue-Wing/pull/42
+- author: AwareFoxy
+  changes:
+  - type: Tweak
+    message: Обновлены спрайты поезда, пистолета, верстака и других объектов NanoParty.
+  - type: Fix
+    message: Девайс больше не съезжает с головы при поворотах.
+  id: 20
+  time: '2027-01-02T15:08:02.0000000+00:00'
+  url: https://github.com/BlueWing-SS14/Blue-Wing/pull/46
