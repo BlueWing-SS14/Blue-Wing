@@ -1,5 +1,9 @@
 name: Restore NuGet packages
 description: Read the master cache and regenerate project assets on every runner.
+inputs:
+  target:
+    description: Project or solution to restore, the whole solution by default.
+    default: SpaceStation14.slnx
 outputs:
   cache-hit:
     description: Whether the exact dependency key was restored.
@@ -26,4 +30,6 @@ runs:
         restore-keys: |
           nuget-v2-${{ runner.os }}-${{ runner.arch }}-
     - shell: bash
-      run: dotnet restore -p:RestoreUseStaticGraphEvaluation=true
+      env:
+        TARGET: ${{ inputs.target }}
+      run: dotnet restore "$TARGET" -p:RestoreUseStaticGraphEvaluation=true

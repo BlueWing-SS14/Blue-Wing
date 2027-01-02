@@ -1,0 +1,85 @@
+name: Build
+description: Build the projects that differ from the latest cached master build.
+inputs:
+  configuration:
+    description: Build configuration.
+    required: true
+  target:
+    description: Project or solution to build, the whole solution by default.
+    default: SpaceStation14.slnx
+  analyzers:
+    description: Whether to run the analyzers.
+    default: 'true'
+  clean:
+    description: Ignore the cached build. Used for writing a new one.
+    default: 'false'
+outputs:
+  cache-prefix:
+    description: Key prefix for the cache writer.
+    value: ${{ steps.key.outputs.prefix }}
+runs:
+  using: composite
+  steps:
+    # The message turns the YAML of every prototype into a string even when the assert passes.
+    # That is a third of the test server startup. Does nothing once the engine drops it.
+    - shell: bash
+      run: |
+        sed -i -E 's/(AssertEqual\(parent\.GetType\(\), child\.GetType\(\)), \$"[^"]*"\)/\1)/' \
+          RobustToolbox/Robust.Shared/Serialization/Manager/SerializationManager.Composition.cs || true
+
+    - id: key
+      shell: bash
+      env:
+        CONFIGURATION: ${{ inputs.configuration }}
+      run: |
+        recipe=$(sha256sum < .github/actions/build/action.yml)
+        echo "prefix=build-$RUNNER_OS-$RUNNER_ARCH-$CONFIGURATION-$(dotnet --version)-${recipe:0:16}-" >> "$GITHUB_OUTPUT"
+    - id: cache
+      if: inputs.clean != 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: build-cache.tar.zst
+        key: ${{ steps.key.outputs.prefix }}${{ github.sha }}
+        restore-keys: ${{ steps.key.outputs.prefix }}
+
+    # Checkout stamps every file with the current time. Age the sources that are the same
+    # as in the cached build, so MSBuild only rebuilds projects with actual changes.
+    - if: steps.cache.outputs.cache-matched-key != ''
+      shell: bash
+      run: |
+        tar --zstd -xf build-cache.tar.zst
+        rm build-cache.tar.zst
+        git ls-files -z --stage --recurse-submodules -- ':!Resources' | sort -z > .pr-sources
+        # MSBuild does not notice deleted XAML, so rebuild everything in that rare case.
+        deleted=$(comm -z13 <(cut -z -f2- .pr-sources | sort -z) <(cut -z -f2- .build-sources | sort -z) | tr '\0' '\n')
+        if grep -qv '\.cs$' <<< "${deleted:-none.cs}"; then
+          echo "Sources other than C# were deleted, building from scratch"
+        else
+          comm -z12 .pr-sources .build-sources | cut -z -f2- | xargs -0 touch -c -h -d @0
+        fi
+
+    - uses: ./.github/actions/restore
+      with:
+        target: ${{ inputs.target }}
+    # Commit info in the assemblies would make every project look changed.
+    - shell: bash
+      env:
+        CONFIGURATION: ${{ inputs.configuration }}
+        TARGET: ${{ inputs.target }}
+        ANALYZERS: ${{ inputs.analyzers }}
+      run: |
+        dotnet build "$TARGET" --configuration "$CONFIGURATION" --no-restore /m \
+          -p:RunAnalyzers="$ANALYZERS" \
+          -p:CreateHardLinksForCopyLocalIfPossible=true \
+          -p:CreateHardLinksForCopyFilesToOutputDirectoryIfPossible=true \
+          -p:CreateHardLinksForCopyAdditionalFilesIfPossible=true \
+          -p:EnableSourceControlManagerQueries=false \
+          -p:EnableSourceLink=false \
+          -p:IncludeSourceRevisionInInformationalVersion=false
+
+    - if: inputs.clean == 'true'
+      shell: bash
+      run: |
+        git ls-files -z --stage --recurse-submodules -- ':!Resources' | sort -z > .build-sources
+        find . \( -path ./Resources -o -path ./.git \) -prune -o -type d \( -name bin -o -name obj \) -prune -print0 |
+          tar --null -T - -cf - .build-sources | zstd -T0 -3 -o build-cache.tar.zst
