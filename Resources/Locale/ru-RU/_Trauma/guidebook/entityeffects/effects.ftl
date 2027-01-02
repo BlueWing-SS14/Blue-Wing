@@ -46,12 +46,12 @@ entity-effect-guidebook-infect-disease = { $chance ->
 entity-effect-guidebook-add-marking = { $chance ->
     [1] добавляет
     *[other] добавлять
-} цели отметину «{$marking}»
+} маркинг «{$marking}» цели
 
 entity-effect-guidebook-remove-marking = { $chance ->
     [1] убирает
     *[other] убирать
-} у цели отметину «{$marking}»
+} маркинг «{$marking}» у цели
 
 entity-effect-guidebook-speak = Вызывает невольную речь
 

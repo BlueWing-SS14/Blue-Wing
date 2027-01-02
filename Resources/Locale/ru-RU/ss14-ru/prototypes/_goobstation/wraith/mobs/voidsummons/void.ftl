@@ -1,11 +1,11 @@
 ent-MobSkeletonCommander = командир скелетов
     .desc = Громоздкий скелет, подбадривающий своих друзей.
-ent-MobVoidSpiker = изверг с щупальцами
+ent-MobVoidSpiker = щупальцевый изверг
     .desc = Стоять на месте — наверное, не лучшая идея.
     .suffix = { ent-MobCorgiNarsi.suffix }
 ent-SolutionVoidSpiker = { ent-SolutionWeapon }
     .desc = { ent-SolutionWeapon.desc }
-ent-MobVoidHound = гончая пустоты
+ent-MobVoidHound = пустотная гончая
     .desc = Вам, наверное, не стоит смотреть на эту штуку.
     .suffix = { ent-MobCorgiNarsi.suffix }
 ent-MobSkeletonCommanderWraith = { ent-MobSkeletonCommander }

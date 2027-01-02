@@ -1,11 +1,11 @@
-reagent-physical-desc-calming = успокаивающее
+reagent-physical-desc-calming = успокаивающий
 
-reagent-physical-desc-stasizium = неподвижное
+reagent-physical-desc-stasizium = статичный
 
 reagent-physical-desc-sigma = сигма
 
-reagent-physical-desc-ling = живое
+reagent-physical-desc-ling = живой
 
-reagent-physical-desc-comforting = утешающее
+reagent-physical-desc-comforting = утешающий
 
-reagent-physical-desc-alien = инопланетное
+reagent-physical-desc-alien = инопланетный

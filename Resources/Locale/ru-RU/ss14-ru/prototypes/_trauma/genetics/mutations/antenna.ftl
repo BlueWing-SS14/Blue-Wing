@@ -1,6 +1,6 @@
 ent-MutationAntenna = Антенна
     .desc = У поражённого вырастает антенна. Известно, что она позволяет пассивно получать доступ к общему радиоканалу.
-ent-MutationMindReader = Чтение мыслей
+ent-MutationMindReader = Чтец разума
     .desc = Поражённый может заглядывать в недавние воспоминания других.
-ent-ActionMutationMindRead = Прочитать мысли
+ent-ActionMutationMindRead = Чтение разума
     .desc = Прочитать разум цели.

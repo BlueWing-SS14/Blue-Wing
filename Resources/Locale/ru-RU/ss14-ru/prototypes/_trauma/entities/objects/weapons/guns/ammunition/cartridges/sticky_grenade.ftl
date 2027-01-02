@@ -1,2 +1,2 @@
-ent-CartridgeStickyGrenade = Снаряд с липкой гранатой
+ent-CartridgeStickyGrenade = Липкий гранатный снаряд
     .desc = Прилипает к тому, во что попадёт, затем взрывается через 3 секунды.

@@ -1,2 +1,2 @@
-ent-ActionOpenSideJobsImplant = Открыть биржу заданий
+ent-ActionOpenSideJobsImplant = Открыть биржу заказов
     .desc = Открывает биржу заказов Синдиката, вшитую вам под кожу

@@ -1,1 +1,1 @@
-species-name-scurret = Слизенёк
+species-name-scurret = Скуррет

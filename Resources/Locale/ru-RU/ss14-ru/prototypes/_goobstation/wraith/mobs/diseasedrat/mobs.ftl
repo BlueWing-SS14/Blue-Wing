@@ -1,7 +1,7 @@
 ent-MobPlagueRatSmall = чумная крыса
     .desc = Больная на вид крыса.
     .suffix = Фантом
-ent-MobPlagueRatMedium = зачумлённая крыса
+ent-MobPlagueRatMedium = крыса, поражённая чумой
     .desc = Жалкая, отвратительная крыса.
     .suffix = Фантом
 ent-MobPlagueRatLarge = Раздутая крысиная масса

@@ -12,4 +12,4 @@ location-supermatter = суперматерия
 
 location-the-monument = Монумент
 
-location-the-unknown = Неведомое
+location-the-unknown = Неизвестное

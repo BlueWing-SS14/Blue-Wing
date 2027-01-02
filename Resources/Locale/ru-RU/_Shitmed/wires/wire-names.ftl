@@ -1,4 +1,4 @@
-wires-board-name-autodoc = Автодок Мк.XIV
+wires-board-name-autodoc = Автодок Mk.XIV
 
 wires-board-name-contraband-detector = Детектор контрабанды
 

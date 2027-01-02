@@ -19,7 +19,3 @@ role-subtype-purified-construct = Очищенный конструкт
 role-type-animal-name = Животное
 
 role-type-animal-color = #51dd26
-
-role-type-security-aligned-name = Сотрудник СБ
-
-role-type-security-aligned-color = #DE3A3A

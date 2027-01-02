@@ -1,6 +1,6 @@
 ent-ClothingHeadHelmetRev = Шлем
     .desc = Этот боевой шлем часто используют революционеры; он прочный и лёгкий.
-ent-ClothingHelmetRevFlame = Шлем огнемётчика
+ent-ClothingHelmetRevFlame = Шлем огнеметчика
     .desc = { ent-ClothingHeadHelmetArmoredBase.desc }
 ent-ClothingHeadHatHelmetVenerator = Головной убор почитателя
     .desc = Свет Христов, странным образом не светящийся.

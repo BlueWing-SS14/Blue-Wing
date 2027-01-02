@@ -13,9 +13,6 @@
   - !type:AddComponentSpecial
     components:
     - type: SecurityStaff
-  - !type:AddObjectiveSpecial
-    objectives:
-    - SecurityAlignedObjective
 
 - type: startingGear
   id: WardenGear

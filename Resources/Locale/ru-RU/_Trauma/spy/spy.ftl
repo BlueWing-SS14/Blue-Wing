@@ -45,7 +45,7 @@ spy-uplink-ammo-desc = Боеприпасы на ваш выбор
 
 spies-title = Шпионы
 
-spies-description = Красный шпион проник на базу.
+spies-description = На базу проник красный шпион.
 
 spy-role-claimed-bounties =
     {CAPITALIZE($name)} получил в общей сложности [color=red]{$amount}[/color] заказов.

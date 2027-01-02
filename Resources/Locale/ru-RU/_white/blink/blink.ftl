@@ -1,7 +1,7 @@
-blink-component-control-active = скачок: [color=green]активен[/color]
+blink-component-control-active = блинк: [color=green]активен[/color]
 
-blink-component-control-inactive = скачок: [color=red]неактивен[/color]
+blink-component-control-inactive = блинк: [color=red]неактивен[/color]
 
-blink-activated-message = Скачок активирован.
+blink-activated-message = Блинк активирован.
 
-blink-deactivated-message = Скачок деактивирован.
+blink-deactivated-message = Блинк деактивирован.

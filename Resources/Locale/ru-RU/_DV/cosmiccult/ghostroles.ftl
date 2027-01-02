@@ -14,9 +14,9 @@ ghost-role-information-chantry-victim-name = Узник Пустой часов�
 
 ghost-role-information-chantry-victim-description = Киборг, запертый в Пустой часовне. Если ритуал завершится, вы превратитесь в Энтропийного Колосса.
 
-ghost-role-information-custodian-name = Зловещий смотритель
+ghost-role-information-custodian-name = Зловещий страж
 
-ghost-role-information-lodestar-name = Зловещий путеводный свет
+ghost-role-information-lodestar-name = Зловещая путеводная звезда
 
 ghost-role-information-colossus-summon-description = Помогите Колоссу защитить его Изваяние.
 

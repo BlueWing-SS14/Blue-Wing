@@ -10,7 +10,7 @@ reagent-desc-full-fat-oils = 101% жира!
 
 reagent-popup-full-fat-oils = Чувствуете, как после этого растёт уровень холестерина.
 
-reagent-name-nutrislime = нутрислайм
+reagent-name-nutrislime = нутрислизь
 
 reagent-desc-nutrislime = Высококонцентрированный суперпродукт, созданный специально для слаймов.
 

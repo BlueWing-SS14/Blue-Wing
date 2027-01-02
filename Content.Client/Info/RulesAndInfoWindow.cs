@@ -1,11 +1,9 @@
 using System.Numerics;
-using Content.Client._BW.Guidebook;
 using Content.Client.UserInterface.Systems.EscapeMenu;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.ContentPack;
-using Robust.Shared.Utility;
 
 namespace Content.Client.Info
 {
@@ -66,7 +64,7 @@ namespace Content.Client.Info
 
         private static Control MakeSection(string title, string path, bool markup, IResourceManager res)
         {
-            return new InfoSection(title, res.ContentFileReadAllText(TranslatedPages.Translate(res, new ResPath($"/ServerInfo/{path}"))), markup); // BW
+            return new InfoSection(title, res.ContentFileReadAllText($"/ServerInfo/{path}"), markup);
         }
 
     }

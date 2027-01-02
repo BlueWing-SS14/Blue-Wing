@@ -1,11 +1,11 @@
-ent-JetpackChrono = Футуристичный джетпак
-    .desc = Магнитно закрепляемый джетпак с огромным запасом газа. Используется как кислородный баллон.
+ent-JetpackChrono = Футуристичный реактивный ранец
+    .desc = Магнитно закрепляемый реактивный ранец с огромным запасом газа. Используется как кислородный баллон.
 ent-JetpackChronoUnremoveable = { ent-JetpackChrono }
     .desc = { ent-JetpackChrono.desc }
     .suffix = Несъёмный
-ent-JetpackContractor = Джетпак контрактника
+ent-JetpackContractor = Реактивный ранец контрактника
     .desc = { ent-BaseJetpack.desc }
     .suffix = Пустой
-ent-JetpackContractorFilled = Джетпак контрактника
+ent-JetpackContractorFilled = Реактивный ранец контрактника
     .desc = { ent-JetpackContractor.desc }
     .suffix = Заполненный

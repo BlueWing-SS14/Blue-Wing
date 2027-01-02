@@ -4,6 +4,6 @@ clowncar-thank-driver = Спасибо, {$driver}, вы хороший води�
 
 clowncar-quiet-in-the-back = Тише там, сзади!
 
-uplink-clowncar-name = Клоунская машина
+uplink-clowncar-name = Клоунмобиль
 
 uplink-clowncar-desc = От «Хонк Ко.» — идеальный инструмент для наезда и бегства. Страховка не включена.

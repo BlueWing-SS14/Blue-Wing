@@ -9,15 +9,15 @@ changeling-biomass-warn-first = Нас начинает мучить голод.
 
 changeling-biomass-warn-second = От нашего голода накатывает приступ боли...
 
-changeling-biomass-warn-third = Голод подтачивает наше тело...
+changeling-biomass-warn-third = Голод берёт свою дань с нашей формы...
 
 changeling-biomass-warn-death = Наши клетки начинают пожирать сами себя. Пути назад нет.
 
 changeling-absorb-start = {CAPITALIZE(THE($user))} начинает поглощать ДНК существа {CAPITALIZE(THE($target))}!
 
-changeling-absorb-fail-incapacitated = Мы не можем поглотить цель, пока она в состоянии сопротивляться.
+changeling-absorb-fail-incapacitated = Мы не можем поглотить их, пока они не выведены из строя.
 
-changeling-absorb-fail-absorbed = Эту цель уже поглотили.
+changeling-absorb-fail-absorbed = Их уже поглотили.
 
 changeling-absorb-fail-unabsorbable = Цель не поддаётся поглощению.
 
@@ -49,7 +49,7 @@ changeling-transform-fail-choose = Мы не выбрали форму для п
 
 changeling-transform-fail-absorbed = Мы не можем превратиться в оболочку!
 
-changeling-transform-fail-generic = Мы не можем принять этот облик!
+changeling-transform-fail-generic = Мы не можем превратиться в них!
 
 changeling-transform-finish = Теперь мы — {$target}.
 

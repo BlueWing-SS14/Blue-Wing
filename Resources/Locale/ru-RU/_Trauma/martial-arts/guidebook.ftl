@@ -16,4 +16,4 @@ guide-entry-ninjutsu = Ниндзюцу
 
 guide-entry-dragon-kung-fu = Драконье кунг-фу
 
-guide-entry-armstrong-karate = Карате в стиле Армстронга
+guide-entry-armstrong-karate = Каратэ стиля Армстронга

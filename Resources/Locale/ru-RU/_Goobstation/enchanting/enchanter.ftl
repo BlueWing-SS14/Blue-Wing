@@ -6,11 +6,11 @@ enchanter-disallowed-enchant = Вы недостойны!
 
 enchanter-no-skill = У вас нет нужного навыка!
 
-enchanter-cant-enchant = Этим предметом такое не зачаровать!
+enchanter-cant-enchant = Этим предметом нельзя зачаровать это!
 
 enchanter-enchanted = Магическая аура переливается над {THE($item)}!
 
-enchanting-tool-no-enchanter = Положите рядом и источник чар, и сам предмет.
+enchanting-tool-no-enchanter = Нужно положить источник чар вместе с целевым предметом.
 
 enchanting-sacrifice-single = Душа {$target} наполняет силой {THE($item)}!
 

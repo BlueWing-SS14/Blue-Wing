@@ -1,16 +1,16 @@
-cult-glyph-target-dead = Глиф не действует на мёртвых.
+cult-glyph-target-dead = Влияние руны не действует на мёртвых.
 
-cult-glyph-target-rotting = Глиф не действует на гниющих.
+cult-glyph-target-rotting = Влияние руны не действует на гниющих.
 
-cult-glyph-not-enough-cultists = Рядом слишком мало культистов, чтобы активировать глиф!
+cult-glyph-not-enough-cultists = Недостаточно культистов рядом, чтобы призвать руну!
 
-cult-glyph-conditions-not-met = В радиусе глифа нет подходящих целей!
+cult-glyph-conditions-not-met = В радиусе руны нет подходящих целей!
 
-cult-glyph-too-many-targets = На глифе слишком много целей!
+cult-glyph-too-many-targets = На руне слишком много целей!
 
-cult-glyph-target-mindshield = Щит разума не даёт влиянию глифа закрепиться!
+cult-glyph-target-mindshield = Ментальный щит не даёт влиянию руны закрепиться!
 
-cult-glyph-target-chaplain = Искра божественного света не даёт глифу закрепиться!
+cult-glyph-target-chaplain = Искра божественного света не даёт руне закрепиться!
 
 cult-glyph-name-knowledge = Пакт знания
 

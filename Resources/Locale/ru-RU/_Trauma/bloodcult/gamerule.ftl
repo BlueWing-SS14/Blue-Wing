@@ -16,12 +16,12 @@ blood-cult-role-briefing-construct = Используйте «+c», чтобы �
 
 blood-cult-role-briefing-purified-construct = Помогите экипажу победить потусторонний культ, который отнял вашу жизнь.
 
-blood-cult-condition-win = [color=#dc143c]Культ успешно призвал свою потустороннюю богиню, Геометра Крови![/color]
+blood-cult-condition-win = [color=#dc143c]Геометр Крови успешно призвал свою потустороннюю богиню![/color]
 
 blood-cult-condition-draw = [italic]И культ, и экипаж уничтожены.[/italic]
 
 blood-cult-condition-failure = [bold]Экипажу удалось остановить разрыв реальности![/bold]
 
-blood-cultists-list-start = Последователями Геометра Крови были:
+blood-cultists-list-start = Членами Геометра Крови были:
 
 blood-cultists-list-name = [color=White]{ $name }[/color] ([color=gray]{ $user }[/color])

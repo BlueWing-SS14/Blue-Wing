@@ -261,7 +261,7 @@ public abstract partial class AntagSelectionSystem : GameRuleSystem<AntagSelecti
         return dict;
     }
 
-    protected virtual float GetWeight(ICommonSession player) // Trauma - made protected virtual
+    private float GetWeight(ICommonSession player)
     {
         // TODO: Actually add weights! This is placeholder for a future PR.
         return 1f;

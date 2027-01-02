@@ -9,4 +9,4 @@ ion-storm-minimise = ВЫ ДОЛЖНЫ МИНИМИЗИРОВАТЬ КОЛИЧЕ
 
 ion-storm-minimise-all = ВЫ ДОЛЖНЫ МИНИМИЗИРОВАТЬ КОЛИЧЕСТВО {ION-THING($ion)} ВО ВСЁМ СУЩЕМ ЛЮБЫМИ СРЕДСТВАМИ
 
-ion-storm-remake = {ION-AREA($ion)} НЕОБХОДИМО ПЕРЕДЕЛАТЬ В {ION-AREA($ion)}
+ion-storm-remake = {ION-AREA($ion)} ДОЛЖНО БЫТЬ ПЕРЕСОЗДАНО В {ION-AREA($ion)}
