@@ -1,4 +1,4 @@
-ent-PenFlashbangBox = Коробка со светошумовой ручкой
+ent-PenFlashbangBox = Коробка с ручкой-светошумовой
     .desc = Маленькая коробка с ручкой-светошумовой. Упаковка рассыпается при открытии, не оставляя следов.
 ent-PenFlashbang = { ent-Pen }
     .desc = { ent-Pen.desc }

@@ -14,9 +14,9 @@ entity-effect-guidebook-make-felinid = Превращает цель в фели
 
 entity-effect-guidebook-revert-felinid = Возвращает цель обратно в человека
 
-entity-effect-guidebook-increases-reach = Позволяет дотягиваться дальше
+entity-effect-guidebook-increases-reach = Увеличивает дальность досягаемости
 
-entity-effect-guidebook-decreases-reach = Мешает дотягиваться далеко
+entity-effect-guidebook-decreases-reach = Уменьшает дальность досягаемости
 
 entity-effect-guidebook-melts-eyes = {$chance ->
     [1] расплавляет

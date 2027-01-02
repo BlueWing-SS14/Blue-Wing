@@ -1,1 +1,1 @@
-names-conquest-dataset-1 = Конквест
+names-conquest-dataset-1 = Завоевание

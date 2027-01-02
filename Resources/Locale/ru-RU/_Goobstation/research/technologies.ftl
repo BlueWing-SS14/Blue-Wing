@@ -12,7 +12,7 @@ research-technology-gygax = Гигакс
 
 research-technology-durand = Дюранд
 
-research-technology-explosive-mech-ammunition = Взрывные боеприпасы для мехов
+research-technology-explosive-mech-ammunition = Взрывчатые боеприпасы для мехов
 
 research-technology-honk-weapons = Оружие из бананиума
 

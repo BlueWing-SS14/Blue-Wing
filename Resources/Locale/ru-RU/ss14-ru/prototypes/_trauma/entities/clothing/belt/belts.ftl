@@ -1,7 +1,7 @@
 ent-BaseClothingBeltSheath = { ent-ClothingBeltBase }
     .desc = { ent-ClothingBeltBase.desc }
 ent-ClothingBeltRevWebbing = Нагрудная разгрузка
-    .desc = Вмещает всё, что нужно в бою: от патронов до оружия.
+    .desc = Идеальна для хранения всего — от патронов до оружия и боевого необходимого.
 ent-ClothingBeltKnifeRig = Разгрузка для метательных ножей
     .desc = Специализированный патронташ для метательных ножей.
 ent-BaseSheathCounterAttackWeak = { "" }

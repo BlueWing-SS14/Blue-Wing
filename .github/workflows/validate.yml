@@ -68,12 +68,6 @@ jobs:
           exit 0
         fi
 
-        # Game code and the engine can't be built separately after an upstream merge.
-        if [[ "$GITHUB_HEAD_REF" == upstream-* ]]; then
-          echo "Upstream merge; allowing submodule update alongside other files."
-          exit 0
-        fi
-
         echo "::error::RobustToolbox was updated alongside other files, update it in a separate PR:"
         sed 's/^/ - /' "$RUNNER_TEMP/changed.txt"
         exit 1

@@ -2,7 +2,7 @@ chat-language-Universal-name = Универсальный
 
 chat-language-Psychomantic-name = Психомантический
 
-chat-language-Bubblish-name = Оуб'Мола'Р-иен
+chat-language-Bubblish-name = Оуб'Мола'Р-иен.
 
 chat-language-RootSpeak-name = Корневая речь
 

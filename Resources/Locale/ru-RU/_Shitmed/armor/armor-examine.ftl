@@ -12,7 +12,7 @@ armor-coverage-type-torso = торс
 
 armor-coverage-type-wings = крылья
 
-armor-coverage-type-head = голову
+armor-coverage-type-head = голова
 
 armor-coverage-type-tail = хвост
 

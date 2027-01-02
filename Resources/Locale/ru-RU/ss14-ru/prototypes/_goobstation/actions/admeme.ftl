@@ -1,6 +1,6 @@
 ent-ActionVaporizeFreeman = Испарение
     .desc = На этом всё.
-ent-ActionBlinkFreeman = Скачок
+ent-ActionBlinkFreeman = Блинк
     .desc = Мудро, мистер Фримен. Увидимся впереди.
 ent-ActionShiftFreeman = Сдвиг
     .desc = Неужели уже опять пора?

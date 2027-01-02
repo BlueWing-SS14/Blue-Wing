@@ -1,1 +1,1 @@
-guide-entry-chaplain = Священник
+guide-entry-chaplain = Капеллан

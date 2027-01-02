@@ -1,10 +1,10 @@
-ent-AppearanceIPC = Внешность КПБ
+ent-AppearanceIPC = Внешность ИПС
     .desc = { ent-BaseSpeciesAppearance.desc }
 ent-MobIPC = Урист Мак-Позитронный
     .desc = { ent-AppearanceIPC.desc }
 ent-OrganIPC = { "" }
     .desc = { "" }
-    .suffix = КПБ
+    .suffix = ИПС
 ent-OrganIPCInternal = { ent-OrganIPC }
     .desc = { ent-OrganIPC.desc }
     .suffix = { ent-OrganIPC.suffix }

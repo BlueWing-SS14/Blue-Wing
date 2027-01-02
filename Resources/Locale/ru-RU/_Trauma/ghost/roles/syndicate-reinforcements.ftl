@@ -8,18 +8,18 @@ ghost-role-information-syndicate-reinforcement-hitman-description = Кому-т�
 
 ghost-role-information-syndicate-behonker-name = Бехонкер Синдиката
 
-ghost-role-information-syndicate-behonker-desc = Вы нужны последователю Хонкоматери. Помогите ему в трудную минуту.
+ghost-role-information-syndicate-behonker-desc = Последователь Хонкоматери нуждается в вас. Помогите ему в трудную минуту.
 
-ghost-role-information-nukie-carp-name = Ядерный карп
+ghost-role-information-nukie-carp-name = Карп-ядерный оперативник
 
-ghost-role-information-nukie-carp-description = Карп, обученный как ядерный оперативник. Подкрепление Синдиката.
+ghost-role-information-nukie-carp-description = Карп-ядерный оперативник — подкрепление для Синдиката.
 
-ghost-role-information-nukie-mouse-name = Ядерная мышь
+ghost-role-information-nukie-mouse-name = Мышь-ядерный оперативник
 
-ghost-role-information-nukie-mouse-description = Мышь, обученная как ядерный оперативник. Подкрепление Синдиката.
+ghost-role-information-nukie-mouse-description = Мышь-ядерный оперативник — подкрепление для Синдиката.
 
-ghost-role-information-nukie-spider-name = Ядерный паук
+ghost-role-information-nukie-spider-name = Паук-ядерный оперативник
 
-ghost-role-information-nukie-spider-description = Паук, обученный как ядерный оперативник. Подкрепление Синдиката.
+ghost-role-information-nukie-spider-description = Паук-ядерный оперативник — подкрепление для Синдиката.
 
 ghost-role-information-syndicate-cyborg-medical-name = Медицинский киборг Синдиката

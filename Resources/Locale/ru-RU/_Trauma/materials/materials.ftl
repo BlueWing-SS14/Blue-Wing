@@ -17,5 +17,3 @@ materials-whetstone = точильный камень
 materials-bracing = распорка
 
 materials-drillhead = головка бура
-
-materials-lead = свинец

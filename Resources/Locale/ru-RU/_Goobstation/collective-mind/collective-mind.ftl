@@ -2,7 +2,7 @@ collective-mind-dragon = Рыбий разум
 
 collective-mind-lingmind = Улей
 
-collective-mind-tidemind = Тайд-разум
+collective-mind-tidemind = Приливный разум
 
 collective-mind-blobmind = Блоб-разум
 

@@ -1,3 +1,3 @@
 sleeper-title = Призрак
 
-sleeper-description = Спокойная смена, в которой хватает мирных событий.
+sleeper-description = Спокойный опыт с рядом мирных событий.

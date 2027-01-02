@@ -12,9 +12,9 @@ quality-name-0 = {$baseName}
 
 quality-name-1 = {$baseName} (улучшенное качество)
 
-quality-name-2 = {$baseName} (отличное качество)
+quality-name-2 = {$baseName} (превосходное качество)
 
-quality-name-3 = {$baseName} (превосходное качество)
+quality-name-3 = {$baseName} (отличное качество)
 
 quality-name-4 = {$baseName} (шедевр мастера)
 

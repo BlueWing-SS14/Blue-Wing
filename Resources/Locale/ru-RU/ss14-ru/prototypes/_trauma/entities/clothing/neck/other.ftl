@@ -1,5 +1,5 @@
-ent-ClothingRevolutionaryIFF = Революционная карта «свой — чужой»
-    .desc = Показывает собранным турелям, что вы свой.
+ent-ClothingRevolutionaryIFF = Революционная карта ОПЗ
+    .desc = Показывает построенным турелям, что вы свой.
 ent-ClothingNeckBombCollarBroken = Отключённый бомбовый ошейник
     .desc = Отключённый бомбовый ошейник: он больше не взорвётся, но выдаст вашу криминальную историю.
 ent-ClothingNeckBombCollar = Бомбовый ошейник

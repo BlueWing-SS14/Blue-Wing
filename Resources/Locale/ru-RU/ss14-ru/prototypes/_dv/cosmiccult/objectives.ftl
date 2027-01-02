@@ -11,6 +11,6 @@ ent-CosmicFinalityObjective = { ent-BaseCosmicCultObjective }
 ent-ColossusSurviveObjective = ПРЕБУДЬ
     .desc = Пребудь до конца всех вещей.
 ent-ColossusEffigyObjective = ПРИЗОВИ
-    .desc = Призови Изваяние Энтропии.
+    .desc = Призови Истукана Энтропии.
 ent-ColossusFinalityObjective = { ent-BaseCosmicColossusObjective }
     .desc = { ent-BaseCosmicColossusObjective.desc }

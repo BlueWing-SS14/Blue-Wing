@@ -1,5 +1,4 @@
 using System.Linq;
-using Content.Client._BW.Guidebook; // BW
 using Content.Client.Guidebook.Controls;
 using Content.Client.Guidebook.Richtext;
 using Content.Shared.Guidebook;
@@ -57,13 +56,13 @@ public sealed partial class DocumentParsingManager
         if (!_prototype.Resolve(entryId, out var entry))
             return false;
 
-        using var file = _resourceManager.ContentFileReadText(TranslatedPages.Translate(_resourceManager, entry.Text)); // BW
+        using var file = _resourceManager.ContentFileReadText(entry.Text);
         return TryAddMarkup(control, file.ReadToEnd());
     }
 
     public bool TryAddMarkup(Control control, GuideEntry entry)
     {
-        using var file = _resourceManager.ContentFileReadText(TranslatedPages.Translate(_resourceManager, entry.Text)); // BW
+        using var file = _resourceManager.ContentFileReadText(entry.Text);
         return TryAddMarkup(control, file.ReadToEnd());
     }
 

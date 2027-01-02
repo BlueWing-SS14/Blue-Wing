@@ -1,1 +1,1 @@
-station-event-tidemind-message = [color=#AAAAAF]Вы чувствуете сильное единство с другими пассажирами. Теперь вы можете использовать [color=gray][bold]Тайд-разум[/bold][/color] с помощью [bold]+t[/bold].[/color]
+station-event-tidemind-message = [color=#AAAAAF]Вы чувствуете сильное единство с другими пассажирами. Теперь вы можете использовать [color=gray][bold]Приливный разум[/bold][/color] с помощью [bold]+t[/bold].[/color]

@@ -1,4 +1,4 @@
-ent-RitualCircleInact = Портал призыва
+ent-RitualCircleInact = Призывной портал
     .desc = Он гудит и вибрирует, пока вы на него смотрите. Тёмные тени мелькают внутри.
 ent-RitualCircle1 = { ent-RitualCircleInact }
     .desc = { ent-RitualCircleInact.desc }

@@ -26,7 +26,7 @@ ghost-role-information-apprentice-sanguine-desc = Вы — ученик, вла�
 
 ghost-role-information-apprentice-robeless-name = Ученик (без мантии)
 
-ghost-role-information-apprentice-robeless-desc = Вы — ученик, владеющий заклинаниями «Обмен разумами», «Магический барьер» и «Стук». Защищайте мага, который вас призвал, любой ценой.
+ghost-role-information-apprentice-robeless-desc = Вы — ученик, владеющий заклинаниями «Обмен разумом», «Силовой барьер» и «Стук». Защищайте мага, который вас призвал, любой ценой.
 
 ghost-role-information-apprentice-chaos-name = Ученик (хаос)
 

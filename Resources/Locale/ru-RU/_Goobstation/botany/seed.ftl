@@ -1,1 +1,1 @@
-seeds-bluespace-tomato-name = блюспейс-помидор
+seeds-bluespace-tomato-name = блюспейс-томат

@@ -18,4 +18,4 @@ lathe-category-mechs-equipment = Оборудование для мехов
 
 lathe-category-mechs-weapons = Оружие для мехов
 
-lathe-category-modsuit = Модсьюты
+lathe-category-modsuit = Модульные костюмы MOD

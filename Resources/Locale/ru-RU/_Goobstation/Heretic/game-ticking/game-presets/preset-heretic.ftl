@@ -56,13 +56,13 @@ ghostrole-prophet-name = Сырой пророк
 
 ghostrole-stalker-name = Преследователь плоти
 
-ghostrole-maid-name = Горничная в зеркале
+ghostrole-maid-name = Горничная из зеркала
 
 ghostrole-fire-shark-name = Огненная акула
 
 ghostrole-ash-spirit-name = Дух пепла
 
-ghostrole-rustwalker-name = Ржавый ходок
+ghostrole-rustwalker-name = Ржавый странник
 
 ghostrole-stargazer-name = Звёздный наблюдатель
 

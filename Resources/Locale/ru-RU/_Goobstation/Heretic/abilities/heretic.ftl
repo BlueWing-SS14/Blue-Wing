@@ -48,7 +48,7 @@ heretic-magicitem-examine = [color=yellow]Позволяет использов�
 
 mansus-grasp-trigger-fail = Что-то мешает это активировать!
 
-heretic-blade-examine = [color=yellow]Если использовать клинок в руке, он сломается и телепортирует вас прочь от опасности.[/color]
+heretic-blade-examine = [color=yellow]Если использовать его, пока он в вашей руке, клинок сломается, и вы телепортируетесь прочь от опасности.[/color]
 
 heretic-blade-break-fail-message = Вы больше не можете ломать клинки!
 

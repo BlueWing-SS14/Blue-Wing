@@ -9,6 +9,6 @@ ent-SolutionSpookyGhost = { ent-SolutionWeapon }
 ent-BaseMobGlutton = обжора
     .desc = Нечто, что когда-то было клоуном.
     .suffix = { ent-SimpleSpaceMobBase.suffix }
-ent-MobAbyssCrawler = ползун из бездны
+ent-MobAbyssCrawler = бездновидный ползун
     .desc = Бледная масса вздымающейся плоти, шарящая в полумраке. Похоже, у неё нет глаз.
     .suffix = { ent-SimpleSpaceMobBase.suffix }

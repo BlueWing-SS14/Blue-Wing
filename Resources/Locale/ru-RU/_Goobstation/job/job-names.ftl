@@ -1,6 +1,6 @@
 job-name-futureagent = Агент будущего
 
-job-name-salvagediver = Утилизатор-ныряльщик
+job-name-salvagediver = Ныряльщик-спасатель
 
 job-name-ntr = Представитель Нанотрейзен
 
@@ -21,7 +21,7 @@ job-name-hecu = Оперативник HECU
 
 job-name-governmentman = Джи-Мен
 
-job-name-conquest = Конквест
+job-name-conquest = Завоевание
 
 job-name-mercenarycaptain = Капитан наёмников
 
@@ -37,7 +37,7 @@ JobHecuOperative = Оперативник HECU
 
 JobGovernmentMan = Джи-Мен
 
-JobConquest = Конквест
+JobConquest = Завоевание
 
 JobMercenaryCaptain = Капитан наёмников
 

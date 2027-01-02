@@ -763,8 +763,7 @@ public sealed partial class ChatUIController : UIController
         switch (prefixChannel)
         {
             case ChatSelectChannel.None:
-                if (box.SelectedChannel != ChatSelectChannel.None) // BW: nothing is selected yet on startup
-                    box.ChatInput.ChannelSelector.UpdateChannelSelectButton(box.SelectedChannel, null, null);
+                box.ChatInput.ChannelSelector.UpdateChannelSelectButton(box.SelectedChannel, null, null);
                 break;
             case ChatSelectChannel.CollectiveMind:
                 box.ChatInput.ChannelSelector.UpdateChannelSelectButton(prefixChannel, null, collectiveMind);

@@ -12,7 +12,7 @@ flavor-base-alienblood = инопланетно
 
 flavor-base-old = старо
 
-flavor-base-robust = робастно
+flavor-base-robust = крепко
 
 flavor-complex-unicorntears = как слёзы единорога
 

@@ -18,4 +18,4 @@ station-report-text =
         Подписал: [color=Green]имя представителя Нанотрейзен[/color]
 
 station-report-end-round-text = {$bodytext}
-                                {"["}italic]Отчёт представителя Нанотрейзен о станции за раунд: {$roundid}{"["}/italic]
+                                {"["}italic]Отчёт НТР о станции за раунд: {$roundid}{"["}/italic]
