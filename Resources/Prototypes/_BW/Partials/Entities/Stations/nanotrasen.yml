@@ -1,0 +1,17 @@
+- type: entity
+  id: StandardNanotrasenStation
+  components:
+  - type: StationAtms
+    atm: BankAtmWallmount
+    corridors:
+    - AreaHallway
+    - AreaHallwayCentral
+    publicAreas:
+    - AreaArrivals
+    - AreaCafeteria
+    - AreaCryosleep
+    - AreaDock
+    - AreaDorms
+    - AreaEvacHall
+    - AreaEvacLounge
+    - AreaLounge
