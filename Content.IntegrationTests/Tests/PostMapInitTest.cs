@@ -6,14 +6,17 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Utility;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking;
+using Content.Server.Power.Components; // BW
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._BW.Economy; // BW
 using Content.Shared.CCVar;
 using Content.Shared.Maps;
 using Content.Shared.Roles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Spawners.Components;
 using Content.Shared.Station.Components;
+using Content.Trauma.Server._BW.Economy; // BW
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
@@ -38,6 +41,12 @@ namespace Content.IntegrationTests.Tests
         {
             "CentComm",
             "Dart"
+        };
+
+        // BW: maps without corridors
+        private static readonly string[] NoAtmMaps =
+        {
+            "Lavatest"
         };
 
         private static readonly string[] Grids =
@@ -362,6 +371,14 @@ namespace Content.IntegrationTests.Tests
                 }
 
                 mapSystem.DeleteMap(shuttleMap);
+
+                // BW start
+                if (entManager.HasComponent<StationAtmsComponent>(station) && !NoAtmMaps.Contains(mapProto))
+                {
+                    var atms = entManager.EntityQuery<BankAtmComponent, ExtensionCableReceiverComponent>();
+                    Assert.That(atms.Any(atm => atm.Item2.Provider != null), $"Found no powered ATMs on {mapProto}");
+                }
+                // BW end
 
                 if (entManager.HasComponent<StationJobsComponent>(station))
                 {

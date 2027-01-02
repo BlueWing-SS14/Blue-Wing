@@ -42,6 +42,7 @@
   suffix: Wallmount
   components:
   - type: Sprite
+    noRot: true
     sprite: _BW/Structures/Machines/wall_atm.rsi
     layers:
     - state: icon
