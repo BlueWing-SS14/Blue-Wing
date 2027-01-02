@@ -166,7 +166,9 @@ public sealed partial class BankAccountControl : BoxContainer
         if (_operation == BankOperation.Deposit)
             return _heldCash;
 
-        return _bank.Account is { } account ? _tariff.GetMaxAmount(_operation, account.Balance, account.War) : 0;
+        return _bank.Account is { } account
+            ? _tariff.GetMaxAmount(_operation, Math.Max(0, account.Balance - account.Advance), account.War)
+            : 0;
     }
 
     private bool TryGetRequest(out BankRequest request, out string status)

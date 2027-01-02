@@ -328,6 +328,14 @@ public sealed class MoodTest : GameTest
             Eat("FoodSnackChips", "MoodTastySnack");
             Eat("FoodBadRecipe", "MoodAwfulFood");
             Eat("FoodBreadMoldySlice", "MoodAwfulFood");
+            Eat("FoodNutrientPaste", "MoodNutrientPaste");
+            Eat("FoodSnackNutribrickOpen", "MoodNutrientPaste");
+            Eat("FoodSnackSynthSausage", "MoodSynthMeat");
+            Eat("FoodMeatSynthCooked", "MoodSynthMeat");
+            Eat("FoodMeatSynthCutletCooked", "MoodSynthMeat");
+            Eat("FoodMeatCooked", "MoodRealMeat");
+            Eat("FoodMeatCutletCooked", "MoodRealMeat");
+            Eat("FoodTinMRE", "MoodRealMeat");
             Eat("FoodDough", "");
             Eat("DrinkBeerBottleFull", "MoodTastyDrink");
             Eat("DrinkCoffee", "MoodTastyDrink");

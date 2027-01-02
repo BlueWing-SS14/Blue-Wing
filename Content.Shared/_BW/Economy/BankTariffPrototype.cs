@@ -10,6 +10,12 @@ public sealed partial class BankTariffPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>
+    /// Part of every salary which the corporation keeps for the worker's own good.
+    /// </summary>
+    [DataField(required: true)]
+    public int UpkeepPercent;
+
     [DataField(required: true)]
     public int TaxFree;
 
@@ -33,9 +39,9 @@ public sealed partial class BankTariffPrototype : IPrototype
 
     public int GetTax(int balance, int salary)
     {
-        return balance <= TaxFree
-            ? 0
-            : (int) Math.Min(salary, (long) (balance - TaxFree) * TaxPercent / 100);
+        var upkeep = (long) salary * UpkeepPercent / 100;
+        var savings = Math.Max(0, (long) balance - TaxFree) * TaxPercent / 100;
+        return (int) Math.Min(salary, upkeep + savings);
     }
 
     public int GetFee(BankOperation operation, int amount, bool war = false)

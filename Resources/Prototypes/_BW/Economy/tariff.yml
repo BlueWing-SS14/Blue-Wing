@@ -1,5 +1,6 @@
 - type: bankTariff
   id: Default
+  upkeepPercent: 20
   taxFree: 1000
   taxPercent: 10
   transferPercent: 10

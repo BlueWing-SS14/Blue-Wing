@@ -6,6 +6,7 @@ using Content.Medical.Common.Vomiting;
 using Content.Server.Body.Systems;
 using Content.Server.Instruments;
 using Content.Server.Sound;
+using Content.Shared._BW.Kitchen;
 using Content.Shared.FixedPoint;
 using Content.Shared.Alert;
 using Content.Shared.Atmos.Components;
@@ -115,6 +116,8 @@ public sealed partial class ServerMoodSystem : MoodSystem
     private static readonly ProtoId<MoodEffectPrototype> PetAnimal = "MoodPetAnimal";
     private static readonly ProtoId<MoodEffectPrototype> TastyDrink = "MoodTastyDrink";
     private static readonly ProtoId<MoodEffectPrototype> AwfulFood = "MoodAwfulFood";
+    private static readonly ProtoId<MoodEffectPrototype> RealMeat = "MoodRealMeat";
+    private static readonly ProtoId<MoodEffectPrototype> SynthMeat = "MoodSynthMeat";
     private static readonly ProtoId<MoodEffectPrototype> Music = "MoodMusic";
     private static readonly ProtoId<MoodEffectPrototype> Rested = "MoodRested";
     private static readonly ProtoId<MoodEffectPrototype> Smoking = "MoodSmoking";
@@ -147,6 +150,7 @@ public sealed partial class ServerMoodSystem : MoodSystem
         SubscribeLocalEvent<MoodComponent, BuckledEvent>(OnBuckled);
         SubscribeLocalEvent<MoodComponent, UnbuckledEvent>(OnUnbuckled);
         SubscribeLocalEvent<MoodItemComponent, UseInHandEvent>(OnUseInHand, after: [typeof(EmitSoundSystem)]);
+        SubscribeLocalEvent<MoodItemComponent, MealCookedEvent>(OnMealCooked);
         SubscribeLocalEvent<SlipperyComponent, SlipEvent>(OnSlip);
         SubscribeLocalEvent<InteractionPopupComponent, InteractionSuccessEvent>(OnInteractionSuccess);
 
@@ -560,6 +564,15 @@ public sealed partial class ServerMoodSystem : MoodSystem
     {
         if (args.Handled && ent.Comp.Used is { } effect)
             AddEffect(args.User, effect);
+    }
+
+    private void OnMealCooked(Entity<MoodItemComponent> ent, ref MealCookedEvent args)
+    {
+        if (ent.Comp.Eaten == null || args.Meat == MealMeat.None)
+            return;
+
+        // A single fake cutlet spoils the whole dish.
+        ent.Comp.Eaten = args.Meat.HasFlag(MealMeat.Synthetic) ? SynthMeat : RealMeat;
     }
 
     private void OnSlip(Entity<SlipperyComponent> ent, ref SlipEvent args)

@@ -1,0 +1,12 @@
+# prices make beating the machine too tempting
+- type: entity
+  id: BaseVendingMachine
+  components:
+  - type: VendingMachineDispenseOnHit
+    chance: 0.1
+
+- type: entity
+  id: VendingMachineWallmount
+  components:
+  - type: VendingMachineDispenseOnHit
+    chance: 0.1

@@ -53,7 +53,8 @@
   id: FillClosetChef
   table: !type:AllSelector
     children:
-    - id: VariantCubeBox
+    - id: FoodMeatSynth # BW: was VariantCubeBox
+      amount: 3 # BW
     - id: SprayBottleWater
     - id: FoodBoxCloth
     - id: ReagentContainerSugar

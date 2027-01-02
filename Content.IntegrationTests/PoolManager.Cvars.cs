@@ -22,6 +22,8 @@ public static partial class PoolManager
         (TraumaCVars.StationTraitsEnabled.Name, "false"), // spawns game rules and tests dont like it
         (TraumaCVars.AutomaticMapVote.Name, "false"), // apparently dummy sessions really don't like to vote?
         // </Trauma>
+        (BWCVars.BankAdvance.Name, "0"), // BW
+        (BWCVars.BankFullShift.Name, "0"), // BW
         (CCVars.DatabaseSynchronous.Name,     "true"),
         (CCVars.DatabaseSnapshot.Name,        "true"),
         (CCVars.DatabaseSqliteDelay.Name,     "0"),

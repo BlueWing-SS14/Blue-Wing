@@ -4,19 +4,19 @@
 
 - type: salaryRank
   id: Employee
-  bonus: 100
+  bonus: 50
 
 - type: salaryRank
   id: Specialist
-  bonus: 200
+  bonus: 150
 
 - type: salaryRank
   id: Head
-  bonus: 500
+  bonus: 550
 
 - type: salaryRank
   id: Captain
-  bonus: 600
+  bonus: 800
 
 - type: departmentSalary
   id: Command
@@ -52,7 +52,7 @@
 - type: departmentSalary
   id: Medical
   department: Medical
-  base: 350
+  base: 300
   defaultRank: Employee
   ranks:
     ChiefMedicalOfficer: Head
@@ -64,7 +64,7 @@
 - type: departmentSalary
   id: Engineering
   department: Engineering
-  base: 350
+  base: 300
   defaultRank: Employee
   ranks:
     ChiefEngineer: Head
@@ -75,7 +75,7 @@
 - type: departmentSalary
   id: Science
   department: Science
-  base: 350
+  base: 300
   defaultRank: Employee
   ranks:
     ResearchDirector: Head
@@ -85,7 +85,7 @@
 - type: departmentSalary
   id: Cargo
   department: Cargo
-  base: 300
+  base: 220
   defaultRank: Employee
   ranks:
     Quartermaster: Head
@@ -94,7 +94,7 @@
 - type: departmentSalary
   id: Service
   department: Service
-  base: 250
+  base: 160
   defaultRank: Employee
   ranks:
     HeadOfPersonnel: Head
@@ -103,13 +103,13 @@
 - type: departmentSalary
   id: Specific
   department: Specific
-  base: 250
+  base: 150
   defaultRank: Employee
 
 - type: departmentSalary
   id: Silicon
   department: Silicon
-  base: 200
+  base: 100
   defaultRank: Trainee
   ranks:
     StationAi: Employee
@@ -117,7 +117,7 @@
 - type: departmentSalary
   id: Civilian
   department: Civilian
-  base: 150
+  base: 80
   defaultRank: Employee
   ranks:
     Lawyer: Specialist

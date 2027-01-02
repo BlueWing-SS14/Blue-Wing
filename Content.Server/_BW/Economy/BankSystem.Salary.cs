@@ -2,6 +2,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Shared.Afk.Events;
 using Content.Shared.Bed.Cryostorage;
+using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
@@ -68,8 +69,10 @@ public sealed partial class BankSystem
     {
         var duration = _ticker.RoundDuration();
         var worked = (account.InactiveSince ?? duration) - account.JoinedAt - account.InactiveTime;
-        return duration > TimeSpan.Zero
-            ? Math.Clamp(worked / duration, 0, 1)
+        // Restarting short rounds must not be the best way to earn.
+        var shift = Math.Max(duration.TotalMinutes, _cfg.GetCVar(BWCVars.BankFullShift));
+        return shift > 0
+            ? Math.Clamp(worked.TotalMinutes / shift, 0, 1)
             : 1;
     }
 
@@ -84,8 +87,9 @@ public sealed partial class BankSystem
         {
             var share = GetWorkedShare(account);
             var salary = (int) Math.Round(GetSalary(uid) * share);
-            if (salary > 0 && IsAlive(uid, mind))
-                salaries.Add(new SalaryPayment((uid, account), account.UserId, salary, share));
+            var advance = Math.Min(GetAdvance(account), salary);
+            if (salary > advance && IsAlive(uid, mind))
+                salaries.Add(new SalaryPayment((uid, account), account.UserId, salary, advance, share));
         }
 
         if (salaries.Count > 0)
@@ -125,7 +129,7 @@ public sealed partial class BankSystem
         foreach (var payment in payments)
         {
             if (payment.Account.Comp.AccountId is { } id)
-                salaries.TryAdd(id, payment.Amount);
+                salaries.TryAdd(id, payment.Amount - payment.Advance);
             else
                 Log.Error($"Could not pay a salary to {payment.UserId}, the bank account is not loaded.");
         }
@@ -144,12 +148,12 @@ public sealed partial class BankSystem
 
             _adminLog.Add(LogType.Economy,
                 LogImpact.Low,
-                $"Paid a salary of {payment.Amount} to bank account {id} of {payment.UserId}, tax: {result.Tax}, balance: {result.Balance}");
+                $"Paid a salary of {payment.Amount} to bank account {id} of {payment.UserId}, advance: {payment.Advance}, tax: {result.Tax}, balance: {result.Balance}");
 
             if (_player.TryGetSessionById(payment.UserId, out var session))
                 SendPayslip(session, payment, result);
         }
     }
 
-    private readonly record struct SalaryPayment(Entity<BankAccountComponent> Account, NetUserId UserId, int Amount, double Share);
+    private readonly record struct SalaryPayment(Entity<BankAccountComponent> Account, NetUserId UserId, int Amount, int Advance, double Share);
 }

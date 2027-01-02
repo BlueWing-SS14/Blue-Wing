@@ -16,6 +16,7 @@ using Content.Shared.Roles.Jobs;
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
@@ -25,6 +26,7 @@ public sealed partial class BankSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private IChatManager _chat = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IServerDbManager _db = default!;
@@ -54,6 +56,7 @@ public sealed partial class BankSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
 
+        InitializeAdvance();
         InitializeAttendance();
         InitializeCash();
         InitializeTerminals();
@@ -109,7 +112,13 @@ public sealed partial class BankSystem : EntitySystem
         account.InactiveSince = null;
         account.Revision++;
 
-        Track(RefreshAccount((mindId, account)));
+        Track(OpenAccount((mindId, account)));
+    }
+
+    private async Task OpenAccount(Entity<BankAccountComponent> account)
+    {
+        await RefreshAccount(account);
+        await PayAdvance(account);
     }
 
     private async Task RefreshAccount(Entity<BankAccountComponent> account)
@@ -157,7 +166,7 @@ public sealed partial class BankSystem : EntitySystem
         }
 
         BankAccountInfo? info = account.Comp.AccountId is { } id
-            ? new BankAccountInfo(id, account.Comp.Balance, GetSalary(account), IsWar())
+            ? new BankAccountInfo(id, account.Comp.Balance, GetAdvance(account), GetSalary(account), IsWar())
             : null;
 
         RaiseNetworkEvent(new BankAccountInfoEvent(info), session);

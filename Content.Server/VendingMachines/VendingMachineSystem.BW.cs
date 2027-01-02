@@ -10,10 +10,17 @@ namespace Content.Server.VendingMachines;
 public sealed partial class VendingMachineSystem
 {
     [Dependency] private BankSystem _bank = default!;
+    [Dependency] private FeastSystem _feast = default!;
     [Dependency] private VendingPriceSystem _vendingPrices = default!;
 
     private readonly HashSet<EntityUid> _purchases = new();
     private readonly Dictionary<EntityUid, TaskCompletionSource<bool>> _deliveries = new();
+
+    protected override void OnMapInit(EntityUid uid, VendingMachineComponent component, MapInitEvent args)
+    {
+        base.OnMapInit(uid, component, args);
+        _feast.AddStock((uid, component));
+    }
 
     [SubscribeLocalEvent]
     private void OnEjectShutdown(Entity<VendingMachineEjectComponent> entity, ref ComponentShutdown args)

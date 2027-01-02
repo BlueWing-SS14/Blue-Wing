@@ -54,8 +54,11 @@ public sealed partial class BankSystem
 
     public bool TryWithdraw(EntityUid user, EntityUid terminal, int amount)
     {
-        if (!TryBeginOperation(user, amount, out var account, out var accountId))
+        if (!TryBeginOperation(user, amount, out var account, out var accountId) ||
+            !KeepsAdvance(user, account, amount + Tariff.GetFee(BankOperation.Withdraw, amount)))
+        {
             return false;
+        }
 
         Track(WithdrawAsync(account, accountId, user, terminal, amount));
         return true;
@@ -72,6 +75,9 @@ public sealed partial class BankSystem
             Notify(user, Loc.GetString("bank-transfer-self"), PopupType.SmallCaution);
             return false;
         }
+
+        if (!KeepsAdvance(user, account, amount + Tariff.GetFee(BankOperation.Transfer, amount, IsWar())))
+            return false;
 
         Track(TransferAsync(account, accountId, user, targetAccount, amount));
         return true;
