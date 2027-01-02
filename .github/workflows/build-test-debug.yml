@@ -20,12 +20,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+    # Only the compiler runs here. The linter, tests and the renderer check out all assets.
+    - &checkout_code
+      uses: actions/checkout@v7
+      with:
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*
+          !/Resources/
+    - uses: ./.github/actions/setup-engine
+    - uses: ./.github/actions/build
+      with:
+        configuration: Release
+
+  yaml-linter:
+    name: YAML Linter
+    if: github.actor != 'SlopBot' && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-engine
-    - uses: ./.github/actions/restore
-    - name: Build Project
-      run: dotnet build --configuration Release --no-restore /m
-
+    # The Release job already runs the analyzers.
+    - uses: ./.github/actions/build
+      with:
+        configuration: Release
+        target: Content.YAMLLinter/Content.YAMLLinter.csproj
+        analyzers: false
     - name: Run YAML Linter
       run: dotnet run --project Content.YAMLLinter -c Release --no-build
 
@@ -37,17 +58,14 @@ jobs:
     outputs:
       artifact: debug-tests-${{ github.run_attempt }}
     steps:
-    # Only the compiler runs here. Tests and the renderer check out all assets.
-    - uses: actions/checkout@v7
-      with:
-        sparse-checkout-cone-mode: false
-        sparse-checkout: |
-          /*
-          !/Resources/
+    - *checkout_code
     - uses: ./.github/actions/setup-engine
-    - uses: ./.github/actions/restore
     # The Release job already runs the analyzers.
-    - run: dotnet build .github/ci.slnf --configuration DebugOpt --no-restore /m -p:RunAnalyzers=false
+    - uses: ./.github/actions/build
+      with:
+        configuration: DebugOpt
+        target: .github/ci.slnf
+        analyzers: false
 
     # tar preserves modes and stores identical hard-linked dependencies only once.
     - name: Pack test binaries
@@ -77,13 +95,17 @@ jobs:
       matrix:
         include:
           - name: Core
-            suite: main
+            suite: core
           - name: Gameplay
             suite: gameplay
+          - name: Blue Wing
+            suite: blue-wing
           - name: Entities
             suite: entities
-          - name: Prototypes
-            suite: prototypes
+          - name: Server prototypes
+            suite: server-prototypes
+          - name: Client prototypes
+            suite: client-prototypes
     steps: &test_steps
     - &checkout
       uses: actions/checkout@v7
@@ -112,19 +134,22 @@ jobs:
         SUITE: ${{ matrix.suite }}
         DOTNET_gcServer: 1
       run: |
-        # Gameplay takes game rules plus the heaviest gameplay namespaces to balance Core.
-        # Keep both sides of each split together so every test runs exactly once.
-        gameplay='cat == GameRuleTests || namespace =~ /[.](Commands|Damageable|DeviceLinking|Interaction|Minds|_Trauma)$/'
+        # The suites are balanced by run time. Every test has to match exactly one of them.
         common='cat != MapTests && cat != EntityTests && cat != PrototypeTests'
-        # Not parallelizable, runs in Prototypes.
-        entity_maps='method == SpawnAndDeleteAllEntitiesOnDifferentMaps'
+        # PardonTest in Commands needs a database without the bans from the gulag tests.
+        blue_wing='namespace =~ /[.]_BW([.]|$)/'
+        gameplay='cat == GameRuleTests || namespace =~ /[.](Commands|Construction|Damageable|DeviceLinking|Interaction|Minds|_Trauma)$/'
+        # Prototype tests of the same side share the compiled serializers.
+        server='cat == PrototypeTests && method =~ /Server|UninitializedSave/ || method == SpawnAndDeleteAllEntitiesOnDifferentMaps'
         case "$SUITE" in
-          main)       filter="$common && !($gameplay)" ;;
-          gameplay)   filter="$common && ($gameplay)" ;;
-          entities)   filter="cat != MapTests && cat == EntityTests && !($entity_maps)" ;;
-          prototypes) filter="cat != MapTests && (cat != EntityTests && cat == PrototypeTests || $entity_maps)" ;;
-          game-maps)  filter='cat == MapTests && cat == GameMapTests' ;;
-          maps)       filter='cat == MapTests && cat != GameMapTests' ;;
+          core)              filter="$common && !($blue_wing) && !($gameplay)" ;;
+          gameplay)          filter="$common && !($blue_wing) && ($gameplay)" ;;
+          blue-wing)         filter="$common && $blue_wing" ;;
+          entities)          filter="cat != MapTests && cat == EntityTests && !($server)" ;;
+          server-prototypes) filter="cat != MapTests && ($server)" ;;
+          client-prototypes) filter="cat != MapTests && cat != EntityTests && cat == PrototypeTests && !($server)" ;;
+          game-maps)         filter='cat == MapTests && cat == GameMapTests' ;;
+          maps)              filter='cat == MapTests && cat != GameMapTests' ;;
           *) echo "::error::Unknown suite $SUITE"; exit 1 ;;
         esac
         dotnet test bin/Content.IntegrationTests/Content.IntegrationTests.dll -- \
@@ -180,11 +205,13 @@ jobs:
   # Static names keep required checks available even when the matrices are skipped.
   test-main:
     name: Integration
-    needs: [build-debug, tests]
+    needs: [build-debug, tests, yaml-linter]
     if: &check_build ${{ !cancelled() && needs.build-debug.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
-    - run: test "${{ needs.tests.result }}" = success
+    - run: |
+        test "${{ needs.tests.result }}" = success
+        test "${{ needs.yaml-linter.result }}" = success
 
   test-maps:
     name: Maps

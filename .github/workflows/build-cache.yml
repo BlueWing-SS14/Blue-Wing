@@ -1,0 +1,65 @@
+name: Warm build cache
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '**/*.cs'
+      - '**/*.xaml'
+      - '**/*.csproj'
+      - '**/*.props'
+      - '**/*.targets'
+      - '**/*.slnf'
+      - '**/*.slnx'
+      - '**/global.json'
+      - RobustToolbox
+      - .github/actions/build/**
+      - .github/actions/restore/**
+      - .github/actions/setup-engine/**
+      - .github/workflows/build-cache.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-cache-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Pull requests continue from these builds, so they are always clean.
+  warm:
+    name: ${{ matrix.configuration }}
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep the inputs in sync with build-test-debug.yml.
+        include:
+          - configuration: DebugOpt
+            target: .github/ci.slnf
+            analyzers: false
+          - configuration: Release
+            target: SpaceStation14.slnx
+            analyzers: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/Resources/
+      - uses: ./.github/actions/setup-engine
+      - id: build
+        uses: ./.github/actions/build
+        with:
+          configuration: ${{ matrix.configuration }}
+          target: ${{ matrix.target }}
+          analyzers: ${{ matrix.analyzers }}
+          clean: true
+      - uses: actions/cache/save@v6
+        with:
+          path: build-cache.tar.zst
+          key: ${{ steps.build.outputs.cache-prefix }}${{ github.sha }}

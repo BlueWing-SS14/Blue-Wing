@@ -144,7 +144,7 @@ public sealed class GulagCreditTest
             Connected = true,
             DummyTicker = false,
             InLobby = true,
-            Destructive = true,
+            Dirty = true,
         });
         AllowMissingMapError(pair);
         var server = pair.Server;
@@ -175,6 +175,7 @@ public sealed class GulagCreditTest
         await pair.RunTicksSync(10);
         Assert.That(server.ResolveDependency<IPlayerManager>().Sessions, Is.Empty);
 
+        await db.AddUnbanAsync(new UnbanDef(banId, null, DateTimeOffset.UtcNow));
         await pair.CleanReturnAsync();
     }
 

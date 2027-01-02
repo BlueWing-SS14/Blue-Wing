@@ -35,10 +35,12 @@ namespace Content.IntegrationTests.Tests
             Dirty = true,
         };
 
+        // BW: every shard only holds a part of the entities in memory, so they can run in parallel.
+        private const int DifferentMapsShards = 4;
+
         [Test]
-        [NonParallelizable] // Goobstation edit - NonParallelizable
         [PairConfig(nameof(Disconnected))]
-        public async Task SpawnAndDeleteAllEntitiesOnDifferentMaps()
+        public async Task SpawnAndDeleteAllEntitiesOnDifferentMaps([Range(0, DifferentMapsShards - 1)] int shard) // BW
         {
             // This test dirties the pair as it simply deletes ALL entities when done. Overhead of restarting the round
             // is minimal relative to the rest of the test.
@@ -64,6 +66,8 @@ namespace Content.IntegrationTests.Tests
                 .Where(p => !p.Components.ContainsKey("StatusEffect")) // nonsense to just spawn it 4 no raisin, use an actual test
                 // </Trauma>
                 .Select(p => p.ID)
+                .Order() // BW
+                .Where((_, i) => i % DifferentMapsShards == shard) // BW
                 .ToList();
             // Goobstation edit end
 
