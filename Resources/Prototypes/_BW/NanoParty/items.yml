@@ -61,6 +61,18 @@
     kind: Bolt
 
 - type: entity
+  parent: WeaponPistolMk58
+  id: BWNanoPartyPistol
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _BW/NanoParty/pistol.rsi
+  - type: Item
+    sprite: _BW/NanoParty/pistol.rsi
+  - type: Clothing
+    sprite: _BW/NanoParty/pistol.rsi
+
+- type: entity
   id: BWNanoPartyBench
   name: workbench
   description: It takes a frame, a barrel and a bolt. It gives back a pistol.
@@ -118,3 +130,4 @@
           True: { visible: true }
           False: { visible: false }
   - type: NanoPartyBench
+    weapon: BWNanoPartyPistol

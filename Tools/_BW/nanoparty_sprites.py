@@ -1,31 +1,60 @@
+"""Build the NanoParty RSI sheets. Run with Python 3 and Pillow."""
+
 import json
 import math
-import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
 OUT = Path(__file__).resolve().parents[2] / "Resources/Textures/_BW/NanoParty"
-LINE = "08090a"
-STEEL = ["2b2f32", "4b5053", "6c7376", "8a9092", "b4bbbd"]
-DARK = ["0c0d0d", "151617", "1d1f21", "25272a", "34373a", "43484c"]
-RUST = ["2a1615", "54211f", "7c2a21", "b05a4e"]
-AMBER = ["4a3a1c", "7d6130", "b58d48", "d0a052"]
-GREEN = ["1e2620", "3f5440", "64805f", "86a77c", "c3dfb6"]
-COPPER = ["4a3524", "8a5f3c", "c48a57"]
-BLOOD = "5c1713"
+
+# Shared ramps run from the contact shadow to the sunlit edge.
+INK = "#151521"
+STEEL = ("#252534", "#343644", "#484b5d", "#62687a", "#838c9c", "#a9b5c3", "#dce5e6", "#fffbe6")
+RED = ("#492333", "#772c39", "#ac3b39", "#d4543d", "#f38454", "#ffba76")
+BRASS = ("#64372b", "#9d542c", "#d88530", "#f5b940", "#ffe587")
+GLASS = ("#192435", "#203d57", "#2c6683", "#51a4b8", "#8cdfdf", "#e0fff3")
+GREEN = ("#143037", "#196058", "#38b580", "#81f7a5", "#e2ffbc")
+MARKS = {
+    "cross": ("#802b3e", "#c84042", "#ff6853", "#ffae85"),
+    "square": ("#235172", "#318eb4", "#62d5f4", "#b0faff"),
+    "circle": ("#935027", "#d98926", "#ffc443", "#fff28b"),
+}
 
 
-def rgb(value, alpha=255):
-    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
-
-
-def canvas(width, height):
-    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+def canvas(width=32, height=32):
+    image = Image.new("RGBA", (width, height))
     return image, ImageDraw.Draw(image)
 
 
-def save(name, size, states):
+def stamp(draw, x, y, rows, colors):
+    for j, row in enumerate(rows):
+        for i, pixel in enumerate(row):
+            if pixel != ".":
+                draw.point((x + i, y + j), colors[pixel])
+
+
+def panel(draw, box, cut, face, edge=INK):
+    """Octagonal panel with an optional one-pixel rim."""
+    l, t, r, b = box
+    draw.polygon([(l + cut, t), (r - cut, t), (r, t + cut), (r, b - cut),
+                  (r - cut, b), (l + cut, b), (l, b - cut), (l, t + cut)], face, edge)
+
+
+def stud(draw, x, y, light=STEEL[4]):
+    draw.line((x, y + 1, x + 1, y + 1), INK)
+    draw.line((x, y, x + 1, y), light)
+
+
+def stripes(draw, box, period=8):
+    l, t, r, b = box
+    for y in range(t, b + 1):
+        paint = BRASS[3] if y == t else BRASS[1] if y == b else BRASS[2]
+        for x in range(l, r + 1):
+            draw.point((x, y), paint if (x + y) % period < period // 2 else STEEL[0])
+
+
+def save(name, size, states, directional=()):
     folder = OUT / f"{name}.rsi"
     folder.mkdir(parents=True, exist_ok=True)
     listed = []
@@ -35,10 +64,14 @@ def save(name, size, states):
         rows = math.ceil(len(frames) / columns)
         sheet = Image.new("RGBA", (width * columns, height * rows), (0, 0, 0, 0))
         for index, frame in enumerate(frames):
+            assert frame.size == size, (name, state)
             sheet.paste(frame, (index % columns * width, index // columns * height))
         sheet.save(folder / f"{state}.png")
         entry = {"name": state}
-        if len(frames) > 1:
+        if state in directional:
+            assert len(frames) == 4
+            entry["directions"] = 4
+        elif len(frames) > 1:
             entry["delays"] = [[delay] * len(frames)]
         listed.append(entry)
     meta = {
@@ -55,106 +88,99 @@ def one(image):
     return [image], 0
 
 
-def polar(center, radius, angle):
-    return center + math.cos(angle) * radius, center + math.sin(angle) * radius
-
-
-def disc(draw, center, radius, color):
-    draw.ellipse((center - radius, center - radius, center + radius, center + radius), fill=rgb(color))
-
-
-def saw_frame(size, turn, teeth=14, lit=True):
-    image, draw = canvas(size, size)
-    middle = (size - 1) / 2
-    outer = size / 2 - 1
-    for shift, reach, color in ((0, outer, LINE), (0, outer - 1.2, STEEL[3 if lit else 1])):
-        points = []
-        for tooth in range(teeth):
-            base = turn + tooth * math.tau / teeth
-            points.append(polar(middle, reach * 0.80, base + shift))
-            points.append(polar(middle, reach, base + math.tau / teeth * 0.35))
-            points.append(polar(middle, reach * 0.83, base + math.tau / teeth * 0.55))
-        draw.polygon(points, fill=rgb(color))
-    disc(draw, middle, outer * 0.72, STEEL[2 if lit else 1])
-    disc(draw, middle, outer * 0.66, STEEL[1])
-    for blade in range(5):
-        angle = turn * 1.0 + blade * math.tau / 5
-        draw.line((*polar(middle, outer * 0.34, angle), *polar(middle, outer * 0.60, angle + 0.35)), fill=rgb(STEEL[3 if lit else 2]), width=1)
-    draw.arc((middle - outer * 0.68, middle - outer * 0.68, middle + outer * 0.68, middle + outer * 0.68), 200, 275, fill=rgb(STEEL[4 if lit else 2]))
-    disc(draw, middle, outer * 0.30, LINE)
-    disc(draw, middle, outer * 0.26, RUST[2] if lit else DARK[4])
-    disc(draw, middle, outer * 0.12, AMBER[3] if lit else STEEL[2])
-    return image
-
-
-def saws():
-    step = math.tau / 14 / 4
-    save("saw", (48, 48), {
-        "idle": one(saw_frame(48, 0, lit=False)),
-        "spin": ([saw_frame(48, step * index) for index in range(4)], 0.04),
-        "icon": one(saw_frame(48, 0)),
-    })
-
-
-def symbol(draw, kind, box, color, width):
-    x0, y0, x1, y1 = box
+def symbol(draw, kind, center, size, thickness, color, dy=0):
+    l, r = center - size // 2, center + size // 2 - 1
+    t, b = l + dy, r + dy
     if kind == "cross":
-        draw.line((x0, y0, x1, y1), fill=rgb(color), width=width)
-        draw.line((x0, y1, x1, y0), fill=rgb(color), width=width)
+        a, c = thickness - 1, center
+        draw.polygon([(l, t + a), (l + a, t), (c, t + size // 2 - a),
+                      (r - a, t), (r, t + a), (c + a, c + dy),
+                      (r, b - a), (r - a, b), (c, c + dy + a),
+                      (l + a, b), (l, b - a), (c - a, c + dy)], color)
     elif kind == "square":
-        draw.rectangle(box, outline=rgb(color), width=width)
-    elif kind == "circle":
-        draw.ellipse(box, outline=rgb(color), width=width)
-
-
-MARKS = {"cross": "b05a4e", "square": "88aebb", "circle": "d0a052"}
+        draw.rectangle((l, t, r, b), outline=color, width=thickness)
+    else:
+        draw.ellipse((l, t, r, b), outline=color, width=thickness)
 
 
 def plate(kind):
-    image, draw = canvas(64, 64)
-    draw.rectangle((0, 0, 63, 63), fill=rgb(LINE))
-    draw.rectangle((1, 1, 62, 62), fill=rgb(DARK[4]))
-    draw.rectangle((1, 1, 62, 2), fill=rgb(DARK[5]))
-    draw.rectangle((1, 1, 2, 62), fill=rgb(DARK[5]))
-    draw.rectangle((1, 61, 62, 62), fill=rgb(DARK[2]))
-    draw.rectangle((61, 1, 62, 62), fill=rgb(DARK[2]))
-    draw.rectangle((7, 7, 56, 56), fill=rgb(DARK[3]), outline=rgb(DARK[1]))
-    for x, y in ((4, 4), (58, 4), (4, 58), (58, 58)):
-        draw.rectangle((x, y, x + 1, y + 1), fill=rgb(STEEL[1]))
-    noise = random.Random(kind)
-    for _ in range(26):
-        x, y = noise.randint(9, 54), noise.randint(9, 54)
-        draw.line((x, y, x + noise.randint(1, 4), y), fill=rgb(DARK[2]))
+    image, d = canvas(64, 64)
+    d.rectangle((0, 0, 63, 63), INK)
+    panel(d, (1, 1, 62, 62), 4, STEEL[1], STEEL[0])
+    panel(d, (1, 1, 62, 60), 4, STEEL[2], STEEL[3])
+    d.line((6, 1, 56, 1), STEEL[4])
+    panel(d, (4, 4, 59, 57), 6, STEEL[1], STEEL[0])
+    panel(d, (5, 6, 58, 57), 5, "#3b3e4c", STEEL[2])
+    for x in (4, 58):
+        for y in (4, 56):
+            stud(d, x, y)
+    # Latches and short registration marks along the edges of the moving floor.
+    for x in (0, 60):
+        d.rectangle((x, 24, x + 3, 39), STEEL[0])
+        for y in (25, 30, 35):
+            d.rectangle((x + 1, y, x + 2, y + 3), STEEL[2])
+            d.line((x + 1, y, x + 2, y), STEEL[3])
+    for y in (2, 59):
+        d.line((24, y, 39, y), STEEL[1], 2)
+        for x in range(25, 40, 4):
+            d.line((x, y + 1, x + 1, y), STEEL[4])
+    for x in (9, 54):
+        for y in (11, 52):
+            dx, dy = (4 if x == 9 else -4), (4 if y == 11 else -4)
+            d.line((x, y + dy, x, y, x + dx, y), STEEL[3])
     if kind in MARKS:
-        symbol(draw, kind, (15, 16, 48, 49), LINE, 9)
-        symbol(draw, kind, (16, 15, 47, 46), MARKS[kind], 6)
+        shadow, low, paint, high = MARKS[kind]
+        for offset, color in ((2, INK), (1, shadow), (0, low), (-1, paint)):
+            symbol(d, kind, 32, 36, 8, color, offset)
+        # One-pixel chips in the enamel, deliberately away from the silhouettes.
+        for x, y in {"circle": [(22, 18), (18, 22), (40, 43), (45, 37)],
+                     "square": [(21, 14), (26, 16), (44, 37), (38, 45)],
+                     "cross": [(19, 18), (22, 19), (40, 42), (44, 39)]}[kind]:
+            d.line((x, y, x + 1, y), low)
+            d.point((x, y + 1), high)
     return image
 
 
 def pit():
-    image, draw = canvas(64, 64)
-    for index, color in enumerate((DARK[2], DARK[1], DARK[0], "070808", "040505", "020202")):
-        draw.rectangle((index * 3, index * 3, 63 - index * 3, 63 - index * 3), fill=rgb(color))
-    draw.rectangle((0, 0, 63, 5), fill=rgb(DARK[3]))
-    draw.line((0, 6, 63, 6), fill=rgb(LINE))
-    for x in range(6, 64, 13):
-        draw.line((x, 7, x, 16), fill=rgb(DARK[1]))
+    image, d = canvas(64, 64)
+    d.rectangle((0, 0, 63, 63), "#070711")
+    for x in (0, 60):
+        d.rectangle((x, 0, x + 3, 63), STEEL[0])
+        d.rectangle((x + 1, 23, x + 2, 40), STEEL[2])
+    for i, color in enumerate((STEEL[1], STEEL[0], INK, "#0e0e1a")):
+        y = 4 + 4 * i
+        d.rectangle((4, y, 59, y + 3), color)
+        for x in (9, 20, 42, 53):
+            d.line((x, y, x, y + 3), "#090911", 3)
+    for y in (0, 60):
+        d.rectangle((0, y, 63, y + 3), STEEL[1], INK)
+        stripes(d, (22, y + 1, 41, y + 2))
+    for x in (27, 35):
+        d.line((x, 4, x, 12, x - 2, 14, x - 2, 18), STEEL[2])
     return image
 
 
 def sign(kind):
-    image, draw = canvas(32, 32)
-    draw.rectangle((0, 0, 31, 31), fill=rgb(LINE))
-    draw.rectangle((1, 1, 30, 30), fill=rgb(STEEL[0]))
-    draw.rectangle((1, 1, 30, 1), fill=rgb(STEEL[1]))
-    draw.rectangle((3, 3, 28, 28), fill=rgb(LINE))
-    draw.rectangle((4, 4, 27, 27), fill=rgb("0b0f0c"))
-    for y in range(4, 28, 3):
-        draw.line((4, y, 27, y), fill=rgb("101912"))
+    image, d = canvas()
+    d.rectangle((0, 0, 31, 31), STEEL[1], INK)
+    panel(d, (1, 1, 30, 29), 3, STEEL[2], STEEL[3])
+    panel(d, (3, 3, 28, 27), 3, "#111926")
+    d.line((6, 28, 25, 28), STEEL[4])
+    for x in (2, 28):
+        for y in (2, 27):
+            stud(d, x, y)
     if kind in MARKS:
-        symbol(draw, kind, (8, 8, 23, 23), MARKS[kind], 4)
+        ramp = MARKS[kind]
+        symbol(d, kind, 16, 20, 6, ramp[0], -1)
+        symbol(d, kind, 16, 18, 4, ramp[3], -1)
+        highlight = ImageColor.getcolor(ramp[3], "RGBA")
+        for y in range(7, 25, 3):
+            for x in range(7, 25):
+                if image.getpixel((x, y)) == highlight:
+                    d.point((x, y), ramp[2])
     else:
-        draw.line((9, 16, 22, 16), fill=rgb(GREEN[1]), width=2)
+        for x in (10, 15, 20):
+            d.rectangle((x, 14, x + 1, 15), GLASS[2])
     return image
 
 
@@ -166,191 +192,54 @@ def plates():
     save("sign", (32, 32), {kind: one(sign(kind)) for kind in ("blank", "cross", "square", "circle")})
 
 
-def wall():
-    image, draw = canvas(32, 32)
-    draw.rectangle((0, 0, 31, 31), fill=rgb(LINE))
-    draw.rectangle((1, 1, 30, 30), fill=rgb(DARK[4]))
-    draw.rectangle((1, 1, 30, 2), fill=rgb(DARK[5]))
-    draw.rectangle((1, 29, 30, 30), fill=rgb(DARK[2]))
-    draw.rectangle((5, 6, 26, 25), fill=rgb(DARK[3]), outline=rgb(DARK[1]))
-    draw.line((6, 25, 26, 25), fill=rgb(DARK[5]))
-    for x, y in ((3, 4), (28, 4), (3, 27), (28, 27)):
-        draw.point((x, y), fill=rgb(STEEL[2]))
-    for index in range(4):
-        x = 7 + index * 5
-        draw.polygon(((x, 23), (x + 2, 20), (x + 4, 20), (x + 2, 23)), fill=rgb(AMBER[1]))
-    return image
-
-
-def cover():
-    image, draw = canvas(32, 32)
-    draw.rectangle((1, 2, 30, 30), fill=rgb(LINE))
-    draw.rectangle((2, 3, 29, 20), fill=rgb(STEEL[1]))
-    draw.rectangle((2, 3, 29, 4), fill=rgb(STEEL[2]))
-    draw.rectangle((2, 21, 29, 29), fill=rgb(STEEL[0]))
-    draw.line((2, 21, 29, 21), fill=rgb(DARK[5]))
-    noise = random.Random(3)
-    for _ in range(9):
-        x, y = noise.randint(4, 26), noise.randint(6, 27)
-        draw.rectangle((x, y, x + noise.randint(0, 2), y + 1), fill=rgb(DARK[3]))
-        draw.point((x, y - 1), fill=rgb(STEEL[3] if y < 20 else STEEL[1]))
-    for x in (6, 24):
-        draw.arc((x, 8, x + 3, 12), 180, 360, fill=rgb(RUST[1]))
-    return image
-
-
-def hatch():
-    image, draw = canvas(32, 32)
-    draw.rectangle((2, 2, 29, 29), fill=rgb(LINE))
-    draw.rectangle((3, 3, 28, 28), fill=rgb(DARK[4]))
-    for x in range(-28, 32, 10):
-        draw.polygon([(max(3, x), 28), (x + 25, 3), (x + 30, 3), (max(3, x + 5), 28)], fill=rgb(AMBER[1]))
-    draw.rectangle((0, 0, 2, 31), fill=(0, 0, 0, 0))
-    draw.rectangle((29, 0, 31, 31), fill=(0, 0, 0, 0))
-    draw.rectangle((2, 2, 29, 29), outline=rgb(LINE))
-    draw.rectangle((7, 7, 24, 24), fill=rgb(DARK[1]), outline=rgb(LINE))
-    for y in range(9, 24, 3):
-        draw.line((9, y, 22, y), fill=rgb(DARK[5]))
-    return image
-
-
-def finish():
-    image, draw = canvas(32, 32)
-    for x in range(4):
-        for y in range(4):
-            draw.rectangle((x * 8, y * 8, x * 8 + 7, y * 8 + 7), fill=rgb(STEEL[3] if (x + y) % 2 else DARK[2]))
-    noise = random.Random(5)
-    for _ in range(30):
-        x, y = noise.randint(0, 29), noise.randint(0, 31)
-        draw.line((x, y, x + 2, y), fill=rgb(STEEL[1]))
-    return image
-
-
-def rails(kind):
-    image, draw = canvas(32, 32)
-    top, bottom = {"top": (12, 31), "middle": (0, 31), "bottom": (0, 19)}[kind]
-    for x in (3, 19):
-        draw.rectangle((x, top, x + 9, bottom), fill=rgb(LINE))
-        draw.rectangle((x + 1, top, x + 8, bottom), fill=rgb(COPPER[0]))
-        draw.line((x + 2, top, x + 2, bottom), fill=rgb("5e4630"))
-    if kind != "middle":
-        y = 15 if kind == "top" else 12
-        draw.rectangle((0, y, 31, y + 4), fill=rgb(LINE))
-        draw.rectangle((0, y + 1, 31, y + 3), fill=rgb(STEEL[1]))
-        draw.line((0, y + 1, 31, y + 1), fill=rgb(STEEL[4]))
-        for x in (6, 22):
-            draw.point((x, y + 3), fill=rgb(LINE))
-            draw.point((x + 2, y + 3), fill=rgb(LINE))
-    return image
-
-
-def walls():
-    save("wall", (32, 32), {"wall": one(wall())})
-    save("cover", (32, 32), {"block": one(cover())})
-    save("hatch", (32, 32), {"hatch": one(hatch()), "finish": one(finish())})
-    save("rails", (32, 32), {kind: one(rails(kind)) for kind in ("top", "middle", "bottom")})
-
-
-def coach(kind):
-    width, height = 160, 96
-    image, draw = canvas(width, height)
-    draw.rectangle((2, 4, width - 3, 13), fill=rgb(DARK[1]), outline=rgb(LINE))
-    draw.rectangle((2, height - 14, width - 3, height - 5), fill=rgb(DARK[1]), outline=rgb(LINE))
-    for x in range(8, width - 14, 18):
-        for y in (5, height - 13):
-            draw.rectangle((x, y, x + 11, y + 7), fill=rgb(STEEL[0]), outline=rgb(LINE))
-            draw.point((x + 5, y + 3), fill=rgb(STEEL[3]))
-    if kind == "loco":
-        body = [(4, 12), (126, 12), (152, 26), (157, 40), (157, 55), (152, 69), (126, 83), (4, 83)]
-        draw.polygon(body, fill=rgb(RUST[1]), outline=rgb(LINE))
-        draw.polygon([(5, 14), (125, 14), (149, 27), (5, 27)], fill=rgb(RUST[2]))
-        draw.line((6, 15, 124, 15), fill=rgb(RUST[3]))
-        draw.rectangle((5, 72, 118, 80), fill=rgb(RUST[0]))
-        draw.rectangle((112, 32, 128, 63), fill=rgb(LINE))
-        draw.rectangle((114, 34, 126, 61), fill=rgb("1b2e37"))
-        draw.line((115, 35, 120, 60), fill=rgb("456270"))
-        for x in range(16, 100, 14):
-            draw.rectangle((x, 34, x + 8, 61), fill=rgb(DARK[2]), outline=rgb(LINE))
-            for y in range(37, 60, 4):
-                draw.line((x + 2, y, x + 6, y), fill=rgb(DARK[4]))
-        for y in (30, 60):
-            draw.rectangle((150, y, 156, y + 5), fill=rgb(LINE))
-            draw.rectangle((151, y + 1, 155, y + 4), fill=rgb("f0e2b0"))
-        for x in range(132, 150, 6):
-            draw.polygon([(x, 44), (x + 3, 44), (x + 6, 51), (x + 3, 51)], fill=rgb(AMBER[2]))
-    elif kind == "ore":
-        draw.rectangle((4, 12, width - 5, 83), fill=rgb(STEEL[0]), outline=rgb(LINE))
-        draw.rectangle((5, 13, width - 6, 16), fill=rgb(STEEL[1]))
-        draw.rectangle((12, 20, width - 13, 75), fill=rgb(DARK[0]), outline=rgb(LINE))
-        noise = random.Random(7)
-        for _ in range(150):
-            x, y, r = noise.randint(16, width - 20), noise.randint(23, 71), noise.randint(2, 5)
-            tone = noise.choice([DARK[3], DARK[4], DARK[5], COPPER[0], STEEL[0]])
-            draw.ellipse((x - r, y - r, x + r, y + r), fill=rgb(tone), outline=rgb(LINE))
-    else:
-        draw.rounded_rectangle((4, 14, width - 5, 81), 16, fill=rgb(STEEL[1]), outline=rgb(LINE))
-        draw.rounded_rectangle((8, 18, width - 9, 34), 10, fill=rgb(STEEL[2]))
-        draw.line((18, 21, width - 20, 21), fill=rgb(STEEL[3]))
-        for x in range(34, width - 20, 32):
-            draw.line((x, 15, x, 80), fill=rgb(STEEL[0]), width=2)
-        draw.ellipse((68, 36, 91, 59), fill=rgb(DARK[3]), outline=rgb(LINE))
-        draw.ellipse((73, 41, 86, 54), fill=rgb(STEEL[2]), outline=rgb(LINE))
-        draw.rectangle((10, 62, width - 11, 70), fill=rgb(AMBER[1]))
-        for x in range(12, width - 16, 12):
-            draw.polygon([(x, 70), (x + 5, 62), (x + 10, 62), (x + 5, 70)], fill=rgb(LINE))
-    draw.rectangle((0, 45, 4, 51), fill=rgb(STEEL[0]))
-    if kind != "loco":
-        draw.rectangle((width - 5, 45, width - 1, 51), fill=rgb(STEEL[0]))
-    return image
-
-
-def shutter():
-    image, draw = canvas(32, 32)
-    draw.rectangle((0, 0, 31, 31), fill=rgb(LINE))
-    for y in range(1, 31, 5):
-        draw.rectangle((1, y, 30, y + 3), fill=rgb(STEEL[1]))
-        draw.line((1, y, 30, y), fill=rgb(STEEL[2]))
-        draw.line((1, y + 3, 30, y + 3), fill=rgb(STEEL[0]))
-    draw.rectangle((1, 13, 30, 18), fill=rgb(AMBER[1]))
-    for x in range(0, 32, 8):
-        draw.polygon([(x, 18), (x + 4, 13), (x + 8, 13), (x + 4, 18)], fill=rgb(LINE))
-    return image
-
-
-def lamp(state):
-    image, draw = canvas(32, 32)
-    colors = {"off": (DARK[4], DARK[3]), "free": (GREEN[4], GREEN[2]), "taken": (RUST[3], RUST[2])}[state]
-    if state != "off":
-        for inset, alpha in ((2, 40), (6, 60)):
-            draw.rectangle((inset, inset, 31 - inset, 31 - inset), outline=rgb(colors[1], alpha), width=2)
-    for x in (4, 25):
-        for y in (4, 25):
-            draw.rectangle((x - 1, y - 1, x + 3, y + 3), fill=rgb(LINE))
-            draw.rectangle((x, y, x + 2, y + 2), fill=rgb(colors[1]))
-            draw.point((x, y), fill=rgb(colors[0]))
-    return image
-
-
-def tunnel():
-    save("train", (160, 96), {kind: one(coach(kind)) for kind in ("loco", "ore", "tank")})
-    save("shutter", (32, 32), {"closed": one(shutter())})
-    save("lamp", (32, 32), {state: one(lamp(state)) for state in ("off", "free", "taken")})
-
 
 def device(lit, armed):
-    image, draw = canvas(32, 32)
-    for x0, y0, x1, y1 in ((9, 10, 3, 5), (22, 10, 28, 5), (9, 21, 3, 26), (22, 21, 28, 26)):
-        draw.line((x0, y0, x1, y1), fill=rgb(LINE), width=3)
-        draw.line((x0, y0, x1, y1), fill=rgb(STEEL[2]), width=1)
-        draw.rectangle((x1 - 1, y1 - 1, x1 + 1, y1 + 1), fill=rgb(STEEL[3]))
-    draw.ellipse((7, 7, 24, 24), fill=rgb(LINE))
-    draw.ellipse((8, 8, 23, 23), fill=rgb(DARK[4]))
-    draw.arc((9, 9, 22, 22), 180, 290, fill=rgb(DARK[5]))
-    draw.ellipse((11, 11, 20, 20), fill=rgb(LINE))
-    tone = (RUST[3] if armed else AMBER[3]) if lit else (RUST[1] if armed else AMBER[0])
-    draw.ellipse((12, 12, 19, 19), fill=rgb(tone))
-    if lit:
-        draw.rectangle((14, 13, 15, 14), fill=rgb("f0e2b0"))
+    image, d = canvas()
+    colors = dict(zip("0123456", STEEL), X=INK, a=BRASS[1], b=BRASS[3], c=BRASS[4],
+                  r=RED[1], R=RED[3], w=STEEL[7], h="#ff5144", p="#ffc3a0")
+    if armed:
+        # The outer claws fold down at the temples. Keep the eyes at y=6 clear.
+        stamp(d, 9, 0, [
+            "....XXXXX....",
+            "...X54432X...",
+            ".XXX0rrr0XXX.",
+            "X54X0pph0X45X",
+            "X2bX0hhh0Xb2X",
+            "X10XXXXXXX01X",
+            "X3X.......X3X",
+            ".X.........X.",
+        ], colors if lit else {**colors, "p": RED[3], "h": RED[2], "r": RED[0]})
+        return image
+
+    # Alternating pairs of feet lift while the seeker scuttles.
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            lift = 2 if (sx == sy) == lit else 0
+            x, y = 15 + sx * (10 - lift), 15 + sy * 6
+            path = (15 + sx * 5, 15 + sy * 3, x, y, x + sx * 2, y + sy * 4)
+            d.line(path, INK, 4)
+            d.line(path, STEEL[3], 2)
+            panel(d, (x - 2, y - 2, x + 2, y + 2), 1, STEEL[2])
+            stud(d, x - 1, y - 1, STEEL[5])
+            d.line((x + sx * 2, y + sy * 4, x + sx * 2, y + sy * 6), INK, 2)
+    stamp(d, 7, 7, [
+        ".....XXXXXXX.....",
+        "....X6555443X....",
+        "...X433222223X...",
+        "..X42X00000X23X..",
+        ".Xb2X3444433X2bX.",
+        ".XcX35XXXXX24XcX.",
+        "X4bX4XabbbaX2Xb4X",
+        "X3aX3XbwwcbX1Xa3X",
+        "X1aX2XbcbbbX1Xa1X",
+        "X20X2XbbbaaX1X02X",
+        ".X1X1XaaaaaX0X1X.",
+        ".X10X2XXXXX1X01X.",
+        "..X10X33332X01X..",
+        "...X210000012X...",
+        "....X0b0b0b0X....",
+        ".....XXXXXXX.....",
+    ], colors if lit else {**colors, "w": BRASS[3], "c": BRASS[2], "b": BRASS[1]})
     return image
 
 
@@ -361,44 +250,610 @@ def devices():
     })
 
 
+# The same receiver, barrel and slide are used on the floor and in the finished pistol.
+GUN_METAL = dict(zip("01234567", STEEL), X=INK, r=RED[1], R=RED[3], o=RED[4], a=BRASS[3],
+                 w="#693837", t="#a5573c", h="#de8452", g=GREEN[3])
+FRAME = [
+    ".XXX....................",
+    "X332XXXXXXXXXXXXXXXXXXXX",
+    "X5554444444333444444443X",
+    ".X32102R222221211111110X",
+    "..X1111110000000XXXXXXX.",
+    "..X0hhhh0XX...X1X.......",
+    "..X0twwt0XX...X1X.......",
+    ".X0thttw0X.XXX1X........",
+    ".X0thwwt0XXXXXX.........",
+    ".X0ttttw0X..............",
+    "X0thwwtwX...............",
+    "X0ttttwwX...............",
+    "X0w0www0X...............",
+    "X1110000X...............",
+    ".XXXXXXX................",
+]
+BARREL = [
+    "XXXXXXX............XXX",
+    "X55554XXXXXXXXXXXXXX4X",
+    "X32332666655555554432X",
+    "X10111333333322222211X",
+    "XXrr0XXXXXXXXXXXXXXX0X",
+    ".XXX................XX",
+]
+SLIDE = [
+    "..XXX................XX.",
+    ".X3gXXXXXXXXXXXXXXXXXaX.",
+    ".X665555556666555554443X",
+    "X432323234XXXX3444oRRR2X",
+    "X32121212312222333Rrrr1X",
+    "X2101010122222222211111X",
+    ".XXXXXXXXXXXXXXXXXXXXXX.",
+]
+
+
+def gun_part(kind):
+    image, d = canvas()
+    x, y, pixels = {"frame": (4, 9, FRAME), "barrel": (5, 13, BARREL), "bolt": (4, 12, SLIDE)}[kind]
+    stamp(d, x, y, pixels, GUN_METAL)
+    return image
+
+
+def pistol(state):
+    image, d = canvas()
+    if state != "mag-0":
+        stamp(d, 3, 11, FRAME, GUN_METAL)
+        stamp(d, 7, 8, BARREL, GUN_METAL)
+        stamp(d, 0 if state == "bolt-open" else 4, 6, SLIDE, GUN_METAL)
+    if state in ("mag-0", "icon"):
+        stamp(d, 2, 24, ["XXXXXXXXXX", "X4332RRr0X", "XXXXXXXXXX"], GUN_METAL)
+    return image
+
+
+def carried_pistol(slot):
+    frames = []
+    # RSI order is south, north, east, west. The far hand passes behind the body.
+    if slot.startswith("equipped"):
+        for x in (16, None, None, 14):
+            image, d = canvas()
+            if x is not None:
+                stamp(d, x, 18, ["XXXX", "XwtX", ".X4X", ".X2X", ".XRX", "..XX"], GUN_METAL)
+            frames.append(image)
+        return frames, 0
+
+    left = slot == "inhand-left"
+    for direction, x in enumerate((20, 1, 20, 10) if left else (1, 20, 12, 6)):
+        image, d = canvas()
+        rows = ["XXgX......", "X454X.....", "X12X5X....", ".XwXX5X...", ".XtX.X4X..",
+                "..X...XRX.", ".......XXX"]
+        if direction == 2 and left or direction == 3 and not left:
+            rows = [row[4:] for row in rows]
+        if direction == 3 or direction < 2 and x == 1:
+            rows = [row[::-1] for row in rows]
+        stamp(d, x, 16, rows, GUN_METAL)
+        frames.append(image)
+    return frames, 0
+
+
+def bench(slot=None):
+    image, d = canvas()
+    if slot is not None:
+        x = 5 + slot * 8
+        d.rectangle((x, 22, x + 4, 24), GREEN[2])
+        d.line((x, 22, x + 4, 22), GREEN[4])
+        d.line((x + 1, 23, x + 3, 23), GREEN[3])
+        stamp(d, (4, 5, 4)[slot], (11, 9, 6)[slot],
+              (["333333333333.", ".XtwX.X..X...", ".XwtX.XXX....", "XtwX.........", "XXXX........."],
+               ["2555555555543", "1000000000001"], ["555555555554", "323232212RR2", "111111111111"])[slot],
+              GUN_METAL)
+        return image
+
+    for x in (2, 24):
+        d.rectangle((x, 19, x + 5, 30), STEEL[1], INK)
+        d.line((x + 1, 21, x + 1, 28), STEEL[3])
+    panel(d, (2, 8, 29, 27), 1, STEEL[1])
+    panel(d, (0, 3, 31, 20), 2, "#925533")
+    d.rectangle((1, 5, 30, 16), "#c88246")
+    d.line((2, 4, 29, 4), "#f4b961")
+    d.line((1, 17, 30, 17), "#fad17c")
+    for y in (8, 13):
+        d.line((1, y, 30, y), "#99542e")
+    # Recessed assembly pad with slots for the parts, and a red cast-iron vise.
+    panel(d, (2, 5, 18, 16), 1, "#243340")
+    for x in (4, 8, 12, 16):
+        for y in (7, 10, 13):
+            d.point((x, y), GLASS[2])
+    stamp(d, 19, 3, [
+        "........XX..", "..XXXXXX55X.", ".X65555433X.", ".X22111100X.",
+        "..XRRRrrXX..", "..XXXXXXX...", ".X6555543X..", ".X4222221X..",
+        "..XoRRRrX...", "..XrX3XrX...", ".XrrX4XrrX..", ".XXX343XXX..",
+        "X655555554X.", ".X..XXX..X..",
+    ], GUN_METAL)
+    for x in (1, 26):
+        d.rectangle((x, 17, x + 4, 20), STEEL[2], INK)
+        stud(d, x + 1, 18, STEEL[5])
+    for x in (5, 13, 21):
+        d.rectangle((x - 1, 21, x + 5, 25), STEEL[0], INK)
+        d.line((x, 24, x + 4, 24), STEEL[2])
+    return image
+
+
+def factory():
+    kinds = ("frame", "barrel", "bolt")
+    save("bench", (32, 32), {"bench": one(bench()), **{k: one(bench(i)) for i, k in enumerate(kinds)}})
+    save("parts", (32, 32), {k: one(gun_part(k)) for k in kinds})
+    states = {k: one(pistol(k)) for k in ("icon", "base", "bolt-open", "mag-0")}
+    slots = ("inhand-left", "inhand-right", "equipped-BELT", "equipped-SUITSTORAGE")
+    states.update({k: carried_pistol(k) for k in slots})
+    save("pistol", (32, 32), states, slots)
+
+
+
+def chassis(d, end):
+    # Couplers meet at the edge of each five-tile car.
+    for x in ([0, 147] if end == 155 else [0]):
+        d.rectangle((x, 43, x + 12, 52), STEEL[0], INK)
+        d.line((x, 45, x + 12, 45), STEEL[3])
+        for dx in (2, 6, 10):
+            d.line((x + dx, 43, x + dx, 51), INK)
+    for y in (6, 76):
+        for x in (12, end - 48):
+            panel(d, (x, y, x + 39, y + 13), 3, STEEL[0])
+            for dx in (3, 25):
+                panel(d, (x + dx, y - 2, x + dx + 11, y + 15), 2, STEEL[1])
+                d.line((x + dx + 2, y - 1, x + dx + 9, y - 1), STEEL[3])
+                d.line((x + dx + 1, y + 13, x + dx + 10, y + 13), STEEL[2])
+            panel(d, (x + 9, y + 1, x + 30, y + 12), 2, STEEL[2])
+            for dx in range(12, 30, 4):
+                d.line((x + dx, y + 2, x + dx, y + 11), STEEL[0], 2)
+    panel(d, (4, 10, end, 85), 4, STEEL[1])
+    for y in (11, 80):
+        d.rectangle((8, y, end - 4, y + 4), STEEL[0])
+        d.line((8, y, end - 4, y), STEEL[3])
+        for x in range(11, end - 6, 7):
+            stud(d, x, y + 2, STEEL[2])
+    for x in (5, end - 6):
+        for y in (19, 62):
+            panel(d, (x, y, x + 5, y + 14), 1, STEEL[2])
+            for dy in (2, 6, 10):
+                stud(d, x + 2, y + dy)
+
+
+def fan(d, x, y):
+    for radius, color in [(16, INK), (15, STEEL[3]), (14, STEEL[1]), (12, INK)]:
+        d.ellipse((x - radius, y - radius, x + radius, y + radius), color)
+    d.arc((x - 15, y - 15, x + 15, y + 15), 185, 294, STEEL[5])
+    for i in range(8):
+        def blade(dx, dy):
+            angle = i * math.tau / 8
+            return (x + round(dx * math.cos(angle) - dy * math.sin(angle)),
+                    y + round(dx * math.sin(angle) + dy * math.cos(angle)))
+        d.polygon([blade(2, 0), blade(7, -5), blade(10, -5), blade(11, -1), blade(8, 1)],
+                  STEEL[2])
+        d.line([blade(4, -1), blade(8, -5), blade(10, -5)], STEEL[3])
+    d.ellipse((x - 4, y - 4, x + 4, y + 4), STEEL[2], INK)
+    stud(d, x - 1, y - 1, STEEL[5])
+
+
+def locomotive(d):
+    # Red diesel with cream waist stripes wrapping around the cab.
+    panel(d, (9, 15, 113, 80), 4, RED[0])
+    panel(d, (10, 16, 111, 77), 3, RED[2], RED[1])
+    d.rectangle((12, 17, 107, 21), RED[3])
+    d.line((14, 17, 106, 17), RED[4])
+    d.rectangle((12, 70, 107, 76), RED[1])
+    for y in (22, 68):
+        d.rectangle((11, y, 103, y + 2), "#ecd6a5" if y == 22 else "#c99b73")
+    # Rear grille, fan shroud, exposed pipes and exhaust stacks.
+    panel(d, (12, 27, 24, 65), 2, STEEL[0], RED[0])
+    for y in range(29, 65, 4):
+        d.line((14, y, 22, y), STEEL[3])
+        d.line((14, y + 1, 22, y + 1), STEEL[2])
+    for y in (30, 61):
+        d.rectangle((26, y - 2, 87, y + 2), STEEL[1], INK)
+        d.line((28, y - 1, 85, y - 1), STEEL[4])
+        for x in (30, 51, 72):
+            d.rectangle((x, y - 3, x + 4, y + 3), RED[1], RED[0])
+            d.line((x + 1, y - 2, x + 3, y - 2), RED[3])
+    panel(d, (26, 34, 86, 59), 4, STEEL[2])
+    for x in (42, 75):
+        fan(d, x, 46)
+    for y in (30, 51):
+        panel(d, (91, y, 98, y + 14), 2, RED[0])
+        panel(d, (91, y, 98, y + 11), 2, STEEL[3])
+        panel(d, (93, y + 2, 96, y + 9), 1, INK, STEEL[1])
+
+    # Split windscreen, projecting buffer, headlights and their steel guards.
+    panel(d, (134, 20, 159, 75), 8, STEEL[1])
+    for y in (29, 53):
+        for k in range(3):
+            x = 151 - k * 2
+            d.line((x, y + k * 5, x + 6, y + k * 5 + 2), STEEL[3], 2)
+    body = [(103, 13), (128, 13), (151, 28), (155, 39), (155, 56), (151, 67),
+            (128, 82), (103, 82), (99, 78), (99, 17)]
+    d.polygon(body, RED[1], INK)
+    d.polygon([(100, 17), (104, 14), (128, 14), (150, 29), (154, 40),
+               (154, 54), (150, 63), (126, 76), (100, 76)], RED[2])
+    d.polygon([(100, 17), (104, 14), (127, 14), (149, 29), (145, 32),
+               (122, 21), (100, 21)], RED[3])
+    d.line((104, 14, 127, 14, 145, 26), RED[4])
+    for y, dy, color in [(22, 1, "#ffe4af"), (71, -1, "#d4a579")]:
+        d.polygon([(100, y), (127, y), (149, y + 14 * dy), (149, y + 18 * dy),
+                   (125, y + 4 * dy), (100, y + 4 * dy)], color)
+    panel(d, (102, 27, 126, 68), 3, RED[1], RED[0])
+    panel(d, (103, 27, 125, 65), 2, RED[3], RED[2])
+    d.line((106, 28, 122, 28), RED[4])
+    for y in (31, 57):
+        d.rectangle((105, y, 122, y + 5), RED[1], RED[0])
+        for x in range(107, 122, 3):
+            d.line((x, y + 1, x, y + 4), RED[3])
+    # Stencilled unit number.
+    stamp(d, 106, 40, [
+        ".####...#######", "##..##..#######", "##..##.......##", "##..##......##.",
+        "##..##.....##..", "##..##....##...", "##..##....##...", ".####.....##...",
+    ], {"#": "#ffe4b9"})
+    for y, dy in ((45, -1), (48, 1)):
+        def pane(points, color):
+            d.polygon([(x, y + dy * v) for x, v in points], color)
+        pane([(126, 0), (140, 0), (140, 11), (126, 20)], INK)
+        pane([(128, 2), (138, 2), (138, 10), (128, 16)], GLASS[1])
+        pane([(129, 2), (136, 2), (136, 11), (129, 15)], GLASS[2])
+        pane([(129, 6), (137, 2), (137, 5), (129, 9)], GLASS[3])
+        d.line((129, y + 12 * dy, 135, y + 9 * dy), GLASS[4])
+        d.line((128, y + 2 * dy, 128, y + 16 * dy), GLASS[0])
+        ly = 47 + dy * 15
+        panel(d, (144, ly - 5, 154, ly + 5), 3, STEEL[1])
+        panel(d, (147, ly - 3, 153, ly + 3), 2, BRASS[3], BRASS[1])
+        d.rectangle((149, ly - 2, 152, ly + 2), "#fffaaf")
+        d.line((152, ly - 1, 152, ly + 1), "#ffffff")
+    for x in (144, 148):
+        d.line((x, 42, x + 3, 47, x, 52), "#ffdb92", 2)
+    for y in (16, 76):
+        d.line((104, y, 122, y), RED[0], 2)
+        d.line((105, y, 121, y), STEEL[4])
+
+
+
+def ore_car(d):
+    # Recessed hopper. The seams of the rails continue behind its end walls.
+    panel(d, (8, 13, 151, 82), 4, STEEL[2])
+    panel(d, (11, 16, 148, 79), 4, STEEL[1], STEEL[4])
+    panel(d, (14, 19, 145, 76), 3, "#211c29")
+    d.rectangle((15, 23, 144, 71), "#392837")
+    rocks = [
+        ("#3a2734", "#66363a", "#99513c", "#d48048", "#f7b564"),
+        ("#282231", "#46313a", "#70403b", "#9d5a40", "#c38153"),
+        ("#232130", "#35303d", "#554450", "#7d6260", "#a7917f"),
+    ]
+    # Interlocking facets, with a vein of copper through the centre of the pile.
+    courses = [
+        [(23, 30, 7), (38, 29, 10), (57, 34, 13), (74, 29, 9), (89, 29, 10),
+         (105, 32, 11), (121, 30, 10), (136, 30, 7)],
+        [(28, 45, 12), (47, 42, 10), (66, 45, 13), (85, 43, 9), (98, 42, 9),
+         (117, 46, 14), (135, 44, 8)],
+        [(24, 58, 8), (39, 57, 11), (56, 55, 10), (77, 54, 14), (98, 55, 11),
+         (111, 58, 7), (129, 57, 12)],
+        [(31, 65, 10), (50, 67, 8), (63, 66, 8), (85, 65, 9), (103, 65, 10),
+         (121, 65, 8), (137, 67, 6)],
+    ]
+    for row, course in enumerate(courses):
+        for i, (x, y, r) in enumerate(course):
+            shade = ("21212122", "1201012", "2010012", "2121212")[row]
+            deep, low, mid, light, glint = rocks[int(shade[i])]
+            skew = (i * 3 + row) % 5 - 2
+            top = (x + skew, y - r)
+            left, right = (x - r, y - 2), (x + r, y - r // 2)
+            ridge = (x - skew + (i % 3 - 1) * 3, y + (row + i) % 4 - 2)
+            base = (x + r // 2, y + r)
+            d.polygon([left, (x - r // 2, y - r + 2), top, right, (x + r - 1, y + 3),
+                       base, (x - r + 2, y + r - 2)], deep, INK)
+            d.polygon([left, top, ridge, (x - r + 3, y + r - 4)], mid)
+            d.polygon([ridge, top, right, (x + r - 3, y + 2), base], low)
+            d.polygon([left, (x - r // 2, y - r + 2), top, (x + 2, y - 5), ridge], light)
+            if (i + row) % 2:
+                d.polygon([top, right, ridge], mid)
+                d.line([top, ridge], light)
+            d.line((x - r + 2, y - 4, x - r // 2, y - r + 2, top[0], top[1]), glint)
+    for x, y in ((19, 34), (32, 46), (39, 49), (60, 31), (74, 38), (88, 52),
+                 (107, 30), (116, 62), (134, 40), (127, 46), (91, 67), (43, 62)):
+        stamp(d, x, y, ["..32.", ".3221", "2100.", ".00.."], dict(zip("0123", rocks[1])))
+    for y in (13, 75):
+        for x in (11, 41, 74, 107, 138):
+            panel(d, (x, y, x + 10, y + 7), 1, STEEL[2])
+            d.line((x + 1, y + 1, x + 9, y + 1), STEEL[4])
+            stud(d, x + 4, y + 3)
+        for x in (25, 122):
+            stripes(d, (x, y + 2, x + 12, y + 5))
+
+
+def tanker(d):
+    # Curved highlights are stepped independently of the tank's retaining straps.
+    enamel = ("#30384a", "#45596b", "#647d88", "#91a7a5", "#b9ccc0", "#e0e5cc")
+    for x, y, w, h, radius, color in [
+        (10, 14, 149, 81, 24, INK), (11, 15, 148, 80, 23, enamel[0]),
+        (12, 16, 147, 76, 22, enamel[1]), (13, 16, 145, 69, 20, enamel[2]),
+        (15, 17, 143, 59, 18, enamel[3]), (19, 20, 138, 40, 10, enamel[4]),
+        (26, 23, 132, 28, 3, enamel[5]),
+    ]:
+        d.rounded_rectangle((x, y, w, h), radius, color)
+    d.line((37, 31, 118, 31), enamel[5])
+    d.rectangle((14, 52, 144, 59), "#28747b")
+    d.rectangle((15, 60, 143, 63), "#285365")
+    d.line((14, 49, 144, 49), "#417f83")
+    for x in (30, 59, 96, 125):
+        d.rectangle((x, 15, x + 5, 80), STEEL[1], STEEL[0])
+        for y, h, tone in [(16, 4, 2), (20, 19, 4), (23, 5, 5), (40, 19, 3), (60, 9, 2)]:
+            d.rectangle((x + 1, y, x + 4, y + h - 1), STEEL[tone])
+        for y in (13, 74):
+            panel(d, (x - 1, y, x + 6, y + 8), 1, STEEL[2])
+            stud(d, x + 2, y + 3, STEEL[5])
+    # Access ladder, raised valve wheel and an orange flammable goods placard.
+    for x in (73, 85):
+        d.line((x, 53, x, 82), INK, 3)
+        d.line((x, 53, x, 81), STEEL[4])
+    for y in range(60, 82, 5):
+        d.rectangle((74, y, 84, y + 2), STEEL[1])
+        d.line((74, y, 84, y), STEEL[5])
+    for r, color in [(14, enamel[1]), (12, INK), (11, STEEL[4]), (9, STEEL[2]), (7, RED[0]), (6, RED[3]), (4, STEEL[0])]:
+        d.ellipse((79 - r, 44 - r, 79 + r, 44 + r), color)
+    d.line((74, 44, 84, 44), RED[3], 2)
+    d.line((79, 39, 79, 49), RED[3], 2)
+    stud(d, 78, 43, STEEL[6])
+    panel(d, (103, 35, 123, 55), 10, BRASS[2])
+    panel(d, (105, 37, 121, 53), 8, BRASS[3], BRASS[4])
+    stamp(d, 110, 40, ["...X...", "...XX..", "..XXX..", "X.XXXX.", "XXXX.XX", "XXX..XX",
+                       ".XX..X.", "..XXX..", ".......", ".XXXXX."], {"X": RED[0]})
+    for y in (42, 46):
+        d.line((40, y, 52, y), enamel[1], 2)
+
+
+def coach(kind):
+    image, d = canvas(160, 96)
+    chassis(d, 135 if kind == "loco" else 155)
+    {"loco": locomotive, "ore": ore_car, "tank": tanker}[kind](d)
+    return image
+
+
+
+def wall():
+    image, d = canvas()
+    d.rectangle((0, 0, 31, 31), STEEL[0], INK)
+    d.rectangle((1, 21, 30, 29), STEEL[1])
+    for x in (2, 24):
+        d.rectangle((x, 21, x + 5, 29), STEEL[2], STEEL[0])
+        d.line((x + 1, 25, x + 1, 28), STEEL[3])
+    for y in (25, 27):
+        d.line((10, y, 21, y), STEEL[0])
+    panel(d, (1, 1, 30, 23), 2, STEEL[2], STEEL[1])
+    panel(d, (1, 1, 30, 20), 2, STEEL[3], STEEL[4])
+    panel(d, (5, 4, 26, 17), 3, STEEL[2], STEEL[1])
+    d.line((8, 18, 23, 18), STEEL[4])
+    for x in (3, 27):
+        for y in (3, 17):
+            stud(d, x, y, STEEL[5])
+    # Tally scratched into the paint.
+    for x in (11, 13, 15, 17):
+        d.line((x, 9, x, 13), STEEL[3])
+    d.line((10, 13, 18, 9), "#74798a")
+    return image
+
+
+def cover():
+    image, d = canvas()
+    cement = ("#46404a", "#68616a", "#878087", "#aca8a0", "#cec9ba")
+    panel(d, (1, 3, 30, 30), 3, cement[1])
+    d.rectangle((2, 19, 29, 26), cement[2])
+    panel(d, (1, 2, 30, 20), 3, cement[3], cement[0])
+    d.line((2, 12, 2, 5, 4, 3, 26, 3), cement[4])
+    d.line((5, 19, 21, 19), cement[4])
+    for x in (5, 22):
+        d.line((x, 8, x, 6, x + 3, 6, x + 3, 8), cement[0])
+        d.line((x, 5, x + 3, 5), "#9c6549")
+    d.line((11, 19, 13, 17, 13, 14, 17, 10), cement[2])
+    d.line((12, 15, 10, 13, 8, 13), cement[2])
+    for x, y in ((12, 7), (19, 12), (5, 15), (22, 21)):
+        stamp(d, x, y, [".22..", "2012.", ".00..", ".34.."], dict(zip("01234", cement)))
+    d.polygon([(26, 17), (30, 13), (30, 21), (28, 23), (25, 20)], cement[1])
+    d.line((26, 16, 29, 13), cement[4])
+    d.line((3, 22, 7, 22, 9, 24), cement[1])
+    return image
+
+
+def hatch():
+    image, d = canvas()
+    panel(d, (1, 1, 30, 30), 4, STEEL[1])
+    panel(d, (2, 2, 29, 28), 4, STEEL[3], STEEL[4])
+    panel(d, (5, 4, 26, 26), 3, STEEL[0])
+    for y in (5, 22):
+        stripes(d, (8, y, 23, y + 3))
+    for x in (3, 27):
+        for y in (7, 22):
+            stud(d, x, y)
+    for x in (6, 17):
+        d.rectangle((x, 10, x + 8, 20), STEEL[2])
+        d.line((x, 10, x + 8, 10), STEEL[4])
+        d.line((x, 19, x + 8, 19), STEEL[1])
+        for y in (12, 15):
+            d.line((x + 2, y, x + 6, y), STEEL[0])
+    return image
+
+
+def finish():
+    image, d = canvas()
+    for x in range(0, 32, 8):
+        for y in range(0, 32, 8):
+            color = STEEL[5] if (x + y) % 16 else STEEL[0]
+            d.rectangle((x, y, x + 7, y + 7), color)
+    for x in (0, 29):
+        d.rectangle((x, 0, x + 2, 31), STEEL[1])
+        d.line((x + 1, 0, x + 1, 31), BRASS[3])
+    return image
+
+
+def rails(kind):
+    image, d = canvas()
+    top, bottom = {"top": (6, 31), "middle": (0, 31), "bottom": (0, 25)}[kind]
+    for x in (3, 19):
+        d.rectangle((x, top, x + 9, bottom), "#322535")
+        d.rectangle((x + 1, top, x + 7, bottom), "#624137")
+        d.line((x + 1, top, x + 1, bottom), "#90604a")
+        for a, b in ((2, 10), (15, 20), (23, 29)):
+            k = x + (a + x // 4) % 5 + 2
+            d.line((k, max(top, a), k, min(b, bottom)), "#493037")
+    if kind != "middle":
+        y = 11 if kind == "top" else 14
+        for x in (2, 18):
+            panel(d, (x, y - 3, x + 11, y + 9), 2, STEEL[1])
+            for dx in (2, 8):
+                for dy in (-2, 7):
+                    stud(d, x + dx, y + dy, STEEL[4])
+        for dy, color in enumerate([INK, STEEL[2], STEEL[5], STEEL[4], STEEL[2], STEEL[0], INK]):
+            d.line((0, y + dy, 31, y + dy), color)
+    return image
+
+
+def walls():
+    save("wall", (32, 32), {"wall": one(wall())})
+    save("cover", (32, 32), {"block": one(cover())})
+    save("hatch", (32, 32), {"hatch": one(hatch()), "finish": one(finish())})
+    save("rails", (32, 32), {kind: one(rails(kind)) for kind in ("top", "middle", "bottom")})
+
+
+def shutter():
+    image, d = canvas()
+    d.rectangle((0, 0, 31, 31), STEEL[0], INK)
+    for y in (2, 7, 19, 24):
+        d.rectangle((4, y, 27, y + 3), STEEL[2])
+        d.line((4, y, 27, y), STEEL[4])
+        d.line((6, y + 1, 25, y + 1), STEEL[3])
+    stripes(d, (4, 12, 27, 17))
+    for x in (1, 27):
+        d.rectangle((x, 1, x + 3, 30), STEEL[1])
+        d.line((x + 1, 1, x + 1, 30), STEEL[3])
+        for y in (3, 25):
+            stud(d, x + 1, y)
+    panel(d, (12, 11, 19, 19), 2, STEEL[2])
+    d.rectangle((14, 14, 17, 15), RED[3])
+    return image
+
+
+def lamp(state):
+    image, d = canvas()
+    shades = {"off": STEEL[1:4], "free": GREEN[2:], "taken": MARKS["cross"][1:]}[state]
+    for x, dx in ((3, 1), (28, -1)):
+        for y, dy in ((3, 1), (28, -1)):
+            path = (x, y + dy * 6, x, y, x + dx * 6, y)
+            d.line(path, INK, 5, joint="curve")
+            d.line(path, shades[0], 3, joint="curve")
+            d.line(path, shades[1])
+            d.point((x, y), shades[2])
+    return image
+
+
+def tunnel():
+    save("train", (160, 96), {kind: one(coach(kind)) for kind in ("loco", "ore", "tank")})
+    save("shutter", (32, 32), {"closed": one(shutter())})
+    save("lamp", (32, 32), {state: one(lamp(state)) for state in ("off", "free", "taken")})
+
+
+
+def saw_frame(size, step, lit=True):
+    image, d = canvas(size, size)
+    c = size // 2
+    radius = c - 1
+    teeth = 12 if size == 48 else 8
+    pitch = math.tau / teeth
+    steel = STEEL if lit else (STEEL[0],) + STEEL[:-1]
+
+    def at(r, angle):
+        return (round(c - 0.5 + r * math.cos(angle)), round(c - 0.5 + r * math.sin(angle)))
+
+    def disc(r, color, edge=None):
+        d.ellipse((c - r, c - r, c + r - 1, c + r - 1), color, edge)
+
+    # Advance exactly one tooth per loop. Reflections stay fixed in world space.
+    angles = [(i + (step % 4) / 4) * pitch for i in range(teeth)]
+    root = radius - (6 if size == 48 else 4)
+    disc(root + 1, steel[3], INK)
+    for angle in angles:
+        start = at(root, angle)
+        tip = at(radius, angle + pitch * 0.78)
+        bevel = at(radius - 1, angle + pitch * 0.38)
+        heel = at(root - 1, angle + pitch * 0.58)
+        d.polygon([start, bevel, tip, heel, at(root - 2, angle)], steel[5])
+        d.line([start, bevel, tip, heel], INK)
+        d.line([at(radius - 2, angle + pitch * 0.38), at(radius - 1, angle + pitch * 0.68)], steel[7])
+    disc(root, steel[5], steel[3])
+    disc(root - 2, steel[4])
+    for angle in (0.32, 3.46):
+        d.polygon([(c, c), at(root - 1, angle), at(root - 1, angle + 0.32)], steel[6])
+        d.polygon([(c, c), at(root - 2, angle + 0.64), at(root - 2, angle + 0.95)], steel[3])
+    for a in angles:
+        d.line([at(root - 6, a), at(root - 3, a + 0.19)], steel[6], 2)
+        d.line([at(root - 6, a), at(root - 3, a + 0.19)], steel[1])
+    hub = c // 3
+    disc(hub + 1, steel[2], INK)
+    disc(hub - 1, RED[2] if lit else steel[3], RED[0] if lit else INK)
+    disc(hub - 3, BRASS[3] if lit else steel[4], INK)
+    stud(d, c - 1, c - 1, STEEL[7])
+    return image
+
+
+def saws():
+    save("saw", (48, 48), {
+        "idle": one(saw_frame(48, 0, lit=False)),
+        "spin": ([saw_frame(48, i) for i in range(4)], 0.04),
+        "icon": one(saw_frame(48, 0)),
+    })
+
+
+def harvester(step):
+    image, d = canvas(64, 32)
+    d.rectangle((2, 0, 29, 31), STEEL[0], INK)
+    for y in (1, 26):
+        d.rectangle((0, y, 39, y + 4), STEEL[1], INK)
+        d.line((1, y + 1, 38, y + 1), STEEL[4])
+    panel(d, (0, 4, 37, 27), 3, BRASS[1])
+    panel(d, (1, 5, 35, 24), 2, BRASS[2], BRASS[3])
+    panel(d, (3, 7, 16, 22), 2, STEEL[0], BRASS[0])
+    for y in range(9, 22, 3):
+        d.line((5, y, 14, y), STEEL[3])
+        d.line((5, y + 1, 14, y + 1), STEEL[1])
+    stripes(d, (19, 6, 28, 23), 12)
+    panel(d, (29, 9, 49, 22), 2, STEEL[2])
+    image.alpha_composite(saw_frame(32, step), (32, 0))
+    for y in (7, 21):
+        stud(d, 30, y, BRASS[4])
+    return image
+
+
 def blip(step):
-    image, draw = canvas(32, 32)
-    alpha = [255, 230, 190, 140, 90, 45][step]
-    draw.ellipse((9, 9, 22, 22), outline=rgb(RUST[3], alpha), width=2)
-    draw.ellipse((14, 14, 17, 17), fill=rgb("e8a090", alpha))
-    for x0, y0, x1, y1 in ((15, 4, 16, 7), (15, 24, 16, 27), (4, 15, 7, 16), (24, 15, 27, 16)):
-        draw.rectangle((x0, y0, x1, y1), fill=rgb(RUST[3], alpha))
+    image, d = canvas()
+    r = (7, 9, 11, 12, 13, 14)[step]
+    alpha = (255, 255, 220, 180, 120, 55)[step]
+    red = (255, 73, 71, alpha)
+    core = (255, 234, 177, alpha)
+    for angle in range(0, 360, 90):
+        d.arc((16 - r, 16 - r, 15 + r, 15 + r), angle - 28, angle + 28, red, 2)
+    panel(d, (10, 10, 21, 21), 3, (146, 27, 44, alpha), red)
+    d.rectangle((15, 12, 16, 16), core)
+    d.line((15, 18, 16, 18), core)
     return image
 
 
 def sonar():
-    image, draw = canvas(32, 32)
-    draw.rectangle((8, 5, 23, 27), fill=rgb(LINE))
-    draw.rectangle((9, 6, 22, 26), fill=rgb(DARK[5]))
-    draw.line((9, 6, 22, 6), fill=rgb(STEEL[2]))
-    draw.rectangle((10, 8, 21, 18), fill=rgb(LINE))
-    draw.rectangle((11, 9, 20, 17), fill=rgb("0f1a12"))
-    draw.arc((11, 9, 20, 18), 180, 360, fill=rgb(GREEN[2]))
-    draw.arc((13, 12, 18, 18), 180, 360, fill=rgb(GREEN[3]))
-    draw.point((17, 11), fill=rgb(RUST[3]))
-    draw.rectangle((11, 21, 14, 24), fill=rgb(AMBER[2]), outline=rgb(LINE))
-    draw.rectangle((17, 21, 20, 24), fill=rgb(STEEL[1]), outline=rgb(LINE))
-    draw.line((20, 5, 20, 2), fill=rgb(STEEL[2]))
-    return image
-
-
-def harvester(step):
-    image, draw = canvas(64, 32)
-    draw.rectangle((0, 0, 40, 31), fill=rgb(LINE))
-    draw.rectangle((0, 1, 39, 30), fill=rgb(AMBER[1]))
-    draw.rectangle((0, 1, 39, 3), fill=rgb(AMBER[2]))
-    draw.rectangle((0, 27, 39, 30), fill=rgb(AMBER[0]))
-    for x in range(-8, 40, 12):
-        draw.polygon([(x, 25), (x + 9, 7), (x + 15, 7), (x + 6, 25)], fill=rgb(LINE))
-    draw.rectangle((40, 3, 45, 28), fill=rgb(STEEL[1]), outline=rgb(LINE))
-    blade = saw_frame(36, step * math.tau / 14 / 4)
-    image.alpha_composite(blade.crop((0, 2, 36, 34)), (28, 0))
-    draw.rectangle((44, 14, 48, 17), fill=rgb(BLOOD))
+    image, d = canvas()
+    d.rectangle((18, 1, 20, 7), STEEL[3], INK)
+    panel(d, (6, 6, 24, 28), 3, STEEL[1])
+    panel(d, (7, 6, 23, 24), 2, BRASS[2], BRASS[0])
+    d.line((10, 7, 21, 7), BRASS[4])
+    panel(d, (8, 8, 22, 21), 3, GREEN[0])
+    for r in (3, 5):
+        d.ellipse((15 - r, 15 - r, 15 + r, 15 + r), outline=GREEN[1])
+    d.polygon([(15, 15), (16, 10), (19, 12)], GREEN[2])
+    d.line((15, 15, 19, 12), GREEN[3])
+    d.rectangle((11, 13, 12, 14), GREEN[4])
+    d.point((18, 18), RED[4])
+    for x in (10, 13, 16):
+        d.line((x, 23, x, 26), INK)
+    d.rectangle((19, 22, 21, 25), RED[3], RED[0])
     return image
 
 
@@ -408,85 +863,30 @@ def minefield():
     save("harvester", (64, 32), {"move": ([harvester(step) for step in range(4)], 0.05)})
 
 
-def bench(slot=None):
-    image, draw = canvas(32, 32)
-    if slot is not None:
-        x = 5 + slot * 8
-        draw.rectangle((x, 21, x + 5, 25), fill=rgb(GREEN[3]))
-        draw.line((x, 21, x + 5, 21), fill=rgb(GREEN[4]))
-        return image
-    draw.rectangle((0, 4, 31, 30), fill=rgb(LINE))
-    draw.rectangle((1, 5, 30, 18), fill=rgb(STEEL[1]))
-    draw.rectangle((1, 5, 30, 6), fill=rgb(STEEL[3]))
-    draw.rectangle((1, 19, 30, 29), fill=rgb(DARK[3]))
-    draw.rectangle((4, 9, 19, 15), fill=rgb(DARK[1]), outline=rgb(LINE))
-    draw.line((6, 12, 17, 12), fill=rgb(STEEL[2]))
-    draw.rectangle((23, 8, 27, 16), fill=rgb(RUST[2]), outline=rgb(LINE))
-    draw.line((25, 5, 25, 10), fill=rgb(STEEL[4]))
-    for index in range(3):
-        x = 5 + index * 8
-        draw.rectangle((x - 1, 20, x + 6, 26), fill=rgb(LINE))
-        draw.rectangle((x, 21, x + 5, 25), fill=rgb(DARK[2]))
-    return image
-
-
-def part(kind):
-    image, draw = canvas(32, 32)
-    if kind == "frame":
-        draw.polygon([(6, 11), (25, 11), (25, 17), (16, 17), (14, 26), (7, 26), (9, 17), (6, 17)], fill=rgb(LINE))
-        draw.polygon([(7, 12), (24, 12), (24, 16), (15, 16), (13, 25), (9, 25), (10, 16), (7, 16)], fill=rgb(DARK[5]))
-        draw.line((8, 12, 23, 12), fill=rgb(STEEL[2]))
-        for y in range(18, 25, 2):
-            draw.line((10, y, 13, y), fill=rgb(COPPER[1]))
-    elif kind == "barrel":
-        draw.rectangle((4, 13, 27, 18), fill=rgb(LINE))
-        draw.rectangle((5, 14, 26, 17), fill=rgb(STEEL[2]))
-        draw.line((5, 14, 26, 14), fill=rgb(STEEL[4]))
-        draw.rectangle((24, 12, 27, 19), fill=rgb(LINE))
-        draw.rectangle((25, 13, 26, 18), fill=rgb(STEEL[1]))
-        draw.rectangle((5, 14, 8, 17), fill=rgb(COPPER[1]))
-    else:
-        draw.rectangle((7, 11, 24, 20), fill=rgb(LINE))
-        draw.rectangle((8, 12, 23, 19), fill=rgb(STEEL[1]))
-        draw.line((8, 12, 23, 12), fill=rgb(STEEL[3]))
-        for x in range(17, 23, 2):
-            draw.line((x, 13, x, 18), fill=rgb(DARK[2]))
-        draw.rectangle((9, 14, 13, 17), fill=rgb(DARK[0]))
-        draw.rectangle((11, 20, 14, 23), fill=rgb(LINE))
-        draw.rectangle((12, 20, 13, 22), fill=rgb(COPPER[2]))
-    return image
-
-
-def factory():
-    save("bench", (32, 32), {
-        "bench": one(bench()), "frame": one(bench(0)), "barrel": one(bench(1)), "bolt": one(bench(2)),
-    })
-    save("parts", (32, 32), {kind: one(part(kind)) for kind in ("frame", "barrel", "bolt")})
-
-
-def picture(size, area, step):
-    image, draw = canvas(*size)
-    x0, y0, x1, y1 = area
-    draw.rectangle(area, fill=rgb("1d2a20"))
-    for y in range(y0, y1 + 1, 2):
-        draw.line((x0, y, x1, y), fill=rgb("243428"))
-    width = x1 - x0 + 1
-    offset = [0, 1, 2, 1][step]
-    left = x0 + 1 + offset
-    for x in (left, left + max(3, width // 3)):
-        draw.rectangle((x, y1 - 3, x + 1, y1 - 1), fill=rgb(GREEN[3]))
-        draw.point((x, y1 - 4), fill=rgb(GREEN[4]))
-    draw.rectangle((x0, y0, x0 + 1, y0 + 1), fill=rgb(RUST[3] if step % 2 == 0 else RUST[1]))
+def picture(wide, step):
+    image, d = canvas(64 if wide else 32, 32)
+    l, t, r, b = (11, 8, 52, 23) if wide else (9, 14, 18, 22)
+    d.rectangle((l, t, r, b), GLASS[0])
+    for y in range(t + 1, b, 2):
+        d.line((l, y, r, y), GLASS[1])
+    d.line((l, b - 1, r, b - 1), GLASS[2])
+    d.rectangle((l, t, l + 1, t + 1), RED[4] if step < 2 else RED[1])
+    shift = (0, 1, 2, 1)[step]
+    if wide:
+        stamp(d, 15, 11, ["X...X.XXXX.", "XX..X.X...X", "XX..X.X...X", "X.X.X.XXXX.",
+                          "X..XX.X....", "X..XX.X....", "X...X.X...."], {"X": GLASS[4]})
+        for x in (32, 40, 48):
+            d.line((x, 20, x + 2, 20), BRASS[3])
+    for x in ([32 + shift, 46 - shift] if wide else [10 + shift, 16 - shift // 2]):
+        d.rectangle((x, b - 4, x + 1, b - 2), GREEN[2])
+        d.line((x, b - 5, x + 1, b - 5), GREEN[4])
     return image
 
 
 def televisions():
-    save("television", (32, 32), {
-        "wooden": ([picture((32, 32), (9, 14, 18, 22), step) for step in range(4)], 0.35),
-    })
-    save("television_wall", (64, 32), {
-        "wall": ([picture((64, 32), (11, 8, 52, 23), step) for step in range(4)], 0.35),
-    })
+    for name, state, wide in (("television", "wooden", False), ("television_wall", "wall", True)):
+        frames = [picture(wide, step) for step in range(4)]
+        save(name, frames[0].size, {state: (frames, 0.35)})
 
 
 if __name__ == "__main__":
