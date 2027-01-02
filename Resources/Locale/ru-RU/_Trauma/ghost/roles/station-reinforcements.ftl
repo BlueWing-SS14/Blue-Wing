@@ -40,7 +40,7 @@ ghost-role-information-reinforcement-geneticist-name = Подкрепление 
 
 ghost-role-information-reinforcement-research-assistant-name = Подкрепление станции (научный ассистент)
 
-ghost-role-information-reinforcement-DClass-name = Персонал Д-класса
+ghost-role-information-reinforcement-DClass-name = Нулевой стажёр
 
 ghost-role-information-reinforcement-cargo-name = Подкрепление станции (снабжение)
 
