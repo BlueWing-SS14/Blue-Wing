@@ -92,7 +92,31 @@
   id: FoodMeatCookedBase
   components:
   - type: MoodItem
-    eaten: MoodTastyMeal
+    eaten: MoodRealMeat
+
+- type: entity
+  id: FoodMeatCutletCookedBase
+  components:
+  - type: MoodItem
+    eaten: MoodRealMeat
+
+- type: entity
+  id: FoodMeatMeatballCooked
+  components:
+  - type: MoodItem
+    eaten: MoodSynthMeat
+
+- type: entity
+  id: FoodTinMRE
+  components:
+  - type: MoodItem
+    eaten: MoodRealMeat
+
+- type: entity
+  id: FoodSnackNutribrickOpen
+  components:
+  - type: MoodItem
+    eaten: MoodNutrientPaste
 
 - type: entity
   id: FoodKebabSkewer

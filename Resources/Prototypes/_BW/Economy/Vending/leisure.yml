@@ -1,47 +1,47 @@
 - type: vendingPrices
   id: CigaretteMachineInventory
-  default: 25
+  default: 40
   prices:
-    CigPackMixed: 20
-    CigarCase: 80
-    SmokingPipeFilledTobacco: 45
-    Vape: 60
+    CigPackMixed: 30
+    CigarCase: 130
+    SmokingPipeFilledTobacco: 70
+    Vape: 95
     Matchbox: 2
-    PackPaperRollingFilters: 10
+    PackPaperRollingFilters: 15
     CheapLighter: 5
-    Lighter: 10
-    GroundTobacco: 30
-    CigarGold: 90
+    Lighter: 15
+    GroundTobacco: 50
+    CigarGold: 145
     Igniter: 60
-    NanotrasenFlippo: 90
+    NanotrasenFlippo: 145
     OrganVoxLungs: 200
 
 - type: vendingPrices
   id: CigaretteMachineInventoryDeluxe
-  default: 25
+  default: 40
   prices:
-    CigPackMixed: 20
-    CigarCase: 80
-    NanotrasenFlippo: 60
-    FlippoEngravedLighter: 90
-    CentCommFlippo: 250
+    CigPackMixed: 30
+    CigarCase: 130
+    NanotrasenFlippo: 95
+    FlippoEngravedLighter: 145
+    CentCommFlippo: 400
 
 - type: vendingPrices
   id: GoodCleanFunInventory
-  default: 30
+  default: 50
   prices:
-    DiceBag: 25
+    DiceBag: 40
     Paper: 1
     d6Dice: 3
-    ChessBoard: 35
-    BackgammonBoard: 35
-    ParchisBoard: 35
-    CheckerBoard: 35
+    ChessBoard: 55
+    BackgammonBoard: 55
+    ParchisBoard: 55
+    CheckerBoard: 55
     PaperCNCSheet: 2
-    MysteryFigureBox: 90
-    BooksBag: 40
-    Magic9Ball: 35
-    Basketball: 60
-    FoodSnackBoritos: 20
-    DrinkSpaceMountainWindCan: 18
+    MysteryFigureBox: 145
+    BooksBag: 65
+    Magic9Ball: 55
+    Basketball: 95
+    FoodSnackBoritos: 30
+    DrinkSpaceMountainWindCan: 30
     BaseBallBat: 120

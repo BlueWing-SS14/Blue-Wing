@@ -49,12 +49,22 @@ bank-transfer-unavailable = The recipient's account cannot accept this transfer.
 bank-transfer-success = Sent { $amount } cr. to account { $account }. Fee: { $fee } cr.
 bank-transfer-received = Received { $amount } cr. from account { $account }.
 
+bank-advance = You have received an advance of { $amount } cr. It can't be withdrawn or transferred, and the corporation will withhold it from your salary at the end of the shift.
+bank-money-given = Central Command has credited { $amount } cr. to your account.
+
+cmd-givemoney-desc = Credits crowns to the account of the character a player is currently playing.
+cmd-givemoney-help = Usage: givemoney <player> <amount>
+cmd-givemoney-hint-amount = <amount>
+cmd-givemoney-no-account = { $player } has no character with a bank account right now.
+cmd-givemoney-success = Credited { $amount } cr. to account { $account } of { $player }. Balance: { $balance } cr.
+
 bank-payslip-wrap = [font="Monospace" size=12]{ $message }[/font]
 bank-payslip-title = PAYSLIP
 bank-payslip-earned = { $share ->
     [100] Shift salary
    *[other] Salary for { $share }% of shift
 }
+bank-payslip-advance = Advance withheld
 bank-payslip-oxygen = Oxygen
 bank-payslip-bed = Bunk
 bank-payslip-uniform = Uniform wear

@@ -15,7 +15,7 @@ public enum BankOperation : byte
 public readonly record struct BankRequest(BankOperation Operation, int Amount, int TargetAccount = 0);
 
 [Serializable, NetSerializable]
-public readonly record struct BankAccountInfo(int Number, int Balance, int Salary, bool War);
+public readonly record struct BankAccountInfo(int Number, int Balance, int Advance, int Salary, bool War);
 
 [Serializable, NetSerializable]
 public sealed class BankAtmRequestMessage(BankRequest request) : BoundUserInterfaceMessage

@@ -1,97 +1,110 @@
 - type: vendingPrices
   id: GetmoreChocolateCorpInventory
-  default: 12
+  default: 25
   prices:
-    FoodSnackRaisins: 10
-    FoodSnackPistachios: 14
-    FoodSnackSus: 15
-    FoodSnackSemki: 8
-    FoodSnackLollypopWrapped: 20
-    FoodSnackSwirlLollipop: 35
-    FoodSnackSyndi: 50
+    FoodNutrientPaste: 5
+    FoodSnackSynthSausage: 15
+    FoodTinMRE: 180
+    FoodSnackRaisins: 20
+    FoodSnackPistachios: 30
+    FoodSnackSus: 35
+    FoodSnackSemki: 20
+    FoodSnackLollypopWrapped: 45
+    FoodSnackSwirlLollipop: 75
+    FoodSnackSyndi: 110
 
 - type: vendingPrices
   id: DiscountDansInventory
-  default: 10
+  default: 20
   prices:
-    DrinkEnergyDrinkCan: 11
-    FoodSnackEnergy: 12
-    CigPackMixed: 20
+    FoodNutrientPaste: 5
+    FoodSnackSynthSausage: 15
+    FoodTinMRE: 180
+    DrinkEnergyDrinkCan: 25
+    FoodSnackEnergy: 25
+    CigPackMixed: 30
     DiscountDanLighter: 8
-    FoodSnackDanDanNoodles: 40
-    FoodBakedBunHoney: 45
+    FoodSnackDanDanNoodles: 90
+    FoodBakedBunHoney: 100
 
 - type: vendingPrices
   id: ChangInventory
-  default: 20
+  default: 45
   prices:
+    FoodNutrientPaste: 5
     FoodCondimentPacketSoy: 2
-    FoodSnackCookieFortune: 8
-    DrinkRamen: 15
-    DrinkHellRamen: 18
+    FoodSnackCookieFortune: 20
+    DrinkRamen: 35
+    DrinkHellRamen: 40
     PairedChopsticks: 3
-    FoodBakedDumplings: 75
-    FoodSoupMiso: 75
-    FoodRiceBoiled: 60
-    FoodRiceEgg: 80
+    FoodBakedDumplings: 165
+    FoodSoupMiso: 165
+    FoodRiceBoiled: 130
+    FoodRiceEgg: 175
     RiceSeeds: 40
     ClothingHeadHatCasa: 60
 
 - type: vendingPrices
   id: DonutInventory
-  default: 12
+  default: 25
   prices:
-    FoodDonutBungo: 14
-    FoodBagel: 35
-    FoodBagelPoppy: 35
-    FoodDonutPoison: 60
+    FoodNutrientPaste: 5
+    FoodDonutBungo: 30
+    FoodBagel: 75
+    FoodBagelPoppy: 75
+    FoodDonutPoison: 130
 
 - type: vendingPrices
   id: HotfoodInventory
-  default: 28
+  default: 65
   prices:
-    FoodSnackAncientBurger: 30
-    FoodSnackAncientPizza: 35
-    FoodSnackAncientFries: 22
+    FoodNutrientPaste: 5
+    FoodSnackSynthSausage: 15
+    FoodTinMRE: 180
+    FoodSnackAncientBurger: 70
+    FoodSnackAncientPizza: 85
+    FoodSnackAncientFries: 55
 
 - type: vendingPrices
   id: SolsnackInventory
-  default: 12
+  default: 25
   prices:
-    FoodSnackLunacakeWrapped: 15
-    FoodSnackMochicakeWrapped: 15
-    FoodSnackMooncakeWrapped: 15
-    FoodSnackVenusianhotcakes: 14
+    FoodNutrientPaste: 5
+    FoodSnackLunacakeWrapped: 35
+    FoodSnackMochicakeWrapped: 35
+    FoodSnackMooncakeWrapped: 35
+    FoodSnackVenusianhotcakes: 30
     ClothingOuterHardsuitPirateEVA: 400
 
 - type: vendingPrices
   id: SweetToofInventory
-  default: 8
+  default: 20
   prices:
-    FoodSnackLollypopWrapped: 10
-    FoodSnackLollypopWrappedWeh: 12
-    FoodSnackChocolate: 12
-    FoodSnackLunacakeWrapped: 15
-    FoodSnackChocobanana: 14
-    FoodSnackLollypopWrappedCarpEvil: 50
+    FoodNutrientPaste: 5
+    FoodSnackLollypopWrappedWeh: 25
+    FoodSnackChocolate: 25
+    FoodSnackLunacakeWrapped: 35
+    FoodSnackChocobanana: 30
+    FoodSnackLollypopWrappedCarpEvil: 110
 
 - type: vendingPrices
   id: WeebVendInventory
-  default: 12
+  default: 25
   prices:
-    FoodSnackRedalertnuts: 10
-    FoodSnackChocobanana: 14
-    FoodSnackDango: 15
+    FoodNutrientPaste: 5
+    FoodSnackRedalertnuts: 20
+    FoodSnackChocobanana: 30
+    FoodSnackDango: 35
     ThrowingStar: 100
 
 - type: vendingPrices
   id: FitnessVendInventory
-  default: 10
+  default: 20
   prices:
-    FoodSnackProteinbar: 15
-    FoodCondimentPacketProtein: 18
-    DrinkMilkCartonMini: 8
-    DrinkWaterBottleFull: 6
-    DrinkFitnessShakerBlack: 25
-    DrinkFitnessShakerRed: 25
-    DrinkFitnessShakerBlue: 25
+    FoodNutrientPaste: 5
+    FoodSnackProteinbar: 35
+    FoodCondimentPacketProtein: 40
+    DrinkWaterBottleFull: 5
+    DrinkFitnessShakerBlack: 55
+    DrinkFitnessShakerRed: 55
+    DrinkFitnessShakerBlue: 55

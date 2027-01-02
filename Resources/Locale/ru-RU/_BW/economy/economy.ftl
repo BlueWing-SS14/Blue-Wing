@@ -78,12 +78,22 @@ bank-transfer-unavailable = Счёт получателя не может при
 bank-transfer-success = Переведено { $amount } кр. на счёт { $account }. Комиссия: { $fee } кр.
 bank-transfer-received = Получено { $amount } кр. со счёта { $account }.
 
+bank-advance = Вам выдан аванс: { $amount } кр. Его нельзя снять или перевести, а в конце смены корпорация удержит его из зарплаты.
+bank-money-given = На ваш счёт зачислено { $amount } кр. от Центрального командования.
+
+cmd-givemoney-desc = Зачисляет кроны на счёт персонажа, за которого сейчас играет игрок.
+cmd-givemoney-help = Использование: givemoney <игрок> <сумма>
+cmd-givemoney-hint-amount = <сумма>
+cmd-givemoney-no-account = У игрока { $player } сейчас нет персонажа с банковским счётом.
+cmd-givemoney-success = Игроку { $player } на счёт { $account } зачислено { $amount } кр. Баланс: { $balance } кр.
+
 bank-payslip-wrap = [font="Monospace" size=12]{ $message }[/font]
 bank-payslip-title = РАСЧЁТНЫЙ ЛИСТОК
 bank-payslip-earned = { $share ->
     [100] Начислено за смену
    *[other] Начислено за { $share }% смены
 }
+bank-payslip-advance = Возврат аванса
 bank-payslip-oxygen = Кислород
 bank-payslip-bed = Койко-место
 bank-payslip-uniform = Износ униформы

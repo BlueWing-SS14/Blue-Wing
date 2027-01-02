@@ -57,16 +57,16 @@ public sealed class SalaryPrototypeTest : GameTest
             Assert.Multiple(() =>
             {
                 Assert.That(system.GetSalary("SecurityCadet"), Is.EqualTo(400));
-                Assert.That(system.GetSalary("SecurityOfficer"), Is.EqualTo(500));
-                Assert.That(system.GetSalary("Warden"), Is.EqualTo(600));
-                Assert.That(system.GetSalary("HeadOfSecurity"), Is.EqualTo(900));
+                Assert.That(system.GetSalary("SecurityOfficer"), Is.EqualTo(450));
+                Assert.That(system.GetSalary("Warden"), Is.EqualTo(550));
+                Assert.That(system.GetSalary("HeadOfSecurity"), Is.EqualTo(950));
                 Assert.That(system.GetSalary("ChiefEngineer"), Is.EqualTo(850));
                 Assert.That(system.GetSalary("ChiefMedicalOfficer"), Is.EqualTo(850));
                 Assert.That(system.GetSalary("ResearchDirector"), Is.EqualTo(850));
-                Assert.That(system.GetSalary("Quartermaster"), Is.EqualTo(800));
-                Assert.That(system.GetSalary("HeadOfPersonnel"), Is.EqualTo(750));
-                Assert.That(system.GetSalary("Captain"), Is.EqualTo(1100));
-                Assert.That(system.GetSalary("Passenger"), Is.EqualTo(250));
+                Assert.That(system.GetSalary("Quartermaster"), Is.EqualTo(770));
+                Assert.That(system.GetSalary("HeadOfPersonnel"), Is.EqualTo(710));
+                Assert.That(system.GetSalary("Captain"), Is.EqualTo(1300));
+                Assert.That(system.GetSalary("Passenger"), Is.EqualTo(130));
             });
         });
     }

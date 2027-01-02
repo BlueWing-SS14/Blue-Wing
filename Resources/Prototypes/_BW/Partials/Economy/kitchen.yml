@@ -1,0 +1,44 @@
+- type: entity
+  id: SpawnIngredientsMeat
+  name: bulk synthmeat
+  components:
+  - type: SpawnTableOnDespawn
+    table: !type:AllSelector
+      children: !Clear
+      - id: FoodMeatSynth
+        amount: 10
+
+- type: entity
+  id: IngredientsBeacon
+  components:
+  - type: RadialItemSelector
+    entries: !Clear
+    - prototype: SpawnIngredientsBaking
+      icon:
+        sprite: Objects/Consumable/Food/snacks.rsi
+        state: raisins
+    - prototype: SpawnIngredientsMeat
+      icon:
+        sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+        state: raw
+    - prototype: SpawnIngredientsVegetables
+      icon:
+        sprite: Objects/Specific/Hydroponics/carrot.rsi
+        state: produce
+    - prototype: SpawnIngredientsFruits
+      icon:
+        sprite: Objects/Specific/Hydroponics/apple.rsi
+        state: produce
+
+- type: entity
+  id: FoodSynthMeat
+  components:
+  - type: IngredientSubstitute
+    replaces: FoodMeat
+
+# can be made from anything that went through a grinder
+- type: entity
+  id: FoodMeatMeatball
+  components:
+  - type: IngredientSubstitute
+    replaces: FoodMeatMeatball

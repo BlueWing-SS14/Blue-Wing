@@ -14,12 +14,12 @@ public sealed partial class BankSystem
 
     private void SendPayslip(ICommonSession session, SalaryPayment payment, BankSalaryResult result)
     {
-        var message = GetPayslip(payment.Amount, payment.Share, result);
+        var message = GetPayslip(payment.Amount, payment.Share, result, payment.Advance);
         var wrapped = Loc.GetString("bank-payslip-wrap", ("message", FormattedMessage.EscapeText(message)));
         _chat.ChatMessageToOne(ChatChannel.Server, message, wrapped, default, false, session.Channel);
     }
 
-    public string GetPayslip(int salary, double share, BankSalaryResult result)
+    public string GetPayslip(int salary, double share, BankSalaryResult result, int advance = 0)
     {
         var lines = new List<string>
         {
@@ -27,15 +27,16 @@ public sealed partial class BankSystem
             FormatPayslipLine(Loc.GetString("bank-payslip-earned", ("share", (int) Math.Round(share * 100))), salary),
         };
 
-        if (result.Tax > 0)
-        {
-            foreach (var (name, amount) in SplitTax(result.Tax))
-            {
-                lines.Add(FormatPayslipLine(Loc.GetString(name), -amount));
-            }
+        if (advance > 0)
+            lines.Add(FormatPayslipLine(Loc.GetString("bank-payslip-advance"), -advance));
 
-            lines.Add(FormatPayslipLine(Loc.GetString("bank-payslip-total"), salary - result.Tax));
+        foreach (var (name, amount) in SplitTax(result.Tax))
+        {
+            lines.Add(FormatPayslipLine(Loc.GetString(name), -amount));
         }
+
+        if (advance + result.Tax > 0)
+            lines.Add(FormatPayslipLine(Loc.GetString("bank-payslip-total"), salary - advance - result.Tax));
 
         lines.Add(FormatPayslipLine(Loc.GetString("bank-payslip-balance"), result.Balance));
         return string.Join('\n', lines);

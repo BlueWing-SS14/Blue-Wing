@@ -1,14 +1,17 @@
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._BW.Economy;
+using Content.Server.Administration;
 using Content.Server.Cloning;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._BW.Economy;
+using Content.Shared.Administration;
 using Content.Shared.Afk.Events;
 using Content.Shared.CartridgeLoader;
+using Content.Shared.CCVar;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Mind;
@@ -324,7 +327,7 @@ public sealed class BankTest : GameTest
         });
         await Pair.RunTicksSync(5);
 
-        Assert.That(await GetBalance(), Is.EqualTo(2000 + salary - 100));
+        Assert.That(await GetBalance(), Is.EqualTo(2000 + GetNetSalary(salary) - 100));
     }
 
     [Test]
@@ -365,7 +368,7 @@ public sealed class BankTest : GameTest
         await Server.WaitPost(() => Server.System<ServerGameTicker>().EndRound());
         await Pair.RunTicksSync(5);
 
-        Assert.That(await GetBalance(), Is.EqualTo(paid ? salary : 0));
+        Assert.That(await GetBalance(), Is.EqualTo(paid ? GetNetSalary(salary) : 0));
     }
 
     [Test]
@@ -408,7 +411,7 @@ public sealed class BankTest : GameTest
         });
         await Pair.RunTicksSync(5);
 
-        Assert.That((await Db.GetBankAccount(account))!.Value.Balance, Is.EqualTo(paid ? salary : 0));
+        Assert.That((await Db.GetBankAccount(account))!.Value.Balance, Is.EqualTo(paid ? GetNetSalary(salary) : 0));
     }
 
     [Test]
@@ -433,7 +436,7 @@ public sealed class BankTest : GameTest
             ticker.EndRound();
         });
         await Pair.RunTicksSync(5);
-        Assert.That(await GetBalance(), Is.EqualTo(expected));
+        Assert.That(await GetBalance(), Is.EqualTo(GetNetSalary(expected)));
     }
 
     [Test]
@@ -452,7 +455,7 @@ public sealed class BankTest : GameTest
         });
         await Pair.RunTicksSync(5);
 
-        Assert.That(await GetBalance(), Is.EqualTo(salary / 2).Within(1));
+        Assert.That(await GetBalance(), Is.EqualTo(GetNetSalary(salary / 2)).Within(1));
     }
 
     [Test]
@@ -468,6 +471,130 @@ public sealed class BankTest : GameTest
             Assert.That(account.Comp.JoinedAt, Is.GreaterThan(TimeSpan.FromSeconds(1)));
             Assert.That(account.Comp.JoinedAt, Is.EqualTo(ticker.RoundDuration()));
         });
+    }
+
+    [Test]
+    public async Task PoorCharacterGetsAdvanceOncePerRound()
+    {
+        var account = await GetAccountId();
+        Assert.That(await GetBalance(), Is.Zero);
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(BWCVars.BankAdvance, 25));
+
+        await Respawn();
+        Assert.That(await GetAccountId(), Is.EqualTo(account));
+        Assert.That(await GetBalance(), Is.EqualTo(25));
+
+        await Db.WithdrawFromBankAccount(account, 20);
+        await Respawn();
+        Assert.That(await GetBalance(), Is.EqualTo(5), "The advance was paid twice in one round");
+
+        var salary = 0;
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.System<SharedMindSystem>().TryGetMind(User, out var mind, out _), Is.True);
+            salary = Bank.GetSalary(mind);
+            SetJoinedAt(TimeSpan.Zero);
+            Server.System<ServerGameTicker>().EndRound();
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.EqualTo(5 + GetNetSalary(salary - 25)));
+    }
+
+    [Test]
+    public async Task WealthyCharacterGetsNoAdvance()
+    {
+        await SetBalance(30);
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(BWCVars.BankAdvance, 25));
+        await Respawn();
+        Assert.That(await GetBalance(), Is.EqualTo(30));
+    }
+
+    [Test]
+    public async Task AdvanceCannotLeaveAccount()
+    {
+        var account = await GetAccountId();
+        var other = await CreateOtherAccount();
+        var atm = await SpawnAtm();
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(BWCVars.BankAdvance, 25));
+        await Respawn();
+        Assert.That(await GetBalance(), Is.EqualTo(25));
+
+        await Server.WaitAssertion(() =>
+        {
+            ResetCooldown();
+            Assert.That(Bank.TryWithdraw(User, atm, 10), Is.False);
+            ResetCooldown();
+            Assert.That(Bank.TryTransfer(User, other, 10), Is.False);
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(25));
+
+        // Own money on top of the advance is free to take.
+        await Db.DepositToBankAccount(account, 100);
+        await Server.WaitPost(() => Bank.ShowAccount(User));
+        await Pair.RunTicksSync(5);
+        await Server.WaitAssertion(() =>
+        {
+            ResetCooldown();
+            Assert.That(Bank.TryWithdraw(User, atm, 80), Is.True);
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(41));
+    }
+
+    [Test]
+    public async Task ShortRoundPaysAlmostNothing()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            Server.CfgMan.SetCVar(BWCVars.BankFullShift, 600);
+            SetJoinedAt(TimeSpan.Zero);
+            Server.System<ServerGameTicker>().EndRound();
+        });
+        await Pair.RunTicksSync(5);
+
+        Assert.That(await GetBalance(), Is.LessThan(10));
+    }
+
+    [Test]
+    public async Task GiveMoneyIsForHostOnly()
+    {
+        var flags = typeof(GiveMoneyCommand).GetCustomAttributes(typeof(AdminCommandAttribute), false)
+            .Cast<AdminCommandAttribute>()
+            .Select(x => x.Flags);
+        Assert.That(flags, Is.EqualTo(new[] { AdminFlags.Host }));
+
+        var name = ServerSession!.Name;
+        await Server.WaitPost(() =>
+        {
+            Server.ConsoleHost.ExecuteCommand($"givemoney \"{name}\" 500");
+        });
+        await Pair.RunTicksSync(5);
+        Assert.That(await GetBalance(), Is.EqualTo(500));
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Bank.TryGetAccount(User, out var account), Is.True);
+            Assert.That(account.Comp.Balance, Is.EqualTo(500));
+        });
+    }
+
+    private async Task Respawn()
+    {
+        await Server.WaitPost(() =>
+        {
+            var ticker = Server.System<ServerGameTicker>();
+            var session = Server.ResolveDependency<IPlayerManager>().Sessions.Single();
+            ticker.Respawn(session);
+            if (session.AttachedEntity == null)
+                ticker.MakeJoinGame(session, EntityUid.Invalid);
+        });
+        await Pair.RunTicksSync(10);
+    }
+
+    private int GetNetSalary(int salary)
+    {
+        return salary - SProtoMan.Index(BankTariffPrototype.Default).GetTax(0, salary);
     }
 
     private async Task<EntityUid> SpawnAtm(bool powered = true)

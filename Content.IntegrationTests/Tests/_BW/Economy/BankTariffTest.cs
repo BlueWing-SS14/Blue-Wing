@@ -21,6 +21,7 @@ public sealed class BankTariffTest : GameTest
             {
                 foreach (var tariff in SProtoMan.EnumeratePrototypes<BankTariffPrototype>())
                 {
+                    Assert.That(tariff.UpkeepPercent, Is.InRange(0, 99));
                     Assert.That(tariff.TaxFree, Is.InRange(0, BankLimits.MaxBalance));
                     Assert.That(tariff.TaxPercent, Is.InRange(0, 100));
                     Assert.That(tariff.TransferPercent, Is.InRange(0, 100));
@@ -63,22 +64,25 @@ public sealed class BankTariffTest : GameTest
                 Assert.That(tariff.GetFee(BankOperation.Transfer, 1000, war), Is.EqualTo(war ? 220 : 100));
                 Assert.That(tariff.GetFee(BankOperation.Withdraw, 1000, war), Is.EqualTo(50));
 
-                Assert.That(tariff.GetTax(1000, 1100), Is.Zero);
-                Assert.That(tariff.GetTax(8750, 1100), Is.EqualTo(775));
+                Assert.That(tariff.GetTax(0, 1), Is.Zero);
+                Assert.That(tariff.GetTax(1000, 1100), Is.EqualTo(220));
+                Assert.That(tariff.GetTax(8750, 1100), Is.EqualTo(995));
                 Assert.That(tariff.GetTax(BankLimits.MaxBalance, 1100), Is.EqualTo(1100));
             });
         });
     }
 
     [Test]
-    [TestCase(1, 7)]
-    [TestCase(775, 7)]
-    [TestCase(0, 3)]
-    public async Task PayslipAddsUp(int tax, int maxLines)
+    [TestCase(1, 0, 7)]
+    [TestCase(775, 0, 7)]
+    [TestCase(0, 0, 3)]
+    [TestCase(0, 25, 4)]
+    [TestCase(775, 25, 8)]
+    public async Task PayslipAddsUp(int tax, int advance, int maxLines)
     {
         await Server.WaitAssertion(() =>
         {
-            var payslip = Server.System<BankSystem>().GetPayslip(1100, 1, new BankSalaryResult(9075, tax));
+            var payslip = Server.System<BankSystem>().GetPayslip(1100, 1, new BankSalaryResult(9075, tax), advance);
             var lines = payslip.Split('\n');
             var amounts = lines.Skip(1)
                 .Select(l => int.Parse(string.Concat(l[l.LastIndexOf('.', l.Length - 5)..].Where(c => char.IsAsciiDigit(c) || c == '-'))))
@@ -89,10 +93,10 @@ public sealed class BankTariffTest : GameTest
                 Assert.That(lines, Has.Length.LessThanOrEqualTo(maxLines + 1));
                 Assert.That(amounts[0], Is.EqualTo(1100));
                 Assert.That(amounts[^1], Is.EqualTo(9075));
-                Assert.That(-amounts.Where(a => a < 0).Sum(), Is.EqualTo(tax));
+                Assert.That(-amounts.Where(a => a < 0).Sum(), Is.EqualTo(tax + advance));
 
-                if (tax > 0)
-                    Assert.That(amounts[^2], Is.EqualTo(1100 - tax));
+                if (tax + advance > 0)
+                    Assert.That(amounts[^2], Is.EqualTo(1100 - tax - advance));
             });
         });
     }

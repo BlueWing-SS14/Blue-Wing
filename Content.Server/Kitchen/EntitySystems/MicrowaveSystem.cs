@@ -1,6 +1,7 @@
 // <Trauma>
 using Content.Trauma.Common.Kitchen;
 // </Trauma>
+using Content.Shared._BW.Kitchen; // BW
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Construction;
@@ -198,8 +199,9 @@ namespace Content.Server.Kitchen.EntitySystems
             }
         }
 
-        private void SubtractContents(MicrowaveComponent component, FoodRecipePrototype recipe)
+        private MealMeat SubtractContents(MicrowaveComponent component, FoodRecipePrototype recipe) // BW: was void
         {
+            var meat = MealMeat.None; // BW
             // TODO Turn recipe.IngredientsReagents into a ReagentQuantity[]
 
             var totalReagentsToRemove = new Dictionary<ProtoId<ReagentPrototype>, FixedPoint2>(recipe.IngredientsReagents);
@@ -253,13 +255,15 @@ namespace Content.Server.Kitchen.EntitySystems
                             {
                                 continue;
                             }
-                            itemID = metaData.EntityPrototype.ID;
+                            itemID = GetIngredientId(item, metaData.EntityPrototype.ID); // BW
                         }
 
                         if (itemID != recipeSolid.Key)
                         {
                             continue;
                         }
+
+                        meat |= GetMeat(item); // BW
 
                         if (stackComp is not null)
                         {
@@ -279,6 +283,8 @@ namespace Content.Server.Kitchen.EntitySystems
                     }
                 }
             }
+
+            return meat; // BW
         }
 
         private void OnInit(Entity<MicrowaveComponent> ent, ref ComponentInit args)
@@ -549,7 +555,7 @@ namespace Content.Server.Kitchen.EntitySystems
                 {
                     var metaData = MetaData(item); //this simply begs for cooking refactor
                     if (metaData.EntityPrototype is not null)
-                        solidID = metaData.EntityPrototype.ID;
+                        solidID = GetIngredientId(item, metaData.EntityPrototype.ID); // BW
                 }
 
                 if (solidID is null)
@@ -679,8 +685,11 @@ namespace Content.Server.Kitchen.EntitySystems
                     var coords = Transform(uid).Coordinates;
                     for (var i = 0; i < active.PortionedRecipe.Item2; i++)
                     {
-                        SubtractContents(microwave, active.PortionedRecipe.Item1);
-                        Spawn(active.PortionedRecipe.Item1.Result, coords);
+                        // BW start
+                        var cooked = new MealCookedEvent(SubtractContents(microwave, active.PortionedRecipe.Item1));
+                        var meal = Spawn(active.PortionedRecipe.Item1.Result, coords);
+                        RaiseLocalEvent(meal, ref cooked);
+                        // BW end
                     }
                 }
 

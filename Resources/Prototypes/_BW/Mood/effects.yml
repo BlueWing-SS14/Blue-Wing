@@ -123,6 +123,24 @@
   duration: 600
 
 - type: moodEffect
+  id: MoodRealMeat
+  description: mood-effect-real-meat
+  change: 12
+  duration: 1200
+
+- type: moodEffect
+  id: MoodSynthMeat
+  description: mood-effect-synth-meat
+  change: 2
+  duration: 300
+
+- type: moodEffect
+  id: MoodNutrientPaste
+  description: mood-effect-nutrient-paste
+  change: -6
+  duration: 600
+
+- type: moodEffect
   id: MoodTastySnack
   description: mood-effect-tasty-snack
   change: 3

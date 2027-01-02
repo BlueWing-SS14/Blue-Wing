@@ -1,0 +1,105 @@
+- type: vendingMachineInventory
+  id: GetmoreChocolateCorpInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+    FoodSnackSynthSausage: 4
+
+- type: vendingMachineInventory
+  id: DiscountDansInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+    FoodSnackSynthSausage: 4
+
+- type: vendingMachineInventory
+  id: ChangInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: DonutInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: HotfoodInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+    FoodSnackSynthSausage: 6
+
+- type: vendingMachineInventory
+  id: SolsnackInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: SweetToofInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: WeebVendInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: FitnessVendInventory
+  startingInventory:
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: SustenanceInventory
+  startingInventory:
+    FoodSnackNutribrick: !Remove
+    FoodNutrientPaste: 20
+
+- type: vendingMachineInventory
+  id: RobustSoftdrinksInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: SodaInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: DrGibbInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: PwrGameInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: ShamblersJuiceInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: SmiteInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: SpaceUpInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: StarkistInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: BodaInventory
+  startingInventory:
+    DrinkWaterBottleFull: 10
+
+- type: vendingMachineInventory
+  id: ChefvendInventory
+  startingInventory:
+    FoodMeat: !Remove
+    VariantCubeBox: !Remove
+    FoodMeatSynth: 12

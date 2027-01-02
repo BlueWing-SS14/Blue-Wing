@@ -41,4 +41,17 @@ public sealed class BWCVars
     /// </summary>
     public static readonly CVarDef<bool> GulagCreditSharedBans =
         CVarDef.Create("gulag.credit_shared_bans", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// A character with less money than this gets the difference at the start of the shift.
+    /// It is withheld from the salary.
+    /// </summary>
+    public static readonly CVarDef<int> BankAdvance =
+        CVarDef.Create("bank.advance", 25, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    /// Minutes of work for a full salary. A shorter round pays proportionally less.
+    /// </summary>
+    public static readonly CVarDef<int> BankFullShift =
+        CVarDef.Create("bank.full_shift", 60, CVar.SERVERONLY | CVar.ARCHIVE);
 }

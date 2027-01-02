@@ -326,6 +326,8 @@ public sealed class VendingPaymentTest : GameTest
                     return vending!.PackPrototypeId.Id;
                 });
 
+            var feast = SProtoMan.Index(FeastPrototype.Default).Stock;
+
             Assert.Multiple(() =>
             {
                 foreach (var prices in SProtoMan.EnumeratePrototypes<VendingPricesPrototype>())
@@ -341,7 +343,8 @@ public sealed class VendingPaymentTest : GameTest
                     foreach (var (item, price) in prices.Prices)
                     {
                         Assert.That(price, Is.InRange(0, BankLimits.MaxBalance), $"{item} in {prices.ID}");
-                        Assert.That(inventory.StartingInventory.ContainsKey(item) || inventory.ContrabandInventory?.ContainsKey(item) == true,
+                        Assert.That(inventory.StartingInventory.ContainsKey(item) || inventory.ContrabandInventory?.ContainsKey(item) == true ||
+                                    feast.GetValueOrDefault(prices.ID)?.ContainsKey(item) == true,
                             Is.True,
                             $"{prices.ID} does not sell {item}");
                     }

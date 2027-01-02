@@ -1,0 +1,291 @@
+- type: entity
+  parent: [ SolutionTiny, FoodBase ]
+  id: FoodNutrientPaste
+  name: nutrient paste
+  description: A daily norm of everything a worker needs, except for taste. The label forbids asking about the ingredients.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/paste.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Consumable/Food/snacks.rsi
+    heldPrefix: packet
+    size: Tiny
+  - type: FlavorProfile
+    flavors:
+    - nutrientpaste
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 20
+  - type: Edible
+    trash:
+    - FoodNutrientPasteTrash
+  - type: MoodItem
+    eaten: MoodNutrientPaste
+  - type: Worthless
+  - type: SpaceGarbage
+  - type: Tag
+    tags:
+    - FoodSnack
+    # reptilians and moths can't afford to be picky either
+    - ReptilianFood
+    - ClothMade
+
+- type: entity
+  parent: FoodPacketTrash
+  id: FoodNutrientPasteTrash
+  name: squeezed out tube
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/paste.rsi
+    state: trash
+  - type: Item
+    heldPrefix: packet
+
+- type: flavor
+  id: nutrientpaste
+  flavorType: Complex
+  description: flavor-complex-nutrient-paste
+
+- type: entity
+  parent: FoodSnackBase
+  id: FoodSnackSynthSausage
+  name: synth-sausage
+  description: 3% meat, according to the label. The label doesn't say whose.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+    state: sausage
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - cheap
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 12
+      - ReagentId: LabGrownNutriment
+        Quantity: 2
+  - type: MoodItem
+    eaten: MoodSynthMeat
+  - type: Worthless
+  - type: Tag
+    tags:
+    - FoodSnack
+    - Meat
+
+- type: entity
+  parent: [ FoodMeatBase, BaseSlicingRefinableFood ]
+  id: FoodMeatSynth
+  name: pressed synthmeat
+  description: A pressed slab of synthetic protein. It doesn't rot, which is hardly a good sign.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+    state: raw
+  - type: Tag
+    tags:
+    - Meat
+    - Raw
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 8
+  - type: IngredientSubstitute
+    replaces: FoodMeat
+  - type: Worthless
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatSynthCutlet
+      amount: 5
+  - type: Construction
+    graph: SynthSteak
+    node: start
+    defaultTarget: synth-steak
+  - type: Item
+    sprite: Objects/Consumable/Food/meat.rsi
+    storedOffset: -2,1
+    inhandVisuals:
+      left:
+      - state: generic-pink-inhand-left
+      right:
+      - state: generic-pink-inhand-right
+
+- type: entity
+  parent: [ FoodMeatCookedBase, BaseSlicingRefinableFood ]
+  id: FoodMeatSynthCooked
+  name: synth-steak
+  description: The grill marks were printed at the factory.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+    state: cooked
+  - type: Tag
+    tags:
+    - Cooked
+    - Meat
+    - Steak
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 15
+      - ReagentId: Protein
+        Quantity: 3
+  - type: MoodItem
+    eaten: MoodSynthMeat
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatSynthCutletCooked
+      amount: 5
+  - type: Construction
+    graph: SynthSteak
+    node: synth-steak
+  - type: FoodSequenceElement
+    entries:
+      Burger: MeatSteak
+      Taco: MeatSteak
+  - type: Item
+    sprite: Objects/Consumable/Food/meat.rsi
+    storedOffset: -2,1
+    inhandVisuals:
+      left:
+      - state: plain-cooked-inhand-left
+      right:
+      - state: plain-cooked-inhand-right
+
+- type: entity
+  parent: FoodMeatCutletBase
+  id: FoodMeatSynthCutlet
+  name: raw synth-cutlet
+  description: A raw cutlet of pressed synthmeat.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+    state: cutlet
+  - type: Item
+    sprite: Objects/Consumable/Food/meat.rsi
+  - type: IngredientSubstitute
+    replaces: FoodMeatCutlet
+  - type: Construction
+    graph: SynthCutlet
+    node: start
+    defaultTarget: synth-cutlet
+
+- type: entity
+  parent: FoodMeatCutletCookedBase
+  id: FoodMeatSynthCutletCooked
+  name: synth-cutlet
+  description: A cooked cutlet of pressed synthmeat. It bounces a little.
+  components:
+  - type: Sprite
+    sprite: _BW/Objects/Consumable/Food/synth_meat.rsi
+    state: cutlet-cooked
+  - type: IngredientSubstitute
+    replaces: FoodMeatCutletCooked
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 3
+      - ReagentId: Protein
+        Quantity: 0.5
+  - type: MoodItem
+    eaten: MoodSynthMeat
+  - type: Construction
+    graph: SynthCutlet
+    node: synth-cutlet
+  - type: FoodSequenceElement
+    entries:
+      Burger: MeatCutlet
+      Taco: MeatCutlet
+  - type: Item
+    sprite: Objects/Consumable/Food/meat.rsi
+    storedOffset: -1,1
+    inhandVisuals:
+      left:
+      - state: generic-pink-inhand-left
+        color: "#5B3614"
+      right:
+      - state: generic-pink-inhand-right
+        color: "#5B3614"
+
+- type: constructionGraph
+  id: SynthSteak
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: synth-steak
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+  - node: synth-steak
+    entity: FoodMeatSynthCooked
+
+- type: constructionGraph
+  id: SynthCutlet
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: synth-cutlet
+      completed:
+      - !type:PlaySound
+        sound: /Audio/Effects/sizzle.ogg
+      steps:
+      - minTemperature: 335
+  - node: synth-cutlet
+    entity: FoodMeatSynthCutletCooked
+
+- type: entity
+  parent: CratePlastic
+  id: CrateFoodNutrientPaste
+  name: nutrient paste crate
+  description: Thirty tubes of nutrient paste. Morale is not included.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: FoodNutrientPaste
+        amount: 30
+
+- type: entity
+  parent: CrateFreezer
+  id: CrateFoodRealMeat
+  name: real meat crate
+  description: Six slabs of real meat from a real animal. Better not show it to the crew.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: FoodMeat
+        amount: 6
+
+- type: cargoProduct
+  id: FoodNutrientPaste
+  icon:
+    sprite: _BW/Objects/Consumable/Food/paste.rsi
+    state: icon
+  product: CrateFoodNutrientPaste
+  cost: 500
+  category: cargoproduct-category-name-food
+  group: market
+
+- type: cargoProduct
+  id: FoodRealMeat
+  icon:
+    sprite: Objects/Consumable/Food/meat.rsi
+    state: plain
+  product: CrateFoodRealMeat
+  cost: 5000
+  category: cargoproduct-category-name-food
+  group: market

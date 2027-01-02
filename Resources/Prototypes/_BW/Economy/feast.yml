@@ -1,0 +1,24 @@
+- type: feast
+  id: Default
+  chance: 0.1
+  holidays:
+  - NewYear
+  - ChineseNewYear
+  - Easter
+  - CosmonauticsDay
+  - LaborDay
+  - DoctorDay
+  - FriendshipDay
+  - ProgrammersDay
+  - Halloween
+  - Thanksgiving
+  - BoxingDay
+  stock:
+    GetmoreChocolateCorpInventory:
+      FoodTinMRE: 3
+    DiscountDansInventory:
+      FoodTinMRE: 3
+    HotfoodInventory:
+      FoodTinMRE: 3
+    ChefvendInventory:
+      FoodMeat: 6
