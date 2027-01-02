@@ -61,6 +61,6 @@ ent-RandomHumanoidSpawnerERTMedicalNoReq = Стажёр-медик ОБР
 ent-RandomHumanoidSpawnerERTMedicalEVANoReq = Стажёр-медик ОБР
     .desc = { ent-RandomHumanoidSpawnerERTMedical.desc }
     .suffix = Роль ОБР, бронированный ВКД, без требований
-ent-RandomHumanoidSpawnerCBURNUnitNoReq = Кадет агента РХБЗЗ
+ent-RandomHumanoidSpawnerCBURNUnitNoReq = Кадет агента РХБЗ
     .desc = { "" }
     .suffix = Роль ОБР, без требований

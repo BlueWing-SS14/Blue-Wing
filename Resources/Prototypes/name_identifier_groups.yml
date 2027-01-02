@@ -64,5 +64,5 @@
 
 - type: nameIdentifierGroup
   id: AdjectivePrefix
-  identifierDataset: MobAdjectives # BW
+  identifierDataset: Adjectives
   prefix: true

@@ -1,2 +1,2 @@
-ent-ClothingAbductorBelt = Инопланетный пояс
+ent-ClothingAbductorBelt = Чужой пояс
     .desc = Вмещает разные НАШИ вещи.

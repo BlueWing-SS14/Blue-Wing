@@ -1,3 +1,3 @@
 roles-antag-wraith-name = Фантом
 
-roles-antag-wraith-objective = Превратите станцию в свою игровую площадку.
+roles-antag-wraith-objective = Сделайте станцию своей игровой площадкой.

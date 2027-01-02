@@ -1,4 +1,4 @@
-custom-lawboard-ui-title = Программируемая плата законов
+custom-lawboard-ui-title = Свободный ввод законов
 
 custom-lawboard-up-arrow = ↑
 

@@ -12,6 +12,6 @@ disease-dna-sampler-no-disease = Запас ретровируса исчерп�
 
 disease-dna-sampler-disease = Загружен ретровирус: {$name}
 
-disease-dna-sampler-create-injector = Создать инъектор!
+disease-dna-sampler-create-injector = Создать инжектор!
 
 disease-dna-sampler-no-dna = Образец ДНК цели не взят. Отсканируйте объект, чтобы начать.

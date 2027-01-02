@@ -1,2 +1,2 @@
-ent-MutationFarsight = Орлиное зрение
+ent-MutationFarsight = Дальнозоркость
     .desc = Глаза субъекта видят дальше обычного.

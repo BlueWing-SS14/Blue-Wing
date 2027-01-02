@@ -46,7 +46,7 @@ cosmic-shop-interface-respec-no-influence = Нечего перераспред�
 cosmic-shop-interface-respec-no-rift = Поглотите зловещий разлом, чтобы можно было перераспределить очки.
 
 # Levelup
-cosmic-shop-interface-consequences = Что произойдёт при переходе на следующий уровень:
+cosmic-shop-interface-consequences = Переход на следующий уровень будет иметь следующие последствия:
 
 cosmic-shop-interface-consequence-tier1 = Произойдёт всплеск ноосферы низкой силы, и образуются зловещие разломы.
 

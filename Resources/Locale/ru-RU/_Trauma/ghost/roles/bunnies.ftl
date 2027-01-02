@@ -1,4 +1,4 @@
-ghost-role-information-sea-bunny-name = Морской заяц
+ghost-role-information-sea-bunny-name = Морской кролик
 
 ghost-role-information-sea-bunny-description = Морская версия очаровательного кролика.
 

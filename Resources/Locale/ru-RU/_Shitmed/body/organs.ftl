@@ -34,7 +34,7 @@ markings-organ-AugmentCharger = Зарядное устройство аугме
 
 markings-organ-AugmentPowerCell = Элемент питания аугментов
 
-markings-organ-ArmAugment = Аугмент руки
+markings-organ-ArmAugment = Аугментация руки
 
 # Xeno
 markings-organ-AcidGland = Кислотная железа

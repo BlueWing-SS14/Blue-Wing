@@ -40,5 +40,5 @@ ent-MobSlimeXenobioBabyLightPink = светло-розовый слайм
     .desc = { ent-MobSlimeXenobioBabyPending.desc }
 ent-MobSlimeXenobioBabyBlack = чёрный слайм
     .desc = { ent-MobSlimeXenobioBabyPending.desc }
-ent-MobSlimeXenobioBabyAdamantine = адамантиновый слайм
+ent-MobSlimeXenobioBabyAdamantine = адамантитовый слайм
     .desc = { ent-MobSlimeXenobioBabyPending.desc }

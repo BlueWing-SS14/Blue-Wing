@@ -20,6 +20,6 @@ abductors-gizmo-mode-brainwash = Промывка мозгов
 
 abductor-gun-restricted-1 = Вы пытаетесь нажать на спусковую скобу, но палец не влезает.
 
-abductor-console-ftl-to-station = Сначала совершите БСС-прыжок к станции!
+abductor-console-ftl-to-station = Сначала совершите FTL-прыжок к станции!
 
 abductor-send-agent-not-buckled = К инопланетной площадке никто не пристёгнут!

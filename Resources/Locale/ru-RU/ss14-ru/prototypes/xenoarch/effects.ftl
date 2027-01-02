@@ -1,7 +1,7 @@
 ent-BaseXenoArtifactEffect = Эффект
-    .desc = Неизвестно
+    .desc = Неизвестный
 ent-BaseOneTimeXenoArtifactEffect = Одноразовый эффект
-    .desc = Неизвестно
+    .desc = Неизвестный
 ent-XenoArtifactBecomeLamp = { ent-BaseOneTimeXenoArtifactEffect }
     .desc = Излучает странный свет
 ent-XenoArtifactBecomeRainbowLamp = { ent-BaseOneTimeXenoArtifactEffect }

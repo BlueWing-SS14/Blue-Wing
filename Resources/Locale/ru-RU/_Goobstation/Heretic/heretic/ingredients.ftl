@@ -10,7 +10,7 @@ heretic-ritual-ingredient-pen = ручка
 
 heretic-ritual-ingredient-heart = сердце
 
-heretic-ritual-ingredient-organ = живой орган или часть тела
+heretic-ritual-ingredient-organ = плотский орган или часть тела
 
 heretic-ritual-ingredient-book = книга
 
@@ -22,13 +22,13 @@ heretic-ritual-ingredient-matchstick = спичка
 
 heretic-ritual-ingredient-mask = маска
 
-heretic-ritual-ingredient-flare = фальшфейер
+heretic-ritual-ingredient-flare = сигнальная ракета
 
 heretic-ritual-ingredient-lighter = зажигалка
 
 heretic-ritual-ingredient-ash = пепел
 
-heretic-ritual-ingredient-stun-baton = дубинка-шокер
+heretic-ritual-ingredient-stun-baton = электрошокер
 
 heretic-ritual-ingredient-muzzle = намордник
 
@@ -38,7 +38,7 @@ heretic-ritual-ingredient-lung = лёгкие
 
 heretic-ritual-ingredient-trash = мусор
 
-heretic-ritual-ingredient-crowbar = монтировка
+heretic-ritual-ingredient-crowbar = лом
 
 heretic-ritual-ingredient-metal-rod = металлический стержень
 
@@ -46,7 +46,7 @@ heretic-ritual-ingredient-door = дверь
 
 heretic-ritual-ingredient-table = стол
 
-heretic-ritual-ingredient-table-suit = стол (или комбинезон с датчиками)
+heretic-ritual-ingredient-table-suit = стол (или костюм с сенсорами)
 
 heretic-ritual-ingredient-gas-mask = противогаз
 
@@ -72,9 +72,9 @@ heretic-ritual-ingredient-wood-plank = деревянная доска
 
 heretic-ritual-ingredient-multitool = мультитул
 
-heretic-ritual-ingredient-beaker = мензурка
+heretic-ritual-ingredient-beaker = стеклянный стакан
 
-heretic-ritual-ingredient-codex-cicatrix = Кодекс шрамов
+heretic-ritual-ingredient-codex-cicatrix = Кодекс Цикатрикс
 
 heretic-ritual-ingredient-silver = серебряный слиток
 
@@ -94,7 +94,7 @@ heretic-ritual-ingredient-heretic-blade = клинок еретика
 
 heretic-ritual-ingredient-id-card = ID-карта
 
-heretic-ritual-ingredient-suit-sensors = комбинезон с датчиками
+heretic-ritual-ingredient-suit-sensors = костюм с сенсорами
 
 heretic-ritual-ingredient-mime-clown-mask = маска мима или клоуна
 
@@ -114,7 +114,7 @@ heretic-ritual-ingredient-lantern-flashlight = фонарь или фонари�
 
 heretic-ritual-ingredient-utility-belt = пояс для инструментов
 
-heretic-ritual-ingredient-cartridge-ammo = патроны
+heretic-ritual-ingredient-cartridge-ammo = патроны в картридже
 
 heretic-ritual-ingredient-pda = КПК
 

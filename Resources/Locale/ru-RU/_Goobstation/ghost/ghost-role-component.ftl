@@ -4,11 +4,11 @@ ghost-role-information-nukie-reinforcement-description = Вы — резервн
 
 ghost-role-information-nukie-reinforcement-rules = Вы — [color=red][bold]член команды-антагониста[/bold][/color] вместе с ядерными оперативниками, которые вас призвали.
 
-ghost-role-information-SyndiRoach-name = Синдитаракамоль
+ghost-role-information-SyndiRoach-name = СиндиТаракан
 
 ghost-role-information-SyndiRoach-description = Вы — верный дрессированный питомец ядерных оперативников с микробомбой. Служите своему хозяину до самой смерти!
 
-ghost-role-information-SyndiRoach-rules = Вы — [color=red][bold]член команды-антагониста[/bold][/color] вместе с агентом, который вас призвал.
+ghost-role-information-SyndiRoach-rules = Вы — [color=red][bold]член команды-антагониста[/bold][/color] с агентом, который вас призвал.
 
 ghost-role-information-skibidi-toilet-name = Скибиди-туалет
 
@@ -30,13 +30,13 @@ ghost-role-information-homunculus-name = гомункул
 
 ghost-role-information-homunculus-description = Подчиняйтесь тому, кто вас создал; если его нигде не найти, делайте что хотите.
 
-ghost-role-information-huborg-name = Урист Мак-Борг
+ghost-role-information-huborg-name = Урист МакБорг
 
 ghost-role-information-huborg-description = Вы — жуткая пародия на киборга.
 
-ghost-role-information-c4-name = Взрывчатка C-4
+ghost-role-information-c4-name = Композиция C-4
 
-ghost-role-information-c4-description = Помогайте своему хозяину подрывать всё подряд.
+ghost-role-information-c4-description = Помогайте вашему пользователю подрывать всё подряд.
 
 ghost-role-information-derelict-cyborg-syndicate-name = Заброшенный киборг Синдиката
 
@@ -72,7 +72,7 @@ ghost-role-intern-rules = Выполняйте приказы [color=yellow][bol
 ghost-role-lead-intern-rules = Выполняйте приказы [color=yellow][bold]представителя Нанотрейзен[/bold][/color] и ЦК, защищайте командование, отдавайте приказы другим стажёрам.
 
 # cargo bingle
-ghost-role-cargo-bingle-name = Грузовой бингл
+ghost-role-cargo-bingle-name = Бингл снабжения
 
 ghost-role-cargo-bingle-desc = Служите представителю Нанотрейзен и его интересам, не причиняйте вреда членам экипажа, помогайте снабжению и станции.
 
@@ -80,14 +80,14 @@ ghost-role-information-alien-tourist-name = Инопланетный турис�
 
 ghost-role-information-alien-tourist-description = Осмотрите станцию. Поглорпайте на местных. Попадитесь на глаза офицеру, который сначала стреляет, а потом задаёт вопросы.
 
-ghost-role-information-conquest-name = Конквест
+ghost-role-information-conquest-name = Завоевание
 
-ghost-role-information-conquest-description = Этой станции отдали приказ и дали время. Ей дали больше поблажек, чем многим.
+ghost-role-information-conquest-description = Этой станции дали приказ, дали время. Им дали больше свободы, чем большинству.
 
 ghost-role-information-conquest-rules = Подготовьте станцию к прибытию Империи Вилтрум.
 
 # Justice Persona Role
-justice-role-name = Голос правосудия
+justice-role-name = Персона правосудия
 
 justice-role-description = Помогайте главе службы безопасности проводить аресты, выкрикивая за него фразы, пока он вершит Правосудие.
 
@@ -117,7 +117,7 @@ ghost-role-information-tunnel-clown-name = Туннельный клоун
 
 ghost-role-information-tunnel-clown-description = Член клоунской банды, который обосновался в техтоннелях.
 
-tunnel-clown-role-greeting = Вы — [color=#880808]туннельный клоун[/color], член клоунской банды, который обосновался в техтоннелях. Цели смотрите в окне персонажа.
+tunnel-clown-role-greeting = Вы — [color=#880808]туннельный клоун[/color], член клоунской банды, который обосновался в техтоннелях. Цели смотрите в листе персонажа.
 
 tunnel-clown-objective-maints-slasher-desc = Техтоннели станции были вашим домом, сколько вы себя помните. До сих пор вы знали только одно — прятаться от экипажа в шкафчиках. Теперь эти обитатели станции вторглись в ваш дом в последний раз: убивайте каждого, кто посмеет нарушить ваш покой.
 
@@ -129,7 +129,7 @@ ghost-role-information-Singuloth-Knight-name = Рыцарь Сингулота
 
 ghost-role-information-Singuloth-Knight-description = Когда-то мастера-инженеры, ныне последователи Лорда Сингулота. Вооружённые молотом сингулярности, они — сила, с которой приходится считаться!
 
-Singuloth-Knight-role-greeting = Ты есть [color=#880808]Рыцарь Сингулота[/color], верный служитель Лорда Сингулота. Сверься с окном персонажа, дабы ведать свои цели.
+Singuloth-Knight-role-greeting = Ты есть [color=#880808]Рыцарь Сингулота[/color], верный служитель Лорда Сингулота. Сверься с листом персонажа, дабы ведать свои цели.
 
 objective-issuer-lord-singuloth = [color=#320022]Лорд Сингулот[/color]
 
@@ -143,7 +143,7 @@ ghost-role-information-chosen-one-name = Избранный
 
 ghost-role-information-chosen-one-description = Особый агент, присланный на станцию Нанотрейзен, чтобы победить Тёмного Лорда.
 
-chosen-one-role-greeting = Вы — [color=#0087FF]Избранный[/color], вас прислали на эту станцию, чтобы победить Тёмного Лорда, присланного Синдикатом. Цели смотрите в окне персонажа.
+chosen-one-role-greeting = Вы — [color=#0087FF]Избранный[/color], вас прислали на эту станцию, чтобы победить Тёмного Лорда, присланного Синдикатом. Цели смотрите в листе персонажа.
 
 objective-condition-dark-lord-kill-title = Убедитесь, что Тёмный Лорд {$targetName} умрёт.
 
@@ -157,7 +157,7 @@ ghost-role-information-dark-priest-name = Тёмный жрец
 
 ghost-role-information-dark-priest-description = Посланник тёмных богов с «благословением жнеца». Ему предстоит одного убить, другого защитить и взять под своё крыло ученика.
 
-dark-priest-role-greeting = Вы — [color=#880808]тёмный жрец[/color], вас прислали на эту станцию, чтобы выбрать ученика, убить одного человека и защитить другого. Цели смотрите в окне персонажа.
+dark-priest-role-greeting = Вы — [color=#880808]тёмный жрец[/color], вас прислали на эту станцию, чтобы выбрать ученика, убить одного человека и защитить другого. Цели смотрите в листе персонажа.
 
 objective-condition-other-alive-title = Убедитесь, что член экипажа {$targetName}, {CAPITALIZE($job)}, остаётся в живых.
 
@@ -167,7 +167,7 @@ ghost-role-information-vox-raider-name = Вокс-рейдер
 
 ghost-role-information-vox-raider-description = Воксы, которые клянутся в верности Стае. Неясно, каковы их намерения и собираются ли они торговать или воровать на станции. Лучше всего соблюдать осторожность, когда они появляются.
 
-vox-raider-role-greeting = Вы — [color=#7851A9]вокс-рейдер[/color], вокс, поклявшийся в верности Стае. Вам поручено красть предметы со станции или торговать ими — что выберете, не важно, главное — добыть все предметы, нужные для целей, и выполнить «Ограбление». Цели смотрите в окне персонажа.
+vox-raider-role-greeting = Вы — [color=#7851A9]вокс-рейдер[/color], вокс, поклявшийся в верности Стае. Вам поручено красть предметы со станции или торговать ими — что выберете, не важно, главное — добыть все предметы, нужные для целей, и выполнить «Ограбление». Цели смотрите в листе персонажа.
 
 ghost-role-information-clown-goblin-name = Клоун-гоблин
 

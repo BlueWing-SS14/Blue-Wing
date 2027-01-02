@@ -1,2 +1,2 @@
-ent-WeaponBoltActionLionhunter = Винтовка охотника на львов
+ent-WeaponBoltActionLionhunter = Винтовка льва-охотника
     .desc = Судя по виду, винтовке много лет, но сохранилась она безупречно.

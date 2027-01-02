@@ -6,9 +6,9 @@ seeds-coconut-name = кокос
 
 seeds-cherrybomb-name = вишнёвая бомба
 
-seeds-appledelicious-name = аппетитное яблоко
+seeds-appledelicious-name = аппетитное на вид яблоко
 
-seeds-applemeth-name = метамфетаминовое яблоко
+seeds-applemeth-name = мет-яблоко
 
 seeds-clearcorn-name = прозрачная кукуруза
 
@@ -18,7 +18,7 @@ seeds-magicmush-name = волшебные грибы
 
 seeds-synthmeat-name = синтмясо
 
-seeds-balloonmelon-name = арбуз-шарик
+seeds-balloonmelon-name = шарик-арбуз
 
 seeds-steelwheat-name = стальная пшеница
 

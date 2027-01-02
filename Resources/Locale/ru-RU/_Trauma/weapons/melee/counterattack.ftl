@@ -4,7 +4,7 @@ counter-attack-fail-npc-message = Они слишком непредсказуе
 
 counter-attack-self-message = Вы готовитесь к контратаке против {$target}...
 
-counter-attack-others-message = {$user} расставляет ноги шире, держа ладонь над {THE($sheath)}
+counter-attack-others-message = {$user} расставляет ноги шире, ладонь нависает над {THE($sheath)}
 
 alerts-counter-attacking-name = Контратака
 

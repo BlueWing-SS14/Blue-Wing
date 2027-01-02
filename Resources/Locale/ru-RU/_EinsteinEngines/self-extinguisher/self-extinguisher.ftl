@@ -1,4 +1,4 @@
-self-extinguisher-verb = Потушить себя
+self-extinguisher-verb = Самотушение
 
 self-extinguisher-examine-cooldown-ready = Самотушитель готов к использованию.
 

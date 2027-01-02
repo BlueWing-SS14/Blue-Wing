@@ -22,9 +22,9 @@ marking-UndershirtNanotrasen-nanotrasen = Нижняя рубашка
 
 marking-UndershirtNanotrasen = Нижняя рубашка (Нанотрейзен)
 
-marking-UndershirtBinder-binder = Утягивающая майка
+marking-UndershirtBinder-binder = Бандаж
 
-marking-UndershirtBinder = Утягивающая майка
+marking-UndershirtBinder = Бандаж
 
 marking-UndershirtBraClassic-classic = Бюстгальтер
 

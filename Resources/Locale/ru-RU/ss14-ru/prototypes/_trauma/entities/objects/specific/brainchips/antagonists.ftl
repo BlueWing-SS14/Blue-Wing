@@ -1,5 +1,5 @@
 ent-SkillChipNukie = ИВИЛ-чип (Горлекс)
-    .desc = Высокотехнологичный чип навыков, используемый ядерными оперативниками.
+    .desc = Высокотехнологичный скиллчип, используемый ядерными оперативниками.
 ent-SkillChipSyndieSoldierTeamLeader = МРАМ-чип (лидер Синдиката)
     .desc = { ent-SkillChipNukie.desc }
 ent-SkillChipSyndieSoldier = МРАМ-чип (солдат Синдиката)

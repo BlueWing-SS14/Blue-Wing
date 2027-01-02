@@ -104,9 +104,9 @@ marking-ArachnidLLegSegments-segments1 = Бедро
 
 marking-ArachnidLLegSegments-segments2 = Голень
 
-marking-UndergarmentTopBinderA = Утягивающая майка
+marking-UndergarmentTopBinderA = Бандаж
 
-marking-UndergarmentTopBinderA-binder = Утягивающая майка
+marking-UndergarmentTopBinderA-binder = Бандаж
 
 marking-UndergarmentTopTanktopA = Майка
 

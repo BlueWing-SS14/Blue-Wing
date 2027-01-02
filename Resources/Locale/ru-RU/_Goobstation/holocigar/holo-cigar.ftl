@@ -1,7 +1,7 @@
-uplink-holo-cigar-name = Голосигара
+uplink-holo-cigar-name = Голо-сигара
 
-uplink-holo-cigar-desc = Голосигара из Солнечной системы. Время от курения не ускорится, зато вы станете по-настоящему крутым.
+uplink-holo-cigar-desc = Голо-сигара, привезённая из системы Сол. Курение не ускорит время, зато сделает вас крутым боссом.
 
-holo-cigar-verb-desc = Стать большим боссом.
+holo-cigar-verb-desc = Станьте главным боссом.
 
 holo-cigar-verb-text = Активировать

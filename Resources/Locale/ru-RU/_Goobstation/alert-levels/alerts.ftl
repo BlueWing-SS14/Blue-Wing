@@ -6,9 +6,9 @@ alerts-knocked-down-name = [color=yellow]Сбит с ног[/color]
 
 alerts-knocked-down-desc = [color=yellow]Вы сбиты с ног[/color]! Вы не можете встать.
 
-alerts-modsuit-power-name = [color=yellow]Питание модсьюта[/color]
+alerts-modsuit-power-name = [color=yellow]Питание модкостюма[/color]
 
-alerts-modsuit-power-desc = Показывает текущий уровень заряда вашего модсьюта. Низкий заряд может ограничивать функции костюма.
+alerts-modsuit-power-desc = Показывает текущий уровень заряда вашего модкостюма. Низкий заряд может ограничивать функции костюма.
 
 alerts-centered-name = Центрирован
 

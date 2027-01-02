@@ -1,10 +1,10 @@
 ent-HereticPotionBase = { ent-DrinkBase }
     .desc = { ent-DrinkBase.desc }
-ent-PotionCrucibleSoul = Отвар «Душа тигля»
+ent-PotionCrucibleSoul = Отвар горнила души
     .desc = Лес растёт вокруг стен Мансуса. Как знает любой ученик Историй, у Мансуса нет стен.
-ent-PotionDuskDawn = Отвар «Сумерки и рассвет»
+ent-PotionDuskDawn = Отвар сумерек и рассвета
     .desc = Чем выше я поднимаюсь, тем больше вижу.
-ent-PotionWoundedSoldier = Отвар «Раненый солдат»
+ent-PotionWoundedSoldier = Отвар раненого солдата
     .desc = Не все двери — раны, но все раны — двери.
 ent-PotionEther = Эфир новорождённого
     .desc = Этот сон снова — Дом в лесу. Я бесконечно иду, чтобы найти скрытые тропы сквозь спутанные деревья. Если продолжу, могу обрести прозрение или быть тронутым безумием.

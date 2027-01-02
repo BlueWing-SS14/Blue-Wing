@@ -94,9 +94,9 @@ spellbook-upgrade-charge-name = Улучшение «Зарядка»
 
 spellbook-upgrade-charge-desc = Улучшает «Зарядку» до пятого уровня!
 
-spellbook-upgrade-mind-swap-name = Улучшение «Обмен разумами»
+spellbook-upgrade-mind-swap-name = Улучшение «Обмен разумом»
 
-spellbook-upgrade-mind-swap-desc = Улучшает «Обмен разумами» до третьего уровня!
+spellbook-upgrade-mind-swap-desc = Улучшает «Обмен разумом» до третьего уровня!
 
 spellbook-upgrade-smite-name = Улучшение «Кара»
 

@@ -4,7 +4,7 @@ xenomorph-caste-drone = Дрон
 
 xenomorph-caste-hunter = Охотник
 
-xenomorph-caste-sentinel = Часовой
+xenomorph-caste-sentinel = Страж
 
 xenomorph-caste-praetorian = Преторианец
 

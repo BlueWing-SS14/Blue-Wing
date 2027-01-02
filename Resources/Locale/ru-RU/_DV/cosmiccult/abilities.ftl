@@ -1,8 +1,8 @@
 cosmicability-generic-fail = Ваше влияние не закрепляется...
 
-cosmicability-glare-confirm = Нажмите ещё раз, чтобы активировать «Пустой взгляд».
+cosmicability-glare-confirm = Нажмите ещё раз, чтобы активировать Нуль-взгляд.
 
-cosmicability-hibernate-confirm = Нажмите ещё раз, чтобы активировать «Оболочку дрёмы».
+cosmicability-hibernate-confirm = Нажмите ещё раз, чтобы активировать Скорлупу сна.
 
 cosmicability-siphon-cultist-success = Ваши попытки выкачать энтропию охлаждают {THE($target)}
 
@@ -40,7 +40,7 @@ cosmicability-chantry-spawn-error-station = Недопустимое место!
 
 cosmicability-chantry-active = Нельзя начать ритуал часовни, пока другой уже активен!
 
-cosmicability-ingress-bolted = Шлюз заблокирован болтами. Силой его не открыть!
+cosmicability-ingress-bolted = Шлюз на болтах. Силой его не открыть!
 
 cosmicability-ingress-not-empowered-door = Чтобы открыть запертые двери, нужно быть усиленным!
 
@@ -52,7 +52,7 @@ cosmicability-transmute-type-mismatch = Чтобы трансмутироват�
 
 cosmicability-transmute-no-item = Чтобы превратить предмет, нужно держать его в руке.
 
-cosmicability-convert-mindshield = Щит разума не даёт влиянию закрепиться!
+cosmicability-convert-mindshield = Ментальный щит не даёт влиянию закрепиться!
 
 cosmicability-convert-chaplain = Искра божественного света не даёт влиянию закрепиться!
 

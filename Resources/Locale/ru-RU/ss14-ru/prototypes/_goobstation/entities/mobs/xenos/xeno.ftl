@@ -1,10 +1,10 @@
-ent-CMBaseXeno = древний ксено
+ent-CMBaseXeno = древний базовый ксено
     .desc = Инопланетный дрон.
     .suffix = { ent-SimpleSpaceMobBase.suffix }
 ent-CMMobXenoDrone = древний дрон
     .desc = { ent-CMBaseXeno.desc }
     .suffix = { ent-CMBaseXeno.suffix }
-ent-CMMobXenoBurrower = древний копатель
+ent-CMMobXenoBurrower = древний зарывающийся
     .desc = Мощный инопланетянин с острыми когтями.
     .suffix = { ent-CMBaseXeno.suffix }
 ent-CMMobXenoWarrior = древний воин

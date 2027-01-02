@@ -29,5 +29,3 @@ stack-whetstone = точильный камень
 stack-drillhead = головка бура
 
 stack-override-key-components = компоненты ключа переопределения
-
-stack-lead = свинец

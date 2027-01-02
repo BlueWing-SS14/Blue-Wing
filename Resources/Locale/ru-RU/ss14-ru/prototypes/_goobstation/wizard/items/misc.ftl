@@ -1,13 +1,13 @@
-ent-CartridgeMagicBullet = Патрон с магической пулей
+ent-CartridgeMagicBullet = Магический пулевой патрон
     .desc = { ent-BaseCartridge.desc }
 ent-ScrollTeleport = Свиток телепортации
     .desc = Этот свиток может телепортировать вас в любую точку станции.
 ent-ScrollTeleportApprentice = { ent-ScrollTeleport }
     .desc = Этот свиток может телепортировать вас в любую точку станции. Имеет только одно использование.
     .suffix = Ученик
-ent-ThrownLightning = Пакет с заклинанием «Молния»
+ent-ThrownLightning = Заклинательный пакет с молнией
     .desc = Немного птичьего корма в ткани, потрескивающий электричеством.
-ent-ContractApprenticeship = Договор ученичества
+ent-ContractApprenticeship = Контракт ученичества
     .desc = Магический контракт, ранее подписанный учеником. В обмен на обучение магическим искусствам он обязан откликаться на ваш зов о помощи.
 ent-DrinkMugwortTeaGlass = { ent-DrinkGlass }
     .desc = { ent-DrinkGlass.desc }

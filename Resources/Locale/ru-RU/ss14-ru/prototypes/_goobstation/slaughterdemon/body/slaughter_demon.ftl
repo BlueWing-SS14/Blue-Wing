@@ -1,4 +1,4 @@
-ent-AppearanceSlaughterDemon = внешность демона резни
+ent-AppearanceSlaughterDemon = внешность демона-убийцы
     .desc = { ent-BaseMobBody.desc }
 ent-OrganSlaughterDemon = { ent-OrganBase }
     .desc = { ent-OrganBase.desc }

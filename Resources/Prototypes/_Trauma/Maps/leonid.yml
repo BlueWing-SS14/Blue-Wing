@@ -2,7 +2,7 @@
 
 - type: gameMap
   id: Leonid
-  mapName: 'Leonid'
+  mapName: 'Leonid Station'
   mapPath: /Maps/_Trauma/leonid.yml
   minPlayers: 50
   stations:

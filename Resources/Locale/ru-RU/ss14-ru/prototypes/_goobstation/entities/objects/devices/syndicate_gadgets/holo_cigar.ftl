@@ -1,4 +1,4 @@
-ent-HoloCigar = Голосигара
+ent-HoloCigar = Голо-сигара
     .desc = Изящная электронная сигара, импортированная прямиком из Сола. Вы чувствуете себя крутым, лишь взглянув на неё...
-ent-HoloCigarWestern = Ковбойская голосигара
+ent-HoloCigarWestern = Ковбойская голо-сигара
     .desc = { ent-HoloCigar.desc }

@@ -1,3 +1,3 @@
-entity-effect-guidebook-remove-delayed-knockdown = Отменяет отложенное падение от удара дубинкой-шокером.
+entity-effect-guidebook-remove-delayed-knockdown = Отменяет отложенное сбивание с ног от электрошоковой дубинки.
 
-entity-effect-guidebook-removes-disabilities = Избавляет от большинства физических недостатков
+entity-effect-guidebook-removes-disabilities = Убирает большинство нарушений
